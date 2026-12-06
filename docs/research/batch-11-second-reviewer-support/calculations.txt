@@ -1,0 +1,17 @@
+230M means 34.6171 31.22 33.4257 retention 96.55827005612413 gap recovered 64.92851135407898
+350M means 37.4186 32.4629 36.0986 retention 96.47233993815144 gap recovered 73.36408186797358
+1.2B means 43.8229 40.5629 42.8014 retention 97.66918763854478 gap recovered 68.66783523225237
+QAD Table 2 teacher_KL Spearman -1.0 Kendall -1.0
+QAD Table 2 own_KL Spearman 0.0 Kendall 0.0
+QAD Table 2 weight_error_relative Spearman 0.7999999999999999 Kendall 0.6666666666666669
+binary_matrices KL rank -0.991031208965115 agree rank 1.0
+embedding_untouched KL rank -1.0 agree rank 0.9642857142857145
+pooled -0.9548960673768102 0.9868131868131869
+paired n for 90% power, d=.2, delta= 0.05 831
+paired n for 90% power, d=.2, delta= 0.029120000000000004 2468
+95% CI +- .02 paired n 1921
+QAD cross format gain retained 0.20982142857142855 0.6387434554973822
+LFM3 QAD retention 0.9828850855745722 PTQ 0.9523227383863082 gap 0.6410256410256411
+S71 ratios 25.878736604624933 41.70315091210613
+Flint approx physical bpw 2.24
+SMD rounding energy relative improvement 0.9398907103825137

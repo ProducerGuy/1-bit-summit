@@ -1,0 +1,15 @@
+arm,tokens,KL,agreement,accuracy
+binary_matrices,0,2.54,27.7,14.4
+binary_matrices,4096,2.54,24,13.8
+binary_matrices,12800,2.17,29.6,15.3
+binary_matrices,38400,1.94,34.1,18.1
+binary_matrices,76800,1.87,35.1,18.9
+binary_matrices,153600,1.74,37.5,19.7
+binary_matrices,230400,1.69,38.3,20.8
+embedding_untouched,0,2.75,31.5,16.2
+embedding_untouched,4096,2.38,30.9,16.4
+embedding_untouched,12800,2.11,33.6,17
+embedding_untouched,38400,1.81,36.4,19
+embedding_untouched,76800,1.7,37.9,19.5
+embedding_untouched,153600,1.61,39,20.7
+embedding_untouched,230400,1.56,40.3,22
