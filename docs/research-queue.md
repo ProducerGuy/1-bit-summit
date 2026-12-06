@@ -44,7 +44,7 @@ Ten parts, three batches. Batches 3, 4 and 5 are done, except part O of batch 5 
 | 5 | H. The outside forensics project in full | C100, C56 | Whitepaper, forensic archive, failure register, experiments, the three gate reports, the paper draft, the scripts behind its Qwen3-1.7B ladder, its newer discussion thread; token count, batch size and step count of each 1.7B run | M3: the learning-rate schedule, where it conflicts with "Linger and Lose" (C111). M4. S2 | Done. `research/batch-5-findings.md`, `research/batch-5-comparison.md` |
 | 5 | I. Facts the runs stand on | C3, C4, C6, C8 | The Qwen3-1.7B model card; PrismML's MLX fork and 1-bit kernels; which upstream MLX and mlx-lm versions load the 1-bit files; the evaluation harness on Apple Silicon | M1: the ruler's harness and settings. S2 and S4: reading and loading the released files | Done. `research/batch-5-findings.md`, `research/batch-5-comparison.md` |
 
-## 3A. Batches 8 to 11, in the order agreed on 25 and 27 November 2026
+## 3A. Batches 8 to 12, in the order agreed on 25 and 27 November and 6 December 2026
 
 Each batch has three parts and is worked by both reviewers independently. Each part names the open problem, challenge or unknown it serves (`PLAN.md`, section 1A).
 
@@ -62,6 +62,9 @@ Each batch has three parts and is worked by both reviewers independently. Each p
 | 11 | A. Figures in the sources the plan rests on | C153 | Every figure carrying a measured result in the sources the plan cites most, read off its axes; every plan statement that rests on a figure or on a description of one, checked | U2, U4, P3 | Returned by both and compared (`docs/research/batch-11-comparison.md`) |
 | 11 | B. What development reads | C153, C142, C149 | Published tests of cheap measures against downstream benchmarks; the project's own measurements and S177 tested; the development measure, its text and its validation; the contents and use of the unread set | U3, CH3 | Returned by both and compared (`docs/research/batch-11-comparison.md`) |
 | 11 | C. Sources known and not yet read | C153 | Pipette's result rows; the WO publication; ARB-LLM's supplement; the Nemotron Bolt appendix; Quamba2's code; llama.cpp and CEWT leftovers; LFM tokenizer files and headers; the LFM2-1.2B quantized listing; Liquid AI's documentation; Precision Numerics' announced models | U4, U6 | Returned by both and compared (`docs/research/batch-11-comparison.md`) |
+| 12 | A. What is new since mid-November 2026 | C157 | Everything published from 15 November 2026 on 1-bit, ternary and sub-2-bit language models, small-model quantization-aware training and distillation, low-bit releases, runtime support and quantized-model evaluation; earlier work missing from the source list; new versions of cited papers | U2, U4, U6, P3 | Issued to both reviewers |
+| 12 | B. Shortcuts | C157, C134 | Published thinking-off scores of 1-bit and ternary Qwen3-1.7B builds on the ten benchmarks; released 1-bit training code, data and teacher outputs, section 6 rechecked; distillation datasets from small Qwen and LFM models; multi-benchmark evaluation tools; unread tests of cheap measures against benchmarks | U3, U4, P3 | Issued to both reviewers |
+| 12 | C. The reading backlog | C157 | The figures not yet seen (S7, S9, S14, S15, S17, S22, S23, S24, S33, S34, S36, S44, S47, S52, S55, S61, S71, S74, S75, S135, S136, S137, S155, S169); ARB-LLM's supplement figures; llama.cpp's quantizer and converters; Quamba2's code; the LFM2 and LFM3 reports' figures; S191 and S51 in full; the Comprehensive Evaluation study; the Nemotron Bolt appendix; LFM3's tokenizer and the model file headers | U3, U6, P3 | Issued to both reviewers |
 
 Not in a batch: C111 waits on the result of S4; the model file headers are a run (C9).
 
