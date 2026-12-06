@@ -449,7 +449,7 @@ Answer:
 - DF-SSM: the shipped signs were not what was trained.
 - Ternary Mamba: one baseline figure in its correction section (22.04) does not match its main result (20.31 and 21.67), one run in its collapse table reports a perplexity below the teacher's with no explanation, and confidence intervals for the same run differ between tables.
 - BD-Net: several figures in its text do not match its tables, its first variant is below the baseline on three of five datasets, and "1.58-bit" there is a label for two summed binary filters.
-- Nemotron Bolt: its text and its table disagree on which layers use the 4-bit floating-point format, and no sensitivity measurement supports its allocation.
+- Nemotron Bolt: its introduction gives the 4-bit floating-point format to every layer outside the experts, while its table 2 and section 5.1 give it to the recurrent projections only and keep the attention and latent projections at 8 bits; no sensitivity measurement supports its allocation.
 - The precision law: nothing below 3 bits, loss only, models up to 220M in the main fits.
 - The token-count law: no control for the learning-rate schedule, which a later paper shows drives the effect.
 - CEWT: all results are training from scratch with activations quantized too; the authors say short runs gain little.
