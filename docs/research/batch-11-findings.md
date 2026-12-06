@@ -214,7 +214,7 @@ S1 and S2 each have one figure, the six-benchmark average against stored size. S
 - Reusable holdout: https://arxiv.org/abs/1506.02629 ; The Ladder: https://arxiv.org/abs/1502.04585
 - ARB-LLM supplement: https://proceedings.iclr.cc/paper_files/paper/2025/file/ea5ffdf7da91256ecd2770f9fd2dade9-Supplemental-Conference.pdf
 - Pipette: `Liquid4All/pipette-scores`, `packages/pipette-calibration/docs/gguf-quants.md` and `representative-selection.md`.
-- CEWT: `1733116199/cewt`, `models/quantization/base_linear.py`, `optimizer/project.py`.
+- CEWT: `1733116199/cewt`, `src/models/quantization/base_linear.py` (1,661 lines at blob 4244eaf), `src/optimizer/project.py`.
 - llama.cpp: `ggml-org/llama.cpp`, `src/llama-quant.cpp`.
 - S75 history and current abstract: https://arxiv.org/abs/2608.06564 ; overview: https://www.alphaxiv.org/abs/2608.06564
 - WO 2026/161822 A1: https://patents.google.com/patent/WO2026161822A1/en
