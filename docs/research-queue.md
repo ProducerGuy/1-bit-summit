@@ -62,9 +62,9 @@ Each batch has three parts and is worked by both reviewers independently. Each p
 | 11 | A. Figures in the sources the plan rests on | C153 | Every figure carrying a measured result in the sources the plan cites most, read off its axes; every plan statement that rests on a figure or on a description of one, checked | U2, U4, P3 | Returned by both and compared (`docs/research/batch-11-comparison.md`) |
 | 11 | B. What development reads | C153, C142, C149 | Published tests of cheap measures against downstream benchmarks; the project's own measurements and S177 tested; the development measure, its text and its validation; the contents and use of the unread set | U3, CH3 | Returned by both and compared (`docs/research/batch-11-comparison.md`) |
 | 11 | C. Sources known and not yet read | C153 | Pipette's result rows; the WO publication; ARB-LLM's supplement; the Nemotron Bolt appendix; Quamba2's code; llama.cpp and CEWT leftovers; LFM tokenizer files and headers; the LFM2-1.2B quantized listing; Liquid AI's documentation; Precision Numerics' announced models | U4, U6 | Returned by both and compared (`docs/research/batch-11-comparison.md`) |
-| 12 | A. What is new since mid-November 2026 | C157 | Everything published from 15 November 2026 on 1-bit, ternary and sub-2-bit language models, small-model quantization-aware training and distillation, low-bit releases, runtime support and quantized-model evaluation; earlier work missing from the source list; new versions of cited papers | U2, U4, U6, P3 | Issued to both reviewers |
-| 12 | B. Shortcuts | C157, C134 | Published thinking-off scores of 1-bit and ternary Qwen3-1.7B builds on the ten benchmarks; released 1-bit training code, data and teacher outputs, section 6 rechecked; distillation datasets from small Qwen and LFM models; multi-benchmark evaluation tools; unread tests of cheap measures against benchmarks | U3, U4, P3 | Issued to both reviewers |
-| 12 | C. The reading backlog | C157 | The figures not yet seen (S7, S9, S14, S15, S17, S22, S23, S24, S33, S34, S36, S44, S47, S52, S55, S61, S71, S74, S75, S135, S136, S137, S155, S169); ARB-LLM's supplement figures; llama.cpp's quantizer and converters; Quamba2's code; the LFM2 and LFM3 reports' figures; S191 and S51 in full; the Comprehensive Evaluation study; the Nemotron Bolt appendix; LFM3's tokenizer and the model file headers | U3, U6, P3 | Issued to both reviewers |
+| 12 | A. What is new since mid-November 2026 | C157 | Everything published from 15 November 2026 on 1-bit, ternary and sub-2-bit language models, small-model quantization-aware training and distillation, low-bit releases, runtime support and quantized-model evaluation; earlier work missing from the source list; new versions of cited papers | U2, U4, U6, P3 | Done by both reviewers and compared: `research/batch-12-findings.md`, `research/batch-12-second-reviewer.md`, `research/batch-12-comparison.md` |
+| 12 | B. Shortcuts | C157, C134 | Published thinking-off scores of 1-bit and ternary Qwen3-1.7B builds on the ten benchmarks; released 1-bit training code, data and teacher outputs, section 6 rechecked; distillation datasets from small Qwen and LFM models; multi-benchmark evaluation tools; unread tests of cheap measures against benchmarks | U3, U4, P3 | Done by both reviewers and compared: `research/batch-12-findings.md`, `research/batch-12-second-reviewer.md`, `research/batch-12-comparison.md` |
+| 12 | C. The reading backlog | C157 | The figures not yet seen (S7, S9, S14, S15, S17, S22, S23, S24, S33, S34, S36, S44, S47, S52, S55, S61, S71, S74, S75, S135, S136, S137, S155, S169); ARB-LLM's supplement figures; llama.cpp's quantizer and converters; Quamba2's code; the LFM2 and LFM3 reports' figures; S191 and S51 in full; the Comprehensive Evaluation study; the Nemotron Bolt appendix; LFM3's tokenizer and the model file headers | U3, U6, P3 | Done by both reviewers and compared: `research/batch-12-findings.md`, `research/batch-12-second-reviewer.md`, `research/batch-12-comparison.md` |
 
 Not in a batch: C111 waits on the result of S4; the model file headers are a run (C9).
 
@@ -98,14 +98,15 @@ Code announced and not released. Each is checked again when its part comes up.
 | On-policy distillation's code | Idea I14 |
 | ΣΔ-Sampler's code | Idea I13 |
 | BitDistill's and BinaryLLM's training code | M3 |
+| QDA's library, evaluator and harness (S206) | U3, row C154 |
 
 ## 7. Every open checklist row, accounted for
 
-`PLAN.md` has 56 rows marked open, and two more with an open remainder.
+`PLAN.md` has 62 rows marked open, and two more with an open remainder.
 
 | Kind | Rows | Where they are tracked |
 |---|---|---|
-| Reading and paper work, 9 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144 | Sections 3, 4 and 5 of this document |
+| Reading and paper work, 15 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144, C149, C150, C154, C155, C156, C158 | Sections 3, 4 and 5 of this document; C155, C156 and C158 are carried into the next batch |
 | Scripts and runs, 33 rows | C9, C10, C28, C29, C32, C33, C42, C49, C50, C55, C58, C59, C60, C63, C64, C65, C67, C69, C75, C76, C79, C81, C89, C90, C92, C93, C95, C96, C97, C98, C99, C110, C124 | `trials.md` for those with a trial (C76, C90 and C92 are S2; C67 and C50 are S3 in part; C110 is S4); the plan for the rest |
 | Registers, kept current | C106, C107, C113 | `ideas.md`; `trials.md` and `specs/`; this document |
 | Written, with decisions open | C104 | `ruler-spec.md`, section 11: decisions settled between the two reviewers on 26 November 2026 |

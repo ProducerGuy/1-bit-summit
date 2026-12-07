@@ -67,7 +67,7 @@ Five points of retention is 29 points summed over the ten benchmarks. Probabilit
 ### 3B. Its gaps
 
 - Whether the released model was already trained end to end (section 2A).
-- No scale-only result exists at 1 bit on a released model. All of the evidence is ternary or on a small proxy.
+- No scale-only result exists at 1 bit on a released model. All of the evidence is ternary or on a small proxy. The nearest is RoleQ on ternary Qwen3-1.7B (batch 12): scales and norm gains alone, distilled from rounded codes for 400 steps of 8 sequences of 512 tokens, took WikiText-2 perplexity from 119.8 to 23.7 with a random Hadamard and from 73.7 to 20.3 with its full rotation recipe (fp16 9.39). Perplexity only, in a rotated basis.
 - Benchmark retention after scale-only distillation has not been published by anyone. OpenBonsai's 9B run from released weights measured text loss only.
 - Scale changes can raise one ability and lower another. The step rule requires recording what newly broke.
 - Loading is not a gap: PrismML publishes the weights unpacked, and each group's sign pattern and scale can be read back exactly.
