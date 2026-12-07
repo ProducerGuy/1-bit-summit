@@ -1,0 +1,21 @@
+Qwen n 28 rho overall -0.72055 silent 17 -0.01722 lossy -0.80823
+silent score range 0.707 0.731 KLD range 0.0082 0.0582
+lossy score range 0.654 0.721
+lowest KL score 0.724 max 0.731 gap pp 0.7
+Devstral n 41 rho overall -0.8612 silent 16 -0.21191 lossy -0.94476
+silent score range 0.69 0.711 KLD range 0.0008 0.0266
+lossy score range 0.089 0.698
+lowest KL score 0.696 max 0.711 gap pp 1.5
+S34 STE delta -0.0077 ppl ratio 0.99233
+S34 1e-5 delta -0.1151 ppl ratio 0.89128
+S34 1e-4 delta -0.1709 ppl ratio 0.84291
+S34 1e-3 delta -0.1038 ppl ratio 0.90141
+S34 1e-1 delta 3.9155 ppl ratio 50.17415
+S34 final ratio 0.8690974670453947 difference-in-differences -0.16320000000000023
+threshold tie quota 1 actual 4
+feedback identity -1.5 -1.5 naive endpoint diff 1
+LFM3 lengths [-9.756097560975597, 29.72972972972972, 3.1250000000000075]
+FPT kurtosis reduction 76.11940298507463
+Bolt E4B Q4 means 63.58333 61.00571 62.05095 62.87952
+Bolt Q4 imatrix vs vanilla avg delta 2.577619047619052 wins 18
+S51 union flip counts average 0.295
