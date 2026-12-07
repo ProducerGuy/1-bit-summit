@@ -96,7 +96,6 @@ Code announced and not released. Each is checked again when its part comes up.
 | The PRISM article's code, probes and per-item results. The address the article gives returns not found | S4's probe of recall, copying and composition |
 | CAT-Q's training code | M3 |
 | On-policy distillation's code | Idea I14 |
-| ΣΔ-Sampler's code | Idea I13 |
 | BitDistill's and BinaryLLM's training code | M3 |
 | QDA's library, evaluator and harness (S206) | U3, row C154 |
 
