@@ -65,9 +65,9 @@ Each batch has three parts and is worked by both reviewers independently. Each p
 | 12 | A. What is new since mid-November 2026 | C157 | Everything published from 15 November 2026 on 1-bit, ternary and sub-2-bit language models, small-model quantization-aware training and distillation, low-bit releases, runtime support and quantized-model evaluation; earlier work missing from the source list; new versions of cited papers | U2, U4, U6, P3 | Done by both reviewers and compared: `research/batch-12-findings.md`, `research/batch-12-second-reviewer.md`, `research/batch-12-comparison.md` |
 | 12 | B. Shortcuts | C157, C134 | Published thinking-off scores of 1-bit and ternary Qwen3-1.7B builds on the ten benchmarks; released 1-bit training code, data and teacher outputs, section 6 rechecked; distillation datasets from small Qwen and LFM models; multi-benchmark evaluation tools; unread tests of cheap measures against benchmarks | U3, U4, P3 | Done by both reviewers and compared: `research/batch-12-findings.md`, `research/batch-12-second-reviewer.md`, `research/batch-12-comparison.md` |
 | 12 | C. The reading backlog | C157 | The figures not yet seen (S7, S9, S14, S15, S17, S22, S23, S24, S33, S34, S36, S44, S47, S52, S55, S61, S71, S74, S75, S135, S136, S137, S155, S169); ARB-LLM's supplement figures; llama.cpp's quantizer and converters; Quamba2's code; the LFM2 and LFM3 reports' figures; S191 and S51 in full; the Comprehensive Evaluation study; the Nemotron Bolt appendix; LFM3's tokenizer and the model file headers | U3, U6, P3 | Done by both reviewers and compared: `research/batch-12-findings.md`, `research/batch-12-second-reviewer.md`, `research/batch-12-comparison.md` |
-| 13 | A. Code | C159, C37, C112 | SD-SA's language-model code whole; Quamba2's code with its pinned submodules; llama.cpp's quantizer, converters and Q1_0 code, and PrismML's fork; every item of section 6 checked for release | M3 settings, idea I13, S2, the format and graph contract (C139) | U3, U6, P3 | Issued to both reviewers |
-| 13 | B. Files and part-read sources | C159, C9, C140, C155, C156, C158 | Safetensors headers of the three models; LFM3's tokenizer.json; the rollout dataset checked against the ten benchmarks' items with its licence chain; Pipette's LFM2.5-1.2B rows; the LFM2 and LFM3 reports, FPTQuant, ARB-LLM's supplement, S191, the Bolt E4B companion, S34's proofs, and the figures not yet seen | S1, S2, the ruler's fixtures, the training-text rule | U2, U6, P3 | Issued to both reviewers |
-| 13 | C. A cheap measure for choosing recipes | C159, C154 | Every further test of whether a cheap measure ranks heavily compressed models as generative benchmarks do; new work from 1 December 2026 | U3, the development measure | U3, P3 | Issued to both reviewers |
+| 13 | A. Code | C159, C37, C112 | SD-SA's language-model code whole; Quamba2's code with its pinned submodules; llama.cpp's quantizer, converters and Q1_0 code, and PrismML's fork; every item of section 6 checked for release | M3 settings, idea I13, S2, the format and graph contract (C139) | U3, U6, P3 | Returned 8 December 2026 (`docs/research/batch-13-comparison.md`) |
+| 13 | B. Files and part-read sources | C159, C9, C140, C155, C156, C158 | Safetensors headers of the three models; LFM3's tokenizer.json; the rollout dataset checked against the ten benchmarks' items with its licence chain; Pipette's LFM2.5-1.2B rows; the LFM2 and LFM3 reports, FPTQuant, ARB-LLM's supplement, S191, the Bolt E4B companion, S34's proofs, and the figures not yet seen | S1, S2, the ruler's fixtures, the training-text rule | U2, U6, P3 | Returned 8 December 2026 (`docs/research/batch-13-comparison.md`) |
+| 13 | C. A cheap measure for choosing recipes | C159, C154 | Every further test of whether a cheap measure ranks heavily compressed models as generative benchmarks do; new work from 1 December 2026 | U3, the development measure | U3, P3 | Returned 8 December 2026 (`docs/research/batch-13-comparison.md`) |
 
 Not in a batch: C111 waits on the result of S4; the model file headers are a run (C9).
 
@@ -91,24 +91,22 @@ These do not change which trial runs first. They stay open until their goal is t
 
 ## 6. Watched, not readable yet
 
-Code announced and not released. Each is checked again when its part comes up.
+Code announced and not released. Each is checked again when its part comes up. All rechecked 8 December 2026; QAOPD and QDA were found released and left this list.
 
 | What | Would help |
 |---|---|
 | ThinkBit's training code | M2, M3 |
 | The PRISM article's code, probes and per-item results. The address the article gives returns not found | S4's probe of recall, copying and composition |
 | CAT-Q's training code | M3 |
-| On-policy distillation's code | Idea I14 |
 | BitDistill's and BinaryLLM's training code | M3 |
-| QDA's library, evaluator and harness (S206) | U3, row C154 |
 
 ## 7. Every open checklist row, accounted for
 
-`PLAN.md` has 63 rows marked open, and two more with an open remainder.
+`PLAN.md` has 62 rows marked open, and two more with an open remainder.
 
 | Kind | Rows | Where they are tracked |
 |---|---|---|
-| Reading and paper work, 16 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144, C149, C150, C154, C155, C156, C158, C159 | Sections 3, 4 and 5 of this document; C155, C156 and C158 are worked in batch 13 (C159) |
+| Reading and paper work, 15 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144, C149, C150, C154, C155, C156, C158 | Sections 3, 4 and 5 of this document; C155, C156 and C158 were worked in batch 13 and stay open for the model host's files and Pipette's rows |
 | Scripts and runs, 33 rows | C9, C10, C28, C29, C32, C33, C42, C49, C50, C55, C58, C59, C60, C63, C64, C65, C67, C69, C75, C76, C79, C81, C89, C90, C92, C93, C95, C96, C97, C98, C99, C110, C124 | `trials.md` for those with a trial (C76, C90 and C92 are S2; C67 and C50 are S3 in part; C110 is S4); the plan for the rest |
 | Registers, kept current | C106, C107, C113 | `ideas.md`; `trials.md` and `specs/`; this document |
 | Written, with decisions open | C104 | `ruler-spec.md`, section 11: decisions settled between the two reviewers on 26 November 2026 |

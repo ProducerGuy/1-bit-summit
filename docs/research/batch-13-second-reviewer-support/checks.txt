@@ -1,0 +1,10 @@
+Q1_0 fixture 003c55555555555555555555555555555555 bytes 18
+g128 bpw 1.125 g64 bpw 1.25
+rollout cap fraction 0.142890625 minimum cap-token share 0.34009071405159874
+SD-SA from scratch tokens 1064960000 CPT example 6553600
+ranking counterexample 0.49 0.00020004001066985765
+ranking counterexample 0.7 0.08717669357238886
+Devstral all n 41 concordant 690 discordant 110 ties 20 agreement 0.8625 regret 0.015
+Devstral silent n 16 concordant 59 discordant 50 ties 11 agreement 0.5412844036697247 regret 0.015
+Qwen all n 28 concordant 290 discordant 81 ties 7 agreement 0.7816711590296496 regret 0.007
+Qwen silent n 17 concordant 68 discordant 63 ties 5 agreement 0.5190839694656488 regret 0.007
