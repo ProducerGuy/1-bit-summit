@@ -1,0 +1,26 @@
+Qwen3-1.7B
+  per layer: attn 12582912 mlp 37748736 norms 4352
+  total, head counted twice: 2031739904 match 2,031,739,904: True
+  total, one matrix: 1720574976
+LFM2-1.2B
+  ff after auto-adjust: 8192 head dim: 64
+  total: 1170340608 match 1,170,340,608: True
+Units, Qwen3-1.7B
+  MLP neurons: 172032
+  attention heads (query): 448  key/value heads: 224
+  residual dimensions per position: 2048
+  weight matrices: 196  parameters in blocks: 1409408000
+Units, LFM2-1.2B
+  MLP neurons: 131072
+  conv channels: 20480  conv taps (channel x tap): 61440
+  attention heads: 192
+Llama Scope 2 (FP32, 28 layers, 3 k values per width)
+  transcoder 8x width 16384: 22.6 GB computed, 22.6 GB shown
+  transcoder 32x width 65536: 90.2 GB computed, 90.2 GB shown
+  transcoder total: 112.8 GB computed, 113 GB shown
+  lorsa total with n_qk = 16 x expansion: 225.5 GB computed, 227 GB shown
+  lorsa total with n_qk = 16: 118.4 GB computed, 227 GB shown
+  one 8x complete replacement (28 transcoders + 28 Lorsas): 5638176768 parameters = 4.00x the model's block parameters
+LFM2 short convolution
+  exact trilinear terms across the 10 conv layers: 61440
+  window per layer (tokens): 3  receptive field of 10 stacked conv layers alone: 21 tokens
