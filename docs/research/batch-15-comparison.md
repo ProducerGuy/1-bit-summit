@@ -101,7 +101,7 @@ The two definitions of a complete map differ (section 2), so the last row is not
    - a residual measured against the numerical floor, on a stated input set;
    - the explanation's size stated;
    - every label tested by intervention.
-   It also records the second reviewer's ladder, M0 to M5. The owner's six levels stay as the scope; the definition sets the finish line. Proposed, for the owner's word.
+   It also records the second reviewer's ladder, M0 to M5. Owner's ruling, 8 December 2026: the map is finished only when all six levels are complete with no gap and no open question; the four checks are how each level proves it, and the ladder M0 to M5 marks waypoints, all of which are required.
 2. **New row C163: the first measurement.** A read-only grid on the exact parent:
    - published dictionaries loaded at their stated hooks and gain convention;
    - the three remainders per site and jointly;
