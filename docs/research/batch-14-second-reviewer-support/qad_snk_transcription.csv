@@ -1,0 +1,21 @@
+study,candidate,score_fraction_or_relative_change,proxy,value
+QAD,PTQ,0.3246,teacher_KL,0.87
+QAD,PTQ,0.3246,own_KL,0.87
+QAD,PTQ,0.3246,weight_error_relative_change_pct,0
+QAD,SFT then PTQ,0.252,teacher_KL,1.276
+QAD,SFT then PTQ,0.252,own_KL,0.721
+QAD,SFT then PTQ,0.252,weight_error_relative_change_pct,-0.01
+QAD,CE-QAT,0.28300000000000003,teacher_KL,1.05
+QAD,CE-QAT,0.28300000000000003,own_KL,0.619
+QAD,CE-QAT,0.28300000000000003,weight_error_relative_change_pct,3.31
+QAD,QAD,0.361,teacher_KL,0.506
+QAD,QAD,0.361,own_KL,0.621
+QAD,QAD,0.361,weight_error_relative_change_pct,4.25
+SNK,Qwen2.5-7B,-0.036000000000000004,relative_PPL_increase_pct,44.7
+SNK,Granite-H-7B,0.013000000000000001,relative_PPL_increase_pct,18.0
+SNK,Granite-H-1B,-0.436,relative_PPL_increase_pct,47.6
+SNK,Llama3.2-1B Unsloth,-0.436,relative_PPL_increase_pct,93.7
+SNK,Llama3.2-1B Ollama,-0.611,relative_PPL_increase_pct,158.0
+SNK,LFM2.5-1.2B,-0.49,relative_PPL_increase_pct,137.9
+SNK,Qwen2.5-1.5B,-0.6659999999999999,relative_PPL_increase_pct,145.3
+SNK,Qwen2.5-.5B,-0.203,relative_PPL_increase_pct,25.9

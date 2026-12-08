@@ -1,0 +1,4 @@
+2 n 32 proxy ties 3 agreement 0.609375 CI [0.40322581 0.78949491] mean_decision_regret_pp 0.3121875
+4 n 54 proxy ties 5 agreement 0.6388888888888888 CI [0.5181737  0.74576271] mean_decision_regret_pp 0.6198148148148148
+100 n 94 proxy ties 6 agreement 0.7553191489361702 CI [0.68617021 0.82446809] mean_decision_regret_pp 0.6419148936170214
+B8 reserved selection regret mean 1.0804166666666666 max 3.33 zero 12 n 24

@@ -1,0 +1,41 @@
+Qwen silent n 17 composite mean 72.12 sd 0.565 range 70.70-73.10
+  |dcomp| in [0.0,0.5): pairs 50 agree 0.58
+  |dcomp| in [0.5,1.0): pairs 48 agree 0.38
+  |dcomp| in [1.0,2.0): pairs 30 agree 0.63
+  |dcomp| in [2.0,99.0): pairs 3 agree 0.67
+Devstral silent n 16 composite mean 69.61 sd 0.455 range 69.00-71.10
+  |dcomp| in [0.0,0.5): pairs 69 agree 0.45
+  |dcomp| in [0.5,1.0): pairs 25 agree 0.68
+  |dcomp| in [1.0,2.0): pairs 14 agree 0.71
+  |dcomp| in [2.0,99.0): pairs 1 agree 1.00
+Qwen per-file noise 0.2, true sd 0.53: perfect measure agrees 0.88
+Qwen per-file noise 0.3, true sd 0.48: perfect measure agrees 0.82
+Qwen per-file noise 0.4, true sd 0.40: perfect measure agrees 0.75
+Devstral per-file noise 0.2, true sd 0.41: perfect measure agrees 0.85
+Devstral per-file noise 0.3, true sd 0.34: perfect measure agrees 0.77
+Devstral per-file noise 0.4, true sd 0.22: perfect measure agrees 0.66
+Qwen outside silent zone n 11 composite 65.4-72.1
+  |dcomp| [0,1): pairs 15 agree 0.60
+  |dcomp| [1,2): pairs 14 agree 0.86
+  |dcomp| [2,5): pairs 17 agree 1.00
+  |dcomp| [5,999): pairs 7 agree 1.00
+Devstral outside silent zone n 25 composite 8.9-69.8
+  |dcomp| [0,1): pairs 43 agree 0.56
+  |dcomp| [1,2): pairs 26 agree 0.85
+  |dcomp| [2,5): pairs 65 agree 0.98
+  |dcomp| [5,999): pairs 162 agree 1.00
+Ternary-Bonsai-2-27B sd 0.26
+Ternary-Bonsai-2-2B sd 0.21
+Ternary-Bonsai-2-4B sd 0.46
+Ternary-Bonsai-2-9B sd 0.53
+Ternary-Bonsai-2.5-27B sd 0.31
+pooled sd 0.37
+f 0.05  d 0.01  items needed 2000
+f 0.05  d 0.02  items needed 500
+f 0.05  d 0.05  items needed 80
+f 0.10  d 0.01  items needed 4000
+f 0.10  d 0.02  items needed 1000
+f 0.10  d 0.05  items needed 160
+f 0.20  d 0.01  items needed 8000
+f 0.20  d 0.02  items needed 2000
+f 0.20  d 0.05  items needed 320
