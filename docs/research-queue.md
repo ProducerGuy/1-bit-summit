@@ -44,7 +44,7 @@ Ten parts, three batches. Batches 3, 4 and 5 are done, except part O of batch 5 
 | 5 | H. The outside forensics project in full | C100, C56 | Whitepaper, forensic archive, failure register, experiments, the three gate reports, the paper draft, the scripts behind its Qwen3-1.7B ladder, its newer discussion thread; token count, batch size and step count of each 1.7B run | M3: the learning-rate schedule, where it conflicts with "Linger and Lose" (C111). M4. S2 | Done. `research/batch-5-findings.md`, `research/batch-5-comparison.md` |
 | 5 | I. Facts the runs stand on | C3, C4, C6, C8 | The Qwen3-1.7B model card; PrismML's MLX fork and 1-bit kernels; which upstream MLX and mlx-lm versions load the 1-bit files; the evaluation harness on Apple Silicon | M1: the ruler's harness and settings. S2 and S4: reading and loading the released files | Done. `research/batch-5-findings.md`, `research/batch-5-comparison.md` |
 
-## 3A. Batches 8 to 14, in the order agreed on 25 and 27 November and 6 and 8 December 2026
+## 3A. Batches 8 to 15, in the order agreed on 25 and 27 November and 6 and 8 December 2026
 
 Each batch has three parts and is worked by both reviewers independently. Each part names the open problem, challenge or unknown it serves (`PLAN.md`, section 1A).
 
@@ -71,6 +71,9 @@ Each batch has three parts and is worked by both reviewers independently. Each p
 | 14 | A. The files the tests stand on | C160, C9, C140, C156, C158 | Qwen3-1.7B's stored head compared byte for byte with its embedding; the safetensors headers of Qwen3-1.7B, LFM2-1.2B and LFM3-1.7B; LFM3's tokenizer.json and the pre-tokenizer llama.cpp assigns it; the rollout dataset's prompts checked against the ten benchmarks with its licence chain; Pipette's LFM2.5-1.2B rows | S1, S2, the ruler's parent, the training-text rule; U6, P3 | Issued to both reviewers |
 | 14 | B. Choosing between close candidates | C160, C154 | Every public data set with per-file cheap-measure values beside generative scores; each measure compared on close pairs only, with agreement, regret and intervals; what any cheap measure can guarantee; the reserved question set's size | U3, the development measure | Issued to both reviewers |
 | 14 | C. Part-read sources, code and new work | C160, C155, C37, I13, I14 | The LFM3 and LFM2 reports' figures, FPTQuant, ARB-LLM's supplement, S191's appendix and code, the Bolt E4B companion, S34's proofs and code; Quamba2, QAOPD and QDA code whole; section 6 rechecked; new work since 1 December 2026 | U3, U6, P3; M3 settings | Issued to both reviewers |
+| 15 | A. What a complete map takes | C162, C161 | Every method that decomposes a model's computation into interpretable parts, with code; coverage, unexplained remainder and how it is measured; tools existing for Qwen3-1.7B; whether a zero remainder is reachable; a design for the complete map | The full map; U2, U3, P3 | Issued to both reviewers |
+| 15 | B. Map-guided conversion | C162, C161, C154 | Studies tracking features and circuits through quantization, pruning, distillation and fine-tuning; methods that use interpretability to guide compression; comparing maps across a model and its 1-bit version | The full map, M3 settings; U2, U3, P3 | Issued to both reviewers |
+| 15 | C. Mapping the LFM hybrids, and new work | C162, C161 | Interpretability of convolutional, state-space and hybrid models; whether a map transfers across architectures; new work since 8 December 2026 | The full map on LFM2 and LFM3; U6, P3 | Issued to both reviewers |
 
 Not in a batch: C111 waits on the result of S4; the model file headers are a run (C9).
 
@@ -105,11 +108,11 @@ Code announced and not released. Each is checked again when its part comes up. A
 
 ## 7. Every open checklist row, accounted for
 
-`PLAN.md` has 63 rows marked open, and two more with an open remainder.
+`PLAN.md` has 65 rows marked open, and two more with an open remainder.
 
 | Kind | Rows | Where they are tracked |
 |---|---|---|
-| Reading and paper work, 16 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144, C149, C150, C154, C155, C156, C158, C160 | Sections 3, 4 and 5 of this document; C155, C156 and C158 are worked again in batch 14 (C160) |
+| Reading and paper work, 18 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144, C149, C150, C154, C155, C156, C158, C160, C161, C162 | Sections 3, 4 and 5 of this document; C155, C156 and C158 are worked again in batch 14 (C160); the full map (C161) is researched in batch 15 (C162) |
 | Scripts and runs, 33 rows | C9, C10, C28, C29, C32, C33, C42, C49, C50, C55, C58, C59, C60, C63, C64, C65, C67, C69, C75, C76, C79, C81, C89, C90, C92, C93, C95, C96, C97, C98, C99, C110, C124 | `trials.md` for those with a trial (C76, C90 and C92 are S2; C67 and C50 are S3 in part; C110 is S4); the plan for the rest |
 | Registers, kept current | C106, C107, C113 | `ideas.md`; `trials.md` and `specs/`; this document |
 | Written, with decisions open | C104 | `ruler-spec.md`, section 11: decisions settled between the two reviewers on 26 November 2026 |
