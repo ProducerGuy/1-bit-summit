@@ -1,0 +1,34 @@
+S191_Qwen | mean_KL | pair_gap_le_2pp | 28 | 272 | 266 | 1 | 185.5 | 0.69737 | 0.18496 | 0.7 | 0.0009
+S191_Qwen | mean_KL | best_band_2pp | 28 | 153 | 149 | 1 | 80.5 | 0.54027 | 0.27718 | 0.7 | 0.3311
+S191_Qwen | mean_KL | pair_gap_le_4pp | 28 | 332 | 326 | 1 | 244.5 | 0.75 | 0.15828 | 0.7 | 0.0001
+S191_Qwen | mean_KL | best_band_4pp | 28 | 300 | 294 | 1 | 212.5 | 0.72279 | 0.17551 | 0.7 | 0.0007
+S191_Qwen | mean_KL | author_silent | 28 | 136 | 132 | 1 | 68.5 | 0.51894 | 0.325 | 0.7 | 0.4225
+S191_Qwen | mean_KL | gap_le_4pp_and_bpw_gap_le_.15 | 28 | 34 | 34 | 1 | 22.5 | 0.66176 | 0.20882 | 0.7 | 0.0722
+S191_Qwen | mean_KL | all_pairs | 28 | 378 | 372 | 1 | 290.5 | 0.78091 | 0.13871 | 0.7 | 0.0001
+S191_Devstral | mean_KL | pair_gap_le_2pp | 41 | 353 | 334 | 1 | 224.5 | 0.67216 | 0.13263 | 1.5 | 0.0027
+S191_Devstral | mean_KL | best_band_2pp | 41 | 210 | 193 | 1 | 112.5 | 0.5829 | 0.14145 | 1.5 | 0.1663
+S191_Devstral | mean_KL | pair_gap_le_4pp | 41 | 455 | 436 | 1 | 325.5 | 0.74656 | 0.10665 | 1.5 | 0.0001
+S191_Devstral | mean_KL | best_band_4pp | 41 | 351 | 332 | 1 | 228.5 | 0.68825 | 0.11958 | 1.5 | 0.0039
+S191_Devstral | mean_KL | author_silent | 41 | 120 | 110 | 1 | 59.5 | 0.54091 | 0.17636 | 1.5 | 0.3467
+S191_Devstral | mean_KL | gap_le_4pp_and_bpw_gap_le_.15 | 41 | 39 | 37 | 1 | 24.5 | 0.66216 | 0.21622 | 1.6 | 0.0457
+S191_Devstral | mean_KL | all_pairs | 41 | 820 | 801 | 1 | 690.5 | 0.86205 | 0.05805 | 1.5 | 0.0001
+QAD_350M | teacher_KL | pair_gap_le_2pp | 4 | 0 | 0 | 0 | 0.0 |  |  | nan | nan
+QAD_350M | teacher_KL | best_band_2pp | 4 | 0 | 0 | 0 | 0.0 |  |  | 0.0 | nan
+QAD_350M | teacher_KL | pair_gap_le_4pp | 4 | 2 | 2 | 0 | 2.0 | 1.0 | 0.0 | 0.0 | 0.25
+QAD_350M | teacher_KL | best_band_4pp | 4 | 1 | 1 | 0 | 1.0 | 1.0 | 0.0 | 0.0 | 0.5
+QAD_350M | teacher_KL | all_pairs | 4 | 6 | 6 | 0 | 6.0 | 1.0 | 0.0 | 0.0 | 0.04167
+QAD_350M | own_KL | pair_gap_le_2pp | 4 | 0 | 0 | 0 | 0.0 |  |  | nan | nan
+QAD_350M | own_KL | best_band_2pp | 4 | 0 | 0 | 0 | 0.0 |  |  | 0.0 | nan
+QAD_350M | own_KL | pair_gap_le_4pp | 4 | 2 | 2 | 0 | 2.0 | 1.0 | 0.0 | 7.8 | 0.25
+QAD_350M | own_KL | best_band_4pp | 4 | 1 | 1 | 0 | 1.0 | 1.0 | 0.0 | 0.0 | 0.5
+QAD_350M | own_KL | all_pairs | 4 | 6 | 6 | 0 | 3.0 | 0.5 | 3.20333 | 7.8 | 0.625
+QAD_350M | weight_error_change | pair_gap_le_2pp | 4 | 0 | 0 | 0 | 0.0 |  |  | nan | nan
+QAD_350M | weight_error_change | best_band_2pp | 4 | 0 | 0 | 0 | 0.0 |  |  | 0.0 | nan
+QAD_350M | weight_error_change | pair_gap_le_4pp | 4 | 2 | 2 | 0 | 0.0 | 0.0 | 3.37 | 10.9 | 1.0
+QAD_350M | weight_error_change | best_band_4pp | 4 | 1 | 1 | 0 | 0.0 | 0.0 | 3.64 | 3.64 | 1.0
+QAD_350M | weight_error_change | all_pairs | 4 | 6 | 6 | 0 | 1.0 | 0.16667 | 5.45 | 10.9 | 0.95833
+SNK_cross_parent | relative_PPL | pair_gap_le_2pp | 8 | 1 | 0 | 0 | 0.0 |  |  | nan | nan
+SNK_cross_parent | relative_PPL | best_band_2pp | 8 | 0 | 0 | 0 | 0.0 |  |  | 0.0 | nan
+SNK_cross_parent | relative_PPL | pair_gap_le_4pp | 8 | 1 | 0 | 0 | 0.0 |  |  | nan | nan
+SNK_cross_parent | relative_PPL | best_band_4pp | 8 | 0 | 0 | 0 | 0.0 |  |  | 0.0 | nan
+SNK_cross_parent | relative_PPL | all_pairs | 8 | 28 | 27 | 0 | 25.0 | 0.92593 | 0.82222 | 0.0 | 0.00139

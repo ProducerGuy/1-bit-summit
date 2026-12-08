@@ -1,0 +1,76 @@
+{
+  "status": "Published metadata only. No actual header or tensor bytes retrieved. All comparison results null.",
+  "models": [
+    {
+      "repo": "Qwen/Qwen3-1.7B",
+      "revision_listing": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "files": [
+        {
+          "filename": "model-00001-of-00002.safetensors",
+          "published_file_sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "header": null
+        },
+        {
+          "filename": "model-00002-of-00002.safetensors",
+          "published_file_sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+          "header": null
+        }
+      ]
+    },
+    {
+      "repo": "LiquidAI/LFM2-1.2B",
+      "revision_listing": "40f3da0d0164913923aee9462c23077868b816a3",
+      "files": [
+        {
+          "filename": "model.safetensors",
+          "published_file_sha256": "60fef6ef4481c533ce7427793bed50200b55b3c68d0d00c52bc56f207a9acecd",
+          "header": null
+        }
+      ]
+    },
+    {
+      "repo": "LiquidAI/LFM3-1.7B",
+      "revision_listing": "f382538cba9c99c6706a608e91c567c7b530b751",
+      "files": [
+        {
+          "filename": "model.safetensors",
+          "published_file_sha256": "135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330",
+          "header": null
+        },
+        {
+          "filename": "tokenizer.json",
+          "published_file_sha256": "7e226e34bface23ccf6e495d157bf77186c1c30a7659880e1a8994db528c3701",
+          "published_size_bytes": 17908635,
+          "actual_json": null
+        }
+      ]
+    }
+  ],
+  "qwen_tensor_comparison": {
+    "bit_identical": null,
+    "differing_elements": null,
+    "max_abs_difference": null,
+    "embed_raw_sha256": null,
+    "head_raw_sha256": null
+  },
+  "rollouts": {
+    "actual_rows_scanned": 0,
+    "published_rows": 76800,
+    "overlap_counts": {
+      "MATH-500": null,
+      "BFCL v3": null,
+      "MMLU-Redux": null,
+      "GSM8K": null,
+      "MBPP+": null,
+      "HumanEval+": null,
+      "GPQA Diamond": null,
+      "IFEval": null,
+      "MuSR": null,
+      "IFBench": null
+    }
+  },
+  "pipette": {
+    "actual_quality_rows_recovered": 0,
+    "quality_scores": null
+  }
+}
