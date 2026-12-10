@@ -1,0 +1,15 @@
+Closure test under normal, unbiased estimate, known SE, true excess zero:
+margin/SE=0: marginal=0.050000000, hypothetical 56 independent tests all pass=0.000000000
+margin/SE=1: marginal=0.259511023, hypothetical 56 independent tests all pass=0.000000000
+margin/SE=2: marginal=0.638760031, hypothetical 56 independent tests all pass=0.000000000
+margin/SE=3: marginal=0.912314537, hypothetical 56 independent tests all pass=0.005862695
+margin/SE=4: marginal=0.990742295, hypothetical 56 independent tests all pass=0.594017702
+Conservative union-bound target for 90% probability that all 56 pass, if true zero for every site:
+per-site power >= 0.998214286; margin/SE >= 4.558579945
+Illustrative only; actual correlated metrics, strata and role tests require design simulation.
+Widening: prevalence 0.001, detection lower bound 0.8, familywise alpha .05, one frozen look:
+1 predeclared strata: 3744 independent documents per stratum
+10 predeclared strata: 6621 independent documents per stratum
+20 predeclared strata: 7487 independent documents per stratum
+56 predeclared strata: 8773 independent documents per stratum
+All unordered sign pairs in a 128-group: 8128
