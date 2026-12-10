@@ -74,6 +74,7 @@ Each batch has three parts and is worked by both reviewers independently. Each p
 | 15 | A. What a complete map takes | C162, C161 | Every method that decomposes a model's computation into interpretable parts, with code; coverage, unexplained remainder and how it is measured; tools existing for Qwen3-1.7B; whether a zero remainder is reachable; a design for the complete map | The full map; U2, U3, P3 | Returned 8 December 2026 (`docs/research/batch-15-comparison.md`) |
 | 15 | B. Map-guided conversion | C162, C161, C154 | Studies tracking features and circuits through quantization, pruning, distillation and fine-tuning; methods that use interpretability to guide compression; comparing maps across a model and its 1-bit version | The full map, M3 settings; U2, U3, P3 | Returned 8 December 2026 (`docs/research/batch-15-comparison.md`) |
 | 15 | C. Mapping the LFM hybrids, and new work | C162, C161 | Interpretability of convolutional, state-space and hybrid models; whether a map transfers across architectures; new work since 8 December 2026 | The full map on LFM2 and LFM3; U6, P3 | Returned 8 December 2026 (`docs/research/batch-15-comparison.md`) |
+| Debate 1 | The two-track execution plans, assessed step by step | C165 | `docs/plans/shared-rules.md`, `docs/plans/conversion-track.md`, `docs/plans/map-track.md`, against the plan, the registers and the rulings | Every step of both tracks; the owner's decisions D1 to D5 | Issued to the second reviewer 10 December 2026 (`docs/research/plan-debate-1-prompt.md`) |
 
 Not in a batch: C111 waits on the result of S4; the model file headers are a run (C9).
 
@@ -108,11 +109,11 @@ Code announced and not released. Each is checked again when its part comes up. A
 
 ## 7. Every open checklist row, accounted for
 
-`PLAN.md` has 65 rows marked open, and two more with an open remainder.
+`PLAN.md` has 66 rows marked open, and two more with an open remainder.
 
 | Kind | Rows | Where they are tracked |
 |---|---|---|
-| Reading and paper work, 16 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144, C149, C150, C154, C155, C156, C158, C161 | Sections 3, 4 and 5 of this document; C155, C156 and C158 stay open for the model host's files and Pipette's rows; the full map (C161) was researched in batch 15 and its runs are C163 and C164 |
+| Reading and paper work, 17 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144, C149, C150, C154, C155, C156, C158, C161, C165 | Sections 3, 4 and 5 of this document; C155, C156 and C158 stay open for the model host's files and Pipette's rows; the full map (C161) was researched in batch 15 and its runs are C163 and C164; the execution plans (C165) are in debate between the reviewers |
 | Scripts and runs, 35 rows | C9, C10, C28, C29, C32, C33, C42, C49, C50, C55, C58, C59, C60, C63, C64, C65, C67, C69, C75, C76, C79, C81, C89, C90, C92, C93, C95, C96, C97, C98, C99, C110, C124, C163, C164 | `trials.md` for those with a trial (C76, C90 and C92 are S2; C67 and C50 are S3 in part; C110 is S4); the plan for the rest |
 | Registers, kept current | C106, C107, C113 | `ideas.md`; `trials.md` and `specs/`; this document |
 | Written, with decisions open | C104 | `ruler-spec.md`, section 11: decisions settled between the two reviewers on 26 November 2026 |
