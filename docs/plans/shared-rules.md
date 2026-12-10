@@ -179,3 +179,20 @@ Each decision below blocks something. Until it is made, the steps that depend on
 - **Blocks:** A1.1 and every conversion of Qwen, only if X0 finds the two matrices differ.
 - **Options:** convert to one tied matrix against a teacher that uses two, with the teacher's own logits as the target and the difference reported; or treat Qwen as outside the tied format.
 - **Recommendation:** the first, recorded in the preregistration. The second leaves the first model of the project unconvertible under the format's own rule.
+
+### D9. How T0's two historical checks count
+
+- **Blocks:** trophy T0 only. Development on V and D does not wait for it.
+- **Options:**
+  1. As written: T0 needs the teacher within 3 points of 58.24 and the released model's retention within 3.5 points of 70.2%. A miss caused by a documented harness difference leaves T0 open.
+  2. T0 needs the integrity checks (repeatability, stored form, scorer fixtures, every item scored). The two historical comparisons are reported with the protocol differences found.
+- **Evidence:** two published runs of the released model on one harness give 70.2% and 76.4% retention, so the band of 70.2 ± 3.5 can fail for harness reasons (`../ruler-spec.md`, section 3).
+- **Recommendation:** the first reviewer recommends option 2. The second reviewer recommends keeping T0 open until the owner amends it.
+
+### D10. A map site with no published dictionary
+
+- **Blocks:** trophy MAP-FIRST only.
+- **Options:**
+  1. As written: published dictionaries on every site; a site none covers leaves MAP-FIRST open.
+  2. A dictionary trained on the parent stands in for a missing one, with published coverage reported apart.
+- **Recommendation:** option 2. Both reviewers would train the stand-in; the second asks that the owner decide whether it counts.

@@ -1,0 +1,8 @@
+pass rate, true excess 0, bound <= 0: 0.05
+pass rate, true excess 0, margin 1 SE: 0.26
+pass rate, true excess 0, margin 2 SE: 0.639
+pass rate, true excess 0, margin 3 SE: 0.912
+pass rate, true excess 0, margin 4 SE: 0.991
+documents per stratum, p=0.001 q=0.8: 3744
+pairs inside one group of 128: 8128
+trophies: 87

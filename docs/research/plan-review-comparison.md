@@ -40,7 +40,7 @@ New owner decisions, each with options, evidence and a recommendation in shared 
 |---|---|---|
 | **The ruler's failure split chooses training text.** This breaks the plan's own data rule | `../plans/conversion-track.md` A1.3, "What the result changes" (BFCL subset table, mathematics split, out-of-budget share), against shared rules section 3 ("never... chooses a setting") and the same plan's section 7, item 1 | A1.3 now chooses nothing. Text mix, probes and the value of on-policy training come from S4, D and V_pilot. The split is descriptive and sealed |
 | The reserve's pilot is run on files scored on the ruler | A1.4, "Depends on" | Pilot on V_pilot and D with two fixed files |
-| A1.3 passes when an acceptance check "fails with its cause found". Two published runs of the released model already differ by 6.2 retention points (70.2% and 76.4%), so the reference band of 70.2 ± 3.5 can fail for harness reasons | A1.3 Passes when; `ruler-spec.md` sections 3 and 5 | Integrity checks must pass; the two historical comparisons are reported, never tuned toward. Golden scorer fixtures and a sealed code sandbox added. T0's definition follows |
+| A1.3 passes when an acceptance check "fails with its cause found". Two published runs of the released model already differ by 6.2 retention points (70.2% and 76.4%), so the reference band of 70.2 ± 3.5 can fail for harness reasons | A1.3 Passes when; `ruler-spec.md` sections 3 and 5 | Integrity checks must pass; the two historical comparisons are never tuned toward. Golden scorer fixtures and a sealed code sandbox added. How the historical checks count toward T0 is the owner's decision D9 |
 | Failed items sorted into causes ("the format cannot hold it") from outputs alone | A1.3 work 3 | Descriptive classes only |
 | A1.5's acceptance trains, in a phase that trains nothing | A1.5 Passes when | Loss and gradient checked against full targets; training equivalence moves to the first approved pilot |
 | The thinking-off check forbids every system message, though a tool template may need one | A1.1 work 4 | Pinned fixtures for every prompt type |
@@ -72,7 +72,7 @@ Three locks are added to the preregistration (A1.6): F0 before any counted score
 | The widening bound assumes perfect detection and one role | Section 3F | n ≥ ln(0.05/m) / ln(1 - pq): 998, 1,996 and 8,132 documents in his three cases, confirmed |
 | Size ignores encoder and decoder parameters; role equality is not transitive | Section 3D | Full description length; complete-link clustering with lineage; a label must say more than its index |
 | Long context is capped at 512 tokens | B2 work 4 | Its own length bins and cache fixtures |
-| MAP-FIRST passes a site that no dictionary covers | B4 Passes when | All 56 sites measured; an uncovered site gets a parent-trained dictionary |
+| MAP-FIRST passes a site that no dictionary covers | B4 Passes when | All 56 sites measured; an uncovered site gets a parent-trained dictionary, reported apart; whether it counts is the owner's decision D10 |
 | The native factor graph is the last fallback, though B3 already builds it | B5 work 2 | The native graph is the skeleton; semantic bases are overlays; the next basis follows the named failure |
 | One-to-one matching across seeds | B5 work 3 | Many-to-many beside it; unmatched parts stay unresolved |
 | Closing a site has no discovery method and no first target | B8 | A residual-driven loop per site, and a first-site campaign on one tractable and one hard site |
@@ -168,7 +168,7 @@ Judgments, not frequencies. Unconditional unless marked. The second reviewer's a
 
 Where they differ most:
 
-- **MAP-FIRST, 85 against 56.** His figure rests on doubt that public dictionaries fit every site. The plan now trains a dictionary on the parent wherever none fits, so the trophy no longer depends on public coverage.
+- **MAP-FIRST, 85 against 56.** His figure rests on doubt that public dictionaries fit every site. The plan trains a dictionary on the parent wherever none fits; if the owner accepts it under D10, the trophy no longer depends on public coverage.
 - **MAP-CLOSED, 6 against 1.** Both figures fell. The stronger tests now in section 3 (zero removal of unnamed parts, detection-adjusted widening, per-unit tolerances) are harder to pass than the ones they replace.
 - **T4, 50 against 58.** He is more optimistic on matching the released file from the parent. Neither figure rests on a run.
 
@@ -176,5 +176,5 @@ Project-level judgments, unchanged by this review: transfer within five points g
 
 ## 7. What is open
 
-1. **The owner's decisions D1 to D8** in `../plans/shared-rules.md`, section 8. Both reviewers recommend the same option on D6 and D7.
+1. **The owner's decisions D1 to D10** in `../plans/shared-rules.md`, section 8. Both reviewers recommend the same option on D6 and D7.
 2. **The second reviewer's own plan**, compared when it arrives.
