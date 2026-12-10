@@ -142,7 +142,7 @@ Judgments, not frequencies. Unconditional unless marked. The second reviewer's a
 |---|---|---|
 | T0 | 80 | 72 |
 | T1 (all three parts) | 40 | 38 |
-| T2 | 78 | 90 |
+| T2 | 90 | 90 |
 | T3 | 85 | 72 |
 | T4 | 50 | 58 |
 | F75 | 55 | 53 |

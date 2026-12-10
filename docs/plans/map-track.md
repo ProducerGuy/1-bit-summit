@@ -94,7 +94,7 @@ Unlabelled and failed parts count in e, not only reconstruction error.
 
 1. **Remove it twice.** Run the whole model with e replaced by zero, and again with e replaced by its mean over D's discovery split. Both are reported.
 2. **A constant is explained only when named.** A site may keep a constant offset c only if c is recorded as a structural term with its own evidence (the operation that produces it). An unnamed offset is residual, so the test is zero removal.
-3. **Pass.** On the same prefixes, documents and strata, compute the excess KL of the zero-removal run over the rounding control. The site passes when the one-sided 95% upper bound of the mean excess, and of its tail, is at most the margin fixed in the owner's decision D12, on a confirmation panel never used to choose the map, and the top token and named behaviours hold. Comparing a point estimate with the floor's upper bound is not enough: it ignores the candidate's own uncertainty (`../research/revised-plan-review-second-reviewer.md`, section 5B).
+3. **Pass.** On the same prefixes, documents and strata, compute the excess KL of the zero-removal run over the rounding control. The site passes when the one-sided 95% upper bound of the mean excess, and of its tail, is at most the absolute tolerance fixed in the owner's decision D12 for every required metric and stratum, free-running behaviour included, on a confirmation panel never used to choose the map, and the top token and named behaviours hold. Comparing a point estimate with the floor's upper bound is not enough: it ignores the candidate's own uncertainty (`../research/revised-plan-review-second-reviewer.md`, section 5B).
 4. **Whole model.** Every site's residual is removed at once. Single sites passing does not imply this: two backup paths can each be removable alone and not together.
 5. **What a pass means.** A residual that is large but leaves the output unchanged on D is reported with its energy as output-null on the stated domain, not as zero computation, and is never counted as explained unless its null role has independent evidence.
 6. **Every site reports one inventory** with disjoint states: validated semantic role, validated structural term, provisional, unexplained, output-null on the declared domain, and below detection coverage. A proven structural function (a normalization denominator, a cache update) explains its operation without a natural-language label; structural and semantic evidence are kept apart.
@@ -256,7 +256,7 @@ Steps run in the order given unless marked independent.
 - **Outputs:** the implementation under `scripts/map/graph/`, its parity tests, `results/map/M1/`, the hand-off X1.
 - **Passes when:** every operator and the final logits match within declared tolerances in every mode, and the floor is measured with its interval.
 - **What the result changes:** the floor is the "nothing left" line for every later check in both tracks.
-- **Depends on:** B1, B2.
+- **Depends on:** B1, B2, and the owner's machine (D1) for forward passes.
 
 ### Phase 2. First numbers
 
@@ -308,7 +308,7 @@ Steps run in the order given unless marked independent.
      - unresolved remainder (second, 1F).
 - **Outputs:** `results/map/M2/`, the unit records, the per-site residual ledger.
 - **Passes when:** the sum is exact at every site on every held-out split, every dictionary index is represented (dead and unseen ones included), and every role is marked provisional until B6 and B8. This is accounting, not explanation.
-- **Depends on:** B4.
+- **Depends on:** B3 and B2 for the native ledger, which earns M2 and runs in parallel with B4. The semantic overlay also takes B4's measurements. The native ledger and the overlay carry separate version IDs, so a new overlay never invalidates an unchanged native ledger.
 
 #### B6. Labels
 
@@ -360,7 +360,7 @@ Steps run in the order given unless marked independent.
   5. **Record the bounded certificate as a waypoint.** Record when the whole model first meets the second reviewer's bounded thresholds (5% residual per site, 95% joint recovery with no error terms, no more than 1 raw point of behaviour lost). It is never presented as the finish.
   6. **Hand on validated subsets.** Each frozen subset of roles that passes is handed to B12 as it passes. No other site or track waits for one open site.
 - **Outputs:** `results/map/closure/`, the open list per site.
-- **Depends on:** B6, B7.
+- **Depends on:** B6 and B7 finished; the owner's thresholds (D12) before any site is confirmed.
 
 #### B9. Closing the whole model
 
@@ -374,7 +374,7 @@ Steps run in the order given unless marked independent.
   - every role is named and has passed check 4;
   - the widening rule is met.
 - **The finish (MAP-CLOSED)** needs B9 and B10 on the parent: all six levels.
-- **Depends on:** B8 for all 56 sites.
+- **Depends on:** B8 for all 56 sites; D12.
 
 ### Phase 5. Behaviour, converted models and the LFM family
 
@@ -423,7 +423,7 @@ Steps run in the order given unless marked independent.
      - every figure against the seed baseline and the parent-against-parent null.
 - **Outputs:** `results/map/1bit/{hash}/`, handed to Track A as X3b.
 - **Passes when:** the null shows no damage within its interval, the positive controls are found, all three views ran, and every role of the parent's inventory has a state.
-- **Depends on:** B4 for the first version. Its full form needs an intervention-validated parent inventory (B8 on the sites concerned), with its version named in every denominator. Each role is scored on two axes, its mechanism and its function, mapped to the six states by a declared rule; unknown or underpowered is unresolved, never lost.
+- **Depends on:** B4 for the first version; D11 for what MAP-1BIT certifies. Its full form needs an intervention-validated parent inventory (B8 on the sites concerned), with its version named in every denominator. Each role is scored on two axes, its mechanism and its function, mapped to the six states by a declared rule; unknown or underpowered is unresolved, never lost.
 
 #### B12. Map weights for the map-guided race (hand-off X4)
 
