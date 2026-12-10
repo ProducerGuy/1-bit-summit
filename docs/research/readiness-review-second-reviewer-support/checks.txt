@@ -1,0 +1,43 @@
+nodes 72 edges 124
+dbbf03a9907acfeebf28055736028053e4822f384ce965bbd69ed2d11492bf90 shared-rules.md
+80df3c4f8a2d9c70675bc2f5613c991c351844637f4cdd5d7046368a30412b2b conversion-track.md
+a8dc69ac374ae1f8aa2b98777d9e5a7df005b4802a9374a3b5166b4aa2bccdc5 map-track.md
+812d141265f2dad47ccaced7ea90634906123967c35e5028e6e10394eedc0410 workflow.py
+ff1d55ff79d3889793c27a37faef6e1f64317ba53500de62ff80224a82b85131 workflow.json
+b3322f512e3f7325cb811d9b73bc65052049bc5934554a8ce5de3b88e8a5a81a workflow_check.txt
+B4p D2 ABSENT dictionary training approval
+B4d A2.3pre ABSENT runtime preflight for released models
+B5overlay D2 ABSENT dictionary training approval
+A3.1 F1p ABSENT data-dependent pilot freeze
+A3.2 F1s ABSENT selection freeze
+A3.2 A1.4 ABSENT reserve readiness
+A3.4 A1.4 ABSENT reserve limit
+A4.3 F1p ABSENT data-dependent pilot freeze
+A4.1L D2 present relaxed retraining approval
+A4.5 D12 ABSENT map threshold (should NOT be prerequisite)
+A4.6 D2 present training approval
+B4p D10 ABSENT MAP-FIRST decision
+B7 D12 ABSENT MAP-WIRING decision
+F0 D6 ABSENT rung rule (not required until rung)
+F0 D9 present historical rule (should NOT gate integrity)
+A4.7 D6 present rung rule
+A5.lfm3 EVALUATOR present evaluator transitive
+B13 D12 ABSENT LFM closure thresholds
+F2 map foundation dependencies: ['B1', 'B2', 'B3']
+T2 ancestors include T0? False
+T4 ancestors include T0? False
+B10parent ancestors include F2? False
+A4.5 predecessors: [{'on': 'A4.4', 'need': 'pass'}, {'on': 'RULER_INTEGRITY', 'need': 'pass'}, {'on': 'EVALUATOR', 'need': 'pass'}, {'on': 'D6', 'need': 'pass'}]
+F2 predecessors: [{'on': 'A4.5', 'need': 'pass'}, {'on': 'D3', 'need': 'pass'}]
+B11 trophies: ['MAP-GAUGE', 'MAP-1BIT-{file}']
+MAP-CLOSED trophies: ['MAP-M4', 'MAP-CLOSED']
+A3.score prerequisites: [{'on': 'A3.1', 'need': 'done'}, {'on': 'RULER_INTEGRITY', 'need': 'pass'}, {'on': 'EVALUATOR', 'need': 'pass'}, {'on': 'D6', 'need': 'pass'}]
+T1 attached to: [('A1.2c', ['T1'])]
+closure single delta/SE 2.9264051924960723
+56 tests union-bound delta/SE 4.55857994528581
+widening multiplicity 1 n 3744
+widening multiplicity 10 n 6621
+widening multiplicity 20 n 7487
+widening multiplicity 10000 n 15252
+equivalence n per family 34
+NI n per family 27
