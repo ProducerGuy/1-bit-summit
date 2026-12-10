@@ -1,0 +1,18 @@
+128-weight group; 18-byte format; eigenvalues of H are .2,3.8 and 126 ones
++1 +1 real_scale=0.995253165 real_error=0.897151899 fp16_scale=0.995117188 fp16_error=0.897154236
+-1 +1 real_scale=0.943113772 real_error=7.267664671 fp16_scale=0.942871094 fp16_error=7.267672539
++1 -1 real_scale=0.943113772 real_error=7.267664671 fp16_scale=0.942871094 fp16_error=7.267672539
+-1 -1 real_scale=0.998417722 real_error=0.099683544 fp16_scale=0.998535156 fp16_error=0.099685287
+Two-sign move beats incumbent after refit; both single-sign moves fail.
+Relative loss reduction: 0.8888872353344367
+Redundant roles: native 1 remove A 1 remove B 1 joint 0
+Residual amplitude 0.1 energy 0.010000000000000002 downstream gain 10.0 output error 1.0
+Residual amplitude 0.001 energy 1e-06 downstream gain 1000.0 output error 1.0
+Residual amplitude 1e-06 energy 1e-12 downstream gain 1000000.0 output error 1.0
+Historical parent 58.24, rung 75%: raw mean 43.6800, change from 40.88=2.8000
+Historical parent 58.24, rung 80%: raw mean 46.5920, change from 40.88=5.7120
+Historical parent 58.24, rung 85%: raw mean 49.5040, change from 40.88=8.6240
+Historical parent 58.24, rung 90%: raw mean 52.4160, change from 40.88=11.5360
+Historical parent 58.24, rung 95%: raw mean 55.3280, change from 40.88=14.4480
+Historical parent 58.24, rung 99%: raw mean 57.6576, change from 40.88=16.7776
+five retention points: 2.9120000000000004 raw mean points; 29.120000000000005 summed points

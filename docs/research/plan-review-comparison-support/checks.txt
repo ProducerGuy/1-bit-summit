@@ -1,0 +1,12 @@
+V size factor at 80% power: 7.849
+V size factor at 90% power: 10.507
+items at d=0.1, delta=0.02: 80% 1963, 90% 2627
+original n=5: one fresh run inside the 95% interval of the mean 0.576; mean of five fresh runs 0.834
+transfer runs at s=4: equivalence 34 not-worse 27
+T8 SE ceiling at parity, one-sided 5%, 90% power: 0.199
+T4 margin in retention points at parent 58.24: 2.4
+widening n 0.003 1 1 998
+widening n 0.003 0.5 1 1996
+widening n 0.003 0.5 10000 8132
+LFM2 sites 32 LFM3 sites 48
+Qwen strict payload bytes 241955856

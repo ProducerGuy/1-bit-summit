@@ -38,6 +38,8 @@ Steps 2 and 3 of the order of work. Target: five more points of benchmark retent
 
 ### 2C. A better start matters only at small budgets
 
+This section is historical. The execution plans do not judge a start by a fixed token budget, and starts compete in the race (`plans/conversion-track.md`, step A4.4).
+
 - BinaryLLM's special initialization moves its final perplexity by 2% after tens of billions of tokens. FBI-LLM reports that at pretraining scale a pretrained start and a random one end in the same place.
 - Our conversion work improves the start. On this evidence its value is confined to budgets of millions of tokens, which is the budget we have. At PrismML's scale it would wash out.
 - That is a reason to judge every conversion idea by what it buys within a small training budget, and by nothing else.

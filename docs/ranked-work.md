@@ -4,6 +4,8 @@ Two lists. Runs are ranked by the probability that each earns a step of five poi
 
 ## 1. Runs
 
+This ranking orders recovery experiments. It is not a stop rule, and the ruler's failure split chooses no training text; the execution plans govern (`plans/shared-rules.md`).
+
 | Rank | Run | Probability of a five-point step | Why |
 |---|---|---|---|
 | 1 | Training of signs and scales from PrismML's released 1-bit 1.7B, straight through, with a managed learning-rate decay | 78% | Highest odds and highest cost. It runs after rank 2. Training from signs with nothing behind them is published practice (OneBit) and has a measured control for sign changes PrismML's own retraining of an unchanged format raised a hard skill from 63% to 90% of the 16-bit score at 27B (`research/bonsai-2-5-whitepaper-notes.md`) |
