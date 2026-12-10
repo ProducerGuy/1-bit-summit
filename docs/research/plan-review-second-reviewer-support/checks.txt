@@ -1,0 +1,29 @@
+Step inventory: 24 ['A1.1', 'A1.2', 'A1.3', 'A1.4', 'A1.5', 'A1.6', 'A1.7', 'A2.1', 'A2.2', 'A2.3', 'A2.4', 'A3.1', 'A3.2', 'A3.3', 'A3.4', 'A4.1', 'A4.2', 'A4.3', 'A4.4', 'A4.5', 'A4.6', 'A4.7', 'A5', 'A6'] 13 ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'B10', 'B11', 'B12', 'B13']
+Archive integrity and identifier: PASS
+Paired independent binary design: power=0.8 delta=0.02 d=.10 n=1962.220, ceil=1963
+Paired independent binary design: power=0.8 delta=0.01 d=.10 n=7848.880, ceil=7849
+Paired independent binary design: power=0.9 delta=0.02 d=.10 n=2626.856, ceil=2627
+Paired independent binary design: power=0.9 delta=0.01 d=.10 n=10507.423, ceil=10508
+Independent-family normal design s=2: symmetric equivalence=9; one-sided NI=7
+Independent-family normal design s=4: symmetric equivalence=34; one-sided NI=27
+Independent-family normal design s=6: symmetric equivalence=76; one-sided NI=61
+Five-point confirmation true gain 7: SE ceiling 0.6834323575998386
+Illustrative parent 58.24 5 retention pp raw 2.9120000000000004 T4 retention margin 2.4038461538461537 T8 raw threshold 57.6576 T8 SE ceiling at parity 0.19901550253307299
+Replication into original known-sigma CI, n= 5 probability 0.5763772324621192
+Replication into original known-sigma CI, n= 20 probability 0.3311298717055533
+Replication into original known-sigma CI, n= 100 probability 0.1546256104632735
+Single undiscovered role, perfect detection, n= 1000 prevalence bound 0.0029912495450953314
+Single undiscovered role, perfect detection, n= 10000 prevalence bound 0.00029952835977664627
+Widening p,q,m= 0.003 1 1 n for union bound 998
+Widening p,q,m= 0.003 0.5 1 n for union bound 1996
+Widening p,q,m= 0.003 0.5 10000 n for union bound 8132
+Qwen expected tied count 1720574976 stored duplicate 311164928 stored total 2031739904 payload 241955856
+Alternating canonical payload 003c55555555555555555555555555555555
+B2 original pilot sequences 8960 max tokens 4587520
+Mean residual removal unchanged for constant 100; zero removal alters output by 100 if output reads it.
+Joint ablation counterexample: OR individual effects 0, joint effect -1.
+Near-tie KL with flipped argmax 8.0000001044235e-08
+Tail KL example full 0.2197224577336219 top+tail 0.0
+Weighted tied scale 0.55 minimum cost 0.3
+Potential original sequence cycle ['B10', 'B11', 'B12', 'A4.6', 'X5', 'B10']
+Proposed gate DAG acyclic: 38 nodes; topological example: P0, B1, A1.2, B13a, S2a, B2, X2released, B3, F0, B4p, T0, T2, Vpilot, S4, B5, B4d, A4.3a, B6, B7, A4.2, B8subset, F1, B12, B8all, B11released, A4.4, B9a, A4.6, X5plain, X5enhanced, B10, F2plain, A6, F2enhanced, B9b, LFM2, B13b, LFM3

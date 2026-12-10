@@ -1,0 +1,67 @@
+{
+  "archive_comment": "1629d1a593161762ef58b2db1d8dfae08a4858fb",
+  "archive_sha256": "0e87c457aab48fa82dca219e9f4c2ffeccdaed136efc3e5247d6ceb6417a7b4a",
+  "files": {
+    "docs/plans/shared-rules.md": {
+      "bytes": 16079,
+      "lines": 149,
+      "sha256": "f63ca6a4abe402d9f2d87b598c0ace30107366f71dd751fea5938ebefee7700b"
+    },
+    "docs/plans/conversion-track.md": {
+      "bytes": 41022,
+      "lines": 554,
+      "sha256": "cb394f37899fdb3975f37e141c8c69b8c9aea1bbaa949f74385c1fa3149fa98a"
+    },
+    "docs/plans/map-track.md": {
+      "bytes": 33991,
+      "lines": 468,
+      "sha256": "2dc08bbd67494e306f4a4b268db9ec6df0534a6583f559329f5b6bc3811af4d4"
+    },
+    "PLAN.md": {
+      "bytes": 303259,
+      "lines": 1478,
+      "sha256": "5bb5b38d5010e45b89f1b81975abbfdfe5c90370cb4942d91ee9fb5195a56359"
+    },
+    "docs/ruler-spec.md": {
+      "bytes": 14498,
+      "lines": 169,
+      "sha256": "d7405d8a14e0a2f6fc877e4909f179ab0e86d7cb1e354f9cd3dd3ed192adfd36"
+    },
+    "docs/trials.md": {
+      "bytes": 18836,
+      "lines": 47,
+      "sha256": "e77b9dfd02d3f3af1f30b3ee9c4bffad50a9c4f6c5050ec6224e5fe9045bcc77"
+    },
+    "docs/ranked-work.md": {
+      "bytes": 8406,
+      "lines": 48,
+      "sha256": "aacd62d4499142171bc7c3940289c6aa62211ce37cba4cffb311641ac956e40c"
+    },
+    "docs/research-queue.md": {
+      "bytes": 21219,
+      "lines": 120,
+      "sha256": "46f325ca55238035fc296f02f568df838254a9d001474f905025eb6d8822d05c"
+    },
+    "docs/ideas.md": {
+      "bytes": 54214,
+      "lines": 59,
+      "sha256": "7ed72618a7f0a3b884a992bd90f5c9604652325a302e64fbe9ea85e04bce2914"
+    },
+    "docs/research/rulings-1-comparison.md": {
+      "bytes": 20160,
+      "lines": 150,
+      "sha256": "cefc1266b16a67a0c9d98d314be22251e9920f3870e3ca88303bc030fae7e1fd"
+    },
+    "docs/research/rulings-2-comparison.md": {
+      "bytes": 35437,
+      "lines": 223,
+      "sha256": "9029bb63ad4512e7d3e6409e9771b3ab1fed38ee2584f4c67f8e183e0ca3acf5"
+    },
+    "docs/research/batch-15-comparison.md": {
+      "bytes": 14607,
+      "lines": 114,
+      "sha256": "6a022dba87692dd19af05db86f10855698cfe56386b3ba867a0cb7513e872533"
+    }
+  },
+  "note": "Archive provenance and file identity, not a Git object attestation or reading-completion certificate."
+}

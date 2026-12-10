@@ -23,22 +23,22 @@ A trophy is won only when its evidence file exists in the repository and was pro
 
 ### 2A. The trophy table
 
-Odds are judgments, not frequencies. The first column of odds is the first reviewer's latest figure, the second the second reviewer's (`../research/batch-15-comparison.md`, section 7). "Status board" marks a figure taken from `../../PLAN.md`, section 1A, where no newer figure exists.
+Odds are judgments, not frequencies. Each cell gives the first reviewer's figure, then the second reviewer's, both after the plan review (`../research/plan-review-comparison.md`, section 6). They are unconditional unless marked.
 
 | Trophy | Won when | Evidence | Depends on | Odds |
 |---|---|---|---|---|
-| T0, honest baseline | Three things on our ruler. (1) Two identical runs give identical per-item outputs. (2) Qwen3-1.7B, PrismML's 1-bit 1.7B and Boole-1.7B are each scored with every item recorded. (3) The ruler's acceptance checks pass (`../ruler-spec.md`, section 5). | `results/T0/` | A1.1 to A1.3 | 90% (status board) |
-| T1, format parity | Our packer and decoder round-trip PrismML's released 1-bit file bit for bit. A file our code writes loads and generates in an unmodified upstream runtime. The byte fixtures pass (row C65). | `results/T1/` | A1.2 | 90% (status board) |
-| T2, floor | The strict rounded file of the parent, with no training, is scored in two forms: sign with the group mean as scale, and sign with scales solved against input covariance. A measurement with no threshold. | `results/T2/` | A1.3, A4.1 | Certain once run |
-| T3, recipe race | The candidates of step A4.4 are trained under identical data, budget and seeds, cut by rules written before each stage. A winner is chosen by the preregistered rule without reading the ruler. | `results/T3/`, `PREREGISTRATION.md` | A1.4 to A1.6, A4.2, A4.3 | Certain once run |
-| T4, match the answer key | Our 1-bit Qwen3-1.7B converted from the parent is non-inferior to PrismML's released 1-bit 1.7B. The 95% interval of the paired difference on the ten-benchmark mean lies above -1.4 points, over at least five independent runs named in advance (`../../PLAN.md`, section 6B, rule 7; `../research/rulings-2-comparison.md`, section 9). | `results/T4/` | A4.4, A4.5 | 50% (status board) |
-| Steps F75 to F95 | Each five-point step of retention from the parent: confirmed on every benchmark under the per-benchmark guardrail (section 2B). | `results/steps/formula/` | A4.5 onward | 90% retention: 37% and 40% |
-| T6, frontier | A strict binary result PrismML has not published that beats its released 1-bit 1.7B, with a paired 95% interval that excludes zero, or the same on an LFM model against its best public low-bit build. | `results/T6/` | A4.5 | 45% (status board) |
-| T8, north star | Strict binary Qwen3-1.7B keeps 99% of the parent on the ruler, established statistically and not only observed. | `results/T8/` | A4.7 | 3% and 5% |
-| T5a, transfer to LFM2-1.2B | The recipe frozen on Qwen, unchanged, applied to LFM2-1.2B. Its difference in retention from Qwen's passes the transfer test (section 2C). | `results/T5/lfm2-1.2b/` | A5 | 30% and 40% |
-| T5b, transfer to LFM3-1.7B | The same for LFM3-1.7B, under the same frozen version. | `results/T5/lfm3-1.7b/` | A5 | 33% and 35% |
-| T7, replication | A fresh agent, given only the repository, reruns T4 and lands inside the reported interval. | `results/T7/` | T4 | 85% given T4 (status board) |
-| Steps R75 to R95 (recovery board) | Five-point steps of a model trained from a released 1-bit file, scored and reported on their own board (section 4) | `results/steps/recovery/` | A3 | A first step: 78% for signs and scales, 55% for scales alone (`../ranked-work.md`, section 1) |
+| T0, honest baseline | Three things on our rewritten ruler. (1) Two identical runs give identical per-item outputs. (2) Qwen3-1.7B, PrismML's 1-bit 1.7B and Boole-1.7B are each scored with every item recorded. (3) The ruler's integrity checks pass: repeatability, stored form, scorer fixtures, every item scored. Its two historical comparisons are reported with their causes (step A1.3). | `results/T0/` | A1.1 to A1.3 | 80% and 72% |
+| T1, format parity | All three parts. T1a: our packer and decoder round-trip PrismML's released 1-bit file bit for bit. T1b: our strict packer and reference decoder pass every byte fixture (row C65), malformed files included. T1c: a strict file our code writes loads and generates in a named, unmodified upstream runtime, with no fallback and no hidden higher-precision tensor. If no runtime loads a strict file (for example binary normalization gains), T1c stays open and the science continues on the reference decoder. | `results/T1/` | A1.2 | 40% and 38% (T1a and T1b alone: 90%) |
+| T2, floor | The strict rounded file of the parent, with no training, is scored in two forms: sign with the group mean as scale, and sign with scales solved against input covariance. A measurement with no threshold. | `results/T2/` | A1.3, A4.1 | 95% and 90% |
+| T3, recipe race | Every arm of step A4.4's published design is trained under matched data, exposure and seeds, cut by rules written before each stage, with every attempt in the ledger. A winner is chosen by the preregistered rule on V, without reading the ruler, and the choice replays from the records. | `results/T3/`, `PREREGISTRATION.md` | A1.4 to A1.6, A4.2, A4.3 | 85% and 72% |
+| T4, match the answer key | Our 1-bit Qwen3-1.7B converted from the parent is non-inferior to PrismML's released 1-bit 1.7B. The 95% interval of the paired difference on the ten-benchmark mean lies above -1.4 raw points (not retention points: about 2.4 retention points at a parent mean of 58.24), over at least five independent runs named in advance (`../../PLAN.md`, section 6B, rule 7; `../research/rulings-2-comparison.md`, section 9). | `results/T4/` | A4.4, A4.5 | 50% and 58% |
+| Steps F75 to F95 | Each rung of retention from the parent, won by the rung test of section 2B with the per-benchmark guardrail. | `results/steps/formula/` | A4.5 onward | F75: 55% and 53%. F90: 33% and 27%. F95: 12% and 11% |
+| T6, frontier | A strict binary result PrismML has not published that beats its released 1-bit 1.7B, with a paired 95% interval that excludes zero, or the same on an LFM model against its best public low-bit build. The comparators are a dated list frozen before the race. | `results/T6/` | A4.5 | 45% and 42% |
+| T8, north star | Strict binary Qwen3-1.7B keeps 99% of the parent on the ruler: the lower one-sided 95% bound of macro(student) - 0.99 × macro(parent) is above zero, with the guardrail. | `results/T8/` | A4.7 | 3% and 3% |
+| T5a, transfer to LFM2-1.2B | The recipe frozen on Qwen, unchanged, applied to LFM2-1.2B. Its difference in retention from Qwen's passes the transfer test (section 2C). | `results/T5/lfm2-1.2b/` | A5 | 18% and 24% (given a qualifying Qwen freeze: 30% and 40%) |
+| T5b, transfer to LFM3-1.7B | The same for LFM3-1.7B, under the same frozen version. | `results/T5/lfm3-1.7b/` | A5 | 20% and 20% (given a qualifying Qwen freeze: 33% and 35%) |
+| T7, replication | Under the owner's decision D7. Recommended: T7a, an exact replay of the locked runs with matching file hashes and per-item outputs; T7b, at least five fresh independent runs by a fresh agent holding only the repository, whose mean is equivalent to T4's within a margin fixed in advance. | `results/T7/` | T4 | 80% given T4; 40% and 32% |
+| Steps R75 to R95 (recovery board) | Rungs of a model trained from a released 1-bit file, by the same rung test, scored and reported on their own board (section 4) | `results/steps/recovery/` | A3 | R75: 78% and 76%. R90: 30% and 30% |
 
 ### 2B. When a step counts
 
@@ -47,11 +47,12 @@ From the rulings (`../research/rulings-2-comparison.md`, section 9) and `../rule
 1. **Same everything.** Same teacher, suite, settings and scoring. The candidate is in its final packed form.
 2. **Five classes of result.** Descriptive gain; confirmed preservation step; trade-off shown; regression observed and unresolved; guardrail inconclusive. Only a confirmed step advances the ladder.
 3. **What a confirmed step needs.**
-   - A true gain above five points.
+   - The rung test, which is the owner's decision D6 (`shared-rules.md`, section 8). Recommended: the lower one-sided 95% bound of retention is at least the rung (75, 80, and so on). The gain over the predecessor is printed as its own field.
    - At least five independent runs, named in advance.
    - On every benchmark, the lower one-sided 95% bound of the mean change across runs is above minus 3 points. This holds against both the predecessor and the lineage anchor.
 4. **Records published with the score.** The interval that treats items as a sample, and the lists of items gained and lost.
-5. **Inference changes.** Any change at inference is declared, scored on teacher and student alike, and not counted as a conversion result.
+5. **Repeated attempts.** Each attempt at a rung on the ruler spends from an error budget fixed in advance (for example 0.05/2^j on the j-th attempt), or uses fresh confirmation items. Retention is 100 × macro(student) / macro(parent), never a mean of ten ratios.
+6. **Inference changes.** Any change at inference is declared, scored on teacher and student alike, and not counted as a conversion result.
 
 ### 2C. The transfer test
 
@@ -66,7 +67,8 @@ From `../research/rulings-2-comparison.md`, section 9.
 4. **Floor for a first claim.** Qwen at 70% or above and the target at 65% or above, each with a one-sided bound. This is the owner's decision D3, item 3.
 5. **Number of runs.**
    - For a spread s between runs, n = 2 × 3.29² × (1.56 s)² / 25 per family, never fewer than five. At s = 4 points that is 34 runs.
-   - The number is fixed before confirmation, from a pilot.
+   - This is the size for the equivalence label: 90% power for both one-sided tests at a true difference of zero. The not-worse label alone needs (1.645 + 1.282)² in place of 3.29²: 27 runs at s = 4.
+   - The number is fixed before confirmation, from a pilot, by simulation over runs and items. The 1.56 factor is valid only for the pilot size it was derived from.
 
 ## 3. What the research already established
 
@@ -145,11 +147,11 @@ Steps in one phase run in the order given unless marked independent.
   1. Check X0's manifest against the files on disk.
   2. Record which head the loader uses: stored head or tied embedding.
   3. Confirm that the tokenizer and chat template hashes match the manifest.
-  4. Confirm that the thinking-off template inserts no system message.
+  4. On pinned fixtures for every prompt type, tool prompts included (a template may put the tool schema in a system turn), confirm the exact thinking-off token sequence, special tokens and stop ids.
 - **Outputs:** `results/A1/parent-check.json`.
 - **Passes when:** every hash matches, and the head question has one recorded answer.
-- **What the result changes:** if the stored head differs from the embedding, the teacher is defined by the loader named in X0, and the strict converter refuses a stored head that is not the embedding (row C139, batch 13). The tied matrix is then fitted from the head the teacher actually uses. The choice is recorded in the preregistration.
-- **Depends on:** X0, X1.
+- **What the result changes:** if the stored head differs from the embedding, the teacher is defined by the loader named in X0, and the strict converter refuses a stored head that is not the embedding (row C139, batch 13). The tied matrix is then fitted from the head the teacher actually uses. Whether conversion proceeds is the owner's decision D8. The choice is recorded in the preregistration.
+- **Depends on:** X0 for the byte checks; X1 before any forward comparison.
 
 #### A1.2 The format contract and the codec
 
@@ -158,7 +160,8 @@ Steps in one phase run in the order given unless marked independent.
 - **Inputs:** PrismML's released 1-bit 1.7B file; synthetic tensors.
 - **Work:**
   1. Write the contract as code.
-     - A scale is a non-negative finite FP16 number. Zero is allowed. Each value has one stored form. A group is 18 bytes.
+     - A scale is a non-negative finite FP16 number, little-endian, rounded to nearest even, +0 canonical. Zero is allowed. Overflow is refused, not saturated. Each value has one stored form. A group is 18 bytes.
+     - Sign bit i of a group is bit (i mod 8) of byte floor(i/8) after the scale, 1 for positive.
      - Groups run along a row of 128.
      - A stored head equal to the embedding is written once. One that is not equal is refused.
      - A width that is not a multiple of 128 stops the conversion. There is no fallback to PQ1_0 or a higher-bit type.
@@ -179,11 +182,12 @@ Steps in one phase run in the order given unless marked independent.
      - tensor count on load;
      - cached decoding against a dense reference;
      - file bytes against the declared rate.
-  3. Round-trip PrismML's released file bit for bit.
-  4. Write a file and load it in an unmodified upstream runtime.
+  3. T1a: round-trip PrismML's released file bit for bit.
+  4. T1b: run every fixture through the strict packer and reference decoder, malformed files included.
+  5. T1c: write a strict file and load it in a named, unmodified upstream runtime, checking that no tensor falls back to a higher-precision type.
 - **Outputs:** the codec under `scripts/codec/`, its tests, `results/T1/`.
-- **Passes when:** every fixture passes, the round trip is bit-identical, and the upstream runtime generates from our file.
-- **What the result changes:** T1 is won. A failure stops every later step that writes a file.
+- **Passes when:** T1a and T1b pass. T1c is reported on its own.
+- **What the result changes:** a failure of T1a or T1b stops every later step that writes a file. If T1c fails, T1 stays open and later steps use the reference decoder.
 - **Depends on:** nothing but public files. The LFM layout for tensors with no row of 128 waits on the owner's decision D3, item 1. Qwen's own vectors all divide by 128: its query and key gains are 128 long and its other gains 2,048 long, so each is one or more whole rows under the rule settled between the reviewers.
 
 #### A1.3 Rewrite the ruler, accept it, win T0
@@ -204,21 +208,20 @@ Steps in one phase run in the order given unless marked independent.
      - scoring one sample at a time, since batched greedy decoding matched the serial run on 17 of 30 completions;
      - the runtime and its activation arithmetic named (llama.cpp's CPU path rounds activations to 8 bits per 32 values for Q1_0, while Metal keeps them in floating point);
      - one pinned revision passed to every loader and tokenizer;
-     - code run in isolation;
-     - the records of `../ruler-spec.md`, section 7, including the failure split.
-  2. Run the acceptance checks of `../ruler-spec.md`, section 5: repeatability, stored form, teacher, reference retention.
+     - code run in a container with no network, capped time and memory, and no host files;
+     - golden scorer fixtures: parsing, invalid answers, tool execution, multi-turn, time limits, truncated prompts, with known per-item results;
+     - the records of `../ruler-spec.md`, section 7, including the failure split, which is descriptive and sealed (`shared-rules.md`, section 3).
+  2. Run the checks. Integrity checks must pass: repeatability, stored form, scorer fixtures, every item scored. The two historical comparisons of `../ruler-spec.md`, section 5 (teacher within 3 points of 58.24, reference retention within 3.5 of 70.2%) are reported with the protocol differences found. Two published runs of the released model already differ by 6.2 retention points (70.2% and 76.4%), so a miss is a recorded limit on comparability, never a target to tune toward.
   3. Score the three models with every item recorded.
      - Mark which answers ran out of budget, which loop, and which multiple-choice items gave no usable answer.
-     - Sort every failed item into one of three: the format cannot hold it, training did not find it, or a useful state is read out wrong.
+     - Sort every failed item into the descriptive classes of `../ruler-spec.md`, section 7. No cause is assigned from an output alone.
      - Report BFCL per subset.
   4. Measure the question-level correlation between PrismML's two released 1.7B models, so that the run count can be fixed (row C55).
 - **Outputs:** the rewritten ruler specification; `results/T0/` with manifests, per-item outputs, the failure split and the table.
-- **Passes when:** every acceptance check passes, or fails with its cause found and written down as section 5 of the ruler requires.
+- **Passes when:** every integrity check passes and the historical comparisons are reported. A defect found after scoring makes a new ruler version, and every comparator is scored again.
 - **What the result changes:**
-  - It fixes where "the next five points" starts on both boards.
-  - The BFCL subset table decides whether tool text leans toward refusals, calls or format.
-  - The mathematics split decides between text that teaches computing and text that teaches committing to an answer.
-  - The share of answers that run out of budget or loop sets the value of on-policy training (I14).
+  - It fixes our baseline row on both boards.
+  - It chooses nothing else. The mix of training text, the probes and the value of on-policy training are chosen from S4 (A2.3), D and V_pilot (A1.4), never from the ruler's per-item results.
 - **Depends on:** A1.1, A1.2.
 
 #### A1.4 The reserve set and the development measure
@@ -228,19 +231,19 @@ Steps in one phase run in the order given unless marked independent.
 - **Inputs:** none from the ruler. Items are written independently, in the ten benchmarks' formats.
 - **Work:**
   1. Write the reserve V in the ten formats from separate sources.
-  2. Run a pilot to measure discordance d between two candidates, then size V at N = 7.85 d/δ² for the resolution δ wanted.
+  2. Run a pilot on V_pilot to measure discordance d between two fixed files, then size V at N = 10.5 d/δ² for the resolution δ wanted (90% power, D3 item 4; 7.85 d/δ² at 80%). Allocate items across the ten formats by variance and cluster, not by raw count.
   3. Build the screen:
      - KL from logits against the original parent, as mean, median and 99th percentile;
      - top-token agreement;
      - the expected agreement under optimal coupling (one minus total variation);
-     - the parent's distribution stored as its top 128 tokens plus one tail bucket, checked per candidate against full KL;
+     - the parent's distribution stored as its top 128 tokens plus one tail bucket. This gives a lower bound on full KL, so its error against full KL is measured before it is relied on;
      - the loop and cut-off check from the released QDA selector.
-  4. Write the selection rule: the screen removes candidates. Paired correctness on V chooses among the rest. Pairs V cannot separate are ties.
+  4. Write the selection rule: the screen removes candidates that fail validity or a gross-damage limit set on V_pilot. Paired correctness on V_select chooses among the rest. Pairs V cannot separate are ties, kept or broken by a fixed rule (simpler recipe, then ID).
   5. Write the selector-regret test: the points given up by picking the screen's best against the best on outcome.
 - **Outputs:** V with its manifest and hash; `scripts/select/`; the rule in the preregistration.
 - **Passes when:** V is screened against the ten benchmarks (restatements included), sized from a pilot, and hashed. The screen runs on a pair of known files and reports regret.
 - **What the result changes:** every later choice between candidates uses it.
-- **Depends on:** independent of A1.2 and A1.3. The pilot needs two scored files, which A1.3 provides.
+- **Depends on:** independent of A1.2 and A1.3. The pilot needs two fixed files (for example the released 1-bit file and a T2 floor) scored on V_pilot and D, never on the ruler.
 
 #### A1.5 Training text and teacher targets
 
@@ -254,18 +257,18 @@ Steps in one phase run in the order given unless marked independent.
   - the rulings (text rendered in the ruler's mode).
 - **Inputs:** public prompt sets; the parent.
 - **Work:**
-  1. Run S1, the cleanliness screen of tool-calling sources against the pinned BFCL v3 files.
+  1. Run S1, the cleanliness screen of tool-calling sources against the pinned BFCL v3 files, and the same screen for every source against all ten benchmarks, teacher answers and student continuations included (`shared-rules.md`, section 3, rule 5).
   2. Build prompt quotas across mathematics, code, science, instructions, tool calls and knowledge, fixed before training.
   3. Have the parent answer them with thinking off, in each answer format the suite uses.
   4. Log the source of every prompt by benchmark family.
   5. Build the four text kinds for rule 11: generic, balanced task families, teacher-generated, and student-generated (made later, per candidate).
-  6. Store targets as 32 to 50 token ids sampled from the teacher's distribution per position, with full distributions for a small verification set.
+  6. Store targets as 32 to 50 token ids drawn with replacement from the teacher's distribution per position, so the sampled loss is an unbiased estimate, with token ids, counts, prefix hash and sampling seed, and full distributions for a verification set.
   7. Keep the rollout dataset S205 quarantined unless it passes the overlap screen.
 - **Outputs:** T with manifests; `results/A1/s1/`; the teacher cache and its verification set.
 - **Passes when:**
   - The restatement screen runs clean.
   - Every prompt's source is logged.
-  - Training on sampled targets tracks training on full targets on the verification set.
+  - On the verification set, the sampled targets' loss and gradient match the full targets' within a tolerance fixed in advance. Whether training on them tracks full-target training is tested in the first approved training pilot, since that is training.
 - **What the result changes:** the text every training run uses.
 - **Depends on:** A1.1. S1 is independent.
 
@@ -282,10 +285,11 @@ Steps in one phase run in the order given unless marked independent.
   6. the run counts and how they are fixed from measured spread;
   7. the scoreboard rule (every attempt kept in a ledger that is never rewritten; a confirmed claim only from a rule fixed in advance and a fresh run);
   8. the reliability record (how often the frozen recipe gives a valid packed file, with every failed run and its kind);
-  9. the text of the transfer rule (C142), written before any LFM score is seen.
+  9. the text of the transfer rule (C142), written before any LFM score is seen;
+  10. three locks, each recorded with its hash: F0 before any counted score (ruler, codec, data rules, estimands, margins, retry rules); F1 before any candidate is chosen (pilot variance, cut and selection rules, candidate list, V query limit, run counts); F2 before either LFM target is scored (the whole Qwen recipe, the transfer rule and the map procedure of map step B13).
 - **Outputs:** `PREREGISTRATION.md`, the attempt ledger and the reliability record.
 - **Passes when:** both reviewers have checked it against the rulings and the owner's decisions D3 and D4 are recorded in it.
-- **Depends on:** D3, D4.
+- **Depends on:** D3, D4, D6, D7.
 
 #### A1.7 Training memory and throughput
 
@@ -295,8 +299,8 @@ Steps in one phase run in the order given unless marked independent.
   1. Measure peak memory and tokens per second for full latent-weight training of the 1.7B model on the training machine, with latents in FP32 or compensated writes (exported BF16 latents reverted 96% of a ternary fine-tune's code changes, S198).
   2. Measure the same with one block's gradients in memory at a time (H10).
 - **Outputs:** `results/A1/c10.json`.
-- **Passes when:** both figures are measured on the machine named in D1.
-- **Depends on:** D1.
+- **Passes when:** both figures are measured on the machine named in D1. No conclusion about quality is drawn from these runs.
+- **Depends on:** D1, and D2's approval of the run, since a measured step is training.
 
 ### Phase A2. Diagnostics on released files: forward passes and weights only
 
@@ -309,7 +313,8 @@ The four scripts below run in any order; none trains. S4 runs together with Trac
 - **What the result changes:**
   - If scale growth is concentrated in the matrices that write into the residual stream, the 2.26 figure is a by-product.
   - Growth everywhere means the scales carry part of the recipe.
-  - A configuration difference found here (context length, position scaling, 151,669 against 151,936 vocabulary rows) is fixed in the ruler before scoring.
+  - A configuration difference found here (context length, position scaling, 151,669 against 151,936 vocabulary rows) is fixed in the ruler before scoring. This part of S2 runs before lock F0.
+  - Patterns are descriptive. They do not identify how the released file was trained.
 
 #### A2.2 S3, grouping ceiling
 
@@ -320,11 +325,11 @@ The four scripts below run in any order; none trains. S4 runs together with Trac
 #### A2.3 S4, paired damage map, merged with the map's first damage measurement
 
 - **Rests on:** `../specs/s4-damage-map.md` with every addition in `../trials.md` (by matrix class, the opening-line probe, the answer-format probe, the recall, copying and composition probe, the margin-survival table); ideas I12, I15, I16 and I19.
-- **Outputs:** `results/S4/`, and the map's damage audit on the same items (X3).
+- **Outputs:** `results/S4/`, and the first view of the map's damage audit on the same items (X3a). S4 already uses no ruler item (`../specs/s4-damage-map.md`).
 - **What the result changes:**
   - Mostly narrow misses: scale training is expected to return knowledge.
   - Parting in the first layers: knowledge waits for sign training.
-  - Layers that agree in direction: hidden-state matching enters as an arm. Layers that do not: it is dropped.
+  - Layers that agree in direction: hidden-state matching enters as an arm. Layers that do not: it stays at lower priority. No arm is removed on a cosine or a swap alone.
   - Answers that change with arithmetic width: the runtime setting is fixed in the ruler.
   - Call damage placed mid-network: scale training gains an arm on those blocks.
 - **Depends on:** the coordinate check that opens S2.
@@ -334,10 +339,10 @@ The four scripts below run in any order; none trains. S4 runs together with Trac
 - **Rests on:** S5 in `../trials.md`; rows C59 and C116; ideas I12, I17, I20 and I21.
 - **Work:**
   1. Run S2's script unchanged on Boole-1.7B, the independent ternary reproduction, and the weaker open pairs.
-  2. Re-tie Boole's two scale sets by the rule fixed in advance: the single scale is (h_in u + h_out v)/(h_in + h_out), at a cost of h_in h_out/(h_in + h_out)(u - v)².
+  2. Re-tie Boole's two scale sets by the rule fixed in advance: the single scale is (h_in u + h_out v)/(h_in + h_out), at a cost of h_in h_out/(h_in + h_out)(u - v)². The rule holds for shared signs and positive weights. A zero total weight, opposite signs, or coupling across groups is solved jointly, with the neighbouring FP16 values checked.
   3. Run the block swap of C59: a parent block placed in the binary network, and the reverse.
 - **Outputs:** `results/S5/`, `results/C59/`.
-- **What the result changes:** where Boole's movement and scales differ from PrismML's is where its lead lies, and whether Boole projected into the format is an admissible recovery start.
+- **What the result changes:** where Boole's movement and scales differ from PrismML's is where its lead may lie (a hypothesis, not an attribution), and whether Boole projected into the format is an admissible recovery start, judged by a loss limit on V_pilot written before this step runs.
 
 ### Phase A3. Recovery board: training from a released file
 
@@ -351,14 +356,14 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
   2. Run the label-only control in the exact format.
   3. Add an arm on the tied matrix's scales, its roles handled separately, if S4's exchange returns lost items.
   4. Add an arm on mid-network scales if S4 places the call damage there.
-- **Acceptance checks:** signs unchanged by checksum; scales rounded to FP16 and stored before scoring; bit count unchanged; the packed file's signs counted against the trained signs before any scoring.
-- **What the result changes:** five points earns step R75. A rising slope short of five says to spend more tokens. A flat slope sends the work to A3.2.
+- **Acceptance checks:** signs unchanged by checksum; scales rounded to FP16 and stored before scoring; the packed file passes the codec (an arm with 16-bit gains is the named track, never the strict board); the packed file's signs counted against the trained signs before any scoring. The tied matrix keeps one scale set, its two roles' gradients summed into it.
+- **What the result changes:** a result is labelled by its actual retention and the rung test of section 2B, not called R75 by default. A rising slope short of five says to spend more tokens. A flat slope sends the work to A3.2.
 
 #### A3.2 Signs and scales
 
 - **Rests on:** trial M3, with every setting its row lists and the sources in `../research/batch-2-comparison.md`; ideas I13, I15, I22, I23 and I32; rank 1 of `../ranked-work.md` (78%).
-- **Work:** train signs and scales from the best file of A3.1. The specification fixes:
-  - the estimator, with arms compared at an equal rate of sign changes;
+- **Work:** train signs and scales from the file of A3.1 chosen on V under lock F1. The specification fixes:
+  - the estimator, with arms compared at equal document exposure and, separately, at an equal rate of sign changes, with the compute ledgers;
   - scales as a computed value times a learned factor starting at 1, or as their own parameter (I32);
   - the latent magnitudes and their rule at an exact zero;
   - the budget on sign changes with scales re-fitted (I13);
@@ -371,13 +376,13 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
 #### A3.3 On-policy stage
 
 - **Rests on:** idea I14 (50% that it adds at least a third of a step); H19; S29 and S30.
-- **Work:** after A3.2, the student generates its own answers and the teacher scores its tokens, on prompts disjoint from every benchmark, beside a fixed-corpus control at equal tokens.
+- **Work:** the student generates its own answers and the teacher scores its tokens, on screened training prompts only, beside a fixed-corpus control matched on prompts and processed tokens. It runs both as an early stage and as a late stage. The objective (forward KL, sampled cross-entropy, reverse KL) is named in the specification. No checkpoint is chosen on a ruler benchmark.
 - **What the result changes:** if it helps, it enters the formula board's recipe as a stage (A4.4).
 
 #### A3.4 Boole projected into the format, as a second start
 
 - **Rests on:** rulings round 1 (models outside the format are allowed as initializers, never as in-format results until projected and audited); A2.4.
-- **Work:** if A2.4's re-tied file loses little, repeat A3.1 and A3.2 from it, as a separate lineage.
+- **Work:** if A2.4's re-tied file is within the loss limit set before A2.4 ran, repeat A3.1 and A3.2 from it, as a separate lineage. A larger loss removes it as a preferred start; it does not show that recovery from it would fail.
 
 ### Phase A4. Formula board: conversion from the parent
 
@@ -385,11 +390,12 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
 
 - **Rests on:** rulings round 2 (for each parent, a strict rounded file with no training is made and scored); trophy T2; S33.
 - **Work:**
-  1. Write two strict files from the parent with no training: sign with the group mean as scale, and sign with scales solved jointly against input covariance.
+  1. Write two strict files from the parent with no training: sign with the group mean as scale, and sign with scales solved jointly against input covariance, minimizing (w - Bs)ᵀH(w - Bs) over s ≥ 0 with H from A1.5's calibration text, then checking the neighbouring FP16 values. Both with and without the fold.
   2. Score both on the ruler.
   3. Measure, on D's development split, KL from logits against the floor from X1.
 - **Outputs:** `results/T2/`.
 - **What the result changes:** it is the starting line of every conversion and a test of the harness.
+- **Depends on:** lock F0, T1b, X1 and A1.5's calibration text. It waits for nothing on the recovery board.
 
 #### A4.2 The compensating start on Qwen
 
@@ -398,15 +404,16 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
   - rule 10's fixed order;
   - rows C84 and C85;
   - S72 (propagation strength).
-- **Work:** build the start every binary candidate uses unless its own method forbids it.
-  1. Fit the tied matrix for its output role on the teacher's final states, each row against its original plus the mean row error. Run the sign search until fewer than 1% of signs change in a pass.
+- **Work:** build start P1, one of the starts the race compares (A4.4).
+  1. Fit the tied matrix for its output role on the teacher's final states, each row against its original plus the mean row error. Run the sign search until fewer than 1% of signs change in a pass. That stop is a diagnostic, not proof of an optimum: every single flip can lose where a pair wins (A4.4, arm Q).
   2. Convert the body front to back from that binary lookup, each matrix fitted on the student's own inputs.
   3. Refit the final normalization gain against the teacher's logits with the per-position vocabulary mean removed.
 
-  Rows C97 and C98 settle two choices first, on the small decoder (A4.3): propagation strength (0, 1/2, 1) and sign-search convergence.
+  Rows C97 and C98 settle two choices first, on the small decoder (A4.3, items 7 and 8): propagation strength (0, 1/2, 1) and sign-search convergence. The final gain refit obeys the strict codec; a 16-bit gain is the named track.
 - **Outputs:** the start file, packed, with `results/A4/start/`.
 - **Passes when:** the start is scored on D's development split and on the screen, against T2's two files.
-- **What the result changes:** the start every candidate of A4.4 trains from. On the 135M decoder the same start kept 48% of accuracy with no gradient step, against 10% for rounding.
+- **What the result changes:** one of the starts of A4.4. On the 135M decoder the same start kept 48% of accuracy with no gradient step, against 10% for rounding, in one seed with the embedding and gains untouched, so it is a proxy, not proof of the best 1.7B start.
+- **Depends on:** A4.3 items 7 and 8; T2.
 
 #### A4.3 Small-decoder pilots
 
@@ -425,7 +432,7 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
 - **Outputs:** `results/A4/pilots/`.
 - **What the result changes:**
   - Each pilot either fixes a setting of A4.4 or adds an arm to it. The specification of A4.4 cites which.
-  - A pilot result on 135M never decides a 1.7B claim. It decides what the race tries first.
+  - A pilot result on 135M never decides a 1.7B claim. It can expose a code defect or set priority. It never removes a route from the 1.7B race.
 
 #### A4.4 The staged race (T3)
 
@@ -436,32 +443,44 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
   - the rulings: a transform newly required at inference is a separate track, and the fold is not the default;
   - rows C17 and C141;
   - ideas I24, I30, I31, I32 and I43.
-- **Arms.** Each runs from the A4.2 start unless its method forbids it:
+- **Starts are a factor of the race, not a fixed input** (`../research/plan-review-second-look.md`, section 3A):
+  - P0, the two T2 files;
+  - P1, A4.2's compensating start;
+  - P2, P1 followed by cyclic joint repair of lookup, body, output and legal gains, the tied matrix updated as one parameter under a combined lookup and output objective, in forward and reverse sweeps, the packed whole model rechecked after each change (I12, C99);
+  - P4, an exact function-preserving gauge and fold search on the parent (I1, I34, I37), checked for equal outputs in full precision before use.
+
+  Starts are compared first under plain straight-through training at equal exposure. The strongest starts are then crossed with the strongest optimizers. A ranking found on one start is not assumed for another.
+- **Arms:**
   - A, straight-through training with the teacher;
-  - C, the OneBit start;
+  - C, the OneBit start, adapted to one scale per 128 with no added normalization, or reported outside the strict board;
   - F, block-wise conversion with error feedback, with and without the on-policy stage;
   - G, the shrinking cage, closed by a fixed group norm (I24);
   - H, the vertex penalty as a first stage;
   - straight-through training with the scale as its own parameter (I32);
   - the blended forward weight (I30);
   - letting unconverted matrices absorb each conversion (I31);
-  - the strict arm without the fold and the strict arm with it, both run, since the formula freezes one.
+  - the strict arm without the fold and the strict arm with it, both run, since the formula freezes one;
+  - precision continuation: G, H and I30 written with an explicit final stage at the strict endpoint, the intermediate never counted as a binary result;
+  - Q, coordinated discrete repair: from P1 or P2, small sets of k interacting signs (k = 2, 4, 8, extended on failure), chosen by covariance and measured sensitivity on T, every configuration evaluated with all touched scales refitted to legal FP16 values, and accepted only on the end-to-end loss against the original parent on held-out development text. Controls: single-sign greedy with identical refits, random multi-flip, gradient-chosen sets, plain straight-through. Reason: two sign changes can win together where each loses alone, even after the scale is refitted (`../research/plan-review-second-look-support/checks.txt`).
 
   The progressive squeeze (B) and migrate-then-snap (E) run if the pilots or the paper checks keep them. Rotation inside the loop (D) needs a transform at inference, so it runs in its own named track beside the strict one, scored separately (H3, C17).
-- **Before any optimizer of our own runs,** two checks on paper:
-  1. its first update at the teacher is not zero;
+- **Before the first arm runs,** the full design is published: every arm's ID, start, transform, mask, codec, gradient rule, closing schedule, objective with coefficients, text, optimizer, seeds and stage schedule, with the cut rule's numbers taken from the pilot. An arm without a complete specification is marked unspecified, never silently skipped.
+- **Before any optimizer of our own runs,** two checks on paper and on a synthetic fixture:
+  1. it moves off the parent once its constraint engages. A teacher-KL objective has zero gradient at the teacher itself, so a method that starts exactly at the parent, as the cage does, is checked at the first point where its constraint binds (`../../PLAN.md`, H20, batch 9);
   2. its end point is exactly representable in the format.
 - **Stages.**
   1. Cheap starts are screened at 250 thousand to 1 million tokens.
   2. Arms are compared at cumulative checkpoints of 100 thousand, 1 million, 10 million and 100 million processed tokens, on the fully packed model.
   3. The field is cut at each stage by a rule written before the stage starts. A candidate is not cut for a slow start alone: its curve's slope counts.
-  4. No candidate is cut on KL alone. A cut needs a loss on both KL and top-token agreement larger than the spread between seeds.
+  4. No candidate is cut on KL alone. A cut needs a loss on both KL and top-token agreement larger than the spread between seeds, confirmed on V. Hard failures (an invalid file, divergence) stop a run.
+  5. The stages are checkpoints, not a ceiling. A promising arm continues past 100 million tokens under an extension rule written before the race. A cut says an arm lost within that budget, never that it cannot work.
 - **Factors crossed in the first stages:**
   - the four kinds of text;
   - the hidden-state term, on and off;
   - the latent state, declared and controlled: restored magnitudes by default, constant magnitudes and flip-cost magnitudes as controls.
 - **Logged for every run:** unique tokens, processed tokens and trainable parameters, kept apart; the four cost ledgers of `../trials.md`, section 4.
-- **The winner** is chosen by the preregistered rule using the screen and V, never the ruler.
+- **The winner** is chosen by the preregistered rule using the screen and V, never the ruler. The incumbent is kept while challengers are developed.
+- **When a stage fails,** a bottleneck ticket names the incumbent, the failed check, the development strata affected, whether noise or real damage caused it, the hypotheses (sign inertia, tied-role conflict, scale saturation, weak teacher signal, missing prompts, missing interaction search), the tests that separate them and the repairs to try. The failure stays on record and independent branches go on.
 - **Outputs:** `results/T3/`.
 
 #### A4.5 Scale the winner, confirm T4, climb
@@ -470,7 +489,7 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
 - **Work:**
   1. Train the winner fresh, at least five times with runs named in advance, at the budget the race curves point to. Packing and scoring follow the scoreboard rule.
   2. Test T4 against PrismML's released file at margin 1.4.
-  3. From there, each further five points is attempted as its own development cycle: a change chosen on V, trained fresh, confirmed on the ruler under section 2B.
+  3. From there, each further rung is attempted as its own development cycle: a change chosen on V, trained fresh, confirmed on the ruler under section 2B, each attempt spending from the error budget.
 - **Outputs:** `results/T4/`, `results/steps/formula/`.
 
 #### A4.6 The map-guided race
@@ -483,26 +502,28 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
   - D: A plus matched random feature directions.
   - E: A plus a map-weighted feature loss, with weights from logit influence on the project's own items.
   - F: E plus intervention targets.
+  - E_shuffled: E with its weights shuffled within matched strata.
+  - F_random: E plus matched random intervention targets.
 - **Common to all arms:** same parent bytes, codec, corpus, exposures, schedule, seed protocol and validation. The strict codec holds in every arm: no FP16 islands and no runtime modules.
-- **Work:** run the arms from the winner of A4.4 as the common baseline. The three-view damage audit (X3) is a secondary measure.
-- **What the result changes:** E or F beating D and C under the step rule makes the map part of the formula. Otherwise the map stays a diagnostic.
-- **Depends on:** X4 from Track B; A4.4.
+- **Work:** run the arms from a common start chosen on V under lock F1. Loss scales are normalized by frozen calibration statistics, and extra teacher and map compute is logged. The full damage audit (X3b) is a secondary measure.
+- **What the result changes:** E beating D, E_shuffled and C, and F beating F_random, under the step rule, makes the map part of the formula as a new recipe version. Otherwise the map stays a diagnostic. A plain recipe never waits on this race.
+- **Depends on:** X4 from Track B (a validated subset is enough); lock F1.
 
 #### A4.7 Toward 95% and 99%
 
 - **Rests on:** U2; row C124 (the capacity measurement); idea I14; T8.
 - **Work:**
   1. Each step continues as in A4.5.
-  2. Before any claim of 99%, the capacity measurement of C124 is specified with both reviewers' requirements. It runs only with the owner's approval. It says whether two-level weights can hold 99% of this parent's stored load.
-  3. T8 needs a paired standard error near 0.21 points, which is measured, not assumed (`../../PLAN.md`, section 6B, rule 7).
+  2. The capacity measurement of C124 is specified with both reviewers' requirements and runs only with the owner's approval. It informs and never vetoes an observed T8.
+  3. T8 is tested as C = macro(student) - 0.99 × macro(parent), lower one-sided 95% bound above zero. At a parent mean of 58.24 and a student equal to the parent, 90% power needs a standard error of about 0.20 points; the figure is computed from the measured parent mean, not fixed (`../../PLAN.md`, section 6B, rule 7).
 
 ### Phase A5. Transfer to LFM
 
 - **Rests on:** rows C142, C143, C63, C18 and C19; hypotheses H4 and H5; CH5; the rulings of round 2 on transfer, near-chance benchmarks, LFM3's reasoning mode and diagnostic arms; `../research/batch-7-findings.md` and `../research/batch-10-findings.md`.
 - **Order:**
   1. **Freeze.** Before either LFM model is scored, hash the whole recipe with its numbers, and the procedure for every setting computed from the target. Exposure is counted in documents, with bytes and each model's own tokens reported. Name the transfer as "the same numbers" or "the same adaptive algorithm".
-  2. **Pin the targets.** Pin LFM2-1.2B and LFM3-1.7B by the procedure of `shared-rules.md`, section 4. Measure the LFM3 parent's mode-break rate per benchmark with reasoning off before any comparison.
-  3. **Code check.** Run the frozen recipe on LFM2-350M to check that the code runs. If its curves shape a choice, that is recorded as LFM-informed.
+  2. **Pin the targets.** Pin LFM2-1.2B and LFM3-1.7B by the procedure of `shared-rules.md`, section 4, with no score. After lock F2, score each parent before its students, and measure the LFM3 parent's mode-break rate per benchmark with reasoning off, counting every break and filtering none.
+  3. **Code check.** Run the frozen recipe on LFM2-350M to check shapes, packing, forward and backward passes, cache and finite loss only. Its quality figures are not read for any choice. A real bug fix is versioned and rerun on Qwen and both targets, and the failed run stays on record.
   4. **First target.** Score LFM2-1.2B on the ruler with the frozen recipe, using its own chat template and call syntax, chance values and near-chance flags. Apply the transfer test of section 2C.
   5. **Second target.** Score LFM3-1.7B under the same frozen version. It is never scored under a version that LFM2's result has caused to be changed.
   6. **Kernels and gains.** The strict arm groups kernels across 128 channels for each tap (D3, item 1). Gains in 16 bits is the named track, and a kernel in 16 bits is its own labelled arm.
@@ -511,7 +532,7 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
 
 ### Phase A6. Replication and release
 
-1. **T7.** A fresh agent, given only the repository and no conversation history, reruns T4 and lands inside the reported interval.
+1. **T7,** under the owner's decision D7. Recommended: T7a, an exact replay of the locked runs; T7b, at least five fresh independent runs by a fresh agent given only the repository and no conversation history, equivalent to T4's mean within a margin fixed in advance. The fresh agent is also kept from choosing anything on the ruler.
 2. **Releases** follow section 5A of the plan:
    - A release is frozen and pinned by hash.
    - Improvement ships as the next release, scored on the same ruler and compared by the paired test.
@@ -520,7 +541,7 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
 
 ## 6. Stop rules
 
-1. **Missing input.** A step stops and reports when its acceptance check fails, when an input is missing or does not match its manifest, or when a result contradicts a fact in section 3.
+1. **Missing input.** A step stops and reports when its acceptance check fails, or when an input is missing or does not match its manifest. A result that contradicts a fact in section 3 is investigated as a defect, a stale research claim or a real negative result. A scientific FAIL triggers only its own branch.
 2. **No ruler, no score.** No score from an unaccepted ruler is used.
 3. **No training without a specification.** No training run starts without its written specification reviewed by both reviewers.
 4. **Seeds.** No run is added, dropped or repeated because of its score.
@@ -541,14 +562,16 @@ Steps A3.1 to A3.4 run only after the owner approves writing their specification
 |---|---|
 | Head against embedding bytes (C9) | X0, A1.1 |
 | Format contract (C139), codec tests (C65) | A1.2 |
-| Ruler rewrite (C140), per-benchmark test (C143), scoreboard (C149), reliability record (C150) | A1.3, A1.6 |
-| Development measure (C154), U3 | A1.4 |
-| Training text (C158), teacher cache (C64) | A1.5 |
+| Ruler rewrite (C140) | A1.3, once the rewritten ruler is accepted and its fixtures pass |
+| Per-benchmark test (C143) | A1.6, once the owner rules on D3 item 2 and D6 |
+| Scoreboard (C149), reliability record (C150) | A1.6 |
+| Development measure (C154), U3 | A1.4 builds it; it closes when the selector's regret is measured on independent outcomes |
+| Training text (C158), teacher cache (C64) | A1.5, clean in the operational sense of `shared-rules.md`, section 3, rule 5 |
 | Memory and throughput (C10) | A1.7 |
 | Weights audits (C76, C90, C92), block swap (C59) | A2 |
 | Settings for sign training (C111), draft specifications (C141) | A3, A4 |
 | Open work on the small decoder (C89, C93, C96 to C99) | A4.3 |
 | The fold (C144), rotation (C17) | A4.4 |
-| Map-guided race (C164) | A4.6 |
+| Map-guided race (C164) | A4.6, once the whole controlled race is complete, not on one arm's success |
 | Capacity (C124) | A4.7 |
 | Transfer (C142, C63, C18, C19) | A5 |

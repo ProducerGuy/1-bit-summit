@@ -43,23 +43,23 @@ These come from the owner's ruling. Section 3 makes each one measurable.
 
 ## 2. Trophies
 
-A trophy is won only when its evidence file exists in the repository and was produced by a script. The odds are the first reviewer's judgments.
+A trophy is won only when its evidence file exists in the repository and was produced by a script. Each odds cell gives the first reviewer's figure, then the second reviewer's, after the plan review (`../research/plan-review-comparison.md`, section 6).
 
 The second reviewer put 60% on a weaker event: a "bounded certificate" that allows up to 5% residual per site and a 95% recovery threshold (second, 1D and section 4). That event is not the owner's finish line and is recorded only as a waypoint inside B8.
 
 | Trophy | Won when | Evidence | Odds |
 |---|---|---|---|
-| MAP-M0, byte inventory | Every tensor of the parent accounted for by name, shape, type, offset and hash. Parameter totals close exactly: 2,031,739,904 with the stored head counted, 1,720,574,976 with one vocabulary matrix (`../research/batch-15-findings-support/b15_counts.py`). No unassigned payload bytes beyond format alignment. Head and embedding compared byte for byte | `results/map/M0/` | 99% |
-| MAP-M1, exact rebuild | An independent implementation reproduces the stock runtime's outputs operator by operator, with and without cache, within declared tolerances. The numerical floor is measured | `results/map/M1/` | 95% |
-| MAP-FIRST, first numbers | The published dictionaries tested on every site of the exact parent. The three remainders per site and jointly, KL against the floor, top-1 agreement, and graphs on a stratified sample of the project's own items | `results/map/first/` | 90% |
-| MAP-GAUGE, damage on released files | The three-view damage audit run on PrismML's 1-bit 1.7B and Boole-1.7B, handed to Track A as X3 | `results/map/damage/released/` | 85% |
-| MAP-M2, full ledger | Every activation of every site assigned to a named part or to one named residual per site, the sum exact, on the stated input set | `results/map/M2/` | 90% |
-| MAP-L{n}-{site}, a layer closed | One site of one layer passes all four checks: residual removed moves the output by no more than the floor, and every part is labelled and intervention-tested. There are 56 such trophies for the parent: 28 MLP sites and 28 attention sites | `results/map/closure/` | First closed site: 40% |
-| MAP-WIRING | Every connection between parts recorded. Weight-exact where the operation is linear or bilinear; input-conditioned where it is not, with the share each conditioned edge's weight-only estimate predicts | `results/map/wiring/` | 70% |
-| MAP-M4, every benchmark path | After a recipe is frozen: every item and every generated token of the ten benchmarks traced to validated roles, the residual share at the floor, and at least one predicted intervention per item confirmed | `results/map/M4/` | 15% |
-| MAP-CLOSED, the finish | All 56 sites closed at once. The whole model with every residual removed moves the output by no more than the floor. Every role named and proven. The input-widening rule met | `results/map/closed/` | 10% |
-| MAP-1BIT-{file}, a converted model mapped | Each packed file from Track A mapped by the same scripts, with the damage audit and the role classification | `results/map/1bit/{hash}/` | 80% per file once M2 holds |
-| MAP-LFM2 and MAP-LFM3 | Each LFM parent taken to the same finish by the frozen procedure | `results/map/lfm2/`, `results/map/lfm3/` | Not judged before MAP-CLOSED |
+| MAP-M0, byte inventory | Every tensor of the parent accounted for by name, shape, type, offset and hash. Parameter totals read from the headers and compared with the expected 2,031,739,904 with the stored head counted and 1,720,574,976 with one vocabulary matrix (`../research/batch-15-findings-support/b15_counts.py`); a difference is reported and investigated, never forced. No unassigned payload bytes beyond format alignment. Head and embedding compared byte for byte | `results/map/M0/` | 99% and 98% |
+| MAP-M1, exact rebuild | An independent implementation reproduces the stock runtime's outputs operator by operator, with and without cache, within declared tolerances. The numerical floor is measured | `results/map/M1/` | 92% and 82% |
+| MAP-FIRST, first numbers | All 56 sites of the exact parent measured: published dictionaries where compatible, and a dictionary trained on the parent where none is, so no site passes by having no dictionary. The three remainders per site and jointly, KL against the floor, top-1 agreement, and graphs on a stratified sample of the project's own items | `results/map/first/` | 85% and 56% |
+| MAP-GAUGE, damage on released files | The full three-view damage audit, with null and positive controls, run on PrismML's 1-bit 1.7B and Boole-1.7B, handed to Track A as X3b. The first view alone (X3a) does not win it | `results/map/damage/released/` | 80% and 74% |
+| MAP-M2, full ledger | Every activation of every site assigned to a named part or to one named residual per site, the sum exact, on the stated input set | `results/map/M2/` | 90% and 90% |
+| MAP-L{n}-{site}, a layer closed | One site of one layer passes all four checks of section 3 on a fresh confirmation panel: exact ledger, residual removed by zero removal moves the output by no more than the floor, size stated, every part labelled and intervention-tested. There are 56 such trophies for the parent: 28 MLP sites (L0 to L27) and 28 attention sites | `results/map/closure/` | First closed site: 35%. Each site: second reviewer 24% (MLP) and 14% (attention) |
+| MAP-WIRING | Every connection between parts recorded. Weight-exact where the operation is linear or bilinear; input-conditioned where it is not, with the share each conditioned edge's weight-only estimate predicts | `results/map/wiring/` | 60% and 48% |
+| MAP-M4, every benchmark path | After a recipe is frozen: every item and every generated token of the ten benchmarks traced to validated roles, the joint residual removed on the same prefixes within the floor, and at least one predicted intervention per item confirmed | `results/map/M4/` | 10% and 3% |
+| MAP-CLOSED, the finish | All six levels: all 56 sites closed at once; the whole model with every residual removed moves the output by no more than the floor (B9); every benchmark path of the parent traced (B10); every role named and proven; the input-widening rule met | `results/map/closed/` | 6% and 1% |
+| MAP-1BIT-{file}, a converted model mapped | Each packed file from Track A mapped by the same scripts, with the full damage audit (X3b) and the role classification | `results/map/1bit/{hash}/` | 75% and 60% per file once M2 holds |
+| MAP-LFM2 and MAP-LFM3 | Each LFM parent taken to the same finish by the frozen procedure | `results/map/lfm2/`, `results/map/lfm3/` | Not judged by the first reviewer; second reviewer 0.8% and 0.4% |
 
 ## 3. The measures, defined once
 
@@ -90,9 +90,13 @@ Reporting rules:
 
 The residual of a site is its unexplained part, e = h − ĥ.
 
-1. **Remove it.** Replace e by its mean over D's discovery split (mean ablation) and run the whole model. Report zero ablation beside it, but the test uses the mean, because zero ablation also moves the residual's average offset, which is not unexplained computation.
-2. **Pass.** The site passes when that run's KL against the parent is within the floor.
-3. **Whole model.** The whole model passes when every site's residual is mean-ablated at once and the KL is within the floor.
+Unlabelled and failed parts count in e, not only reconstruction error.
+
+1. **Remove it twice.** Run the whole model with e replaced by zero, and again with e replaced by its mean over D's discovery split. Both are reported.
+2. **A constant is explained only when named.** A site may keep a constant offset c only if c is recorded as a structural term with its own evidence (the operation that produces it). An unnamed offset is residual, so the test is zero removal.
+3. **Pass.** The site passes when the zero-removal run's KL against the parent is within the floor on D's causal split, by a paired test with one-sided upper bounds, and the top token and named behaviours hold.
+4. **Whole model.** Every site's residual is removed at once. Single sites passing does not imply this: two backup paths can each be removable alone and not together.
+5. **What a pass means.** A residual that is large but leaves the output unchanged on D is reported with its energy as output-null on the stated domain, not as zero computation.
 
 ### 3D. Check 3, size stated
 
@@ -101,13 +105,15 @@ For every site, report:
 - the number of parts;
 - the mean and 99th-percentile number of parts active per token;
 - the bits needed to store the labels;
-- the trade curve of residual against number of parts, at every width tried.
+- the trade curve of residual against number of parts, at every width tried;
+- the full description length: encoder, decoder and graph parameters, data-dependent indexes, labels and code, against the native graph.
 
 These rules stop raw neurons or a lookup table from passing:
 
 1. **Every quantity is measured on held-out splits of D, never on discovery data.** A lookup table built on seen activations cannot reconstruct unseen ones, so it fails check 2 on held-out data.
 2. **A part counts as explained only when its label passes check 4.** Polysemantic native neurons fail there.
-3. **Equal function, equal accounting.** Splitting a part into two identical halves does not change the function (second, 1D), so role counts are reported under a fixed rule. Two parts whose decoders agree within a set cosine and whose activations agree within a set correlation on held-out data are one role. Both thresholds are fixed in step B5 before any count is read.
+3. **Equal function, equal accounting.** Splitting a part into two identical halves does not change the function (second, 1D), so role counts are reported under a fixed rule. Two parts whose decoders agree within a set cosine and whose activations agree within a set correlation on held-out data are one role. Both thresholds are fixed in step B5 before any count is read, and applied by complete-link clustering so that the grouping is transitive, with split and merge lineage kept.
+4. **A label must say more than its index.** A native unit qualifies only with a testable role description and a compact formula, not a memorized output table.
 
 ### 3E. Check 4, tested by intervention
 
@@ -116,11 +122,13 @@ For each role:
 1. **Write the predictions first.**
    - Write down, and hash before running, the predicted effect of each intervention: removal, scaling up and down, and patching from a matched context.
    - Write down the effect on named outputs: logit contrasts, the correct option's probability, a structured output's validity.
-2. **Tolerance.**
-   - The sign of the effect must be correct.
-   - The absolute error must be no larger than 0.1 logit-margin units plus 10% of the teacher's effect size (second, 1D).
-   - Each prediction must hold with a one-sided bound.
-3. **Controls.** Every test has a control: a random direction of equal norm and frequency, given the same intervention.
+   - Predictions come from the role's stated model, never from an earlier run of the same intervention.
+2. **Tolerance, per unit.**
+   - For a logit contrast: the sign is correct for any effect meaningfully above zero, and both one-sided bounds of the error lie within 0.1 logit plus 10% of the teacher's effect size (second, 1D).
+   - For probabilities and for structured validity: margins of their own, fixed in B8's specification before any test.
+   - A predicted near-zero effect needs an equivalence bound, not a sign.
+   - Necessity, sufficiency, scaling, patching, redundancy and joint effects are separate tests.
+3. **Controls.** Random directions matched on norm, frequency, layer and sensitivity; inactive roles; parent-against-parent. Label detection (precision and recall on hard negatives) and causal success are reported separately.
 4. **Preserve the residual.** Interventions are made as h′ = h + DΔ, so the residual is kept, not deleted (second, 2B).
 5. **Failure.** A role whose test fails counts as residual until a better role passes.
 
@@ -131,7 +139,7 @@ For each role:
    1. Add a fresh batch of n independent documents, from existing and new strata.
    2. Map it with the current parts.
    3. Count roles that are new and pass check 4.
-3. **When widening stops.** It stops when a fresh batch of n documents reveals no new role. The bound then stated is that a role firing in a share p of documents or more is missed with probability at most 5%, where p = 1 − 0.05^(1/n) (second, 1F). For n = 1,000 that is p = 0.30%. For n = 10,000 it is p = 0.030%.
+3. **When widening stops.** It stops when a fresh batch of n documents reveals no new role. For a role in a share p of documents, detected with probability q when present, the chance of missing it is (1 − pq)^n. To bound the chance of missing any of m roles at 5%, n ≥ ln(0.05/m) / ln(1 − pq). At p = 0.3%: 998 documents with q = 1; 1,996 with q = 0.5; 8,132 with q = 0.5 and m = 10,000 (`../research/plan-review-second-reviewer-support/checks.txt`). q is measured on planted roles. The batch that meets the rule is fresh and is not used for discovery.
 4. **Rare roles.** A role rarer than the stated bound stays on the open list as "below the coverage bound", with the bound printed. This is the ruling's "behaviour outside it stays on the open list", made a number.
 
 ## 4. What the research already established
@@ -227,8 +235,8 @@ Steps run in the order given unless marked independent.
      - unusual formatting;
      - multi-turn chat in the parent's template with thinking off.
   2. Screen every document against the ten benchmarks' items and their restatements.
-  3. Write the split manifests by one function from the real tokenizer and sequence length: discovery, label validation, causal validation, development, and a hashed confirmation split.
-  4. Start with a pilot of 128 sequences per stratum, up to 512 tokens, per split (second, 1G). Enlarge from observed prevalence by the rule of section 3F.
+  3. Write the split manifests by one function from the real tokenizer and sequence length, assigned by source document before chunking: discovery, label validation, effect weights, causal validation, development, and a hashed confirmation split.
+  4. Start with a pilot of 128 sequences per stratum, up to 512 tokens, per exploratory split (second, 1G). Long context has its own length bins up to the parent's supported context, with position and cache-boundary fixtures. Enlarge from observed prevalence by the rule of section 3F.
 - **Outputs:** D's manifests and hashes.
 - **Passes when:** the screen runs clean, the split check finds no shared interval or near copy, and the manifests are hashed.
 - **Depends on:** B1, for the tokenizer.
@@ -259,13 +267,13 @@ Steps run in the order given unless marked independent.
 - **Inputs:** the dictionaries of section 4, item 1, each pinned by revision and hash; B3's implementation; D; PrismML's 1-bit 1.7B and Boole-1.7B as Track A loaded them (X2).
 - **Work:**
   1. **Compatibility.** For each dictionary, record the checkpoint it was trained on, its hook, and its gain convention. Load Llama Scope 2 at the normalized hooks with the gain folded once. Base-model dictionaries are candidates, never assumed to fit the post-trained model.
-  2. **Per site.** For every MLP site and attention site, under every dictionary that covers it, report the three remainders of section 3B. Compare against native coordinates, a PCA basis of matched rank, and a sparse native-neuron baseline.
+  2. **Per site.** For every MLP site and attention site, under every compatible dictionary that covers it, report the three remainders of section 3B. A site no compatible dictionary covers gets one trained on the parent's activations from D's discovery split. Compare against native coordinates, a PCA basis of matched rank fitted on discovery data, and a sparse native-neuron baseline.
   3. **Jointly.** Replace every site at once with no error terms. Report KL against the parent and top-1 agreement, both against the floor, on same-prefix and free-running text. Repeat with error terms frozen at their mean.
   4. **Graphs.** Build attribution graphs for a stratified 100 of D's validation items, never the ruler's. Record completeness and replacement scores.
   5. **Sweeps.** Increase width and L0 separately, not together. Plot residual, joint fidelity, causal prediction error and unresolved share for each.
-  6. **Damage on released files.** Run on PrismML's and Boole's files, in the same pass as Track A's S4, the three-view damage audit of step B11. Use the frozen parent dictionary only here, since the other two views need dictionaries trained on the student. Add a parent-only round-to-nearest file and a parent-against-parent null.
-- **Outputs:** `results/map/first/`; `results/map/damage/released/`; the first X3.
-- **Passes when:** every site has numbers under every dictionary that covers it, the joint run is reported against the floor, and the null comes out at zero damage within its interval.
+  6. **Damage on released files.** Run on PrismML's and Boole's files, in the same pass as Track A's S4, the first view of the damage audit of step B11: the frozen parent dictionary only, since the other two views need dictionaries trained on the student. Add a parent-only round-to-nearest file and a parent-against-parent null.
+- **Outputs:** `results/map/first/`; `results/map/damage/released/`; X3a.
+- **Passes when:** all 56 sites have numbers, the joint run is reported against the floor, and the null comes out at zero damage within its interval. The parent's numbers do not wait for the released files.
 - **What the result changes:**
   - It chooses the starting basis for each site. The basis is chosen by causal validation and coverage, never by atom count.
   - It turns the open list into numbers.
@@ -280,12 +288,8 @@ Steps run in the order given unless marked independent.
 - **Rests on:** second, 1D (the ledger) and 1F; first, 1D.
 - **Work:**
   1. Fix the basis per site from B4.
-  2. Where the residual plateaus, add bases in this order, each measured before the next:
-     1. a wider dictionary;
-     2. a dictionary trained on the post-trained parent with D's discovery split;
-     3. a parameter decomposition of the same layer (code at S240);
-     4. a native factor graph of the operator.
-  3. Train every dictionary twice with different seeds. Match roles across seeds by the Hungarian method. A role counts only when it appears in both seeds or is merged with one that does. Split and merge history is kept under lineage IDs.
+  2. The native graph of B3 is the skeleton every basis sits on: every operation, tensor, channel, head, position and state has an ID, and each semantic basis is an overlay with its own named remainder. Where a site's residual does not fall, the next basis is chosen by the named failure found in B8's loop, not by a fixed order: a wider or parent-trained dictionary, a parameter decomposition (code at S240), conditional or interaction features, or the native factorization itself (`../research/plan-review-second-look.md`, section 4A).
+  3. Train every dictionary twice with different seeds. Match roles across seeds one to one by the Hungarian method and, separately, many to many. A role counts only when it appears in both seeds or is merged with one that does; an unmatched part stays unresolved until tested, never dropped. Split and merge history is kept under lineage IDs.
   4. Fix the role-equality thresholds of section 3D before any count is read.
   5. Write one unit record per part. A record holds:
      - canonical ID;
@@ -298,7 +302,7 @@ Steps run in the order given unless marked independent.
      - top, random and hard-negative contexts;
      - unresolved remainder (second, 1F).
 - **Outputs:** `results/map/M2/`, the unit records, the per-site residual ledger.
-- **Passes when:** the sum is exact at every site on every held-out split, every dictionary index is represented (dead and unseen ones included), and no label exists yet that was not tested.
+- **Passes when:** the sum is exact at every site on every held-out split, every dictionary index is represented (dead and unseen ones included), and every role is marked provisional until B6 and B8. This is accounting, not explanation.
 - **Depends on:** B4.
 
 #### B6. Labels
@@ -309,7 +313,7 @@ Steps run in the order given unless marked independent.
   1. **Draft.** For each part, draft a role hypothesis from discovery contexts with a local model. No paid API is used.
   2. **Split polysemantic parts.** Identify distinct contexts, fit competing partitions on discovery data, and validate separability on held-out contexts.
   3. **Score on held-out splits.** Score every hypothesis on the label-validation split by detection and fuzzing, with precision, recall and calibration.
-  4. **Blind human review.** Have blind human or deterministic checks review a stratified sample. Annotators do not see which model a part came from.
+  4. **Blind review.** Pin the local labelling model, its prompt, seed and role vocabulary. Have blind human or deterministic checks review a stratified sample, with acceptance thresholds fixed before results. A deterministic check tests the label's claim, not its wording. Annotators do not see which model a part came from.
   5. **Keep what fails.** A part whose label fails stays in the ledger as "unlabelled" and counts as residual for check 2. Failed labels are kept with their failure cases.
 - **Outputs:** labels inside the unit records; `results/map/labels/`.
 - **Passes when:** every part has either a label that passed or an "unlabelled" mark, and the pass rate is reported per layer and site.
@@ -322,8 +326,9 @@ Steps run in the order given unless marked independent.
 - **Work:**
   1. **Weight-exact paths.** Compute every linear path from the weights: residual writes to reads (decoder times encoder), attention output-value paths, and the head. These hold for any input.
   2. **Input-conditioned paths.** Represent as functions on edges, not fixed numbers: query-key routing with its softmax, the SwiGLU product of its two branches, normalization denominators, and thresholds.
-  3. **Report the share each weight-only estimate predicts.** For every conditioned edge, report the share of its measured effect on D that its weight-only estimate predicts.
+  3. **Report the share each weight-only estimate predicts.** For every conditioned edge, report the share of its measured effect on D's effect and causal splits that its weight-only estimate predicts, with its units and denominator.
   4. **Interactions.** Store bilinear and higher interactions as hyperedges, so that a product of two parts is not assigned to either alone.
+  5. **Compact, complete.** Edges are stored as factorized tensor contractions that can enumerate every legal edge, structural zeros included, without a dense table.
 - **Outputs:** `results/map/wiring/`, a factor graph with its edge functions and their measured coverage.
 - **Passes when:** every part's incoming and outgoing edges are recorded. Exact edges are flagged exact, and conditioned edges carry their measured share.
 - **Depends on:** B5. It runs alongside B6.
@@ -333,27 +338,37 @@ Steps run in the order given unless marked independent.
 #### B8. Causal tests and closing each site
 
 - **Goal:** level 6, one site at a time.
-- **Rests on:** sections 3C to 3F; second, 1D, 1F and 2B.
+- **Rests on:** sections 3C to 3F; second, 1D, 1F and 2B; `../research/plan-review-second-look.md`, sections 4B and 4C.
+- **First site as a method campaign.** From B4's evidence choose one site with a tractable causal gap and one contrasting hard site. Run the loop below on both, under the same frozen predicates as every site. The procedure that closes the first is reused on the rest. All 56 sites stay in the ledger from the start, and the hard site is never dropped for the easy one.
+- **The loop, per site:**
+  1. Replace the site with validated roles only and measure the discrepancy with the native output, by zero and by mean removal.
+  2. Find the contexts and residual directions whose removal changes the output most, including ones small in energy and large in effect.
+  3. For each, test named alternatives: a missing role, a context-dependent role, routing, a joint backup path, a wrong alignment, or a changed representation with the same function. Add a component from the native graph, a conditional dictionary or a targeted residual dictionary.
+  4. State its label as a falsifiable rule: trigger conditions, response direction, downstream effect, hard negatives, and what would disprove it.
+  5. Hash the predictions, then test with the controls of section 3E.
+  6. Freeze the version and confirm on a fresh causal panel. A failure returns to discovery as a new version; the failed panel is not reused as independent evidence.
 - **Work:**
   1. **Test every labelled role.** Use the procedure of section 3E, with necessity and sufficiency tested separately. Run joint ablations for parts that may be redundant backups of each other.
   2. **Track each site.** For each site, track the shares of its computation that are explained, unlabelled, failed and below the coverage bound. Also track its residual against the floor.
   3. **Close a site when it passes all four checks.** Each closed site is a trophy (MAP-L{n}-{site}).
-  4. **Diagnose open sites.** For a site that does not close, name the cause from the list in second, 1G: wrong hook, poor coverage, MLP approximation, query-key routing, multiplicative effects, error injection, behavioural drift, or too small a corpus. Then return it to B5 with that cause attached.
-  5. **Record the bounded certificate as a waypoint.** Record when the whole model first meets the second reviewer's bounded thresholds (5% residual per site, 95% recovery). It is never presented as the finish.
+  4. **Diagnose open sites.** For a site that does not close, record the leading hypotheses (not a certain cause) from the list in second, 1G: wrong hook, poor coverage, MLP approximation, query-key routing, multiplicative effects, error injection, behavioural drift, or too small a corpus. Then return it to the loop with those hypotheses attached.
+  5. **Record the bounded certificate as a waypoint.** Record when the whole model first meets the second reviewer's bounded thresholds (5% residual per site, 95% joint recovery with no error terms, no more than 1 raw point of behaviour lost). It is never presented as the finish.
+  6. **Hand on validated subsets.** Each frozen subset of roles that passes is handed to B12 as it passes. No other site or track waits for one open site.
 - **Outputs:** `results/map/closure/`, the open list per site.
 - **Depends on:** B6, B7.
 
 #### B9. Closing the whole model
 
-- **Goal:** the finish line.
+- **Goal:** joint closure of the parent, one condition of the finish.
 - **Work:**
-  1. With every site closed, mean-ablate every residual at once and run the whole model on D's confirmation split. The confirmation split is read here for the first time.
-  2. Apply the widening rule of section 3F until it is met.
+  1. Apply the widening rule of section 3F until it is met, on discovery data.
+  2. Then, with every site closed, remove every residual at once by the rule of section 3C, the residuals of other operations included, and run the whole model on D's confirmation split, read here once. A failure is recorded; a changed map is a new version tested on unused confirmation data.
 - **Outputs:** `results/map/closed/`.
 - **Passes when:**
   - the KL is within the floor;
   - every role is named and has passed check 4;
   - the widening rule is met.
+- **The finish (MAP-CLOSED)** needs B9 and B10 on the parent: all six levels.
 - **Depends on:** B8 for all 56 sites.
 
 ### Phase 5. Behaviour, converted models and the LFM family
@@ -366,15 +381,15 @@ Steps run in the order given unless marked independent.
   - Only after Track A has frozen a recipe and scored it (hand-off X5). Mapping these items is evaluation, and nothing learned here changes a frozen recipe.
   - Any change it leads to opens a new development cycle, confirmed on data its development has not seen.
 - **Work:**
-  1. For every item of the ten benchmarks, and for every generated token of its answer, build the attribution graph through the map's parts, residuals explicit.
-  2. Report the residual share per token.
+  1. For every item of the ten benchmarks, and for every generated token of its answer as the scorer produced it (seeds, stops and truncations kept), build the attribution graph through the map's parts, residuals explicit.
+  2. For each item, remove the joint residual on the same prefixes and compare the output KL with the floor. Report residual energy per token beside it.
   3. Confirm at least one predicted intervention per item.
   4. Do this for the parent, and for each frozen 1-bit model, item by item side by side.
 - **Outputs:** `results/map/M4/`.
-- **Passes when:** every item and every token has its trace, the residual share is within the floor, and the item's intervention is confirmed. An item that fails stays on the open list.
+- **Passes when:** every item and every token has its trace, the residual removal is within the floor, and the item's intervention is confirmed. An item that fails stays on the open list. Traces on a validated subset may start earlier, but the trophy needs every item.
 - **Depends on:** X5, B9 for the finish (traces may start once B8 has closed the sites they pass through).
 
-#### B11. Mapping each 1-bit model: the damage gauge (hand-off X3)
+#### B11. Mapping each 1-bit model: the damage gauge (hand-off X3b)
 
 - **Goal:** level 6 for converted models. What conversion destroyed, measured without mistaking a moved feature for a lost one.
 - **Rests on:**
@@ -395,20 +410,22 @@ Steps run in the order given unless marked independent.
      - compensated by another mechanism;
      - unresolved.
   3. **Weight by importance.** Weight each role by its logit influence on D's validation items.
-  4. **Report:**
+  4. **Rules and controls.** Roles are matched many to many by support, activation and causal effect, not cosine alone. A role is unresolved unless the evidence meets a state's test; lost needs a powered absence test and restoration support. Positive controls: copies of the parent with chosen roles removed or shifted, which the gauge must find.
+  5. **Report:**
      - role-count, prevalence-weighted and effect-weighted fractions, each over the fixed teacher inventory;
      - lost / total as a lower bound, and (lost + unresolved) / total as an upper bound;
      - every figure against the seed baseline and the parent-against-parent null.
-- **Outputs:** `results/map/1bit/{hash}/`, handed to Track A as X3.
-- **Passes when:** the null shows no damage within its interval, and every role of the parent's inventory has a state.
+- **Outputs:** `results/map/1bit/{hash}/`, handed to Track A as X3b.
+- **Passes when:** the null shows no damage within its interval, the positive controls are found, all three views ran, and every role of the parent's inventory has a state.
 - **Depends on:** B4 for the first version. Its full form needs B5 and B6 on the parent.
 
 #### B12. Map weights for the map-guided race (hand-off X4)
 
 - **Work:**
   1. Freeze the dictionaries, the effect weights and the intervention targets for the layers Track A's race uses (`conversion-track.md`, A4.6), from roles that passed check 4.
-  2. Supply matched random directions of equal number, norm and frequency for arm D.
-- **Depends on:** B8 for those layers.
+  2. Supply matched random directions of equal number, norm and frequency for arm D, shuffled weights for E_shuffled and random targets for F_random.
+  3. Effect weights come from D's effect split only. State the subset's coverage and its unresolved roles.
+- **Depends on:** B8's validated subset for those layers. It runs as soon as a subset passes and waits for nothing in B9 to B11.
 
 #### B13. The LFM family
 
@@ -418,7 +435,7 @@ Steps run in the order given unless marked independent.
   - `../research/batch-15-comparison.md`, section 3, items 6 and 7;
   - `../../PLAN.md`, rows C142 and C161.
 - **Work:**
-  1. **Freeze the procedure** before either LFM model's quality is evaluated:
+  1. **Freeze the procedure** before Track A's lock F2 and before either LFM model's quality is evaluated:
      - the role ontology;
      - the hook semantics;
      - the dictionary width rules from native dimensions;
@@ -428,7 +445,7 @@ Steps run in the order given unless marked independent.
      - the causal thresholds;
      - what to do with a poorly reconstructed target dictionary.
      What carries across is the procedure, not Qwen's coordinates.
-  2. **Pin each LFM parent** and run B1 to B3 on it.
+  2. **Pin each LFM parent** and run B1 to B3 on it. Sites are counted from the files: LFM2-1.2B has 32 (16 feed-forward, 10 convolution, 6 attention) and LFM3-1.7B 48 (24 feed-forward, 13 convolution, 11 attention), with norms, gates, embedding and cache in the structural ledger. LFM2's query and key gains, LFM3's head gates, post-sublayer norms and window masks get their own operation IDs and parity fixtures.
   3. **Short convolution, exactly from the weights.**
      - y_t = W_O[C_t ⊙ Σ_r k_r ⊙ B_{t−r} ⊙ X_{t−r}], with 3 taps in LFM2 and 7 in LFM3.
      - The tap order is checked against the library's cross-correlation storage before any role is assigned to a tap.
@@ -437,16 +454,16 @@ Steps run in the order given unless marked independent.
      - The rolling cache is a node of the graph, checked at chunk and document boundaries.
   4. **Attention and MLP dictionaries.** Train them from the LFM parent's own activations, since none is published. Add LFM3's sigmoid head gate as an input-dependent multiplier, and its normalization after every sublayer.
   5. **Align with Qwen** on raw text character spans, never token IDs. Report algorithm transfer, role correspondence, effect equivalence and retention transfer separately. A role absent in the LFM parent is not imposed from Qwen.
-  6. **Take each LFM parent to the finish** of section 1, then map Track A's LFM files by B11.
+  6. **Take each LFM parent to the finish** of section 1, then map Track A's LFM files by B11. Map results on a target are not shown to Track A until its first transfer is recorded.
 - **Outputs:** `results/map/lfm2/`, `results/map/lfm3/`.
 
 ## 6. Stop rules
 
-1. **Failed check.** A step stops and reports when its acceptance check fails, an input does not match its manifest, or a result contradicts section 4.
+1. **Failed check.** A step stops and reports when its acceptance check fails or an input does not match its manifest. A result that contradicts section 4 is investigated, not suppressed.
 2. **Unconfirmed dictionary.** No dictionary is used whose checkpoint, hook and gain convention are not confirmed.
 3. **No hidden error terms.** No number is reported with error terms silently restored. Every result states whether residuals were removed, frozen or kept.
 4. **Benchmark separation.** No ruler item is read before X5. No reserve item is ever read.
-5. **No count from one seed.** A count of roles from one seed alone is not reported as a count.
+5. **No count from one seed.** A count of roles from one seed alone is not reported as a count of roles. A raw count of dictionary entries is an engineering fact and may be reported as such.
 
 ## 7. What this agent never does
 
