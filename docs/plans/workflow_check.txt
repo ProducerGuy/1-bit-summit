@@ -10,5 +10,6 @@ PASS Conversion never qualifies: the parent's paths and the map's finish are not
 PASS Recovery training starts before any ruler score or S4
 PASS Evaluator not approved: no counted score runs, foundation work does
 Ready before any owner decision: A1.2, B1
+Ready now that every decision is ruled (evaluator not yet built): A1.2, A1.3build, A1.7, A4.3, B1, EVALUATOR
 A leaked ruler result is not a graph state: the affected lineage needs a fresh H panel for independent confirmation (shared-rules.md, section 3, rule 7).
 All checks passed. Static and synthetic only; no model was run.
