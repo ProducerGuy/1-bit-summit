@@ -1,0 +1,20 @@
+Proposed graph: 52 nodes, 96 edges, acyclic
+Plain transfer independent of semantic mapping; map race requires X4; closure requires B9 and B10.
+Optional T2-based pilot + monolithic preregistration produces a cycle (conditional).
+Widening bound p=0.003, q=1, m=1: n=998
+Widening bound p=0.003, q=0.5, m=1: n=1996
+Widening bound p=0.003, q=0.5, m=10000: n=8132
+Illustration: candidate CI (0.018, 0.019) fits floor upper 0.02 but does not prove candidate <= true floor.
+Output-null residual energy: 0.6923076923076923 with identical output.
+Paired simple-item reserve (d=.1, delta=0.02, two-sided alpha=.05, power=.9): 2627
+Paired simple-item reserve (d=.1, delta=0.01, two-sided alpha=.05, power=.9): 10508
+Paired simple-item reserve (d=.1, delta=0.005, two-sided alpha=.05, power=.9): 42030
+T4 maximum SE at 90% power, z=1.6449: 0.478403 raw points
+T4 maximum SE at 90% power, z=1.9600: 0.431897 raw points
+T8 maximum SE at 90% power, parent=58.24: 0.19901550253307299
+Ten tasks: five retention points at parent 58.24 =  2.9120000000000004 raw mean points.
+Odds warning A: P(T2)=90% > P(T0)=72% despite stated prerequisite, if both unconditional.
+Odds warning B: P(MAP-M2)=90% > P(MAP-FIRST)=56% despite stated prerequisite, if both unconditional.
+Odds warning B: P(MAP-M2)=90% > P(MAP-M1)=82% despite stated prerequisite, if both unconditional.
+Zero signs: scale=+0, different 16-byte sign patterns decode to identical zeros but are byte-distinct.
+All static checks passed. No model run.

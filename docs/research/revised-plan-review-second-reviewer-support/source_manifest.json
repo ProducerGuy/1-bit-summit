@@ -1,0 +1,46 @@
+{
+  "archive_comment": "284130deff3a5ff747d28411624d8fc0bc0f225b",
+  "archive_sha256": "ad17b7fd57a4dcefd5a71316ea39e37f31ebc102a725ecffc6ab04b1fbe1fc8a",
+  "files": {
+    "docs/plans/shared-rules.md": {
+      "sha256": "eed009b32027b984461c67e9d5be804e87fc2d4684aba73b2a4b7653ca91f754",
+      "bytes": 21885
+    },
+    "docs/plans/conversion-track.md": {
+      "sha256": "2d1dfcdc74c355dae5ba7b42df0bb971e6e0fe657a6fc620039c535f5b1c41e2",
+      "bytes": 51435
+    },
+    "docs/plans/map-track.md": {
+      "sha256": "aa7f164c465a34f235f50eb928e952552cf5cb926cac50a8b5eedac834c31c8b",
+      "bytes": 41016
+    },
+    "docs/research/plan-review-comparison.md": {
+      "sha256": "ea9f4aeac89a349da06f0adb3e8207658f78e4f1bc78d79fbf03ce67d6e7f333",
+      "bytes": 19798
+    },
+    "docs/ruler-spec.md": {
+      "sha256": "d7405d8a14e0a2f6fc877e4909f179ab0e86d7cb1e354f9cd3dd3ed192adfd36",
+      "bytes": 14498
+    },
+    "docs/trials.md": {
+      "sha256": "8a9fc5de053b5f7896927a45c1c23398494d26969180366c6d3e0c9afa0ab310",
+      "bytes": 18927
+    },
+    "docs/ranked-work.md": {
+      "sha256": "6cdaeba0f28dcbcda7aebe9999a06d9bf307d4249a29840eb2f5ae2dbebb26e3",
+      "bytes": 8582
+    },
+    "docs/specs/s1-tool-data-screen.md": {
+      "sha256": "bcfa4239f3105d1cc836d790b8a6b7247b5df320c973ccab71a740ee23f4d187",
+      "bytes": 10635
+    },
+    "docs/specs/s4-damage-map.md": {
+      "sha256": "bd51a85257135ee191447f7ce5087d777c242f6f6d32b6d35723bd4448faffec",
+      "bytes": 19985
+    },
+    "PLAN.md": {
+      "sha256": "a979953c0f72d4dd768e3a22eb68784c05001cb6a554a7d7af5827760cee07b0",
+      "bytes": 303769
+    }
+  }
+}
