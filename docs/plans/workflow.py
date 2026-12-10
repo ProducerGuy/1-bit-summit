@@ -194,6 +194,9 @@ assert all(ok for _, ok in S)
 # Ready on day one, with no owner decision yet.
 day1 = sorted(k for k in N if ready({}, k) and not k.startswith("D") and k not in ("AUDIT_AUTH",))
 print("Ready before any owner decision:", ", ".join(day1))
+ruled = {k: "PASS" for k in N if k.startswith("D") or k == "AUDIT_AUTH"}
+print("Ready now that every decision is ruled (evaluator not yet built):",
+      ", ".join(sorted(k for k in N if ready(ruled, k))))
 print("A leaked ruler result is not a graph state: the affected lineage needs a fresh H panel for"
       " independent confirmation (shared-rules.md, section 3, rule 7).")
 print("All checks passed. Static and synthetic only; no model was run.")
