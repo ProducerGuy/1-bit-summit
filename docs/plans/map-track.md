@@ -70,7 +70,7 @@ Measured in B3:
 1. On D's development split, run the parent with the same weights in FP32 and in BF16 through the same reference implementation.
 2. Compute per-token KL from FP32 logits, with the tail as a log-sum-exp.
 3. The floor is the pair (mean over tokens, 99th percentile), with a bootstrap interval over documents, not tokens.
-4. "Within the floor" means a measured KL whose mean and 99th percentile are both no larger than the floor's upper bounds.
+4. This section defines the control distribution and its summaries. The only passing rule for "within the floor" is the paired-excess test of section 3C under decision D12, with its reference precision, KL direction, units and per-stratum tolerances stated.
 
 ### 3B. The three remainders, per site
 
@@ -370,7 +370,7 @@ Steps run in the order given unless marked independent.
   2. Then, with every site closed, remove every residual at once by the rule of section 3C, the residuals of other operations included, and run the whole model on D's confirmation split, read here once. A failure is recorded; a changed map is a new version tested on unused confirmation data.
 - **Outputs:** `results/map/closed/`.
 - **Passes when:**
-  - the KL is within the floor;
+  - every required metric and stratum passes the paired-excess test of section 3C jointly, the residuals of operations outside the 56 sites included;
   - every role is named and has passed check 4;
   - the widening rule is met.
 - **The finish (MAP-CLOSED)** needs B9 and B10 on the parent: all six levels.
@@ -392,7 +392,7 @@ Steps run in the order given unless marked independent.
   3. Confirm at least one predicted intervention per item.
   4. Do this for the parent, and for each frozen 1-bit model, item by item side by side.
 - **Outputs:** `results/map/M4/`.
-- **Passes when:** every item and every token has its trace, the residual removal is within the floor, and the item's intervention is confirmed. An item that fails stays on the open list. Traces on a validated subset may start earlier, but the trophy needs every item.
+- **Passes when:** every item and every token has its trace under definitions frozen before the audit, the roles on each path are covered by validated role evidence, the residual removal passes the test of section 3C, and the item's predicted intervention is confirmed. An underpowered item stays open. An item that fails stays on the open list. Traces on a validated subset may start earlier, but the trophy needs every item.
 - **Depends on:** the parent's pinned generations and the owner's audit authorization (parent); X5 (each 1-bit model); B9 for the finish (traces may start once B8 has closed the sites they pass through). Multi-turn BFCL includes tool execution and state; every sampled GPQA answer is traced. One intervention per item is a minimum, reported beside the coverage of roles each path crosses.
 
 #### B11. Mapping each 1-bit model: the damage gauge (hand-off X3b)
@@ -469,7 +469,7 @@ Steps run in the order given unless marked independent.
 1. **Failed check.** A step stops and reports when its acceptance check fails or an input does not match its manifest. A result that contradicts section 4 is investigated, not suppressed.
 2. **Unconfirmed dictionary.** No dictionary is used whose checkpoint, hook and gain convention are not confirmed.
 3. **No hidden error terms.** No number is reported with error terms silently restored. Every result states whether residuals were removed, frozen or kept.
-4. **Benchmark separation.** No ruler item is read before X5. No reserve item is ever read.
+4. **Benchmark separation.** No ruler item is read in development. The parent's pinned generations are read only in the audit context under its approval (B10), and a 1-bit model's only after X5. No reserve item is ever read.
 5. **No count from one seed.** A count of roles from one seed alone is not reported as a count of roles. A raw count of dictionary entries is an engineering fact and may be reported as such.
 
 ## 7. What this agent never does

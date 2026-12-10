@@ -1,103 +1,206 @@
 {
  "D1": {
-  "what": "owner decision D1",
+  "what": "decision D1",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D2": {
-  "what": "owner decision D2",
+  "what": "decision D2",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D3": {
-  "what": "owner decision D3",
+  "what": "decision D3",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D4": {
-  "what": "owner decision D4",
+  "what": "decision D4",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D5": {
-  "what": "owner decision D5",
+  "what": "decision D5",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D6": {
-  "what": "owner decision D6",
+  "what": "decision D6",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D7": {
-  "what": "owner decision D7",
+  "what": "decision D7",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D8": {
-  "what": "owner decision D8",
+  "what": "decision D8",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D9": {
-  "what": "owner decision D9",
+  "what": "decision D9",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D10": {
-  "what": "owner decision D10",
+  "what": "decision D10",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D11": {
-  "what": "owner decision D11",
+  "what": "decision D11",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D12": {
-  "what": "owner decision D12",
+  "what": "decision D12",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "D13": {
-  "what": "owner decision D13",
+  "what": "decision D13",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
+ },
+ "D14": {
+  "what": "decision D14",
+  "kind": "decision",
+  "deps": [],
+  "trophy": null
+ },
+ "D15": {
+  "what": "decision D15",
+  "kind": "decision",
+  "deps": [],
+  "trophy": null
  },
  "AUDIT_AUTH": {
-  "what": "owner authorizes Track B's audit context to read the parent's ruler generations",
+  "what": "Track B's audit context may read the parent's pinned ruler generations",
+  "kind": "decision",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "EVALUATOR": {
-  "what": "isolated evaluator built, its hash approved under D13",
+  "what": "isolated evaluator built, boundary tested with planted forbidden records",
+  "kind": "task",
   "deps": [
    {
     "on": "D13",
     "need": "pass"
+   },
+   {
+    "on": "A1.3build",
+    "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
+ },
+ "RA_pilot": {
+  "what": "run authorization: small-decoder pilots and memory measurements",
+  "kind": "authorization",
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RA_recovery": {
+  "what": "run authorization: recovery campaign from released files",
+  "kind": "authorization",
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RA_race": {
+  "what": "run authorization: parent-derived race and ladder retraining",
+  "kind": "authorization",
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RA_map": {
+  "what": "run authorization: dictionary training, labelling and interventions",
+  "kind": "authorization",
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
  },
  "B1": {
   "what": "byte inventory, hand-off X0",
+  "kind": "task",
   "deps": [],
-  "trophies": [
-   "MAP-M0"
-  ]
+  "trophy": null
  },
- "B2": {
-  "what": "map corpus D",
+ "MAP-M0": {
+  "what": "byte inventory complete",
+  "kind": "trophy",
   "deps": [
    {
     "on": "B1",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": "MAP-M0"
+ },
+ "B2": {
+  "what": "map corpus D",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "B1",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
  },
  "B3": {
-  "what": "exact rebuild and floor, hand-off X1",
+  "what": "exact rebuild, parity, then the floor; hand-off X1",
+  "kind": "task",
   "deps": [
    {
     "on": "B1",
@@ -112,12 +215,22 @@
     "need": "pass"
    }
   ],
-  "trophies": [
-   "MAP-M1"
-  ]
+  "trophy": null
+ },
+ "MAP-M1": {
+  "what": "exact rebuild and floor",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B3",
+    "need": "pass"
+   }
+  ],
+  "trophy": "MAP-M1"
  },
  "A1.1": {
   "what": "receive and check the parent",
+  "kind": "task",
   "deps": [
    {
     "on": "B1",
@@ -132,27 +245,43 @@
     "need": "done"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A1.2": {
   "what": "codec: T1a lossless import, T1b strict fixtures",
+  "kind": "task",
   "deps": [],
-  "trophies": []
+  "trophy": null
  },
  "A1.2c": {
-  "what": "T1c: a strict file in an unmodified upstream runtime",
+  "what": "a strict file in an unmodified upstream runtime",
+  "kind": "task",
   "deps": [
    {
     "on": "A1.2",
     "need": "pass"
    }
   ],
-  "trophies": [
-   "T1"
-  ]
+  "trophy": null
+ },
+ "T1": {
+  "what": "T1a, T1b and T1c",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "A1.2",
+    "need": "pass"
+   },
+   {
+    "on": "A1.2c",
+    "need": "pass"
+   }
+  ],
+  "trophy": "T1"
  },
  "A2.1cfg": {
   "what": "S2 coordinate and configuration check",
+  "kind": "task",
   "deps": [
    {
     "on": "B1",
@@ -163,10 +292,11 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A2.3pre": {
   "what": "runtime preflight on text that is not the ruler",
+  "kind": "task",
   "deps": [
    {
     "on": "A2.1cfg",
@@ -177,20 +307,22 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A1.3build": {
   "what": "ruler rewrite: parsers, sandbox, scorer fixtures",
+  "kind": "task",
   "deps": [
    {
     "on": "D4",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "F0": {
   "what": "lock F0",
+  "kind": "task",
   "deps": [
    {
     "on": "A1.1",
@@ -225,14 +357,15 @@
     "need": "pass"
    },
    {
-    "on": "D9",
+    "on": "D15",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A1.3score": {
-  "what": "score parent, released file and Boole; integrity and history reported apart",
+  "what": "score parent, released file and Boole",
+  "kind": "task",
   "deps": [
    {
     "on": "F0",
@@ -243,32 +376,37 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "RULER_INTEGRITY": {
   "what": "repeatability, stored form, fixtures, every item scored",
+  "kind": "task",
   "deps": [
    {
     "on": "A1.3score",
     "need": "done"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "T0": {
-  "what": "integrity plus the historical comparisons as D9 rules",
+  "what": "integrity, with the historical comparisons as D9 rules",
+  "kind": "trophy",
   "deps": [
    {
     "on": "RULER_INTEGRITY",
     "need": "pass"
+   },
+   {
+    "on": "D9",
+    "need": "pass"
    }
   ],
-  "trophies": [
-   "T0"
-  ]
+  "trophy": "T0"
  },
  "A1.5": {
   "what": "training text and teacher targets",
+  "kind": "task",
   "deps": [
    {
     "on": "A1.1",
@@ -279,68 +417,74 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "F1p": {
-  "what": "lock F1, pilot part",
+  "what": "lock F1, pilot part: pilot protocols frozen before any data-dependent pilot",
+  "kind": "task",
   "deps": [
-   {
-    "on": "F0",
-    "need": "pass"
-   },
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "D3",
+    "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A1.4": {
-  "what": "reserve V, pilot on fixed files, screen, selector regret on V_audit",
+  "what": "reserve V: V_pilot, V_select, V_audit; pilot on fixed files",
+  "kind": "task",
   "deps": [
    {
     "on": "F1p",
     "need": "pass"
+   },
+   {
+    "on": "A1.1",
+    "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A1.7": {
   "what": "training memory and throughput",
+  "kind": "task",
   "deps": [
    {
-    "on": "D1",
-    "need": "pass"
-   },
-   {
-    "on": "D2",
+    "on": "RA_pilot",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A2.1": {
   "what": "S2 forensics",
+  "kind": "task",
   "deps": [
    {
     "on": "A2.1cfg",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A2.2": {
   "what": "S3 grouping check",
+  "kind": "task",
   "deps": [
    {
     "on": "A1.2",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A2.3": {
   "what": "S4 damage map with the first view X3a",
+  "kind": "task",
   "deps": [
    {
     "on": "A2.3pre",
@@ -351,10 +495,11 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A2.4": {
-  "what": "S5 and the block swap",
+  "what": "S5 and the block swap; loss limit frozen before the projected file is evaluated",
+  "kind": "task",
   "deps": [
    {
     "on": "A1.1",
@@ -363,12 +508,21 @@
    {
     "on": "A1.2",
     "need": "pass"
+   },
+   {
+    "on": "F1p",
+    "need": "pass"
+   },
+   {
+    "on": "A1.4",
+    "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
- "A3.1": {
-  "what": "scales and gains from the released file",
+ "L_rec": {
+  "what": "recovery pre-data lock: inputs, splits and outcomes frozen",
+  "kind": "task",
   "deps": [
    {
     "on": "A1.2",
@@ -379,38 +533,71 @@
     "need": "pass"
    },
    {
-    "on": "D2",
+    "on": "RA_recovery",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
+ },
+ "A3.1": {
+  "what": "scales and gains from the released file, trained on T",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "L_rec",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "F1s": {
+  "what": "lock F1, selection part",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A1.4",
+    "need": "pass"
+   },
+   {
+    "on": "F1p",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
  },
  "A3.2": {
-  "what": "signs and scales",
+  "what": "signs and scales from the file of A3.1 chosen on V",
+  "kind": "task",
   "deps": [
    {
     "on": "A3.1",
     "need": "done"
-   }
-  ],
-  "trophies": []
- },
- "A3.3": {
-  "what": "on-policy stage, early and late",
-  "deps": [
+   },
    {
-    "on": "A1.5",
+    "on": "A1.4",
     "need": "pass"
    },
    {
-    "on": "D2",
+    "on": "F1s",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
+ },
+ "A3.3": {
+  "what": "on-policy stage, early and late",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "L_rec",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
  },
  "A3.4": {
   "what": "Boole projected, second start",
+  "kind": "task",
   "deps": [
    {
     "on": "A2.4",
@@ -419,12 +606,21 @@
    {
     "on": "A3.1",
     "need": "done"
+   },
+   {
+    "on": "A1.4",
+    "need": "pass"
+   },
+   {
+    "on": "F1s",
+    "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A3.score": {
-  "what": "recovery rungs scored",
+  "what": "recovery stage scored; one instance per stage submitted",
+  "kind": "task",
   "deps": [
    {
     "on": "A3.1",
@@ -443,16 +639,22 @@
     "need": "pass"
    }
   ],
-  "trophies": [
-   "R75",
-   "R80",
-   "R85",
-   "R90",
-   "R95"
-  ]
+  "trophy": null
+ },
+ "R-rungs": {
+  "what": "R75 to R95, each its own predicate on the recovery lineage",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "A3.score",
+    "need": "done"
+   }
+  ],
+  "trophy": "R-rungs"
  },
  "A4.1": {
   "what": "two strict floors of the parent",
+  "kind": "task",
   "deps": [
    {
     "on": "F0",
@@ -471,10 +673,11 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
- "T2": {
+ "T2score": {
   "what": "both floors scored",
+  "kind": "task",
   "deps": [
    {
     "on": "A4.1",
@@ -489,12 +692,22 @@
     "need": "pass"
    }
   ],
-  "trophies": [
-   "T2"
-  ]
+  "trophy": null
  },
- "A4.1L": {
-  "what": "bottleneck ladder and repair tickets",
+ "T2": {
+  "what": "both floors scored",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "T2score",
+    "need": "done"
+   }
+  ],
+  "trophy": "T2"
+ },
+ "A4.1Lf": {
+  "what": "forward-only bottleneck ladder and repair tickets",
+  "kind": "task",
   "deps": [
    {
     "on": "A4.1",
@@ -505,38 +718,26 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A4.3": {
   "what": "small-decoder pilots",
+  "kind": "task",
   "deps": [
    {
-    "on": "D1",
+    "on": "RA_pilot",
     "need": "pass"
    },
    {
-    "on": "D2",
+    "on": "F1p",
     "need": "pass"
    }
   ],
-  "trophies": []
- },
- "A4.2": {
-  "what": "compensating start P1",
-  "deps": [
-   {
-    "on": "A4.1",
-    "need": "pass"
-   },
-   {
-    "on": "A4.3",
-    "need": "done"
-   }
-  ],
-  "trophies": []
+  "trophy": null
  },
  "A4.4base": {
   "what": "common optimizer fixture and baseline specification",
+  "kind": "task",
   "deps": [
    {
     "on": "A4.3",
@@ -547,32 +748,45 @@
     "need": "pass"
    },
    {
-    "on": "D2",
+    "on": "RA_race",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
- "F1s": {
-  "what": "lock F1, selection part",
+ "A4.1Lr": {
+  "what": "retraining ladder with constraints relaxed",
+  "kind": "task",
   "deps": [
    {
-    "on": "A1.4",
+    "on": "A4.1Lf",
+    "need": "done"
+   },
+   {
+    "on": "A4.4base",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "A4.2": {
+  "what": "compensating start P1 from the packed floors",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A4.1",
     "need": "pass"
    },
    {
     "on": "A4.3",
     "need": "done"
-   },
-   {
-    "on": "F1p",
-    "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A4.4": {
   "what": "the race: starts crossed with optimizers and objectives",
+  "kind": "task",
   "deps": [
    {
     "on": "A4.4base",
@@ -583,7 +797,7 @@
     "need": "done"
    },
    {
-    "on": "A4.1L",
+    "on": "A4.1Lf",
     "need": "done"
    },
    {
@@ -595,12 +809,22 @@
     "need": "pass"
    }
   ],
-  "trophies": [
-   "T3"
-  ]
+  "trophy": null
+ },
+ "T3": {
+  "what": "the race run under its preregistered design, winner chosen by the rule",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "A4.4",
+    "need": "done"
+   }
+  ],
+  "trophy": "T3"
  },
  "A4.5": {
-  "what": "confirm T4 and climb the rungs",
+  "what": "fresh confirmation runs of the frozen winner on the ruler",
+  "kind": "task",
   "deps": [
    {
     "on": "A4.4",
@@ -619,18 +843,63 @@
     "need": "pass"
    }
   ],
-  "trophies": [
-   "T4",
-   "F75",
-   "F80",
-   "F85",
-   "F90",
-   "F95",
-   "T6"
-  ]
+  "trophy": null
+ },
+ "T4": {
+  "what": "non-inferior to the released file",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "A4.5",
+    "need": "done"
+   }
+  ],
+  "trophy": "T4"
+ },
+ "F-rungs": {
+  "what": "F75 to F95, each its own predicate",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "A4.5",
+    "need": "done"
+   }
+  ],
+  "trophy": "F-rungs"
+ },
+ "T6": {
+  "what": "positive lower bound against a frozen comparator",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "A4.5",
+    "need": "done"
+   }
+  ],
+  "trophy": "T6"
+ },
+ "QUAL": {
+  "what": "a preregistered qualifying Qwen recipe: retention lower bound at least 70% with guardrails",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A4.5",
+    "need": "done"
+   },
+   {
+    "on": "D3",
+    "need": "pass"
+   },
+   {
+    "on": "D14",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
  },
  "A4.6": {
   "what": "map-guided race",
+  "kind": "task",
   "deps": [
    {
     "on": "B8.first",
@@ -645,25 +914,36 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A4.7": {
   "what": "toward 99%",
+  "kind": "task",
   "deps": [
    {
     "on": "A4.5",
     "need": "done"
    }
   ],
-  "trophies": [
-   "T8"
-  ]
+  "trophy": null
  },
- "F2": {
-  "what": "lock F2 on a qualifying Qwen recipe",
+ "T8": {
+  "what": "99% by the direct contrast",
+  "kind": "trophy",
   "deps": [
    {
-    "on": "A4.5",
+    "on": "A4.7",
+    "need": "done"
+   }
+  ],
+  "trophy": "T8"
+ },
+ "F2": {
+  "what": "lock F2 on the first qualifying Qwen recipe",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "QUAL",
     "need": "pass"
    },
    {
@@ -671,10 +951,11 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "A5.lfm2": {
   "what": "frozen transfer to LFM2-1.2B",
+  "kind": "task",
   "deps": [
    {
     "on": "F2",
@@ -685,12 +966,22 @@
     "need": "pass"
    }
   ],
-  "trophies": [
-   "T5a"
-  ]
+  "trophy": null
+ },
+ "T5a": {
+  "what": "transfer test on LFM2",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "A5.lfm2",
+    "need": "done"
+   }
+  ],
+  "trophy": "T5a"
  },
  "A5.lfm3": {
   "what": "frozen transfer to LFM3-1.7B",
+  "kind": "task",
   "deps": [
    {
     "on": "F2",
@@ -701,15 +992,25 @@
     "need": "done"
    }
   ],
-  "trophies": [
-   "T5b"
-  ]
+  "trophy": null
  },
- "A6": {
-  "what": "replication",
+ "T5b": {
+  "what": "transfer test on LFM3",
+  "kind": "trophy",
   "deps": [
    {
-    "on": "A4.5",
+    "on": "A5.lfm3",
+    "need": "done"
+   }
+  ],
+  "trophy": "T5b"
+ },
+ "A6": {
+  "what": "replication runs",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "T4",
     "need": "pass"
    },
    {
@@ -717,24 +1018,52 @@
     "need": "pass"
    }
   ],
-  "trophies": [
-   "T7"
-  ]
+  "trophy": null
+ },
+ "T7": {
+  "what": "exact replay and independent replication",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "A6",
+    "need": "done"
+   }
+  ],
+  "trophy": "T7"
  },
  "B4p": {
   "what": "first measurement on the parent",
+  "kind": "task",
   "deps": [
    {
     "on": "B3",
     "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
    }
   ],
-  "trophies": [
-   "MAP-FIRST"
-  ]
+  "trophy": null
+ },
+ "MAP-FIRST": {
+  "what": "all 56 sites measured, coverage reported as D10 rules",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B4p",
+    "need": "done"
+   },
+   {
+    "on": "D10",
+    "need": "pass"
+   }
+  ],
+  "trophy": "MAP-FIRST"
  },
  "B4d": {
   "what": "first view of damage on released files (X3a)",
+  "kind": "task",
   "deps": [
    {
     "on": "B4p",
@@ -743,12 +1072,17 @@
    {
     "on": "A1.2",
     "need": "pass"
+   },
+   {
+    "on": "A2.3pre",
+    "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "B5native": {
   "what": "exact native ledger",
+  "kind": "task",
   "deps": [
    {
     "on": "B3",
@@ -759,12 +1093,22 @@
     "need": "pass"
    }
   ],
-  "trophies": [
-   "MAP-M2"
-  ]
+  "trophy": null
+ },
+ "MAP-M2": {
+  "what": "exact native ledger",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B5native",
+    "need": "pass"
+   }
+  ],
+  "trophy": "MAP-M2"
  },
  "B5overlay": {
   "what": "semantic overlay on the native ledger",
+  "kind": "task",
   "deps": [
    {
     "on": "B5native",
@@ -773,22 +1117,28 @@
    {
     "on": "B4p",
     "need": "done"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "B6": {
   "what": "labels",
+  "kind": "task",
   "deps": [
    {
     "on": "B5overlay",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "B7": {
-  "what": "wiring",
+  "what": "wiring built",
+  "kind": "task",
   "deps": [
    {
     "on": "B5native",
@@ -799,12 +1149,26 @@
     "need": "done"
    }
   ],
-  "trophies": [
-   "MAP-WIRING"
-  ]
+  "trophy": null
+ },
+ "MAP-WIRING": {
+  "what": "every connection recorded with coverage",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B7",
+    "need": "done"
+   },
+   {
+    "on": "D12",
+    "need": "pass"
+   }
+  ],
+  "trophy": "MAP-WIRING"
  },
  "B8.first": {
-  "what": "first validated subset of roles (first-site campaign)",
+  "what": "first validated roles (first-site campaign)",
+  "kind": "task",
   "deps": [
    {
     "on": "B6",
@@ -819,22 +1183,33 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "B8.all": {
   "what": "every site closed",
+  "kind": "task",
   "deps": [
    {
     "on": "B8.first",
     "need": "pass"
    }
   ],
-  "trophies": [
-   "MAP-L{n}-{site}"
-  ]
+  "trophy": null
+ },
+ "MAP-L-sites": {
+  "what": "MAP-L{n}-{site}, each its own predicate",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B8.first",
+    "need": "done"
+   }
+  ],
+  "trophy": "MAP-L-sites"
  },
  "B9": {
   "what": "joint closure and widening",
+  "kind": "task",
   "deps": [
    {
     "on": "B8.all",
@@ -845,10 +1220,11 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "B10parent": {
-  "what": "every benchmark path of the parent",
+  "what": "every benchmark path of the parent, in the audit context",
+  "kind": "task",
   "deps": [
    {
     "on": "A1.3score",
@@ -863,10 +1239,22 @@
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
+ },
+ "MAP-M4": {
+  "what": "every benchmark path of the parent traced and tested",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B10parent",
+    "need": "done"
+   }
+  ],
+  "trophy": "MAP-M4"
  },
  "B10model": {
   "what": "benchmark paths of each frozen 1-bit model (X5)",
+  "kind": "task",
   "deps": [
    {
     "on": "A4.5",
@@ -877,10 +1265,11 @@
     "need": "done"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "B11": {
-  "what": "full damage gauge (X3b)",
+  "what": "full damage gauge (X3b), one instance per file",
+  "kind": "task",
   "deps": [
    {
     "on": "B4d",
@@ -889,29 +1278,50 @@
    {
     "on": "B8.first",
     "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "MAP-GAUGE": {
+  "what": "three-view audit of both released files",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B11",
+    "need": "done"
+   }
+  ],
+  "trophy": "MAP-GAUGE"
+ },
+ "MAP-1BIT": {
+  "what": "MAP-1BIT-{file}, one predicate per content hash",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B11",
+    "need": "done"
    },
    {
     "on": "D11",
     "need": "pass"
    }
   ],
-  "trophies": [
-   "MAP-GAUGE",
-   "MAP-1BIT-{file}"
-  ]
+  "trophy": "MAP-1BIT"
  },
  "B12": {
   "what": "map weights for the race (X4)",
+  "kind": "task",
   "deps": [
    {
     "on": "B8.first",
     "need": "pass"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
  "B13freeze": {
-  "what": "map procedure frozen for LFM, first version",
+  "what": "map procedure and architecture adapters frozen, first version",
+  "kind": "task",
   "deps": [
    {
     "on": "B3",
@@ -922,44 +1332,103 @@
     "need": "done"
    }
   ],
-  "trophies": []
+  "trophy": null
  },
- "B13": {
-  "what": "LFM parents mapped",
+ "B13.lfm2.struct": {
+  "what": "lfm2: pin, inventory, rebuild, native ledger",
+  "kind": "task",
   "deps": [
    {
     "on": "B13freeze",
     "need": "pass"
    }
   ],
-  "trophies": [
-   "MAP-LFM2",
-   "MAP-LFM3"
-  ]
+  "trophy": null
+ },
+ "B13.lfm2.close": {
+  "what": "lfm2: causal closure and widening",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "B13.lfm2.struct",
+    "need": "pass"
+   },
+   {
+    "on": "D12",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "MAP-LFM2": {
+  "what": "lfm2: the same finish",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B13.lfm2.close",
+    "need": "done"
+   }
+  ],
+  "trophy": "MAP-LFM2"
+ },
+ "B13.lfm3.struct": {
+  "what": "lfm3: pin, inventory, rebuild, native ledger",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "B13freeze",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "B13.lfm3.close": {
+  "what": "lfm3: causal closure and widening",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "B13.lfm3.struct",
+    "need": "pass"
+   },
+   {
+    "on": "D12",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "MAP-LFM3": {
+  "what": "lfm3: the same finish",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B13.lfm3.close",
+    "need": "done"
+   }
+  ],
+  "trophy": "MAP-LFM3"
  },
  "MAP-CLOSED": {
   "what": "the finish: all six levels",
+  "kind": "trophy",
   "deps": [
+   {
+    "on": "MAP-M4",
+    "need": "pass"
+   },
    {
     "on": "B9",
     "need": "pass"
    },
    {
-    "on": "B10parent",
+    "on": "MAP-WIRING",
     "need": "pass"
    },
    {
-    "on": "B7",
-    "need": "pass"
-   },
-   {
-    "on": "B5native",
+    "on": "MAP-M2",
     "need": "pass"
    }
   ],
-  "trophies": [
-   "MAP-M4",
-   "MAP-CLOSED"
-  ]
+  "trophy": "MAP-CLOSED"
  }
 }
