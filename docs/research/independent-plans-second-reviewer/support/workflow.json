@@ -1,0 +1,634 @@
+{
+  "base_commit": "1629d1a593161762ef58b2db1d8dfae08a4858fb",
+  "status": "proposed; dependencies indicate completed evidence-producing stage, not trophy pass; explicit gates separately checked",
+  "nodes": {
+    "A00": {
+      "dependencies": [],
+      "purpose": "Conversion bootstrap and synthetic fixtures",
+      "trophy_candidates": [],
+      "approval_gates": []
+    },
+    "B00": {
+      "dependencies": [],
+      "purpose": "Map bootstrap and schema",
+      "trophy_candidates": [],
+      "approval_gates": []
+    },
+    "B01": {
+      "dependencies": [
+        "B00"
+      ],
+      "purpose": "Read model bytes and resolve canonical identity",
+      "trophy_candidates": [
+        "MAP-M0"
+      ],
+      "approval_gates": [
+        "D1",
+        "parent_identity"
+      ]
+    },
+    "B03": {
+      "dependencies": [
+        "B00"
+      ],
+      "purpose": "Build screened map corpus and unit-census inputs",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "data_admission"
+      ]
+    },
+    "B02": {
+      "dependencies": [
+        "B01",
+        "B03"
+      ],
+      "purpose": "Reference graph, operator fixtures and floor; X1",
+      "trophy_candidates": [
+        "MAP-M1"
+      ],
+      "approval_gates": [
+        "D1",
+        "run_spec"
+      ]
+    },
+    "A01-build": {
+      "dependencies": [
+        "A00"
+      ],
+      "purpose": "Build byte codec and synthetic fixtures",
+      "trophy_candidates": [],
+      "approval_gates": []
+    },
+    "A01-verify": {
+      "dependencies": [
+        "A01-build",
+        "B01",
+        "B02"
+      ],
+      "purpose": "Actual codec and reference parity; native compatibility",
+      "trophy_candidates": [
+        "T1"
+      ],
+      "approval_gates": [
+        "D1",
+        "D3_layout",
+        "run_spec"
+      ]
+    },
+    "A02-build": {
+      "dependencies": [
+        "A00"
+      ],
+      "purpose": "Ruler fixtures, sealed evaluator and reserve design",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "D4",
+        "data_admission"
+      ]
+    },
+    "A02-baseline": {
+      "dependencies": [
+        "A02-build",
+        "A01-verify"
+      ],
+      "purpose": "Sealed baseline scoring; acceptance tested independently",
+      "trophy_candidates": [
+        "T0"
+      ],
+      "approval_gates": [
+        "D1",
+        "run_spec",
+        "ruler_freeze"
+      ]
+    },
+    "A03": {
+      "dependencies": [
+        "A00",
+        "B01"
+      ],
+      "purpose": "Screen training data and generate approved teacher targets",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "D1",
+        "data_admission",
+        "run_spec"
+      ]
+    },
+    "A04-build": {
+      "dependencies": [
+        "A01-verify",
+        "A03"
+      ],
+      "purpose": "Strict untrained floors; release X2",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "D3_layout",
+        "run_spec"
+      ]
+    },
+    "A04-score": {
+      "dependencies": [
+        "A04-build",
+        "A02-baseline"
+      ],
+      "purpose": "Sealed floor scoring",
+      "trophy_candidates": [
+        "T2"
+      ],
+      "approval_gates": [
+        "T0_acceptance",
+        "run_spec"
+      ]
+    },
+    "A05": {
+      "dependencies": [
+        "A04-build",
+        "A02-build"
+      ],
+      "purpose": "Development-only repair oracle and bottleneck probes",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "run_spec",
+        "dev_access"
+      ]
+    },
+    "A06": {
+      "dependencies": [
+        "A05"
+      ],
+      "purpose": "Compete on parent initialization",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "D2",
+        "run_spec",
+        "dev_access"
+      ]
+    },
+    "A07": {
+      "dependencies": [
+        "A06"
+      ],
+      "purpose": "Compete on optimizer; independent fixture work can run earlier",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "D2",
+        "run_spec",
+        "dev_access"
+      ]
+    },
+    "A08": {
+      "dependencies": [
+        "A07"
+      ],
+      "purpose": "Objective and training-policy portfolio",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "D2",
+        "run_spec",
+        "dev_access"
+      ]
+    },
+    "A09": {
+      "dependencies": [
+        "A08",
+        "A02-build"
+      ],
+      "purpose": "Sealed reserve recipe race and winner",
+      "trophy_candidates": [
+        "T3"
+      ],
+      "approval_gates": [
+        "D2",
+        "run_spec",
+        "selection_freeze"
+      ]
+    },
+    "A10": {
+      "dependencies": [
+        "A09"
+      ],
+      "purpose": "Measured-error repair; optional X4, repeat as immutable new version",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "run_spec",
+        "dev_access"
+      ]
+    },
+    "A11-freeze": {
+      "dependencies": [
+        "A09"
+      ],
+      "purpose": "Freeze selected recipe, optional completed A10 version may replace it before freeze",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "recipe_freeze",
+        "run_spec"
+      ]
+    },
+    "A11-confirm": {
+      "dependencies": [
+        "A11-freeze",
+        "A02-baseline",
+        "A04-score"
+      ],
+      "purpose": "Independent parent-only confirmations",
+      "trophy_candidates": [
+        "T4",
+        "F75",
+        "F80",
+        "F85",
+        "F90",
+        "F95",
+        "T6",
+        "T8"
+      ],
+      "approval_gates": [
+        "T0_acceptance",
+        "D3_science",
+        "D5",
+        "run_spec",
+        "sealed_evaluator"
+      ]
+    },
+    "A11-recovery": {
+      "dependencies": [
+        "A01-verify",
+        "A03",
+        "A02-build"
+      ],
+      "purpose": "Separate released-start experiments",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "D2",
+        "run_spec",
+        "dev_access"
+      ]
+    },
+    "A11-recovery-confirm": {
+      "dependencies": [
+        "A11-recovery",
+        "A02-baseline"
+      ],
+      "purpose": "Confirm recovery-only rungs",
+      "trophy_candidates": [
+        "R75",
+        "R80",
+        "R85",
+        "R90",
+        "R95"
+      ],
+      "approval_gates": [
+        "T0_acceptance",
+        "D3_science",
+        "D5",
+        "sealed_evaluator"
+      ]
+    },
+    "A12-f2": {
+      "dependencies": [
+        "A11-freeze",
+        "B01"
+      ],
+      "purpose": "Freeze common recipe and both target adapter rules",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "F2_lock",
+        "D3_layout",
+        "both_target_pins"
+      ]
+    },
+    "A12-lfm2": {
+      "dependencies": [
+        "A12-f2",
+        "A11-confirm"
+      ],
+      "purpose": "LFM2 frozen confirmation",
+      "trophy_candidates": [
+        "T5a"
+      ],
+      "approval_gates": [
+        "D3_science",
+        "Qwen_transfer_floor",
+        "run_spec",
+        "sealed_evaluator"
+      ]
+    },
+    "A12-lfm3": {
+      "dependencies": [
+        "A12-lfm2",
+        "A12-f2"
+      ],
+      "purpose": "LFM3 same F2, no LFM2-feedback edits",
+      "trophy_candidates": [
+        "T5b"
+      ],
+      "approval_gates": [
+        "D3_science",
+        "run_spec",
+        "sealed_evaluator"
+      ]
+    },
+    "A12-replicate": {
+      "dependencies": [
+        "A11-confirm"
+      ],
+      "purpose": "Independent replication of T4",
+      "trophy_candidates": [
+        "T7"
+      ],
+      "approval_gates": [
+        "T4_pass",
+        "replication_approval"
+      ]
+    },
+    "B04": {
+      "dependencies": [
+        "B02",
+        "B03"
+      ],
+      "purpose": "Exact activation ledger",
+      "trophy_candidates": [
+        "MAP-M2"
+      ],
+      "approval_gates": [
+        "run_spec"
+      ]
+    },
+    "B05-pilot": {
+      "dependencies": [
+        "B02",
+        "B03"
+      ],
+      "purpose": "Measure first compatible basis or native-only diagnostic slice",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "run_spec"
+      ]
+    },
+    "B05": {
+      "dependencies": [
+        "B05-pilot"
+      ],
+      "purpose": "Complete published dictionary grid and joint fidelity measurements",
+      "trophy_candidates": [
+        "MAP-FIRST"
+      ],
+      "approval_gates": [
+        "run_spec"
+      ]
+    },
+    "B06": {
+      "dependencies": [
+        "B04",
+        "B05-pilot"
+      ],
+      "purpose": "Candidate roles and causal certificates; per-site ledger slices can run earlier",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "run_spec"
+      ]
+    },
+    "B07": {
+      "dependencies": [
+        "B04",
+        "B06"
+      ],
+      "purpose": "Weight-derived conditional wiring",
+      "trophy_candidates": [
+        "MAP-WIRING"
+      ],
+      "approval_gates": [
+        "run_spec"
+      ]
+    },
+    "B08": {
+      "dependencies": [
+        "B06",
+        "B07"
+      ],
+      "purpose": "Site-specific causal closure; new version per iteration",
+      "trophy_candidates": [
+        "MAP-L0-MLP",
+        "MAP-L0-ATTN",
+        "MAP-L1-MLP",
+        "MAP-L1-ATTN",
+        "MAP-L2-MLP",
+        "MAP-L2-ATTN",
+        "MAP-L3-MLP",
+        "MAP-L3-ATTN",
+        "MAP-L4-MLP",
+        "MAP-L4-ATTN",
+        "MAP-L5-MLP",
+        "MAP-L5-ATTN",
+        "MAP-L6-MLP",
+        "MAP-L6-ATTN",
+        "MAP-L7-MLP",
+        "MAP-L7-ATTN",
+        "MAP-L8-MLP",
+        "MAP-L8-ATTN",
+        "MAP-L9-MLP",
+        "MAP-L9-ATTN",
+        "MAP-L10-MLP",
+        "MAP-L10-ATTN",
+        "MAP-L11-MLP",
+        "MAP-L11-ATTN",
+        "MAP-L12-MLP",
+        "MAP-L12-ATTN",
+        "MAP-L13-MLP",
+        "MAP-L13-ATTN",
+        "MAP-L14-MLP",
+        "MAP-L14-ATTN",
+        "MAP-L15-MLP",
+        "MAP-L15-ATTN",
+        "MAP-L16-MLP",
+        "MAP-L16-ATTN",
+        "MAP-L17-MLP",
+        "MAP-L17-ATTN",
+        "MAP-L18-MLP",
+        "MAP-L18-ATTN",
+        "MAP-L19-MLP",
+        "MAP-L19-ATTN",
+        "MAP-L20-MLP",
+        "MAP-L20-ATTN",
+        "MAP-L21-MLP",
+        "MAP-L21-ATTN",
+        "MAP-L22-MLP",
+        "MAP-L22-ATTN",
+        "MAP-L23-MLP",
+        "MAP-L23-ATTN",
+        "MAP-L24-MLP",
+        "MAP-L24-ATTN",
+        "MAP-L25-MLP",
+        "MAP-L25-ATTN",
+        "MAP-L26-MLP",
+        "MAP-L26-ATTN",
+        "MAP-L27-MLP",
+        "MAP-L27-ATTN"
+      ],
+      "approval_gates": [
+        "run_spec",
+        "D7_for_closure",
+        "Dconfirm_freeze"
+      ]
+    },
+    "B09": {
+      "dependencies": [
+        "B08"
+      ],
+      "purpose": "Joint removal, interaction repair and widening",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "run_spec",
+        "D7_for_closure"
+      ]
+    },
+    "B10": {
+      "dependencies": [
+        "B02",
+        "B05-pilot",
+        "A01-verify"
+      ],
+      "purpose": "Three-view released-file damage; X3, X4 when certified",
+      "trophy_candidates": [
+        "MAP-GAUGE"
+      ],
+      "approval_gates": [
+        "run_spec",
+        "D_only"
+      ]
+    },
+    "B11": {
+      "dependencies": [
+        "B07",
+        "A11-freeze"
+      ],
+      "purpose": "Sealed all-item path audit, not development",
+      "trophy_candidates": [
+        "MAP-M4"
+      ],
+      "approval_gates": [
+        "X5",
+        "R_audit_approval",
+        "frozen_map"
+      ]
+    },
+    "B-close": {
+      "dependencies": [
+        "B01",
+        "B02",
+        "B04",
+        "B05",
+        "B07",
+        "B08",
+        "B09",
+        "B11"
+      ],
+      "purpose": "Joint final trophy verifier",
+      "trophy_candidates": [
+        "MAP-CLOSED"
+      ],
+      "approval_gates": [
+        "all_site_certificates_same_version",
+        "all_open_issues_closed",
+        "D7_for_closure",
+        "owner_acceptance"
+      ]
+    },
+    "B-packed": {
+      "dependencies": [
+        "B04",
+        "B05",
+        "B10"
+      ],
+      "purpose": "Per-X2 file full map worklist and same verifier",
+      "trophy_candidates": [
+        "MAP-1BIT-{file}"
+      ],
+      "approval_gates": [
+        "X2",
+        "same_finish_per_file",
+        "run_spec",
+        "R_audit_approval"
+      ]
+    },
+    "B12-freeze": {
+      "dependencies": [
+        "B07",
+        "B08",
+        "B09"
+      ],
+      "purpose": "Freeze architecture-independent map method, not coordinates",
+      "trophy_candidates": [],
+      "approval_gates": [
+        "both_target_pins",
+        "D7_for_closure"
+      ]
+    },
+    "B12-lfm2": {
+      "dependencies": [
+        "B12-freeze"
+      ],
+      "purpose": "Full map of LFM2 parent",
+      "trophy_candidates": [
+        "MAP-LFM2"
+      ],
+      "approval_gates": [
+        "same_finish",
+        "run_spec",
+        "R_audit_approval"
+      ]
+    },
+    "B12-lfm3": {
+      "dependencies": [
+        "B12-freeze"
+      ],
+      "purpose": "Full map of LFM3 parent",
+      "trophy_candidates": [
+        "MAP-LFM3"
+      ],
+      "approval_gates": [
+        "same_finish",
+        "run_spec",
+        "R_audit_approval"
+      ]
+    }
+  },
+  "optional_inputs": [
+    {
+      "source": "B06",
+      "destination": "A10",
+      "condition": "validated D-only local causal certificate, approval of intervention protocol"
+    },
+    {
+      "source": "B10",
+      "destination": "A10",
+      "condition": "D-only X4 certificate validated, both manifests verified; never a hard dependency"
+    },
+    {
+      "source": "A10",
+      "destination": "A11-freeze",
+      "condition": "selected repair version completed before recipe freeze"
+    },
+    {
+      "source": "A04-build",
+      "destination": "B-packed",
+      "condition": "each immutable X2 file; dynamic new node per file"
+    },
+    {
+      "source": "A11-confirm",
+      "destination": "B-packed",
+      "condition": "each X2 packed file; use D-only lane until post-freeze audit permission"
+    }
+  ],
+  "prohibited_edges": [
+    "R/H audit -> A dev",
+    "R/H audit -> B dev",
+    "V -> B",
+    "V -> T",
+    "D -> T",
+    "released file weights or outputs -> parent-only lineage",
+    "LFM2 score -> F2 edits",
+    "LFM3 score -> F2 edits"
+  ],
+  "dynamic_rules": "Independent work can be subdivided into new build tasks; certification gates stay. Repeat repair/widening/transfer diagnostics as new versioned task IDs, no cycles within one immutable artifact graph. Frozen recipe must precede X5 audit; no dependency from B-close to A11-confirm."
+}

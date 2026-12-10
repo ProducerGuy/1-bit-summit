@@ -1,0 +1,11 @@
+Workflow: 40 nodes, 74 hard dependency edges, acyclic.
+One topological order: A00, B00, A01-build, A02-build, B01, B03, A03, B02, A01-verify, B04, B05-pilot, A02-baseline, A04-build, A11-recovery, B05, B06, B10, A04-score, A05, A11-recovery-confirm, B07, B-packed, A06, B08, A07, B09, A08, B12-freeze, A09, B12-lfm2, B12-lfm3, A10, A11-freeze, A11-confirm, A12-f2, B11, A12-replicate, A12-lfm2, B-close, A12-lfm3
+Independent conversion/map closure, freeze-before-audit, LFM2-first and optional map repair paths verified structurally.
+Trophy predicate destinations: 87, including 56 site-specific predicates and one dynamic file template.
+Codec fixture: all 128 sign positions roundtrip, 18 bytes/group, 1.125 bits/weight. Not actual PrismML/runtime parity.
+Coordinated repair fixture: start 0.897154236 single 7.267672539 7.267672539 joint 0.099685287 reduction 88.888724%
+Closure counterexamples: redundant paths survive individual removals but fail jointly; constant residual invisible to mean replacement but not zero deletion.
+Independent detection fixture: p=0.001, q=0.8, alpha=0.05, needs n=3744; at n=10000 p_upper=0.00037441.
+Reserve pilot approximation d=.1 delta=.02: n80=1963, n90=2628; clustering and strata still require adjustment.
+Historical illustration only: five retention points=2.9120 raw points; 99% threshold raw mean=57.6576.
+PASS static/synthetic checks only. No empirical trophy evidence or model execution.

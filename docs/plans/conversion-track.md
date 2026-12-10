@@ -27,7 +27,7 @@ Odds are judgments, not frequencies. Each cell gives the first reviewer's figure
 
 | Trophy | Won when | Evidence | Depends on | Odds |
 |---|---|---|---|---|
-| T0, honest baseline | Three things on our rewritten ruler. (1) Two identical runs give identical per-item outputs. (2) Qwen3-1.7B, PrismML's 1-bit 1.7B and Boole-1.7B are each scored with every item recorded. (3) The ruler's integrity checks pass: repeatability, stored form, scorer fixtures, every item scored. Its two historical comparisons are reported with their causes (step A1.3). | `results/T0/` | A1.1 to A1.3 | 80% and 72% |
+| T0, honest baseline | Three things on our rewritten ruler. (1) Two identical runs give identical per-item outputs. (2) Qwen3-1.7B, PrismML's 1-bit 1.7B and Boole-1.7B are each scored with every item recorded. (3) The ruler's acceptance checks pass (`../ruler-spec.md`, section 5). How its two historical comparisons count is the owner's decision D9. | `results/T0/` | A1.1 to A1.3 | 80% and 72% |
 | T1, format parity | All three parts. T1a: our packer and decoder round-trip PrismML's released 1-bit file bit for bit. T1b: our strict packer and reference decoder pass every byte fixture (row C65), malformed files included. T1c: a strict file our code writes loads and generates in a named, unmodified upstream runtime, with no fallback and no hidden higher-precision tensor. If no runtime loads a strict file (for example binary normalization gains), T1c stays open and the science continues on the reference decoder. | `results/T1/` | A1.2 | 40% and 38% (T1a and T1b alone: 90%) |
 | T2, floor | The strict rounded file of the parent, with no training, is scored in two forms: sign with the group mean as scale, and sign with scales solved against input covariance. A measurement with no threshold. | `results/T2/` | A1.3, A4.1 | 95% and 90% |
 | T3, recipe race | Every arm of step A4.4's published design is trained under matched data, exposure and seeds, cut by rules written before each stage, with every attempt in the ledger. A winner is chosen by the preregistered rule on V, without reading the ruler, and the choice replays from the records. | `results/T3/`, `PREREGISTRATION.md` | A1.4 to A1.6, A4.2, A4.3 | 85% and 72% |
@@ -218,7 +218,7 @@ Steps in one phase run in the order given unless marked independent.
      - Report BFCL per subset.
   4. Measure the question-level correlation between PrismML's two released 1.7B models, so that the run count can be fixed (row C55).
 - **Outputs:** the rewritten ruler specification; `results/T0/` with manifests, per-item outputs, the failure split and the table.
-- **Passes when:** every integrity check passes and the historical comparisons are reported. A defect found after scoring makes a new ruler version, and every comparator is scored again.
+- **Passes when:** every integrity check passes, and the two historical comparisons pass or are handled as the owner rules in D9. A defect found after scoring makes a new ruler version, and every comparator is scored again.
 - **What the result changes:**
   - It fixes our baseline row on both boards.
   - It chooses nothing else. The mix of training text, the probes and the value of on-policy training are chosen from S4 (A2.3), D and V_pilot (A1.4), never from the ruler's per-item results.
