@@ -44,7 +44,7 @@ The research behind both plans is in `../../PLAN.md` (rows C1 to C164, sources S
 4. The environment is locked with a lockfile in the repository.
 5. Negative results stay. A failed run keeps its manifest and its row (`../../PLAN.md`, section 6B, rule 9).
 6. A trophy is won only when its evidence file exists in the repository and was produced by a script. No trophy is awarded from a chat report (`../../PLAN.md`, section 5).
-7. Every job writes `run.json` before it starts: the command, input hashes, seeds, data order, the data sets it may read, its outputs, and its stop and retry rule. A checker rejects a file with a missing or placeholder value, so an agent never improvises a setting. A failed scientific run is kept. Only a run that broke for a technical reason (a crash, a corrupt file) is rerun, under a retry rule fixed before any result.
+7. Every job writes `run.json` before it starts: the command, input hashes, seeds, data order, the data sets it may read, its outputs, and its stop and retry rule. Before the first job of each type, its schema and a gate checker are committed with negative fixtures the checker must reject: an unauthorized split, a stale revision, an unknown source, a missing approval, a changed recipe hash, a mismatched seed, an unapproved runtime, a duplicate attempt and an unauthorized hand-off. The job's reader refuses any input not listed. So an agent never improvises a setting. A failed scientific run is kept. Only a run that broke for a technical reason (a crash, a corrupt file) is rerun, under a retry rule fixed before any result.
 8. Every acceptance check returns one of PASS, FAIL, INCONCLUSIVE, BLOCKED_OWNER, BLOCKED_DEPENDENCY or INVALID_TECHNICAL, with its reason. A step blocked on the owner holds only the work that depends on that decision; independent work goes on. A scientific FAIL is evidence and triggers only its own branch.
 
 ### 2D. Arithmetic rules every number obeys
@@ -60,7 +60,7 @@ The same text must never serve two purposes that could flatter a result. These s
 
 | Set | What it is | Who may read it | Who may never read it |
 |---|---|---|---|
-| R, the ruler | The ten benchmarks, scored with thinking off (`../ruler-spec.md`) | A scoring script, only for a frozen file and only to decide a trophy or a step. Its per-item outputs and failure split are sealed: hashed and kept apart from the agents' working files until the recipe they belong to is frozen, then read for the write-up and by Track B to map benchmark paths (map level 5) | Anything that trains, calibrates, labels a feature, chooses text, a setting, a candidate or a stage, or builds a dictionary. Per-item results and the failure split never choose anything |
+| R, the ruler | The ten benchmarks, scored with thinking off (`../ruler-spec.md`) | A scorer role in its own task context, with a read allowlist, only to score a named frozen file for a trophy or a step. Per-item outputs and the failure split go to an evidence-only location. A freeze lets the scorer score a file; it never gives a development agent read access to item results, before or after that freeze. Track B's benchmark-path work (map level 5) runs in a separate task context whose outputs never feed dictionaries, effect weights, X3 or X4. Development receives only the trophy verdict | Anything that trains, calibrates, labels a feature, chooses text, a setting, a candidate or a stage, or builds a dictionary. Per-item results and the failure split never choose anything |
 | V, the reserve | Items written independently of the ten benchmarks in their formats, used to choose between close candidates by paired correctness. Two parts: V_pilot sizes V and calibrates the screen; V_select chooses, with a limit on queries fixed in advance. Sized N = 10.5 d/δ² at 90% power (the owner's decision D3, item 4) from a pilot's discordance d: about 2,630 items to resolve 2 points at d = 0.10 (7.85 d/δ² and about 1,960 at 80% power; `../../PLAN.md`, row C154). A new round of choices after the query limit uses a fresh panel | Track A, for selection only | Track B; any training |
 | H, the hold-out | A set no selection ever reads, which backs any broad claim (`../research/rulings-2-comparison.md`, section 9) | Read once per confirmed claim | Everything else |
 | D, the map corpus | Stratified general text, code, mathematics, tool schemas and calls, long context, instructions, multilingual, rare entities and formats, in separate splits for discovery, label validation, effect weights, causal validation, development and a hashed confirmation split (`../research/batch-15-second-reviewer.md`, section 1F) | Track B. Track A may read D's development split for its KL screen | Training text for Track A. A map weight learned on D may be used as a fixed loss on T; D's text is never trained on |
@@ -72,8 +72,11 @@ Rules on top of the table:
 2. The 76,800-rollout dataset (S205) stays quarantined until it passes the overlap screen (`../../PLAN.md`, row C158).
 3. If mapping the ruler's items (map level 5) leads to any change in a recipe, that opens a new development cycle, and the new recipe is confirmed on data its development has not seen. The same items cannot both shape a recipe and confirm it.
 4. Splits are assigned by source document before chunking, so no two sets share a document, a near copy, or a teacher or student continuation generated from it.
-5. The screen matches exact, normalized and near-duplicate text, with planted positive controls to measure what it catches, and covers prompts, answers, teacher and student continuations, tool schemas and code tests. An item of unknown provenance is not clean. A clean screen is an operational result, not a proof that no restatement exists.
+5. The screen is run by a data-steward role only, and returns an exclusion decision and opaque IDs, never test text or near-match excerpts. It tracks source ancestry, translations, templated variants and generated descendants together. It matches exact, normalized and near-duplicate text, with planted positive controls to measure what it catches, and covers prompts, answers, teacher and student continuations, tool schemas and code tests. An item of unknown provenance is not clean. A clean screen is an operational result, not a proof that no restatement exists.
 6. Hand-offs X3 and X4 are built from D only, never from R, H or V.
+7. **Exposure is declared.** Any agent or reviewer who sees R item results records it. A recipe influenced by R can still be scored on R for the ladder, but its independent confirmation needs a fresh H panel never used in development. R and H are reported separately, and H is never called the ruler.
+8. **The ruler is never enlarged.** Adding outside items changes what is measured. An augmented ruler would be a new labelled version with every comparator scored again.
+9. **How the separation is kept.** Separate worktrees for development and for scoring, a separate scorer context, a read allowlist per role, and a hash manifest of every read. Where both roles run on one machine, filesystem permissions back it up. A public benchmark cannot be made secret; the rule is that project-generated results never feed a choice (`../research/revised-plan-review-second-reviewer.md`, section 3A).
 
 ## 4. The parent, pinned once
 
@@ -93,10 +96,10 @@ Hand-offs are numbered X0 to X5, so that they are not confused with the plan's h
 | X0 | B | A | Parent manifest: every tensor's name, shape, type, byte offset and hash; the head and embedding comparison; tokenizer and template hashes (map level M0) | Before Track A scores or converts anything | Freezing the teacher, the codec's tied-matrix handling, the ruler's loader |
 | X1 | B | A | The reference forward pass and the numerical floor, with operator-by-operator parity against the stock runtime (map level M1) | Before Track A uses any KL screen | The KL floor in every screen; the stored-form check of the ruler |
 | X2 | A | B | Each packed 1-bit file Track A produces or scores, with its manifest and lineage (starting file, format, ancestor), plus the released Bonsai 1-bit 1.7B and Boole-1.7B files as Track A loaded them | As each file exists | Map levels on converted models; the damage audit |
-| X3a | B | A | The first view of the damage gauge: the frozen parent dictionary applied to a packed file (map step B4) | From Track B's first measurement on the released files | A provisional diagnostic, on D only |
+| X3a | B | A | The first view of the damage gauge: the frozen parent dictionary applied to a packed file (map step B4), naming the model hash, dictionary versions, inventory version, strata and split | From Track B's first measurement on the released files | A provisional diagnostic, on D only |
 | X3b | B | A | The full damage gauge: three views, six-state classification, importance weights, null and positive controls (map step B11) | When B11 has passed for that file | A secondary measure beside retention on every Track A result; MAP-GAUGE and MAP-1BIT need it |
 | X4 | B | A | Frozen dictionaries, effect weights (from D's effect split only), intervention targets and matched, shuffled and random controls for the map-guided race, with the subset's coverage stated | As soon as a frozen subset of roles on the race's layers has passed check 4 (map step B8). Full closure is not needed | Arms E and F of the race (`conversion-track.md`, step A4.6; map step B12) |
-| X5 | A | B | The frozen recipe, then its scored per-item outputs on the ruler with the exact generations | Freeze first, scores after | Mapping benchmark paths (map level M4) after the freeze, never feeding training |
+| X5 | A | B | Three separate items: the frozen recipe; the scorer's authorization to score its files; the protected archive of exact generations, readable only in Track B's audit context | Freeze first, scores after | Mapping a candidate's benchmark paths (map level M4), never feeding development. The parent's own paths do not wait for X5 (map step B10) |
 
 ## 6. Machines and storage
 
@@ -125,7 +128,8 @@ Each decision below blocks something. Until it is made, the steps that depend on
 
 - **Blocks:** the specifications of Track A's training runs: the measured steps of A1.7, A3.1 to A3.4 (training from a released file), A4.3 to A4.7 (training from the parent) and A5.
 - **What it is:** the research queue says the specifications of M2, M3 and M4 are written only after its section 3 is done and approved (`../research-queue.md`, section 5). Section 3 is done. Writing a specification runs nothing. Approval to write is not approval to run: each run needs its own approval once its specification is reviewed.
-- **Recommendation:** approve writing them now, so that each run's settings are fixed and reviewed before any score exists.
+- **Options for running them:** (1) each run approved on its own once its specification is reviewed; (2) the owner approves a frozen campaign once, with its branching rules, and agents then run every authorized branch and repeat without asking again. The same choice applies to map runs (dictionary training, labelling, interventions).
+- **Recommendation:** approve writing them now, so that each run's settings are fixed and reviewed before any score exists. For running, both reviewers recommend option 2, since option 1 puts an owner question in front of every job.
 
 ### D3. The five items from the rulings of 27 November 2026
 
@@ -196,3 +200,21 @@ Each decision below blocks something. Until it is made, the steps that depend on
   1. As written: published dictionaries on every site; a site none covers leaves MAP-FIRST open.
   2. A dictionary trained on the parent stands in for a missing one, with published coverage reported apart.
 - **Recommendation:** option 2. Both reviewers would train the stand-in; the second asks that the owner decide whether it counts.
+
+### D11. What MAP-1BIT certifies
+
+- **Blocks:** MAP-1BIT for every packed file.
+- **Options:**
+  1. As written: the file is mapped by the same scripts, with the full damage audit and role classification. Full six-level closure of each file is pursued after, as its own work.
+  2. MAP-1BIT certifies the full six-level finish for that file.
+- **Recommendation:** option 1, with the per-file closure reported separately so a damage audit is never presented as a completed map. Both reviewers agree that the two must not be confused.
+
+### D12. The map's acceptance thresholds
+
+- **Blocks:** every MAP-L trophy, MAP-WIRING, MAP-M4 and MAP-CLOSED. Nothing before B8 waits for it.
+- **What it fixes, before any closure result:**
+  1. The closure margin: a site passes check 2 when the one-sided 95% upper bound of the paired excess KL (residual removed, against the rounding control, on the same prefixes) is at most a margin m. Proposed: m equal to the half-width of the floor's own 95% interval on the same panel. With no margin, a site with nothing left passes 5% of the time; at a margin of three standard errors, 91% (`../research/plan-contest-comparison-support/checks.txt`).
+  2. Role validation: across at least two context strata, the predicted direction holds in at least 90% of eligible cases (lower one-sided 95% bound), with dose response, matched nulls and an independent panel (`../research/independent-plans-second-reviewer/`, `03_FULL_MAP.md`, B06).
+  3. Widening: a minimum detectable prevalence p, a detection lower bound q_L measured on planted roles, a role ceiling m or an explicit assumption, and an error budget. Proposed: p = 0.1% per stratum at q_L = 0.8, which needs 3,744 documents per stratum before m is applied.
+  4. The compactness policy for check 3, so raw units with weak labels and lookup tables fail.
+- **Recommendation:** approve the proposals, recorded before any site is tested. A threshold is never changed after seeing which map passes.

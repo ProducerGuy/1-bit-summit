@@ -142,7 +142,7 @@ Judgments, not frequencies. Unconditional unless marked. The second reviewer's a
 |---|---|---|
 | T0 | 80 | 72 |
 | T1 (all three parts) | 40 | 38 |
-| T2 | 95 | 90 |
+| T2 | 78 | 90 |
 | T3 | 85 | 72 |
 | T4 | 50 | 58 |
 | F75 | 55 | 53 |
@@ -159,7 +159,7 @@ Judgments, not frequencies. Unconditional unless marked. The second reviewer's a
 | MAP-M1 | 92 | 82 |
 | MAP-FIRST | 85 | 56 |
 | MAP-GAUGE | 80 | 74 |
-| MAP-M2 | 90 | 90 |
+| MAP-M2 | 85 | 90 |
 | First closed site | 35 | 24 (MLP), 14 (attention), each site |
 | MAP-WIRING | 60 | 48 |
 | MAP-M4 | 10 | 3 |

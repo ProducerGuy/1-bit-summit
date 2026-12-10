@@ -1,0 +1,197 @@
+{
+  "owner_draft_decisions": [],
+  "B1_X0": [],
+  "A1_2_codec_fixtures": [],
+  "S2_config": [],
+  "data_contract": [],
+  "A1_1_identity": [
+    "B1_X0"
+  ],
+  "B2_D": [
+    "B1_X0",
+    "data_contract"
+  ],
+  "A1_5_T": [
+    "A1_1_identity",
+    "data_contract"
+  ],
+  "V_manifest": [
+    "data_contract",
+    "A1_1_identity"
+  ],
+  "B3_X1": [
+    "B2_D",
+    "owner_draft_decisions"
+  ],
+  "F0": [
+    "A1_1_identity",
+    "A1_2_codec_fixtures",
+    "S2_config",
+    "data_contract",
+    "owner_draft_decisions",
+    "B3_X1",
+    "S4_runtime_preflight"
+  ],
+  "T0_sealed": [
+    "F0",
+    "B3_X1"
+  ],
+  "V_pilot": [
+    "V_manifest",
+    "B3_X1",
+    "owner_draft_decisions"
+  ],
+  "training_pilot_spec": [
+    "owner_draft_decisions",
+    "A1_5_T",
+    "A1_2_codec_fixtures"
+  ],
+  "A1_7_and_small_pilots": [
+    "training_pilot_spec",
+    "B3_X1",
+    "T0_sealed"
+  ],
+  "T2": [
+    "F0",
+    "T0_sealed",
+    "A1_5_T",
+    "B3_X1"
+  ],
+  "S2_S3": [
+    "S2_config"
+  ],
+  "S4": [
+    "S4_runtime_preflight"
+  ],
+  "S5": [
+    "S2_S3",
+    "V_pilot"
+  ],
+  "B4_parent": [
+    "B3_X1"
+  ],
+  "X2_released": [
+    "A1_1_identity",
+    "S2_config"
+  ],
+  "B4_released_X3a": [
+    "B4_parent",
+    "X2_released"
+  ],
+  "B5": [
+    "B4_parent"
+  ],
+  "B6": [
+    "B5"
+  ],
+  "B7": [
+    "B5"
+  ],
+  "B8_validated_subset": [
+    "B6",
+    "B7"
+  ],
+  "X4": [
+    "B8_validated_subset"
+  ],
+  "A4_2_P1": [
+    "T2",
+    "A1_7_and_small_pilots"
+  ],
+  "F1_plain": [
+    "V_pilot",
+    "A1_7_and_small_pilots",
+    "A1_5_T",
+    "A1_2_codec_fixtures"
+  ],
+  "recovery_race": [
+    "F1_plain",
+    "S4",
+    "X2_released"
+  ],
+  "plain_race": [
+    "A4_common_fixed_start"
+  ],
+  "F1_map_version": [
+    "F1_plain",
+    "X4"
+  ],
+  "map_race": [
+    "F1_map_version",
+    "A4_common_fixed_start"
+  ],
+  "plain_Qwen_freeze": [
+    "plain_race"
+  ],
+  "plain_confirmation": [
+    "plain_Qwen_freeze",
+    "T0_sealed"
+  ],
+  "F2_plain": [
+    "plain_Qwen_freeze",
+    "owner_draft_decisions"
+  ],
+  "LFM350M_mechanical": [
+    "F2_plain"
+  ],
+  "LFM2_primary": [
+    "LFM350M_mechanical",
+    "plain_confirmation"
+  ],
+  "LFM3_primary": [
+    "LFM2_primary",
+    "F2_plain"
+  ],
+  "B13_map_procedure_freeze": [
+    "B3_X1",
+    "owner_draft_decisions"
+  ],
+  "LFM_map_parent": [
+    "B13_map_procedure_freeze"
+  ],
+  "B8_all_sites": [
+    "B8_validated_subset"
+  ],
+  "B9_widening_joint": [
+    "B8_all_sites"
+  ],
+  "X5_parent_read_authorization": [
+    "T0_sealed",
+    "owner_draft_decisions"
+  ],
+  "B10_parent": [
+    "B9_widening_joint",
+    "X5_parent_read_authorization",
+    "T0_sealed"
+  ],
+  "MAP_CLOSED": [
+    "B9_widening_joint",
+    "B10_parent"
+  ],
+  "T7": [
+    "plain_confirmation"
+  ],
+  "S4_runtime_preflight": [
+    "S2_config",
+    "B3_X1",
+    "X2_released"
+  ],
+  "B11_X3b_provisional": [
+    "B8_validated_subset",
+    "X2_released"
+  ],
+  "B11_full_gauge": [
+    "B8_inventory_status_frozen",
+    "X2_released",
+    "B4_released_X3a"
+  ],
+  "A4_common_fixed_start": [
+    "F1_plain",
+    "A4_2_P1"
+  ],
+  "B8_inventory_status_frozen": [
+    "B6",
+    "B7",
+    "B8_validated_subset"
+  ]
+}
