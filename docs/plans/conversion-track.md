@@ -1,6 +1,6 @@
 # Track A: conversion plan
 
-The plan for making Qwen3-1.7B work at strict 1 bit, then carrying the same formula to LFM2-1.2B and LFM3-1.7B. Read `shared-rules.md` first: its rules, data separation, hand-offs and owner decisions apply to every step here, and win where the two disagree.
+Every external model, dataset and code base this plan uses is listed in `inventory.md`. The plan for making Qwen3-1.7B work at strict 1 bit, then carrying the same formula to LFM2-1.2B and LFM3-1.7B. Read `shared-rules.md` first: its rules, data separation, hand-offs and owner decisions apply to every step here, and win where the two disagree.
 
 Every step names the research it rests on. Row numbers (C) and source numbers (S) are those of `../../PLAN.md`. Ideas (I) are in `../ideas.md`, trials (S1 to S5, M1 to M4) in `../trials.md`, the ruler in `../ruler-spec.md`. Decisions the two reviewers settled are in `../research/rulings-1-comparison.md` and `../research/rulings-2-comparison.md`, section 9 of each.
 
@@ -142,7 +142,7 @@ Steps in one phase run in the order given unless marked independent.
 
 - **Goal:** one teacher, fixed by hash, loaded the way every later step loads it.
 - **Rests on:** rows C9 and C92; `shared-rules.md`, section 4.
-- **Inputs:** hand-offs X0 and X1 from Track B.
+- **Inputs:** hand-offs X0 and X1 from Track B; the items of `inventory.md`, sections 2 and 3.
 - **Work:**
   1. Check X0's manifest against the files on disk.
   2. Record which head the loader uses: stored head or tied embedding.
