@@ -1,6 +1,6 @@
 # Track B: map plan
 
-The plan for knowing Qwen3-1.7B completely, then mapping every 1-bit model with the same scripts and measuring what conversion destroyed, then doing the same for the LFM models. Read `shared-rules.md` first: its rules, data separation, hand-offs and owner decisions apply to every step here, and win where the two disagree.
+Every external model, dictionary, dataset and code base this plan uses is listed in `inventory.md`. The plan for knowing Qwen3-1.7B completely, then mapping every 1-bit model with the same scripts and measuring what conversion destroyed, then doing the same for the LFM models. Read `shared-rules.md` first: its rules, data separation, hand-offs and owner decisions apply to every step here, and win where the two disagree.
 
 Every step names the research it rests on. Row and source numbers are those of `../../PLAN.md`. The research for this track is batch 15:
 
@@ -203,7 +203,7 @@ Steps run in the order given unless marked independent.
 
 - **Goal:** level 1 of the map, and the parent every step of both tracks uses.
 - **Rests on:** row C9; first, 1E (L0); second, 1F (M0); the readers in `../research/batch-13-second-reviewer-support/read_header.py` and `../research/batch-14-second-reviewer-support/model_bytes_audit.py`.
-- **Inputs:** the parent's files at a pinned revision, downloaded on the owner's machine.
+- **Inputs:** the parent's files at a pinned revision, downloaded on the owner's machine (`inventory.md`, section 2).
 - **Work:**
   1. Read every safetensors header.
   2. Record every tensor's name, shape, type, offset and SHA-256.
