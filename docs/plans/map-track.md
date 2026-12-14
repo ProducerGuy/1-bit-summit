@@ -55,9 +55,9 @@ The second reviewer put 60% on a weaker event: a "bounded certificate" that allo
 | MAP-GAUGE, damage on released files | The full three-view damage audit, with null and positive controls, run on PrismML's 1-bit 1.7B and Boole-1.7B, handed to Track A as X3b. The first view alone (X3a) does not win it | `results/map/damage/released/` | 80% and 74% |
 | MAP-M2, full ledger | Every activation of every site assigned to a named part or to one named residual per site, the sum exact, on the stated input set. It can be earned on native terms alone, before any dictionary is accepted (step B5) | `results/map/M2/` | 85% and 90% (M2 needs M1; second reviewer's figure was conditional) |
 | MAP-L{n}-{site}, a layer closed | One site of one layer passes all four checks of section 3 on a fresh confirmation panel: exact ledger, residual removed by zero removal moves the output by no more than the floor, size stated, every part labelled and intervention-tested. There are 56 such trophies for the parent: 28 MLP sites (L0 to L27) and 28 attention sites | `results/map/closure/` | First closed site: 35%. Each site: second reviewer 24% (MLP) and 14% (attention) |
-| MAP-WIRING | Every connection between parts recorded. Weight-exact where the operation is linear or bilinear; input-conditioned where it is not, with the share each conditioned edge's weight-only estimate predicts | `results/map/wiring/` | 60% and 48% |
+| MAP-WIRING | Every connection between parts recorded, structural and semantic wiring both complete for the scoped map version. Weight-exact where the operation is linear or bilinear; input-conditioned where it is not, with the share each conditioned edge's weight-only estimate predicts | `results/map/wiring/` | 60% and 48% |
 | MAP-M4, every benchmark path | After a recipe is frozen: every item and every generated token of the ten benchmarks traced to validated roles, the joint residual removed on the same prefixes within the floor, and at least one predicted intervention per item confirmed | `results/map/M4/` | 10% and 3% |
-| MAP-CLOSED, the finish | All six levels: all 56 sites closed at once; the whole model with every residual removed moves the output by no more than the floor (B9); every benchmark path of the parent traced (B10); every role named and proven; the input-widening rule met | `results/map/closed/` | 6% and 1% |
+| MAP-CLOSED, the finish | All six levels, on one map version: MAP-M0, M1, M2, MAP-WIRING, all 56 compatible site closures, the joint B9 evidence with every other operation's residual, and MAP-M4; the whole model with every residual removed moves the output by no more than the floor (B9); every benchmark path of the parent traced (B10); every role named and proven; the input-widening rule met | `results/map/closed/` | 6% and 1% |
 | MAP-1BIT-{file}, a converted model mapped | Each packed file from Track A mapped by the same scripts, with the full damage audit (X3b) and the role classification (decision D11). The file's full-map status against all six levels is reported separately, and a damage audit is never presented as a completed map | `results/map/1bit/{hash}/` | 75% and 60% per file once M2 holds |
 | MAP-LFM2 and MAP-LFM3 | Each LFM parent taken to the same finish by the frozen procedure | `results/map/lfm2/`, `results/map/lfm3/` | Not judged by the first reviewer; second reviewer 0.8% and 0.4% |
 
@@ -205,17 +205,18 @@ Steps run in the order given unless marked independent.
 - **Rests on:** row C9; first, 1E (L0); second, 1F (M0); the readers in `../research/batch-13-second-reviewer-support/read_header.py` and `../research/batch-14-second-reviewer-support/model_bytes_audit.py`.
 - **Inputs:** the parent's files at a pinned revision, downloaded on the owner's machine (`inventory.md`, section 2).
 - **Work:**
-  1. Read every safetensors header.
-  2. Record every tensor's name, shape, type, offset and SHA-256.
-  3. Check that the payload bytes are fully accounted for.
-  4. Compare `lm_head.weight` with `model.embed_tokens.weight` byte for byte.
-  5. Record which matrix each loader version uses.
-  6. Hash the tokenizer, chat template and generation configuration.
-  7. Write the parent manifest.
+  1. **Pin the parent.** Use the revision, file list and expected hashes of the owner's staged snapshot (`inventory.md`, section 2). If it differs from the research's revision, record the difference and get both reviewers' approval before treating it as the parent.
+  2. **Read every safetensors header.** For each file: read the 8-byte little-endian unsigned header length; enforce file bounds; parse the JSON rejecting duplicate names; validate dtype and shape; check offsets relative to the payload start, no overlap, byte lengths, and contiguous coverage as the format requires; keep metadata separately. Check that the shard index maps every tensor exactly once to its actual file, with no orphan or duplicate.
+  3. **Record and hash.** Every tensor's name, shape, type, offset and SHA-256, hashing the raw tensor bytes in file order at their exact offsets, never reserialized arrays. Keep logical parameter count, stored elements, byte totals and the effective graph apart. The expected totals (2,031,739,904 with the stored head; 1,720,574,976 with one vocabulary matrix) are hypotheses checked against header sums, never forced.
+  4. **Head against embedding.** Distinguish an absent alias, equal raw bytes, differing bytes, and differing dtype or shape. Compare hashes and streaming byte equality; report numeric differences only after dtype-defined parsing.
+  5. **Loader policy, provisionally.** Record which matrix each named loader version would use, read from its pinned code. This is a declared provisional policy; the effective teacher is verified by forward parity later (B3, decision D8).
+  6. **Tokenizer files.** Hash `tokenizer.json`, the tokenizer configuration, vocabulary and merges, the special-token map, the chat template (external or embedded), the configuration and the generation configuration as present; list absent optional files; pin the expected prompt fixture IDs. The exact thinking-off rendering can be checked without a forward pass, using the approved tokenizer implementation. No remote model code is imported.
+  7. **Readers.** Audit `../research/batch-13-second-reviewer-support/read_header.py` and `../research/batch-14-second-reviewer-support/model_bytes_audit.py` before adapting them, with no network calls. Add local file-only tests: malformed lengths, duplicate keys, overlap, a truncated file, a mismatched index, equal and different heads, an absent alias.
+  8. Write the parent manifest. It records every tensor and each alias.
 - **Outputs:** `results/map/M0/parent-manifest.json`, the hand-off X0.
-- **Passes when:** totals close exactly, no byte is unassigned beyond alignment, and the head question has one recorded answer.
-- **What the result changes:** if the head differs from the embedding, the map records two matrices for the two roles, and Track A defines its teacher by the named loader.
-- **Depends on:** nothing for the static byte work. Forward passes wait for the owner's machine (D1).
+- **Passes when:** the local fixtures pass, totals close exactly against the header sums, no byte is unassigned beyond the format's alignment, and the serialized head question has one recorded answer. A mismatch with an expected total opens an evidence ticket, never a silent correction.
+- **What the result changes:** X0 carries serialized facts plus the declared provisional loader policy, never invented runtime behaviour. Decision D8 defines the teacher.
+- **Depends on:** the owner's staged parent files; nothing else. B1 runs no model.
 
 #### B2. The map corpus D
 
@@ -242,7 +243,7 @@ Steps run in the order given unless marked independent.
   4. Start with a pilot of 128 sequences per stratum, up to 512 tokens, per exploratory split (second, 1G). Long context has its own length bins up to the parent's supported context, with position and cache-boundary fixtures. Enlarge from observed prevalence by the rule of section 3F.
 - **Outputs:** D's manifests and hashes.
 - **Passes when:** the screen runs clean, the split check finds no shared interval or near copy, and the manifests are hashed.
-- **Depends on:** B1, for the tokenizer.
+- **Depends on:** B1, for the tokenizer. If any stratum is generated by a model rather than collected, that generation needs a data-generation run authorization.
 
 #### B3. Exact rebuild and the floor, M1 (hand-off X1)
 
@@ -256,7 +257,7 @@ Steps run in the order given unless marked independent.
 - **Outputs:** the implementation under `scripts/map/graph/`, its parity tests, `results/map/M1/`, the hand-off X1.
 - **Passes when:** every operator and the final logits match within declared tolerances in every mode, and the floor is measured with its interval.
 - **What the result changes:** the floor is the "nothing left" line for every later check in both tracks.
-- **Depends on:** B1, B2, and the owner's machine (D1) for forward passes.
+- **Depends on:** B1, B2, and a reference parity run authorization (which checks D1).
 
 ### Phase 2. First numbers
 
@@ -275,14 +276,14 @@ Steps run in the order given unless marked independent.
   3. **Jointly.** Replace every site at once with no error terms. Report KL against the parent and top-1 agreement, both against the floor, on same-prefix and free-running text. Repeat with error terms frozen at their mean.
   4. **Graphs.** Build attribution graphs for a stratified 100 of D's validation items, never the ruler's. Record completeness and replacement scores.
   5. **Sweeps.** Increase width and L0 separately, not together. Plot residual, joint fidelity, causal prediction error and unresolved share for each.
-  6. **Damage on released files.** Run on PrismML's and Boole's files, in the same pass as Track A's S4, the first view of the damage audit of step B11: the frozen parent dictionary only, since the other two views need dictionaries trained on the student. Add a parent-only round-to-nearest file and a parent-against-parent null.
+  6. **Damage on released files.** Run on PrismML's and Boole's files, in the same pass as Track A's S4, the first view of the damage audit of step B11: the frozen parent dictionary only, since the other two views need dictionaries trained on the student. Add a strict round-to-nearest null comparator (A4.1's floor file, or a separately built strict RTN diagnostic file, never a T2 score) and a parent-against-parent null.
 - **Outputs:** `results/map/first/`; `results/map/damage/released/`; X3a.
 - **Passes when:** all 56 sites have numbers, the joint run is reported against the floor, and the null comes out at zero damage within its interval. The parent's numbers do not wait for the released files.
 - **What the result changes:**
   - It chooses the starting basis for each site. The basis is chosen by causal validation and coverage, never by atom count.
   - It turns the open list into numbers.
   - It gives Track A its first damage gauge.
-- **Depends on:** B3 for the parent's measurement (B4p); X2 for the released files (B4d). Bases are chosen on D's development split, never on the causal confirmation or confirmation splits.
+- **Depends on:** B3 and the map run authorization for the parent's measurement (B4p); X2, the RTN comparator and the map run authorization for the released files (B4d). Bases are chosen on D's development split, never on the causal confirmation or confirmation splits.
 
 ### Phase 3. Every unit, every role, every connection
 
@@ -307,8 +308,9 @@ Steps run in the order given unless marked independent.
      - top, random and hard-negative contexts;
      - unresolved remainder (second, 1F).
 - **Outputs:** `results/map/M2/`, the unit records, the per-site residual ledger.
-- **Passes when:** the sum is exact at every site on every held-out split, every dictionary index is represented (dead and unseen ones included), and every role is marked provisional until B6 and B8. This is accounting, not explanation.
-- **Depends on:** B3 and B2 for the native ledger, which earns M2 and runs in parallel with B4. The semantic overlay also takes B4's measurements. The native ledger and the overlay carry separate version IDs, so a new overlay never invalidates an unchanged native ledger.
+- **Passes when** (native ledger, B5native): the sum is exact at every site and every operation outside the sites on every held-out split, with algebraic identity and replay error reported separately. This earns MAP-M2.
+- **Passes when** (overlay, B5overlay): every dictionary index is represented (dead and unseen ones included), and every role is marked provisional until B6 and B8. This is accounting, not explanation.
+- **Depends on:** B3, B2 and the map run authorization for the native ledger, which earns M2 and runs in parallel with B4. The semantic overlay also takes B4's measurements. The native ledger and the overlay carry separate version IDs, so a new overlay never invalidates an unchanged native ledger.
 
 #### B6. Labels
 
@@ -335,8 +337,9 @@ Steps run in the order given unless marked independent.
   4. **Interactions.** Store bilinear and higher interactions as hyperedges, so that a product of two parts is not assigned to either alone.
   5. **Compact, complete.** Edges are stored as factorized tensor contractions that can enumerate every legal edge, structural zeros included, without a dense table.
 - **Outputs:** `results/map/wiring/`, a factor graph with its edge functions and their measured coverage.
-- **Passes when:** every part's incoming and outgoing edges are recorded. Exact edges are flagged exact, and conditioned edges carry their measured share.
-- **Depends on:** B5. It runs alongside B6.
+- **Passes when** (structural, B7native): every native unit's incoming and outgoing edges are recorded from the native ledger, independent of labels. Exact edges are flagged exact, and conditioned edges carry their measured share.
+- **Passes when** (semantic, B7sem): the same for the overlay version, with validated or provisional role IDs named.
+- **Depends on:** structural wiring: B5native and the map run authorization. Semantic wiring: B5overlay and B6's labels. MAP-WIRING needs both complete for the scoped version, never a failed run with no graph.
 
 ### Phase 4. Proof
 
@@ -360,8 +363,9 @@ Steps run in the order given unless marked independent.
   5. **Record the bounded certificate as a waypoint.** Record when the whole model first meets the second reviewer's bounded thresholds (5% residual per site, 95% joint recovery with no error terms, no more than 1 raw point of behaviour lost). It is never presented as the finish.
   6. **Hand on validated subsets.** Each frozen subset of roles that passes is handed to B12 as it passes. No other site or track waits for one open site.
 - **Outputs:** `results/map/closure/`, the open list per site.
-- **Passes when:** every one of the 56 sites has one of two records: all four checks of section 3 passed on a fresh confirmation panel, which wins its MAP-L trophy; or the site is open, with its leading hypotheses, residual and repair tickets recorded. Trophies count from the first site that passes.
-- **Depends on:** B6 and B7 finished; the thresholds of decision D12 before any site is confirmed.
+- **Passes when:** a site campaign finishes when its complete registered intervention and reconstruction tests have valid terminal records, all four checks are evaluated, and it has either a closed predicate or an open residual and repair ledger with uncertainty. A site's MAP-L trophy is awarded only for all four approved checks on its fresh confirmation panel, with real role evidence on an independent panel, dose response and hard negatives. A certificate names its unresolved inventory coverage. Separate sites closing is never claimed as joint closure.
+- **Four separate things, never confused:** the first-site campaign finished (B8.first); the first validated role certificate (B8.role), which emits X4 for that role at once; each site's closure predicate (B8.site, confirmed as B8.confirm); and all 56 closed (B8.all: 56 distinct, compatible site closure predicates passed, not 56 records that are open or closed). A first campaign that fails blocks no other site; all 56 site instances are independently schedulable.
+- **Depends on:** B6's labels and B7's semantic wiring, and the map run authorization, for discovery. The thresholds of decision D12 are needed before any site is confirmed, not for discovery.
 
 #### B9. Closing the whole model
 
@@ -376,7 +380,7 @@ Steps run in the order given unless marked independent.
   - every role is named and has passed check 4;
   - the widening rule is met.
 - **The finish (MAP-CLOSED)** needs B9 and B10 on the parent: all six levels.
-- **Depends on:** B8 for all 56 sites; D12.
+- **Depends on:** the exact common map version that has all 56 site predicates passed (B8.all) and the structural and non-site residual records (B5native), with its independent D12 confirmation manifest. If closed sites refer to incompatible bases or changed weights, the affected sites and their joint interactions are revalidated. The whole-model test and widening use unused panels under the declared error allocation. Rare and unresolved roles stay open; a bounded certificate never wins MAP-CLOSED.
 
 ### Phase 5. Behaviour, converted models and the LFM family
 
@@ -395,7 +399,7 @@ Steps run in the order given unless marked independent.
   4. Do this for the parent, and for each frozen 1-bit model, item by item side by side.
 - **Outputs:** `results/map/M4/`.
 - **Passes when:** every item and every token has its trace under definitions frozen before the audit, the roles on each path are covered by validated role evidence, the residual removal passes the test of section 3C, and the item's predicted intervention is confirmed. An underpowered item stays open. An item that fails stays on the open list. Traces on a validated subset may start earlier, but the trophy needs every item.
-- **Depends on:** the parent's pinned generations and the owner's audit authorization (parent); X5 (each 1-bit model); B9 for the finish (traces may start once B8 has closed the sites they pass through). Multi-turn BFCL includes tool execution and state; every sampled GPQA answer is traced. One intervention per item is a minimum, reported beside the coverage of roles each path crosses.
+- **Depends on:** the parent's pinned generations and the audit authorization (parent; traces start on validated roles and need not wait for any conversion); for each 1-bit model of any lineage, recovery included, its X5: archived generations and audit permission for that exact file (graph node X5); B9 for the finish. Multi-turn BFCL includes tool execution and state; every sampled GPQA answer is traced. One intervention per item is a minimum, reported beside the coverage of roles each path crosses.
 
 #### B11. Mapping each 1-bit model: the damage gauge (hand-off X3b)
 
@@ -425,7 +429,7 @@ Steps run in the order given unless marked independent.
      - every figure against the seed baseline and the parent-against-parent null.
 - **Outputs:** `results/map/1bit/{hash}/`, handed to Track A as X3b.
 - **Passes when:** the null shows no damage within its interval, the positive controls are found, all three views ran, and every role of the parent's inventory has a state.
-- **Depends on:** B4 for the first version; D11 for what MAP-1BIT certifies. Its full form needs an intervention-validated parent inventory (B8 on the sites concerned), with its version named in every denominator. Each role is scored on two axes, its mechanism and its function, mapped to the six states by a declared rule; unknown or underpowered is unresolved, never lost.
+- **Depends on:** a validated parent inventory version (B8.role onward), the codec and the map run authorization; one instance per X2 file, never gated on an unrelated file's B4d. MAP-GAUGE binds both released-file instances; an early partial gauge is reported without the full predicate. D11 sets what MAP-1BIT certifies. Its full form needs an intervention-validated parent inventory (B8 on the sites concerned), with its version named in every denominator. Each role is scored on two axes, its mechanism and its function, mapped to the six states by a declared rule; unknown or underpowered is unresolved, never lost.
 
 #### B12. Map weights for the map-guided race (hand-off X4)
 
@@ -433,11 +437,11 @@ Steps run in the order given unless marked independent.
 - **Rests on:** row C164; `../research/batch-15-comparison.md`, sections 2 and 3; ideas I44 and I45; `shared-rules.md`, section 5 (X4 as a local causal certificate per validated role).
 - **Work:**
   1. Freeze the dictionaries, the effect weights and the intervention targets for the layers Track A's race uses (`conversion-track.md`, A4.6), from roles that passed check 4.
-  2. Supply matched random directions of equal number, norm and frequency for arm D, shuffled weights for E_shuffled and random targets for F_random.
-  3. Effect weights come from D's effect split only. State the subset's coverage and its unresolved roles.
+  2. Supply matched random directions of equal number, norm, frequency and sensitivity, with matched search exposure, for arm D; shuffled weights for E_shuffled; random targets for F_random.
+  3. Effect weights come from D's effect split only. They may be fixed functions applied to T, never copies of D's activations or prompts in training. No R, V or recovery-derived data enters. State the subset's coverage and its unresolved roles.
 - **Outputs:** `results/map/x4/`, one certificate per role.
-- **Passes when:** each delivered role carries its certificate (exact parent, hook and version, effect weights from D's effect split only, effect size with uncertainty, controls, failure domain) with its matched, shuffled and random controls, and Track A's loader reads it on a synthetic fixture.
-- **Depends on:** B8's validated subset for those layers. It runs as soon as a subset passes and waits for nothing in B9 to B11.
+- **Passes when:** each X4 is a signed-off local causal certificate with exact parent and model hash, hook, basis and version, role and effect-split ancestry, effect uncertainty, the frozen weight or target function to be computed on T, the known failure domain, and matched, shuffled and random controls. Track A's loader verifies hashes, dimensions, hook semantics, a derivative and finite-difference fixture and the control generation before enabling the arm. One X4_READY is emitted per role as soon as it passes.
+- **Depends on:** B8.role for that role. It waits for no complete map, no other site and no damage audit.
 
 #### B13. The LFM family
 
@@ -465,12 +469,12 @@ Steps run in the order given unless marked independent.
      - The Jacobian is checked by finite differences on real weights.
      - The B, C and X branches are kept as separate variables.
      - The rolling cache is a node of the graph, checked at chunk and document boundaries.
-  4. **Attention and MLP dictionaries.** Train them from the LFM parent's own activations, since none is published. Add LFM3's sigmoid head gate as an input-dependent multiplier, and its normalization after every sublayer.
-  5. **Align with Qwen** on raw text character spans, never token IDs. Report algorithm transfer, role correspondence, effect equivalence and retention transfer separately. A role absent in the LFM parent is not imposed from Qwen.
-  6. **Take each LFM parent to the finish** of section 1, then map Track A's LFM files by B11. Map results on a target are not shown to Track A until its first transfer is recorded.
-- **Passes when** (per model): the frozen procedure's structural stages pass (inventory, exact rebuild, native ledger); closure then runs under decision D12. MAP-LFM2 and MAP-LFM3 are awarded only on the same finish as MAP-CLOSED.
+  4. **Attention, MLP and convolution bases.** Train attention and MLP dictionaries from the LFM parent's own activations, since none is published. Add LFM3's sigmoid head gate as an input-dependent multiplier, and its normalization after every sublayer. The short convolution is its own mapped site: native contributions by tap and channel, explicit B, C and X interactions and state, with convolution-specific semantic bases, residual dictionaries and conditional roles under the same intervention contract. The equation of item 3 is an idealization; the actual branch projections, bias, tap order, norm and cache must match the pinned implementation before a role is attributed. Jacobians, masks, prefill against incremental replay, and window and cache boundaries are validated.
+  5. **Align with Qwen** on raw text character spans, never token IDs, with token-boundary differences and context-window coverage stated. Report algorithm transfer, role correspondence, effect equivalence and retention transfer separately. A role absent in the LFM parent is not imposed from Qwen.
+  6. **Take each LFM parent to the finish** of section 1, then map Track A's LFM files by B11. Target map results stay restricted from Track A until both first frozen transfers have finished, except approved structural interfaces that carry no quality and bug reports; a bug fix follows the versioned transfer rule. The LFM parents' ruler generations for their benchmark paths are produced by the evaluator into the audit context under a separate audit approval (graph node AUDIT_AUTH_LFM), sealed from Track A on the same terms.
+- **Passes when** (per model): the structural procedure and architecture adapter are frozen before target measurements, and each later causal-method version is frozen separately; the stored tensor inventory, graph operations, norms, head groups, gates, tap order and cache are verified against the pinned LFM runtimes; family-specific D12 strata, thresholds and site count are frozen before confirmation. Structural completion earns only its waypoint. MAP-LFM2 and MAP-LFM3 each need their own complete, compatible six-level evidence, including independently authorized benchmark paths and joint closure, the same finish as MAP-CLOSED.
 - **Outputs:** `results/map/lfm2/`, `results/map/lfm3/`.
-- **Depends on:** B3 and B4 for the first procedure version. It never waits for Qwen's sites to close, and Track A's lock F2 never waits for it.
+- **Depends on:** B3 and B4 for the first procedure version, and the map run authorization. It never waits for Qwen's sites to close; LFM3's map never waits for LFM2's; and Track A's lock F2 never waits for it.
 
 ## 6. Stop rules
 

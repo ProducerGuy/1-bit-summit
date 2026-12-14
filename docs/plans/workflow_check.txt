@@ -1,19 +1,30 @@
-Graph: 106 nodes (62 tasks, 24 trophy predicates), 177 dependencies, no cycle.
-Static: 27 forbidden dependencies absent, 19 required dependencies present.
+Graph: 127 nodes (68 tasks, 26 trophy predicates, 6 other predicates, 10 run authorizations), 280 dependencies, no cycle.
+Static: 42 forbidden dependencies absent, 35 required dependencies present.
+Authorization: all 51 model-executing tasks have a direct run authorization and D1.
+PASS A pass edge rejects NOT_APPLICABLE
+PASS A rejected decision is no permission: D8 FAIL blocks A1.1
+PASS A done edge rejects NOT_APPLICABLE and bare absence
+PASS A missing run authorization blocks a model task
+PASS A retry is refused once the retry budget is spent
+PASS The map race waits for a delivered X4 and approved T
 PASS Historical band fails, integrity passes: T2 still scored
 PASS Stock runtime cannot load the strict file: floors and confirmation go on
 PASS No compatible published dictionary: native ledger and overlay still run
 PASS No X4 ever arrives: the plain race, confirmation and F2 still run
 PASS T4 fails but the recipe qualifies: F2 runs, replication does not
 PASS LFM2 transfer fails: LFM3 is still scored on the same freeze
-PASS One site fails to close: X4, parent paths and the LFM procedure go on
-PASS Conversion never qualifies: the parent's paths and MAP-M4 are not blocked
+PASS One site fails to close: X4, parent paths, other sites and the LFM procedure go on
+PASS Conversion never qualifies: the parent's paths, MAP-M4 and the LFM maps are not blocked
 PASS Recovery training starts before any ruler score, F0 or S4
 PASS Evaluator not approved: no counted score runs, foundation work does
 PASS A broken predecessor is never done: INVALID_TECHNICAL blocks its consumers and allows a retry
 PASS A finished task is not re-run: a scientific FAIL stays on record
 PASS D8 not applicable when the head equals the embedding: A1.1 proceeds
 PASS Trophy predicates are separate: a passed task awards nothing by itself
+PASS Boole projection not admitted: recovery from PrismML's file goes on, the Boole branch waits
+PASS A new 1-bit file is audited without waiting on the released files' first view
+PASS LFM2's map stays open: LFM3's map goes on
+PASS The early on-policy stage needs no A3.2 checkpoint; the late stage does
 Ready before any decision: A1.2, B1
 Ready once decisions are ruled, before any run authorization or evaluator: A1.2, A1.3build, B1, F1p
 A leaked ruler result is not a graph state: the affected lineage is labelled exposed and needs a fresh H panel for independent confirmation (shared-rules.md, section 3, rules 7 and 9).

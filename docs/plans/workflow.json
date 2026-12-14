@@ -2,102 +2,126 @@
  "D1": {
   "what": "decision D1",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D2": {
   "what": "decision D2",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D3": {
   "what": "decision D3",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D4": {
   "what": "decision D4",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D5": {
   "what": "decision D5",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D6": {
   "what": "decision D6",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D7": {
   "what": "decision D7",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D8": {
   "what": "decision D8",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D9": {
   "what": "decision D9",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D10": {
   "what": "decision D10",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D11": {
   "what": "decision D11",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D12": {
   "what": "decision D12",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D13": {
   "what": "decision D13",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D14": {
   "what": "decision D14",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "D15": {
   "what": "decision D15",
   "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "AUDIT_AUTH": {
-  "what": "Track B's audit context may read the parent's pinned ruler generations",
+  "what": "Track B's audit context may read the Qwen parent's pinned ruler generations",
   "kind": "decision",
+  "runs_model": false,
+  "deps": [],
+  "trophy": null
+ },
+ "AUDIT_AUTH_LFM": {
+  "what": "audit context may receive each LFM parent's sealed generations; approved with B13's campaign",
+  "kind": "decision",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "EVALUATOR": {
-  "what": "isolated evaluator built, boundary tested with planted forbidden records",
+  "what": "isolated evaluator installed, boundary tested with planted forbidden records",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "D13",
@@ -110,9 +134,58 @@
   ],
   "trophy": null
  },
- "RA_pilot": {
-  "what": "run authorization: small-decoder pilots and memory measurements",
+ "RA_ref": {
+  "what": "run authorization: reference parity and runtime preflight (forward only)",
   "kind": "authorization",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RA_data": {
+  "what": "run authorization: teacher generation for T",
+  "kind": "authorization",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RA_pilot": {
+  "what": "run authorization: small-decoder pilots, reserve pilot and memory measurements",
+  "kind": "authorization",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RA_diag": {
+  "what": "run authorization: diagnostics on released files, floor calibration and the forward ladder",
+  "kind": "authorization",
+  "runs_model": false,
   "deps": [
    {
     "on": "D1",
@@ -128,6 +201,7 @@
  "RA_recovery": {
   "what": "run authorization: recovery campaign from released files",
   "kind": "authorization",
+  "runs_model": false,
   "deps": [
    {
     "on": "D1",
@@ -141,8 +215,25 @@
   "trophy": null
  },
  "RA_race": {
-  "what": "run authorization: parent-derived race and ladder retraining",
+  "what": "run authorization: parent-derived starts, race and retraining ladder",
   "kind": "authorization",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RA_eval": {
+  "what": "run authorization: counted scoring submissions to the evaluator",
+  "kind": "authorization",
+  "runs_model": false,
   "deps": [
    {
     "on": "D1",
@@ -156,8 +247,41 @@
   "trophy": null
  },
  "RA_map": {
-  "what": "run authorization: dictionary training, labelling and interventions",
+  "what": "run authorization: native ledger, dictionary training, labelling and interventions",
   "kind": "authorization",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RA_transfer": {
+  "what": "run authorization: frozen transfer to the LFM targets",
+  "kind": "authorization",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "D1",
+    "need": "pass"
+   },
+   {
+    "on": "D2",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RA_repl": {
+  "what": "run authorization: exact replay and fresh replication",
+  "kind": "authorization",
+  "runs_model": false,
   "deps": [
    {
     "on": "D1",
@@ -171,14 +295,16 @@
   "trophy": null
  },
  "B1": {
-  "what": "byte inventory, hand-off X0",
+  "what": "byte inventory, hand-off X0 (static)",
   "kind": "task",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "MAP-M0": {
   "what": "byte inventory complete",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "B1",
@@ -188,8 +314,9 @@
   "trophy": "MAP-M0"
  },
  "B2": {
-  "what": "map corpus D",
+  "what": "map corpus D (collected and screened; a generated stratum needs RA_data)",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "B1",
@@ -201,6 +328,7 @@
  "B3": {
   "what": "exact rebuild, parity, then the floor; hand-off X1",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B1",
@@ -211,7 +339,7 @@
     "need": "pass"
    },
    {
-    "on": "D1",
+    "on": "RA_ref",
     "need": "pass"
    }
   ],
@@ -220,6 +348,7 @@
  "MAP-M1": {
   "what": "exact rebuild and floor",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "B3",
@@ -229,8 +358,9 @@
   "trophy": "MAP-M1"
  },
  "A1.1": {
-  "what": "receive and check the parent",
+  "what": "receive and check the parent; effective teacher frozen on parity fixtures",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B1",
@@ -242,23 +372,37 @@
    },
    {
     "on": "D8",
-    "need": "done"
+    "need": "cond"
+   },
+   {
+    "on": "RA_ref",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "A1.2": {
-  "what": "codec: T1a lossless import, T1b strict fixtures",
+  "what": "codec: generic fixtures, T1a lossless import, T1b strict fixtures (static)",
   "kind": "task",
+  "runs_model": false,
   "deps": [],
   "trophy": null
  },
  "A1.2c": {
   "what": "a strict file in an unmodified upstream runtime",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A1.2",
+    "need": "pass"
+   },
+   {
+    "on": "B1",
+    "need": "pass"
+   },
+   {
+    "on": "RA_ref",
     "need": "pass"
    }
   ],
@@ -267,6 +411,7 @@
  "T1": {
   "what": "T1a, T1b and T1c",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A1.2",
@@ -280,8 +425,9 @@
   "trophy": "T1"
  },
  "A2.1cfg": {
-  "what": "S2 coordinate and configuration check",
+  "what": "S2 coordinate and configuration check (weights only)",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "B1",
@@ -297,6 +443,7 @@
  "A2.3pre": {
   "what": "runtime preflight on text that is not the ruler",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A2.1cfg",
@@ -305,13 +452,18 @@
    {
     "on": "A1.1",
     "need": "pass"
+   },
+   {
+    "on": "RA_ref",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "A1.3build": {
-  "what": "ruler rewrite: parsers, sandbox, scorer fixtures",
+  "what": "ruler rewrite: parsers, sandbox, scorer fixtures (synthetic only)",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "D4",
@@ -323,6 +475,7 @@
  "F0": {
   "what": "lock F0",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "A1.1",
@@ -366,6 +519,7 @@
  "A1.3score": {
   "what": "score parent, released file and Boole",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "F0",
@@ -374,13 +528,18 @@
    {
     "on": "EVALUATOR",
     "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "RULER_INTEGRITY": {
   "what": "repeatability, stored form, fixtures, every item scored",
-  "kind": "task",
+  "kind": "predicate",
+  "runs_model": false,
   "deps": [
    {
     "on": "A1.3score",
@@ -392,6 +551,7 @@
  "T0": {
   "what": "integrity, with the historical comparisons as D9 rules",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "RULER_INTEGRITY",
@@ -405,15 +565,16 @@
   "trophy": "T0"
  },
  "A1.5": {
-  "what": "training text and teacher targets",
+  "what": "training text: admitted sources, own generators, teacher targets",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A1.1",
     "need": "pass"
    },
    {
-    "on": "D1",
+    "on": "RA_data",
     "need": "pass"
    }
   ],
@@ -422,6 +583,7 @@
  "F1p": {
   "what": "lock F1, pilot part: pilot protocols frozen before any data-dependent pilot",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "D2",
@@ -437,6 +599,7 @@
  "A1.4": {
   "what": "reserve V: V_pilot, V_select, V_audit; pilot on fixed files",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "F1p",
@@ -445,6 +608,10 @@
    {
     "on": "A1.1",
     "need": "pass"
+   },
+   {
+    "on": "RA_pilot",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -452,7 +619,12 @@
  "A1.7": {
   "what": "training memory and throughput",
   "kind": "task",
+  "runs_model": true,
   "deps": [
+   {
+    "on": "F1p",
+    "need": "pass"
+   },
    {
     "on": "RA_pilot",
     "need": "pass"
@@ -461,8 +633,9 @@
   "trophy": null
  },
  "A2.1": {
-  "what": "S2 forensics",
+  "what": "S2 forensics (weights only)",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "A2.1cfg",
@@ -472,11 +645,16 @@
   "trophy": null
  },
  "A2.2": {
-  "what": "S3 grouping check",
+  "what": "S3 grouping check (weights only)",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "A1.2",
+    "need": "pass"
+   },
+   {
+    "on": "B1",
     "need": "pass"
    }
   ],
@@ -485,6 +663,7 @@
  "A2.3": {
   "what": "S4 damage map with the first view X3a",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A2.3pre",
@@ -493,13 +672,18 @@
    {
     "on": "B3",
     "need": "pass"
+   },
+   {
+    "on": "RA_diag",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "A2.4": {
-  "what": "S5 and the block swap; loss limit frozen before the projected file is evaluated",
+  "what": "S5 required core, block swap and Boole projection; loss limit frozen first",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A1.1",
@@ -516,6 +700,22 @@
    {
     "on": "A1.4",
     "need": "pass"
+   },
+   {
+    "on": "RA_diag",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "A2.4adm": {
+  "what": "Boole projection admitted (PASS) or NOT_ADMITTED with reason (FAIL)",
+  "kind": "predicate",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "A2.4",
+    "need": "done"
    }
   ],
   "trophy": null
@@ -523,6 +723,7 @@
  "L_rec": {
   "what": "recovery pre-data lock: inputs, splits and outcomes frozen",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "A1.2",
@@ -542,9 +743,14 @@
  "A3.1": {
   "what": "scales and gains from the released file, trained on T",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "L_rec",
+    "need": "pass"
+   },
+   {
+    "on": "RA_recovery",
     "need": "pass"
    }
   ],
@@ -553,6 +759,7 @@
  "F1s": {
   "what": "lock F1, selection part",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "A1.4",
@@ -566,8 +773,9 @@
   "trophy": null
  },
  "A3.2": {
-  "what": "signs and scales from the file of A3.1 chosen on V",
+  "what": "signs and scales from the content hash chosen on V",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A3.1",
@@ -580,32 +788,62 @@
    {
     "on": "F1s",
     "need": "pass"
+   },
+   {
+    "on": "RA_recovery",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
- "A3.3": {
-  "what": "on-policy stage, early and late",
+ "A3.3early": {
+  "what": "on-policy stage from the registered recovery initializer",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "L_rec",
+    "need": "pass"
+   },
+   {
+    "on": "RA_recovery",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "A3.3late": {
+  "what": "on-policy stage from A3.2's named checkpoint",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "A3.2",
+    "need": "done"
+   },
+   {
+    "on": "F1s",
+    "need": "pass"
+   },
+   {
+    "on": "RA_recovery",
     "need": "pass"
    }
   ],
   "trophy": null
  },
  "A3.4": {
-  "what": "Boole projected, second start",
+  "what": "A3.1 and A3.2 from the admitted Boole projection, its own lineage",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
-    "on": "A2.4",
-    "need": "done"
+    "on": "A2.4adm",
+    "need": "pass"
    },
    {
-    "on": "A3.1",
-    "need": "done"
+    "on": "L_rec",
+    "need": "pass"
    },
    {
     "on": "A1.4",
@@ -614,17 +852,26 @@
    {
     "on": "F1s",
     "need": "pass"
+   },
+   {
+    "on": "RA_recovery",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "A3.score": {
-  "what": "recovery stage scored; one instance per stage submitted",
+  "what": "one sealed score per frozen strict recovery file and stage",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
-    "on": "A3.1",
-    "need": "done"
+    "on": "L_rec",
+    "need": "pass"
+   },
+   {
+    "on": "F1s",
+    "need": "pass"
    },
    {
     "on": "RULER_INTEGRITY",
@@ -635,6 +882,10 @@
     "need": "pass"
    },
    {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
     "on": "D6",
     "need": "pass"
    }
@@ -642,8 +893,9 @@
   "trophy": null
  },
  "R-rungs": {
-  "what": "R75 to R95, each its own predicate on the recovery lineage",
+  "what": "R75 to R95, each its own predicate per lineage and version",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A3.score",
@@ -652,9 +904,26 @@
   ],
   "trophy": "R-rungs"
  },
- "A4.1": {
-  "what": "two strict floors of the parent",
+ "RTN": {
+  "what": "strict round-to-nearest diagnostic file of the parent (static)",
   "kind": "task",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "A1.2",
+    "need": "pass"
+   },
+   {
+    "on": "B1",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "A4.1": {
+  "what": "two canonical unfolded strict floors of the parent",
+  "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "F0",
@@ -671,13 +940,18 @@
    {
     "on": "A1.5",
     "need": "pass"
+   },
+   {
+    "on": "RA_diag",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "T2score": {
-  "what": "both floors scored",
+  "what": "both canonical floors scored",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A4.1",
@@ -690,6 +964,10 @@
    {
     "on": "EVALUATOR",
     "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -697,10 +975,11 @@
  "T2": {
   "what": "both floors scored",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "T2score",
-    "need": "done"
+    "need": "pass"
    }
   ],
   "trophy": "T2"
@@ -708,6 +987,7 @@
  "A4.1Lf": {
   "what": "forward-only bottleneck ladder and repair tickets",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A4.1",
@@ -716,6 +996,10 @@
    {
     "on": "A1.4",
     "need": "pass"
+   },
+   {
+    "on": "RA_diag",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -723,6 +1007,7 @@
  "A4.3": {
   "what": "small-decoder pilots",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "RA_pilot",
@@ -735,9 +1020,10 @@
   ],
   "trophy": null
  },
- "A4.4base": {
-  "what": "common optimizer fixture and baseline specification",
+ "A4.4spec": {
+  "what": "common baseline specification and optimizer fixture (static)",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "A4.3",
@@ -745,6 +1031,26 @@
    },
    {
     "on": "A1.7",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "A4.4pilot": {
+  "what": "common baseline piloted on Qwen development data",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "A4.4spec",
+    "need": "pass"
+   },
+   {
+    "on": "A1.5",
+    "need": "pass"
+   },
+   {
+    "on": "F1p",
     "need": "pass"
    },
    {
@@ -757,13 +1063,18 @@
  "A4.1Lr": {
   "what": "retraining ladder with constraints relaxed",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A4.1Lf",
     "need": "done"
    },
    {
-    "on": "A4.4base",
+    "on": "A4.4pilot",
+    "need": "pass"
+   },
+   {
+    "on": "RA_race",
     "need": "pass"
    }
   ],
@@ -772,6 +1083,7 @@
  "A4.2": {
   "what": "compensating start P1 from the packed floors",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A4.1",
@@ -780,6 +1092,10 @@
    {
     "on": "A4.3",
     "need": "done"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -787,9 +1103,10 @@
  "A4.4": {
   "what": "the race: starts crossed with optimizers and objectives",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
-    "on": "A4.4base",
+    "on": "A4.4pilot",
     "need": "pass"
    },
    {
@@ -807,24 +1124,30 @@
    {
     "on": "A1.5",
     "need": "pass"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "T3": {
-  "what": "the race run under its preregistered design, winner chosen by the rule",
+  "what": "the complete design run, winner replayed from V_select records",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A4.4",
-    "need": "done"
+    "need": "pass"
    }
   ],
   "trophy": "T3"
  },
  "A4.5": {
-  "what": "fresh confirmation runs of the frozen winner on the ruler",
+  "what": "fresh confirmation runs of a frozen recipe version, one instance per version",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A4.4",
@@ -841,6 +1164,14 @@
    {
     "on": "D6",
     "need": "pass"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -848,6 +1179,7 @@
  "T4": {
   "what": "non-inferior to the released file",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A4.5",
@@ -857,8 +1189,9 @@
   "trophy": "T4"
  },
  "F-rungs": {
-  "what": "F75 to F95, each its own predicate",
+  "what": "F75 to F95, each its own predicate per version",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A4.5",
@@ -868,8 +1201,9 @@
   "trophy": "F-rungs"
  },
  "T6": {
-  "what": "positive lower bound against a frozen comparator",
+  "what": "Qwen: positive lower bound against a frozen comparator",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A4.5",
@@ -880,7 +1214,8 @@
  },
  "QUAL": {
   "what": "a preregistered qualifying Qwen recipe: retention lower bound at least 70% with guardrails",
-  "kind": "task",
+  "kind": "predicate",
+  "runs_model": false,
   "deps": [
    {
     "on": "A4.5",
@@ -900,9 +1235,14 @@
  "A4.6": {
   "what": "map-guided race",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
-    "on": "B8.first",
+    "on": "X4_READY",
+    "need": "pass"
+   },
+   {
+    "on": "A1.5",
     "need": "pass"
    },
    {
@@ -910,19 +1250,32 @@
     "need": "pass"
    },
    {
-    "on": "A4.4base",
+    "on": "A4.4pilot",
+    "need": "pass"
+   },
+   {
+    "on": "RA_race",
     "need": "pass"
    }
   ],
   "trophy": null
  },
  "A4.7": {
-  "what": "toward 99%",
+  "what": "toward 99%, one instance per attempt",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A4.5",
     "need": "done"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -930,6 +1283,7 @@
  "T8": {
   "what": "99% by the direct contrast",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A4.7",
@@ -941,6 +1295,7 @@
  "F2": {
   "what": "lock F2 on the first qualifying Qwen recipe",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "QUAL",
@@ -956,6 +1311,7 @@
  "A5.lfm2": {
   "what": "frozen transfer to LFM2-1.2B",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "F2",
@@ -964,6 +1320,14 @@
    {
     "on": "EVALUATOR",
     "need": "pass"
+   },
+   {
+    "on": "RA_transfer",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -971,6 +1335,7 @@
  "T5a": {
   "what": "transfer test on LFM2",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A5.lfm2",
@@ -979,9 +1344,22 @@
   ],
   "trophy": "T5a"
  },
+ "T6-LFM2": {
+  "what": "LFM2: positive lower bound against its best public low-bit build",
+  "kind": "trophy",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "A5.lfm2",
+    "need": "done"
+   }
+  ],
+  "trophy": "T6-LFM2"
+ },
  "A5.lfm3": {
   "what": "frozen transfer to LFM3-1.7B",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "F2",
@@ -990,6 +1368,18 @@
    {
     "on": "A5.lfm2",
     "need": "done"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "RA_transfer",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -997,6 +1387,7 @@
  "T5b": {
   "what": "transfer test on LFM3",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A5.lfm3",
@@ -1005,9 +1396,22 @@
   ],
   "trophy": "T5b"
  },
+ "T6-LFM3": {
+  "what": "LFM3: positive lower bound against its best public low-bit build",
+  "kind": "trophy",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "A5.lfm3",
+    "need": "done"
+   }
+  ],
+  "trophy": "T6-LFM3"
+ },
  "A6": {
-  "what": "replication runs",
+  "what": "exact replay and fresh replication runs",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "T4",
@@ -1016,6 +1420,10 @@
    {
     "on": "D7",
     "need": "pass"
+   },
+   {
+    "on": "RA_repl",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -1023,6 +1431,7 @@
  "T7": {
   "what": "exact replay and independent replication",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "A6",
@@ -1034,6 +1443,7 @@
  "B4p": {
   "what": "first measurement on the parent",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B3",
@@ -1049,10 +1459,11 @@
  "MAP-FIRST": {
   "what": "all 56 sites measured, coverage reported as D10 rules",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "B4p",
-    "need": "done"
+    "need": "pass"
    },
    {
     "on": "D10",
@@ -1064,6 +1475,7 @@
  "B4d": {
   "what": "first view of damage on released files (X3a)",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B4p",
@@ -1076,13 +1488,22 @@
    {
     "on": "A2.3pre",
     "need": "pass"
+   },
+   {
+    "on": "RTN",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "B5native": {
-  "what": "exact native ledger",
+  "what": "exact native ledger, sites and other operations",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B3",
@@ -1091,6 +1512,10 @@
    {
     "on": "B2",
     "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
    }
   ],
   "trophy": null
@@ -1098,6 +1523,7 @@
  "MAP-M2": {
   "what": "exact native ledger",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "B5native",
@@ -1109,6 +1535,7 @@
  "B5overlay": {
   "what": "semantic overlay on the native ledger",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B5native",
@@ -1128,36 +1555,67 @@
  "B6": {
   "what": "labels",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B5overlay",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
     "need": "pass"
    }
   ],
   "trophy": null
  },
- "B7": {
-  "what": "wiring built",
+ "B7native": {
+  "what": "structural wiring from the native ledger",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B5native",
     "need": "pass"
    },
    {
+    "on": "RA_map",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "B7sem": {
+  "what": "semantic wiring on the overlay version",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "B5overlay",
+    "need": "pass"
+   },
+   {
     "on": "B6",
     "need": "done"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "MAP-WIRING": {
-  "what": "every connection recorded with coverage",
+  "what": "structural and semantic wiring complete for the scoped version",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
-    "on": "B7",
-    "need": "done"
+    "on": "B7native",
+    "need": "pass"
+   },
+   {
+    "on": "B7sem",
+    "need": "pass"
    },
    {
     "on": "D12",
@@ -1167,30 +1625,80 @@
   "trophy": "MAP-WIRING"
  },
  "B8.first": {
-  "what": "first validated roles (first-site campaign)",
+  "what": "first-site campaign (tractable and hard site)",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B6",
     "need": "done"
    },
    {
-    "on": "B7",
+    "on": "B7sem",
     "need": "done"
    },
    {
-    "on": "D12",
+    "on": "RA_map",
     "need": "pass"
    }
   ],
   "trophy": null
  },
- "B8.all": {
-  "what": "every site closed",
+ "B8.site": {
+  "what": "one site campaign, one instance per site, independently schedulable",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
-    "on": "B8.first",
+    "on": "B6",
+    "need": "done"
+   },
+   {
+    "on": "B7sem",
+    "need": "done"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "B8.role": {
+  "what": "a role passes check 4 on its validation panel (from any site campaign)",
+  "kind": "predicate",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "B6",
+    "need": "done"
+   },
+   {
+    "on": "B7sem",
+    "need": "done"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "B8.confirm": {
+  "what": "a site's closure confirmed on a fresh panel",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "B8.site",
+    "need": "done"
+   },
+   {
+    "on": "D12",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
     "need": "pass"
    }
   ],
@@ -1199,24 +1707,46 @@
  "MAP-L-sites": {
   "what": "MAP-L{n}-{site}, each its own predicate",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
-    "on": "B8.first",
-    "need": "done"
+    "on": "B8.confirm",
+    "need": "pass"
    }
   ],
   "trophy": "MAP-L-sites"
  },
+ "B8.all": {
+  "what": "56 distinct, compatible site closure predicates passed",
+  "kind": "predicate",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "MAP-L-sites",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
  "B9": {
-  "what": "joint closure and widening",
+  "what": "joint closure and widening on one map version",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B8.all",
     "need": "pass"
    },
    {
+    "on": "B5native",
+    "need": "pass"
+   },
+   {
     "on": "D12",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
     "need": "pass"
    }
   ],
@@ -1225,6 +1755,7 @@
  "B10parent": {
   "what": "every benchmark path of the parent, in the audit context",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "A1.3score",
@@ -1235,7 +1766,11 @@
     "need": "pass"
    },
    {
-    "on": "B8.first",
+    "on": "B8.role",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
     "need": "pass"
    }
   ],
@@ -1244,39 +1779,66 @@
  "MAP-M4": {
   "what": "every benchmark path of the parent traced and tested",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "B10parent",
-    "need": "done"
+    "need": "pass"
    }
   ],
   "trophy": "MAP-M4"
  },
- "B10model": {
-  "what": "benchmark paths of each frozen 1-bit model (X5)",
+ "X5": {
+  "what": "for one frozen file of any lineage: archived generations and audit permission",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
-    "on": "A4.5",
-    "need": "done"
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "AUDIT_AUTH",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "B10model": {
+  "what": "benchmark paths of each frozen 1-bit model",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "X5",
+    "need": "pass"
    },
    {
     "on": "B10parent",
     "need": "done"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "B11": {
-  "what": "full damage gauge (X3b), one instance per file",
+  "what": "full damage gauge (X3b), one instance per X2 file",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
-    "on": "B4d",
-    "need": "done"
+    "on": "B8.role",
+    "need": "pass"
    },
    {
-    "on": "B8.first",
+    "on": "A1.2",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
     "need": "pass"
    }
   ],
@@ -1285,9 +1847,14 @@
  "MAP-GAUGE": {
   "what": "three-view audit of both released files",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "B11",
+    "need": "pass"
+   },
+   {
+    "on": "B4d",
     "need": "done"
    }
   ],
@@ -1296,10 +1863,11 @@
  "MAP-1BIT": {
   "what": "MAP-1BIT-{file}, one predicate per content hash",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "B11",
-    "need": "done"
+    "need": "pass"
    },
    {
     "on": "D11",
@@ -1309,11 +1877,28 @@
   "trophy": "MAP-1BIT"
  },
  "B12": {
-  "what": "map weights for the race (X4)",
+  "what": "map weights for the race (X4), one certificate per role",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
-    "on": "B8.first",
+    "on": "B8.role",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "X4_READY": {
+  "what": "a delivered X4 certificate: role, version, lineage, data ancestry",
+  "kind": "predicate",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "B12",
     "need": "pass"
    }
   ],
@@ -1322,6 +1907,7 @@
  "B13freeze": {
   "what": "map procedure and architecture adapters frozen, first version",
   "kind": "task",
+  "runs_model": false,
   "deps": [
    {
     "on": "B3",
@@ -1337,9 +1923,14 @@
  "B13.lfm2.struct": {
   "what": "lfm2: pin, inventory, rebuild, native ledger",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B13freeze",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
     "need": "pass"
    }
   ],
@@ -1348,6 +1939,7 @@
  "B13.lfm2.close": {
   "what": "lfm2: causal closure and widening",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B13.lfm2.struct",
@@ -1356,17 +1948,54 @@
    {
     "on": "D12",
     "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "B13.lfm2.paths": {
+  "what": "lfm2: benchmark paths of the parent, sealed generations",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "B13.lfm2.struct",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "AUDIT_AUTH_LFM",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "MAP-LFM2": {
-  "what": "lfm2: the same finish",
+  "what": "lfm2: the same six-level finish",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "B13.lfm2.close",
-    "need": "done"
+    "need": "pass"
+   },
+   {
+    "on": "B13.lfm2.paths",
+    "need": "pass"
    }
   ],
   "trophy": "MAP-LFM2"
@@ -1374,9 +2003,14 @@
  "B13.lfm3.struct": {
   "what": "lfm3: pin, inventory, rebuild, native ledger",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B13freeze",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
     "need": "pass"
    }
   ],
@@ -1385,6 +2019,7 @@
  "B13.lfm3.close": {
   "what": "lfm3: causal closure and widening",
   "kind": "task",
+  "runs_model": true,
   "deps": [
    {
     "on": "B13.lfm3.struct",
@@ -1393,31 +2028,73 @@
    {
     "on": "D12",
     "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "B13.lfm3.paths": {
+  "what": "lfm3: benchmark paths of the parent, sealed generations",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "B13.lfm3.struct",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "AUDIT_AUTH_LFM",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
    }
   ],
   "trophy": null
  },
  "MAP-LFM3": {
-  "what": "lfm3: the same finish",
+  "what": "lfm3: the same six-level finish",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
     "on": "B13.lfm3.close",
-    "need": "done"
+    "need": "pass"
+   },
+   {
+    "on": "B13.lfm3.paths",
+    "need": "pass"
    }
   ],
   "trophy": "MAP-LFM3"
  },
  "MAP-CLOSED": {
-  "what": "the finish: all six levels",
+  "what": "the finish: all six levels on one map version",
   "kind": "trophy",
+  "runs_model": false,
   "deps": [
    {
-    "on": "MAP-M4",
+    "on": "MAP-M0",
     "need": "pass"
    },
    {
-    "on": "B9",
+    "on": "MAP-M1",
+    "need": "pass"
+   },
+   {
+    "on": "MAP-M2",
     "need": "pass"
    },
    {
@@ -1425,7 +2102,15 @@
     "need": "pass"
    },
    {
-    "on": "MAP-M2",
+    "on": "B8.all",
+    "need": "pass"
+   },
+   {
+    "on": "B9",
+    "need": "pass"
+   },
+   {
+    "on": "MAP-M4",
     "need": "pass"
    }
   ],

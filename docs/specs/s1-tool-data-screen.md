@@ -104,9 +104,13 @@ The candidate sets themselves are not committed. Scripts, tables, ledger and kep
 
 ## 5. Acceptance of the script
 
+Before the admission campaign, the screen's candidate-retrieval recall test, matching thresholds, detector version, independent planted controls (exact, normalization, translation, changed numbers and names, semantic paraphrase, code and test equivalence, schema and multi-turn equivalence) and a minimum acceptable lower confidence bound for detection per stratum are frozen, and approved by both reviewers in this specification before use. Exact and normalized positives are all caught. Exact, normalized and n-gram matching, semantic retrieval and independent task-structure matching are all used, not one alone; code tests and tool signatures get structural comparisons. A single embedding cosine threshold is not portable across embedding models. Denominators and confidence intervals are reported for each positive-control stratum, with ANN recall or exact-search verification and hard negatives. Failing the approved detection bound blocks admission; no false-negative tolerance authorizes a known restatement. The data steward adjudicates uncertain clusters in a restricted review file and returns opaque exclusions only; benchmark text and its generated paraphrases never enter the development repository. Repeatability, lineage exclusion and cross-split checks must pass. Even an excellent detector cannot prove that no paraphrase exists, so unknown ancestry stays quarantined.
+
+The checks below are the minimum diagnostics inside that contract:
+
 - Planted exact copies and copies with case, spacing and punctuation changed: 100% flagged.
 - Planted copies with numbers and names replaced, and teacher restatements: the caught share is reported for each test. A share under 80% for restatements by all tests together is reported as a limit of the screen in the report's first lines.
-- Negative control: under 1% flagged. A higher share means a threshold is too loose and the run stops.
+- Negative control: under 1% flagged. A higher share triggers adjudication and calibration, not automatic loosening: broad source overlap can be real.
 - xLAM-60k tool definitions by shared token runs: reported beside the published 0.656%. This is a comparison, not a gate; the published tokenizer is not stated in what was read.
 - A second run on the same inputs gives an identical ledger.
 
@@ -117,8 +121,8 @@ Fixed before the run:
 - A set that is not dropped enters the pool after removal.
 - A dropped set is not used, in whole or in part.
 - If the union after removal has no Java-signature or JavaScript-signature items, or its no-call items are fewer than its call items by more than ten to one, the missing kinds come from tool prompts written for the purpose (idea I3), which pass through this same screen before use.
-- If restatements are caught at under 80%, the pool is still usable for scale-only training on the teacher's own answers, and the limit is carried into the data-hygiene statement of any step claimed on BFCL.
-- The mix of kinds in the training text is not decided here. It is decided when the failure split of the baseline run shows which BFCL subsets carry the loss.
+- A screen below its preapproved detection requirement releases no prompt to any training arm, including scale-only distillation. Uncertain or failed cases stay quarantined. The screen is revised and validated on an independent control panel, or the source is replaced by independently constructed and screened items.
+- Training text proportions are fixed from provenance, T and D development diagnostics and V_pilot, never from project-generated R item results or failure splits (`../plans/shared-rules.md`, section 3).
 
 ## 7. Running constraints
 
@@ -133,8 +137,8 @@ Fixed before the run:
 
 ## 8. Decisions needed from the project owner
 
-- The two drop thresholds of section 3D: 10% of queries, 25% of tool definitions.
-- Whether to accept the access agreement for xLAM-60k. Without it, xLAM-60k and its irrelevance set are screened only if another lawful copy exists, and otherwise left out.
+- Settled by the reviewers on the owner's delegation: the two thresholds of section 3D (10% of queries, 25% of tool definitions) are conservative whole-source rejection triggers, not safe contamination allowances. Every identified or uncertain cluster is excluded even below them, and the source-ancestry rule wins where actual test derivation is known.
+- Whether to accept the access agreement for xLAM-60k. Without it, xLAM-60k and its irrelevance set are left out; no route that evades the terms is used.
 
 ## 9. Gaps
 
