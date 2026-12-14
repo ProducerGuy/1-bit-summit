@@ -1,0 +1,36 @@
+Snapshot SHA256 5cefa930a558725007cb21007f2b6c870993dd210018b5d6c8ecfec931ed757a
+Workflow and recorded output byte-identical (stdout modulo surrounding whitespace).
+All 51 declared model tasks authorized by graph template.
+ANCESTOR B13.lfm2.paths F0 False
+ANCESTOR B13.lfm3.paths F0 False
+ANCESTOR B13.lfm2.paths RULER_INTEGRITY False
+ANCESTOR B13.lfm2.paths D12 False
+ANCESTOR B13.lfm3.paths D12 False
+ANCESTOR B10parent D12 False
+ANCESTOR B10model D12 False
+ANCESTOR B8.role D12 False
+ANCESTOR B8.role B8.site False
+ANCESTOR B8.role B8.first False
+ANCESTOR A4.5 A4.6 False
+ANCESTOR A4.6 A4.4 False
+ANCESTOR T8 A4.5 True
+ANCESTOR A1.2c A4.1 False
+ANCESTOR RTN D8 False
+ANCESTOR RTN A1.1 False
+ANCESTOR A4.3 A1.2 False
+ANCESTOR A1.7 B1 False
+ANCESTOR A6 EVALUATOR True
+ANCESTOR A3.score A3.1 False
+ANCESTOR B11 X5 False
+ANCESTOR B2 RA_data False
+B2 runs_model False B8.role kind predicate
+B13 LFM paths {'B13.lfm2.struct': 'pass', 'EVALUATOR': 'pass', 'AUDIT_AUTH_LFM': 'pass', 'RA_eval': 'pass', 'RA_map': 'pass'}
+MAP-GAUGE {'B11': 'pass', 'B4d': 'done'} MAP-1BIT {'B11': 'pass', 'D11': 'pass'}
+A2.4adm {'A2.4': 'done'} A3.4 {'A2.4adm': 'pass', 'L_rec': 'pass', 'A1.4': 'pass', 'F1s': 'pass', 'RA_recovery': 'pass'}
+A4.5 {'A4.4': 'pass', 'RULER_INTEGRITY': 'pass', 'EVALUATOR': 'pass', 'D6': 'pass', 'RA_race': 'pass', 'RA_eval': 'pass'} A4.7 {'A4.5': 'done', 'RA_race': 'pass', 'RA_eval': 'pass'} T8 {'A4.7': 'done'}
+T6-LFM2 {'A5.lfm2': 'done'} T6-LFM3 {'A5.lfm3': 'done'}
+A3.score state-only ready without any recovery artifact producer; per-file submission required in production.
+LFM audit path state-only ready without F0; needs family-specific audit lock.
+Role predicate state-only ready without site attempt; bind certificate to actual producing instance.
+Retry simulator defaults to budget 1 if no registered budget; production must fail closed.
+Static checks completed; no models or benchmark data read.

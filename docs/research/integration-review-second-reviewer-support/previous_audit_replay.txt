@@ -1,0 +1,70 @@
+ZIP sha256: f0c0c9c1d0071a06b49b05fa307643bfec4c89ac6451d4b375b7681d339399a3
+Changed/added: 13
+   PLAN.md
+   docs/plans/conversion-track.md
+   docs/plans/inventory.md
+   docs/plans/map-track.md
+   docs/plans/shared-rules.md
+   docs/plans/workflow.json
+   docs/plans/workflow.py
+   docs/plans/workflow_check.txt
+   docs/research-queue.md
+   docs/research/consensus-3.md
+   docs/research/readiness-review-second-reviewer-support/check_workflow.py
+   docs/research/readiness-review-second-reviewer-support/checks.txt
+   docs/research/readiness-review-second-reviewer.md
+Deleted: []
+Graph: 106 nodes (62 tasks, 24 trophy predicates), 177 dependencies, no cycle.
+Static: 27 forbidden dependencies absent, 19 required dependencies present.
+PASS Historical band fails, integrity passes: T2 still scored
+PASS Stock runtime cannot load the strict file: floors and confirmation go on
+PASS No compatible published dictionary: native ledger and overlay still run
+PASS No X4 ever arrives: the plain race, confirmation and F2 still run
+PASS T4 fails but the recipe qualifies: F2 runs, replication does not
+PASS LFM2 transfer fails: LFM3 is still scored on the same freeze
+PASS One site fails to close: X4, parent paths and the LFM procedure go on
+PASS Conversion never qualifies: the parent's paths and MAP-M4 are not blocked
+PASS Recovery training starts before any ruler score, F0 or S4
+PASS Evaluator not approved: no counted score runs, foundation work does
+PASS A broken predecessor is never done: INVALID_TECHNICAL blocks its consumers and allows a retry
+PASS A finished task is not re-run: a scientific FAIL stays on record
+PASS D8 not applicable when the head equals the embedding: A1.1 proceeds
+PASS Trophy predicates are separate: a passed task awards nothing by itself
+Ready before any decision: A1.2, B1
+Ready once decisions are ruled, before any run authorization or evaluator: A1.2, A1.3build, B1, F1p
+A leaked ruler result is not a graph state: the affected lineage is labelled exposed and needs a fresh H panel for independent confirmation (shared-rules.md, section 3, rules 7 and 9).
+All checks passed. Static and synthetic only; no model was run.
+
+Regenerated graph byte-identical.
+Model-execution paths without ANY authorization ancestor:
+B3 True []
+A1.2c False []
+A2.3pre True []
+A1.3score True []
+A1.5 True []
+A1.4 True []
+A2.3 True []
+A2.4 True []
+A4.1 True []
+A4.1Lf True []
+B5native True []
+ancestor A4.6 B12 False
+ancestor A4.6 A1.5 False
+ancestor A4.4 A4.1Lr False
+ancestor A2.2 B1 False
+ancestor B4d A4.1 False
+ancestor A3.3 A3.2 False
+ancestor A3.score A3.2 False
+ancestor B10model EVALUATOR True
+ancestor MAP-GAUGE B8.all False
+Counterexamples reproduced: A1.2c before D1/RA; generic NOT_APPLICABLE passes; D8 FAIL permits A1.1; map race before X4 delivery or T.
+90% single delta/SE 2.9264051924960723
+90% union bound 56 delta/SE 4.55857994528581
+widening multiplicity 1 n 3744
+widening multiplicity 10 n 6621
+widening multiplicity 20 n 7487
+widening multiplicity 10000 n 15252
+reserve two-sided power 0.8 coefficient 7.848879734349086 N at .1/.02^2 1963
+reserve two-sided power 0.9 coefficient 10.507423061440619 N at .1/.02^2 2627
+re-tie synthetic optimum 2.5 6.0
+covariance illustrative 2.8 weighted error at mean 10 weighted error at optimum 3.6
