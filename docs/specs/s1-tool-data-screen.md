@@ -1,6 +1,6 @@
 # S1 specification: cleanliness screen of tool-calling training sources against BFCL v3
 
-Trial S1 of `trials.md`. No language model is trained or scored. One embedding model and one small set of control restatements are used, both local.
+Trial S1 of `trials.md`. No language model is trained or scored. Every model the screen runs (an embedding model, any local model that writes control restatements) is model execution under its own restricted authorization (`../plans/shared-rules.md`, section 2C, item 9); file-only matching is static.
 
 ## 1. Purpose
 
@@ -12,8 +12,8 @@ This trial measures, for each candidate set, how much of it overlaps the BFCL v3
 
 ### 2A. Reference set
 
-- The 13 single-turn subsets of BFCL v3 that the ruler scores: simple 400, multiple 200, parallel 200, parallel_multiple 200, java 100, javascript 50, live_simple 258, live_multiple 1,053, live_parallel 16, live_parallel_multiple 24, irrelevance 240, live_relevance 18, live_irrelevance 882. Total 3,641 items.
-- The same pinned files the ruler uses. The commit and the hash of every file are recorded in the report.
+- The screen's protected reference is the exact full BFCL v3 ruler corpus and all relevant fields of every protected test item in the ten-task exclusion index, including multi-turn state, tool definitions, reference calls and code tests as applicable. Revisions, splits, item identities and exclusion-manifest hashes are pinned in restricted storage.
+- The 13 single-turn subsets (simple 400, multiple 200, parallel 200, parallel_multiple 200, java 100, javascript 50, live_simple 258, live_multiple 1,053, live_parallel 16, live_parallel_multiple 24, irrelevance 240, live_relevance 18, live_irrelevance 882; 3,641 items) are a separately labelled historical comparison. They never define admission coverage.
 - From each item: the user query (every user turn), every tool definition offered (name, description, parameter names, parameter descriptions), and the reference calls where the benchmark supplies them.
 
 ### 2B. Candidate sets
@@ -30,15 +30,15 @@ For every set the report records: the exact source, the revision, the file hashe
 
 ### 2C. Controls
 
-- Positive controls, 100 BFCL items in four planted forms, placed in a dummy candidate set: exact copies; copies with case, spacing and punctuation changed; copies with every number and proper name replaced; restatements written by the full-precision Qwen3-1.7B teacher, thinking off, asked to reword the request while keeping the task.
-- Negative control: 1,000 items from a public instruction set that contains no function calling.
+- Controls are independently constructed and frozen before admission. Exact, normalized, semantic and structural planted positives are held in the steward enclave. Independently authored transformations are preferred; if a local model writes protected-item restatements or embeds protected text, that exact model, operation and role are authorized under a restricted campaign, and the generated descendants, caches and controls never leave the enclave or enter training. They are not ordinary T teacher targets.
+- The instruction-only negative control follows `../plans/inventory.md`, section 8: independently constructed, provenance-documented, with separate hard negatives and no common ancestry or generator seed with T, V, D or H.
 - Controls measure the screen. They are never training text.
 
 ## 3. Definitions
 
 ### 3A. Text preparation
 
-- Normalized text: Unicode NFKC, lower case, runs of whitespace collapsed, punctuation removed.
+- Three views of every text are kept: raw, structure-preserving (Unicode NFKC, whitespace collapsed, punctuation kept), and aggressive (also lower case, punctuation removed). The aggressive view is one retrieval view, never the canonical identity: minus signs, decimal points, code operators, identifiers and JSON syntax can be substantive. A test checks that punctuation-bearing mathematics, code and tool syntax survive in the identity record.
 - Tool definition as text: the name, the description and each parameter's name and description, in a fixed order, from the definition's canonical form (keys sorted).
 - Tokens: the Qwen3-1.7B tokenizer, because that is what training would see.
 - Embeddings: one open embedding model run locally, the same for every set. The report names it and its revision.
@@ -66,8 +66,8 @@ Also recorded and not used alone to flag: a candidate tool whose name equals a B
 ### 3C. Uncertain cases
 
 - A query or tool definition with embedding similarity from 0.8 up to 0.9 and no other flag is uncertain.
-- Uncertain cases are clustered by their nearest BFCL item and written to a review file with both texts side by side.
-- Uncertain cases are held out of the pool until reviewed. The review is done by the first reviewer, not by the agent that runs the script.
+- Uncertain cases are clustered by their nearest BFCL item and written to a restricted review file with both texts side by side.
+- Uncertain clusters stay quarantined. Only the authorized data steward, or a separately scoped restricted reviewer, inspects both texts and adjudicates. No development agent or development-facing reviewer receives protected text, excerpts, match identities, nearest-neighbour scores or paraphrases. A reviewer exposed through stewardship logs the exposure and does not use that evidence in recipe selection.
 
 ### 3D. What is removed
 
@@ -94,13 +94,13 @@ For each set after removal, and for the union, the number of items of each kind:
 |---|---|
 | Report | Sources, revisions, hashes, licenses; the embedding model; every table below; every acceptance check with its result |
 | Overlap table | Per set: items, queries flagged by each test, tool definitions flagged by each test, items removed, items uncertain, items kept, and whether the set is dropped |
-| Exclusion ledger | One row per removed or uncertain item: set, item identifier, which test fired, the BFCL subset and item it matched, the score |
+| Exclusion ledger (restricted) | One row per removed or uncertain item: set, item identifier, which test fired, the BFCL subset and item it matched, the score |
 | Kept lists | Per set, the identifiers of kept items, so the pool can be rebuilt from the public source |
-| Review file | Uncertain cases with both texts |
+| Review file (restricted) | Uncertain cases with both texts |
 | Coverage table | Section 3F |
 | Control table | Share of each planted form caught by each test; share of the negative control flagged |
 
-The candidate sets themselves are not committed. Scripts, tables, ledger and kept lists are.
+Full overlap tables, reference match IDs, detailed exclusions, uncertain-pair review files, planted controls and intermediate indexes are kept in restricted evidence. The development repository receives only approved corpus manifest hashes, permitted opaque admitted and excluded IDs and safe aggregate admission receipts under the release policy; it never receives per-benchmark match mappings or result-dependent diagnostic advice. Scripts and synthetic fixtures may be committed. The full restricted evidence is kept for independent audit and released only under the owner's approved policy. The candidate sets themselves are never committed.
 
 ## 5. Acceptance of the script
 
@@ -118,7 +118,7 @@ The checks below are the minimum diagnostics inside that contract:
 
 Fixed before the run:
 
-- A set that is not dropped enters the pool after removal.
+- A set that is not dropped stays quarantined until the approved detection lower bounds, exact fixtures, ancestry and rights review, all-ten exclusion checks, lineage and cross-split checks pass and a reviewer-approved admission manifest exists. Any flagged or uncertain cluster is excluded whatever the whole-source percentages. A failed screen or unknown ancestry releases nothing. A later generated continuation is screened again before reuse.
 - A dropped set is not used, in whole or in part.
 - If the union after removal has no Java-signature or JavaScript-signature items, or its no-call items are fewer than its call items by more than ten to one, the missing kinds come from tool prompts written for the purpose (idea I3), which pass through this same screen before use.
 - A screen below its preapproved detection requirement releases no prompt to any training arm, including scale-only distillation. Uncertain or failed cases stay quarantined. The screen is revised and validated on an independent control panel, or the source is replaced by independently constructed and screened items.

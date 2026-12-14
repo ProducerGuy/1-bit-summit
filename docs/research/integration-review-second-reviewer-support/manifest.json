@@ -1,0 +1,18 @@
+{
+  "commit": "cc9c583bdb3f14f7b91c41bebdefa10dcb81b5a5",
+  "sha256": "5cefa930a558725007cb21007f2b6c870993dd210018b5d6c8ecfec931ed757a",
+  "files": {
+    "PLAN.md": "55599aec836692c185a1bbb98a01a8ff179a3a657e7812732b29833e54a3c9cd",
+    "docs/plans/conversion-track.md": "adb9e3d26846b47886c7f33decc0b46bf835c93206e9583c9227fd20bc5beca6",
+    "docs/plans/inventory.md": "af7762b40707a4aa7915c4deeed893ccee7b6250f988abcb8330046dd618e2da",
+    "docs/plans/map-track.md": "4190535d3b8704bc8c967079ac609d91bd9e7b23ee3f89cc3c5d6c59db628c82",
+    "docs/plans/shared-rules.md": "83959b8b51342bc6b5ef6622899852dc14cccd97f60c19ddcc361cde8cfee22a",
+    "docs/plans/workflow.json": "fe6a44ef16895cb2578387c005289826819a6f8583c0740cc652994a160dce41",
+    "docs/plans/workflow.py": "d24d8e598f7e8e8e23f08b27a31e405348b1ba1b781d84c28a27afbd68b763e3",
+    "docs/plans/workflow_check.txt": "eef9014cb7c254fe318607a6096a00d22b9b6167934b8ee340729cffb71e737f",
+    "docs/research-queue.md": "4c3254f26adaccff1008ca568891cd2b121844a83f32b567339d1f4e65056db5",
+    "docs/research/consensus-4.md": "09069efe7b7fca2ee888c754c2b0bdf979ca51324b486ee437658f9e8491e07d",
+    "docs/research/decision-review-second-reviewer.md": "bd9065d2f30985b42ed745c887850defeb1e2c7bc087e4e790eaf900c51e379c",
+    "docs/specs/s1-tool-data-screen.md": "96a9ab58a9126df700ec951a04caa29bc3d791b1cbd2c2a8d51eb03e2ac7c303"
+  }
+}
