@@ -360,10 +360,12 @@ Steps run in the order given unless marked independent.
   5. **Record the bounded certificate as a waypoint.** Record when the whole model first meets the second reviewer's bounded thresholds (5% residual per site, 95% joint recovery with no error terms, no more than 1 raw point of behaviour lost). It is never presented as the finish.
   6. **Hand on validated subsets.** Each frozen subset of roles that passes is handed to B12 as it passes. No other site or track waits for one open site.
 - **Outputs:** `results/map/closure/`, the open list per site.
-- **Depends on:** B6 and B7 finished; the owner's thresholds (D12) before any site is confirmed.
+- **Passes when:** every one of the 56 sites has one of two records: all four checks of section 3 passed on a fresh confirmation panel, which wins its MAP-L trophy; or the site is open, with its leading hypotheses, residual and repair tickets recorded. Trophies count from the first site that passes.
+- **Depends on:** B6 and B7 finished; the thresholds of decision D12 before any site is confirmed.
 
 #### B9. Closing the whole model
 
+- **Rests on:** sections 3C and 3F; the owner's ruling that the map is finished only when all six levels are complete (`../../PLAN.md`, section 1B); second, 1F; decision D12.
 - **Goal:** joint closure of the parent, one condition of the finish.
 - **Work:**
   1. Widen on discovery data until no new role appears, then run the separate confirmation widening of section 3F on fresh documents.
@@ -427,14 +429,19 @@ Steps run in the order given unless marked independent.
 
 #### B12. Map weights for the map-guided race (hand-off X4)
 
+- **Goal:** hand Track A validated map roles as weights and targets for the map-guided race (X4).
+- **Rests on:** row C164; `../research/batch-15-comparison.md`, sections 2 and 3; ideas I44 and I45; `shared-rules.md`, section 5 (X4 as a local causal certificate per validated role).
 - **Work:**
   1. Freeze the dictionaries, the effect weights and the intervention targets for the layers Track A's race uses (`conversion-track.md`, A4.6), from roles that passed check 4.
   2. Supply matched random directions of equal number, norm and frequency for arm D, shuffled weights for E_shuffled and random targets for F_random.
   3. Effect weights come from D's effect split only. State the subset's coverage and its unresolved roles.
+- **Outputs:** `results/map/x4/`, one certificate per role.
+- **Passes when:** each delivered role carries its certificate (exact parent, hook and version, effect weights from D's effect split only, effect size with uncertainty, controls, failure domain) with its matched, shuffled and random controls, and Track A's loader reads it on a synthetic fixture.
 - **Depends on:** B8's validated subset for those layers. It runs as soon as a subset passes and waits for nothing in B9 to B11.
 
 #### B13. The LFM family
 
+- **Goal:** take LFM2-1.2B and LFM3-1.7B to the same six-level finish with the frozen procedure.
 - **Rests on:**
   - first, 3B to 3D;
   - second, 3C to 3E;
@@ -461,6 +468,7 @@ Steps run in the order given unless marked independent.
   4. **Attention and MLP dictionaries.** Train them from the LFM parent's own activations, since none is published. Add LFM3's sigmoid head gate as an input-dependent multiplier, and its normalization after every sublayer.
   5. **Align with Qwen** on raw text character spans, never token IDs. Report algorithm transfer, role correspondence, effect equivalence and retention transfer separately. A role absent in the LFM parent is not imposed from Qwen.
   6. **Take each LFM parent to the finish** of section 1, then map Track A's LFM files by B11. Map results on a target are not shown to Track A until its first transfer is recorded.
+- **Passes when** (per model): the frozen procedure's structural stages pass (inventory, exact rebuild, native ledger); closure then runs under decision D12. MAP-LFM2 and MAP-LFM3 are awarded only on the same finish as MAP-CLOSED.
 - **Outputs:** `results/map/lfm2/`, `results/map/lfm3/`.
 - **Depends on:** B3 and B4 for the first procedure version. It never waits for Qwen's sites to close, and Track A's lock F2 never waits for it.
 

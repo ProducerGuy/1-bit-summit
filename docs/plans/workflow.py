@@ -34,7 +34,7 @@ def claim(i, what, deps):
     node(i, what, deps, trophy=i, kind="trophy")
 
 
-# Decisions (shared-rules.md, section 8) and approvals.
+# Decisions (shared-rules.md, section 9) and approvals.
 for d in ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14", "D15"]:
     node(d, "decision " + d, kind="decision")
 node("AUDIT_AUTH", "Track B's audit context may read the parent's pinned ruler generations", kind="decision")
