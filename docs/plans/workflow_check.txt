@@ -1,7 +1,7 @@
-Graph: 146 nodes (83 tasks, 26 trophy predicates, 6 other predicates, 10 run authorizations), 326 dependencies, no cycle.
-Static: 52 forbidden dependencies absent, 51 required dependencies present.
-Authorization: all 57 model-executing tasks have a direct run authorization and D1.
-Inputs: every typed artifact join names its producers and depends on none of them.
+Graph: 160 nodes (92 tasks, 26 trophy predicates, 7 other predicates, 10 run authorizations), 358 dependencies, no cycle.
+Static: 60 forbidden dependencies absent, 59 required dependencies present.
+Authorization: all 61 model-executing tasks have a direct run authorization and D1.
+Inputs: every typed artifact join names its producers and depends on none of them; X2_FILE takes every packing task, never a scoring task.
 PASS A pass edge rejects NOT_APPLICABLE
 PASS A rejected decision is no permission: D8 FAIL blocks A1.1
 PASS A done edge rejects NOT_APPLICABLE and bare absence
@@ -31,10 +31,15 @@ PASS A new 1-bit file is audited without waiting on the released files' first vi
 PASS An unrelated file's audit passes: MAP-GAUGE stays open until both released audits pass
 PASS The map-guided race qualifies a recipe when the plain race has no winner
 PASS A first confirmation at 99% earns T8 with no further training campaign
-PASS The released-file import fails: parent strict work goes on, recovery from that release waits
+PASS PrismML's import fails, Boole's passes: parent floors, their scores, confirmation, parent paths, Boole's audit and projection go on; PrismML recovery, T1, T4 and T0 stay open
+PASS The parent's core integrity fails: every counted Qwen score is blocked, imports or not
+PASS A candidate without a verified certificate is not scored, whatever the core integrity
+PASS One source is rejected, another admitted: teacher generation goes on from the admitted one; with no admitted source it waits
+PASS A static-only admission path completes D without a model screen
+PASS An unpinned reference set blocks every screen; an unscreened generated batch never enters T
 PASS LFM2's map stays open: LFM3's map goes on
 PASS The early on-policy stage needs no A3.2 checkpoint; the late stage does
-Ready before any decision: A1.2build, B1
-Ready once decisions are ruled, before any run authorization or evaluator: A1.2build, A1.3build, B1, D12_ROLE, F1p, T6_REG
+Ready before any decision: A1.2build, A1.4write, B1
+Ready once decisions are ruled, before any run authorization or evaluator: A1.2build, A1.3build, A1.4write, B1, D12_ROLE, F1p, T6_REG
 A leaked ruler result is not a graph state: the affected lineage is labelled exposed and needs a fresh H panel for independent confirmation (shared-rules.md, section 3, rules 7 and 9).
 All checks passed. Static and synthetic only; no model was run.
