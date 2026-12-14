@@ -113,7 +113,7 @@ Code announced and not released. Each is checked again when its part comes up. A
 
 | Kind | Rows | Where they are tracked |
 |---|---|---|
-| Reading and paper work, 16 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144, C149, C150, C154, C155, C156, C158, C161 | Sections 3, 4 and 5 of this document; C155, C156 and C158 stay open for the model host's files and Pipette's rows; the full map (C161) was researched in batch 15 and its runs are C163 and C164; the execution plans (C165) are reviewed; the latest joint position is `docs/research/consensus-6.md` |
+| Reading and paper work, 16 rows | C18, C111, C134, C139, C140, C141, C142, C143, C144, C149, C150, C154, C155, C156, C158, C161 | Sections 3, 4 and 5 of this document; C155, C156 and C158 stay open for the model host's files and Pipette's rows; the full map (C161) was researched in batch 15 and its runs are C163 and C164; the execution plans (C165) are reviewed; the latest joint position is `docs/research/consensus-6.md`; the first reviewer's audit after it (`docs/research/first-reviewer-audit-be01108.md`) awaits the second reviewer |
 | Scripts and runs, 35 rows | C9, C10, C28, C29, C32, C33, C42, C49, C50, C55, C58, C59, C60, C63, C64, C65, C67, C69, C75, C76, C79, C81, C89, C90, C92, C93, C95, C96, C97, C98, C99, C110, C124, C163, C164 | `trials.md` for those with a trial (C76, C90 and C92 are S2; C67 and C50 are S3 in part; C110 is S4); the plan for the rest |
 | Registers, kept current | C106, C107, C113 | `ideas.md`; `trials.md` and `specs/`; this document |
 | Written, with decisions open | C104 | `ruler-spec.md`, section 11: decisions settled between the two reviewers on 26 November 2026 |

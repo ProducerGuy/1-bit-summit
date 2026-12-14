@@ -313,17 +313,25 @@
   ],
   "trophy": "MAP-M0"
  },
- "EXCLUSION_LOCK": {
-  "what": "steward pins the ten-task reference, protected fields, detectors and controls (static)",
+ "RULER_ITEMS": {
+  "what": "ruler item manifest: pinned revisions, splits, item IDs and counts (static, steward)",
   "kind": "task",
   "runs_model": false,
   "deps": [
    {
     "on": "D4",
     "need": "pass"
-   },
+   }
+  ],
+  "trophy": null
+ },
+ "EXCLUSION_LOCK": {
+  "what": "steward pins the ten-task reference, protected fields, detectors and controls (static)",
+  "kind": "task",
+  "runs_model": false,
+  "deps": [
    {
-    "on": "A1.3build",
+    "on": "RULER_ITEMS",
     "need": "pass"
    }
   ],
@@ -413,13 +421,29 @@
   ],
   "trophy": null
  },
- "B3": {
-  "what": "exact rebuild, parity, then the floor; hand-off X1",
+ "B3.parity": {
+  "what": "exact rebuild, operator-by-operator parity on fixtures; X1's parity part",
   "kind": "task",
   "runs_model": true,
   "deps": [
    {
     "on": "B1",
+    "need": "pass"
+   },
+   {
+    "on": "RA_ref",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "B3": {
+  "what": "the floor on D's development split; X1 complete",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "B3.parity",
     "need": "pass"
    },
    {
@@ -455,7 +479,7 @@
     "need": "pass"
    },
    {
-    "on": "B3",
+    "on": "B3.parity",
     "need": "pass"
    },
    {
@@ -635,6 +659,10 @@
    },
    {
     "on": "A1.3build",
+    "need": "pass"
+   },
+   {
+    "on": "RULER_ITEMS",
     "need": "pass"
    },
    {
@@ -893,6 +921,10 @@
     "need": "pass"
    },
    {
+    "on": "A1.1",
+    "need": "pass"
+   },
+   {
     "on": "RA_pilot",
     "need": "pass"
    }
@@ -953,6 +985,10 @@
    },
    {
     "on": "A1.1",
+    "need": "pass"
+   },
+   {
+    "on": "B3",
     "need": "pass"
    },
    {
@@ -1638,6 +1674,22 @@
   ],
   "trophy": null
  },
+ "START_SEL": {
+  "what": "a V-selected legal strict start: a canonical floor or P1",
+  "kind": "input",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "F1s",
+    "need": "pass"
+   }
+  ],
+  "trophy": null,
+  "producers": [
+   "A4.1",
+   "A4.2"
+  ]
+ },
  "A4.6": {
   "what": "map-guided race",
   "kind": "task",
@@ -1645,6 +1697,10 @@
   "deps": [
    {
     "on": "X4_READY",
+    "need": "pass"
+   },
+   {
+    "on": "START_SEL",
     "need": "pass"
    },
    {
@@ -1887,7 +1943,7 @@
   "trophy": "MAP-FIRST"
  },
  "B4d": {
-  "what": "first view of damage on released files (X3a)",
+  "what": "first view of damage on PrismML's released file (X3a)",
   "kind": "task",
   "runs_model": true,
   "deps": [
@@ -1901,6 +1957,34 @@
    },
    {
     "on": "A2.3pre",
+    "need": "pass"
+   },
+   {
+    "on": "RTN",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "B4d.boole": {
+  "what": "first view of damage on Boole's released file",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "B4p",
+    "need": "done"
+   },
+   {
+    "on": "A1.2import.boole",
+    "need": "pass"
+   },
+   {
+    "on": "F0rel.boole",
     "need": "pass"
    },
    {
@@ -2045,6 +2129,10 @@
   "deps": [
    {
     "on": "D12",
+    "need": "pass"
+   },
+   {
+    "on": "B3",
     "need": "pass"
    }
   ],
@@ -2263,8 +2351,8 @@
   "trophy": "MAP-M4"
  },
  "X5": {
-  "what": "for one frozen file of any lineage: archived generations and audit permission",
-  "kind": "task",
+  "what": "for one frozen, scored file of any lineage: its archived generations and audit permission",
+  "kind": "input",
   "runs_model": false,
   "deps": [
    {
@@ -2276,7 +2364,15 @@
     "need": "pass"
    }
   ],
-  "trophy": null
+  "trophy": null,
+  "producers": [
+   "T2score",
+   "A3.score",
+   "A4.5",
+   "A5.lfm2",
+   "A5.lfm3",
+   "A6"
+  ]
  },
  "B10model": {
   "what": "benchmark paths of each frozen 1-bit model",
@@ -2521,6 +2617,10 @@
     "need": "pass"
    },
    {
+    "on": "RULER_ITEMS",
+    "need": "pass"
+   },
+   {
     "on": "D4",
     "need": "pass"
    }
@@ -2634,6 +2734,10 @@
    },
    {
     "on": "A1.3build",
+    "need": "pass"
+   },
+   {
+    "on": "RULER_ITEMS",
     "need": "pass"
    },
    {

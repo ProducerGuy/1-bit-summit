@@ -93,8 +93,9 @@ for c, what in [("RA_ref", "reference parity and runtime preflight (forward only
 # Track B structure, which hands X0 and X1 to Track A.
 node("B1", "byte inventory, hand-off X0 (static)")
 claim("MAP-M0", "byte inventory complete", [("B1", P)])
+node("RULER_ITEMS", "ruler item manifest: pinned revisions, splits, item IDs and counts (static, steward)", [("D4", P)])
 node("EXCLUSION_LOCK", "steward pins the ten-task reference, protected fields, detectors and controls (static)",
-     [("D4", P), ("A1.3build", P)])
+     [("RULER_ITEMS", P)])
 node("SCREEN.static", "file-only screening subjob under the exclusion lock (static)", [("EXCLUSION_LOCK", P)])
 run("SCREEN", "model-assisted screening subjob (embeddings, restatements), steward enclave",
     [("EXCLUSION_LOCK", P), ("RA_data", P)])
@@ -103,12 +104,13 @@ run("B2.screen", "model-assisted screen of D's strata (a generated stratum is it
 inp("ADMIT_D", "admitted-corpus certificate for D", [("EXCLUSION_LOCK", P), ("B1", P)],
     producers=["B2.screen", "SCREEN.static"])
 node("B2", "map corpus D: admitted, split and hashed", [("B1", P), ("ADMIT_D", P)])
-run("B3", "exact rebuild, parity, then the floor; hand-off X1", [("B1", P), ("B2", P), ("RA_ref", P)])
+run("B3.parity", "exact rebuild, operator-by-operator parity on fixtures; X1's parity part", [("B1", P), ("RA_ref", P)])
+run("B3", "the floor on D's development split; X1 complete", [("B3.parity", P), ("B2", P), ("RA_ref", P)])
 claim("MAP-M1", "exact rebuild and floor", [("B3", P)])
 
 # Track A foundations.
 run("A1.1", "receive and check the parent; effective teacher frozen on parity fixtures",
-    [("B1", P), ("B3", P), ("D8", C), ("RA_ref", P)])
+    [("B1", P), ("B3.parity", P), ("D8", C), ("RA_ref", P)])
 node("A1.2build", "generic strict codec and synthetic fixtures, T1b's generic part (static)")
 node("A1.2import.prism", "T1a: lossless import of PrismML's staged file, independent decoder (static)", [("A1.2build", P)])
 node("A1.2import.boole", "verified import of Boole's staged packagings, independent decoder (static)", [("A1.2build", P)])
@@ -121,7 +123,7 @@ node("A2.1cfg", "S2 coordinate and configuration check (weights only)", [("B1", 
 run("A2.3pre", "runtime preflight on text that is not the ruler", [("A2.1cfg", P), ("A1.1", P), ("RA_ref", P)])
 node("A1.3build", "ruler rewrite: parsers, sandbox, scorer fixtures (synthetic only)", [("D4", P)])
 node("F0", "lock F0, core: parent, strict codec, ruler, margins, anchor generators", [("A1.1", P), ("A1.2layout", P),
-     ("A1.3build", P), ("D3", P), ("D4", P), ("D5", P), ("D15", P)])
+     ("A1.3build", P), ("RULER_ITEMS", P), ("D3", P), ("D4", P), ("D5", P), ("D15", P)])
 node("F0rel.prism", "lock F0rel for PrismML's file: import, configuration check, preflight",
      [("F0", P), ("A1.2import.prism", P), ("A2.1cfg", P), ("A2.3pre", P)])
 node("F0rel.boole", "lock F0rel for Boole's file: verified import", [("F0", P), ("A1.2import.boole", P)])
@@ -143,13 +145,13 @@ run("A1.5desc", "screen of each generated batch", [("A1.5gen", D), ("EXCLUSION_L
 inp("ADMIT_T", "admitted T for a split and role, with its target cache", [("EXCLUSION_LOCK", P)],
     producers=["A1.5desc"])
 run("A1.5", "training text ready: admitted T, target cache, loss and gradient verification",
-    [("ADMIT_T", P), ("RA_pilot", P)])
+    [("ADMIT_T", P), ("A1.1", P), ("RA_pilot", P)])
 node("F1p", "lock F1, pilot part: pilot protocols frozen before any data-dependent pilot", [("D2", P), ("D3", P)])
 node("A1.4write", "reserve V written independently in the ten formats (static)")
 inp("ADMIT_V", "admitted-corpus certificate for V", [("EXCLUSION_LOCK", P), ("A1.4write", P)],
     producers=["SCREEN", "SCREEN.static"])
 run("A1.4", "reserve V sized and split; pilot on fixed files",
-    [("F1p", P), ("A1.1", P), ("ADMIT_V", P), ("RA_pilot", P)])
+    [("F1p", P), ("A1.1", P), ("B3", P), ("ADMIT_V", P), ("RA_pilot", P)])
 run("A1.7", "training memory and throughput on the effective parent", [("F1p", P), ("A1.1", P), ("RA_pilot", P)])
 node("A2.1", "S2 forensics (weights only)", [("A2.1cfg", P)])
 node("A2.2", "S3 grouping check (weights only)", [("A1.2build", P), ("B1", P)])
@@ -203,7 +205,9 @@ node("T6_REG", "dated public comparator registry, eligibility and best-file rule
 claim("T6", "Qwen: positive lower bound against its registered comparator", [("A4.5", D), ("T6_REG", P)])
 pred("QUAL", "a preregistered qualifying Qwen recipe: retention lower bound at least 70% with guardrails",
      [("A4.5", D), ("D3", P), ("D14", P)])
-run("A4.6", "map-guided race", [("X4_READY", P), ("A1.5", P), ("F1s", P), ("A4.4pilot", P), ("RA_race", P)])
+inp("START_SEL", "a V-selected legal strict start: a canonical floor or P1", [("F1s", P)], producers=["A4.1", "A4.2"])
+run("A4.6", "map-guided race",
+    [("X4_READY", P), ("START_SEL", P), ("A1.5", P), ("F1s", P), ("A4.4pilot", P), ("RA_race", P)])
 run("A4.7", "toward 99%: further candidates, each confirmed through A4.5", [("A4.5", D), ("RA_race", P)])
 claim("T8", "99% by the direct contrast, on any A4.5 confirmation", [("A4.5", D)])
 node("F2", "lock F2 on the first qualifying Qwen recipe", [("QUAL", P), ("D3", P)])
@@ -220,8 +224,10 @@ claim("T7", "exact replay and independent replication", [("A6", D)])
 # Track B mapping.
 run("B4p", "first measurement on the parent", [("B3", P), ("RA_map", P)])
 claim("MAP-FIRST", "all 56 sites measured, coverage reported as D10 rules", [("B4p", P), ("D10", P)])
-run("B4d", "first view of damage on released files (X3a)",
+run("B4d", "first view of damage on PrismML's released file (X3a)",
     [("B4p", D), ("A1.2import.prism", P), ("A2.3pre", P), ("RTN", P), ("RA_map", P)])
+run("B4d.boole", "first view of damage on Boole's released file",
+    [("B4p", D), ("A1.2import.boole", P), ("F0rel.boole", P), ("RTN", P), ("RA_map", P)])
 run("B5native", "exact native ledger, sites and other operations", [("B3", P), ("B2", P), ("RA_map", P)])
 claim("MAP-M2", "exact native ledger", [("B5native", P)])
 run("B5overlay", "semantic overlay on the native ledger", [("B5native", P), ("B4p", D), ("RA_map", P)])
@@ -230,7 +236,7 @@ run("B7native", "structural wiring from the native ledger", [("B5native", P), ("
 run("B7sem", "semantic wiring on the overlay version", [("B5overlay", P), ("B6", D), ("RA_map", P)])
 claim("MAP-WIRING", "structural and semantic wiring complete for the scoped version",
       [("B7native", P), ("B7sem", P), ("D12", P)])
-node("D12_ROLE", "D12_ROLE_LOCK: role-test manifest approved by both reviewers", [("D12", P)])
+node("D12_ROLE", "D12_ROLE_LOCK: role-test manifest approved by both reviewers", [("D12", P), ("B3", P)])
 node("D12_SITE", "D12_SITE_LOCK: site acceptance manifest", [("D12", P), ("B3", P)])
 node("D12_PATH", "D12_PATH_LOCK: path acceptance manifest", [("D12", P), ("B3", P)])
 run("B8.first", "first-site campaign (tractable and hard site)", [("B6", D), ("B7sem", D), ("RA_map", P)])
@@ -248,8 +254,8 @@ run("B9", "joint closure and widening on one map version",
 run("B10parent", "every benchmark path of the parent, in the audit context",
     [("A1.3parent", D), ("AUDIT_AUTH", P), ("B8.role", P), ("D12_PATH", P), ("RA_map", P)])
 claim("MAP-M4", "every benchmark path of the parent traced and tested", [("B10parent", P)])
-node("X5", "for one frozen file of any lineage: archived generations and audit permission",
-     [("EVALUATOR", P), ("AUDIT_AUTH", P)])
+inp("X5", "for one frozen, scored file of any lineage: its archived generations and audit permission",
+    [("EVALUATOR", P), ("AUDIT_AUTH", P)], producers=["T2score", "A3.score", "A4.5", "A5.lfm2", "A5.lfm3", "A6"])
 run("B10model", "benchmark paths of each frozen 1-bit model",
     [("X5", P), ("B10parent", D), ("D12_PATH", P), ("RA_map", P)])
 inp("X2_FILE", "an exact 1-bit file hash with parent identity, inventory version, graph, hook and scope",
@@ -270,7 +276,7 @@ for fam in ("lfm2", "lfm3"):
     run("B13." + fam + ".close", fam + ": causal closure and widening",
         [("B13." + fam + ".struct", P), ("D12", P), ("RA_map", P)])
     node("B13." + fam + ".lock", fam + ": LFM_AUDIT_LOCK, the family's frozen audit protocol (static)",
-         [("B13." + fam + ".struct", P), ("A1.3build", P), ("D4", P)])
+         [("B13." + fam + ".struct", P), ("A1.3build", P), ("RULER_ITEMS", P), ("D4", P)])
     run("B13." + fam + ".gen", fam + ": sealed parent generations, family integrity verified",
         [("B13." + fam + ".lock", P), ("EVALUATOR", P), ("AUDIT_AUTH_LFM", P), ("RA_eval", P)])
     run("B13." + fam + ".paths", fam + ": benchmark paths of the parent",
@@ -326,6 +332,52 @@ def ready(state, i, retries_left=None):
     return all(edge_ok(d["need"], state.get(d["on"])) for d in N[i]["deps"])
 
 
+_G = {}
+
+
+def _reaches(a, b, seen=None):
+    """Whether a rests on b through dependencies or producers: a is then a recursive producer of b."""
+    seen = set() if seen is None else seen
+    nxt = [d["on"] for d in N[a]["deps"]] + N[a].get("producers", [])
+    for x in nxt:
+        if x == b:
+            return True
+        if x not in seen:
+            seen.add(x)
+            if _reaches(x, b, seen):
+                return True
+    return False
+
+
+def guaranteed(i, stack=()):
+    """What a node is guaranteed to rest on: its direct dependencies and their guarantees, and, for a
+    typed input, what every one of its alternative producers rests on (the intersection), since the
+    certificate can only come from a producer that passed. Static checks use this, so a typed input
+    never hides a missing prerequisite.
+    A producer already on the stack is a later instance of the same template (A4.7's candidate is a
+    new recipe version confirmed by a new A4.5 instance). Its chain starts from a producer that is not
+    recursive, so it rests on at least what those base producers share, and it is left out of the
+    intersection. An input whose producers are all recursive has no base case and is an error."""
+    if i in _G:
+        return _G[i]
+    assert i not in stack, ("cycle", stack + (i,))
+    g = set()
+    for d in N[i]["deps"]:
+        g |= {d["on"]} | guaranteed(d["on"], stack + (i,))
+    prods = N[i].get("producers")
+    if prods:
+        common = None
+        for p in prods:
+            if _reaches(p, i):
+                continue
+            gp = {p} | guaranteed(p, stack + (i,))
+            common = gp if common is None else common & gp
+        assert common is not None, ("input with no base producer", i)
+        g |= common
+    _G[i] = g
+    return g
+
+
 def passed_before(i, extra=None):
     """A hypothetical state with every ancestor PASS (D8 marked NOT_APPLICABLE is also legal).
     It tests local topology, not real executable readiness."""
@@ -376,11 +428,17 @@ present = [("T0", "D9"), ("MAP-FIRST", "D10"), ("MAP-WIRING", "D12"), ("MAP-LFM2
            ("SCREEN", "EXCLUSION_LOCK"), ("B2.screen", "EXCLUSION_LOCK"), ("B11.boole", "A1.2import.boole"),
            ("T4", "A1.3rel.prism"), ("T0", "A1.3rel.boole"), ("T2score", "RULER_INTEGRITY_CORE"),
            ("A3.score", "REC_SEL"), ("A4.5", "RECIPE_SEL"), ("B11", "X2_FILE")]
+absent += [("A1.1", "B2"), ("A1.1", "A1.3build"), ("A1.1", "EXCLUSION_LOCK"), ("EXCLUSION_LOCK", "A1.3build"),
+           ("B3.parity", "B2"), ("A1.3build", "RULER_ITEMS"), ("B4d.boole", "A1.2import.prism")]
+present += [("A1.5", "A1.1"), ("A3.1", "A1.1"), ("A3.3early", "A1.1"), ("A1.1", "B3.parity"),
+            ("EXCLUSION_LOCK", "RULER_ITEMS"), ("F0", "RULER_ITEMS"), ("MAP-M1", "B3"), ("A1.4", "B3"), ("D12_ROLE", "B3"), ("A4.6", "START_SEL"), ("B10model", "EVALUATOR"),
+            ("B13.lfm2.lock", "RULER_ITEMS"), ("B4d.boole", "A1.2import.boole")]
 for a, b in absent:
-    assert b not in ancestors(a), ("must not depend", a, b)
+    assert b not in guaranteed(a), ("must not depend", a, b)
 for a, b in present:
-    assert b in ancestors(a), ("must depend", a, b)
-print(f"Static: {len(absent)} forbidden dependencies absent, {len(present)} required dependencies present.")
+    assert b in guaranteed(a), ("must depend", a, b)
+print(f"Static: {len(absent)} forbidden dependencies absent, {len(present)} required dependencies present"
+      " (through typed inputs).")
 
 # Every model-executing task has a direct run authorization and D1 among its ancestors;
 # no static task has one.
@@ -404,6 +462,42 @@ for k in ("A3.score", "T2score"):
     assert k not in N["X2_FILE"]["producers"], ("a scoring task does not create a file", k)
 print("Inputs: every typed artifact join names its producers and depends on none of them;"
       " X2_FILE takes every packing task, never a scoring task.")
+
+# Properties over every task, through typed inputs. Each states its source.
+def auth_of(k):
+    return {d["on"] for d in N[k]["deps"]} & RA
+
+
+TEACHER_USERS = sorted(k for k in model_tasks if auth_of(k) & {"RA_recovery", "RA_race", "RA_diag"}) + \
+    ["A1.4", "A1.5", "A1.5gen", "A1.7"]
+PROPS = [
+    ("Every task that trains, calibrates, diagnoses or generates against the Qwen teacher rests on the "
+     "frozen effective teacher A1.1 (decision D8; conversion A1.1, A1.5 item 3)",
+     [k for k in TEACHER_USERS if "A1.1" not in guaranteed(k)]),
+    ("Every counted Qwen-lineage score rests on the parent's core ruler integrity (conversion A1.3, core scoring); "
+     "the parent's own scoring and each LFM family's sealed audit are the defined exceptions",
+     [k for k in model_tasks if "RA_eval" in auth_of(k) and k != "A1.3parent" and not k.startswith("B13.")
+      and "RULER_INTEGRITY_CORE" not in guaranteed(k)]),
+    ("Every training or calibration task on Qwen rests on admitted T (shared section 3, rule 5)",
+     [k for k in model_tasks if (auth_of(k) & {"RA_recovery", "RA_race"} or k in ("A4.1", "A1.5"))
+      and "ADMIT_T" not in guaranteed(k)]),
+    ("Every task that reads D rests on admitted D (shared section 3, rule 5)",
+     [k for k in model_tasks if (auth_of(k) & {"RA_map"} or k == "B3") and "ADMIT_D" not in guaranteed(k)]),
+    ("Every task that uses the KL screen rests on X1's floor (shared section 5, X1; conversion A1.4 item 3)",
+     [k for k in N if ("A1.4" in guaranteed(k) or k == "A1.4") and "B3" not in guaranteed(k)]),
+    ("Every task that selects on V rests on admitted V (shared section 3, rule 5)",
+     [k for k in N if "F1s" in guaranteed(k) and "ADMIT_V" not in guaranteed(k)]),
+    ("No development task (recovery training, race, diagnosis, data, pilot) rests on a counted score, except "
+     "A4.7, which starts after a confirmation finishes and receives no score (phase A3; shared section 3, rule 9)",
+     [k for k in model_tasks if auth_of(k) & {"RA_recovery", "RA_race", "RA_diag", "RA_data", "RA_pilot"}
+      and "RA_eval" not in auth_of(k) and k != "A4.7"
+      and any("RA_eval" in auth_of(x) for x in guaranteed(k) if N[x]["runs_model"])]),
+    ("Every model task rests on D1 and both run-approval decisions (shared section 2C, item 9; D2)",
+     [k for k in model_tasks if not {"D1", "D2"} <= guaranteed(k)]),
+]
+for name, bad in PROPS:
+    print(("PASS " if not bad else "FAIL ") + name + ("" if not bad else ": " + ", ".join(sorted(bad))))
+assert all(not bad for _, bad in PROPS)
 
 # Readiness rules against prohibited transitions.
 R = []
