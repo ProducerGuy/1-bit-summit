@@ -45,6 +45,8 @@ For every set the report records: the exact source, the revision, the file hashe
 
 ### 3B. When an item is flagged
 
+The thresholds and BFCL fields below define the BFCL-specific diagnostic, not the whole admission detector. The independently calibrated all-ten exclusion procedure of sections 2A and 5 applies to every relevant field, including mathematical and code structure, reference answers and tests, multi-turn state, template variants, ancestry and generated descendants. Task-family matching and uncertain-case predicates are fixed before admission. Restricted uncertain records can refer to any protected benchmark or other prohibited split, not only BFCL. No old 0.9 threshold is presumed adequate for another detector or task. Whole-source rejection thresholds stay conservative triggers, never permitted overlap. Known or uncertain protected derivatives are excluded regardless of the count.
+
 A candidate query is flagged against the reference set when any of these holds against any BFCL query:
 
 | Test | Threshold |

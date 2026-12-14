@@ -313,6 +313,50 @@
   ],
   "trophy": "MAP-M0"
  },
+ "EXCLUSION_LOCK": {
+  "what": "steward pins the ten-task reference, protected fields, detectors and controls (static)",
+  "kind": "task",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "D4",
+    "need": "pass"
+   },
+   {
+    "on": "A1.3build",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "SCREEN.static": {
+  "what": "file-only screening subjob under the exclusion lock (static)",
+  "kind": "task",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "SCREEN": {
+  "what": "model-assisted screening subjob (embeddings, restatements), steward enclave",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   },
+   {
+    "on": "RA_data",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
  "B2.screen": {
   "what": "model-assisted screen of D's strata (a generated stratum is its own authorized subjob)",
   "kind": "task",
@@ -323,14 +367,38 @@
     "need": "pass"
    },
    {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   },
+   {
     "on": "RA_data",
     "need": "pass"
    }
   ],
   "trophy": null
  },
+ "ADMIT_D": {
+  "what": "admitted-corpus certificate for D",
+  "kind": "input",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   },
+   {
+    "on": "B1",
+    "need": "pass"
+   }
+  ],
+  "trophy": null,
+  "producers": [
+   "B2.screen",
+   "SCREEN.static"
+  ]
+ },
  "B2": {
-  "what": "map corpus D: collected, screened, split and hashed",
+  "what": "map corpus D: admitted, split and hashed",
   "kind": "task",
   "runs_model": false,
   "deps": [
@@ -339,7 +407,7 @@
     "need": "pass"
    },
    {
-    "on": "B2.screen",
+    "on": "ADMIT_D",
     "need": "pass"
    }
   ],
@@ -408,8 +476,20 @@
   "deps": [],
   "trophy": null
  },
- "A1.2import": {
-  "what": "T1a: lossless import of the staged released file, independent decoder (static)",
+ "A1.2import.prism": {
+  "what": "T1a: lossless import of PrismML's staged file, independent decoder (static)",
+  "kind": "task",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "A1.2build",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "A1.2import.boole": {
+  "what": "verified import of Boole's staged packagings, independent decoder (static)",
   "kind": "task",
   "runs_model": false,
   "deps": [
@@ -478,7 +558,7 @@
   "runs_model": false,
   "deps": [
    {
-    "on": "A1.2import",
+    "on": "A1.2import.prism",
     "need": "pass"
    },
    {
@@ -502,7 +582,7 @@
     "need": "pass"
    },
    {
-    "on": "A1.2import",
+    "on": "A1.2import.prism",
     "need": "pass"
    }
   ],
@@ -541,7 +621,7 @@
   "trophy": null
  },
  "F0": {
-  "what": "lock F0, core: parent, strict codec, ruler build, margins and anchors",
+  "what": "lock F0, core: parent, strict codec, ruler, margins, anchor generators",
   "kind": "task",
   "runs_model": false,
   "deps": [
@@ -576,8 +656,8 @@
   ],
   "trophy": null
  },
- "F0rel": {
-  "what": "lock F0, comparator part: released files imported, configured and preflighted",
+ "F0rel.prism": {
+  "what": "lock F0rel for PrismML's file: import, configuration check, preflight",
   "kind": "task",
   "runs_model": false,
   "deps": [
@@ -586,7 +666,7 @@
     "need": "pass"
    },
    {
-    "on": "A1.2import",
+    "on": "A1.2import.prism",
     "need": "pass"
    },
    {
@@ -600,13 +680,89 @@
   ],
   "trophy": null
  },
- "A1.3score": {
-  "what": "score parent, released file and Boole",
+ "F0rel.boole": {
+  "what": "lock F0rel for Boole's file: verified import",
+  "kind": "task",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "F0",
+    "need": "pass"
+   },
+   {
+    "on": "A1.2import.boole",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "A1.3parent": {
+  "what": "score the pinned parent twice under the repeatability contract",
   "kind": "task",
   "runs_model": true,
   "deps": [
    {
-    "on": "F0rel",
+    "on": "F0",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "RULER_INTEGRITY_CORE": {
+  "what": "ten-task coverage, scorer fixtures, parity and stored-form checks on the parent",
+  "kind": "predicate",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "A1.3parent",
+    "need": "done"
+   }
+  ],
+  "trophy": null
+ },
+ "A1.3rel.prism": {
+  "what": "score the released prism file under the core ruler",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "F0rel.prism",
+    "need": "pass"
+   },
+   {
+    "on": "RULER_INTEGRITY_CORE",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "A1.3rel.boole": {
+  "what": "score the released boole file under the core ruler",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "F0rel.boole",
+    "need": "pass"
+   },
+   {
+    "on": "RULER_INTEGRITY_CORE",
     "need": "pass"
    },
    {
@@ -621,19 +777,27 @@
   "trophy": null
  },
  "RULER_INTEGRITY": {
-  "what": "repeatability, stored form, fixtures, every item scored",
+  "what": "the core plus both comparators' scored evidence",
   "kind": "predicate",
   "runs_model": false,
   "deps": [
    {
-    "on": "A1.3score",
+    "on": "RULER_INTEGRITY_CORE",
+    "need": "pass"
+   },
+   {
+    "on": "A1.3rel.prism",
+    "need": "done"
+   },
+   {
+    "on": "A1.3rel.boole",
     "need": "done"
    }
   ],
   "trophy": null
  },
  "T0": {
-  "what": "integrity, with the historical comparisons as D9 rules",
+  "what": "integrity with all named baselines, the historical comparisons as D9 rules",
   "kind": "trophy",
   "runs_model": false,
   "deps": [
@@ -648,24 +812,24 @@
   ],
   "trophy": "T0"
  },
- "SCREEN": {
-  "what": "contamination screen of candidate training text (S1 and the general screen), steward enclave",
-  "kind": "task",
-  "runs_model": true,
+ "ADMIT_PROMPTS": {
+  "what": "admitted prompt manifest for one source or generator family",
+  "kind": "input",
+  "runs_model": false,
   "deps": [
    {
-    "on": "RA_data",
-    "need": "pass"
-   },
-   {
-    "on": "A1.3build",
+    "on": "EXCLUSION_LOCK",
     "need": "pass"
    }
   ],
-  "trophy": null
+  "trophy": null,
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ]
  },
- "A1.5": {
-  "what": "training text: admitted sources, own generators, teacher targets",
+ "A1.5gen": {
+  "what": "teacher generation from admitted prompts",
   "kind": "task",
   "runs_model": true,
   "deps": [
@@ -674,11 +838,62 @@
     "need": "pass"
    },
    {
-    "on": "SCREEN",
-    "need": "done"
+    "on": "ADMIT_PROMPTS",
+    "need": "pass"
    },
    {
     "on": "RA_data",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "A1.5desc": {
+  "what": "screen of each generated batch",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "A1.5gen",
+    "need": "done"
+   },
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   },
+   {
+    "on": "RA_data",
+    "need": "pass"
+   }
+  ],
+  "trophy": null
+ },
+ "ADMIT_T": {
+  "what": "admitted T for a split and role, with its target cache",
+  "kind": "input",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "trophy": null,
+  "producers": [
+   "A1.5desc"
+  ]
+ },
+ "A1.5": {
+  "what": "training text ready: admitted T, target cache, loss and gradient verification",
+  "kind": "task",
+  "runs_model": true,
+  "deps": [
+   {
+    "on": "ADMIT_T",
+    "need": "pass"
+   },
+   {
+    "on": "RA_pilot",
     "need": "pass"
    }
   ],
@@ -700,8 +915,35 @@
   ],
   "trophy": null
  },
+ "A1.4write": {
+  "what": "reserve V written independently in the ten formats (static)",
+  "kind": "task",
+  "runs_model": false,
+  "deps": [],
+  "trophy": null
+ },
+ "ADMIT_V": {
+  "what": "admitted-corpus certificate for V",
+  "kind": "input",
+  "runs_model": false,
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   },
+   {
+    "on": "A1.4write",
+    "need": "pass"
+   }
+  ],
+  "trophy": null,
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ]
+ },
  "A1.4": {
-  "what": "reserve V: V_pilot, V_select, V_audit; pilot on fixed files",
+  "what": "reserve V sized and split; pilot on fixed files",
   "kind": "task",
   "runs_model": true,
   "deps": [
@@ -711,6 +953,10 @@
    },
    {
     "on": "A1.1",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_V",
     "need": "pass"
    },
    {
@@ -798,7 +1044,7 @@
     "need": "pass"
    },
    {
-    "on": "A1.2import",
+    "on": "A1.2import.boole",
     "need": "pass"
    },
    {
@@ -834,10 +1080,6 @@
   "runs_model": false,
   "deps": [
    {
-    "on": "A1.2import",
-    "need": "pass"
-   },
-   {
     "on": "A1.2layout",
     "need": "pass"
    },
@@ -859,6 +1101,10 @@
   "deps": [
    {
     "on": "L_rec",
+    "need": "pass"
+   },
+   {
+    "on": "A1.2import.prism",
     "need": "pass"
    },
    {
@@ -915,6 +1161,10 @@
   "deps": [
    {
     "on": "L_rec",
+    "need": "pass"
+   },
+   {
+    "on": "A1.2import.prism",
     "need": "pass"
    },
    {
@@ -1005,7 +1255,7 @@
     "need": "pass"
    },
    {
-    "on": "RULER_INTEGRITY",
+    "on": "RULER_INTEGRITY_CORE",
     "need": "pass"
    },
    {
@@ -1073,7 +1323,7 @@
     "need": "pass"
    },
    {
-    "on": "RULER_INTEGRITY",
+    "on": "RULER_INTEGRITY_CORE",
     "need": "pass"
    },
    {
@@ -1290,7 +1540,7 @@
     "need": "pass"
    },
    {
-    "on": "RULER_INTEGRITY",
+    "on": "RULER_INTEGRITY_CORE",
     "need": "pass"
    },
    {
@@ -1313,13 +1563,17 @@
   "trophy": null
  },
  "T4": {
-  "what": "non-inferior to the released file",
+  "what": "non-inferior to the released file, with its measured comparator",
   "kind": "trophy",
   "runs_model": false,
   "deps": [
    {
     "on": "A4.5",
     "need": "done"
+   },
+   {
+    "on": "A1.3rel.prism",
+    "need": "pass"
    }
   ],
   "trophy": "T4"
@@ -1642,7 +1896,7 @@
     "need": "done"
    },
    {
-    "on": "A1.2import",
+    "on": "A1.2import.prism",
     "need": "pass"
    },
    {
@@ -1974,7 +2228,7 @@
   "runs_model": true,
   "deps": [
    {
-    "on": "A1.3score",
+    "on": "A1.3parent",
     "need": "done"
    },
    {
@@ -2060,9 +2314,19 @@
   ],
   "trophy": null,
   "producers": [
-   "A3.score",
+   "RTN",
+   "A4.1",
+   "A4.2",
+   "A4.4pilot",
+   "A4.4",
+   "A4.6",
+   "A4.7",
+   "A3.1",
+   "A3.2",
+   "A3.3early",
+   "A3.3late",
+   "A3.4",
    "A4.5",
-   "T2score",
    "A5.lfm2",
    "A5.lfm3"
   ]
@@ -2101,7 +2365,7 @@
     "need": "pass"
    },
    {
-    "on": "A1.2import",
+    "on": "A1.2import.prism",
     "need": "pass"
    },
    {
@@ -2121,7 +2385,7 @@
     "need": "pass"
    },
    {
-    "on": "A1.2import",
+    "on": "A1.2import.boole",
     "need": "pass"
    },
    {

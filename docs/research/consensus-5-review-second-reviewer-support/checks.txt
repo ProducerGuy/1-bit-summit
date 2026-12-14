@@ -1,0 +1,56 @@
+Snapshot 9a9d42c178a70b0b6cac31a09d790756dcddf7f89c0effacc4b0ef319f0aef80 files 296
+Generated graph and transcript byte-identical.
+Graph: 146 nodes (83 tasks, 26 trophy predicates, 6 other predicates, 10 run authorizations), 326 dependencies, no cycle.
+Readiness/scenario PASS count 32
+Filed cc9c583 audit reproduced byte-for-byte.
+Changed paths:
+  PLAN.md changed
+  docs/plans/conversion-track.md changed
+  docs/plans/inventory.md changed
+  docs/plans/map-track.md changed
+  docs/plans/shared-rules.md changed
+  docs/plans/workflow.json changed
+  docs/plans/workflow.py changed
+  docs/plans/workflow_check.txt changed
+  docs/research-queue.md changed
+  docs/research/consensus-5.md added
+  docs/research/integration-review-second-reviewer-support/audit.py added
+  docs/research/integration-review-second-reviewer-support/audit.txt added
+  docs/research/integration-review-second-reviewer-support/manifest.json added
+  docs/research/integration-review-second-reviewer-support/previous_audit_replay.txt added
+  docs/research/integration-review-second-reviewer-support/workflow_replay.txt added
+  docs/research/integration-review-second-reviewer.md added
+  docs/specs/s1-tool-data-screen.md changed
+Direct authorization: all 57 declared model tasks; D1 present.
+Import chain A4.1 : none
+Import chain T2score : T2score -> RULER_INTEGRITY -> A1.3score -> F0rel -> A1.2import
+Import chain A4.5 : A4.5 -> RULER_INTEGRITY -> A1.3score -> F0rel -> A1.2import
+Import chain B10parent : B10parent -> A1.3score -> F0rel -> A1.2import
+Import chain B11.boole : B11.boole -> A1.2import
+Import chain A3.4 : A3.4 -> A2.4adm -> A2.4 -> A1.2import
+Input RECIPE_SEL producers ['A4.4', 'A4.6', 'A4.7'] direct prerequisites [{'on': 'F1s', 'need': 'pass'}]
+Input REC_SEL producers ['A3.1', 'A3.2', 'A3.3early', 'A3.3late', 'A3.4'] direct prerequisites [{'on': 'L_rec', 'need': 'pass'}, {'on': 'F1s', 'need': 'pass'}]
+Input ROLE_RESULT producers ['B8.first', 'B8.site'] direct prerequisites [{'on': 'D12_ROLE', 'need': 'pass'}]
+Input X2_FILE producers ['A3.score', 'A4.5', 'T2score', 'A5.lfm2', 'A5.lfm3'] direct prerequisites [{'on': 'A1.2build', 'need': 'pass'}]
+X2 missing direct emitters: ['A3.1', 'A3.2', 'A3.3early', 'A3.3late', 'A3.4', 'A4.1', 'A4.2', 'A4.4', 'A4.6', 'A4.7', 'RTN']
+Simulator topology only: RECIPE_SEL locally ready with no producer state; production must require actual certificate.
+Simulator topology only: REC_SEL locally ready with no producer state; production must require actual certificate.
+Simulator topology only: ROLE_RESULT locally ready with no producer state; production must require actual certificate.
+Simulator topology only: X2_FILE locally ready with no producer state; production must require actual certificate.
+Direct edges SCREEN [{'on': 'RA_data', 'need': 'pass'}, {'on': 'A1.3build', 'need': 'pass'}]
+Direct edges B2.screen [{'on': 'B1', 'need': 'pass'}, {'on': 'RA_data', 'need': 'pass'}]
+Direct edges B2 [{'on': 'B1', 'need': 'pass'}, {'on': 'B2.screen', 'need': 'pass'}]
+Direct edges A1.5 [{'on': 'A1.1', 'need': 'pass'}, {'on': 'SCREEN', 'need': 'done'}, {'on': 'RA_data', 'need': 'pass'}]
+Direct edges A1.4 [{'on': 'F1p', 'need': 'pass'}, {'on': 'A1.1', 'need': 'pass'}, {'on': 'RA_pilot', 'need': 'pass'}]
+Direct edges B8.first [{'on': 'B6', 'need': 'done'}, {'on': 'B7sem', 'need': 'done'}, {'on': 'RA_map', 'need': 'pass'}]
+Direct edges B8.site [{'on': 'B6', 'need': 'done'}, {'on': 'B7sem', 'need': 'done'}, {'on': 'RA_map', 'need': 'pass'}]
+Direct edges B8.role [{'on': 'ROLE_RESULT', 'need': 'pass'}, {'on': 'D12_ROLE', 'need': 'pass'}]
+Direct edges B13.lfm2.paths [{'on': 'B13.lfm2.gen', 'need': 'pass'}, {'on': 'D12_PATH', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}]
+A1.5 locally ready after SCREEN FAIL; no admitted corpus typed input in graph. Valid failure can route another source, not grant admission.
+B2.screen does not depend on A1.3build or a separate frozen exclusion reference node; add source identity gate, not scorer execution.
+Role discovery not gated on D12_ROLE (intended); confirmatory subjob needs pre-test lock enforced by production, not just certificate issuance.
+A4.6 has no declared strict-start input; check actual V-selected start certificate in production.
+Day-zero B1 [] runs_model False
+Day-zero A1.2build [] runs_model False
+Day-zero A1.3build [{'on': 'D4', 'need': 'pass'}] runs_model False
+Review checks complete. No model or benchmark data executed.
