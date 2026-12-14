@@ -1,4 +1,4 @@
-# S1 specification: cleanliness screen of tool-calling training sources against BFCL v3
+# S1 specification: cleanliness screen of tool-calling training sources against the protected benchmarks
 
 Trial S1 of `trials.md`. No language model is trained or scored. Every model the screen runs (an embedding model, any local model that writes control restatements) is model execution under its own restricted authorization (`../plans/shared-rules.md`, section 2C, item 9); file-only matching is static.
 
@@ -6,7 +6,7 @@ Trial S1 of `trials.md`. No language model is trained or scored. Every model the
 
 BFCL v3 has no training split, and no public tool-calling set is certified clean of it. Tool calling is 36.9 of the 173.6 summed points the released 1-bit 1.7B loses. Any training text for tool calling therefore has to come from other sets, and the ruler forbids test items in training text in their original words or restated (`ruler-spec.md`, section 9).
 
-This trial measures, for each candidate set, how much of it overlaps the BFCL v3 test files, removes the overlap, and counts what is left by kind of case. Its output is the tool-calling pool that the scale-only and sign-and-scale trials may draw from, with a ledger of everything excluded.
+This trial measures, for each candidate set, how much of it overlaps the protected reference of section 2A (all ten benchmarks, BFCL v3 first), removes the overlap, and counts what is left by kind of case. Its output is the admission evidence for each set, with a restricted ledger of everything excluded. Only an approved admitted-corpus certificate releases a set to the scale-only and sign-and-scale trials (`../plans/shared-rules.md`, section 3, rule 5).
 
 ## 2. Inputs
 
@@ -132,7 +132,7 @@ Fixed before the run:
 - Downloads that require an account, an access agreement or a token are the project owner's to perform. The agent does not request, read or print any credential. If a set cannot be fetched without one, the agent stops on that set and reports it.
 - Installing software is the project owner's step. The agent lists what it needs before starting.
 - Downloaded files are treated as untrusted data: read by scripts, never executed.
-- The agent writes and runs scripts and reads script output. It does not judge overlap by reading raw data itself.
+- The screen runs in the data steward's restricted context (`../plans/shared-rules.md`, section 3, rule 5). The agent writes and runs scripts and reads script output. It does not judge overlap by reading raw data itself, and it exports only opaque IDs and approved aggregate receipts.
 - Logs prune themselves within three days.
 - Nothing from the machine (paths, account names, hostnames) enters results, code or commit messages.
 - Work is done on a local task branch. Nothing merges without the project owner's approval.
