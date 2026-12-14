@@ -30,6 +30,20 @@ Checked on 11 December 2026. Hugging Face repositories were checked through the 
 | Code check before LFM transfer | `LiquidAI/LFM2-350M` | https://huggingface.co/LiquidAI/LFM2-350M | A5 item 4 | Shapes, packing, passes, cache and finite loss only; its quality is never read |
 | Small decoder for pilots | `HuggingFaceTB/SmolLM2-135M` | https://huggingface.co/HuggingFaceTB/SmolLM2-135M | A4.3 | Pilots set priority and catch defects; they never remove a route from the 1.7B race |
 
+## 3A. Fingerprint pairs for S5 (A2.4)
+
+Other parent and child pairs, run through S2's script unchanged (`../trials.md`, S5; row C116; `../research/batch-4-pair-search-comparison.md`). Each child is compared with its own parent.
+
+| Child | Its parent | What it is | Notes |
+|---|---|---|---|
+| `alllwang/bonsai-repro-1.7B-ternary`, https://huggingface.co/alllwang/bonsai-repro-1.7B-ternary | `Qwen/Qwen3-1.7B` | An independent ternary reproduction on Qwen3-1.7B, 164 million tokens, published recipe (S108) | Stored behind a rotation; brought back to its codes by its own rotation before comparison |
+| `fredericowieser/TinyLlama_v1.1_mix_wikitext_alpaca_1bit_BitDistiller_baseline`, https://huggingface.co/fredericowieser/TinyLlama_v1.1_mix_wikitext_alpaca_1bit_BitDistiller_baseline | `TinyLlama/TinyLlama_v1.1`, https://huggingface.co/TinyLlama/TinyLlama_v1.1 | A 400-step 1-bit run, groups of 128 | A weaker pair |
+| `HF1BitLLM/Llama3-8B-1.58-100B-tokens`, https://huggingface.co/HF1BitLLM/Llama3-8B-1.58-100B-tokens | `NousResearch/Meta-Llama-3-8B-Instruct`, https://huggingface.co/NousResearch/Meta-Llama-3-8B-Instruct | Ternary child at 100 billion tokens | The research names this untouched open copy of the parent |
+| `HF1BitLLM/Llama3-8B-1.58-Linear-10B-tokens`, https://huggingface.co/HF1BitLLM/Llama3-8B-1.58-Linear-10B-tokens | `NousResearch/Meta-Llama-3-8B-Instruct` | Ternary child at 10 billion tokens, linear schedule | The publisher lists two 10-billion-token children; both are run, reported apart |
+| `HF1BitLLM/Llama3-8B-1.58-Sigmoid-k100-10B-tokens`, https://huggingface.co/HF1BitLLM/Llama3-8B-1.58-Sigmoid-k100-10B-tokens | `NousResearch/Meta-Llama-3-8B-Instruct` | Ternary child at 10 billion tokens, sigmoid schedule | As above |
+
+The three HF1BitLLM children were confirmed on Hugging Face on 14 December 2026; the other entries of this table come from the research record and are confirmed when pinned. ParetoQ's pairs sit behind an access form the owner declines, so they are not used.
+
 ## 4. Map dictionaries (Track B)
 
 All are candidates inside the native ledger (B5), never its foundation. Each is tested on the exact parent at B4.

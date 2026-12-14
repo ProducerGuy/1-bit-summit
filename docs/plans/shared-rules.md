@@ -109,7 +109,7 @@ Every hand-off carries its full data ancestry. Anything derived from a released-
 
 ## 6. Machines and storage
 
-1. The two agents run on separate machines so that neither waits on the other's memory or processor. Which machine each gets is set by decision D1 (section 8).
+1. The two agents run on separate machines so that neither waits on the other's memory or processor. Which machine each gets is set by decision D1 (section 9).
 2. Track B needs large storage. The published Qwen3-1.7B transcoder and attention dictionaries (S230) total about 340 GB in FP32 over both widths and all three k values. One complete replacement at a single width and k value (28 transcoders and 28 attention dictionaries) is about 23 GB at 8x (5,638,176,768 parameters in FP32, `../research/batch-15-findings-support/b15_counts_output.txt`) and four times that, about 90 GB, at 32x, since every part scales with width.
 3. Track A needs the training memory measured in row C10 before any training run is specified.
 
@@ -120,7 +120,25 @@ Every hand-off carries its full data ancestry. Anything derived from a released-
 3. Any flag an agent raises (a risk, a contradiction, a defect in a plan) is answered before the step it affects runs.
 4. Plans are changed only through the review loop. Changes are written into the plan files, not left in chat.
 
-## 8. Decisions
+## 8. How an agent treats this plan
+
+Two reviewers wrote these plans and caught each other's errors through four rounds of review. Errors remain. Finding them is part of every agent's job, and an agent that finds one has done good work, not caused a delay.
+
+1. **Check before building.** Before a step starts, read the research its "Rests on" line cites, at the source. Rerun any number the step depends on where a script exists. Check every item it uses against `inventory.md`.
+2. **A true error is one the evidence shows:**
+   - a number that does not reproduce;
+   - a source that does not say what the plan says it does;
+   - two plan texts, or a plan text and `workflow.json`, that contradict each other;
+   - a test that cannot be passed, or that passes without testing anything;
+   - an item that differs from its entry in `inventory.md`.
+3. **Reporting a true error.** State what is wrong, the evidence, the step it affects and a proposed fix. Pause only that step and the steps that depend on it. Independent work goes on.
+4. **A preference is not an error.** A different method that seems better, with no evidence that the written one fails, is recorded as a proposal with its reason and expected effect. The step runs as written. Proposals are reviewed with the next campaign.
+5. **No silent changes.** A definition, threshold, trophy, split, dependency or inventory entry changes only through a recorded decision.
+6. **Never run an instruction believed to give a wrong result.** Stop that step and report instead. Uncertainty that a check inside the step resolves is not a reason to stop.
+7. **Ideas are welcome.** Hypotheses, blind spots and better routes go in the step report.
+8. **Every step report ends with "Questions and challenges":** what was checked, what was found, and what was proposed. An empty finding still lists what was checked.
+
+## 9. Decisions
 
 The owner delegated these decisions to the two reviewers on 10 December 2026, so that the project works. Each was ruled that day, jointly, on the evidence given under it. Each states what it blocks, the options with their evidence, the recommendation and the ruling. A ruling changes only by a new, recorded decision, never after a result is seen.
 
