@@ -6,12 +6,12 @@ Trial S2 of `trials.md`. Weights and file metadata only. No model is run.
 
 Two published numbers describe how PrismML's released 1-bit Bonsai 1.7B differs from Qwen3-1.7B: 28.38% of signs differ, and group scales are 2.257 times the naive mean at the median. Both are totals over the 196 block matrices, from a script that skipped the embedding. The breakdowns were computed and never published.
 
-This trial produces the breakdowns. They decide four things:
+This trial produces the breakdowns. They are descriptive fingerprints that rank competing hypotheses; a causal claim about training needs independent training evidence or a discriminating controlled experiment. They inform four things:
 
-- Whether the scale growth is a by-product that carries no recipe (idea I8), a storage convention, or part of how the model was made.
-- Whether the pattern of changed signs looks like training or like rounding with compensation in column order.
-- Whether a per-group shift explains the changed signs (idea I2).
-- Which settings differ between the two models' files, so the ruler aligns them before the baseline run.
+- Which of the competing readings of the scale growth (idea I8, a storage convention, or a trained property) the measurements fit, with residuals and what stays unidentified.
+- Whether the pattern of changed signs fits displacement, a threshold, or rounding with compensation in column order better.
+- Whether a per-group shift fits the changed signs (idea I2).
+- Which settings differ between the two models' files, so that release's scoring aligns them before it is scored.
 
 It also supplies the coordinate check that trial S4 depends on.
 
@@ -32,8 +32,8 @@ Nothing in section 4 is computed until every line here is confirmed and written 
 - Whether the released model stores one matrix for both the embedding and the output role or two.
 - Grouping: within each matrix, which axis carries the groups of 128. Tested directly: along the true axis every group has one absolute value; along the other it does not.
 - Format: every group has exactly one magnitude and no zeros.
-- The scale of a group is defined as the common absolute value of its dequantized weights. The MLX packing stores twice the scale and a bias of minus the scale per group, so a stored field is not the scale. The script dequantizes each packaging and confirms they give identical weights.
-- No rotation: sign agreement with Qwen3-1.7B well above one half in every matrix. A matrix near one half means different coordinates, and the run stops.
+- The scale of a group is defined as the common absolute value of its dequantized weights. The MLX packing stores twice the scale and a bias of minus the scale per group, so a stored field is not the scale. The script decodes every packaging and reports whether they give identical weights; when they differ, they are recorded separately, never forced identical or substituted.
+- Coordinates: parent and child coordinate identity is verified from the architecture, the vocabulary mapping, the actual tensor transforms and the exact packaging semantics. Sign agreement is a descriptive check, not proof: an invertible reparameterization close to identity can preserve most signs. A matrix near one half flags a suspected coordinate mismatch, which blocks the affected comparisons until resolved. Common vocabulary IDs are compared with missing rows reported explicitly.
 
 - The parent's files store the tied matrix twice, as the embedding and as the output head. The two copies are compared first. If they differ, every later table says which copy it used.
 
@@ -54,9 +54,10 @@ All measures are computed for each of the 196 block matrices and for the embeddi
 ### 4B. Scale
 
 - Ratio A, the published one: group scale divided by the mean absolute base weight of the group. Median, quartiles, 5th and 95th percentiles.
-- Ratio B: group scale divided by the least-squares scale for the released signs against the base weights, which is the group mean of released sign times base weight. This says how far the scale sits from the best weight-space fit for the signs actually stored.
+- Ratio B: group scale divided by the least-squares non-negative scale for the released signs b against the base weights w, which is max(0, bᵀw/128). This says how far the scale sits from the best weight-space fit for the signs actually stored.
 - Ratio C: group scale divided by the root-mean-square of the base group. A scale that keeps the group's norm gives 1.
-- Ratio D: group scale divided by the sum of squared base weights over the sum of released sign times base weight. A scale that keeps the size of the group's projection onto the base, that is, the amplitude of what the group passes on, gives 1.
+- Ratio D: group scale divided by the sum of squared base weights over the sum of released sign times base weight. A zero or negative denominator bᵀw makes ratio D invalid for that group, and a small one inflates it.
+- Every ratio is reported only on its valid nonzero denominator domain, with all-zero, negative signed dot, missing and overflow cases counted separately. A group whose parent values are all zero has no scale ratio. The actual scale storage dtype and sign convention are reported, and FP16 and BF16 representability are measured as independent predicates. A scale that keeps the size of the group's projection onto the base, that is, the amplitude of what the group passes on, gives 1.
 - For each of ratios A to D: the median, and the spread as the interquartile range divided by the median, per matrix and per matrix type. The rule a model's scales follow is the one whose ratio sits at 1 with the smallest spread.
 - Ratios A and B by group index along the row.
 - Ratio test: for each matrix, the median of ratio A multiplied by the cosine of pi times that matrix's share of changed signs. Under a scale read off displaced weights by a fixed rule this is one constant for all matrices, between 1 (mean magnitude) and 1.25 (root-mean-square).
@@ -95,35 +96,35 @@ No weights are committed.
 - On synthetic pairs whose scales are set by the norm rule and by the projection rule: ratio C and ratio D equal to 1 respectively, with zero spread.
 - The same with 10% of signs flipped at random: 10% sign change, flat across deciles and positions, dispersion ratios near 1, threshold test no better than its shuffled control.
 - The same with signs taken after subtracting a planted per-group shift: the threshold test fits every group exactly.
-- On the real pair, over the 196 block matrices: sign change within 0.1 point of 28.38%, and median ratio A within 0.01 of 2.257. If either misses, the run stops and reports the difference; the likeliest causes are the reading of the stored scale field and the choice of packaging.
+- On the real pair, over the 196 block matrices: the published 28.38% sign change and median ratio A of 2.257 are a historical reproduction target for the identical pair, matrix selection and definitions, not a pass band. A discrepancy opens a reproduction ticket naming the packaging, revision and weighting; the likeliest causes are the reading of the stored scale field and the choice of packaging.
 - A second run gives identical tables.
 
 ## 7. How each outcome is read
 
-Fixed before the run:
+Fixed before the run. Each reading below is a hypothesis to rank, fitted against competing displacement, threshold and compensation explanations with residuals and nulls; what remains unidentified is labelled. Identical rounded rows establish byte and decoded agreement, not that no training ever touched the matrix. Odds revisions are judgments, never pass bands.
 
 | Result | Reading |
 |---|---|
 | The packagings disagree on a group's magnitude | A storage convention is in play. It is resolved before any other reading. The published figure was computed from the unpacked release with the scale taken as the released magnitude, so this is not expected |
 | Ratio D at 1 with a spread under a tenth, in most matrix types | The scales follow from the signs by a closed rule: they keep the amplitude of what each group passes on. They hold little of their own, and the odds of scale-only training reaching a step are revised from 50% to about 40% |
-| None of ratios A to D at 1 with a spread under a tenth | The scales were trained freely and hold information of their own. The odds of scale-only training are revised to about 55% |
-| Ratio A near 2.26 from dequantized weights, in residual writers only, with the rest near 1 and normalization gains unchanged | A by-product: the next normalization divides the growth out. I8 holds; the figure carries no recipe |
-| Ratio A near 2.26 in every matrix type, with products along symmetries far from 1 | The scales carry part of how the model was made. Scale-only training has less headroom than assumed and its odds are revised down |
+| None of ratios A to D at 1 with a spread under a tenth | Fits scales trained freely with information of their own. The judged odds of scale-only training move to about 55% |
+| Ratio A near 2.26 from dequantized weights, in residual writers only, with the rest near 1 and normalization gains unchanged | Fits I8's by-product reading, within its idealization (`ideas.md`, I8); it does not show that the figure carries no recipe |
+| Ratio A near 2.26 in every matrix type, with products along symmetries far from 1 | Fits scales that carry part of how the model was made. Scale-only training may have less headroom than assumed |
 | Ratio B far above 1 everywhere | The scales are not a weight-space fit to the base for the stored signs. Consistent with end-to-end training |
 | Sign change rising along the row by more than a tenth of its mean from the first quarter of columns to the last, in at least four fifths of matrices | Compensation in column order. The rounded reading is reopened and trial M4 gains priority |
 | Sign change flat along the row | No column-order compensation |
 | The threshold test leaves under a quarter of changed signs unexplained, and its shuffled control does not | A per-group shift explains most sign changes. Idea I2 becomes a first arm of sign training |
 | Row-norm ratios of the output matrix with a tail above 3 on a small set of tokens | The signature of the output-matrix growth described in "Linger and Lose". Idea I12 gains weight, and S4's arithmetic-width check is read with these tokens in view |
-| The tied matrix shows sign agreement near 100% and ratio A near 1 over all rows | It is the plain sign-and-mean conversion, as an outside analysis found on a sample of rows. It was never trained. Scale training of that matrix, its two roles handled separately, becomes the first arm of the scale-only trial |
-| The tied matrix is the plain conversion in most rows and not in a set of rows | The set is listed with its tokens. Those rows were trained or patched, and they are read beside the output-row table |
-| The curve test is a straight line through zero in most matrices | The body's signs are those of the base weights after an independent bell-shaped displacement of size r: the shape of long training behind a sign function. Nothing picked which signs to change. r per matrix is recorded as the unit for the budget on sign changes (I13) |
-| The curve test bends: more changes among small weights than the line allows, or a floor among large ones | Signs were chosen by a rule that depends on weight size. The displacement reading falls and the threshold test is read first |
-| The ratio test gives one constant across matrices, and the group test a slope near 1 with a positive intercept | The scales were read off the displaced weights by a fixed rule and hold little of their own. Read with ratio D's row above |
-| The ratio test scatters across matrices | The scales were trained freely |
+| The tied matrix shows sign agreement near 100% and ratio A near 1 over all rows | Its rows agree with the plain sign-and-mean conversion, as an outside analysis found on a sample of rows; its training history is not identified. Scale training of that matrix, its two roles handled separately, gains priority in the scale-only trial |
+| The tied matrix is the plain conversion in most rows and not in a set of rows | The set is listed with its tokens and read beside the output-row table; how those rows came to differ is not identified here |
+| The curve test is a straight line through zero in most matrices | Fits an independent bell-shaped displacement of size r behind a sign function, the shape long training would leave; other histories are not excluded. r per matrix is recorded as the unit for the budget on sign changes (I13) |
+| The curve test bends: more changes among small weights than the line allows, or a floor among large ones | Fits a rule that depends on weight size better than displacement; the threshold test is read first |
+| The ratio test gives one constant across matrices, and the group test a slope near 1 with a positive intercept | Fits scales read off the displaced weights by a fixed rule. Read with ratio D's row above |
+| The ratio test scatters across matrices | Fits freely trained scales |
 | Sign change rising along columns ordered by parent column size and flat in file order | Compensation in an importance order. Read as the row above for column order |
-| The group test gives a slope near zero: stored scale does not track the parent's group size within a matrix | A shell: training pushed magnitudes to one level per matrix. Idea I5 gains weight |
-| Nearly every stored scale is a BF16 value | The scales were produced in BF16, as an outside study found. Our export rounds scales the same way before any comparison |
-| Any difference in file settings | Fixed in the ruler before the baseline run. Each model runs with its own position settings |
+| The group test gives a slope near zero: stored scale does not track the parent's group size within a matrix | Fits a shell, magnitudes pushed to one level per matrix. Idea I5 gains weight |
+| Nearly every stored scale is BF16-representable inside its FP16 code | Consistent with scales produced in BF16, as an outside study found; FP16 storage and BF16 representability stay separate predicates. Our export rounds scales the same way before any comparison |
+| Any difference in file settings | Fixed in that release's scoring before it is scored. Each model runs with its own position settings |
 
 Trained against rounded is not decided here. The breakdown by magnitude decile is recorded for trial M4, which computes the same tables for public rounding methods.
 
