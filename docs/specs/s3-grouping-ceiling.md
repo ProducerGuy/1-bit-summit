@@ -20,7 +20,9 @@ Confirmed from the files before anything else: 28 blocks; hidden width 2,048; fe
 
 - A matrix has one row per output and one column per input. Row i, group g holds columns 128g to 128g+127.
 - Sign-and-scale conversion: each weight becomes its sign times the mean absolute value of its group. That mean is the least-squares scale for those signs.
-- Relative error of a matrix: the squared distance between the matrix and its conversion, divided by the squared size of the matrix. Per group it equals 128 times the variance of the absolute values in the group.
+- Group error (SSE): the squared distance between a group and its conversion, which equals 128 times the population variance of the group's absolute values.
+- Relative squared error of a tensor: the summed group SSE divided by the tensor's squared norm, with zero-energy denominators flagged.
+- Whole-model figures, reported separately and labelled: the count-weighted mean of tensor relative errors, and the energy-weighted whole-model relative error (total SSE over total squared norm). They differ: two equal-size matrices with energies 1 and 100 and relative errors 0.9 and 0.1 give a count-weighted mean of 0.5 and an energy-weighted error of 10.9/101 = 0.108.
 - Gain of an arm: the stored order's error minus the arm's error, divided by the stored order's error.
 - Column spread: the standard deviation, over columns, of the logarithm of each column's root-mean-square.
 
@@ -60,10 +62,10 @@ Its rows are tokens and its columns are residual channels. It is measured in arm
 | Report | Source and hashes; the confirmations of section 2 and 3B; acceptance checks; the reading of section 6 applied |
 | Per-matrix table | For each of the 196 block matrices and the tied matrix: error under each arm, gain of each arm, column spread |
 | Class table | The same, weighted by weight count, for each class: down; residual readers by type; the tied matrix; attention output |
-| Whole-model line | Weight-count-weighted error of the whole model under: stored order; the best exactly realizable combination (arm C or F on down, arm D on residual readers and the tied matrix, arm A on attention output); the ceiling combination (arm F everywhere it applies) |
+| Whole-model line | Both the count-weighted mean tensor relative error and the energy-weighted whole-model relative error under: stored order; the best exactly realizable combination (arm C or F on down, arm D on residual readers and the tied matrix, arm A on attention output); the ceiling combination (arm F everywhere it applies) |
 | Shared-order cost | For residual readers: arm C's gain beside arm D's, which is what sharing one order gives up |
 
-No weights are committed. The chosen orders are saved as index lists so a later check on a running model can apply them.
+No weights are committed. The chosen orders are saved as immutable index arrays, with every tried control, so a later check on a running model can apply them. Exact folded transforms are compared in their declared canonical coordinates, with every paired transformed tensor and inverse mapping. A per-matrix independent order or factor relaxation is an oracle only for its stated optimization domain; free column factors change the coordinate metric and can make an error small without improving the composed function. A finite heuristic search gives a reachable value, never an optimal ceiling.
 
 ## 5. Acceptance of the script
 
@@ -79,14 +81,14 @@ Fixed before the run:
 
 | Result | Reading |
 |---|---|
-| The best realizable combination gains under 3% of whole-model weight error | Inside what free column factors gave on other models. I1 is closed for the body |
+| The best realizable combination gains under 3% of whole-model weight error | Inside what free column factors gave on other models. I1's priority falls for these orderings and this objective; it is not closed, since weight error never closes a functional idea |
 | A class holding at least a tenth of the weights gains 5% or more under an exactly realizable arm | I1 opens a check on a running model for that class: apply the saved order, confirm identical outputs before conversion, convert, and compare function, not weight error. That check is a separate trial and is not specified here |
 | Arm D far below arm C on residual readers | One order cannot serve every block. I1 is limited to down |
 | Arm E's gain on down well above arm C's | The scaling symmetry of the feed-forward block does what sorting does and more, at the same zero cost. Sorting adds nothing there |
 | A large gain on the tied matrix only | Recorded, not acted on. Weight error did not predict function for that matrix before |
 | Stored order no better than random order | The published order carries no grouping structure to lose or exploit |
 
-Weight error does not predict function. No result here earns anything on the ladder; the most it does is open a check.
+Weight error does not predict function. No result here earns anything on the ladder; the most it does is open or prioritize a functional test on the admitted follow-up, which reports native function and local activation error.
 
 ## 7. Running constraints
 

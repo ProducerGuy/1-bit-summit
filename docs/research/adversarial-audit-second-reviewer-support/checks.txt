@@ -1,0 +1,70 @@
+Original simulator exit: 0 output equals filed: True
+B4d.boole           -> A1.3build                guaranteed=True possible=True
+B4d.boole           -> F0                       guaranteed=True possible=True
+A1.1                -> B2                       guaranteed=False possible=False
+A1.4                -> B3                       guaranteed=True possible=True
+A1.5                -> A1.1                     guaranteed=True possible=True
+A3.1                -> A1.1                     guaranteed=True possible=True
+A3.3early           -> A1.1                     guaranteed=True possible=True
+B13.lfm3.lock       -> RULER_ITEMS              guaranteed=True possible=True
+B13.lfm2.lock       -> RULER_ITEMS              guaranteed=True possible=True
+B8.role             -> B3                       guaranteed=True possible=True
+A4.6                -> START_SEL                guaranteed=True possible=True
+A4.6                -> B8.role                  guaranteed=True possible=True
+A3.score            -> A1.3rel.prism            guaranteed=False possible=False
+A3.score            -> A2.4adm                  guaranteed=False possible=True
+A5.lfm2             -> B13.lfm2.lock            guaranteed=False possible=False
+B10parent           -> RULER_INTEGRITY_CORE     guaranteed=False possible=False
+B10model            -> B10parent                guaranteed=True possible=True
+B10model            -> B11                      guaranteed=False possible=False
+B11                 -> B13.lfm2.struct          guaranteed=False possible=False
+B13.lfm2.paths      -> B13.lfm2.close           guaranteed=False possible=False
+A2.3                -> B4d                      guaranteed=False possible=False
+A2.4                -> A1.2import.prism         guaranteed=False possible=False
+A1.2layout          -> A1.1                     guaranteed=False possible=False
+A1.4                -> RTN                      guaranteed=False possible=False
+F1p                 -> ADMIT_T                  guaranteed=False possible=False
+A4.4pilot           -> F1s                      guaranteed=False possible=False
+A4.5                -> T2score                  guaranteed=False possible=False
+X5 producers: ['T2score', 'A3.score', 'A4.5', 'A5.lfm2', 'A5.lfm3', 'A6']
+START_SEL producers: ['A4.1', 'A4.2']
+REC_SEL producers: ['A3.1', 'A3.2', 'A3.3early', 'A3.3late', 'A3.4']
+B11 role prerequisites: [{'on': 'X2_FILE', 'need': 'pass'}, {'on': 'B8.role', 'need': 'pass'}, {'on': 'A1.2build', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}]
+Family map nodes: ['B13.lfm2.struct', 'B13.lfm2.close', 'B13.lfm2.lock', 'B13.lfm2.gen', 'B13.lfm2.paths', 'B13.lfm3.struct', 'B13.lfm3.close', 'B13.lfm3.lock', 'B13.lfm3.gen', 'B13.lfm3.paths']
+H nodes: []
+ready B10parent, invalid core: True
+ready A1.4 with no packed RTN or comparator: True
+ready B13.lfm2.paths without role evidence: True
+ready B11 with family inventory absent: True
+MUTATION SCREEN.static depends on counted parent score: ACCEPTED (undetected)
+MUTATION A4.7 waits for T4 verdict: ACCEPTED (undetected)
+MUTATION A5.lfm3 transfer authorization accepts FAIL: ACCEPTED (undetected)
+MUTATION X2_FILE omits A4.2: ACCEPTED (undetected)
+
+ARITHMETIC
+damage sums 582.4 408.8 173.6 retention 70.1923076923077 top2 loss pct 44.066820276497694 MMLU loss pct 13.594470046082947 5pt summed gain 29.12
+outside retention 76.44059153493116 BFCL delta 32.50000000000001
+T4 margin as retention points 2.4038461538461537
+SE T4 two-sided, one-sided, T8 0.43189674038843895 0.47840265031988694 0.19901550253307299
+transfer n equiv 34 not worse 27
+reserve n 90% 2140.9618376669937 two-sided 90% 2626.8557653601547
+joint site power multiplier 4.55857994528581
+widen 1 3744
+widen 10 6621
+widen 20 7487
+widen 10000 15252
+widen historical 1 1 998
+widen historical 1 0.5 1996
+widen historical 10000 0.5 8132
+qwen 311164928 12582912 37748736 123904 1720574976 2031739904
+qwen blocks 1409408000 residual reader weights 1250689024
+binary group 1.125 distinct effective bits 1.116829303608348
+conv terms 61440 186368 sites 32 48
+dict bytes 8x, 32x 22552707072 90209452032
+group scales covariance example 3.6 10
+BFCL count 3641
+pairs 8128 rollout clipped pct 14.2890625
+five successes lower bound 0.5492802716530588
+SmolLM2 47.928994082840234 10.355029585798817 1.799999999999999 11.7 32.84023668639053
+weighted normalized error (2 matrices, equal size/norm2 1,100, relerrors .9,.1): 0.10792079207920792 versus 0.5
+scale singular case b^THb=0 -> no unique scale (H=0)
