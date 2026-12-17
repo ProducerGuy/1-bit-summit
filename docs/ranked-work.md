@@ -1,6 +1,6 @@
 # Ranked work: runs and research
 
-Two lists. Runs are ranked by the probability that each earns a step of five points of retention on the ruler (`ruler-spec.md`), measured against PrismML's released 1-bit 1.7B at 70.2%. Research is ranked by the probability that each changes the ranking of runs or raises a run's odds. Every probability is a judgment. Checklist numbers refer to `PLAN.md`.
+Two lists. Runs were ranked by the judged probability that each earns a step of five points of retention, against PrismML's released 1-bit 1.7B at its historical 70.2%. These probabilities and that reference are dated forecasts, not calibrated odds of winning a current rung: today's rungs follow D6 (a threshold with both guardrails against a fresh scored anchor and predecessor), and the recovery board has separate PrismML and Boole lineages, while a legal start or coordinate transformation of the original parent belongs to the formula board. New odds need the frozen claim definition. Every row is a research priority only; the scorer, the V selector and the trophy predicates alone decide outcomes, and no row removes an arm. Research is ranked by the judged probability that each changes the ranking of runs or raises a run's odds. Checklist numbers refer to `PLAN.md`.
 
 ## 1. Runs
 
@@ -34,7 +34,7 @@ Two runs earn no step and decide what the others are worth:
 |---|---|---|---|
 | 1 | A source of tool-calling training prompts that shares nothing with BFCL v3, which has no training split | Done, batch 1. No public set is certified clean; a screen is defined (`trials.md`, S1) | Run 2. Tool calling is 21% of the loss by PrismML's table. An outside rerun of the same model scores 67.4 on BFCL where that table has 34.9, so the share has to be re-read from our own first run (`research/batch-8-findings.md`, section 2E) |
 | 2 | ScaleQ-1.58 and CAT-Q read in full, with code (C62) | Done, batch 1. It led to ThinkBit, which measures scale-only training on our teacher. Runs 1 and 2 rose | Runs 1 and 2: the text recipe, the token budget, the loss |
-| 3 | The outside forensics project read in full (C100), with the reproduction study (C7) | Done, batch 1. Recipe settings taken; trained end to end stands at 90% | Run 1, and the fingerprint |
+| 3 | The outside forensics project read in full (C100), with the reproduction study (C7) | Done, batch 1. Recipe settings taken; the judged odds of end-to-end training stood at 90%, a forecast, not an identified history | Run 1, and the fingerprint |
 | 4 | A repair for knowledge loss: knowledge items in the training text, then "Linger and Lose: Knowledge Collapse in Low-Bit Language Models" (C62) | Done, batch 2. No repair of its own exists; a knowledge-only route is under 10% for a step. It gave the damage map (S4) and training settings for run 1 | Knowledge is 14% of the loss |
 | 5 | The discrete-weight optimizer papers (C37) | Done, batch 2. Neither is a candidate: under 5%. The reading found on-policy distillation and the need for a budget on sign changes | Run 1 |
 | 6 | BitDistill, OneBit and BinaryLLM read in full, with appendices and code (C5) | Done, batch 2. None is a better start than the released model. Run 1 rose from 60% to 63%; the larger-teacher run fell to 25% | Runs 1 and 2 |
@@ -46,5 +46,5 @@ Two runs earn no step and decide what the others are worth:
 
 ## 3. What the two lists say together
 
-- Research ranks 1 to 6 are done and all fed runs 1 and 2. The next five points are there. The table above is not the whole of the open research: the full queue, with what each part helps and its batch, is `research-queue.md`.
+- Research ranks 1 to 6 are done and all fed runs 1 and 2. Whether the next five points exist is what the runs test. The table above is not the whole of the open research: the full queue, with what each part helps and its batch, is `research-queue.md`.
 - No run is launched from this list. A run needs its written specification and its scoped authorization; counted scores need the valid scorer and parent integrity, and training, pilots and diagnostics on admitted non-R data do not wait for them (`trials.md`, section 3). The odds are judgments and never a reason to remove an arm. Each run's justification is in `trials.md`, and ideas not yet tied to a run are in `ideas.md`.

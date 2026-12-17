@@ -1,105 +1,164 @@
 {
+ "PLAN_CLOSED": {
+  "what": "planning closed: both reviewers report no defect on one commit; the owner acknowledges",
+  "kind": "decision",
+  "deps": [],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
  "D1": {
   "what": "decision D1",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D2": {
   "what": "decision D2",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D3": {
   "what": "decision D3",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D4": {
   "what": "decision D4",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D5": {
   "what": "decision D5",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D6": {
   "what": "decision D6",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D7": {
   "what": "decision D7",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D8": {
   "what": "decision D8",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D9": {
   "what": "decision D9",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D10": {
   "what": "decision D10",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D11": {
   "what": "decision D11",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D12": {
   "what": "decision D12",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D13": {
   "what": "decision D13",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D14": {
   "what": "decision D14",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D15": {
   "what": "decision D15",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "AUDIT_AUTH": {
-  "what": "Track B's audit context may read the Qwen parent's and each scored file's archived generations",
+  "what": "the Qwen benchmark-path audit context is approved",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "AUDIT_AUTH_LFM": {
-  "what": "audit context may receive each LFM parent's sealed generations; approved with B13's campaign",
+  "what": "the LFM family audit campaign is approved (D14's only early exception)",
   "kind": "decision",
   "deps": [],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "STEWARD_READY": {
+  "what": "restricted steward environment, its boundary tested with synthetic access tests",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "D13",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
  },
  "EVALUATOR": {
   "what": "isolated evaluator installed, boundary tested with planted forbidden records",
@@ -112,9 +171,32 @@
    {
     "on": "A1.3build",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "AUDITOR_READY": {
+  "what": "path-audit context installed, boundary tested",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "D13",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_ref": {
   "what": "run authorization template RA_ref",
@@ -127,9 +209,15 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_data": {
   "what": "run authorization template RA_data",
@@ -142,9 +230,15 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_pilot": {
   "what": "run authorization template RA_pilot",
@@ -157,9 +251,15 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_diag": {
   "what": "run authorization template RA_diag",
@@ -172,9 +272,15 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_recovery": {
   "what": "run authorization template RA_recovery",
@@ -187,9 +293,15 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_race": {
   "what": "run authorization template RA_race",
@@ -202,9 +314,15 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_eval": {
   "what": "run authorization template RA_eval",
@@ -217,9 +335,15 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_map": {
   "what": "run authorization template RA_map",
@@ -232,9 +356,15 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_transfer": {
   "what": "run authorization template RA_transfer",
@@ -247,9 +377,15 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RA_repl": {
   "what": "run authorization template RA_repl",
@@ -262,15 +398,28 @@
    {
     "on": "D2",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B1": {
-  "what": "byte inventory, hand-off X0 (static)",
+  "what": "byte inventory, hand-off X0",
   "kind": "task",
-  "deps": [],
-  "ops": []
+  "deps": [
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "MAP-M0": {
   "what": "byte inventory complete",
@@ -281,51 +430,71 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RULER_ITEMS": {
-  "what": "ruler item manifest: pinned revisions, splits, item IDs and counts (static, steward)",
+  "what": "protected item manifest, produced in the steward environment; development sees an opaque ID",
   "kind": "task",
   "deps": [
    {
     "on": "D4",
     "need": "pass"
+   },
+   {
+    "on": "STEWARD_READY",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "steward",
+  "produces": []
  },
  "EXCLUSION_LOCK": {
-  "what": "steward pins the protected reference, detectors and controls (static)",
+  "what": "steward pins the protected reference, detectors and controls",
   "kind": "task",
   "deps": [
    {
     "on": "RULER_ITEMS",
     "need": "pass"
-   }
-  ],
-  "ops": []
- },
- "H_ALLOC": {
-  "what": "H steward allocates an independently authored panel per claim and family (static)",
-  "kind": "task",
-  "deps": [
+   },
    {
-    "on": "EXCLUSION_LOCK",
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "steward",
+  "produces": []
  },
  "SCREEN.static": {
-  "what": "file-only screening subjob under the exclusion lock (static)",
+  "what": "file-only screening subjob",
   "kind": "task",
   "deps": [
    {
     "on": "EXCLUSION_LOCK",
     "need": "pass"
+   },
+   {
+    "on": "STEWARD_READY",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "steward",
+  "produces": [
+   "admission",
+   "admission_t"
+  ]
  },
  "SCREEN": {
   "what": "model-assisted screening subjob, steward enclave",
@@ -336,12 +505,25 @@
     "need": "pass"
    },
    {
+    "on": "STEWARD_READY",
+    "need": "pass"
+   },
+   {
     "on": "RA_data",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "embed"
+  ],
+  "role": "steward",
+  "produces": [
+   "admission",
+   "admission_t"
   ]
  },
  "B2.screen": {
@@ -357,24 +539,32 @@
     "need": "pass"
    },
    {
+    "on": "STEWARD_READY",
+    "need": "pass"
+   },
+   {
     "on": "RA_data",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "embed"
+  ],
+  "role": "steward",
+  "produces": [
+   "admission"
   ]
  },
  "ADMIT_D": {
-  "what": "admitted-corpus certificate for D",
+  "what": "admitted Qwen map corpus D",
   "kind": "input",
   "deps": [
    {
     "on": "EXCLUSION_LOCK",
-    "need": "pass"
-   },
-   {
-    "on": "B1",
     "need": "pass"
    }
   ],
@@ -382,10 +572,180 @@
    "B2.screen",
    "SCREEN.static"
   ],
-  "ops": []
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "ADMIT_PROMPTS": {
+  "what": "admitted prompt manifest",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "CALIB_T": {
+  "what": "admitted calibration split of T",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "ADMIT_ENG": {
+  "what": "admitted engineering fixture manifest for the LFM2-350M check",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "PROXY_ADMIT": {
+  "what": "pinned proxy model and admitted proxy data for A4.3",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "ADMIT_D.lfm2": {
+  "what": "lfm2: admitted family map corpus",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "ADMIT_PROMPTS.lfm2": {
+  "what": "lfm2: admitted target prompts",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "CALIB_T.lfm2": {
+  "what": "lfm2: admitted calibration split",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "ADMIT_D.lfm3": {
+  "what": "lfm3: admitted family map corpus",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "ADMIT_PROMPTS.lfm3": {
+  "what": "lfm3: admitted target prompts",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
+ },
+ "CALIB_T.lfm3": {
+  "what": "lfm3: admitted calibration split",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "SCREEN",
+   "SCREEN.static"
+  ],
+  "ops": [],
+  "role": "steward",
+  "produces": []
  },
  "B2": {
-  "what": "map corpus D: admitted, split and hashed (static)",
+  "what": "map corpus D split and hashed",
   "kind": "task",
   "deps": [
    {
@@ -395,12 +755,18 @@
    {
     "on": "ADMIT_D",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B3.parity": {
-  "what": "exact rebuild, parity on fixtures for every candidate graph D8 needs; no D",
+  "what": "exact rebuild, parity per candidate graph D8 needs; no D",
   "kind": "task",
   "deps": [
    {
@@ -410,14 +776,20 @@
    {
     "on": "RA_ref",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A1.1": {
-  "what": "effective parent certificate: parity evidence and D8's disposition",
+  "what": "effective parent certificate",
   "kind": "task",
   "deps": [
    {
@@ -435,14 +807,20 @@
    {
     "on": "RA_ref",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B3": {
-  "what": "the floor on D's development split, bound to the effective parent; X1 complete",
+  "what": "the floor on D, bound to the effective parent",
   "kind": "task",
   "deps": [
    {
@@ -460,13 +838,19 @@
    {
     "on": "RA_ref",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "MAP-M1": {
   "what": "exact rebuild and floor",
@@ -477,49 +861,78 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A1.2build": {
-  "what": "generic strict codec and synthetic fixtures (static)",
+  "what": "generic strict codec and synthetic fixtures",
   "kind": "task",
-  "deps": [],
-  "ops": []
+  "deps": [
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A1.2import.prism": {
-  "what": "verified import of the staged prism file, independent decoder (static)",
+  "what": "verified import of PrismML's file, independent decoder",
   "kind": "task",
   "deps": [
    {
     "on": "A1.2build",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": [
+   "legal_fixed_file"
+  ]
  },
  "A1.2import.boole": {
-  "what": "verified import of the staged boole file, independent decoder (static)",
+  "what": "verified import of Boole's file",
   "kind": "task",
   "deps": [
    {
     "on": "A1.2build",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A1.2import.tern": {
-  "what": "verified import of the staged tern file, independent decoder (static)",
+  "what": "verified import of the ternary release (C55 diagnostic)",
   "kind": "task",
   "deps": [
    {
     "on": "A1.2build",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A1.2layout": {
-  "what": "T1b on X0's actual layouts (static)",
+  "what": "T1b on X0's actual layouts",
   "kind": "task",
   "deps": [
    {
@@ -529,12 +942,18 @@
    {
     "on": "B1",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "RTN": {
-  "what": "strict round-to-nearest file of the effective parent (static)",
+  "what": "strict round-to-nearest file of the effective parent",
   "kind": "task",
   "deps": [
    {
@@ -544,14 +963,24 @@
    {
     "on": "A1.1",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "pack"
+  ],
+  "role": "dev",
+  "produces": [
+   "legal_fixed_file",
+   "start_candidate",
+   "strict_file"
   ]
  },
  "A1.2c": {
-  "what": "a concrete strict file in an unmodified upstream runtime",
+  "what": "a concrete strict file generates in an unmodified upstream runtime",
   "kind": "task",
   "deps": [
    {
@@ -565,11 +994,17 @@
    {
     "on": "RA_ref",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "T1": {
   "what": "T1a, T1b and T1c",
@@ -588,10 +1023,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
- "A2.1cfg": {
-  "what": "S2 coordinate and configuration check of PrismML's file (static)",
+ "A2.1cfg.prism": {
+  "what": "prism: coordinate and configuration check per package",
   "kind": "task",
   "deps": [
    {
@@ -601,16 +1038,43 @@
    {
     "on": "A1.2import.prism",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "A2.1cfg.boole": {
+  "what": "boole: coordinate and configuration check per package",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "B1",
+    "need": "pass"
+   },
+   {
+    "on": "A1.2import.boole",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A2.3pre": {
   "what": "PrismML runtime preflight on admitted non-R fixtures",
   "kind": "task",
   "deps": [
    {
-    "on": "A2.1cfg",
+    "on": "A2.1cfg.prism",
     "need": "pass"
    },
    {
@@ -620,19 +1084,25 @@
    {
     "on": "RA_ref",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A2.3pre.boole": {
   "what": "Boole runtime preflight on admitted non-R fixtures",
   "kind": "task",
   "deps": [
    {
-    "on": "A1.2import.boole",
+    "on": "A2.1cfg.boole",
     "need": "pass"
    },
    {
@@ -642,12 +1112,18 @@
    {
     "on": "RA_ref",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A1.3build": {
   "what": "ruler rewrite: parsers, sandbox, scorer fixtures (synthetic only)",
@@ -656,12 +1132,18 @@
    {
     "on": "D4",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "F0": {
-  "what": "lock F0, core: effective parent, strict codec, ruler, margins, anchor generators (static)",
+  "what": "lock F0, core: effective parent, codec, ruler, margins, anchor generators",
   "kind": "task",
   "deps": [
    {
@@ -695,12 +1177,18 @@
    {
     "on": "D15",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "F0rel.prism": {
-  "what": "lock F0rel for PrismML's file (static)",
+  "what": "lock F0rel for prism",
   "kind": "task",
   "deps": [
    {
@@ -712,18 +1200,24 @@
     "need": "pass"
    },
    {
-    "on": "A2.1cfg",
+    "on": "A2.1cfg.prism",
     "need": "pass"
    },
    {
     "on": "A2.3pre",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "F0rel.boole": {
-  "what": "lock F0rel for Boole's file (static)",
+  "what": "lock F0rel for boole",
   "kind": "task",
   "deps": [
    {
@@ -735,14 +1229,24 @@
     "need": "pass"
    },
    {
+    "on": "A2.1cfg.boole",
+    "need": "pass"
+   },
+   {
     "on": "A2.3pre.boole",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A1.3parent": {
-  "what": "score the pinned parent twice under the repeatability contract",
+  "what": "score the pinned parent twice",
   "kind": "task",
   "deps": [
    {
@@ -756,14 +1260,20 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score"
-  ]
+  ],
+  "role": "evaluator",
+  "produces": []
  },
  "RULER_INTEGRITY_CORE": {
-  "what": "ten-task coverage, scorer fixtures, parity and stored-form checks on the parent",
+  "what": "ten-task coverage, fixtures, parity and stored-form checks on the parent",
   "kind": "predicate",
   "deps": [
    {
@@ -771,10 +1281,12 @@
     "need": "done"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
  },
  "A1.3rel.prism": {
-  "what": "score the released prism file under the core ruler",
+  "what": "score PrismML's released file",
   "kind": "task",
   "deps": [
    {
@@ -792,14 +1304,25 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "anchor_rec",
+   "binary_archive",
+   "comparator_score",
+   "pred_rec"
   ]
  },
  "A1.3rel.boole": {
-  "what": "score the released boole file under the core ruler",
+  "what": "score Boole's original file, a baseline, never a projected anchor",
   "kind": "task",
   "deps": [
    {
@@ -817,14 +1340,23 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "binary_archive",
+   "comparator_score"
   ]
  },
  "A1.3tern": {
-  "what": "C55 variance diagnostic: score the ternary release, restricted, chooses nothing",
+  "what": "C55 diagnostic: score the ternary release; chooses nothing",
   "kind": "task",
   "deps": [
    {
@@ -842,14 +1374,20 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score"
-  ]
+  ],
+  "role": "evaluator",
+  "produces": []
  },
  "RULER_INTEGRITY": {
-  "what": "the core plus both comparators' scored evidence",
+  "what": "the core plus both comparators' evidence",
   "kind": "predicate",
   "deps": [
    {
@@ -865,10 +1403,12 @@
     "need": "done"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
  },
  "T0": {
-  "what": "integrity with all named baselines; historical comparisons as D9 rules",
+  "what": "integrity with all named baselines",
   "kind": "trophy",
   "deps": [
    {
@@ -880,10 +1420,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "F1p": {
-  "what": "lock F1, pilot part (static)",
+  "what": "lock F1, pilot part",
   "kind": "task",
   "deps": [
    {
@@ -893,39 +1435,15 @@
    {
     "on": "D3",
     "need": "pass"
-   }
-  ],
-  "ops": []
- },
- "ADMIT_PROMPTS": {
-  "what": "admitted prompt manifest for one source or generator family",
-  "kind": "input",
-  "deps": [
+   },
    {
-    "on": "EXCLUSION_LOCK",
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
-  "producers": [
-   "SCREEN",
-   "SCREEN.static"
-  ],
-  "ops": []
- },
- "CALIB_T": {
-  "what": "admitted raw calibration split of T",
-  "kind": "input",
-  "deps": [
-   {
-    "on": "EXCLUSION_LOCK",
-    "need": "pass"
-   }
-  ],
-  "producers": [
-   "SCREEN",
-   "SCREEN.static"
-  ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A1.5gen": {
   "what": "teacher generation from admitted prompts",
@@ -936,17 +1454,29 @@
     "need": "pass"
    },
    {
+    "on": "F1p",
+    "need": "pass"
+   },
+   {
     "on": "ADMIT_PROMPTS",
     "need": "pass"
    },
    {
     "on": "RA_data",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "gen",
    "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "generated_batch"
   ]
  },
  "A1.5desc": {
@@ -962,16 +1492,28 @@
     "need": "pass"
    },
    {
+    "on": "STEWARD_READY",
+    "need": "pass"
+   },
+   {
     "on": "RA_data",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "embed"
+  ],
+  "role": "steward",
+  "produces": [
+   "admission_t"
   ]
  },
  "ADMIT_T": {
-  "what": "admitted T for a split and purpose: raw text or a screened generated batch with its cache",
+  "what": "admitted T for a split and purpose, with target certificates",
   "kind": "input",
   "deps": [
    {
@@ -984,10 +1526,12 @@
    "SCREEN",
    "SCREEN.static"
   ],
-  "ops": []
+  "ops": [],
+  "role": "steward",
+  "produces": []
  },
  "A1.5": {
-  "what": "training text ready: loss and gradient verification on admitted targets",
+  "what": "training text ready: loss and gradient verification",
   "kind": "task",
   "deps": [
    {
@@ -1005,19 +1549,32 @@
    {
     "on": "RA_pilot",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "readT",
    "teacherQ",
    "train"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A1.4write": {
-  "what": "V_pilot and the candidate reserve sources written independently (static)",
+  "what": "V_pilot and candidate reserve sources written independently",
   "kind": "task",
-  "deps": [],
-  "ops": []
+  "deps": [
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "ADMIT_VPILOT": {
   "what": "admitted V_pilot",
@@ -1036,10 +1593,12 @@
    "SCREEN",
    "SCREEN.static"
   ],
-  "ops": []
+  "ops": [],
+  "role": "steward",
+  "produces": []
  },
  "PILOT_PAIR": {
-  "what": "a fixed pilot pair bound to the effective parent",
+  "what": "a fixed legal comparator bound to the effective parent",
   "kind": "input",
   "deps": [
    {
@@ -1049,12 +1608,15 @@
   ],
   "producers": [
    "RTN",
-   "A1.2import.prism"
+   "A1.2import.prism",
+   "A4.1"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A1.4": {
-  "what": "reserve pilot: discordance and screen behaviour on V_pilot",
+  "what": "reserve pilot",
   "kind": "task",
   "deps": [
    {
@@ -1084,6 +1646,10 @@
    {
     "on": "RA_pilot",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
@@ -1092,21 +1658,29 @@
    "pilotV",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A1.4draw": {
-  "what": "V_select and V_audit design frozen from the pilot, panels drawn (static)",
+  "what": "V_select and V_audit design frozen from the pilot, panels drawn",
   "kind": "task",
   "deps": [
    {
     "on": "A1.4",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "ADMIT_VFINAL": {
-  "what": "admitted V_select and V_audit hashes",
+  "what": "admitted V_select and V_audit",
   "kind": "input",
   "deps": [
    {
@@ -1122,10 +1696,12 @@
    "SCREEN",
    "SCREEN.static"
   ],
-  "ops": []
+  "ops": [],
+  "role": "steward",
+  "produces": []
  },
  "V_READY": {
-  "what": "V_select and V_audit admitted and allocated (static)",
+  "what": "V_select and V_audit admitted and allocated",
   "kind": "task",
   "deps": [
    {
@@ -1135,12 +1711,18 @@
    {
     "on": "ADMIT_VFINAL",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "F1s": {
-  "what": "lock F1, selection part (static)",
+  "what": "lock F1, selection part",
   "kind": "task",
   "deps": [
    {
@@ -1150,12 +1732,18 @@
    {
     "on": "F1p",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A1.7": {
-  "what": "training memory and throughput on the effective parent",
+  "what": "training memory and throughput",
   "kind": "task",
   "deps": [
    {
@@ -1167,28 +1755,45 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_T",
+    "need": "pass"
+   },
+   {
     "on": "RA_pilot",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
+   "readT",
    "teacherQ",
    "train"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A2.1": {
-  "what": "S2 forensics on PrismML's file (static)",
+  "what": "S2 forensics on PrismML's packages",
   "kind": "task",
   "deps": [
    {
-    "on": "A2.1cfg",
+    "on": "A2.1cfg.prism",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A2.2": {
-  "what": "S3 grouping check (static)",
+  "what": "S3 grouping check",
   "kind": "task",
   "deps": [
    {
@@ -1198,9 +1803,15 @@
    {
     "on": "B1",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A2.3": {
   "what": "S4 on PrismML's file",
@@ -1215,7 +1826,15 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_diag",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1224,7 +1843,9 @@
    "kl",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A2.3.boole": {
   "what": "S4 on Boole's file",
@@ -1239,7 +1860,15 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_diag",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1248,25 +1877,33 @@
    "kl",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A2.4fp.boole": {
-  "what": "S5 fingerprint of Boole against the parent (static)",
+  "what": "S5 fingerprint of Boole against the parent",
   "kind": "task",
   "deps": [
    {
-    "on": "A1.2import.boole",
+    "on": "A2.1cfg.boole",
     "need": "pass"
    },
    {
     "on": "B1",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A2.4core": {
-  "what": "S5 required core: both fingerprints in common coordinates",
+  "what": "S5 core: both fingerprints in common coordinates",
   "kind": "predicate",
   "deps": [
    {
@@ -1278,18 +1915,26 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A2.4fp.opt": {
-  "what": "S5 optional tiers, each its own adapter (static)",
+  "what": "S5 optional tiers, each its own adapter",
   "kind": "task",
   "deps": [
    {
     "on": "B1",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A2.4": {
   "what": "Boole tied projection and its loss on V_pilot",
@@ -1300,7 +1945,7 @@
     "need": "pass"
    },
    {
-    "on": "A1.2import.boole",
+    "on": "A2.1cfg.boole",
     "need": "pass"
    },
    {
@@ -1312,7 +1957,15 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_VPILOT",
+    "need": "pass"
+   },
+   {
     "on": "RA_diag",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1321,10 +1974,14 @@
    "pack",
    "pilotV",
    "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "strict_file"
   ]
  },
  "A2.4adm": {
-  "what": "Boole projection admitted (PASS) or NOT_ADMITTED with reason (FAIL)",
+  "what": "Boole projection admitted, or NOT_ADMITTED with reason",
   "kind": "predicate",
   "deps": [
    {
@@ -1332,7 +1989,9 @@
     "need": "done"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A2.4swap": {
   "what": "bidirectional block swaps with matched controls",
@@ -1343,7 +2002,7 @@
     "need": "pass"
    },
    {
-    "on": "A1.2import.prism",
+    "on": "A2.1cfg.prism",
     "need": "pass"
    },
    {
@@ -1351,7 +2010,15 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_diag",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1359,10 +2026,12 @@
    "fwd",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "L_rec": {
-  "what": "recovery pre-data lock (static)",
+  "what": "recovery pre-data lock",
   "kind": "task",
   "deps": [
    {
@@ -1374,14 +2043,20 @@
     "need": "pass"
    },
    {
-    "on": "RA_recovery",
+    "on": "F1p",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A3.1": {
-  "what": "scales and gains from PrismML's file, trained on T",
+  "what": "stage 1 from PrismML's file, trained on T",
   "kind": "task",
   "deps": [
    {
@@ -1389,11 +2064,15 @@
     "need": "pass"
    },
    {
-    "on": "A1.2import.prism",
+    "on": "A2.1cfg.prism",
     "need": "pass"
    },
    {
     "on": "RA_recovery",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1402,39 +2081,15 @@
    "readT",
    "teacherQ",
    "train"
-  ]
- },
- "A3.2": {
-  "what": "signs and scales from the A3.1 checkpoint chosen on V",
-  "kind": "task",
-  "deps": [
-   {
-    "on": "A3.1",
-    "need": "done"
-   },
-   {
-    "on": "F1s",
-    "need": "pass"
-   },
-   {
-    "on": "V_READY",
-    "need": "pass"
-   },
-   {
-    "on": "RA_recovery",
-    "need": "pass"
-   }
   ],
-  "ops": [
-   "pack",
-   "readT",
-   "selV",
-   "teacherQ",
-   "train"
+  "role": "dev",
+  "produces": [
+   "rec_candidate",
+   "strict_file"
   ]
  },
  "A3.3early": {
-  "what": "on-policy stage from the registered recovery initializer",
+  "what": "on-policy stage from the registered initializer",
   "kind": "task",
   "deps": [
    {
@@ -1442,11 +2097,19 @@
     "need": "pass"
    },
    {
-    "on": "A1.2import.prism",
+    "on": "A2.1cfg.prism",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_PROMPTS",
     "need": "pass"
    },
    {
     "on": "RA_recovery",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1456,40 +2119,15 @@
    "readT",
    "teacherQ",
    "train"
-  ]
- },
- "A3.3late": {
-  "what": "on-policy stage from A3.2's named checkpoint",
-  "kind": "task",
-  "deps": [
-   {
-    "on": "A3.2",
-    "need": "done"
-   },
-   {
-    "on": "F1s",
-    "need": "pass"
-   },
-   {
-    "on": "V_READY",
-    "need": "pass"
-   },
-   {
-    "on": "RA_recovery",
-    "need": "pass"
-   }
   ],
-  "ops": [
-   "gen",
-   "pack",
-   "readT",
-   "selV",
-   "teacherQ",
-   "train"
+  "role": "dev",
+  "produces": [
+   "rec_candidate",
+   "strict_file"
   ]
  },
  "A3.4": {
-  "what": "A3.1 and A3.2 from the admitted Boole projection",
+  "what": "stage 1 from the admitted Boole projection",
   "kind": "task",
   "deps": [
    {
@@ -1501,24 +2139,24 @@
     "need": "pass"
    },
    {
-    "on": "F1s",
-    "need": "pass"
-   },
-   {
-    "on": "V_READY",
-    "need": "pass"
-   },
-   {
     "on": "RA_recovery",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "pack",
    "readT",
-   "selV",
    "teacherQ",
    "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "rec_candidate",
+   "strict_file"
   ]
  },
  "REC_CAND": {
@@ -1532,15 +2170,18 @@
   ],
   "producers": [
    "A3.1",
-   "A3.2",
    "A3.3early",
+   "A3.4",
+   "A3.2",
    "A3.3late",
-   "A3.4"
+   "A3.4b"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
- "A3.sel": {
-  "what": "per-lineage recovery selection on V_select",
+ "A3.ckptsel": {
+  "what": "intermediate checkpoint selection on V_select",
   "kind": "task",
   "deps": [
    {
@@ -1558,12 +2199,179 @@
    {
     "on": "RA_recovery",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "selV",
    "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "rec_checkpoint"
+  ]
+ },
+ "REC_CKPT": {
+  "what": "a V-selected intermediate checkpoint certificate",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "F1s",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "A3.ckptsel"
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "A3.2": {
+  "what": "stage 2 from a selected checkpoint",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "REC_CKPT",
+    "need": "pass"
+   },
+   {
+    "on": "L_rec",
+    "need": "pass"
+   },
+   {
+    "on": "RA_recovery",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "pack",
+   "readT",
+   "teacherQ",
+   "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "rec_candidate",
+   "strict_file"
+  ]
+ },
+ "A3.3late": {
+  "what": "on-policy stage from a selected checkpoint",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "REC_CKPT",
+    "need": "pass"
+   },
+   {
+    "on": "L_rec",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_PROMPTS",
+    "need": "pass"
+   },
+   {
+    "on": "RA_recovery",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "gen",
+   "pack",
+   "readT",
+   "teacherQ",
+   "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "rec_candidate",
+   "strict_file"
+  ]
+ },
+ "A3.4b": {
+  "what": "Boole lineage stage 2 from a selected checkpoint",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "REC_CKPT",
+    "need": "pass"
+   },
+   {
+    "on": "A2.4adm",
+    "need": "pass"
+   },
+   {
+    "on": "L_rec",
+    "need": "pass"
+   },
+   {
+    "on": "RA_recovery",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "pack",
+   "readT",
+   "teacherQ",
+   "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "rec_candidate",
+   "strict_file"
+  ]
+ },
+ "A3.sel": {
+  "what": "final per-lineage recovery selection on V_select",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "REC_CAND",
+    "need": "pass"
+   },
+   {
+    "on": "F1s",
+    "need": "pass"
+   },
+   {
+    "on": "V_READY",
+    "need": "pass"
+   },
+   {
+    "on": "RA_recovery",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "selV",
+   "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "rec_selection"
   ]
  },
  "REC_SEL": {
@@ -1578,10 +2386,12 @@
   "producers": [
    "A3.sel"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A3.confirm": {
-  "what": "fresh confirmation cohort from the original admitted release or projection",
+  "what": "fresh confirmation cohort from the original release or projection",
   "kind": "task",
   "deps": [
    {
@@ -1595,6 +2405,10 @@
    {
     "on": "RA_recovery",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
@@ -1602,6 +2416,11 @@
    "readT",
    "teacherQ",
    "trainF"
+  ],
+  "role": "dev",
+  "produces": [
+   "claim_candidate",
+   "strict_file"
   ]
  },
  "A3.score": {
@@ -1610,6 +2429,10 @@
   "deps": [
    {
     "on": "A3.confirm",
+    "need": "pass"
+   },
+   {
+    "on": "D6",
     "need": "pass"
    },
    {
@@ -1625,12 +2448,17 @@
     "need": "pass"
    },
    {
-    "on": "D6",
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "score"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "binary_archive",
+   "pred_rec"
   ]
  },
  "A3.anchor.boole": {
@@ -1652,14 +2480,24 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "anchor_rec",
+   "binary_archive",
+   "pred_rec"
   ]
  },
- "ANCHOR_SCORE": {
-  "what": "the lineage's fixed scored anchor",
+ "ANCHOR_R": {
+  "what": "the recovery lineage's fixed scored anchor",
   "kind": "input",
   "deps": [
    {
@@ -1671,10 +2509,30 @@
    "A1.3rel.prism",
    "A3.anchor.boole"
   ],
-  "ops": []
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
+ },
+ "PRED_R": {
+  "what": "the recovery lineage's sealed predecessor score (first: the anchor)",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "D15",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "A1.3rel.prism",
+   "A3.anchor.boole",
+   "A3.score"
+  ],
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
  },
  "R-rungs": {
-  "what": "R75 to R95 per lineage and version: cohort, anchor and predecessor joined",
+  "what": "R75 to R95 per lineage and version",
   "kind": "trophy",
   "deps": [
    {
@@ -1682,7 +2540,11 @@
     "need": "done"
    },
    {
-    "on": "ANCHOR_SCORE",
+    "on": "ANCHOR_R",
+    "need": "pass"
+   },
+   {
+    "on": "PRED_R",
     "need": "pass"
    },
    {
@@ -1694,10 +2556,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "A4.1": {
-  "what": "two canonical unfolded strict floors of the parent",
+  "what": "two canonical unfolded strict floors",
   "kind": "task",
   "deps": [
    {
@@ -1719,6 +2583,10 @@
    {
     "on": "RA_diag",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
@@ -1726,6 +2594,12 @@
    "fwd",
    "pack",
    "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "legal_fixed_file",
+   "start_candidate",
+   "strict_file"
   ]
  },
  "T2score": {
@@ -1747,10 +2621,20 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "anchor_form",
+   "binary_archive",
+   "pred_form"
   ]
  },
  "T2": {
@@ -1762,10 +2646,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "A4.1Lf": {
-  "what": "forward-only bottleneck ladder and repair tickets",
+  "what": "forward-only bottleneck ladder on D and V_pilot",
   "kind": "task",
   "deps": [
    {
@@ -1777,7 +2663,15 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_diag",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1787,16 +2681,14 @@
    "pilotV",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A4.3": {
-  "what": "small-decoder pilots on pinned proxy data",
+  "what": "small-decoder pilots on the pinned proxy",
   "kind": "task",
   "deps": [
-   {
-    "on": "RA_pilot",
-    "need": "pass"
-   },
    {
     "on": "F1p",
     "need": "pass"
@@ -1804,14 +2696,28 @@
    {
     "on": "A1.2build",
     "need": "pass"
+   },
+   {
+    "on": "PROXY_ADMIT",
+    "need": "pass"
+   },
+   {
+    "on": "RA_pilot",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
-   "train"
-  ]
+   "trainP"
+  ],
+  "role": "dev",
+  "produces": []
  },
  "A4.4spec": {
-  "what": "common baseline specification and optimizer fixture (static)",
+  "what": "common baseline specification and optimizer fixture",
   "kind": "task",
   "deps": [
    {
@@ -1821,9 +2727,15 @@
    {
     "on": "A1.7",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A4.4pilot": {
   "what": "common baseline piloted on Qwen development data",
@@ -1838,11 +2750,11 @@
     "need": "pass"
    },
    {
-    "on": "F1p",
+    "on": "RA_race",
     "need": "pass"
    },
    {
-    "on": "RA_race",
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1851,10 +2763,14 @@
    "readT",
    "teacherQ",
    "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "strict_file"
   ]
  },
  "A4.1Lr": {
-  "what": "retraining ladder with constraints relaxed, strict controls",
+  "what": "retraining ladder, strict controls",
   "kind": "task",
   "deps": [
    {
@@ -1868,6 +2784,10 @@
    {
     "on": "RA_race",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
@@ -1875,10 +2795,14 @@
    "readT",
    "teacherQ",
    "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "strict_file"
   ]
  },
  "A4.2": {
-  "what": "compensating start P1 from the packed floors",
+  "what": "compensating start P1",
   "kind": "task",
   "deps": [
    {
@@ -1890,7 +2814,15 @@
     "need": "done"
    },
    {
+    "on": "CALIB_T",
+    "need": "pass"
+   },
+   {
     "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1899,6 +2831,52 @@
    "fwd",
    "pack",
    "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "start_candidate",
+   "strict_file"
+  ]
+ },
+ "A4.startgen": {
+  "what": "registered start generators P2, P4, P5, P6 and alternative sign patterns",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "F0",
+    "need": "pass"
+   },
+   {
+    "on": "A1.2layout",
+    "need": "pass"
+   },
+   {
+    "on": "B3",
+    "need": "pass"
+   },
+   {
+    "on": "CALIB_T",
+    "need": "pass"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "calT",
+   "fwd",
+   "pack",
+   "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "start_candidate",
+   "strict_file"
   ]
  },
  "START_CAND": {
@@ -1913,12 +2891,15 @@
   "producers": [
    "RTN",
    "A4.1",
-   "A4.2"
+   "A4.2",
+   "A4.startgen"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
- "A4.4arm": {
-  "what": "one race arm from one start, one instance per arm",
+ "A4.4arm0": {
+  "what": "first fixed training stage of one arm from one start",
   "kind": "task",
   "deps": [
    {
@@ -1936,6 +2917,10 @@
    {
     "on": "RA_race",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
@@ -1943,15 +2928,125 @@
    "readT",
    "teacherQ",
    "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "arm_checkpoint",
+   "strict_file"
   ]
  },
- "A4.4": {
-  "what": "race selection on V_select and the T3 join",
+ "ARM_CKPT": {
+  "what": "an arm checkpoint with its training record",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "A4.4pilot",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "A4.4arm0",
+   "A4.4armN"
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "A4.4cut": {
+  "what": "a stage cut, extension or next-stage choice on V_select",
   "kind": "task",
   "deps": [
    {
-    "on": "A4.4arm",
-    "need": "done"
+    "on": "ARM_CKPT",
+    "need": "pass"
+   },
+   {
+    "on": "F1s",
+    "need": "pass"
+   },
+   {
+    "on": "V_READY",
+    "need": "pass"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "selV",
+   "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "stage_cert"
+  ]
+ },
+ "STAGE_CERT": {
+  "what": "a versioned stage certificate",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "F1s",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "A4.4cut"
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "A4.4armN": {
+  "what": "a later fixed training stage from a certified checkpoint",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "STAGE_CERT",
+    "need": "pass"
+   },
+   {
+    "on": "A4.4pilot",
+    "need": "pass"
+   },
+   {
+    "on": "A1.5",
+    "need": "pass"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "pack",
+   "readT",
+   "teacherQ",
+   "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "arm_checkpoint",
+   "strict_file"
+  ]
+ },
+ "A4.4": {
+  "what": "final race selection on V_select",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "ARM_CKPT",
+    "need": "pass"
    },
    {
     "on": "A4.2",
@@ -1970,11 +3065,11 @@
     "need": "pass"
    },
    {
-    "on": "A1.5",
+    "on": "RA_race",
     "need": "pass"
    },
    {
-    "on": "RA_race",
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -1982,30 +3077,61 @@
    "fwd",
    "selV",
    "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "recipe_selection"
   ]
  },
+ "A4.4audit": {
+  "what": "V_audit: the selector's regret on its frozen compared set, read once",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A4.4",
+    "need": "pass"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "auditV",
+   "fwd",
+   "teacherQ"
+  ],
+  "role": "dev",
+  "produces": []
+ },
  "T3": {
-  "what": "the complete design run, winner replayed from V_select records",
+  "what": "the complete design run",
   "kind": "trophy",
   "deps": [
    {
     "on": "A4.4",
     "need": "pass"
+   },
+   {
+    "on": "A4.4audit",
+    "need": "done"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A4.startsel": {
   "what": "registered starts compared on V_select",
   "kind": "task",
   "deps": [
    {
-    "on": "A4.1",
+    "on": "START_CAND",
     "need": "pass"
-   },
-   {
-    "on": "A4.2",
-    "need": "done"
    },
    {
     "on": "F1s",
@@ -2018,12 +3144,20 @@
    {
     "on": "RA_race",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "selV",
    "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "start_selection"
   ]
  },
  "START_SEL": {
@@ -2038,10 +3172,12 @@
   "producers": [
    "A4.startsel"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A4.6": {
-  "what": "map-guided race",
+  "what": "map-guided arms from the selected start",
   "kind": "task",
   "deps": [
    {
@@ -2057,11 +3193,40 @@
     "need": "pass"
    },
    {
-    "on": "F1s",
+    "on": "A4.4pilot",
     "need": "pass"
    },
    {
-    "on": "V_READY",
+    "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "pack",
+   "readT",
+   "teacherQ",
+   "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "guided_candidate",
+   "strict_file"
+  ]
+ },
+ "A4.6einit": {
+  "what": "map-guided E_init arm with its own matched initialization control",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "X4_READY",
+    "need": "pass"
+   },
+   {
+    "on": "A1.5",
     "need": "pass"
    },
    {
@@ -2071,26 +3236,47 @@
    {
     "on": "RA_race",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "pack",
    "readT",
-   "selV",
    "teacherQ",
    "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "guided_candidate",
+   "strict_file"
   ]
  },
- "A4.7": {
-  "what": "toward 99%: further candidates, each confirmed through A4.5",
+ "GUIDED_CAND": {
+  "what": "a map-guided candidate",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "A4.4pilot",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "A4.6",
+   "A4.6einit"
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "A4.6sel": {
+  "what": "map-guided selection on V_select",
   "kind": "task",
   "deps": [
    {
-    "on": "A4.5",
-    "need": "receipt"
-   },
-   {
-    "on": "A1.5",
+    "on": "GUIDED_CAND",
     "need": "pass"
    },
    {
@@ -2104,14 +3290,87 @@
    {
     "on": "RA_race",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "selV",
+   "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "recipe_selection"
+  ]
+ },
+ "A4.7": {
+  "what": "toward 99%: further candidates after A4.5's receipt",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A4.5.done",
+    "need": "receipt"
+   },
+   {
+    "on": "A1.5",
+    "need": "pass"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "pack",
    "readT",
-   "selV",
    "teacherQ",
    "train"
+  ],
+  "role": "dev",
+  "produces": [
+   "strict_file"
+  ]
+ },
+ "A4.7sel": {
+  "what": "selection among further candidates on fresh V",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A4.7",
+    "need": "done"
+   },
+   {
+    "on": "F1s",
+    "need": "pass"
+   },
+   {
+    "on": "V_READY",
+    "need": "pass"
+   },
+   {
+    "on": "RA_race",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "selV",
+   "teacherQ"
+  ],
+  "role": "dev",
+  "produces": [
+   "recipe_selection"
   ]
  },
  "RECIPE_SEL": {
@@ -2125,13 +3384,15 @@
   ],
   "producers": [
    "A4.4",
-   "A4.6",
-   "A4.7"
+   "A4.6sel",
+   "A4.7sel"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
- "A4.5": {
-  "what": "fresh confirmation cohort of a frozen recipe version",
+ "A4.5train": {
+  "what": "fresh confirmation cohort of a frozen recipe version, packed",
   "kind": "task",
   "deps": [
    {
@@ -2143,14 +3404,6 @@
     "need": "pass"
    },
    {
-    "on": "RULER_INTEGRITY_CORE",
-    "need": "pass"
-   },
-   {
-    "on": "EVALUATOR",
-    "need": "pass"
-   },
-   {
     "on": "D6",
     "need": "pass"
    },
@@ -2159,24 +3412,112 @@
     "need": "pass"
    },
    {
-    "on": "RA_eval",
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "pack",
    "readT",
-   "score",
    "teacherQ",
    "trainF"
+  ],
+  "role": "dev",
+  "produces": [
+   "claim_candidate",
+   "strict_file"
   ]
  },
+ "A4.5score": {
+  "what": "sealed scores of that cohort",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A4.5train",
+    "need": "pass"
+   },
+   {
+    "on": "D6",
+    "need": "pass"
+   },
+   {
+    "on": "RULER_INTEGRITY_CORE",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "score"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "binary_archive",
+   "pred_form"
+  ]
+ },
+ "A4.5.done": {
+  "what": "fixed-schema completion receipt of an A4.5 cohort; no verdict, fixed timing",
+  "kind": "receipt",
+  "deps": [
+   {
+    "on": "A4.5score",
+    "need": "disp"
+   }
+  ],
+  "ops": [],
+  "role": "declass",
+  "produces": []
+ },
+ "ANCHOR_F": {
+  "what": "the formula board's canonical covariance-floor anchor score",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "D15",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "T2score"
+  ],
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
+ },
+ "PRED_F": {
+  "what": "the formula lineage's sealed predecessor score (first: the anchor)",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "D15",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "T2score",
+   "A4.5score"
+  ],
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
+ },
  "T4": {
-  "what": "non-inferior to the released file, with its measured comparator",
+  "what": "non-inferior to the released file",
   "kind": "trophy",
   "deps": [
    {
-    "on": "A4.5",
+    "on": "A4.5score",
     "need": "done"
    },
    {
@@ -2184,18 +3525,26 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": [
+   "awarded_claim"
+  ]
  },
  "F-rungs": {
-  "what": "F75 to F95 per version: cohort, the scored canonical floor and predecessor joined",
+  "what": "F75 to F95 per version",
   "kind": "trophy",
   "deps": [
    {
-    "on": "A4.5",
+    "on": "A4.5score",
     "need": "done"
    },
    {
-    "on": "T2score",
+    "on": "ANCHOR_F",
+    "need": "pass"
+   },
+   {
+    "on": "PRED_F",
     "need": "pass"
    },
    {
@@ -2207,18 +3556,26 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "T6_REG": {
-  "what": "dated comparator registry and eligibility rule (static)",
+  "what": "dated comparator registry and eligibility rule",
   "kind": "task",
   "deps": [
    {
     "on": "D3",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "T6_CMP": {
   "what": "registered Qwen comparators scored",
@@ -2239,10 +3596,18 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "comparator_score"
   ]
  },
  "T6": {
@@ -2250,7 +3615,7 @@
   "kind": "trophy",
   "deps": [
    {
-    "on": "A4.5",
+    "on": "A4.5score",
     "need": "done"
    },
    {
@@ -2258,18 +3623,32 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "QUAL": {
-  "what": "a preregistered qualifying Qwen recipe",
+  "what": "a preregistered qualifying Qwen recipe, guardrails against its anchor and the parent",
   "kind": "predicate",
   "deps": [
    {
-    "on": "A4.5",
+    "on": "A4.5score",
     "need": "done"
    },
    {
+    "on": "ANCHOR_F",
+    "need": "pass"
+   },
+   {
+    "on": "RULER_INTEGRITY_CORE",
+    "need": "pass"
+   },
+   {
     "on": "D3",
+    "need": "pass"
+   },
+   {
+    "on": "D5",
     "need": "pass"
    },
    {
@@ -2277,52 +3656,56 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "T8": {
-  "what": "99% by the direct contrast, on any A4.5 confirmation",
+  "what": "99% by the direct contrast, with the guardrail against the parent",
   "kind": "trophy",
   "deps": [
    {
-    "on": "A4.5",
+    "on": "A4.5score",
     "need": "done"
-   }
-  ],
-  "ops": []
- },
- "A5.check350": {
-  "what": "LFM2-350M engineering check: format, finite loss, operators, cache",
-  "kind": "task",
-  "deps": [
+   },
    {
-    "on": "A1.2build",
+    "on": "RULER_INTEGRITY_CORE",
     "need": "pass"
    },
    {
-    "on": "RA_transfer",
+    "on": "D5",
     "need": "pass"
    }
   ],
-  "ops": [
-   "fwd",
-   "train"
+  "ops": [],
+  "role": "adjudicator",
+  "produces": [
+   "awarded_claim"
   ]
  },
  "A5.lfm2.pin": {
-  "what": "lfm2: pin, effective parent, native template, parity",
+  "what": "lfm2: the single effective-parent registry entry, parity",
   "kind": "task",
   "deps": [
    {
     "on": "RA_ref",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd"
+  ],
+  "role": "dev",
+  "produces": [
+   "effective_parent_lfm2"
   ]
  },
  "FAM_LOCK.lfm2": {
-  "what": "lfm2: family scoring protocol lock (static)",
+  "what": "lfm2: family scoring protocol lock",
   "kind": "task",
   "deps": [
    {
@@ -2340,25 +3723,39 @@
    {
     "on": "D4",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "A5.lfm3.pin": {
-  "what": "lfm3: pin, effective parent, native template, parity",
+  "what": "lfm3: the single effective-parent registry entry, parity",
   "kind": "task",
   "deps": [
    {
     "on": "RA_ref",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd"
+  ],
+  "role": "dev",
+  "produces": [
+   "effective_parent_lfm3"
   ]
  },
  "FAM_LOCK.lfm3": {
-  "what": "lfm3: family scoring protocol lock (static)",
+  "what": "lfm3: family scoring protocol lock",
   "kind": "task",
   "deps": [
    {
@@ -2376,12 +3773,18 @@
    {
     "on": "D4",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "F2": {
-  "what": "lock F2: first qualifying Qwen recipe and both target specifications (static)",
+  "what": "lock F2: the first awarded QUAL certificate and both target specifications; releases only the frozen recipe identity (D14)",
   "kind": "task",
   "deps": [
    {
@@ -2407,12 +3810,18 @@
    {
     "on": "FAM_LOCK.lfm3",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "declass",
+  "produces": []
  },
- "A5.lfm2.data": {
-  "what": "lfm2: target data generation and descendant screen",
+ "A5.check350": {
+  "what": "the frozen implementation's LFM2-350M engineering check; no quality read",
   "kind": "task",
   "deps": [
    {
@@ -2420,22 +3829,94 @@
     "need": "pass"
    },
    {
-    "on": "EXCLUSION_LOCK",
+    "on": "ADMIT_ENG",
+    "need": "pass"
+   },
+   {
+    "on": "A1.2build",
+    "need": "pass"
+   },
+   {
+    "on": "RA_transfer",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "trainE"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "A5.lfm2.gen": {
+  "what": "lfm2: target data generation from admitted prompts",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "F2",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_PROMPTS.lfm2",
     "need": "pass"
    },
    {
     "on": "RA_data",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
-   "embed",
    "genF",
    "teacher_lfm2"
+  ],
+  "role": "dev",
+  "produces": [
+   "generated_batch"
+  ]
+ },
+ "A5.lfm2.desc": {
+  "what": "lfm2: descendant screen",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A5.lfm2.gen",
+    "need": "done"
+   },
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   },
+   {
+    "on": "STEWARD_READY",
+    "need": "pass"
+   },
+   {
+    "on": "RA_data",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "embed"
+  ],
+  "role": "steward",
+  "produces": [
+   "admission_t_lfm2"
   ]
  },
  "ADMIT_T.lfm2": {
-  "what": "lfm2: admitted target training text and cache",
+  "what": "lfm2: admitted target text and cache",
   "kind": "input",
   "deps": [
    {
@@ -2444,9 +3925,11 @@
    }
   ],
   "producers": [
-   "A5.lfm2.data"
+   "A5.lfm2.desc"
   ],
-  "ops": []
+  "ops": [],
+  "role": "steward",
+  "produces": []
  },
  "A5.lfm2.parent": {
   "what": "lfm2: parent denominator and repeatability",
@@ -2467,11 +3950,30 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score_lfm2"
-  ]
+  ],
+  "role": "evaluator",
+  "produces": []
+ },
+ "FAM_INTEGRITY.lfm2": {
+  "what": "lfm2: valid parent denominator, repeatability, coverage",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "A5.lfm2.parent",
+    "need": "done"
+   }
+  ],
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
  },
  "A5.lfm2.conv": {
   "what": "lfm2: frozen conversion, packed before scoring",
@@ -2490,7 +3992,15 @@
     "need": "pass"
    },
    {
+    "on": "F1p",
+    "need": "pass"
+   },
+   {
     "on": "RA_transfer",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -2499,6 +4009,11 @@
    "readT_lfm2",
    "teacher_lfm2",
    "trainF"
+  ],
+  "role": "dev",
+  "produces": [
+   "claim_candidate",
+   "strict_file"
   ]
  },
  "A5.lfm2.score": {
@@ -2510,8 +4025,8 @@
     "need": "pass"
    },
    {
-    "on": "A5.lfm2.parent",
-    "need": "done"
+    "on": "FAM_INTEGRITY.lfm2",
+    "need": "pass"
    },
    {
     "on": "FAM_LOCK.lfm2",
@@ -2524,39 +4039,35 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score_lfm2"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "binary_archive_lfm2"
   ]
  },
- "T6_CMP.lfm2": {
-  "what": "lfm2: registered comparators scored",
-  "kind": "task",
+ "A5.lfm2.done": {
+  "what": "lfm2: fixed completion envelope, scientific or registered technical",
+  "kind": "receipt",
   "deps": [
    {
-    "on": "T6_REG",
-    "need": "pass"
-   },
-   {
-    "on": "FAM_LOCK.lfm2",
-    "need": "pass"
-   },
-   {
-    "on": "EVALUATOR",
-    "need": "pass"
-   },
-   {
-    "on": "RA_eval",
-    "need": "pass"
+    "on": "A5.lfm2.score",
+    "need": "disp"
    }
   ],
-  "ops": [
-   "score_lfm2"
-  ]
+  "ops": [],
+  "role": "declass",
+  "produces": []
  },
- "A5.lfm3.data": {
-  "what": "lfm3: target data generation and descendant screen",
+ "A5.lfm2.floor": {
+  "what": "lfm2: the target's strict floor, a mandatory attempted diagnostic",
   "kind": "task",
   "deps": [
    {
@@ -2564,22 +4075,180 @@
     "need": "pass"
    },
    {
-    "on": "EXCLUSION_LOCK",
+    "on": "A5.lfm2.pin",
+    "need": "pass"
+   },
+   {
+    "on": "CALIB_T.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "RA_transfer",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "calT_lfm2",
+   "fwd",
+   "pack",
+   "teacher_lfm2"
+  ],
+  "role": "dev",
+  "produces": [
+   "strict_file"
+  ]
+ },
+ "A5.lfm2.floorscore": {
+  "what": "lfm2: floor scored after the primary attempt",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A5.lfm2.floor",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_INTEGRITY.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_LOCK.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "A5.lfm2.done",
+    "need": "receipt"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "score_lfm2"
+  ],
+  "role": "evaluator",
+  "produces": []
+ },
+ "T6_CMP.lfm2": {
+  "what": "lfm2: registered comparators scored after the primary attempt",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "T6_REG",
+    "need": "pass"
+   },
+   {
+    "on": "F2",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_INTEGRITY.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_LOCK.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "A5.lfm2.done",
+    "need": "receipt"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "score_lfm2"
+  ],
+  "role": "evaluator",
+  "produces": []
+ },
+ "A5.lfm3.gen": {
+  "what": "lfm3: target data generation from admitted prompts",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "F2",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_PROMPTS.lfm3",
     "need": "pass"
    },
    {
     "on": "RA_data",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
-   "embed",
    "genF",
    "teacher_lfm3"
+  ],
+  "role": "dev",
+  "produces": [
+   "generated_batch"
+  ]
+ },
+ "A5.lfm3.desc": {
+  "what": "lfm3: descendant screen",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A5.lfm3.gen",
+    "need": "done"
+   },
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   },
+   {
+    "on": "STEWARD_READY",
+    "need": "pass"
+   },
+   {
+    "on": "RA_data",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "embed"
+  ],
+  "role": "steward",
+  "produces": [
+   "admission_t_lfm3"
   ]
  },
  "ADMIT_T.lfm3": {
-  "what": "lfm3: admitted target training text and cache",
+  "what": "lfm3: admitted target text and cache",
   "kind": "input",
   "deps": [
    {
@@ -2588,9 +4257,11 @@
    }
   ],
   "producers": [
-   "A5.lfm3.data"
+   "A5.lfm3.desc"
   ],
-  "ops": []
+  "ops": [],
+  "role": "steward",
+  "produces": []
  },
  "A5.lfm3.parent": {
   "what": "lfm3: parent denominator and repeatability",
@@ -2611,11 +4282,30 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score_lfm3"
-  ]
+  ],
+  "role": "evaluator",
+  "produces": []
+ },
+ "FAM_INTEGRITY.lfm3": {
+  "what": "lfm3: valid parent denominator, repeatability, coverage",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "A5.lfm3.parent",
+    "need": "done"
+   }
+  ],
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
  },
  "A5.lfm3.conv": {
   "what": "lfm3: frozen conversion, packed before scoring",
@@ -2634,7 +4324,15 @@
     "need": "pass"
    },
    {
+    "on": "F1p",
+    "need": "pass"
+   },
+   {
     "on": "RA_transfer",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -2643,6 +4341,11 @@
    "readT_lfm3",
    "teacher_lfm3",
    "trainF"
+  ],
+  "role": "dev",
+  "produces": [
+   "claim_candidate",
+   "strict_file"
   ]
  },
  "A5.lfm3.score": {
@@ -2654,8 +4357,8 @@
     "need": "pass"
    },
    {
-    "on": "A5.lfm3.parent",
-    "need": "done"
+    "on": "FAM_INTEGRITY.lfm3",
+    "need": "pass"
    },
    {
     "on": "FAM_LOCK.lfm3",
@@ -2666,20 +4369,116 @@
     "need": "pass"
    },
    {
+    "on": "A5.lfm2.done",
+    "need": "receipt"
+   },
+   {
     "on": "RA_eval",
     "need": "pass"
    },
    {
-    "on": "A5.lfm2.score",
-    "need": "receipt"
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "score_lfm3"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "binary_archive_lfm3"
   ]
  },
+ "A5.lfm3.done": {
+  "what": "lfm3: fixed completion envelope, scientific or registered technical",
+  "kind": "receipt",
+  "deps": [
+   {
+    "on": "A5.lfm3.score",
+    "need": "disp"
+   }
+  ],
+  "ops": [],
+  "role": "declass",
+  "produces": []
+ },
+ "A5.lfm3.floor": {
+  "what": "lfm3: the target's strict floor, a mandatory attempted diagnostic",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "F2",
+    "need": "pass"
+   },
+   {
+    "on": "A5.lfm3.pin",
+    "need": "pass"
+   },
+   {
+    "on": "CALIB_T.lfm3",
+    "need": "pass"
+   },
+   {
+    "on": "RA_transfer",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "calT_lfm3",
+   "fwd",
+   "pack",
+   "teacher_lfm3"
+  ],
+  "role": "dev",
+  "produces": [
+   "strict_file"
+  ]
+ },
+ "A5.lfm3.floorscore": {
+  "what": "lfm3: floor scored after the primary attempt",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A5.lfm3.floor",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_INTEGRITY.lfm3",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_LOCK.lfm3",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "A5.lfm3.done",
+    "need": "receipt"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "score_lfm3"
+  ],
+  "role": "evaluator",
+  "produces": []
+ },
  "T6_CMP.lfm3": {
-  "what": "lfm3: registered comparators scored",
+  "what": "lfm3: registered comparators scored after the primary attempt",
   "kind": "task",
   "deps": [
    {
@@ -2687,6 +4486,14 @@
     "need": "pass"
    },
    {
+    "on": "F2",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_INTEGRITY.lfm3",
+    "need": "pass"
+   },
+   {
     "on": "FAM_LOCK.lfm3",
     "need": "pass"
    },
@@ -2695,13 +4502,23 @@
     "need": "pass"
    },
    {
+    "on": "A5.lfm3.done",
+    "need": "receipt"
+   },
+   {
     "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "score_lfm3"
-  ]
+  ],
+  "role": "evaluator",
+  "produces": []
  },
  "T5a": {
   "what": "transfer test on LFM2",
@@ -2710,9 +4527,17 @@
    {
     "on": "A5.lfm2.score",
     "need": "done"
+   },
+   {
+    "on": "FAM_INTEGRITY.lfm2",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": [
+   "awarded_claim"
+  ]
  },
  "T5b": {
   "what": "transfer test on LFM3",
@@ -2721,12 +4546,20 @@
    {
     "on": "A5.lfm3.score",
     "need": "done"
+   },
+   {
+    "on": "FAM_INTEGRITY.lfm3",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": [
+   "awarded_claim"
+  ]
  },
  "T6-LFM2": {
-  "what": "LFM2: positive lower bound against its registered comparator",
+  "what": "LFM2 against its registered comparator",
   "kind": "trophy",
   "deps": [
    {
@@ -2738,10 +4571,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "T6-LFM3": {
-  "what": "LFM3: positive lower bound against its registered comparator",
+  "what": "LFM3 against its registered comparator",
   "kind": "trophy",
   "deps": [
    {
@@ -2753,10 +4588,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "REPL_TARGET": {
-  "what": "a claimed, locked result to reproduce",
+  "what": "an awarded claim certificate; releases its frozen recipe, cohort and margins",
   "kind": "input",
   "deps": [
    {
@@ -2765,14 +4602,17 @@
    }
   ],
   "producers": [
-   "A4.5",
-   "A5.lfm2.score",
-   "A5.lfm3.score"
+   "T4",
+   "T8",
+   "T5a",
+   "T5b"
   ],
-  "ops": []
+  "ops": [],
+  "role": "declass",
+  "produces": []
  },
- "A6": {
-  "what": "exact replay and fresh replication of one claimed result",
+ "A6.train": {
+  "what": "exact replay or fresh replication of one claimed result, packed",
   "kind": "task",
   "deps": [
    {
@@ -2784,58 +4624,37 @@
     "need": "pass"
    },
    {
+    "on": "F1p",
+    "need": "pass"
+   },
+   {
     "on": "RA_repl",
     "need": "pass"
    },
    {
-    "on": "RA_eval",
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "pack",
-   "score_rep",
    "trainF"
+  ],
+  "role": "dev",
+  "produces": [
+   "strict_file"
   ]
  },
- "T7": {
-  "what": "replication of each claimed result, T7a and T7b",
-  "kind": "trophy",
-  "deps": [
-   {
-    "on": "A6",
-    "need": "done"
-   }
-  ],
-  "ops": []
- },
- "CLAIM_CAND": {
-  "what": "a frozen candidate whose broad or exposed-lineage claim needs H",
-  "kind": "input",
-  "deps": [
-   {
-    "on": "D3",
-    "need": "pass"
-   }
-  ],
-  "producers": [
-   "A4.5",
-   "A3.confirm",
-   "A5.lfm2.conv",
-   "A5.lfm3.conv"
-  ],
-  "ops": []
- },
- "H_CONFIRM": {
-  "what": "isolated H confirmation, fixed receipt to development",
+ "A6.score": {
+  "what": "Qwen replication scored",
   "kind": "task",
   "deps": [
    {
-    "on": "H_ALLOC",
+    "on": "A6.train",
     "need": "pass"
    },
    {
-    "on": "CLAIM_CAND",
+    "on": "RULER_INTEGRITY_CORE",
     "need": "pass"
    },
    {
@@ -2845,11 +4664,244 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "score"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "binary_archive"
+  ]
+ },
+ "A6.score.lfm2": {
+  "what": "lfm2: replication scored",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A6.train",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_INTEGRITY.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_LOCK.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "score_lfm2"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "binary_archive_lfm2"
+  ]
+ },
+ "A6.score.lfm3": {
+  "what": "lfm3: replication scored",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "A6.train",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_INTEGRITY.lfm3",
+    "need": "pass"
+   },
+   {
+    "on": "FAM_LOCK.lfm3",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "score_lfm3"
+  ],
+  "role": "evaluator",
+  "produces": [
+   "binary_archive_lfm3"
+  ]
+ },
+ "T7": {
+  "what": "replication of each claimed result, T7a and T7b",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "A6.score",
+    "need": "done"
+   }
+  ],
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
+ },
+ "H_CLAIM": {
+  "what": "immutable claim registration: candidate, reference, family, endpoint, power, alpha",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "D3",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "H_ALLOC": {
+  "what": "H steward allocates an independently authored panel for the registered claim",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "STEWARD_READY",
+    "need": "pass"
+   },
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   },
+   {
+    "on": "H_CLAIM",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "H",
+  "produces": []
+ },
+ "H_ADMIT": {
+  "what": "independent authoring, overlap screen against R, T, V, D and other H, sealed membership",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "H_ALLOC",
+    "need": "pass"
+   },
+   {
+    "on": "EXCLUSION_LOCK",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "H",
+  "produces": []
+ },
+ "CLAIM_CAND": {
+  "what": "a frozen cohort whose claim needs H",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "D3",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "A4.5train",
+   "A3.confirm",
+   "A5.lfm2.conv",
+   "A5.lfm3.conv"
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "H_CONFIRM": {
+  "what": "isolated H confirmation, result to the adjudicator only",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "H_ADMIT",
+    "need": "pass"
+   },
+   {
+    "on": "H_CLAIM",
+    "need": "pass"
+   },
+   {
+    "on": "CLAIM_CAND",
+    "need": "pass"
+   },
+   {
+    "on": "RULER_INTEGRITY_CORE",
+    "need": "pass"
+   },
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   },
+   {
+    "on": "RA_eval",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "scoreH"
-  ]
+  ],
+  "role": "H",
+  "produces": []
+ },
+ "BROAD_CLAIM": {
+  "what": "a registered broad or exposed-lineage claim, adjudicated on H",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "H_CONFIRM",
+    "need": "done"
+   },
+   {
+    "on": "H_CLAIM",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "B4p": {
   "what": "first measurement on the parent",
@@ -2860,7 +4912,15 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -2869,10 +4929,12 @@
    "fwd",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "MAP-FIRST": {
-  "what": "all 56 sites measured, coverage reported as D10 rules",
+  "what": "all 56 sites measured",
   "kind": "trophy",
   "deps": [
    {
@@ -2884,7 +4946,9 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B4d": {
   "what": "first damage view on PrismML's file",
@@ -2895,10 +4959,6 @@
     "need": "done"
    },
    {
-    "on": "A1.2import.prism",
-    "need": "pass"
-   },
-   {
     "on": "A2.3pre",
     "need": "pass"
    },
@@ -2907,7 +4967,15 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -2915,7 +4983,9 @@
    "fwd",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B4d.boole": {
   "what": "first damage view on Boole's file",
@@ -2926,10 +4996,6 @@
     "need": "done"
    },
    {
-    "on": "A1.2import.boole",
-    "need": "pass"
-   },
-   {
     "on": "A2.3pre.boole",
     "need": "pass"
    },
@@ -2938,7 +5004,15 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -2946,10 +5020,12 @@
    "fwd",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "S4.prism": {
-  "what": "S4 valid evidence for PrismML's file",
+  "what": "S4 evidence for PrismML's file",
   "kind": "predicate",
   "deps": [
    {
@@ -2961,10 +5037,12 @@
     "need": "done"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "S4.boole": {
-  "what": "S4 valid evidence for Boole's file",
+  "what": "S4 evidence for Boole's file",
   "kind": "predicate",
   "deps": [
    {
@@ -2976,7 +5054,9 @@
     "need": "done"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B5native": {
   "what": "exact native ledger",
@@ -2991,7 +5071,15 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -2999,7 +5087,9 @@
    "fwd",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "MAP-M2": {
   "what": "exact native ledger",
@@ -3010,7 +5100,9 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B5overlay": {
   "what": "semantic overlay",
@@ -3027,16 +5119,22 @@
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "dict",
    "fwd",
    "readD"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B6": {
-  "what": "labels",
+  "what": "labels proposed, role hypotheses",
   "kind": "task",
   "deps": [
    {
@@ -3046,11 +5144,20 @@
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
+   "label",
    "readD"
+  ],
+  "role": "dev",
+  "produces": [
+   "role_hypothesis"
   ]
  },
  "B7native": {
@@ -3064,15 +5171,21 @@
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "readD"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B7sem": {
-  "what": "semantic wiring on the overlay version",
+  "what": "provisional semantic wiring for hypothesis construction",
   "kind": "task",
   "deps": [
    {
@@ -3086,15 +5199,21 @@
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "readD"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "D12_ROLE": {
-  "what": "D12_ROLE_LOCK (static)",
+  "what": "D12_ROLE_LOCK",
   "kind": "task",
   "deps": [
    {
@@ -3104,12 +5223,18 @@
    {
     "on": "B3",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D12_SITE": {
-  "what": "D12_SITE_LOCK (static)",
+  "what": "D12_SITE_LOCK",
   "kind": "task",
   "deps": [
    {
@@ -3119,12 +5244,18 @@
    {
     "on": "B3",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "D12_PATH": {
-  "what": "D12_PATH_LOCK (static)",
+  "what": "D12_PATH_LOCK",
   "kind": "task",
   "deps": [
    {
@@ -3134,31 +5265,18 @@
    {
     "on": "B3",
     "need": "pass"
-   }
-  ],
-  "ops": []
- },
- "MAP-WIRING": {
-  "what": "native wiring and semantic wiring of validated roles",
-  "kind": "trophy",
-  "deps": [
-   {
-    "on": "B7native",
-    "need": "pass"
    },
    {
-    "on": "B7sem",
-    "need": "pass"
-   },
-   {
-    "on": "D12",
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B8.first": {
-  "what": "first-site discovery campaign",
+  "what": "first-site discovery",
   "kind": "task",
   "deps": [
    {
@@ -3170,7 +5288,19 @@
     "need": "done"
    },
    {
+    "on": "B3",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -3178,10 +5308,14 @@
    "fwd",
    "interv",
    "readD"
+  ],
+  "role": "dev",
+  "produces": [
+   "role_hypothesis"
   ]
  },
  "B8.site": {
-  "what": "one site discovery campaign per site",
+  "what": "site discovery, one per site",
   "kind": "task",
   "deps": [
    {
@@ -3193,7 +5327,19 @@
     "need": "done"
    },
    {
+    "on": "B3",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -3201,26 +5347,49 @@
    "fwd",
    "interv",
    "readD"
+  ],
+  "role": "dev",
+  "produces": [
+   "role_hypothesis",
+   "site_discovery"
   ]
  },
+ "ROLE_HYP": {
+  "what": "an immutable registered role hypothesis",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "D12_ROLE",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "B6",
+   "B8.first",
+   "B8.site"
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
  "B8.roletest": {
-  "what": "a preregistered confirmatory role test, after its lock",
+  "what": "a preregistered confirmatory role test",
   "kind": "task",
   "deps": [
+   {
+    "on": "ROLE_HYP",
+    "need": "pass"
+   },
    {
     "on": "D12_ROLE",
     "need": "pass"
    },
    {
-    "on": "B6",
-    "need": "done"
-   },
-   {
-    "on": "B7sem",
-    "need": "done"
-   },
-   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -3228,6 +5397,10 @@
    "fwd",
    "interv",
    "readD"
+  ],
+  "role": "dev",
+  "produces": [
+   "role_result"
   ]
  },
  "ROLE_RESULT": {
@@ -3242,10 +5415,12 @@
   "producers": [
    "B8.roletest"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B8.role": {
-  "what": "a role passes every applicable check-4 predicate",
+  "what": "a role certificate",
   "kind": "predicate",
   "deps": [
    {
@@ -3257,10 +5432,86 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "ROLE_SET": {
+  "what": "the exact role set a site's frozen contribution inventory requires",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "B8.role",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "ATLAS": {
+  "what": "a partial Qwen parent atlas: inventoried parts, coverage, unresolved roles",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "B8.role",
+    "need": "pass"
+   },
+   {
+    "on": "B5native",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": [
+   "parent_atlas"
+  ]
+ },
+ "VALID_WIRING": {
+  "what": "validated semantic wiring on validated roles, unresolved coverage named",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "B7sem",
+    "need": "done"
+   },
+   {
+    "on": "B8.role",
+    "need": "pass"
+   },
+   {
+    "on": "B7native",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "MAP-WIRING": {
+  "what": "native and validated semantic wiring",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "B7native",
+    "need": "pass"
+   },
+   {
+    "on": "VALID_WIRING",
+    "need": "pass"
+   },
+   {
+    "on": "D12",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B8.confirm": {
-  "what": "a site's closure confirmed on a fresh panel",
+  "what": "a site's closure on a fresh panel",
   "kind": "task",
   "deps": [
    {
@@ -3268,7 +5519,7 @@
     "need": "done"
    },
    {
-    "on": "B8.role",
+    "on": "ROLE_SET",
     "need": "pass"
    },
    {
@@ -3278,13 +5529,19 @@
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "interv",
    "readD"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "MAP-L-sites": {
   "what": "MAP-L{n}-{site}, each its own predicate",
@@ -3295,10 +5552,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B8.all": {
-  "what": "56 distinct, compatible site closure predicates on one version",
+  "what": "56 distinct, compatible site closures on one version",
   "kind": "predicate",
   "deps": [
    {
@@ -3306,10 +5565,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B9": {
-  "what": "joint closure and widening on one map version",
+  "what": "joint closure and widening",
   "kind": "task",
   "deps": [
    {
@@ -3327,24 +5588,26 @@
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "interv",
    "readD"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B10parent": {
-  "what": "every benchmark path of the parent",
+  "what": "per-item benchmark paths of the parent",
   "kind": "task",
   "deps": [
    {
     "on": "RULER_INTEGRITY_CORE",
-    "need": "pass"
-   },
-   {
-    "on": "AUDIT_AUTH",
     "need": "pass"
    },
    {
@@ -3356,7 +5619,19 @@
     "need": "pass"
    },
    {
+    "on": "AUDIT_AUTH",
+    "need": "pass"
+   },
+   {
+    "on": "AUDITOR_READY",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -3364,6 +5639,10 @@
    "auditQ",
    "fwd",
    "interv"
+  ],
+  "role": "auditor",
+  "produces": [
+   "parent_item_paths"
   ]
  },
  "MAP-M4": {
@@ -3375,10 +5654,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "X5": {
-  "what": "one evaluated Qwen artifact's archived generations, integrity receipt and audit permission",
+  "what": "one evaluated Qwen 1-bit artifact's archive and audit permission",
   "kind": "input",
   "deps": [
    {
@@ -3390,17 +5671,17 @@
    "T2score",
    "A3.score",
    "A3.anchor.boole",
-   "A4.5",
+   "A4.5score",
    "A1.3rel.prism",
    "A1.3rel.boole",
-   "A1.3tern",
-   "T6_CMP",
-   "A6"
+   "A6.score"
   ],
-  "ops": []
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
  },
  "PARENT_ATLAS": {
-  "what": "a validated parent atlas for the file's own family",
+  "what": "a partial parent atlas of the file's own family",
   "kind": "input",
   "deps": [
    {
@@ -3409,14 +5690,16 @@
    }
   ],
   "producers": [
-   "B8.role",
-   "B13.lfm2.role",
-   "B13.lfm3.role"
+   "ATLAS",
+   "B13.lfm2.atlas",
+   "B13.lfm3.atlas"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "PARENT_PATHS": {
-  "what": "the same family's parent paths for the compared items",
+  "what": "the same family's per-item parent traces",
   "kind": "input",
   "deps": [
    {
@@ -3429,133 +5712,12 @@
    "B13.lfm2.paths",
    "B13.lfm3.paths"
   ],
-  "ops": []
- },
- "B10model": {
-  "what": "benchmark paths of one evaluated 1-bit file, side by side with its parent's",
-  "kind": "task",
-  "deps": [
-   {
-    "on": "X5",
-    "need": "pass"
-   },
-   {
-    "on": "PARENT_ATLAS",
-    "need": "pass"
-   },
-   {
-    "on": "PARENT_PATHS",
-    "need": "pass"
-   },
-   {
-    "on": "AUDIT_AUTH",
-    "need": "pass"
-   },
-   {
-    "on": "RA_map",
-    "need": "pass"
-   }
-  ],
-  "ops": [
-   "auditQ",
-   "fwd",
-   "interv"
-  ]
- },
- "X5.lfm2": {
-  "what": "lfm2: one evaluated artifact's archived generations, integrity receipt and family audit permission",
-  "kind": "input",
-  "deps": [
-   {
-    "on": "EVALUATOR",
-    "need": "pass"
-   }
-  ],
-  "producers": [
-   "A5.lfm2.score",
-   "T6_CMP.lfm2"
-  ],
-  "ops": []
- },
- "B10model.lfm2": {
-  "what": "lfm2: benchmark paths of one evaluated 1-bit file, side by side with the family parent's",
-  "kind": "task",
-  "deps": [
-   {
-    "on": "X5.lfm2",
-    "need": "pass"
-   },
-   {
-    "on": "PARENT_ATLAS",
-    "need": "pass"
-   },
-   {
-    "on": "PARENT_PATHS",
-    "need": "pass"
-   },
-   {
-    "on": "AUDIT_AUTH_LFM",
-    "need": "pass"
-   },
-   {
-    "on": "RA_map",
-    "need": "pass"
-   }
-  ],
-  "ops": [
-   "audit_f",
-   "fwd",
-   "interv"
-  ]
- },
- "X5.lfm3": {
-  "what": "lfm3: one evaluated artifact's archived generations, integrity receipt and family audit permission",
-  "kind": "input",
-  "deps": [
-   {
-    "on": "EVALUATOR",
-    "need": "pass"
-   }
-  ],
-  "producers": [
-   "A5.lfm3.score",
-   "T6_CMP.lfm3"
-  ],
-  "ops": []
- },
- "B10model.lfm3": {
-  "what": "lfm3: benchmark paths of one evaluated 1-bit file, side by side with the family parent's",
-  "kind": "task",
-  "deps": [
-   {
-    "on": "X5.lfm3",
-    "need": "pass"
-   },
-   {
-    "on": "PARENT_ATLAS",
-    "need": "pass"
-   },
-   {
-    "on": "PARENT_PATHS",
-    "need": "pass"
-   },
-   {
-    "on": "AUDIT_AUTH_LFM",
-    "need": "pass"
-   },
-   {
-    "on": "RA_map",
-    "need": "pass"
-   }
-  ],
-  "ops": [
-   "audit_f",
-   "fwd",
-   "interv"
-  ]
+  "ops": [],
+  "role": "auditor",
+  "produces": []
  },
  "X2_FILE": {
-  "what": "an exact packed 1-bit file with lineage, family and scope",
+  "what": "an exact packed strict file with lineage, family and scope",
   "kind": "input",
   "deps": [
    {
@@ -3570,24 +5732,32 @@
    "A3.3early",
    "A3.3late",
    "A3.4",
+   "A3.4b",
    "A3.confirm",
    "A4.1",
    "A4.1Lr",
    "A4.2",
-   "A4.4arm",
+   "A4.4arm0",
+   "A4.4armN",
    "A4.4pilot",
-   "A4.5",
+   "A4.5train",
    "A4.6",
+   "A4.6einit",
    "A4.7",
+   "A4.startgen",
    "A5.lfm2.conv",
+   "A5.lfm2.floor",
    "A5.lfm3.conv",
-   "A6",
+   "A5.lfm3.floor",
+   "A6.train",
    "RTN"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B11": {
-  "what": "full damage gauge, one instance per X2 file",
+  "what": "full damage gauge, one per X2 file",
   "kind": "task",
   "deps": [
    {
@@ -3603,60 +5773,96 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
+   "dict",
    "fwd",
+   "interv",
    "readD"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B11.prism": {
-  "what": "full damage gauge on the frozen released prism file",
+  "what": "full damage gauge on the released prism file",
   "kind": "task",
   "deps": [
    {
-    "on": "B8.role",
+    "on": "ATLAS",
     "need": "pass"
    },
    {
-    "on": "A1.2import.prism",
+    "on": "A2.1cfg.prism",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_D",
     "need": "pass"
    },
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
+   "dict",
    "fwd",
+   "interv",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B11.boole": {
-  "what": "full damage gauge on the frozen released boole file",
+  "what": "full damage gauge on the released boole file",
   "kind": "task",
   "deps": [
    {
-    "on": "B8.role",
+    "on": "ATLAS",
     "need": "pass"
    },
    {
-    "on": "A1.2import.boole",
+    "on": "A2.1cfg.boole",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_D",
     "need": "pass"
    },
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
+   "dict",
    "fwd",
+   "interv",
    "readD",
    "teacherQ"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "MAP-GAUGE": {
   "what": "three-view audit of both released files",
@@ -3671,10 +5877,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "MAP-1BIT": {
-  "what": "MAP-1BIT-{file}, one predicate per content hash",
+  "what": "MAP-1BIT-{file}, per content hash",
   "kind": "trophy",
   "deps": [
    {
@@ -3686,55 +5894,757 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.qwen.struct": {
+  "what": "qwen child: byte inventory, rebuild, native ledger and its own floor on its exact bytes",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "X2_FILE",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "readD"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.qwen.locks": {
+  "what": "qwen child: role, site and path locks from its own pilot",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "D12",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.struct",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.qwen.disc": {
+  "what": "qwen child: dictionaries, labels and discovery",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.qwen.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "dict",
+   "fwd",
+   "readD"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.qwen.roletest": {
+  "what": "qwen child: preregistered role test",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.qwen.disc",
+    "need": "done"
+   },
+   {
+    "on": "CHILD.qwen.locks",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "interv",
+   "readD"
+  ],
+  "role": "dev",
+  "produces": [
+   "child_role_result_qwen"
+  ]
+ },
+ "CHILD_ROLE_RESULT.qwen": {
+  "what": "qwen child: a valid role-test result",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "CHILD.qwen.locks",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "CHILD.qwen.roletest"
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.qwen.role": {
+  "what": "qwen child: role certificate",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "CHILD_ROLE_RESULT.qwen",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.locks",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.qwen.wiring": {
+  "what": "qwen child: validated semantic wiring",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "CHILD.qwen.disc",
+    "need": "done"
+   },
+   {
+    "on": "CHILD.qwen.role",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.qwen.sites": {
+  "what": "qwen child: site closures",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.qwen.role",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.locks",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "interv",
+   "readD"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.qwen.joint": {
+  "what": "qwen child: joint closure and widening",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.qwen.sites",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "interv",
+   "readD"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm2.struct": {
+  "what": "lfm2 child: byte inventory, rebuild, native ledger and its own floor on its exact bytes",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "X2_FILE",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_D.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "readD_lfm2"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm2.locks": {
+  "what": "lfm2 child: role, site and path locks from its own pilot",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "D12",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.struct",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm2.disc": {
+  "what": "lfm2 child: dictionaries, labels and discovery",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.lfm2.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "dict",
+   "fwd",
+   "readD_lfm2"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm2.roletest": {
+  "what": "lfm2 child: preregistered role test",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.lfm2.disc",
+    "need": "done"
+   },
+   {
+    "on": "CHILD.lfm2.locks",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "interv",
+   "readD_lfm2"
+  ],
+  "role": "dev",
+  "produces": [
+   "child_role_result_lfm2"
+  ]
+ },
+ "CHILD_ROLE_RESULT.lfm2": {
+  "what": "lfm2 child: a valid role-test result",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "CHILD.lfm2.locks",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "CHILD.lfm2.roletest"
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm2.role": {
+  "what": "lfm2 child: role certificate",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "CHILD_ROLE_RESULT.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.locks",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm2.wiring": {
+  "what": "lfm2 child: validated semantic wiring",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "CHILD.lfm2.disc",
+    "need": "done"
+   },
+   {
+    "on": "CHILD.lfm2.role",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm2.sites": {
+  "what": "lfm2 child: site closures",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.lfm2.role",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.locks",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "interv",
+   "readD_lfm2"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm2.joint": {
+  "what": "lfm2 child: joint closure and widening",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.lfm2.sites",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "interv",
+   "readD_lfm2"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm3.struct": {
+  "what": "lfm3 child: byte inventory, rebuild, native ledger and its own floor on its exact bytes",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "X2_FILE",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_D.lfm3",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "readD_lfm3"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm3.locks": {
+  "what": "lfm3 child: role, site and path locks from its own pilot",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "D12",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.struct",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm3.disc": {
+  "what": "lfm3 child: dictionaries, labels and discovery",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.lfm3.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "dict",
+   "fwd",
+   "readD_lfm3"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm3.roletest": {
+  "what": "lfm3 child: preregistered role test",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.lfm3.disc",
+    "need": "done"
+   },
+   {
+    "on": "CHILD.lfm3.locks",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "interv",
+   "readD_lfm3"
+  ],
+  "role": "dev",
+  "produces": [
+   "child_role_result_lfm3"
+  ]
+ },
+ "CHILD_ROLE_RESULT.lfm3": {
+  "what": "lfm3 child: a valid role-test result",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "CHILD.lfm3.locks",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "CHILD.lfm3.roletest"
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm3.role": {
+  "what": "lfm3 child: role certificate",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "CHILD_ROLE_RESULT.lfm3",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.locks",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm3.wiring": {
+  "what": "lfm3 child: validated semantic wiring",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "CHILD.lfm3.disc",
+    "need": "done"
+   },
+   {
+    "on": "CHILD.lfm3.role",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm3.sites": {
+  "what": "lfm3 child: site closures",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.lfm3.role",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.locks",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "interv",
+   "readD_lfm3"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "CHILD.lfm3.joint": {
+  "what": "lfm3 child: joint closure and widening",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "CHILD.lfm3.sites",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.struct",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "fwd",
+   "interv",
+   "readD_lfm3"
+  ],
+  "role": "dev",
+  "produces": []
+ },
+ "B10model": {
+  "what": "Qwen-family 1-bit file's per-item paths beside the parent's",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "X5",
+    "need": "pass"
+   },
+   {
+    "on": "PARENT_ATLAS",
+    "need": "pass"
+   },
+   {
+    "on": "PARENT_PATHS",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.role",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.locks",
+    "need": "pass"
+   },
+   {
+    "on": "AUDIT_AUTH",
+    "need": "pass"
+   },
+   {
+    "on": "AUDITOR_READY",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "auditQ",
+   "fwd",
+   "interv"
+  ],
+  "role": "auditor",
+  "produces": []
  },
  "MAP-CHILD": {
-  "what": "one Qwen-family file's own six-level map, a later predicate",
+  "what": "one Qwen-family file's own six-level map",
   "kind": "trophy",
   "deps": [
    {
-    "on": "B11",
+    "on": "CHILD.qwen.struct",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.wiring",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.sites",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.qwen.joint",
     "need": "pass"
    },
    {
     "on": "B10model",
     "need": "pass"
-   }
-  ],
-  "ops": []
- },
- "MAP-CHILD.lfm2": {
-  "what": "lfm2: one file's own six-level map, a later predicate",
-  "kind": "trophy",
-  "deps": [
+   },
    {
     "on": "B11",
     "need": "pass"
-   },
-   {
-    "on": "B10model.lfm2",
-    "need": "pass"
    }
   ],
-  "ops": []
- },
- "MAP-CHILD.lfm3": {
-  "what": "lfm3: one file's own six-level map, a later predicate",
-  "kind": "trophy",
-  "deps": [
-   {
-    "on": "B11",
-    "need": "pass"
-   },
-   {
-    "on": "B10model.lfm3",
-    "need": "pass"
-   }
-  ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "B12": {
-  "what": "map weights for the race (X4), one certificate per role",
+  "what": "map weights for the race (X4), one per role",
   "kind": "task",
   "deps": [
    {
@@ -3742,14 +6652,24 @@
     "need": "pass"
    },
    {
+    "on": "ADMIT_D",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "readD"
-  ]
+  ],
+  "role": "dev",
+  "produces": []
  },
  "X4_READY": {
   "what": "a delivered X4 certificate",
@@ -3760,10 +6680,12 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13freeze": {
-  "what": "map method and adapter frozen, first version (static)",
+  "what": "map method and adapter frozen, a version, never a Qwen vocabulary",
   "kind": "task",
   "deps": [
    {
@@ -3773,12 +6695,18 @@
    {
     "on": "B4p",
     "need": "done"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm2.struct": {
-  "what": "lfm2: independent pin, rebuild, native ledger and floor",
+  "what": "lfm2: parity on the shared pin, native ledger, family floor",
   "kind": "task",
   "deps": [
    {
@@ -3786,17 +6714,31 @@
     "need": "pass"
    },
    {
+    "on": "A5.lfm2.pin",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_D.lfm2",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "fwd",
-   "readD"
-  ]
+   "readD_lfm2"
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm2.rolelock": {
-  "what": "lfm2: rolelock from the family's own pilot (static)",
+  "what": "lfm2: rolelock from the family's own pilot",
   "kind": "task",
   "deps": [
    {
@@ -3806,12 +6748,18 @@
    {
     "on": "B13.lfm2.struct",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm2.sitelock": {
-  "what": "lfm2: sitelock from the family's own pilot (static)",
+  "what": "lfm2: sitelock from the family's own pilot",
   "kind": "task",
   "deps": [
    {
@@ -3821,12 +6769,18 @@
    {
     "on": "B13.lfm2.struct",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm2.pathlock": {
-  "what": "lfm2: pathlock from the family's own pilot (static)",
+  "what": "lfm2: pathlock from the family's own pilot",
   "kind": "task",
   "deps": [
    {
@@ -3836,9 +6790,15 @@
    {
     "on": "B13.lfm2.struct",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm2.disc": {
   "what": "lfm2: dictionaries, labels and discovery",
@@ -3851,13 +6811,19 @@
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "dict",
    "fwd",
-   "readD"
-  ]
+   "readD_lfm2"
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm2.roletest": {
   "what": "lfm2: preregistered role test",
@@ -3872,14 +6838,26 @@
     "need": "pass"
    },
    {
+    "on": "B13.lfm2.struct",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "interv",
-   "readD"
+   "readD_lfm2"
+  ],
+  "role": "dev",
+  "produces": [
+   "role_result_lfm2"
   ]
  },
  "ROLE_RESULT.lfm2": {
@@ -3894,7 +6872,9 @@
   "producers": [
    "B13.lfm2.roletest"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm2.role": {
   "what": "lfm2: family role certificate",
@@ -3909,7 +6889,28 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "B13.lfm2.atlas": {
+  "what": "lfm2: partial family atlas",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "B13.lfm2.role",
+    "need": "pass"
+   },
+   {
+    "on": "B13.lfm2.struct",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": [
+   "parent_atlas"
+  ]
  },
  "B13.lfm2.close": {
   "what": "lfm2: causal closure and widening",
@@ -3928,18 +6929,28 @@
     "need": "pass"
    },
    {
+    "on": "B13.lfm2.struct",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "interv",
-   "readD"
-  ]
+   "readD_lfm2"
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm2.lock": {
-  "what": "lfm2: LFM_AUDIT_LOCK (static)",
+  "what": "lfm2: LFM_AUDIT_LOCK",
   "kind": "task",
   "deps": [
    {
@@ -3957,9 +6968,15 @@
    {
     "on": "D4",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm2.gen": {
   "what": "lfm2: sealed parent generations, family integrity verified",
@@ -3980,14 +6997,20 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "audit_gen_f"
-  ]
+  ],
+  "role": "evaluator",
+  "produces": []
  },
  "B13.lfm2.paths": {
-  "what": "lfm2: benchmark paths of the parent",
+  "what": "lfm2: per-item parent paths",
   "kind": "task",
   "deps": [
    {
@@ -4003,11 +7026,23 @@
     "need": "pass"
    },
    {
+    "on": "B13.lfm2.struct",
+    "need": "pass"
+   },
+   {
     "on": "AUDIT_AUTH_LFM",
     "need": "pass"
    },
    {
+    "on": "AUDITOR_READY",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -4015,6 +7050,10 @@
    "audit_f",
    "fwd",
    "interv"
+  ],
+  "role": "auditor",
+  "produces": [
+   "parent_item_paths"
   ]
  },
  "MAP-LFM2": {
@@ -4030,10 +7069,111 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
+ },
+ "X5.lfm2": {
+  "what": "lfm2: one evaluated 1-bit artifact's archive and family audit permission",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "A5.lfm2.score",
+   "A6.score.lfm2"
+  ],
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
+ },
+ "B10model.lfm2": {
+  "what": "lfm2: 1-bit file's per-item paths beside the family parent's",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "X5.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "PARENT_ATLAS",
+    "need": "pass"
+   },
+   {
+    "on": "PARENT_PATHS",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.role",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.locks",
+    "need": "pass"
+   },
+   {
+    "on": "AUDIT_AUTH_LFM",
+    "need": "pass"
+   },
+   {
+    "on": "AUDITOR_READY",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "audit_f",
+   "fwd",
+   "interv"
+  ],
+  "role": "auditor",
+  "produces": []
+ },
+ "MAP-CHILD.lfm2": {
+  "what": "lfm2: one file's own six-level map",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "CHILD.lfm2.struct",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.wiring",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.sites",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm2.joint",
+    "need": "pass"
+   },
+   {
+    "on": "B10model.lfm2",
+    "need": "pass"
+   },
+   {
+    "on": "B11",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "B13.lfm3.struct": {
-  "what": "lfm3: independent pin, rebuild, native ledger and floor",
+  "what": "lfm3: parity on the shared pin, native ledger, family floor",
   "kind": "task",
   "deps": [
    {
@@ -4041,17 +7181,31 @@
     "need": "pass"
    },
    {
+    "on": "A5.lfm3.pin",
+    "need": "pass"
+   },
+   {
+    "on": "ADMIT_D.lfm3",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "fwd",
-   "readD"
-  ]
+   "readD_lfm3"
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm3.rolelock": {
-  "what": "lfm3: rolelock from the family's own pilot (static)",
+  "what": "lfm3: rolelock from the family's own pilot",
   "kind": "task",
   "deps": [
    {
@@ -4061,12 +7215,18 @@
    {
     "on": "B13.lfm3.struct",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm3.sitelock": {
-  "what": "lfm3: sitelock from the family's own pilot (static)",
+  "what": "lfm3: sitelock from the family's own pilot",
   "kind": "task",
   "deps": [
    {
@@ -4076,12 +7236,18 @@
    {
     "on": "B13.lfm3.struct",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm3.pathlock": {
-  "what": "lfm3: pathlock from the family's own pilot (static)",
+  "what": "lfm3: pathlock from the family's own pilot",
   "kind": "task",
   "deps": [
    {
@@ -4091,9 +7257,15 @@
    {
     "on": "B13.lfm3.struct",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm3.disc": {
   "what": "lfm3: dictionaries, labels and discovery",
@@ -4106,13 +7278,19 @@
    {
     "on": "RA_map",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "dict",
    "fwd",
-   "readD"
-  ]
+   "readD_lfm3"
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm3.roletest": {
   "what": "lfm3: preregistered role test",
@@ -4127,14 +7305,26 @@
     "need": "pass"
    },
    {
+    "on": "B13.lfm3.struct",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "interv",
-   "readD"
+   "readD_lfm3"
+  ],
+  "role": "dev",
+  "produces": [
+   "role_result_lfm3"
   ]
  },
  "ROLE_RESULT.lfm3": {
@@ -4149,7 +7339,9 @@
   "producers": [
    "B13.lfm3.roletest"
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm3.role": {
   "what": "lfm3: family role certificate",
@@ -4164,7 +7356,28 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
+ },
+ "B13.lfm3.atlas": {
+  "what": "lfm3: partial family atlas",
+  "kind": "predicate",
+  "deps": [
+   {
+    "on": "B13.lfm3.role",
+    "need": "pass"
+   },
+   {
+    "on": "B13.lfm3.struct",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "dev",
+  "produces": [
+   "parent_atlas"
+  ]
  },
  "B13.lfm3.close": {
   "what": "lfm3: causal closure and widening",
@@ -4183,18 +7396,28 @@
     "need": "pass"
    },
    {
+    "on": "B13.lfm3.struct",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
   "ops": [
    "fwd",
    "interv",
-   "readD"
-  ]
+   "readD_lfm3"
+  ],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm3.lock": {
-  "what": "lfm3: LFM_AUDIT_LOCK (static)",
+  "what": "lfm3: LFM_AUDIT_LOCK",
   "kind": "task",
   "deps": [
    {
@@ -4212,9 +7435,15 @@
    {
     "on": "D4",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "dev",
+  "produces": []
  },
  "B13.lfm3.gen": {
   "what": "lfm3: sealed parent generations, family integrity verified",
@@ -4235,14 +7464,20 @@
    {
     "on": "RA_eval",
     "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
    }
   ],
   "ops": [
    "audit_gen_f"
-  ]
+  ],
+  "role": "evaluator",
+  "produces": []
  },
  "B13.lfm3.paths": {
-  "what": "lfm3: benchmark paths of the parent",
+  "what": "lfm3: per-item parent paths",
   "kind": "task",
   "deps": [
    {
@@ -4258,11 +7493,23 @@
     "need": "pass"
    },
    {
+    "on": "B13.lfm3.struct",
+    "need": "pass"
+   },
+   {
     "on": "AUDIT_AUTH_LFM",
     "need": "pass"
    },
    {
+    "on": "AUDITOR_READY",
+    "need": "pass"
+   },
+   {
     "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
     "need": "pass"
    }
   ],
@@ -4270,6 +7517,10 @@
    "audit_f",
    "fwd",
    "interv"
+  ],
+  "role": "auditor",
+  "produces": [
+   "parent_item_paths"
   ]
  },
  "MAP-LFM3": {
@@ -4285,7 +7536,108 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
+ },
+ "X5.lfm3": {
+  "what": "lfm3: one evaluated 1-bit artifact's archive and family audit permission",
+  "kind": "input",
+  "deps": [
+   {
+    "on": "EVALUATOR",
+    "need": "pass"
+   }
+  ],
+  "producers": [
+   "A5.lfm3.score",
+   "A6.score.lfm3"
+  ],
+  "ops": [],
+  "role": "evaluator",
+  "produces": []
+ },
+ "B10model.lfm3": {
+  "what": "lfm3: 1-bit file's per-item paths beside the family parent's",
+  "kind": "task",
+  "deps": [
+   {
+    "on": "X5.lfm3",
+    "need": "pass"
+   },
+   {
+    "on": "PARENT_ATLAS",
+    "need": "pass"
+   },
+   {
+    "on": "PARENT_PATHS",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.role",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.locks",
+    "need": "pass"
+   },
+   {
+    "on": "AUDIT_AUTH_LFM",
+    "need": "pass"
+   },
+   {
+    "on": "AUDITOR_READY",
+    "need": "pass"
+   },
+   {
+    "on": "RA_map",
+    "need": "pass"
+   },
+   {
+    "on": "PLAN_CLOSED",
+    "need": "pass"
+   }
+  ],
+  "ops": [
+   "audit_f",
+   "fwd",
+   "interv"
+  ],
+  "role": "auditor",
+  "produces": []
+ },
+ "MAP-CHILD.lfm3": {
+  "what": "lfm3: one file's own six-level map",
+  "kind": "trophy",
+  "deps": [
+   {
+    "on": "CHILD.lfm3.struct",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.wiring",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.sites",
+    "need": "pass"
+   },
+   {
+    "on": "CHILD.lfm3.joint",
+    "need": "pass"
+   },
+   {
+    "on": "B10model.lfm3",
+    "need": "pass"
+   },
+   {
+    "on": "B11",
+    "need": "pass"
+   }
+  ],
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  },
  "MAP-CLOSED": {
   "what": "the finish: all six levels on one map version",
@@ -4320,6 +7672,8 @@
     "need": "pass"
    }
   ],
-  "ops": []
+  "ops": [],
+  "role": "adjudicator",
+  "produces": []
  }
 }

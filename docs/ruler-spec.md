@@ -65,10 +65,10 @@ The ruler is accepted before any candidate is scored.
 |---|---|---|
 | Repeatability | Two runs of the same model give identical outputs on every greedy benchmark. PrismML saw 2 to 5 points of drift on IFEval between identical reruns until it forced deterministic execution | The source of the drift is found and removed before anything else |
 | Stored form | The released 1-bit model scored from its unpacked weights and from its packed file gives the same answers on a fixed sample | The loading path is wrong. No score from it is used |
-| Teacher | Our teacher average is within 3 points of 58.24, and no benchmark is more than twice its standard error from table 9 beyond what the unextracted column explains | The harness differs from PrismML's on that benchmark. The difference is found and written down |
-| Reference retention | The released 1-bit model's retention on our ruler is within 3.5 points of 70.2% | Same |
+| Teacher | Reported against 58.24 and table 9 as D9's descriptive historical comparison, never a band that accepts or rejects the ruler | A difference is investigated and written down; ruler integrity is decided by the core checks of A1.3 |
+| Reference retention | The released 1-bit model's retention on our ruler, reported beside 70.2% under D9 | Same |
 
-The two tolerances are about three standard errors of section 6, with room on the teacher for the rule-only extraction of section 4.
+The earlier 3 and 3.5 point tolerances were about three standard errors of section 6; under D9 they are reporting references, not acceptance bands.
 
 The outcome of acceptance is the row the ladder is missing: our own baseline on our own suite.
 
@@ -98,14 +98,14 @@ Sampling error from the number of items alone, at the released 1-bit model's pub
 
 - A five-point step is 2.9 standard errors of the difference before pairing. Both models answer the same questions, so the paired comparison is tighter than this.
 - The whole suite resolves a step. A single small benchmark does not: a 5-point move on HumanEval+ alone is inside its noise.
-- A three-benchmark screen (MATH-500, BFCL v3, GSM8K) has a standard error of 4.3 summed points on a difference. Candidate 1 aims at 29 summed points, most of them on these three. The screen is for choosing between settings. A step is only ever counted on the full suite.
+- A three-benchmark screen (MATH-500, BFCL v3, GSM8K) has a standard error of 4.3 summed points on a difference. Candidate 1 aims at 29 summed points, most of them on these three. These are historical precision estimates, kept as provenance. The ten-benchmark ruler, this subset included, is never a recipe or hyperparameter screen: training and stage selection use the registered T_inner and V panels in their exact roles (`plans/shared-rules.md`, section 3). A step is only ever counted on the full suite, by D3 and D6.
 
 ## 7. Records kept for every scored model
 
 - Every prompt's raw output, the extracted answer, right or wrong, and whether the output hit its limit.
 - Against the teacher and against the previous step: the list of items gained and the list of items lost, per benchmark.
-- The failure split below.
-- A hash of the prompt's token sequence, so that two models are known to have been asked the same thing.
+- The failure split below, kept in restricted storage, never in the public or development repository.
+- The semantic item hash, the rendered native prompt hash and the token IDs, stored separately: equal token sequences cannot show that two models with different tokenizers were asked the same question, so the semantic item hash establishes that.
 
 | Benchmark | Each failed item is sorted into one of |
 |---|---|
@@ -115,21 +115,17 @@ Sampling error from the number of items alone, at the released 1-bit model's pub
 | MMLU-Redux, GPQA Diamond, MuSR | Wrong choice; no choice extractable. Reported per subject for MMLU-Redux |
 | IFEval, IFBench | Which constraint types failed |
 
-What the split decides:
-
-- "Appears and is not the final answer" on mathematics is damage to committing, not to computing. "Never appears" is damage to computing.
-- A one-sided tool-call loss (calls missing, refusals intact) reopens the tool-call bias candidate. A two-sided loss keeps it closed.
-- The task answers used to train candidate 1 are weighted toward the largest failure classes.
+What the split is for: it is descriptive, restricted evidence. Calculation, answer-selection and parsing errors can be told apart by observation, but a causal attribution (to committing rather than computing, for example) needs an independently admitted and preregistered intervention. No R category reweights training, selects candidates, reopens an arm or creates D, T or V prompts.
 
 ## 8. When a step counts
 
 - Same teacher, same suite, same settings, same scoring, candidate in its final stored form.
-- Retention on the full suite rises by five points or more over the previous step.
+- The current typed tests and their evidence joins award the rung: D3 and D6 (a threshold with both guardrails against the lineage anchor and the predecessor, `plans/conversion-track.md`, section 2B), not necessarily five points over the last observed score. No other acceptance margin is imported from this draft.
 - The gained and lost lists and the failure split are published with the score.
 - Any change at inference (a decoding penalty, a bias, a transform) is declared with the score and is not counted as a conversion result.
 - A decoding change is scored on the teacher and the student alike, and retention is the ratio under the same decoding.
 - The suite's allowances (answer budget, retries a harness permits) are written down before the first run. A tolerant allowance can hide damage: in one agent benchmark a gap of 1.3 points at ten allowed failures was 16.7 at two.
-- A category guardrail applies. Its threshold is the project owner's decision (section 11).
+- The category guardrail and its test are fixed by D3 and D5 (`plans/shared-rules.md`, section 9).
 
 ## 9. Data hygiene for any training proof
 
@@ -154,18 +150,18 @@ By the project owner's ruling of 26 November 2026 the open decisions were handed
 
 | Decision | Ruling |
 |---|---|
-| A step that raises the average while a benchmark falls | Three classes of result: an observed gain; a confirmed step; a result that trades one benchmark for another, which is kept on record and does not advance the ladder. Margins per benchmark are fixed before any score. Losses are also checked against the frozen reference so they cannot pile up. The exact form of the per-benchmark test is open between the reviewers |
+| A step that raises the average while a benchmark falls | Three classes of result: an observed gain; a confirmed step; a result that trades one benchmark for another, which is kept on record and does not advance the ladder. Margins per benchmark are fixed before any score. Losses are also checked against the frozen reference so they cannot pile up. The per-benchmark test is now fixed by D3 and D6 (`plans/shared-rules.md`) |
 | Starting points | Any: a released file, the parent, a disclosed initializer. Recovery from a released file and conversion from the parent are separate claims, and every result carries its lineage |
 | Rotation | A transform newly required at inference is a separate track. A change folded away exactly offline stays in the original track |
 | A second set of scales for the tied matrix | Outside the format |
 | Models outside the format | Allowed as comparators and as initializers. Never an in-format result until projected into the format and audited |
 | What progress is measured against | Four references kept apart: PrismML's published figure; its released file measured on this ruler; the best released model verified in the format; the project's own conversion from the parent |
-| Tool calling | Full BFCL v3 with its multi-turn part is the primary score. The 13-subset single-turn score of the outside harness is reported beside it as a bridge, and PrismML's own protocol too if it is recovered |
-| Normalization gains | Every learned weight under the binary rule is the strict target. Matrices in the format with gains in 16 bits is a separately named track, reported at its true rate of 1.126 bits per weight |
+| Tool calling | Full BFCL v3 with its multi-turn part is the primary score, under a frozen rule for control items, state reset, multi-turn execution and task aggregation. The 13-subset single-turn score of the outside harness is reported separately as a bridge and never averaged into the primary score; PrismML's own protocol is reported too if it is recovered |
+| Normalization gains | Every learned weight under the binary rule is the strict target. Matrices in the format with gains in 16 bits is a separately named track, reported at its true rate, which was about 1.126 bits per weight in the historical approximation and is recomputed for the actual layout |
 
 ## 12. Gaps
 
-- PrismML's exact dataset revisions and its two harness patches are named in the whitepaper and not published with it. Acceptance (section 5) is the test of whether this matters.
+- PrismML's exact dataset revisions and its two harness patches are named in the whitepaper and not published with it. How far this matters is reported as D9's descriptive historical comparison; it never accepts or invalidates a new score.
 - IFBench's item count must be read from the dataset. Two BFCL subsets have 16 and 18 items and each carries one thirteenth of the BFCL score.
 - The suite is scored with thinking off. A thinking-mode suite would measure different damage and is not part of this ruler.
-- The standard errors of section 6 are from item counts alone. They do not include run-to-run drift, which acceptance requires to be zero.
+- The standard errors of section 6 are from item counts alone, under a simplified dependence model, and are illustrative. Counted inference uses the paired cluster and run estimator: BFCL clustered by task and session, repeated GPQA option orders by question (ten shuffles of one question are not ten questions), IFEval constraints by prompt. One GPQA option-order and decoding policy is recorded before any scoring. Thinking-off implementation and the scoring of unexpected reasoning, truncation and parser failures are frozen before any result; no difficult response is discarded and no template changes after results. Reproducibility follows D7, the historical band follows D9, and a new R score is never invalidated because a different historical harness gave another number; the installed ruler version, scoring code and isolation settings are part of the claim's identity.

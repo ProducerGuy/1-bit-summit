@@ -1,0 +1,22 @@
+raw zero step: 0 0 seed 0 0
+body only 16.220238095238095 all binary 14.360119047619047 delta 1.8601190476190492 one decimal 1.9
+KL: 2.7549142837524414 2.536905288696289 top agreement: 0.31547619047619047 0.27728174603174605
+transfer n equiv/noninferior: [34, 27]
+90% T4 SE two/one sided 0.4318322023442319 0.4783054321831226
+T8 90% one-sided SE: 0.19897505978817903
+Historical retention/step sum/BFCL gap 70.1923076923077 29.12 32.50000000000001
+widening 0.003 1 1 1 998
+widening 0.003 0.5 1 1 1996
+widening 0.003 0.5 10000 1 8132
+widening 0.001 0.8 1 1 3744
+widening 0.001 0.8 1 10 6621
+widening 0.001 0.8 1 20 7487
+widening 0.001 0.8 10000 1 15252
+pilot discordance 0.4 close candidate scores 0.5 0.5 discordance 1.0
+paired N for .02 delta 10500 26250
+S4 temperature invariance [(0.1, 1), (1, 1), (100, 1)]
+fixed cache CE example: true p=(.5,.5); q=(.99,.01); empirical when sampled token 0: 0.01005033585350145 full 2.307610260920796
+Qwen matrix body 1056964608 352321536 1409286144 MLP fraction 0.75 gains 123904 effective 1720574976 stored 2031739904
+Qwen strict payload bytes 241955856 group count 13441992
+pairs in sign search 8128
+finite epsilon RMS scaling: 0.999999500000375 0.7071067811865476
