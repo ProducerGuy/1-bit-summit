@@ -4,7 +4,7 @@ Two lists. Runs were ranked by the judged probability that each earns a step of 
 
 ## 1. Runs
 
-This ranking orders recovery experiments. It is not a stop rule, and the ruler's failure split chooses no training text; the execution plans govern (`plans/shared-rules.md`).
+This ranking orders recovery experiments. Its cells are dated forecasts and historical routing, non-operational wherever they conflict with the plans. It is not a stop rule, and the ruler's failure split chooses no training text; the execution plans govern (`plans/shared-rules.md`).
 
 | Rank | Run | Probability of a five-point step | Why |
 |---|---|---|---|

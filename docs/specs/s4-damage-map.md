@@ -149,10 +149,10 @@ Fixed before the run. Every fixed probe is reported on the intention-to-measure 
 | Agreement with the teacher on digits and on brackets and braces is far below agreement on other classes, and the output-role exchange closes that gap | A hypothesis that the mathematics and tool-calling losses sit partly in the output rows |
 | A three-number letter bias returns a quarter or more of teacher-only items with a net gain | A moved decision in its narrowest form, in this encoding. Prioritizes scale training of the tied matrix's output role |
 | The letters together receive under half the probability on a tenth or more of presentations for the 1-bit model and not for the teacher | Low probability mass on the letters in this encoding; it does not show that free generation fails to answer. Format failure is a hypothesis, tested against free-generation and parser records |
-| Mean cosine of 0.8 or more in at least three quarters of the blocks, on every kind of text | The layers line up. Hidden-state matching enters sign-and-scale training as an arm |
+| Mean cosine of 0.8 or more in at least three quarters of the blocks, on every kind of text | Compatible with aggregate activation agreement on the measured contexts, not with equality of the subspace or causality of a swap. The coordinate validity at the exact swap hook, stratified tail disagreement and a held-out causal swap control are tested. Hidden-state matching is a candidate arm, not shown compatible by mean cosine alone |
 | Mean cosine under 0.5 in most blocks | The layers do not line up. Hidden-state matching stays at lower priority |
 | Cosine holding on general text and falling on mathematics or code | The parting is specific to those abilities, and the depth where it starts is where their repair is aimed |
-| More than 0.5% of choices change between widths, or an output score above 1,000 in size | Arithmetic matters for this model. That file's scoring fixes the arithmetic type before it is scored, and the handling of the output role (I12) becomes a required setting of sign training |
+| More than 0.5% of choices change between widths, or an output score above 1,000 in size | The scoring backend's arithmetic and numerical stability are frozen and verified before the file's quality is recorded. The matched output-role training control (I12) is prioritized; an inference change is not a strict conversion result, and no setting is promoted from this observation alone |
 | The 1-bit model's openings differ from the parent's on most prompts, as the ternary model's do | A descriptive difference; it does not identify the training targets. A next-token term on response text becomes an arm of M3 |
 | The 1-bit model keeps the parent's openings | A descriptive match at the start of an answer. The next-token arm loses priority |
 | Copying a stated answer fails far more often than for the parent | Copy failure may be instruction, format, parser or retrieval failure, not only read-out. Prioritizes teacher answers in that format in M2's text, with a controlled test of read-out |
@@ -170,7 +170,7 @@ Fixed before the run. Every fixed probe is reported on the intention-to-measure 
 - Downloaded files are untrusted data: parsed by scripts, never executed.
 - The agent writes and runs scripts and reads script output.
 - Items and text used here are recorded in an exclusion list. They do not enter the ruler, and a repair chosen with their help is not scored on them.
-- Logs prune themselves within three days.
+- Disposable diagnostic logs prune themselves within three days; registered evidence, manifests and per-item records follow the evidence-retention policy (`../plans/shared-rules.md`, section 2A, rule 5).
 - Nothing from the machine (paths, account names, hostnames) enters results, code or commit messages.
 - Work is done on a local task branch. Nothing merges without the project owner's approval.
 
@@ -185,7 +185,7 @@ Whether to accept the access agreement for GPQA. The all-ten exclusion screen ne
 - The lens reading is known to be unreliable in early blocks. It is reported for every block and relied on only where the exchange curves agree with it.
 - Every threshold in section 6 is a judgment set in advance.
 - The exchange of states is cumulative by block. The steps of its curve are not separate block effects and are not summed. An outside study found single-layer effects adding up across pairs at 4 bits; another found the two matrix classes not adding up; nothing is known at 1 bit.
-- Not used as locators of damage anywhere in this trial: weight or layer reconstruction error, weight statistics, circuit analysis. In an outside study of nine models none of them predicted the layers that mattered, and reconstruction error rose with depth where the recoverable damage did not (`research/batch-6-findings.md`, section 4B).
+- Not used as locators of damage anywhere in this trial: weight or layer reconstruction error, weight statistics, circuit analysis. Circuit analysis is the map's companion audit (map step B11), outside this trial's probes. In an outside study of nine models none of them predicted the layers that mattered, and reconstruction error rose with depth where the recoverable damage did not (`research/batch-6-findings.md`, section 4B).
 - Damage by class need not add up. In an outside study the whole model converted at 4 bits lost twice the sum of what the MLP matrices and the attention matrices lost when converted alone. Every table by matrix class is reported beside the whole-model figure and is not summed.
 - An outside study found the place where conversion damage shows moving with the converter and with the model. Every table of this trial describes this released model under its own training. None is carried to another model or another recipe.
 - Mathematics, code and tool calling, which are most of the lost points, are measured here only through hidden-state agreement. This trial does not localize them; the baseline run's failure split is descriptive and restricted.

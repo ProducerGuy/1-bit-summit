@@ -1,649 +1,758 @@
-"""The execution graph of both tracks, its static checks and its failure scenarios.
+"""The execution graph of both tracks, checked against a separately reviewed contract (contract.py).
 
 Run with: python3 workflow.py
 It writes workflow.json beside itself and prints the check results. Standard library only.
 
-This file is an executable specification of the plan's contracts, not the production gate. The
-gate binds every state to exact instance evidence (hashes, versions, scopes, families, lineages,
-authorizations) and must pass its own negative tests before any model job (shared-rules.md,
-sections 2C and 2E). Nothing here proves operating-system isolation.
+What this file is, and is not. It is an executable specification of the plan's contracts at three
+levels, reported separately: (1) static declaration conformance of the graph against the reviewed
+contract; (2) optimistic abstract reachability on lawful schedules; (3) a small synthetic instance
+harness for identity joins, complete sets and version chains. It is not the production gate and
+proves no operating-system isolation; the gate enforces the same contract per instance at every
+process boundary (shared-rules.md, sections 2C and 2E). No model is run.
 
-Three relations are kept apart, as the second reviewer's audit of 74d9b2c required:
+The contract (contract.py) is a separate reviewed file: roles and the flow matrix, operation rules,
+per-node obligations (role, scope, operations, campaign, outputs, floor), the exact policy for every
+non-pass edge, declassifier and receipt contracts, optional dispositions and complete-set
+universes. This file declares the graph; the checker compares every declaration with the contract
+and reports any missing, extra or different entry by name, with no defaults. The contract's SHA-256
+is recorded in contract.sha256; a contract change without a recorded amendment fails the run.
 
-1. Scheduling. Each dependency has a type:
-     pass     the predecessor is PASS: an approval, lock, admission, integrity result, certificate
-     cond     a registered conditional decision (CONDITIONAL): PASS, or NOT_APPLICABLE on its condition
-     done     a valid terminal scientific outcome (PASS, FAIL or INCONCLUSIVE); allowed only onto a node
-              registered in DONE_OK, whose negative outcome is legitimate evidence for the consumer
-     receipt  a fixed-schema completion receipt; allowed only onto a registered receipt endpoint
-     disp     used only by a receipt endpoint on its source: terminal, or a registered technical
-              disposition when a valid outcome cannot be obtained
-   Any other type is an error. An edge to a run authorization is always "pass".
-2. Capability and evidence. Required prerequisites are checked on capability ancestry: chains of
-   pass and cond edges, and for a typed input the intersection over its legal producers. A done
-   edge never carries a capability. Each executable node's operations (OPS) name what they must
-   rest on (REQUIRES). Typed inputs accept only producers whose registered outputs (PRODUCES) match
-   the input's kind (INPUT_KIND), every producer of that kind must be listed, and duplicates are
-   rejected. Each model task's direct run authorizations must equal its registered campaign
-   (CAMPAIGN). Map operations rest on the node's own family floor (FLOOR; Qwen's is B3, a family's
-   or a child's is its own structure certificate). These registries are separate tables, so
-   deleting a declaration and its join together is still caught.
-3. Information flow. Every node has a role (ROLE). Development and steward nodes may not receive,
-   through any dependency or any alternative producer, information from evaluator, auditor, H or
-   adjudicator nodes, except through a registered declassifier (DECLASSIFY) that emits a fixed
-   schema named by its source clause. The noninterference test flips each restricted outcome and
-   checks that no development node's lawful schedule changes except through a declassifier.
+Edge types:
+  pass     the predecessor is PASS (approval, lock, admission, integrity result, certificate)
+  cond     a registered conditional decision (contract.CONDITIONAL): PASS, or NOT_APPLICABLE
+  done     the exact (consumer, predecessor) pair is in contract.EDGE_POLICY with its allowed
+           statuses: valid terminal scientific evidence, and UNAVAILABLE only where the policy
+           names an optional disposition
+  receipt  onto a registered receipt endpoint only, by a registered recipient
+  disp     only from a receipt endpoint onto its own request's disposition
+  outcome  only from a disposition onto its registered scored source: read when terminal, never awaited
+Requests, dispositions and receipts (C1 of the review of d47cbc8): each registered request (REQ)
+gets a restricted disposition (DISP) that is either the scientific record of its scored source or,
+once nothing else can happen, an explicit operational disposition (blocked prerequisite, invalid
+denominator, unusable artifact, exhausted retries, owner stop). The receipt (RECEIPT) depends only
+on its disposition and emits the same fixed, status-free schema at the registered slot.
 
-Readiness is tested on lawful schedules (simulate), not by marking ancestors PASS: every decision,
-authorization and admission is PASS unless a scenario forces otherwise, inputs pass only when a
-legal producer passed, and outcomes propagate forward. The checks are tested by deliberately
-broken graphs, each of which must be rejected for its named reason (MUTATIONS).
-
-PLAN_CLOSED is the planning-closure predicate: both reviewers report no defect on the same commit
-and the owner acknowledges it. Every task rests on it; no readiness printed here authorizes work.
+Three results are reported separately. Static: conformance to the contract plus the hand-written rules
+(operation capabilities, data consumption, floors, packing, role pins, flow, declassifier contracts,
+receipts, family and lineage scope, required and prohibited capabilities, Track A's freedom from map
+work). Mutations: each broken graph is rejected twice, once as submitted and once with every generated
+contract table regenerated from the broken graph, where the named hand-written rule must still catch it.
+Schedules and the instance harness: lawful-schedule scenarios, noninterference across pass, fail,
+technical failure and never-run outcomes, and synthetic identity, complete-set and version-chain checks.
 """
 import copy
+import hashlib
 import json
 from pathlib import Path
 
 P, C, D, RC, DISP = "pass", "cond", "done", "receipt", "disp"
 EDGE_TYPES = {P, C, D, RC, DISP}
 TERMINAL = {"PASS", "FAIL", "INCONCLUSIVE"}
-TECH = "TECHNICAL_DISPOSITION"
 FAMS = ("lfm2", "lfm3")
-CONDITIONAL = {"D8"}                       # shared D8: NOT_APPLICABLE when the stored head equals the embedding
+ALLF = ("qwen",) + FAMS
 
-FAM_OPS = {o + "_" + f for o in ("teacher", "readT", "score", "calT", "readD") for f in FAMS}
-MODEL_OPS = {"fwd", "train", "trainF", "trainE", "trainP", "gen", "genF", "embed", "score", "scoreH", "audit_gen_f",
-             "audit_f", "auditQ", "kl", "selV", "auditV", "pilotV", "calT", "readT", "readD", "dict", "label", "interv",
-             "teacherQ"} | FAM_OPS
-STATIC_OPS = {"pack"}
-REQUIRES = {
-    "teacherQ": ["A1.1"],                       # D8; conversion A1.1
-    "kl": ["B3"],                               # shared section 5, X1
-    "selV": ["V_READY", "F1s"],                 # conversion A1.4; lock F1's selection part
-    "auditV": ["V_READY", "F1s"],               # conversion A4.4: V_audit, read once
-    "pilotV": ["ADMIT_VPILOT"],                 # shared section 3, rule 5
-    "readD": ["ADMIT_D"],                       # shared section 3, rule 5
-    "readT": ["ADMIT_T"],                       # shared section 3, rule 5
-    "calT": ["CALIB_T"],                        # conversion A4.1
-    "train": ["F1p"],                           # every data-dependent training follows lock F1's pilot part
-    "trainF": ["F1p"],
-    "trainE": ["F2", "ADMIT_ENG"],              # conversion A5 item 3: the frozen implementation's check
-    "trainP": ["PROXY_ADMIT"],                  # conversion A4.3: the pinned proxy model and data
-    "gen": ["ADMIT_PROMPTS"],                   # shared section 3, rule 5: prompts admitted before generation
-    "genF": ["F2"],
-    "embed": ["STEWARD_READY", "EXCLUSION_LOCK"],
-    "score": ["RULER_INTEGRITY_CORE", "EVALUATOR"],
-    "scoreH": ["H_ADMIT", "H_CLAIM", "EVALUATOR"],
-    "auditQ": ["AUDIT_AUTH", "AUDITOR_READY"],
-    "audit_f": ["AUDIT_AUTH_LFM", "AUDITOR_READY"],
-    "audit_gen_f": ["AUDIT_AUTH_LFM", "EVALUATOR"],
-    "dict": ["FLOOR"],                          # the node's own family floor (FLOOR registry; Qwen's is B3)
-    "label": ["FLOOR"],
-    "interv": ["FLOOR"],
-}
-FLOOR = {}
-for f in FAMS:
-    REQUIRES["teacher_" + f] = ["A5." + f + ".pin"]
-    REQUIRES["readT_" + f] = ["ADMIT_T." + f]
-    REQUIRES["score_" + f] = ["FAM_LOCK." + f, "EVALUATOR"]
-    REQUIRES["calT_" + f] = ["CALIB_T." + f]
-    REQUIRES["readD_" + f] = ["ADMIT_D." + f]
-REQUIRE_EXCEPT = {   # (operation, node, requirement): each with its source clause
-    ("score", "A1.3parent", "RULER_INTEGRITY_CORE"),   # the parent's own scoring establishes core integrity (A1.3)
-}
-SC = [("RULER_INTEGRITY_CORE", P), ("EVALUATOR", P)]   # every counted Qwen score
-
-N, OPS, ROLE, CAMPAIGN, PRODUCES = {}, {}, {}, {}, {}
+N, DECL = {}, {}
 
 
-def node(i, what, deps=(), kind="task", ops=(), role="dev", ra=(), produces=(), producers=None):
+def node(i, what, deps=(), kind="task", role="dev", fam=None, lin=None, ops=(), ra=(), out=(), producers=None,
+         floor=None):
     assert i not in N, ("duplicate", i)
-    N[i] = {"what": what, "kind": kind, "deps": [{"on": a, "need": b} for a, b in deps]}
+    N[i] = {"what": what, "kind": kind, "deps": [{"on": a, "need": b} for a, b in deps] + [{"on": r, "need": P}
+                                                                                            for r in ra]}
     if producers is not None:
         N[i]["producers"] = list(producers)
-    OPS[i] = set(ops)
-    ROLE[i] = role
-    if ra:
-        CAMPAIGN[i] = set(ra)
-    if produces:
-        PRODUCES[i] = set(produces)
+    DECL[i] = {"role": role, "fam": fam, "lin": lin, "ops": set(ops), "ra": set(ra), "out": set(out), "floor": floor}
 
 
-def run(i, what, deps, ops, ra, role="dev", produces=()):
-    node(i, what, list(deps) + [(r, P) for r in ra], ops=ops, role=role, ra=ra, produces=produces)
+def task(i, what, deps=(), **k):
+    node(i, what, deps, kind="task", **k)
 
 
-def static(i, what, deps=(), role="dev", produces=(), ops=()):
-    node(i, what, deps, role=role, produces=produces, ops=ops)
+IKIND = {}
 
 
-def inp(i, what, deps, producers, role="dev"):
-    node(i, what, deps, kind="input", producers=producers, role=role)
+def inp(i, what, deps, producers, ik=None, **k):
+    """A typed input; ik is its artifact kind (inferred later when every producer emits exactly one shared kind)."""
+    node(i, what, deps, kind="input", producers=producers, **k)
+    IKIND[i] = ik
 
 
-def claim(i, what, deps, role="adjudicator", produces=()):
-    node(i, what, deps, kind="trophy", role=role, produces=produces)
+def pred(i, what, deps, **k):
+    node(i, what, deps, kind="predicate", **k)
 
 
-def pred(i, what, deps, role="dev", produces=()):
-    node(i, what, deps, kind="predicate", role=role, produces=produces)
+def claim(i, what, deps, role="adjudicator", **k):
+    node(i, what, deps, kind="trophy", role=role, **k)
 
 
-def receipt(i, what, source):
-    node(i, what, [(source, DISP)], kind="receipt", role="declass")
+def request(rid, what, deps, source, recipients_note, fam=None):
+    """A registered request, its restricted disposition and its fixed-schema receipt."""
+    node("REQ." + rid, "registered request: " + what, deps, kind="request", role="control", fam=fam)
+    node("DISP." + rid, "disposition of " + rid + ": scientific record or explicit operational disposition",
+         [("REQ." + rid, P), (source, "outcome")], kind="disposition", role="control", fam=fam)
+    node("RECEIPT." + rid, "fixed-schema status-free receipt of " + rid + " (" + recipients_note + ")",
+         [("DISP." + rid, DISP)], kind="receipt", role="declass", fam=fam)
 
+
+EDGE_TYPES.add("outcome")    # only from a disposition onto its scored source: terminal, or nothing yet
 
 # ================================================================ decisions, closure, boundaries
 node("PLAN_CLOSED", "planning closed: both reviewers report no defect on one commit; the owner acknowledges",
-     kind="decision")
+     kind="decision", role="dev")
 for d in ["D%d" % k for k in range(1, 16)]:
     node(d, "decision " + d, kind="decision")
 node("AUDIT_AUTH", "the Qwen benchmark-path audit context is approved", kind="decision")
 node("AUDIT_AUTH_LFM", "the LFM family audit campaign is approved (D14's only early exception)", kind="decision")
-static("STEWARD_READY", "restricted steward environment, its boundary tested with synthetic access tests",
-       [("D13", P)], role="steward")
-static("EVALUATOR", "isolated evaluator installed, boundary tested with planted forbidden records",
-       [("D13", P), ("A1.3build", P)])
-static("AUDITOR_READY", "path-audit context installed, boundary tested", [("D13", P)])
+node("AUDIT_ONLY_AUTH", "sealed benchmark audits of otherwise unscored eligible artifacts are approved",
+     kind="decision")
+task("STEWARD_READY", "steward environment installed, boundary tested synthetically", [("D13", P)])
+task("EVALUATOR", "isolated evaluator installed, boundary tested with planted forbidden records",
+     [("D13", P), ("A1.3build", P)])
+task("AUDITOR_READY", "path-audit context installed, boundary tested", [("D13", P)])
+task("RESERVE_AUDITOR_READY", "reserve-audit context installed, boundary tested", [("D13", P)])
 RA = ["RA_ref", "RA_data", "RA_pilot", "RA_diag", "RA_recovery", "RA_race", "RA_eval", "RA_map", "RA_transfer",
       "RA_repl"]
 for c in RA:
     node(c, "run authorization template " + c, [("D1", P), ("D2", P)], kind="authorization")
 
-# ================================================================ bytes, protected items, screening
-static("B1", "byte inventory, hand-off X0")
+# ================================================================ bytes, protected items, screening, admissions
+task("B1", "byte inventory, hand-off X0", out={"byte_inventory"})
 claim("MAP-M0", "byte inventory complete", [("B1", P)], role="dev")
-static("RULER_ITEMS", "protected item manifest, produced in the steward environment; development sees an opaque ID",
-       [("D4", P), ("STEWARD_READY", P)], role="steward")
-static("EXCLUSION_LOCK", "steward pins the protected reference, detectors and controls", [("RULER_ITEMS", P)],
-       role="steward")
-static("SCREEN.static", "file-only screening subjob", [("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], role="steward",
-       produces={"admission"})
-run("SCREEN", "model-assisted screening subjob, steward enclave", [("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], {"embed"}, ["RA_data"],
-    role="steward", produces={"admission"})
-run("B2.screen", "model-assisted screen of D's strata", [("B1", P), ("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], {"embed"}, ["RA_data"],
-    role="steward", produces={"admission"})
-for name, what, prods in [
-        ("ADMIT_D", "admitted Qwen map corpus D", ["B2.screen", "SCREEN.static"]),
-        ("ADMIT_PROMPTS", "admitted prompt manifest", ["SCREEN", "SCREEN.static"]),
-        ("CALIB_T", "admitted calibration split of T", ["SCREEN", "SCREEN.static"]),
-        ("ADMIT_ENG", "admitted engineering fixture manifest for the LFM2-350M check", ["SCREEN.static"]),
-        ("PROXY_ADMIT", "pinned proxy model and admitted proxy data for A4.3", ["SCREEN.static"])]:
-    inp(name, what, [("EXCLUSION_LOCK", P)], prods, role="steward")
+task("RULER_ITEMS", "protected item manifest inside the steward environment", [("D4", P), ("STEWARD_READY", P)],
+     role="steward_priv")
+node("RULER_ITEMS.pub", "opaque random identity receipt of the protected item manifest", [("RULER_ITEMS", P)],
+     kind="task", role="declass")
+task("EXCLUSION_LOCK", "protected reference, detectors and controls pinned", [("RULER_ITEMS", P)], role="steward_priv")
+node("EXCLUSION.pub", "opaque identity receipt of the exclusion lock", [("EXCLUSION_LOCK", P)], kind="task",
+     role="declass")
+task("SCREEN.static", "file-only screening subjob over registered source batches",
+     [("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], role="steward_priv")
+task("SCREEN", "model-assisted screening subjob over registered source batches",
+     [("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], role="steward_priv", ops={"embed"}, ra=["RA_data"])
+task("SYNTH_FIX", "synthetic parity and engineering fixtures, no real text")
+task("LABEL_TOOL", "local labelling model pinned and admitted for map labels", [("D10", P)],
+     out={"label_tool"})
+ADM = [  # (input id, kind, family, producers)
+    ("ADMIT_PROMPTS", "prompt_admission", "qwen", ["SCREEN", "SCREEN.static"]),
+    ("ADMIT_D", "d_admission", "qwen", ["SCREEN", "SCREEN.static", "B2.screen"]),
+    ("CALIB_T", "calib_admission", "qwen", ["SCREEN", "SCREEN.static"]),
+    ("ADMIT_TRAW", "raw_admission", "qwen", ["SCREEN", "SCREEN.static"]),
+    ("ADMIT_VPILOT", "vpilot_admission", "qwen", ["SCREEN", "SCREEN.static"]),
+    ("ADMIT_ENG", "eng_admission", "lfm2", ["SCREEN.static"]),
+    ("PROXY_ADMIT", "proxy_admission", None, ["SCREEN.static"]),
+    ("FIXTURE", "fixture_admission", None, ["SYNTH_FIX", "SCREEN.static"])]
 for f in FAMS:
-    inp("ADMIT_D." + f, f + ": admitted family map corpus", [("EXCLUSION_LOCK", P)], ["SCREEN", "SCREEN.static"],
-        role="steward")
-    inp("ADMIT_PROMPTS." + f, f + ": admitted target prompts", [("EXCLUSION_LOCK", P)], ["SCREEN", "SCREEN.static"],
-        role="steward")
-    inp("CALIB_T." + f, f + ": admitted calibration split", [("EXCLUSION_LOCK", P)], ["SCREEN", "SCREEN.static"],
-        role="steward")
-static("B2", "map corpus D split and hashed", [("B1", P), ("ADMIT_D", P)])
+    ADM += [("ADMIT_PROMPTS." + f, "prompt_admission", f, ["SCREEN", "SCREEN.static"]),
+            ("ADMIT_D." + f, "d_admission", f, ["SCREEN", "SCREEN.static"]),
+            ("CALIB_T." + f, "calib_admission", f, ["SCREEN", "SCREEN.static"])]
+ADM = [(i, k_ + "_" + (fam or "any"), fam, pr) for i, k_, fam, pr in ADM]
+for i, kind_, fam, prods in ADM:
+    # synthetic fixtures need no exclusion lock; a real-text fixture comes only through the static screen, which does
+    inp(i, "admitted " + kind_.replace("_", " ") + (" (" + fam + ")" if fam else ""),
+        [] if i == "FIXTURE" else [("EXCLUSION.pub", P)], prods,
+        ik=kind_, role="declass", fam=fam)
+    for p_ in prods:
+        if p_ in DECL:
+            DECL[p_]["out"].add(kind_)
+task("B2.screen", "model-assisted screen of D's strata", [("B1", P), ("EXCLUSION_LOCK", P), ("STEWARD_READY", P)],
+     role="steward_priv", ops={"embed"}, ra=["RA_data"], out={"d_admission_qwen"})
+task("B2", "map corpus D split and hashed", [("B1", P), ("ADMIT_D", P)], fam="qwen")
 
 # ================================================================ parent, parity, floor
-run("B3.parity", "exact rebuild, parity per candidate graph D8 needs; no D", [("B1", P)], {"fwd"}, ["RA_ref"])
-run("A1.1", "effective parent certificate", [("B1", P), ("B3.parity", P), ("D8", C)], {"fwd"}, ["RA_ref"])
-run("B3", "the floor on D, bound to the effective parent", [("B3.parity", P), ("A1.1", P), ("B2", P)],
-    {"fwd", "readD", "teacherQ"}, ["RA_ref"])
-claim("MAP-M1", "exact rebuild and floor", [("B3", P)], role="dev")
+task("B3.parity", "parity per candidate graph D8 needs, on admitted fixtures", [("B1", P), ("FIXTURE", P)],
+     fam="qwen", ops={"fwdFix"}, ra=["RA_ref"])
+task("A1.1", "effective parent certificate", [("B1", P), ("B3.parity", P), ("D8", C), ("FIXTURE", P)], fam="qwen",
+     ops={"fwdFix"}, ra=["RA_ref"], out={"effective_parent"})
+task("B3", "the floor on D, bound to the effective parent", [("B3.parity", P), ("A1.1", P), ("B2", P), ("ADMIT_D", P)],
+     fam="qwen", ops={"fwd", "readD", "teacherQ"}, ra=["RA_ref"])
+claim("MAP-M1", "exact rebuild and floor", [("B3", P)], role="dev", fam="qwen")
 
-# ================================================================ codec and imports
-static("A1.2build", "generic strict codec and synthetic fixtures")
-static("A1.2import.prism", "verified import of PrismML's file, independent decoder", [("A1.2build", P)],
-       produces={"legal_fixed_file"})
-static("A1.2import.boole", "verified import of Boole's file", [("A1.2build", P)])
-static("A1.2import.tern", "verified import of the ternary release (C55 diagnostic)", [("A1.2build", P)])
-static("A1.2layout", "T1b on X0's actual layouts", [("A1.2build", P), ("B1", P)])
-static("RTN", "strict round-to-nearest file of the effective parent", [("A1.2layout", P), ("A1.1", P)], ops={"pack"},
-       produces={"strict_file", "legal_fixed_file", "start_candidate"})
-run("A1.2c", "a concrete strict file generates in an unmodified upstream runtime", [("A1.2layout", P), ("RTN", P)],
-    {"fwd"}, ["RA_ref"])
-claim("T1", "T1a, T1b and T1c", [("A1.2import.prism", P), ("A1.2layout", P), ("A1.2c", P)], role="dev")
+# ================================================================ codec, imports, strict artifacts
+task("A1.2build", "generic strict codec and synthetic fixtures")
+task("A1.2import.prism", "verified import of PrismML's file", [("A1.2build", P)], fam="qwen",
+     out={"released_binary", "legal_fixed_file"})
+task("A1.2import.boole", "verified import of Boole's file", [("A1.2build", P)], fam="qwen", out={"released_binary"})
+task("A1.2import.tern", "verified import of the ternary release (C55 diagnostic)", [("A1.2build", P)], fam="qwen",
+     out={"ternary_diagnostic"})
+task("A1.2layout", "T1b on X0's actual layouts", [("A1.2build", P), ("B1", P)], fam="qwen")
+task("RTN", "strict round-to-nearest file of the effective parent, the rounding floor",
+     [("A1.2layout", P), ("A1.1", P)], fam="qwen", ops={"pack"},
+     out={"strict_file", "legal_fixed_file", "start_candidate"})
+task("A1.2c", "actual generation from a strict file in an unmodified upstream runtime",
+     [("A1.2layout", P), ("RTN", P), ("FIXTURE", P)], fam="qwen", ops={"fwdFix"}, ra=["RA_ref"])
+claim("T1", "T1a, T1b and T1c", [("A1.2import.prism", P), ("A1.2layout", P), ("A1.2c", P)], role="dev", fam="qwen")
 for rel in ("prism", "boole"):
-    static("A2.1cfg." + rel, rel + ": coordinate and configuration check per package", [("B1", P), ("A1.2import." + rel, P)])
-run("A2.3pre", "PrismML runtime preflight on admitted non-R fixtures", [("A2.1cfg.prism", P), ("A1.1", P)],
-    {"fwd", "teacherQ"}, ["RA_ref"])
-run("A2.3pre.boole", "Boole runtime preflight on admitted non-R fixtures", [("A2.1cfg.boole", P), ("A1.1", P)],
-    {"fwd", "teacherQ"}, ["RA_ref"])
+    task("A2.1cfg." + rel, rel + ": coordinate and configuration check per package",
+         [("B1", P), ("A1.2import." + rel, P)], fam="qwen")
+task("A2.3pre", "PrismML runtime preflight on admitted non-R fixtures",
+     [("A2.1cfg.prism", P), ("A1.1", P), ("FIXTURE", P)], fam="qwen", ops={"fwdFix", "teacherQ"}, ra=["RA_ref"])
+task("A2.3pre.boole", "Boole runtime preflight on admitted non-R fixtures",
+     [("A2.1cfg.boole", P), ("A1.1", P), ("FIXTURE", P)], fam="qwen", ops={"fwdFix", "teacherQ"}, ra=["RA_ref"])
 
 # ================================================================ ruler
-static("A1.3build", "ruler rewrite: parsers, sandbox, scorer fixtures (synthetic only)", [("D4", P)])
-static("F0", "lock F0, core: effective parent, codec, ruler, margins, anchor generators",
-       [("A1.1", P), ("A1.2layout", P), ("A1.3build", P), ("RULER_ITEMS", P), ("D3", P), ("D4", P), ("D5", P),
-        ("D15", P)])
-for rel in ("prism", "boole"):
-    pre = "A2.3pre" if rel == "prism" else "A2.3pre.boole"
-    static("F0rel." + rel, "lock F0rel for " + rel, [("F0", P), ("A1.2import." + rel, P), ("A2.1cfg." + rel, P),
-                                                     (pre, P)])
-run("A1.3parent", "score the pinned parent twice", [("F0", P), ("EVALUATOR", P)], {"score"}, ["RA_eval"], role="evaluator")
+task("A1.3build", "ruler rewrite: parsers, sandbox, scorer fixtures (synthetic only)", [("D4", P)])
+task("F0", "lock F0, core", [("A1.1", P), ("A1.2layout", P), ("A1.3build", P), ("RULER_ITEMS.pub", P), ("D3", P),
+                             ("D4", P), ("D5", P), ("D15", P)], fam="qwen")
+for rel, pre in (("prism", "A2.3pre"), ("boole", "A2.3pre.boole")):
+    task("F0rel." + rel, "lock F0rel for " + rel, [("F0", P), ("A1.2import." + rel, P), ("A2.1cfg." + rel, P),
+                                                   (pre, P)], fam="qwen")
+SC = [("RULER_INTEGRITY_CORE", P), ("EVALUATOR", P), ("F0", P)]
+task("A1.3parent", "score the pinned parent twice; its archive is the parent's generations",
+     [("F0", P), ("EVALUATOR", P)], role="evaluator", fam="qwen", ops={"score"}, ra=["RA_eval"],
+     out={"parent_archive"})
 pred("RULER_INTEGRITY_CORE", "ten-task coverage, fixtures, parity and stored-form checks on the parent",
-     [("A1.3parent", D)], role="evaluator")
-run("A1.3rel.prism", "score PrismML's released file", [("F0rel.prism", P)] + SC, {"score"}, ["RA_eval"], role="evaluator",
-    produces={"anchor_rec", "pred_rec", "binary_archive", "comparator_score"})
-run("A1.3rel.boole", "score Boole's original file, a baseline, never a projected anchor", [("F0rel.boole", P)] + SC,
-    {"score"}, ["RA_eval"], role="evaluator", produces={"binary_archive", "comparator_score"})
-run("A1.3tern", "C55 diagnostic: score the ternary release; chooses nothing", [("A1.2import.tern", P)] + SC, {"score"},
-    ["RA_eval"], role="evaluator")
+     [("A1.3parent", D)], role="evaluator", fam="qwen")
+task("A1.3rel.prism", "score PrismML's released file", [("F0rel.prism", P)] + SC, role="evaluator", fam="qwen",
+     lin="prism", ops={"score"}, ra=["RA_eval"],
+     out={"anchor_rec_prism", "pred_rec_prism", "released_archive", "comparator_score"})
+task("A1.3rel.boole", "score Boole's original file, a baseline, never the projected anchor", [("F0rel.boole", P)] + SC,
+     role="evaluator", fam="qwen", ops={"score"}, ra=["RA_eval"], out={"released_archive", "comparator_score"})
+task("A1.3tern", "C55 diagnostic: score the ternary release", [("A1.2import.tern", P)] + SC, role="evaluator",
+     fam="qwen", ops={"score"}, ra=["RA_eval"])
 pred("RULER_INTEGRITY", "the core plus both comparators' evidence",
-     [("RULER_INTEGRITY_CORE", P), ("A1.3rel.prism", D), ("A1.3rel.boole", D)], role="evaluator")
-claim("T0", "integrity with all named baselines", [("RULER_INTEGRITY", P), ("D9", P)])
+     [("RULER_INTEGRITY_CORE", P), ("A1.3rel.prism", D), ("A1.3rel.boole", D)], role="evaluator", fam="qwen")
+claim("T0", "integrity with all named baselines", [("RULER_INTEGRITY", P), ("D9", P)], fam="qwen")
 
 # ================================================================ data T, V
-static("F1p", "lock F1, pilot part", [("D2", P), ("D3", P)])
-run("A1.5gen", "teacher generation from admitted prompts", [("A1.1", P), ("F1p", P), ("ADMIT_PROMPTS", P)], {"gen", "teacherQ"}, ["RA_data"],
-    produces={"generated_batch"})
-run("A1.5desc", "screen of each generated batch", [("A1.5gen", D), ("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], {"embed"}, ["RA_data"], role="steward",
-    produces={"admission_t"})
-inp("ADMIT_T", "admitted T for a split and purpose, with target certificates", [("EXCLUSION_LOCK", P)],
-    ["A1.5desc", "SCREEN", "SCREEN.static"], role="steward")
-PRODUCES["SCREEN"].add("admission_t")
-PRODUCES["SCREEN.static"].add("admission_t")
-run("A1.5", "training text ready: loss and gradient verification", [("ADMIT_T", P), ("A1.1", P), ("F1p", P)],
-    {"train", "readT", "teacherQ"}, ["RA_pilot"])
-static("A1.4write", "V_pilot and candidate reserve sources written independently")
-inp("ADMIT_VPILOT", "admitted V_pilot", [("EXCLUSION_LOCK", P), ("A1.4write", P)], ["SCREEN", "SCREEN.static"],
-    role="steward")
+task("F1p", "lock F1, pilot part", [("D2", P), ("D3", P)])
+task("A1.5gen", "teacher generation from admitted prompts", [("A1.1", P), ("F1p", P), ("ADMIT_PROMPTS", P)],
+     fam="qwen", ops={"gen", "teacherQ"}, ra=["RA_data"], out={"generated_batch"})
+task("A1.5desc", "screen and target-cache admission of each generated batch",
+     [("A1.5gen", D), ("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], role="steward_priv", fam="qwen", ops={"embed"},
+     ra=["RA_data"], out={"target_admission"})
+inp("ADMIT_TGEN", "admitted teacher-generated targets and cache", [("EXCLUSION.pub", P)], ["A1.5desc"],
+    role="declass", fam="qwen")
+task("A1.5", "training text ready: loss and gradient verification", [("ADMIT_TGEN", P), ("A1.1", P), ("F1p", P)],
+     fam="qwen", ops={"train", "readT", "teacherQ"}, ra=["RA_pilot"])
+task("A1.4write", "V_pilot and candidate reserve sources written independently")
 inp("PILOT_PAIR", "a fixed legal comparator bound to the effective parent", [("A1.1", P)],
-    ["RTN", "A1.2import.prism", "A4.1"])
-run("A1.4", "reserve pilot", [("F1p", P), ("A1.1", P), ("B3", P), ("ADMIT_VPILOT", P), ("PILOT_PAIR", P),
-                              ("ADMIT_D", P)], {"fwd", "kl", "pilotV", "readD", "teacherQ"}, ["RA_pilot"])
-static("A1.4draw", "V_select and V_audit design frozen from the pilot, panels drawn", [("A1.4", P)])
-inp("ADMIT_VFINAL", "admitted V_select and V_audit", [("EXCLUSION_LOCK", P), ("A1.4draw", P)],
-    ["SCREEN", "SCREEN.static"], role="steward")
-static("V_READY", "V_select and V_audit admitted and allocated", [("A1.4draw", P), ("ADMIT_VFINAL", P)])
-static("F1s", "lock F1, selection part", [("V_READY", P), ("F1p", P)])
-run("A1.7", "training memory and throughput", [("F1p", P), ("A1.1", P), ("ADMIT_T", P)],
-    {"train", "readT", "teacherQ"}, ["RA_pilot"])
+    ["RTN", "A1.2import.prism", "A4.1cov"], fam="qwen")
+task("A1.4", "reserve pilot", [("F1p", P), ("A1.1", P), ("B3", P), ("ADMIT_VPILOT", P), ("A1.4write", P),
+                               ("PILOT_PAIR", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "kl", "pilotV", "readD", "teacherQ"}, ra=["RA_pilot"])
+task("A1.4draw", "V_select and V_audit design frozen from the pilot, panels drawn", [("A1.4", P)], fam="qwen")
+inp("ADMIT_VFINAL", "admitted V_select and V_audit", [("EXCLUSION.pub", P), ("A1.4draw", P)],
+    ["SCREEN", "SCREEN.static"], ik="vfinal_admission_qwen", role="declass", fam="qwen")
+for p_ in ("SCREEN", "SCREEN.static"):
+    DECL[p_]["out"].add("vfinal_admission_qwen")
+task("V_READY", "V_select and V_audit admitted and allocated", [("A1.4draw", P), ("ADMIT_VFINAL", P)], fam="qwen")
+task("F1s", "lock F1, selection part", [("V_READY", P), ("F1p", P)], fam="qwen")
+task("A1.7", "training memory and throughput", [("F1p", P), ("A1.1", P), ("ADMIT_TGEN", P)], fam="qwen",
+     ops={"train", "readT", "teacherQ"}, ra=["RA_pilot"])
 
 # ================================================================ diagnostics
-static("A2.1", "S2 forensics on PrismML's packages", [("A2.1cfg.prism", P)])
-static("A2.2", "S3 grouping check", [("A1.2build", P), ("B1", P)])
-run("A2.3", "S4 on PrismML's file", [("A2.3pre", P), ("B3", P), ("ADMIT_D", P)], {"fwd", "kl", "readD", "teacherQ"},
-    ["RA_diag"])
-run("A2.3.boole", "S4 on Boole's file", [("A2.3pre.boole", P), ("B3", P), ("ADMIT_D", P)],
-    {"fwd", "kl", "readD", "teacherQ"}, ["RA_diag"])
-static("A2.4fp.boole", "S5 fingerprint of Boole against the parent", [("A2.1cfg.boole", P), ("B1", P)])
-pred("A2.4core", "S5 core: both fingerprints in common coordinates", [("A2.1", P), ("A2.4fp.boole", P)])
-static("A2.4fp.opt", "S5 optional tiers, each its own adapter", [("B1", P)])
-run("A2.4", "Boole tied projection and its loss on V_pilot", [("A1.1", P), ("A2.1cfg.boole", P), ("F1p", P),
-    ("A1.4", P), ("ADMIT_VPILOT", P)], {"fwd", "pilotV", "teacherQ", "pack"}, ["RA_diag"],
-    produces={"strict_file"})
-pred("A2.4adm", "Boole projection admitted, or NOT_ADMITTED with reason", [("A2.4", D)])
-run("A2.4swap", "bidirectional block swaps with matched controls", [("A1.1", P), ("A2.1cfg.prism", P), ("B3", P),
-    ("ADMIT_D", P)], {"fwd", "readD", "teacherQ"}, ["RA_diag"])
+task("A2.1", "S2 forensics on PrismML's packages", [("A2.1cfg.prism", P)], fam="qwen")
+task("A2.2", "S3 grouping check", [("A1.2build", P), ("B1", P)], fam="qwen")
+task("A2.3", "S4 on PrismML's file", [("A2.3pre", P), ("B3", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "kl", "readD", "teacherQ"}, ra=["RA_diag"])
+task("A2.3.boole", "S4 on Boole's file", [("A2.3pre.boole", P), ("B3", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "kl", "readD", "teacherQ"}, ra=["RA_diag"])
+task("A2.4fp.boole", "S5 fingerprint of Boole against the parent", [("A2.1cfg.boole", P), ("B1", P)], fam="qwen")
+pred("A2.4core", "S5 core: both fingerprints in common coordinates", [("A2.1", P), ("A2.4fp.boole", P)], fam="qwen")
+task("A2.4fp.opt", "S5 optional tiers, each its own adapter", [("B1", P)], fam="qwen")
+task("A2.4", "Boole tied projection and its loss on V_pilot", [("A1.1", P), ("A2.1cfg.boole", P), ("F1p", P),
+     ("A1.4", P), ("ADMIT_VPILOT", P)], fam="qwen", lin="boole", ops={"fwd", "pilotV", "teacherQ", "pack"},
+     ra=["RA_diag"], out={"strict_file"})
+pred("A2.4adm", "Boole projection admitted, or NOT_ADMITTED with reason", [("A2.4", D)], fam="qwen", lin="boole")
+task("A2.4swap", "bidirectional block swaps with matched controls", [("A1.1", P), ("A2.1cfg.prism", P), ("B3", P),
+     ("ADMIT_D", P)], fam="qwen", ops={"fwd", "readD", "teacherQ", "interv"}, ra=["RA_diag"], floor="B3")
 
-# ================================================================ recovery board
-static("L_rec", "recovery pre-data lock", [("A1.2layout", P), ("A1.5", P), ("F1p", P)])
-REC = {"strict_file", "rec_candidate"}
-run("A3.1", "stage 1 from PrismML's file, trained on T", [("L_rec", P), ("A2.1cfg.prism", P)],
-    {"train", "readT", "teacherQ", "pack"}, ["RA_recovery"], produces=REC)
-run("A3.3early", "on-policy stage from the registered initializer", [("L_rec", P), ("A2.1cfg.prism", P),
-    ("ADMIT_PROMPTS", P)], {"train", "gen", "readT", "teacherQ", "pack"}, ["RA_recovery"], produces=REC)
-run("A3.4", "stage 1 from the admitted Boole projection", [("A2.4adm", P), ("L_rec", P)],
-    {"train", "readT", "teacherQ", "pack"}, ["RA_recovery"], produces=REC)
-inp("REC_CAND", "a packed recovery candidate with its training record", [("L_rec", P)],
-    ["A3.1", "A3.3early", "A3.4", "A3.2", "A3.3late", "A3.4b"])
-run("A3.ckptsel", "intermediate checkpoint selection on V_select", [("REC_CAND", P), ("F1s", P), ("V_READY", P)],
-    {"fwd", "selV", "teacherQ"}, ["RA_recovery"], produces={"rec_checkpoint"})
-inp("REC_CKPT", "a V-selected intermediate checkpoint certificate", [("F1s", P)], ["A3.ckptsel"])
-run("A3.2", "stage 2 from a selected checkpoint", [("REC_CKPT", P), ("L_rec", P)], {"train", "readT", "teacherQ", "pack"},
-    ["RA_recovery"], produces=REC)
-run("A3.3late", "on-policy stage from a selected checkpoint", [("REC_CKPT", P), ("L_rec", P), ("ADMIT_PROMPTS", P)],
-    {"train", "gen", "readT", "teacherQ", "pack"}, ["RA_recovery"], produces=REC)
-run("A3.4b", "Boole lineage stage 2 from a selected checkpoint", [("REC_CKPT", P), ("A2.4adm", P), ("L_rec", P)],
-    {"train", "readT", "teacherQ", "pack"}, ["RA_recovery"], produces=REC)
-run("A3.sel", "final per-lineage recovery selection on V_select", [("REC_CAND", P), ("F1s", P), ("V_READY", P)],
-    {"fwd", "selV", "teacherQ"}, ["RA_recovery"], produces={"rec_selection"})
-inp("REC_SEL", "the selected recovery recipe and checkpoint policy", [("F1s", P)], ["A3.sel"])
-run("A3.confirm", "fresh confirmation cohort from the original release or projection", [("REC_SEL", P), ("L_rec", P)],
-    {"trainF", "readT", "teacherQ", "pack"}, ["RA_recovery"], produces={"strict_file", "claim_candidate"})
-run("A3.score", "sealed scores of the confirmation cohort", [("A3.confirm", P), ("D6", P)] + SC, {"score"}, ["RA_eval"],
-    role="evaluator", produces={"pred_rec", "binary_archive"})
-run("A3.anchor.boole", "score of the admitted Boole projection, the Boole lineage's anchor", [("A2.4adm", P)] + SC,
-    {"score"}, ["RA_eval"], role="evaluator", produces={"anchor_rec", "pred_rec", "binary_archive"})
-inp("ANCHOR_R", "the recovery lineage's fixed scored anchor", [("D15", P)], ["A1.3rel.prism", "A3.anchor.boole"],
-    role="evaluator")
-inp("PRED_R", "the recovery lineage's sealed predecessor score (first: the anchor)", [("D15", P)],
-    ["A1.3rel.prism", "A3.anchor.boole", "A3.score"], role="evaluator")
-claim("R-rungs", "R75 to R95 per lineage and version", [("A3.score", D), ("ANCHOR_R", P), ("PRED_R", P), ("D6", P),
-                                                        ("D15", P)])
+# ================================================================ recovery board, per lineage
+task("L_rec", "recovery pre-data lock", [("A1.2layout", P), ("A1.5", P), ("F1p", P)], fam="qwen")
+task("A3.1", "PrismML stage 1 from its verified import", [("L_rec", P), ("A2.1cfg.prism", P), ("ADMIT_TGEN", P)],
+     fam="qwen", lin="prism", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_recovery"],
+     out={"strict_file", "stage1_prism", "rec_cand_prism"})
+task("A3.3gen.early", "on-policy batch from the registered initializer's student", [("L_rec", P),
+     ("A2.1cfg.prism", P), ("ADMIT_PROMPTS", P)], fam="qwen", lin="prism", ops={"gen", "teacherQ"},
+     ra=["RA_recovery"], out={"onpolicy_batch"})
+task("A3.3desc.early", "descendant screen and target cache of each on-policy batch",
+     [("A3.3gen.early", D), ("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], role="steward_priv", fam="qwen",
+     ops={"embed"}, ra=["RA_data"], out={"onpolicy_admission_early"})
+inp("ONPOL.early", "an admitted on-policy batch, early stage", [("EXCLUSION.pub", P)], ["A3.3desc.early"],
+    role="declass", fam="qwen", lin="prism")
+task("A3.3early", "on-policy stage from the registered initializer", [("L_rec", P), ("A2.1cfg.prism", P),
+     ("ONPOL.early", P)], fam="qwen", lin="prism", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_recovery"],
+     out={"strict_file", "rec_cand_prism"})
+task("A3.4", "Boole stage 1 from its admitted projection", [("A2.4adm", P), ("L_rec", P), ("ADMIT_TGEN", P)],
+     fam="qwen", lin="boole", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_recovery"],
+     out={"strict_file", "stage1_boole", "rec_cand_boole"})
+inp("STAGE1.prism", "a PrismML stage-1 checkpoint", [("L_rec", P)], ["A3.1"], fam="qwen", lin="prism")
+inp("STAGE1.boole", "a Boole stage-1 checkpoint", [("L_rec", P)], ["A3.4"], fam="qwen", lin="boole")
+for lin in ("prism", "boole"):
+    task("A3.ckptsel." + lin, lin + ": stage-1 checkpoint selected on V_select",
+         [("STAGE1." + lin, P), ("F1s", P), ("V_READY", P), ("B3", P)], fam="qwen", lin=lin,
+         ops={"fwd", "selV", "kl", "teacherQ"}, ra=["RA_recovery"], out={"ckpt1_" + lin})
+    inp("REC_CKPT1." + lin, lin + ": selected stage-1 checkpoint certificate", [("F1s", P)],
+        ["A3.ckptsel." + lin], fam="qwen", lin=lin)
+task("A3.2", "PrismML stage 2 from its selected A3.1 checkpoint", [("REC_CKPT1.prism", P), ("L_rec", P),
+     ("ADMIT_TGEN", P)], fam="qwen", lin="prism", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_recovery"],
+     out={"strict_file", "stage2_prism", "rec_cand_prism"})
+inp("STAGE2.prism", "a PrismML stage-2 checkpoint", [("L_rec", P)], ["A3.2"], fam="qwen", lin="prism")
+task("A3.ckptsel.prism2", "PrismML stage-2 checkpoint selected on V_select",
+     [("STAGE2.prism", P), ("F1s", P), ("V_READY", P), ("B3", P)], fam="qwen", lin="prism",
+     ops={"fwd", "selV", "kl", "teacherQ"}, ra=["RA_recovery"], out={"ckpt2_prism"})
+inp("REC_CKPT2.prism", "selected PrismML stage-2 checkpoint certificate", [("F1s", P)], ["A3.ckptsel.prism2"],
+    fam="qwen", lin="prism")
+task("A3.3gen.late", "on-policy batch from the selected A3.2 student", [("REC_CKPT2.prism", P), ("L_rec", P),
+     ("ADMIT_PROMPTS", P)], fam="qwen", lin="prism", ops={"gen", "teacherQ"}, ra=["RA_recovery"],
+     out={"onpolicy_batch"})
+task("A3.3desc.late", "descendant screen and target cache, late stage",
+     [("A3.3gen.late", D), ("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], role="steward_priv", fam="qwen",
+     ops={"embed"}, ra=["RA_data"], out={"onpolicy_admission_late"})
+inp("ONPOL.late", "an admitted on-policy batch, late stage", [("EXCLUSION.pub", P)], ["A3.3desc.late"],
+    role="declass", fam="qwen", lin="prism")
+task("A3.3late", "on-policy stage from the selected A3.2 checkpoint", [("REC_CKPT2.prism", P), ("L_rec", P),
+     ("ONPOL.late", P)], fam="qwen", lin="prism", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_recovery"],
+     out={"strict_file", "rec_cand_prism"})
+task("A3.4b", "Boole stage 2 from its selected stage-1 checkpoint", [("REC_CKPT1.boole", P), ("A2.4adm", P),
+     ("L_rec", P), ("ADMIT_TGEN", P)], fam="qwen", lin="boole", ops={"train", "readT", "teacherQ", "pack"},
+     ra=["RA_recovery"], out={"strict_file", "rec_cand_boole"})
+inp("REC_CAND.prism", "a PrismML-lineage candidate", [("L_rec", P)], ["A3.1", "A3.2", "A3.3early", "A3.3late"],
+    fam="qwen", lin="prism")
+inp("REC_CAND.boole", "a Boole-lineage candidate", [("L_rec", P)], ["A3.4", "A3.4b"], fam="qwen", lin="boole")
+task("A3.anchor.boole", "score of the admitted Boole projection, the Boole lineage's anchor", [("A2.4adm", P)] + SC,
+     role="evaluator", fam="qwen", lin="boole", ops={"score"}, ra=["RA_eval"],
+     out={"anchor_rec_boole", "pred_rec_boole", "binary_archive"})
+for lin, anchor_src in (("prism", "A1.3rel.prism"), ("boole", "A3.anchor.boole")):
+    task("A3.sel." + lin, lin + ": final recovery selection on V_select",
+         [("REC_CAND." + lin, P), ("F1s", P), ("V_READY", P), ("B3", P)], fam="qwen", lin=lin,
+         ops={"fwd", "selV", "kl", "teacherQ"}, ra=["RA_recovery"], out={"rec_selection_" + lin})
+    inp("REC_SEL." + lin, lin + ": the selected recovery recipe", [("F1s", P)], ["A3.sel." + lin], fam="qwen", lin=lin)
+    task("A3.confirm." + lin, lin + ": fresh confirmation cohort from the original start",
+         [("REC_SEL." + lin, P), ("L_rec", P), ("ADMIT_TGEN", P)], fam="qwen", lin=lin,
+         ops={"trainF", "readT", "teacherQ", "pack"}, ra=["RA_recovery"],
+         out={"strict_file", "claim_candidate_qwen"})
+    task("A3.score." + lin, lin + ": sealed scores of the confirmation cohort", [("A3.confirm." + lin, P), ("D6", P)] + SC,
+         role="evaluator", fam="qwen", lin=lin, ops={"score"}, ra=["RA_eval"],
+         out={"pred_rec_" + lin, "binary_archive"})
+    inp("ANCHOR_R." + lin, lin + ": the lineage's fixed scored anchor", [("D15", P)], [anchor_src], role="evaluator",
+        fam="qwen", lin=lin)
+    inp("PRED_R." + lin, lin + ": the lineage's sealed predecessor score", [("D15", P)],
+        [anchor_src, "A3.score." + lin], role="evaluator", fam="qwen", lin=lin)
+    claim("R-rungs." + lin, lin + ": R75 to R95 per version", [("A3.score." + lin, D), ("ANCHOR_R." + lin, P),
+          ("PRED_R." + lin, P), ("D6", P), ("D15", P)], fam="qwen", lin=lin)
 
 # ================================================================ formula board
-STARTS = {"strict_file", "start_candidate"}
-run("A4.1", "two canonical unfolded strict floors", [("F0", P), ("A1.2layout", P), ("B3", P), ("CALIB_T", P)],
-    {"fwd", "calT", "teacherQ", "pack"}, ["RA_diag"], produces=STARTS | {"legal_fixed_file"})
-run("T2score", "both canonical floors scored", [("A4.1", P)] + SC, {"score"}, ["RA_eval"], role="evaluator",
-    produces={"anchor_form", "pred_form", "binary_archive"})
-claim("T2", "both floors scored", [("T2score", P)])
-run("A4.1Lf", "forward-only bottleneck ladder on D and V_pilot", [("A4.1", P), ("A1.4", P), ("ADMIT_D", P)],
-    {"fwd", "kl", "pilotV", "readD", "teacherQ"}, ["RA_diag"])
-run("A4.3", "small-decoder pilots on the pinned proxy", [("F1p", P), ("A1.2build", P), ("PROXY_ADMIT", P)], {"trainP"}, ["RA_pilot"])
-static("A4.4spec", "common baseline specification and optimizer fixture", [("A4.3", D), ("A1.7", P)])
-run("A4.4pilot", "common baseline piloted on Qwen development data", [("A4.4spec", P), ("A1.5", P)],
-    {"train", "readT", "teacherQ", "pack"}, ["RA_race"], produces={"strict_file"})
-run("A4.1Lr", "retraining ladder, strict controls", [("A4.1Lf", D), ("A4.4pilot", P)],
-    {"train", "readT", "teacherQ", "pack"}, ["RA_race"], produces={"strict_file"})
-run("A4.2", "compensating start P1", [("A4.1", P), ("A4.3", D), ("CALIB_T", P)], {"fwd", "calT", "teacherQ", "pack"}, ["RA_race"],
-    produces=STARTS)
-run("A4.startgen", "registered start generators P2, P4, P5, P6 and alternative sign patterns",
-    [("F0", P), ("A1.2layout", P), ("B3", P), ("CALIB_T", P)], {"fwd", "calT", "teacherQ", "pack"}, ["RA_race"], produces=STARTS)
-inp("START_CAND", "an immutable legal start candidate", [("F0", P)], ["RTN", "A4.1", "A4.2", "A4.startgen"])
-ARM = {"strict_file", "arm_checkpoint"}
-run("A4.4arm0", "first fixed training stage of one arm from one start", [("START_CAND", P), ("A4.4pilot", P),
-    ("A1.5", P)], {"train", "readT", "teacherQ", "pack"}, ["RA_race"], produces=ARM)
-inp("ARM_CKPT", "an arm checkpoint with its training record", [("A4.4pilot", P)], ["A4.4arm0", "A4.4armN"])
-run("A4.4cut", "a stage cut, extension or next-stage choice on V_select", [("ARM_CKPT", P), ("F1s", P), ("V_READY", P)],
-    {"fwd", "selV", "teacherQ"}, ["RA_race"], produces={"stage_cert"})
-inp("STAGE_CERT", "a versioned stage certificate", [("F1s", P)], ["A4.4cut"])
-run("A4.4armN", "a later fixed training stage from a certified checkpoint", [("STAGE_CERT", P), ("A4.4pilot", P),
-    ("A1.5", P)], {"train", "readT", "teacherQ", "pack"}, ["RA_race"], produces=ARM)
-run("A4.4", "final race selection on V_select", [("ARM_CKPT", P), ("A4.2", D), ("A4.1Lf", D), ("F1s", P),
-    ("V_READY", P)], {"fwd", "selV", "teacherQ"}, ["RA_race"], produces={"recipe_selection"})
-run("A4.4audit", "V_audit: the selector's regret on its frozen compared set, read once", [("A4.4", P)],
-    {"fwd", "auditV", "teacherQ"}, ["RA_race"])
-claim("T3", "the complete design run", [("A4.4", P), ("A4.4audit", D)], role="dev")
-run("A4.startsel", "registered starts compared on V_select", [("START_CAND", P), ("F1s", P), ("V_READY", P)],
-    {"fwd", "selV", "teacherQ"}, ["RA_race"], produces={"start_selection"})
-inp("START_SEL", "a V-selected legal start certificate", [("F1s", P)], ["A4.startsel"])
-run("A4.6", "map-guided arms from the selected start", [("X4_READY", P), ("START_SEL", P), ("A1.5", P),
-    ("A4.4pilot", P)], {"train", "readT", "teacherQ", "pack"}, ["RA_race"], produces={"strict_file", "guided_candidate"})
-run("A4.6einit", "map-guided E_init arm with its own matched initialization control", [("X4_READY", P), ("A1.5", P),
-    ("A4.4pilot", P)], {"train", "readT", "teacherQ", "pack"}, ["RA_race"], produces={"strict_file", "guided_candidate"})
-inp("GUIDED_CAND", "a map-guided candidate", [("A4.4pilot", P)], ["A4.6", "A4.6einit"])
-run("A4.6sel", "map-guided selection on V_select", [("GUIDED_CAND", P), ("F1s", P), ("V_READY", P)],
-    {"fwd", "selV", "teacherQ"}, ["RA_race"], produces={"recipe_selection"})
-run("A4.7", "toward 99%: further candidates after A4.5's receipt", [("A4.5.done", RC), ("A1.5", P)],
-    {"train", "readT", "teacherQ", "pack"}, ["RA_race"], produces={"strict_file"})
-run("A4.7sel", "selection among further candidates on fresh V", [("A4.7", D), ("F1s", P), ("V_READY", P)],
-    {"fwd", "selV", "teacherQ"}, ["RA_race"], produces={"recipe_selection"})
-inp("RECIPE_SEL", "a selected recipe certificate", [("F1s", P)], ["A4.4", "A4.6sel", "A4.7sel"])
-run("A4.5train", "fresh confirmation cohort of a frozen recipe version, packed", [("RECIPE_SEL", P), ("A1.5", P),
-    ("D6", P)], {"trainF", "readT", "teacherQ", "pack"}, ["RA_race"], produces={"strict_file", "claim_candidate"})
-run("A4.5score", "sealed scores of that cohort", [("A4.5train", P), ("D6", P)] + SC, {"score"}, ["RA_eval"],
-    role="evaluator", produces={"pred_form", "binary_archive"})
-receipt("A4.5.done", "fixed-schema completion receipt of an A4.5 cohort; no verdict, fixed timing", "A4.5score")
-inp("ANCHOR_F", "the formula board's canonical covariance-floor anchor score", [("D15", P)], ["T2score"],
-    role="evaluator")
-inp("PRED_F", "the formula lineage's sealed predecessor score (first: the anchor)", [("D15", P)],
-    ["T2score", "A4.5score"], role="evaluator")
-claim("T4", "non-inferior to the released file", [("A4.5score", D), ("A1.3rel.prism", P)], produces={"awarded_claim"})
-claim("F-rungs", "F75 to F95 per version", [("A4.5score", D), ("ANCHOR_F", P), ("PRED_F", P), ("D6", P), ("D15", P)])
-static("T6_REG", "dated comparator registry and eligibility rule", [("D3", P)])
-run("T6_CMP", "registered Qwen comparators scored", [("T6_REG", P)] + SC, {"score"}, ["RA_eval"], role="evaluator",
-    produces={"comparator_score"})
-claim("T6", "Qwen: positive lower bound against its registered comparator", [("A4.5score", D), ("T6_CMP", P)])
-pred("QUAL", "a preregistered qualifying Qwen recipe, guardrails against its anchor and the parent",
-     [("A4.5score", D), ("ANCHOR_F", P), ("RULER_INTEGRITY_CORE", P), ("D3", P), ("D5", P), ("D14", P)],
-     role="adjudicator")
-claim("T8", "99% by the direct contrast, with the guardrail against the parent",
-      [("A4.5score", D), ("RULER_INTEGRITY_CORE", P), ("D5", P)], produces={"awarded_claim"})
+task("A4.1cov", "the canonical unfolded covariance-solved strict floor, the formula anchor's artifact",
+     [("F0", P), ("A1.2layout", P), ("B3", P), ("CALIB_T", P)], fam="qwen", lin="formula",
+     ops={"fwd", "calT", "teacherQ", "pack"}, ra=["RA_diag"],
+     out={"strict_file", "start_candidate", "legal_fixed_file"})
+task("T2score.rtn", "the rounding floor scored", [("RTN", P)] + SC, role="evaluator", fam="qwen",
+     ops={"score"}, ra=["RA_eval"], out={"binary_archive"})
+task("T2score.cov", "the covariance floor scored", [("A4.1cov", P)] + SC, role="evaluator", fam="qwen", lin="formula",
+     ops={"score"}, ra=["RA_eval"], out={"anchor_form", "pred_form", "binary_archive"})
+claim("T2", "both canonical floors scored", [("T2score.rtn", P), ("T2score.cov", P)], fam="qwen")
+task("A4.1Lf", "forward-only bottleneck ladder on D and V_pilot", [("A4.1cov", P), ("A1.4", P), ("ADMIT_D", P),
+     ("ADMIT_VPILOT", P)], fam="qwen", ops={"fwd", "kl", "pilotV", "readD", "teacherQ"}, ra=["RA_diag"])
+task("A4.3", "small-decoder pilots on the pinned proxy", [("F1p", P), ("A1.2build", P), ("PROXY_ADMIT", P)],
+     ops={"trainP"}, ra=["RA_pilot"])
+task("A4.4spec", "common baseline specification and optimizer fixture", [("A4.3", D), ("A1.7", P)], fam="qwen")
+task("A4.4pilot", "common baseline piloted on Qwen development data", [("A4.4spec", P), ("A1.5", P), ("ADMIT_TGEN", P),
+     ("A1.2layout", P)],
+     fam="qwen", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file"})
+task("A4.1Lr", "retraining ladder, strict controls", [("A4.1Lf", D), ("A4.4pilot", P), ("ADMIT_TGEN", P)],
+     fam="qwen", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file"})
+task("A4.2", "compensating start P1", [("A4.1cov", P), ("A4.3", D), ("CALIB_T", P)], fam="qwen",
+     ops={"fwd", "calT", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "start_candidate"})
+task("A4.startgen", "registered start generators P2, P4, P5, P6 and alternative sign patterns",
+     [("F0", P), ("A1.2layout", P), ("B3", P), ("CALIB_T", P)], fam="qwen", ops={"fwd", "calT", "teacherQ", "pack"},
+     ra=["RA_race"], out={"strict_file", "start_candidate"})
+inp("START_CAND", "an immutable legal start candidate", [("F0", P)], ["RTN", "A4.1cov", "A4.2", "A4.startgen"],
+    fam="qwen")
+task("RACE_DESIGN", "frozen design inventory: starts, mechanisms, controls, seeds, stages, budgets, cut rules",
+     [("F1p", P), ("D3", P)], fam="qwen")
+task("A4.4arm0", "first fixed stage of one arm from one start", [("START_CAND", P), ("A4.4pilot", P), ("A1.5", P),
+     ("RACE_DESIGN", P), ("ADMIT_TGEN", P)], fam="qwen", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_race"],
+     out={"strict_file", "arm_checkpoint"})
+task("A4.4armRaw", "the registered raw-text objective arm", [("START_CAND", P), ("A4.4pilot", P), ("RACE_DESIGN", P),
+     ("ADMIT_TRAW", P)], fam="qwen", ops={"train", "readTraw", "pack"}, ra=["RA_race"],
+     out={"strict_file", "arm_checkpoint"})
+inp("ARM_CKPT", "an arm checkpoint with its training record", [("A4.4pilot", P)],
+    ["A4.4arm0", "A4.4armRaw", "A4.4armN"], fam="qwen")
+task("A4.4cut", "a stage cut or next-stage choice on V_select", [("ARM_CKPT", P), ("F1s", P), ("V_READY", P),
+     ("B3", P), ("RACE_DESIGN", P)], fam="qwen", ops={"fwd", "selV", "kl", "teacherQ"}, ra=["RA_race"],
+     out={"stage_cert"})
+inp("STAGE_CERT", "a versioned stage certificate", [("F1s", P)], ["A4.4cut"], fam="qwen")
+task("A4.4armN", "a later fixed stage from a certified checkpoint", [("STAGE_CERT", P), ("A4.4pilot", P),
+     ("A1.5", P), ("ADMIT_TGEN", P)], fam="qwen", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_race"],
+     out={"strict_file", "arm_checkpoint"})
+pred("RACE_COMPLETE", "every required arm, control and cut of the frozen design has its record",
+     [("RACE_DESIGN", P), ("A4.4arm0", D), ("A4.4armRaw", D), ("A4.4armN", D), ("A4.4cut", D), ("A4.2", D),
+      ("A4.1Lf", D)], fam="qwen")
+task("A4.4", "final race selection on V_select over the complete design", [("RACE_COMPLETE", P), ("ARM_CKPT", P),
+     ("F1s", P), ("V_READY", P), ("B3", P)], fam="qwen", ops={"fwd", "selV", "kl", "teacherQ"}, ra=["RA_race"],
+     out={"recipe_selection"})
+task("A4.4audit", "V_audit: selector regret on the locked compared set, read once", [("A4.4", P),
+     ("RESERVE_AUDITOR_READY", P), ("V_READY", P), ("F1s", P)], role="reserve_audit", fam="qwen",
+     ops={"fwd", "auditV", "teacherQ"}, ra=["RA_race"])
+claim("T3", "the complete design run", [("A4.4", P), ("A4.4audit", D)], fam="qwen")
+task("A4.startsel", "registered starts compared on V_select", [("START_CAND", P), ("F1s", P), ("V_READY", P),
+     ("B3", P)], fam="qwen", ops={"fwd", "selV", "kl", "teacherQ"}, ra=["RA_race"], out={"start_selection"})
+inp("START_SEL", "a V-selected legal start certificate", [("F1s", P)], ["A4.startsel"], fam="qwen")
+task("A4.6", "map-guided arms from the selected start", [("X4_READY", P), ("START_SEL", P), ("A1.5", P),
+     ("A4.4pilot", P), ("ADMIT_TGEN", P)], fam="qwen", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_race"],
+     out={"strict_file", "guided_candidate"})
+task("A4.6einit", "map-guided E_init arm with its matched initialization control", [("X4_READY", P), ("A1.5", P),
+     ("A4.4pilot", P), ("ADMIT_TGEN", P)], fam="qwen", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_race"],
+     out={"strict_file", "guided_candidate"})
+inp("GUIDED_CAND", "a map-guided candidate", [("A4.4pilot", P)], ["A4.6", "A4.6einit"], fam="qwen")
+task("A4.6sel", "map-guided selection on V_select", [("GUIDED_CAND", P), ("F1s", P), ("V_READY", P), ("B3", P)],
+     fam="qwen", ops={"fwd", "selV", "kl", "teacherQ"}, ra=["RA_race"], out={"recipe_selection"})
+task("A4.7", "toward 99%: further candidates after the A4.5 request's receipt", [("RECEIPT.a45", RC), ("A1.5", P),
+     ("ADMIT_TGEN", P), ("A1.2layout", P)], fam="qwen", ops={"train", "readT", "teacherQ", "pack"}, ra=["RA_race"],
+     out={"strict_file"})
+task("A4.7vdraw", "a fresh selection panel drawn and admitted under its own query manifest", [("A1.4", P),
+     ("ADMIT_VFINAL", P)], fam="qwen")
+task("F1s.v2", "selection lock for the fresh panel's selector version", [("A4.7vdraw", P), ("F1p", P)], fam="qwen")
+task("A4.7sel", "selection among further candidates on the fresh panel", [("A4.7", D), ("F1s.v2", P),
+     ("A4.7vdraw", P), ("B3", P)], fam="qwen", ops={"fwd", "selVfresh", "kl", "teacherQ"}, ra=["RA_race"],
+     out={"recipe_selection"})
+inp("RECIPE_SEL", "a selected recipe certificate", [("F1p", P)], ["A4.4", "A4.6sel", "A4.7sel"], fam="qwen")
+task("A4.5train", "fresh confirmation cohort of a frozen recipe version, packed", [("RECIPE_SEL", P), ("A1.5", P),
+     ("ADMIT_TGEN", P), ("D6", P)], fam="qwen", lin="formula", ops={"trainF", "readT", "teacherQ", "pack"},
+     ra=["RA_race"], out={"strict_file", "claim_candidate_qwen"})
+task("A4.5score", "sealed scores of that cohort", [("A4.5train", P), ("D6", P)] + SC, role="evaluator", fam="qwen",
+     lin="formula", ops={"score"}, ra=["RA_eval"], out={"pred_form", "binary_archive"})
+request("a45", "an A4.5 confirmation cohort", [("RECIPE_SEL", P)], "A4.5score", "to A4.7 only", fam="qwen")
+inp("ANCHOR_F", "the formula board's canonical covariance-floor anchor score", [("D15", P)], ["T2score.cov"],
+    role="evaluator", fam="qwen", lin="formula")
+inp("PRED_F", "the formula lineage's sealed predecessor score", [("D15", P)], ["T2score.cov", "A4.5score"],
+    role="evaluator", fam="qwen", lin="formula")
+claim("T4", "non-inferior to the released file", [("A4.5score", D), ("A1.3rel.prism", P)], fam="qwen",
+      out={"awarded_qwen"})
+claim("F-rungs", "F75 to F95 per version", [("A4.5score", D), ("ANCHOR_F", P), ("PRED_F", P), ("D6", P), ("D15", P)],
+      fam="qwen", lin="formula")
+task("T6_REG", "dated comparator registry and eligibility rule", [("D3", P)])
+task("T6_CMP", "registered Qwen comparators scored", [("T6_REG", P)] + SC, role="evaluator", fam="qwen",
+     ops={"score"}, ra=["RA_eval"], out={"comparator_score"})
+claim("T6", "Qwen against its registered comparator", [("A4.5score", D), ("T6_CMP", P)], fam="qwen")
+pred("QUAL", "a qualifying Qwen recipe: retention bound at least 70%, guardrails against anchor and predecessor",
+     [("A4.5score", D), ("ANCHOR_F", P), ("PRED_F", P), ("RULER_INTEGRITY_CORE", P), ("D3", P), ("D5", P),
+      ("D14", P)], role="adjudicator", fam="qwen")
+claim("T8", "99% by the direct contrast, with the D3 guardrail against anchor and predecessor",
+      [("A4.5score", D), ("RULER_INTEGRITY_CORE", P), ("ANCHOR_F", P), ("PRED_F", P), ("D5", P)], fam="qwen",
+      out={"awarded_qwen"})
 
 # ================================================================ transfer
 for f in FAMS:
-    run("A5." + f + ".pin", f + ": the single effective-parent registry entry, parity", [], {"fwd"}, ["RA_ref"],
-        produces={"effective_parent_" + f})
-    static("FAM_LOCK." + f, f + ": family scoring protocol lock", [("A5." + f + ".pin", P), ("RULER_ITEMS", P),
-           ("A1.3build", P), ("D4", P)])
-node("F2", "lock F2: the first awarded QUAL certificate and both target specifications; releases only the frozen "
-     "recipe identity (D14)", [("QUAL", P), ("D3", P)] + [("A5." + f + ".pin", P) for f in FAMS] +
-     [("FAM_LOCK." + f, P) for f in FAMS], role="declass")
-run("A5.check350", "the frozen implementation's LFM2-350M engineering check; no quality read", [("F2", P),
-    ("ADMIT_ENG", P), ("A1.2build", P)], {"fwd", "trainE"}, ["RA_transfer"])
+    task("A5." + f + ".pin", f + ": the single effective-parent registry entry, parity on fixtures", [("FIXTURE", P)],
+         fam=f, ops={"fwdFix"}, ra=["RA_ref"], out={"effective_parent"})
+    task("FAM_LOCK." + f, f + ": family scoring protocol lock", [("A5." + f + ".pin", P), ("RULER_ITEMS.pub", P),
+         ("A1.3build", P), ("D4", P)], fam=f)
+node("F2", "lock F2: the first awarded QUAL and both target specifications; releases only the frozen recipe identity",
+     [("QUAL", P), ("D3", P)] + [("A5." + f + ".pin", P) for f in FAMS] + [("FAM_LOCK." + f, P) for f in FAMS],
+     kind="task", role="declass")
+task("A5.check350", "the frozen implementation's LFM2-350M engineering check", [("F2", P), ("ADMIT_ENG", P),
+     ("A1.2build", P), ("FIXTURE", P)], fam="lfm2", ops={"fwdFix", "trainE"}, ra=["RA_transfer"])
 for f in FAMS:
     a = "A5." + f
-    run(a + ".gen", f + ": target data generation from admitted prompts", [("F2", P), ("ADMIT_PROMPTS." + f, P)],
-        {"genF", "teacher_" + f}, ["RA_data"], produces={"generated_batch"})
-    run(a + ".desc", f + ": descendant screen", [(a + ".gen", D), ("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], {"embed"}, ["RA_data"],
-        role="steward", produces={"admission_t_" + f})
-    inp("ADMIT_T." + f, f + ": admitted target text and cache", [("EXCLUSION_LOCK", P)], [a + ".desc"], role="steward")
-    run(a + ".parent", f + ": parent denominator and repeatability", [("F2", P), ("FAM_LOCK." + f, P), ("EVALUATOR", P)],
-        {"score_" + f}, ["RA_eval"], role="evaluator")
+    task(a + ".gen", f + ": target generation from admitted family prompts", [("F2", P), ("ADMIT_PROMPTS." + f, P),
+         ("A5." + f + ".pin", P)], fam=f, ops={"gen_" + f, "teacher_" + f}, ra=["RA_data"], out={"generated_batch"})
+    task(a + ".desc", f + ": descendant screen and target cache", [(a + ".gen", D), ("EXCLUSION_LOCK", P),
+         ("STEWARD_READY", P)], role="steward_priv", fam=f, ops={"embed"}, ra=["RA_data"],
+         out={"target_admission_" + f})
+    inp("ADMIT_TGEN." + f, f + ": admitted target text and cache", [("EXCLUSION.pub", P)], [a + ".desc"],
+        role="declass", fam=f)
+    task(a + ".parent", f + ": parent denominator and repeatability", [("F2", P), ("FAM_LOCK." + f, P),
+         ("EVALUATOR", P)], role="evaluator", fam=f, ops={"scoreParent_" + f}, ra=["RA_eval"])
     pred("FAM_INTEGRITY." + f, f + ": valid parent denominator, repeatability, coverage", [(a + ".parent", D)],
-         role="evaluator")
-    run(a + ".conv", f + ": frozen conversion, packed before scoring", [("F2", P), ("A5.check350", P),
-        ("ADMIT_T." + f, P), ("F1p", P)], {"trainF", "teacher_" + f, "readT_" + f, "pack"}, ["RA_transfer"],
-        produces={"strict_file", "claim_candidate"})
+         role="evaluator", fam=f)
+    task(a + ".conv", f + ": frozen conversion, packed before scoring", [("F2", P), ("A5.check350", P),
+         ("ADMIT_TGEN." + f, P), ("F1p", P)], fam=f, ops={"trainF", "teacher_" + f, "readT_" + f, "pack"},
+         ra=["RA_transfer"], out={"strict_file_" + f, "claim_candidate_" + f})
     deps = [(a + ".conv", P), ("FAM_INTEGRITY." + f, P), ("FAM_LOCK." + f, P), ("EVALUATOR", P)]
     if f == "lfm3":
-        deps.append(("A5.lfm2.done", RC))
-    run(a + ".score", f + ": primary transfer scored", deps, {"score_" + f}, ["RA_eval"], role="evaluator",
-        produces={"binary_archive_" + f})
-    receipt(a + ".done", f + ": fixed completion envelope, scientific or registered technical", a + ".score")
-    run(a + ".floor", f + ": the target's strict floor, a mandatory attempted diagnostic", [("F2", P),
-        ("A5." + f + ".pin", P), ("CALIB_T." + f, P)], {"fwd", "calT_" + f, "teacher_" + f, "pack"}, ["RA_transfer"], produces={"strict_file"})
-    run(a + ".floorscore", f + ": floor scored after the primary attempt", [(a + ".floor", P),
-        ("FAM_INTEGRITY." + f, P), ("FAM_LOCK." + f, P), ("EVALUATOR", P), (a + ".done", RC)], {"score_" + f},
-        ["RA_eval"], role="evaluator")
-    run("T6_CMP." + f, f + ": registered comparators scored after the primary attempt", [("T6_REG", P), ("F2", P),
-        ("FAM_INTEGRITY." + f, P), ("FAM_LOCK." + f, P), ("EVALUATOR", P), (a + ".done", RC)], {"score_" + f},
-        ["RA_eval"], role="evaluator")
-claim("T5a", "transfer test on LFM2", [("A5.lfm2.score", D), ("FAM_INTEGRITY.lfm2", P)], produces={"awarded_claim"})
-claim("T5b", "transfer test on LFM3", [("A5.lfm3.score", D), ("FAM_INTEGRITY.lfm3", P)], produces={"awarded_claim"})
-claim("T6-LFM2", "LFM2 against its registered comparator", [("A5.lfm2.score", D), ("T6_CMP.lfm2", P)])
-claim("T6-LFM3", "LFM3 against its registered comparator", [("A5.lfm3.score", D), ("T6_CMP.lfm3", P)])
+        deps.append(("RECEIPT.lfm2", RC))
+    task(a + ".score", f + ": primary transfer scored", deps, role="evaluator", fam=f, ops={"score_" + f},
+         ra=["RA_eval"], out={"binary_archive_" + f})
+    request(f, f + "'s primary transfer", [("F2", P)], a + ".score", "to the next family's primary score and this "
+            "family's comparator and floor scores", fam=f)
+    task(a + ".floor", f + ": the target's strict floor, a mandatory attempted diagnostic", [("F2", P),
+         ("A5." + f + ".pin", P), ("CALIB_T." + f, P), ("A1.2build", P)], fam=f, ops={"fwd", "calT_" + f, "teacher_" + f, "pack"},
+         ra=["RA_transfer"], out={"strict_file_" + f})
+    task(a + ".floorscore", f + ": floor scored after the primary request", [(a + ".floor", P),
+         ("FAM_INTEGRITY." + f, P), ("FAM_LOCK." + f, P), ("EVALUATOR", P), ("RECEIPT." + f, RC)], role="evaluator",
+         fam=f, ops={"score_" + f}, ra=["RA_eval"], out={"binary_archive_" + f})
+    task("T6_CMP." + f, f + ": registered comparators scored after the primary request", [("T6_REG", P), ("F2", P),
+         ("FAM_INTEGRITY." + f, P), ("FAM_LOCK." + f, P), ("EVALUATOR", P), ("RECEIPT." + f, RC)],
+         role="evaluator", fam=f, ops={"score_" + f}, ra=["RA_eval"], out={"comparator_score"})
+claim("T5a", "transfer test on LFM2", [("A5.lfm2.score", D), ("FAM_INTEGRITY.lfm2", P)], fam="lfm2",
+      out={"awarded_lfm2"})
+claim("T5b", "transfer test on LFM3", [("A5.lfm3.score", D), ("FAM_INTEGRITY.lfm3", P)], fam="lfm3",
+      out={"awarded_lfm3"})
+claim("T6-LFM2", "LFM2 against its registered comparator", [("A5.lfm2.score", D), ("T6_CMP.lfm2", P)], fam="lfm2")
+claim("T6-LFM3", "LFM3 against its registered comparator", [("A5.lfm3.score", D), ("T6_CMP.lfm3", P)], fam="lfm3")
 
-# ================================================================ replication
-inp("REPL_TARGET", "an awarded claim certificate; releases its frozen recipe, cohort and margins", [("D7", P)],
-    ["T4", "T8", "T5a", "T5b"], role="declass")
-run("A6.train", "exact replay or fresh replication of one claimed result, packed", [("REPL_TARGET", P), ("D7", P),
-    ("F1p", P)], {"trainF", "pack"}, ["RA_repl"], produces={"strict_file"})
-run("A6.score", "Qwen replication scored", [("A6.train", P)] + SC, {"score"}, ["RA_eval"], role="evaluator",
-    produces={"binary_archive"})
-for f in FAMS:
-    run("A6.score." + f, f + ": replication scored", [("A6.train", P), ("FAM_INTEGRITY." + f, P),
-        ("FAM_LOCK." + f, P), ("EVALUATOR", P)], {"score_" + f}, ["RA_eval"], role="evaluator",
-        produces={"binary_archive_" + f})
-claim("T7", "replication of each claimed result, T7a and T7b", [("A6.score", D)])
+# ================================================================ replication, per awarded claim
+CLAIMS = {"T4": "qwen", "T8": "qwen", "T5a": "lfm2", "T5b": "lfm3"}
+for cl, f in CLAIMS.items():
+    teach = "teacherQ" if f == "qwen" else "teacher_" + f
+    readt = "readT" if f == "qwen" else "readT_" + f
+    adm = "ADMIT_TGEN" if f == "qwen" else "ADMIT_TGEN." + f
+    integ = [("RULER_INTEGRITY_CORE", P), ("F0", P)] if f == "qwen" else [("FAM_INTEGRITY." + f, P),
+                                                                          ("FAM_LOCK." + f, P)]
+    pin = ("A1.1", P) if f == "qwen" else ("A5." + f + ".pin", P)
+    sop = "score" if f == "qwen" else "score_" + f
+    node("REPL_TARGET." + cl, cl + ": the awarded claim's frozen recipe, cohort, protocol and margins",
+         [(cl, P), ("D7", P)], kind="input", producers=[cl], role="declass", fam=f)
+    for mode in ("replay", "fresh"):
+        task("A6." + mode + "." + cl, cl + ": " + ("exact replay" if mode == "replay" else "fresh replication") +
+             ", packed", [("REPL_TARGET." + cl, P), ("D7", P), ("F1p", P), (adm, P), pin, ("A1.2build", P)], fam=f,
+             ops={"trainF", teach, readt, "pack"}, ra=["RA_repl"],
+             out={"strict_file" if f == "qwen" else "strict_file_" + f})
+        task("A6." + mode + "score." + cl, cl + ": " + mode + " scored", [("A6." + mode + "." + cl, P), ("EVALUATOR", P)]
+             + integ, role="evaluator", fam=f, ops={sop}, ra=["RA_eval"],
+             out={"binary_archive" if f == "qwen" else "binary_archive_" + f})
+    claim("T7a." + cl, cl + ": exact replay matches", [("A6.replayscore." + cl, D)], fam=f)
+    claim("T7b." + cl, cl + ": fresh replication equivalent", [("A6.freshscore." + cl, D)], fam=f)
 
-# ================================================================ hold-out H
-static("H_CLAIM", "immutable claim registration: candidate, reference, family, endpoint, power, alpha", [("D3", P)])
-static("H_ALLOC", "H steward allocates an independently authored panel for the registered claim",
-       [("STEWARD_READY", P), ("EXCLUSION_LOCK", P), ("H_CLAIM", P)], role="H")
-static("H_ADMIT", "independent authoring, overlap screen against R, T, V, D and other H, sealed membership",
-       [("H_ALLOC", P), ("EXCLUSION_LOCK", P)], role="H")
-inp("CLAIM_CAND", "a frozen cohort whose claim needs H", [("D3", P)], ["A4.5train", "A3.confirm", "A5.lfm2.conv",
-                                                                        "A5.lfm3.conv"])
-run("H_CONFIRM", "isolated H confirmation, result to the adjudicator only", [("H_ADMIT", P), ("H_CLAIM", P),
-    ("CLAIM_CAND", P)] + SC, {"scoreH"}, ["RA_eval"], role="H")
-claim("BROAD_CLAIM", "a registered broad or exposed-lineage claim, adjudicated on H", [("H_CONFIRM", D), ("H_CLAIM", P)])
+# ================================================================ sealed audits of otherwise unscored artifacts
+for f in ALLF:
+    sfx = "" if f == "qwen" else "." + f
+    sop = "score" if f == "qwen" else "score_" + f
+    integ = [("RULER_INTEGRITY_CORE", P), ("F0", P)] if f == "qwen" else [("FAM_INTEGRITY." + f, P),
+                                                                          ("FAM_LOCK." + f, P)]
+    task("AUDITSCORE." + f, f + ": sealed benchmark audit of an eligible unscored strict file; never counted",
+         [("X2_FILE" + sfx, P), ("AUDIT_ONLY_AUTH", P), ("EVALUATOR", P)] + integ, role="evaluator", fam=f,
+         ops={sop}, ra=["RA_eval"], out={"binary_archive" if f == "qwen" else "binary_archive_" + f})
+
+# ================================================================ hold-out H, per family
+for f in ALLF:
+    integ = [("RULER_INTEGRITY_CORE", P)] if f == "qwen" else [("FAM_INTEGRITY." + f, P), ("FAM_LOCK." + f, P)]
+    prods = ["A4.5train", "A3.confirm.prism", "A3.confirm.boole"] if f == "qwen" else ["A5." + f + ".conv"]
+    task("H_CLAIM." + f, f + ": restricted claim registration: cohort, reference, protocol, endpoint, power, alpha",
+         [("D3", P)], role="adjudicator", fam=f)
+    task("H_ALLOC." + f, f + ": independently authored panel allocated", [("STEWARD_READY", P), ("EXCLUSION_LOCK", P),
+         ("H_CLAIM." + f, P)], role="H", fam=f)
+    task("H_ADMIT." + f, f + ": overlap screen against R, T, V, D and other H; sealed membership",
+         [("H_ALLOC." + f, P), ("EXCLUSION_LOCK", P)], role="H", fam=f)
+    inp("CLAIM_CAND." + f, f + ": a frozen cohort whose claim needs H", [("D3", P)], prods, fam=f)
+    task("H_CONFIRM." + f, f + ": isolated H confirmation, to the adjudicator only", [("H_ADMIT." + f, P),
+         ("H_CLAIM." + f, P), ("CLAIM_CAND." + f, P), ("EVALUATOR", P)] + integ, role="H", fam=f,
+         ops={"scoreH_" + f}, ra=["RA_eval"])
+    rev = ("A4.5score", D) if f == "qwen" else ("A5." + f + ".score", D)
+    claim("BROAD_CLAIM." + f, f + ": a registered broad claim joined with its required R evidence",
+          [("H_CONFIRM." + f, D), ("H_CLAIM." + f, P), rev], fam=f)
 
 # ================================================================ map, Qwen
-run("B4p", "first measurement on the parent", [("B3", P), ("ADMIT_D", P)], {"fwd", "readD", "dict", "teacherQ"},
-    ["RA_map"])
-claim("MAP-FIRST", "all 56 sites measured", [("B4p", P), ("D10", P)], role="dev")
-run("B4d", "first damage view on PrismML's file", [("B4p", D), ("A2.3pre", P), ("RTN", P), ("ADMIT_D", P)],
-    {"fwd", "readD", "teacherQ"}, ["RA_map"])
-run("B4d.boole", "first damage view on Boole's file", [("B4p", D), ("A2.3pre.boole", P), ("RTN", P), ("ADMIT_D", P)],
-    {"fwd", "readD", "teacherQ"}, ["RA_map"])
-pred("S4.prism", "S4 evidence for PrismML's file", [("A2.3", D), ("B4d", D)])
-pred("S4.boole", "S4 evidence for Boole's file", [("A2.3.boole", D), ("B4d.boole", D)])
-run("B5native", "exact native ledger", [("B3", P), ("B2", P), ("ADMIT_D", P)], {"fwd", "readD", "teacherQ"}, ["RA_map"])
-claim("MAP-M2", "exact native ledger", [("B5native", P)], role="dev")
-run("B5overlay", "semantic overlay", [("B5native", P), ("B4p", D)], {"fwd", "readD", "dict"}, ["RA_map"])
-run("B6", "labels proposed, role hypotheses", [("B5overlay", P)], {"fwd", "readD", "label"}, ["RA_map"],
-    produces={"role_hypothesis"})
-run("B7native", "structural wiring", [("B5native", P)], {"fwd", "readD"}, ["RA_map"])
-run("B7sem", "provisional semantic wiring for hypothesis construction", [("B5overlay", P), ("B6", D)],
-    {"fwd", "readD"}, ["RA_map"])
+task("SITES.qwen", "the closed structural site and operation universe of the Qwen parent", [("B1", P)], fam="qwen")
+task("B4.basis", "per-site dictionary compatibility: a published basis, a local fallback fit, or native-only",
+     [("B3", P), ("ADMIT_D", P)], fam="qwen", ops={"fwd", "readD", "dict"}, ra=["RA_map"], out={"basis"}, floor="B3")
+inp("BASIS", "a compatible basis certificate per affected site", [("B3", P)], ["B4.basis"], fam="qwen")
+task("B4p", "first measurement on the parent", [("B3", P), ("BASIS", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "readD", "teacherQ"}, ra=["RA_map"])
+claim("MAP-FIRST", "all 56 sites measured", [("B4p", P), ("D10", P)], role="dev", fam="qwen")
+task("B4d", "first damage view on PrismML's file", [("B4p", D), ("A2.3pre", P), ("RTN", P), ("ADMIT_D", P)],
+     fam="qwen", ops={"fwd", "readD", "teacherQ"}, ra=["RA_map"])
+task("B4d.boole", "first damage view on Boole's file", [("B4p", D), ("A2.3pre.boole", P), ("RTN", P), ("ADMIT_D", P)],
+     fam="qwen", ops={"fwd", "readD", "teacherQ"}, ra=["RA_map"])
+pred("S4.prism", "S4 evidence for PrismML's file", [("A2.3", D), ("B4d", D)], fam="qwen")
+pred("S4.boole", "S4 evidence for Boole's file", [("A2.3.boole", D), ("B4d.boole", D)], fam="qwen")
+task("B5native", "exact native ledger", [("B3", P), ("B2", P), ("ADMIT_D", P), ("SITES.qwen", P)], fam="qwen",
+     ops={"fwd", "readD", "teacherQ"}, ra=["RA_map"])
+claim("MAP-M2", "exact native ledger", [("B5native", P)], role="dev", fam="qwen")
+task("B5overlay", "semantic overlay on compatible bases", [("B5native", P), ("BASIS", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "readD", "dict"}, ra=["RA_map"], floor="B3")
+task("B6", "labels proposed and role hypotheses", [("B5overlay", P), ("LABEL_TOOL", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "readD", "labelModel"}, ra=["RA_map"], out={"role_hypothesis"}, floor="B3")
+task("B7native", "exact native wiring build, a static structural certificate", [("B5native", P)], fam="qwen")
+task("B7cov", "measured coverage of conditioned native edges", [("B7native", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "readD"}, ra=["RA_map"])
+task("B7sem", "provisional semantic wiring for hypothesis construction", [("B5overlay", P), ("B6", D), ("ADMIT_D", P)],
+     fam="qwen", ops={"fwd", "readD"}, ra=["RA_map"])
 for lk in ("ROLE", "SITE", "PATH"):
-    static("D12_" + lk, "D12_" + lk + "_LOCK", [("D12", P), ("B3", P)])
-run("B8.first", "first-site discovery", [("B6", D), ("B7sem", D), ("B3", P), ("ADMIT_D", P)], {"fwd", "readD", "interv"}, ["RA_map"],
-    produces={"role_hypothesis"})
-run("B8.site", "site discovery, one per site", [("B6", D), ("B7sem", D), ("B3", P), ("ADMIT_D", P)], {"fwd", "readD", "interv"}, ["RA_map"],
-    produces={"role_hypothesis", "site_discovery"})
-inp("ROLE_HYP", "an immutable registered role hypothesis", [("D12_ROLE", P)], ["B6", "B8.first", "B8.site"])
-run("B8.roletest", "a preregistered confirmatory role test", [("ROLE_HYP", P), ("D12_ROLE", P)],
-    {"fwd", "readD", "interv"}, ["RA_map"], produces={"role_result"})
-inp("ROLE_RESULT", "a valid role-test result", [("D12_ROLE", P)], ["B8.roletest"])
-pred("B8.role", "a role certificate", [("ROLE_RESULT", P), ("D12_ROLE", P)])
-pred("ROLE_SET", "the exact role set a site's frozen contribution inventory requires", [("B8.role", P)])
-pred("ATLAS", "a partial Qwen parent atlas: inventoried parts, coverage, unresolved roles",
-     [("B8.role", P), ("B5native", P)], produces={"parent_atlas"})
-pred("VALID_WIRING", "validated semantic wiring on validated roles, unresolved coverage named",
-     [("B7sem", D), ("B8.role", P), ("B7native", P)])
+    task("D12_" + lk, "D12_" + lk + "_LOCK", [("D12", P), ("B3", P)], fam="qwen")
+task("B8.first", "first-site discovery", [("B6", D), ("B7sem", D), ("B3", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "readD", "dict", "interv"}, ra=["RA_map"], out={"role_hypothesis"}, floor="B3")
+task("B8.site", "site discovery, one per site", [("B6", D), ("B7sem", D), ("B3", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "readD", "dict", "interv"}, ra=["RA_map"], out={"role_hypothesis"}, floor="B3")
+inp("ROLE_HYP", "an immutable registered role hypothesis", [("D12_ROLE", P)], ["B6", "B8.first", "B8.site"], fam="qwen")
+task("B8.roletest", "a preregistered confirmatory role test", [("ROLE_HYP", P), ("D12_ROLE", P), ("ADMIT_D", P)],
+     fam="qwen", ops={"fwd", "readD", "interv"}, ra=["RA_map"], out={"role_result"}, floor="B3")
+inp("ROLE_RESULT", "a valid role-test result", [("D12_ROLE", P)], ["B8.roletest"], fam="qwen")
+pred("B8.role", "a role certificate", [("ROLE_RESULT", P), ("D12_ROLE", P)], fam="qwen")
+task("ROLE_INVENTORY", "the frozen contribution inventory of each site", [("B5native", P), ("SITES.qwen", P)],
+     fam="qwen")
+pred("ROLE_SET", "the exact role set a site's frozen inventory requires (a complete-set join)",
+     [("B8.role", P), ("ROLE_INVENTORY", P)], fam="qwen")
+pred("ATLAS", "a partial Qwen parent atlas with coverage and unresolved roles", [("B8.role", P), ("B5native", P)],
+     fam="qwen", out={"parent_atlas_qwen"})
+pred("VALID_WIRING", "validated semantic wiring over the complete inventory, unresolved coverage named",
+     [("B7sem", D), ("B7cov", P), ("ROLE_SET", P), ("B7native", P)], fam="qwen")
 claim("MAP-WIRING", "native and validated semantic wiring", [("B7native", P), ("VALID_WIRING", P), ("D12", P)],
-      role="dev")
-run("B8.confirm", "a site's closure on a fresh panel", [("B8.site", D), ("ROLE_SET", P), ("D12_SITE", P)],
-    {"fwd", "readD", "interv"}, ["RA_map"])
-claim("MAP-L-sites", "MAP-L{n}-{site}, each its own predicate", [("B8.confirm", P)], role="dev")
-pred("B8.all", "56 distinct, compatible site closures on one version", [("MAP-L-sites", P)])
-run("B9", "joint closure and widening", [("B8.all", P), ("B5native", P), ("D12_SITE", P)], {"fwd", "readD", "interv"},
-    ["RA_map"])
-run("B10parent", "per-item benchmark paths of the parent", [("RULER_INTEGRITY_CORE", P), ("B8.role", P),
-    ("D12_PATH", P), ("AUDIT_AUTH", P), ("AUDITOR_READY", P)], {"auditQ", "fwd", "interv"}, ["RA_map"], role="auditor", produces={"parent_item_paths"})
-claim("MAP-M4", "every benchmark path of the parent", [("B10parent", P)])
-inp("X5", "one evaluated Qwen 1-bit artifact's archive and audit permission", [("EVALUATOR", P)],
-    ["T2score", "A3.score", "A3.anchor.boole", "A4.5score", "A1.3rel.prism", "A1.3rel.boole", "A6.score"],
-    role="evaluator")
-inp("PARENT_ATLAS", "a partial parent atlas of the file's own family", [("D12", P)],
-    ["ATLAS", "B13.lfm2.atlas", "B13.lfm3.atlas"])
-inp("PARENT_PATHS", "the same family's per-item parent traces", [("D12", P)],
-    ["B10parent", "B13.lfm2.paths", "B13.lfm3.paths"], role="auditor")
-inp("X2_FILE", "an exact packed strict file with lineage, family and scope", [("A1.2build", P)], [])
-run("B11", "full damage gauge, one per X2 file", [("X2_FILE", P), ("PARENT_ATLAS", P), ("A1.2build", P),
-    ("ADMIT_D", P)], {"fwd", "readD", "dict", "interv"}, ["RA_map"])
-for rel in ("prism", "boole"):
-    run("B11." + rel, "full damage gauge on the released " + rel + " file", [("ATLAS", P), ("A2.1cfg." + rel, P),
-        ("ADMIT_D", P)], {"fwd", "readD", "teacherQ", "dict", "interv"}, ["RA_map"])
-claim("MAP-GAUGE", "three-view audit of both released files", [("B11.prism", P), ("B11.boole", P)], role="dev")
-claim("MAP-1BIT", "MAP-1BIT-{file}, per content hash", [("B11", P), ("D11", P)], role="dev")
-# the child's own six-level map: one template per X2 file, instantiated per family, resting on its own floor
-CHILD_D = {"qwen": "ADMIT_D", "lfm2": "ADMIT_D.lfm2", "lfm3": "ADMIT_D.lfm3"}
-CHILD_READ = {"qwen": "readD", "lfm2": "readD_lfm2", "lfm3": "readD_lfm3"}
-for fam in ("qwen",) + FAMS:
-    c, rd = "CHILD." + fam, CHILD_READ[fam]
-    run(c + ".struct", fam + " child: byte inventory, rebuild, native ledger and its own floor on its exact bytes",
-        [("X2_FILE", P), (CHILD_D[fam], P)], {"fwd", rd}, ["RA_map"])
-    static(c + ".locks", fam + " child: role, site and path locks from its own pilot", [("D12", P), (c + ".struct", P)])
-    run(c + ".disc", fam + " child: dictionaries, labels and discovery", [(c + ".struct", P)], {"fwd", rd, "dict"},
-        ["RA_map"])
-    run(c + ".roletest", fam + " child: preregistered role test", [(c + ".disc", D), (c + ".locks", P),
-        (c + ".struct", P)], {"fwd", rd, "interv"}, ["RA_map"], produces={"child_role_result_" + fam})
-    inp("CHILD_ROLE_RESULT." + fam, fam + " child: a valid role-test result", [(c + ".locks", P)], [c + ".roletest"])
-    pred(c + ".role", fam + " child: role certificate", [("CHILD_ROLE_RESULT." + fam, P), (c + ".locks", P)])
-    pred(c + ".wiring", fam + " child: validated semantic wiring", [(c + ".disc", D), (c + ".role", P)])
-    run(c + ".sites", fam + " child: site closures", [(c + ".role", P), (c + ".locks", P), (c + ".struct", P)],
-        {"fwd", rd, "interv"}, ["RA_map"])
-    run(c + ".joint", fam + " child: joint closure and widening", [(c + ".sites", P), (c + ".struct", P)],
-        {"fwd", rd, "interv"}, ["RA_map"])
-    for k in (".disc", ".roletest", ".sites", ".joint"):
-        FLOOR[c + k] = c + ".struct"
-run("B10model", "Qwen-family 1-bit file's per-item paths beside the parent's", [("X5", P), ("PARENT_ATLAS", P),
-    ("PARENT_PATHS", P), ("CHILD.qwen.role", P), ("CHILD.qwen.locks", P), ("AUDIT_AUTH", P), ("AUDITOR_READY", P)],
-    {"auditQ", "fwd", "interv"}, ["RA_map"], role="auditor")
-FLOOR["B10model"] = "CHILD.qwen.struct"
-claim("MAP-CHILD", "one Qwen-family file's own six-level map", [("CHILD.qwen.struct", P), ("CHILD.qwen.wiring", P),
-      ("CHILD.qwen.sites", P), ("CHILD.qwen.joint", P), ("B10model", P), ("B11", P)])
-run("B12", "map weights for the race (X4), one per role", [("B8.role", P), ("ADMIT_D", P)], {"fwd", "readD"}, ["RA_map"])
-pred("X4_READY", "a delivered X4 certificate", [("B12", P)])
+      role="dev", fam="qwen")
+task("B8.confirm", "a site's closure on a fresh panel", [("B8.site", D), ("ROLE_SET", P), ("D12_SITE", P),
+     ("ADMIT_D", P)], fam="qwen", ops={"fwd", "readD", "interv"}, ra=["RA_map"], floor="B3")
+claim("MAP-L-sites", "MAP-L{n}-{site}, each its own predicate", [("B8.confirm", P)], role="dev", fam="qwen")
+pred("B8.all", "a complete-set join: every site of the universe closed, distinct and compatible on one version",
+     [("MAP-L-sites", P), ("SITES.qwen", P)], fam="qwen")
+task("B9", "joint closure and widening, non-site operations included", [("B8.all", P), ("B5native", P),
+     ("D12_SITE", P), ("ADMIT_D", P)], fam="qwen", ops={"fwd", "readD", "interv"}, ra=["RA_map"], floor="B3")
+inp("PARENT_ARCHIVE.qwen", "the Qwen parent's sealed scored generations", [("EVALUATOR", P)], ["A1.3parent"],
+    role="evaluator", fam="qwen")
+task("B10parent", "per-item benchmark paths of the parent", [("PARENT_ARCHIVE.qwen", P), ("RULER_INTEGRITY_CORE", P),
+     ("B8.role", P), ("D12_PATH", P), ("AUDIT_AUTH", P), ("AUDITOR_READY", P)], role="auditor", fam="qwen",
+     ops={"auditQ", "fwd", "interv"}, ra=["RA_map"], out={"parent_item_paths_qwen"}, floor="B3")
+claim("MAP-M4", "every benchmark path of the parent (an all-items join)", [("B10parent", P)], fam="qwen")
+task("B12", "map weights for the race (X4), one per role", [("B8.role", P), ("ADMIT_D", P)], fam="qwen",
+     ops={"fwd", "readD"}, ra=["RA_map"])
+pred("X4_READY", "a delivered X4 certificate", [("B12", P)], fam="qwen")
 
-# ================================================================ map, LFM families
-static("B13freeze", "map method and adapter frozen, a version, never a Qwen vocabulary", [("B3", P), ("B4p", D)])
+# ================================================================ map, LFM families (family-map private)
+task("B13freeze", "map method and adapter frozen: a version resting on native interfaces", [("B3", P),
+     ("B5native", P), ("B4p", D)], fam="qwen")
 for f in FAMS:
-    b = "B13." + f
-    run(b + ".struct", f + ": parity on the shared pin, native ledger, family floor", [("B13freeze", P),
-        ("A5." + f + ".pin", P), ("ADMIT_D." + f, P)], {"fwd", "readD_" + f}, ["RA_map"])
+    b, r = "B13." + f, "fmap_" + f
+    task("SITES." + f, f + ": the closed structural site and operation universe", [("A5." + f + ".pin", P)], fam=f)
+    task(b + ".struct", f + ": parity on the shared pin, native ledger, family floor", [("B13freeze", P),
+         ("A5." + f + ".pin", P), ("ADMIT_D." + f, P), ("SITES." + f, P)], role=r, fam=f,
+         ops={"fwd", "readD_" + f}, ra=["RA_map"])
     for lk in ("rolelock", "sitelock", "pathlock"):
-        static(b + "." + lk, f + ": " + lk + " from the family's own pilot", [("D12", P), (b + ".struct", P)])
-    run(b + ".disc", f + ": dictionaries, labels and discovery", [(b + ".struct", P)], {"fwd", "readD_" + f, "dict"},
-        ["RA_map"])
-    run(b + ".roletest", f + ": preregistered role test", [(b + ".disc", D), (b + ".rolelock", P), (b + ".struct", P)],
-        {"fwd", "readD_" + f, "interv"}, ["RA_map"], produces={"role_result_" + f})
-    inp("ROLE_RESULT." + f, f + ": a valid role-test result", [(b + ".rolelock", P)], [b + ".roletest"])
-    pred(b + ".role", f + ": family role certificate", [("ROLE_RESULT." + f, P), (b + ".rolelock", P)])
-    pred(b + ".atlas", f + ": partial family atlas", [(b + ".role", P), (b + ".struct", P)], produces={"parent_atlas"})
-    run(b + ".close", f + ": causal closure and widening", [(b + ".disc", D), (b + ".role", P), (b + ".sitelock", P),
-        (b + ".struct", P)], {"fwd", "readD_" + f, "interv"}, ["RA_map"])
-    static(b + ".lock", f + ": LFM_AUDIT_LOCK", [(b + ".struct", P), ("RULER_ITEMS", P), ("A1.3build", P), ("D4", P)])
-    run(b + ".gen", f + ": sealed parent generations, family integrity verified", [(b + ".lock", P), ("EVALUATOR", P),
-        ("AUDIT_AUTH_LFM", P)],
-        {"audit_gen_f"}, ["RA_eval"], role="evaluator")
-    run(b + ".paths", f + ": per-item parent paths", [(b + ".gen", P), (b + ".pathlock", P), (b + ".role", P),
-        (b + ".struct", P), ("AUDIT_AUTH_LFM", P), ("AUDITOR_READY", P)], {"audit_f", "fwd", "interv"}, ["RA_map"],
-        role="auditor", produces={"parent_item_paths"})
-    claim("MAP-" + f.upper(), f + ": the same six-level finish", [(b + ".close", P), (b + ".paths", P)])
-    for k in (".disc", ".roletest", ".close", ".paths"):
-        FLOOR[b + k] = b + ".struct"
-    inp("X5." + f, f + ": one evaluated 1-bit artifact's archive and family audit permission", [("EVALUATOR", P)],
-        ["A5." + f + ".score", "A6.score." + f], role="evaluator")
-    run("B10model." + f, f + ": 1-bit file's per-item paths beside the family parent's", [("X5." + f, P),
-        ("PARENT_ATLAS", P), ("PARENT_PATHS", P), ("CHILD." + f + ".role", P), ("CHILD." + f + ".locks", P),
-        ("AUDIT_AUTH_LFM", P), ("AUDITOR_READY", P)], {"audit_f", "fwd", "interv"},
-        ["RA_map"], role="auditor")
-    FLOOR["B10model." + f] = "CHILD." + f + ".struct"
-    claim("MAP-CHILD." + f, f + ": one file's own six-level map", [("CHILD." + f + ".struct", P), ("CHILD." + f + ".wiring", P),
-          ("CHILD." + f + ".sites", P), ("CHILD." + f + ".joint", P), ("B10model." + f, P), ("B11", P)])
-claim("MAP-CLOSED", "the finish: all six levels on one map version",
-      [("MAP-M0", P), ("MAP-M1", P), ("MAP-M2", P), ("MAP-WIRING", P), ("B8.all", P), ("B9", P), ("MAP-M4", P)])
+        task(b + "." + lk, f + ": " + lk + " from the family's own pilot", [("D12", P), (b + ".struct", P)], role=r,
+             fam=f)
+    task(b + ".disc", f + ": dictionaries, labels and discovery", [(b + ".struct", P), ("LABEL_TOOL", P),
+         ("ADMIT_D." + f, P)], role=r, fam=f, ops={"fwd", "readD_" + f, "dict", "labelModel", "interv"},
+         ra=["RA_map"], out={"role_hypothesis_" + f}, floor=b + ".struct")
+    inp("ROLE_HYP." + f, f + ": a registered role hypothesis", [(b + ".rolelock", P)], [b + ".disc"], role=r, fam=f)
+    task(b + ".roletest", f + ": preregistered role test", [("ROLE_HYP." + f, P), (b + ".rolelock", P),
+         (b + ".struct", P), ("ADMIT_D." + f, P)], role=r, fam=f, ops={"fwd", "readD_" + f, "interv"}, ra=["RA_map"],
+         out={"role_result_" + f}, floor=b + ".struct")
+    inp("ROLE_RESULT." + f, f + ": a valid role-test result", [(b + ".rolelock", P)], [b + ".roletest"], role=r, fam=f)
+    pred(b + ".role", f + ": family role certificate", [("ROLE_RESULT." + f, P), (b + ".rolelock", P)], role=r, fam=f)
+    pred(b + ".roleset", f + ": the complete role set of the family inventory", [(b + ".role", P), ("SITES." + f, P)],
+         role=r, fam=f)
+    pred(b + ".atlas", f + ": partial family atlas", [(b + ".role", P), (b + ".struct", P)], role=r, fam=f,
+         out={"parent_atlas_" + f})
+    pred(b + ".wiring", f + ": validated wiring over the complete inventory", [(b + ".roleset", P), (b + ".struct", P)],
+         role=r, fam=f)
+    task(b + ".sites", f + ": every site closure", [(b + ".roleset", P), (b + ".sitelock", P), (b + ".struct", P),
+         ("ADMIT_D." + f, P)], role=r, fam=f, ops={"fwd", "readD_" + f, "interv"}, ra=["RA_map"], floor=b + ".struct")
+    pred(b + ".allsites", f + ": a complete-set join of the family's site universe", [(b + ".sites", P),
+         ("SITES." + f, P)], role=r, fam=f)
+    task(b + ".joint", f + ": joint closure and widening", [(b + ".allsites", P), (b + ".struct", P),
+         ("ADMIT_D." + f, P)], role=r, fam=f, ops={"fwd", "readD_" + f, "interv"}, ra=["RA_map"], floor=b + ".struct")
+    task(b + ".lock", f + ": LFM_AUDIT_LOCK", [(b + ".struct", P), ("RULER_ITEMS.pub", P), ("A1.3build", P),
+         ("D4", P)], role=r, fam=f)
+    task(b + ".gen", f + ": sealed parent generations, family integrity verified", [(b + ".lock", P), ("EVALUATOR", P),
+         ("AUDIT_AUTH_LFM", P)], role="evaluator", fam=f, ops={"audit_gen_" + f}, ra=["RA_eval"],
+         out={"parent_archive_" + f})
+    inp("PARENT_ARCHIVE." + f, f + ": the family parent's sealed generations", [("EVALUATOR", P)], [b + ".gen"],
+        role="evaluator", fam=f)
+    task(b + ".paths", f + ": per-item parent paths", [("PARENT_ARCHIVE." + f, P), (b + ".pathlock", P),
+         (b + ".role", P), (b + ".struct", P), ("AUDIT_AUTH_LFM", P), ("AUDITOR_READY", P)], role="auditor", fam=f,
+         ops={"audit_" + f, "fwd", "interv"}, ra=["RA_map"], out={"parent_item_paths_" + f}, floor=b + ".struct")
+    claim("MAP-" + f.upper(), f + ": the same six-level finish", [(b + ".wiring", P), (b + ".allsites", P),
+          (b + ".joint", P), (b + ".paths", P)], fam=f)
 
-# ================================================================ registries kept apart from the graph
-for k in ("B10parent", "B13.lfm2.paths", "B13.lfm3.paths"):
-    PRODUCES.setdefault(k, set()).add("parent_item_paths")
-for k in ("ATLAS", "B13.lfm2.atlas", "B13.lfm3.atlas"):
-    PRODUCES.setdefault(k, set()).add("parent_atlas")
-INPUT_KIND = {
-    "ADMIT_D": "admission", "ADMIT_PROMPTS": "admission", "CALIB_T": "admission", "ADMIT_ENG": "admission",
-    "PROXY_ADMIT": "admission", "ADMIT_VPILOT": "admission", "ADMIT_VFINAL": "admission", "ADMIT_T": "admission_t",
-    "PILOT_PAIR": "legal_fixed_file", "REC_CAND": "rec_candidate", "REC_CKPT": "rec_checkpoint",
-    "REC_SEL": "rec_selection", "ANCHOR_R": "anchor_rec", "PRED_R": "pred_rec", "START_CAND": "start_candidate",
-    "ARM_CKPT": "arm_checkpoint", "STAGE_CERT": "stage_cert", "START_SEL": "start_selection",
-    "GUIDED_CAND": "guided_candidate", "RECIPE_SEL": "recipe_selection", "ANCHOR_F": "anchor_form",
-    "PRED_F": "pred_form", "REPL_TARGET": "awarded_claim", "CLAIM_CAND": "claim_candidate",
-    "ROLE_HYP": "role_hypothesis", "ROLE_RESULT": "role_result", "X5": "binary_archive",
-    "PARENT_ATLAS": "parent_atlas", "PARENT_PATHS": "parent_item_paths", "X2_FILE": "strict_file",
-}
-for fam in ("qwen",) + FAMS:
-    INPUT_KIND["CHILD_ROLE_RESULT." + fam] = "child_role_result_" + fam
-for f in FAMS:
-    INPUT_KIND.update({"ADMIT_D." + f: "admission", "ADMIT_PROMPTS." + f: "admission", "CALIB_T." + f: "admission",
-                       "ADMIT_T." + f: "admission_t_" + f, "ROLE_RESULT." + f: "role_result_" + f,
-                       "X5." + f: "binary_archive_" + f})
-# Kinds that are deliberately consumed by more than one input, or only by name: an exact list
-SHARED_KINDS = {"admission", "admission_t"}
-# Every node whose terminal scientific outcome may be consumed by a done edge, with its reason
-DONE_OK = {
-    "A1.3parent": "RULER_INTEGRITY_CORE judges the parent's run (A1.3)",
-    "A1.3rel.prism": "RULER_INTEGRITY reports comparator evidence (A1.3)",
-    "A1.3rel.boole": "RULER_INTEGRITY reports comparator evidence (A1.3)",
-    "A1.5gen": "each generated batch is screened whatever its outcome (shared 3, rule 5)",
-    "A2.3": "S4 joins the paired diagnostic records (A2.3)", "A2.3.boole": "S4, per file",
-    "B4d": "S4 joins the first damage view (A2.3)", "B4d.boole": "S4, per file",
-    "A2.4": "A2.4adm admits or records NOT_ADMITTED (A2.4)",
-    "A4.1Lf": "final race selection joins ladder evidence (A4.4)", "A4.2": "P1 failure is failed feasibility (A4.2)",
-    "A4.3": "pilots set priority, never elimination (A4.3)", "A4.4audit": "T3 reports the one-use regret (A4.4)",
-    "A4.7": "its candidates are selected on V whatever their training outcome (A4.7)",
-    "A3.score": "rungs adjudicate a confirmation cohort (2B)", "A4.5score": "every claim adjudicates the cohort (2B)",
-    "A5.lfm2.gen": "descendants are screened (A5)", "A5.lfm3.gen": "descendants are screened (A5)",
-    "A5.lfm2.parent": "FAM_INTEGRITY judges the denominator (A5)", "A5.lfm3.parent": "FAM_INTEGRITY judges (A5)",
-    "A5.lfm2.score": "T5a and T6 adjudicate (2C)", "A5.lfm3.score": "T5b and T6 adjudicate (2C)",
-    "A6.score": "T7 adjudicates (A6)", "H_CONFIRM": "the broad claim adjudicates (shared 3, rule 11)",
-    "B4p": "a failed dictionary view does not stop the ledger or overlay (B4, B5)",
-    "B6": "failed labels leave provisional wiring (B7)", "B7sem": "provisional wiring feeds discovery (B7, B8)",
-    "B8.site": "a site's discovery feeds its fresh confirmation (B8)", "B13.lfm2.disc": "family discovery (B13)",
-    "B13.lfm3.disc": "family discovery (B13)", "CHILD.qwen.disc": "child discovery (B11, MAP-CHILD)",
-    "CHILD.lfm2.disc": "child discovery", "CHILD.lfm3.disc": "child discovery",
-}
-# Registered declassifiers, with what they release and their source clause
-DECLASSIFY = {
-    "F2": "the frozen first-qualifying recipe identity and target specifications only (D14; logged as exposure)",
-    "REPL_TARGET": "an awarded claim's frozen recipe, cohort and margins for replication (D7, A6)",
-    "A4.5.done": "a fixed-schema, fixed-timing completion receipt with no verdict (conversion A4.7)",
-    "A5.lfm2.done": "a fixed completion envelope, scientific or registered technical (conversion A5)",
-    "A5.lfm3.done": "a fixed completion envelope (conversion A5)",
-}
-RESTRICTED_ROLES = {"evaluator", "auditor", "H", "adjudicator"}
-OPEN_ROLES = {"dev", "steward"}
-VERSION_CHAINS = {("RECIPE_SEL", "A4.7sel"), ("REC_CAND", "A3.2"), ("REC_CAND", "A3.3late"), ("REC_CAND", "A3.4b"),
-                  ("ARM_CKPT", "A4.4armN")}
-N["X2_FILE"]["producers"] = sorted(k for k in N if "strict_file" in PRODUCES.get(k, ()))
-# Every executable node, and every authorization and input, rests on planning closure
+# ================================================================ files, atlases, paths, archives: one input per family
+for f in ALLF:
+    sfx = "" if f == "qwen" else "." + f
+    kind_strict = "strict_file" if f == "qwen" else "strict_file_" + f
+    inp("X2_FILE" + sfx, f + ": an exact packed strict file with lineage and version", [("A1.2build", P)], [], fam=f)
+    inp("PARENT_ATLAS" + sfx, f + ": a partial parent atlas of this family", [("D12", P)],
+        ["ATLAS"] if f == "qwen" else ["B13." + f + ".atlas"], role="dev" if f == "qwen" else "fmap_" + f, fam=f)
+    inp("PARENT_PATHS" + sfx, f + ": per-item parent traces of this family", [("D12", P)],
+        ["B10parent"] if f == "qwen" else ["B13." + f + ".paths"], role="auditor", fam=f)
+    inp("X5" + sfx, f + ": one evaluated 1-bit artifact's archive and audit permission", [("EVALUATOR", P)], [],
+        role="evaluator", fam=f)
+inp("RELEASED_FILE", "a verified released binary file outside the strict format", [("A1.2build", P)],
+    ["A1.2import.prism", "A1.2import.boole"], fam="qwen")
+inp("X5.rel", "a released binary file's evaluated archive", [("EVALUATOR", P)], ["A1.3rel.prism", "A1.3rel.boole"], role="evaluator",
+    fam="qwen")
+
+# B11 and the child's own map, per family and for the released class
+CHILDREN = {"qwen": ("X2_FILE", "PARENT_ATLAS", "PARENT_PATHS", "X5", "ADMIT_D", "dev", "auditQ", "AUDIT_AUTH"),
+            "lfm2": ("X2_FILE.lfm2", "PARENT_ATLAS.lfm2", "PARENT_PATHS.lfm2", "X5.lfm2", "ADMIT_D.lfm2", "fmap_lfm2",
+                     "audit_lfm2", "AUDIT_AUTH_LFM"),
+            "lfm3": ("X2_FILE.lfm3", "PARENT_ATLAS.lfm3", "PARENT_PATHS.lfm3", "X5.lfm3", "ADMIT_D.lfm3", "fmap_lfm3",
+                     "audit_lfm3", "AUDIT_AUTH_LFM"),
+            "rel": ("RELEASED_FILE", "PARENT_ATLAS", "PARENT_PATHS", "X5.rel", "ADMIT_D", "dev", "auditQ", "AUDIT_AUTH")}
+for c, (fin, atlas, paths, x5, dadm, r, aop, aauth) in CHILDREN.items():
+    f = "qwen" if c in ("qwen", "rel") else c
+    rd = "readD" if f == "qwen" else "readD_" + f
+    k = "CHILD." + c
+    task("B11." + c, c + ": full damage gauge, one per file", [(fin, P), (atlas, P), ("A1.2build", P), (dadm, P),
+         (k + ".struct", P)], role=r, fam=f, ops={"fwd", rd, "dict", "interv"}, ra=["RA_map"], floor=k + ".struct")
+    task(k + ".struct", c + " child: inventory, rebuild, native ledger and its own floor on its exact bytes",
+         [(fin, P), (dadm, P)], role=r, fam=f, ops={"fwd", rd}, ra=["RA_map"])
+    task(k + ".sites_universe", c + " child: its closed site universe", [(k + ".struct", P)], role=r, fam=f)
+    task(k + ".locks", c + " child: role, site and path locks from its own pilot", [("D12", P), (k + ".struct", P)],
+         role=r, fam=f)
+    task(k + ".disc", c + " child: dictionaries, labels and discovery", [(k + ".struct", P), ("LABEL_TOOL", P),
+         (dadm, P)], role=r, fam=f, ops={"fwd", rd, "dict", "labelModel", "interv"}, ra=["RA_map"],
+         out={"child_role_hypothesis_" + c}, floor=k + ".struct")
+    inp("CHILD_ROLE_HYP." + c, c + " child: a registered role hypothesis", [(k + ".locks", P)], [k + ".disc"], role=r,
+        fam=f)
+    task(k + ".roletest", c + " child: preregistered role test", [("CHILD_ROLE_HYP." + c, P), (k + ".locks", P),
+         (k + ".struct", P), (dadm, P)], role=r, fam=f, ops={"fwd", rd, "interv"}, ra=["RA_map"],
+         out={"child_role_result_" + c}, floor=k + ".struct")
+    inp("CHILD_ROLE_RESULT." + c, c + " child: a valid role-test result", [(k + ".locks", P)], [k + ".roletest"],
+        role=r, fam=f)
+    pred(k + ".role", c + " child: role certificate", [("CHILD_ROLE_RESULT." + c, P), (k + ".locks", P)], role=r, fam=f)
+    pred(k + ".roleset", c + " child: complete role set", [(k + ".role", P), (k + ".sites_universe", P)], role=r, fam=f)
+    pred(k + ".wiring", c + " child: validated wiring", [(k + ".roleset", P), (k + ".struct", P)], role=r, fam=f)
+    task(k + ".sites", c + " child: every site closure", [(k + ".roleset", P), (k + ".locks", P), (k + ".struct", P),
+         (dadm, P)], role=r, fam=f, ops={"fwd", rd, "interv"}, ra=["RA_map"], floor=k + ".struct")
+    pred(k + ".allsites", c + " child: complete-set join", [(k + ".sites", P), (k + ".sites_universe", P)], role=r,
+         fam=f)
+    task(k + ".joint", c + " child: joint closure and widening", [(k + ".allsites", P), (k + ".struct", P), (dadm, P)],
+         role=r, fam=f, ops={"fwd", rd, "interv"}, ra=["RA_map"], floor=k + ".struct")
+    task("B10model." + c, c + ": the file's per-item paths beside the same family's parent traces", [(x5, P),
+         (atlas, P), (paths, P), (k + ".role", P), (k + ".locks", P), (aauth, P), ("AUDITOR_READY", P)],
+         role="auditor", fam=f, ops={aop, "fwd", "interv"}, ra=["RA_map"], floor=k + ".struct")
+    claim("MAP-CHILD." + c, c + ": the file's own six-level map", [(k + ".struct", P), (k + ".wiring", P),
+          (k + ".allsites", P), (k + ".joint", P), ("B10model." + c, P), ("B11." + c, P)], fam=f)
+    claim("MAP-1BIT." + c, c + ": MAP-1BIT per content hash", [("B11." + c, P), ("D11", P)], role=r, fam=f)
+for rel in ("prism", "boole"):
+    task("B11.rel." + rel, "full damage gauge on the released " + rel + " file", [("ATLAS", P),
+         ("A2.1cfg." + rel, P), ("ADMIT_D", P), ("B3", P)], fam="qwen", ops={"fwd", "readD", "teacherQ", "dict", "interv"},
+         ra=["RA_map"], floor="B3")
+claim("MAP-GAUGE", "three-view audit of both released files", [("B11.rel.prism", P), ("B11.rel.boole", P)], role="dev",
+      fam="qwen")
+claim("MAP-CLOSED", "the finish: all six levels on one map version, no unresolved role in the declared domain",
+      [("MAP-M0", P), ("MAP-M1", P), ("MAP-M2", P), ("MAP-WIRING", P), ("B8.all", P), ("B9", P), ("MAP-M4", P)],
+      fam="qwen")
+
+# producers of the per-family file and archive inputs, from the declared outputs
+for f in ALLF:
+    sfx = "" if f == "qwen" else "." + f
+    ks = "strict_file" if f == "qwen" else "strict_file_" + f
+    ka = "binary_archive" if f == "qwen" else "binary_archive_" + f
+    N["X2_FILE" + sfx]["producers"] = sorted(k for k, v in DECL.items() if ks in v["out"])
+    N["X5" + sfx]["producers"] = sorted(k for k, v in DECL.items() if ka in v["out"])
+# every task and authorization rests on planning closure
 for k, v in N.items():
-    if v["kind"] in ("task", "authorization") and not any(d["on"] == "PLAN_CLOSED" for d in v["deps"]):
+    if v["kind"] in ("task", "authorization", "request") and not any(d["on"] == "PLAN_CLOSED" for d in v["deps"]):
         v["deps"].append({"on": "PLAN_CLOSED", "need": P})
 
+for f in ALLF:
+    sfx = "" if f == "qwen" else "." + f
+    IKIND["X2_FILE" + sfx] = "strict_file" if f == "qwen" else "strict_file_" + f
+    IKIND["X5" + sfx] = "binary_archive" if f == "qwen" else "binary_archive_" + f
+IKIND.update({"STAGE1.prism": "stage1_prism", "STAGE1.boole": "stage1_boole", "STAGE2.prism": "stage2_prism",
+              "REC_CAND.prism": "rec_cand_prism", "REC_CAND.boole": "rec_cand_boole",
+              "ANCHOR_R.prism": "anchor_rec_prism", "ANCHOR_R.boole": "anchor_rec_boole",
+              "PRED_R.boole": "pred_rec_boole", "START_CAND": "start_candidate", "ARM_CKPT": "arm_checkpoint",
+              "GUIDED_CAND": "guided_candidate", "ANCHOR_F": "anchor_form", "PRED_F": "pred_form",
+              "CLAIM_CAND.qwen": "claim_candidate_qwen", "CLAIM_CAND.lfm2": "claim_candidate_lfm2",
+              "CLAIM_CAND.lfm3": "claim_candidate_lfm3", "X5.rel": "released_archive"})
+for i in N:
+    if N[i]["kind"] == "input" and IKIND.get(i) is None:
+        ks = set.intersection(*[DECL[p]["out"] for p in N[i]["producers"]])
+        assert len(ks) == 1, (i, ks)
+        IKIND[i] = ks.pop()
+    if N[i]["kind"] == "input":
+        DECL[i]["ikind"] = IKIND[i]
 
-# ================================================================ relations
+
+# ================================================================ the reviewed contract, loaded from its own file
+CONTRACT_PATH = Path(__file__).with_name("contract.py")
+CT = {}
+exec(compile(CONTRACT_PATH.read_text(), str(CONTRACT_PATH), "exec"), CT)
+CONTRACT_SHA = hashlib.sha256(CONTRACT_PATH.read_bytes()).hexdigest()
+RECORDED_SHA = Path(__file__).with_name("contract.sha256").read_text().split()[0]
+
+
 def anc_plain(G, i):
     seen, stack = set(), [i]
     while stack:
@@ -652,57 +761,6 @@ def anc_plain(G, i):
             if y not in seen:
                 seen.add(y)
                 stack.append(y)
-    return seen
-
-
-def reaches(G, a, b):
-    """a rests on b, not counting a registered version chain's step back to its earlier version."""
-    seen, stack = set(), [a]
-    while stack:
-        x = stack.pop()
-        nxt = [d["on"] for d in G[x]["deps"]] + [p for p in G[x].get("producers", []) if (x, p) not in VERSION_CHAINS]
-        for y in nxt:
-            if y == b:
-                return True
-            if y not in seen:
-                seen.add(y)
-                stack.append(y)
-    return False
-
-
-def capability(G, i, memo, stack=()):
-    """What i rests on as a successful capability: pass and cond chains, and for a typed input the
-    intersection over its non-recursive producers. A done, receipt or disp edge carries no capability."""
-    if i in memo:
-        return memo[i]
-    if i in stack:
-        raise ValueError("cycle through " + " > ".join(stack + (i,)))
-    g = set()
-    for d in G[i]["deps"]:
-        if d["need"] in (P, C):
-            g |= {d["on"]} | capability(G, d["on"], memo, stack + (i,))
-    common = None
-    for p in G[i].get("producers", []):
-        if reaches(G, p, i):
-            continue
-        gp = {p} | capability(G, p, memo, stack + (i,))
-        common = gp if common is None else common & gp
-    g |= common or set()
-    memo[i] = g
-    return g
-
-
-def possible_info(G, i):
-    """Every node whose information can reach i: every dependency and every alternative producer,
-    stopping at registered declassifiers, which release a fixed schema."""
-    seen, stack = set(), [i]
-    while stack:
-        x = stack.pop()
-        for y in [d["on"] for d in G[x]["deps"]] + G[x].get("producers", []):
-            if y not in seen:
-                seen.add(y)
-                if y not in DECLASSIFY:
-                    stack.append(y)
     return seen
 
 
@@ -721,71 +779,74 @@ def topo(G):
     return order
 
 
-# ================================================================ static checks
-ABSENT = [  # independence: no capability requirement on the second node
-    ("F2", "B8.first"), ("F2", "B12"), ("F2", "B13freeze"), ("F2", "T4"), ("F2", "F-rungs"), ("F2", "T6"),
-    ("T2", "T0"), ("A4.5score", "T0"), ("F0", "D9"), ("F0", "D6"), ("A4.5train", "D12"), ("A4.1", "A1.2c"),
-    ("A4.5train", "A1.2c"), ("MAP-CLOSED", "A4.5score"), ("B10parent", "A4.5score"), ("B13freeze", "B9"),
-    ("B13freeze", "B8.first"), ("B12", "B8.all"), ("B5native", "B4p"), ("A3.1", "A1.3parent"), ("A3.1", "A2.3"),
-    ("A3.1", "F0"), ("A4.2", "T2score"), ("A4.4", "B12"), ("MAP-M4", "B9"), ("MAP-LFM3", "MAP-LFM2"), ("A4.3", "F0"),
-    ("A3.3early", "A3.2"), ("A3.1", "A2.4"), ("B8.site", "B8.first"), ("B11", "B4d"), ("B12", "B8.first"),
-    ("A4.4", "A4.1Lr"), ("A1.2build", "D1"), ("B1", "D1"), ("A1.3build", "D1"), ("MAP-LFM2", "F2"),
-    ("MAP-LFM3", "B13.lfm2.close"), ("A4.4", "X4_READY"), ("A4.1", "T2score"), ("B10model", "A4.5score"),
-    ("A4.5train", "A4.4"), ("A4.5train", "X4_READY"), ("T8", "A4.7"), ("A4.3", "A1.2import.prism"),
-    ("A4.1", "A1.2import.prism"), ("MAP-GAUGE", "B4d"), ("B13.lfm2.gen", "F0"), ("B13.lfm2.paths", "F2"),
-    ("B8.role", "B8.all"), ("T2score", "A1.2import.prism"), ("A4.5score", "A1.2import.prism"),
-    ("B10parent", "A1.2import.prism"), ("B11.boole", "A1.2import.prism"), ("A3.4", "A1.2import.prism"),
-    ("T2score", "T0"), ("A4.5score", "A1.3rel.prism"), ("B2", "B2.screen"), ("A1.1", "B2"), ("A1.1", "A1.3build"),
-    ("A1.1", "EXCLUSION_LOCK"), ("EXCLUSION_LOCK", "A1.3build"), ("B3.parity", "B2"), ("A1.3build", "RULER_ITEMS"),
-    ("B4d.boole", "A1.2import.prism"), ("B4d.boole", "A1.3build"), ("B4d.boole", "F0"), ("A4.1", "A1.5"),
-    ("A1.4", "F0rel.prism"), ("A2.4", "A1.2import.prism"), ("B11", "B8.role"), ("B13.lfm2.paths", "B8.role"),
-    ("A5.lfm2.conv", "B13.lfm2.close"), ("A4.6", "A4.4"), ("R-rungs", "A1.3rel.boole"), ("B10model", "B10parent"),
-    ("B10model.lfm2", "AUDIT_AUTH"), ("B10model.lfm3", "B10parent"), ("A4.6einit", "START_SEL"),
-    ("A3.score", "A1.2import.prism"), ("A3.4b", "A1.2import.prism"), ("A1.4", "A1.2import.prism"),
-    ("H_ALLOC", "A4.5score"), ("H_ALLOC", "RULER_INTEGRITY_CORE"), ("B13.lfm2.struct", "B8.role"),
-    ("A5.lfm3.score", "A5.lfm2.score"), ("MAP-CHILD", "B8.all"), ("MAP-CHILD", "B9"), ("A5.lfm2.parent", "A5.check350"),
-    ("A5.lfm2.conv", "B13freeze"), ("RULER_ITEMS", "EVALUATOR"), ("SCREEN.static", "A1.3build")]
-PRESENT = [  # mandatory capabilities
-    ("T0", "D9"), ("MAP-FIRST", "D10"), ("MAP-WIRING", "D12"), ("MAP-LFM2", "D12"), ("MAP-1BIT", "D11"),
-    ("A3.1", "L_rec"), ("A3.2", "F1s"), ("A4.3", "F1p"), ("A4.1Lr", "A4.4pilot"), ("B4d", "A2.3pre"),
-    ("MAP-CLOSED", "MAP-M4"), ("A1.7", "D1"), ("EVALUATOR", "A1.3build"), ("A1.7", "F1p"), ("A4.6", "B12"),
-    ("A4.6", "A1.5"), ("A2.2", "B1"), ("B4d", "RTN"), ("A3.3late", "REC_CKPT"), ("A3.4", "A2.4adm"),
-    ("MAP-CLOSED", "B8.all"), ("MAP-CLOSED", "MAP-WIRING"), ("MAP-CLOSED", "MAP-M0"), ("MAP-CLOSED", "MAP-M1"),
-    ("B9", "B8.all"), ("A1.2c", "D1"), ("A6.train", "RA_repl"), ("A5.lfm2.conv", "RA_transfer"),
-    ("MAP-LFM2", "AUDIT_AUTH_LFM"), ("A1.2c", "RTN"), ("RTN", "A1.1"), ("A4.3", "A1.2build"), ("A1.7", "A1.1"),
-    ("B8.role", "D12_ROLE"), ("B10parent", "D12_PATH"), ("MAP-GAUGE", "B11.prism"), ("MAP-GAUGE", "B11.boole"),
-    ("A6.score", "RA_eval"), ("B13.lfm2.paths", "B13.lfm2.lock"), ("T6-LFM2", "T6_REG"), ("A1.5", "ADMIT_T"),
-    ("A1.5gen", "ADMIT_PROMPTS"), ("B2", "ADMIT_D"), ("SCREEN", "EXCLUSION_LOCK"), ("B2.screen", "EXCLUSION_LOCK"),
-    ("B11.boole", "A1.2import.boole"), ("T4", "A1.3rel.prism"), ("T2score", "RULER_INTEGRITY_CORE"),
-    ("A3.score", "REC_SEL"), ("A4.5score", "RECIPE_SEL"), ("B11", "X2_FILE"), ("A1.5", "A1.1"), ("A3.1", "A1.1"),
-    ("A3.3early", "A1.1"), ("A1.1", "B3.parity"), ("EXCLUSION_LOCK", "RULER_ITEMS"), ("F0", "RULER_ITEMS"),
-    ("MAP-M1", "B3"), ("A1.4", "B3"), ("D12_ROLE", "B3"), ("A4.6", "START_SEL"), ("B10model", "EVALUATOR"),
-    ("B13.lfm2.lock", "RULER_ITEMS"), ("B4d.boole", "A1.2import.boole"), ("B3", "A1.1"), ("A1.4", "PILOT_PAIR"),
-    ("F1s", "V_READY"), ("V_READY", "ADMIT_VFINAL"), ("A4.1", "CALIB_T"), ("B10parent", "RULER_INTEGRITY_CORE"),
-    ("B4d.boole", "A2.3pre.boole"), ("R-rungs", "ANCHOR_R"), ("R-rungs", "PRED_R"), ("A3.score", "A3.confirm"),
-    ("F-rungs", "ANCHOR_F"), ("F-rungs", "PRED_F"), ("T6", "T6_CMP"), ("A5.lfm2.conv", "A5.check350"),
-    ("A5.lfm2.score", "FAM_INTEGRITY.lfm2"), ("A5.lfm3.score", "FAM_LOCK.lfm3"), ("F2", "FAM_LOCK.lfm2"),
-    ("B11", "PARENT_ATLAS"), ("B13.lfm2.paths", "B13.lfm2.role"), ("B8.confirm", "ROLE_SET"),
-    ("H_CONFIRM", "H_ADMIT"), ("H_ALLOC", "STEWARD_READY"), ("H_ALLOC", "H_CLAIM"), ("B10model", "PARENT_PATHS"),
-    ("A2.4core", "A2.4fp.boole"), ("A4.4", "ARM_CKPT"), ("A5.lfm2.conv", "ADMIT_T.lfm2"),
-    ("B10model.lfm2", "AUDIT_AUTH_LFM"), ("B10model", "AUDIT_AUTH"), ("B10model", "CHILD.qwen.role"), ("B10model.lfm2", "CHILD.lfm2.role"), ("CHILD.lfm2.disc", "CHILD.lfm2.struct"),
-    ("RULER_ITEMS", "STEWARD_READY"), ("A5.check350", "F2"), ("A5.lfm2.gen", "ADMIT_PROMPTS.lfm2"),
-    ("T6_CMP.lfm2", "F2"), ("T6_CMP.lfm3", "FAM_INTEGRITY.lfm3"), ("B13.lfm2.struct", "A5.lfm2.pin"),
-    ("B13.lfm2.struct", "ADMIT_D.lfm2"), ("MAP-CHILD", "CHILD.qwen.joint"), ("MAP-CHILD", "CHILD.qwen.sites"), ("MAP-CHILD.lfm3", "CHILD.lfm3.joint"),
-    ("MAP-WIRING", "VALID_WIRING"), ("B8.roletest", "ROLE_HYP"), ("A2.4", "A2.1cfg.boole"),
-    ("A2.3pre.boole", "A2.1cfg.boole"), ("A6.train", "REPL_TARGET"), ("QUAL", "ANCHOR_F"), ("T8", "RULER_INTEGRITY_CORE"),
-    ("A4.4cut", "F1s"), ("A4.4armN", "STAGE_CERT"), ("A3.ckptsel", "F1s"), ("A1.1", "PLAN_CLOSED"),
-    ("B1", "PLAN_CLOSED"), ("A1.2build", "PLAN_CLOSED"), ("A5.lfm2.floorscore", "FAM_INTEGRITY.lfm2")]
+def capability(G, i, memo, stack=(), rec=None):
+    """Successful capabilities i rests on: pass and cond chains, and for a typed input the intersection
+    over its producers. done, receipt, disp and outcome edges carry none. A registered recursive producer
+    (contract RECURSIVE: a later version that rests on an earlier certified version of the same input)
+    is left out of the intersection: by induction it carries the base producers' capabilities, and the
+    instance harness checks the version chain itself. Any other cycle through a producer is an error."""
+    rec = CT["RECURSIVE"] if rec is None else rec
+    if i in memo:
+        return memo[i]
+    if i in stack:
+        raise ValueError("cycle through " + " > ".join(stack + (i,)))
+    g = set()
+    for d in G[i]["deps"]:
+        if d["need"] in (P, C):
+            g |= {d["on"]} | capability(G, d["on"], memo, stack + (i,), rec)
+    common = None
+    for p in G[i].get("producers", []):
+        if p in rec.get(i, ()):
+            continue
+        gp = {p} | capability(G, p, memo, stack + (i,), rec)
+        common = gp if common is None else common & gp
+    g |= common or set()
+    memo[i] = g
+    return g
 
 
-def check(G, O, absent=ABSENT, present=PRESENT):
-    """Every static check on graph G with operations O. Returns named failures."""
+def check(G, DL, ct=None, recorded=None):
+    """Every static check of graph G with declarations DL against the contract ct. Named failures only."""
+    ct = ct or CT
     bad = []
-    for k in G:
-        if k not in O:
+    nodes_ct = ct["NODES"]
+    if recorded is not None and recorded != CONTRACT_SHA:
+        bad.append("contract changed without a recorded amendment (contract.sha256)")
+    for k in DL:
+        if not isinstance(DL[k].get("ops"), set):
             bad.append("operations not declared (even an empty set) for " + k)
+    if bad:
+        return bad
+    # 1. declarations equal the contract, both ways, no defaults
+    for k in sorted(set(G) | set(nodes_ct)):
+        if k not in G:
+            bad.append("contract node missing from the graph: " + k)
+            continue
+        if k not in nodes_ct:
+            bad.append("graph node not in the contract: " + k)
+            continue
+        if k not in DL:
+            bad.append("declarations missing for " + k)
+            continue
+        want, have = nodes_ct[k], dict(DL[k], kind=G[k]["kind"])
+        for fld in ("kind", "role", "fam", "lin", "ops", "ra", "out", "floor"):
+            w, h = want.get(fld), have.get(fld)
+            if isinstance(w, (set, frozenset, list, tuple)) or isinstance(h, (set, frozenset)):
+                w, h = set(w or ()), set(h or ())
+            if w != h:
+                bad.append("%s: declared %s %r, contract %r" % (k, fld, sorted(h) if isinstance(h, set) else h,
+                                                               sorted(w) if isinstance(w, set) else w))
+    for k, v in DL.items():
+        if v.get("role") not in ct["ROLES"]:
+            bad.append("role outside the closed set: %s %r" % (k, v.get("role")))
+    if bad:
+        return bad
+    # 2. edges
+    policy = ct["EDGE_POLICY"]
+    seen_policy = set()
     for k, v in G.items():
-        seen = set()
+        if v["kind"] == "decision" and v["deps"]:
+            bad.append("a decision has dependencies: " + k)
         for d in v["deps"]:
             t, need = d["on"], d["need"]
             if t not in G:
@@ -794,403 +855,822 @@ def check(G, O, absent=ABSENT, present=PRESENT):
             if need not in EDGE_TYPES:
                 bad.append("unknown edge type %s -> %s: %s" % (k, t, need))
                 continue
-            if (t, need) in seen:
-                bad.append("duplicate edge %s -> %s" % (k, t))
-            seen.add((t, need))
             tk = G[t]["kind"]
-            if need == C and t not in CONDITIONAL:
-                bad.append("cond edge onto an unregistered conditional %s -> %s" % (k, t))
             if tk == "authorization" and need != P:
                 bad.append("authorization edge not pass: %s -> %s" % (k, t))
-            if need == D and t not in DONE_OK:
-                bad.append("done edge onto a capability, not registered evidence: %s -> %s" % (k, t))
-            if need == RC and G[t]["kind"] != "receipt":
-                bad.append("receipt edge not onto a registered receipt endpoint: %s -> %s" % (k, t))
-            if need == DISP and v["kind"] != "receipt":
-                bad.append("disp edge outside a receipt endpoint: %s -> %s" % (k, t))
-        for p in v.get("producers", []):
-            if p not in G:
-                bad.append("unknown producer %s of %s" % (p, k))
-    if any(b.startswith(("unknown dependency", "unknown producer", "operations not declared")) for b in bad):
-        return bad
+            if need == C and t not in ct["CONDITIONAL"]:
+                bad.append("cond edge onto an unregistered conditional %s -> %s" % (k, t))
+            if need == C and k not in ct["CONDITIONAL"].get(t, {}).get("consumers", ()):
+                bad.append("cond edge from an unregistered consumer %s -> %s" % (k, t))
+            if need == RC and (tk != "receipt" or k not in ct["RECEIPTS"].get(t[len("RECEIPT."):], {}).get("to", ())):
+                bad.append("receipt edge not to a registered recipient of a receipt endpoint: %s -> %s" % (k, t))
+            if need == DISP and not (v["kind"] == "receipt" and t == "DISP." + k[len("RECEIPT."):]):
+                bad.append("disp edge outside its receipt endpoint: %s -> %s" % (k, t))
+            if need == "outcome" and not (v["kind"] == "disposition" and
+                                          ct["RECEIPTS"].get(k[len("DISP."):], {}).get("source") == t):
+                bad.append("outcome edge not from a registered disposition to its source: %s -> %s" % (k, t))
+            if need == D:
+                pol = policy.get((k, t))
+                if pol is None:
+                    bad.append("done edge with no exact policy entry: %s -> %s" % (k, t))
+                else:
+                    seen_policy.add((k, t))
+            if need == P and tk in ("receipt", "disposition"):
+                bad.append("pass edge onto a %s: %s -> %s" % (tk, k, t))
+    for rid, rc in ct["RECEIPTS"].items():
+        if "RECEIPT." + rid not in G or "REQ." + rid not in G or "DISP." + rid not in G:
+            bad.append("receipt contract without its request, disposition and receipt nodes: " + rid)
+            continue
+        for c in rc["to"]:
+            if c not in G or not any(d["on"] == "RECEIPT." + rid and d["need"] == RC for d in G[c]["deps"]):
+                bad.append("registered receipt recipient lacks its receipt edge: %s -> RECEIPT.%s" % (c, rid))
+    for kt in set(policy) - seen_policy:
+        bad.append("policy entry with no matching done edge: %s -> %s" % kt)
+    for opt in ct["OPTIONAL"]:
+        if opt not in G:
+            bad.append("optional disposition for an unknown node: " + opt)
     if topo(G) is None:
-        return ["cycle in dependencies"]
-    memo = {}
-    try:
-        for k in G:
-            capability(G, k, memo)
-    except ValueError as e:
-        return [str(e)]
-    for a, b in absent:
-        if b in memo[a]:
-            bad.append("must not require: %s -> %s" % (a, b))
-    for a, b in present:
-        if b not in memo[a]:
-            bad.append("must require: %s -> %s" % (a, b))
-    ras = {k for k, v in G.items() if v["kind"] == "authorization"}
-    for k, v in G.items():
-        ops = O.get(k, set())
-        unknown = ops - MODEL_OPS - STATIC_OPS
-        if unknown:
-            bad.append("undeclared operations %s: %s" % (k, sorted(unknown)))
-        if ops and v["kind"] != "task":
-            bad.append("a non-task node declares operations: " + k)
-        model = bool(ops & MODEL_OPS)
-        direct = {d["on"] for d in v["deps"]} & ras
-        want = CAMPAIGN.get(k, set())
-        if model and direct != want:
-            bad.append("run authorizations of %s are %s, its registered campaign is %s" % (k, sorted(direct), sorted(want)))
-        if not model and direct and v["kind"] == "task":
-            bad.append("static task carries a run authorization: " + k)
-        if model and not {"D1", "D2"} <= memo[k]:
-            bad.append("model task without D1 and D2: " + k)
-        if v["kind"] in ("task", "authorization") and "PLAN_CLOSED" not in memo[k]:
-            bad.append("does not rest on planning closure: " + k)
-        for op in ops:
-            for req in REQUIRES.get(op, []):
-                if req == "FLOOR":
-                    req = FLOOR.get(k, "B3")
-                if req not in memo[k] and (op, k, req) not in REQUIRE_EXCEPT:
-                    bad.append("%s does %s but does not rest on %s" % (k, op, req))
-        if ROLE.get(k) in OPEN_ROLES:
-            leak = sorted(x for x in possible_info(G, k) if ROLE.get(x) in RESTRICTED_ROLES)
-            if leak:
-                bad.append("%s node %s can receive restricted information from %s" % (ROLE[k], k, ", ".join(leak)))
-    for k, v in G.items():
-        if v["kind"] == "receipt" and k not in DECLASSIFY:
-            bad.append("receipt endpoint not registered as a declassifier: " + k)
-        if ROLE.get(k) == "declass" and k not in DECLASSIFY:
-            bad.append("unregistered declassifier: " + k)
-    for k in DECLASSIFY:
-        if k not in G or ROLE.get(k) != "declass":
-            bad.append("registered declassifier missing or not marked: " + k)
-    produced_kinds = {}
-    for k, kinds in PRODUCES.items():
-        for kd in kinds:
-            produced_kinds.setdefault(kd, set()).add(k)
+        return bad + ["cycle in dependencies"]
+    # 3. typed inputs: exact producers, kinds, scopes
     for k, v in G.items():
         if v["kind"] != "input":
             continue
-        prods = v.get("producers", [])
-        kind = INPUT_KIND.get(k)
-        if kind is None:
-            bad.append("input without a registered kind: " + k)
+        spec = ct["INPUTS"].get(k)
+        if spec is None:
+            bad.append("input not registered: " + k)
             continue
-        if not prods:
-            bad.append("input without producers: " + k)
+        prods = v.get("producers", [])
         if len(prods) != len(set(prods)):
             bad.append("duplicate producer of " + k)
+        if set(prods) != set(spec["producers"]):
+            bad.append("producers of %s are %s, contract %s" % (k, sorted(prods), sorted(spec["producers"])))
         for p in prods:
-            if G.get(p, {}).get("kind") not in ("task", "predicate", "trophy"):
+            if p not in G:
+                bad.append("unknown producer %s of %s" % (p, k))
+                continue
+            if G[p]["kind"] not in ("task", "predicate", "trophy"):
                 bad.append("producer of %s is not a task, predicate or awarded claim: %s" % (k, p))
-            elif kind not in PRODUCES.get(p, set()):
-                bad.append("producer %s of %s does not emit kind %s" % (p, k, kind))
-        missing = produced_kinds.get(kind, set()) - set(prods)
-        if missing and kind not in SHARED_KINDS:
-            bad.append("%s omits registered producers of kind %s: %s" % (k, kind, sorted(missing)))
-        if {d["on"] for d in v["deps"]} & set(prods):
-            bad.append("input depends on its own producer: " + k)
-        rec = [p for p in prods if reaches(G, p, k)]
-        for p in rec:
-            if (k, p) not in VERSION_CHAINS:
-                bad.append("unregistered recursive producer %s of %s" % (p, k))
-        if prods and len(rec) == len(prods):
-            bad.append("input with no base producer: " + k)
-    for k in G:
-        if "pack" in O.get(k, set()) and "strict_file" not in PRODUCES.get(k, set()):
-            bad.append("packing task %s registers no strict_file output" % k)
+            if spec["kind"] not in DL[p]["out"]:
+                bad.append("producer %s of %s does not emit kind %s" % (p, k, spec["kind"]))
+            for fld in ("fam", "lin"):
+                if DL[k][fld] and DL[p][fld] and DL[k][fld] != DL[p][fld]:
+                    bad.append("producer %s of %s has %s %s, the input %s" % (p, k, fld, DL[p][fld], DL[k][fld]))
+        if not prods:
+            bad.append("input without producers: " + k)
+    for kind_, owners in ct["KIND_OWNER"].items():
+        emitters = {k for k, v in DL.items() if kind_ in v["out"]}
+        listed = set().union(*[set(G[i].get("producers", [])) for i in owners if i in G])
+        if emitters - listed:
+            bad.append("emitters of kind %s not listed by %s: %s" % (kind_, owners, sorted(emitters - listed)))
+    # 4. family and lineage scope of every edge
+    for k, v in G.items():
+        for d in v["deps"]:
+            t = d["on"]
+            for fld in ("fam", "lin"):
+                a, b = DL[k][fld], DL[t][fld]
+                if a and b and a != b and (k, t) not in ct["CROSS_SCOPE"]:
+                    bad.append("%s crosses %s %s -> %s %s without a registered crossing" % (k, fld, a, t, b))
+    # 5. capability obligations
+    memo = {}
+    for i, ps in ct["RECURSIVE"].items():
+        for p in ps:
+            if i not in G or p not in G.get(i, {}).get("producers", []):
+                bad.append("registered recursive producer %s of %s is not a producer" % (p, i))
+    try:
+        for k in G:
+            capability(G, k, memo, rec=ct["RECURSIVE"])
+    except ValueError as e:
+        return bad + [str(e)]
+    ops_rules, data_ops, model_ops = ct["OP_RULES"], ct["DATA_OPS"], ct["MODEL_OPS"]
+    for k, v in G.items():
+        ops = DL[k]["ops"]
+        for op in ops:
+            if op not in ops_rules:
+                bad.append("operation with no rule: %s on %s" % (op, k))
+                continue
+            for req in ops_rules[op]:
+                if req == "FLOOR":
+                    req = DL[k]["floor"]
+                    if req is None:
+                        bad.append("%s does %s with no declared floor" % (k, op))
+                        continue
+                if req not in memo[k] and (op, k, req) not in ct["REQUIRE_EXCEPT"]:
+                    bad.append("%s does %s but does not rest on %s" % (k, op, req))
+        if "fwd" in ops and not (ops & data_ops):
+            bad.append("%s runs a forward pass with no declared data scope" % k)
+        model = bool(ops & model_ops)
+        direct = {d["on"] for d in v["deps"] if G[d["on"]]["kind"] == "authorization"}
+        if model and not direct:
+            bad.append("model task with no direct run authorization: " + k)
+        if model and direct != DL[k]["ra"]:
+            bad.append("direct run authorizations of %s differ from its declaration" % k)
+        if not model and direct:
+            bad.append("non-model task carries a run authorization: " + k)
+        if model and v["kind"] != "task":
+            bad.append("a non-task node declares model operations: " + k)
+        if model and not {"D1", "D2"} <= memo[k]:
+            bad.append("model task without D1 and D2: " + k)
+        if v["kind"] in ("task", "authorization", "request") and "PLAN_CLOSED" not in memo[k]:
+            bad.append("does not rest on planning closure: " + k)
+    # 6. information flow, hop by hop
+    flow, decl_ct = ct["FLOW"], ct["DECLASSIFY"]
+    for k, v in G.items():
+        links = [d["on"] for d in v["deps"]] + v.get("producers", [])
+        for s in links:
+            rs, rk = DL[s]["role"], DL[k]["role"]
+            if rs == "declass":
+                if k not in decl_ct.get(s, {}).get("to", ()):
+                    bad.append("%s receives from declassifier %s without being a registered recipient" % (k, s))
+            elif rk not in flow.get(rs, ()):
+                bad.append("flow not allowed: %s (%s) -> %s (%s)" % (s, rs, k, rk))
+        if DL[k]["role"] == "declass":
+            if k not in decl_ct:
+                bad.append("unregistered declassifier: " + k)
+            else:
+                srcs = set(links)
+                if srcs != set(decl_ct[k]["from"]):
+                    bad.append("declassifier %s takes %s, contract %s" % (k, sorted(srcs), sorted(decl_ct[k]["from"])))
+                if not set(decl_ct[k]["fields"]) <= ct["RELEASABLE_FIELDS"]:
+                    bad.append("declassifier %s releases unreleasable fields" % k)
+    for k in decl_ct:
+        if k not in G or DL[k]["role"] != "declass":
+            bad.append("registered declassifier missing or not marked: " + k)
+    # the flow matrix itself: no restricted role reaches an open role except through a declassifier
+    for r in ct["RESTRICTED"]:
+        seen, stack = set(), [r]
+        while stack:
+            x = stack.pop()
+            for y in flow.get(x, ()):
+                if y not in seen and y != "declass":
+                    seen.add(y)
+                    stack.append(y)
+        if seen & ct["OPEN"]:
+            bad.append("flow matrix lets %s reach %s" % (r, sorted(seen & ct["OPEN"])))
+    # 7. required and prohibited capabilities, from the contract's lists
+    for a, b in ct["ABSENT"]:
+        if a in memo and b in memo[a]:
+            bad.append("must not require: %s -> %s" % (a, b))
+    for a, b in ct["PRESENT"]:
+        if a not in memo or b not in memo[a]:
+            bad.append("must require: %s -> %s" % (a, b))
     return bad
 
 
-# ================================================================ lawful schedules
-def simulate(G, forced=None, decisions=None):
-    """A lawful schedule: decisions and authorizations PASS unless overridden; every node that becomes
-    ready runs and PASSes unless forced; an input passes when a legal producer passed. Returns states;
-    a node never reached has no state."""
-    forced = dict(forced or {})
-    st = {}
-    for k, v in G.items():
-        if v["kind"] == "decision":
-            st[k] = (decisions or {}).get(k, "PASS")
-    changed = True
-    while changed:
-        changed = False
-        for k, v in G.items():
-            if k in st:
-                continue
-            if not all(edge_ok(d["need"], st.get(d["on"])) for d in v["deps"]):
-                continue
-            if v["kind"] == "input" and not any(st.get(p) == "PASS" for p in v.get("producers", [])):
-                continue
-            if v["kind"] == "receipt":
-                st[k] = "PASS"
-            else:
-                st[k] = forced.get(k, "PASS")
-            changed = True
-    return st
+# ================================================================ lawful schedules (optimistic abstract reachability)
+UNAVAILABLE, BLOCKED = "UNAVAILABLE", "BLOCKED"
 
 
-def edge_ok(need, s):
+def edge_ok(G, consumer, d, st, ct=None):
+    ct = ct or CT
+    need, s = d["need"], st.get(d["on"])
     if need == P:
         return s == "PASS"
     if need == C:
         return s in ("PASS", "NOT_APPLICABLE")
-    if need in (D, RC):
-        return s in TERMINAL
+    if need == D:
+        allowed = ct["EDGE_POLICY"].get((consumer, d["on"]), {}).get("statuses", ())
+        return s in allowed
+    if need == RC:
+        return s == "PASS"
     if need == DISP:
-        return s in TERMINAL or s == TECH
+        return s is not None
+    if need == "outcome":
+        return True            # a disposition reads its source when it has one
     raise ValueError("unknown dependency type: " + str(need))
 
 
-def can_run(st, k, G=None):
-    G = G or N
-    return all(edge_ok(d["need"], st.get(d["on"])) for d in G[k]["deps"])
+def simulate(G=None, forced=None, decisions=None, ct=None):
+    """Decisions come only from fixtures (default PASS); every other node runs when its dependencies are
+    met and PASSes unless forced (FAIL, INCONCLUSIVE, BLOCKED for never runs, or TECH for a scorer that
+    cannot produce a valid record). An input passes only when a legal producer passed. When nothing else
+    can happen, each registered request with no scored source gets an operational disposition, and then
+    each registered optional node that never ran is closed as UNAVAILABLE, one at a time."""
+    G, ct = G or N, ct or CT
+    forced = dict(forced or {})
+    st = {k: (decisions or {}).get(k, "PASS") for k, v in G.items() if v["kind"] == "decision"}
+    order = topo(G)
+
+    def run():
+        changed = True
+        while changed:
+            changed = False
+            for k in order:
+                v = G[k]
+                if k in st:
+                    continue
+                if forced.get(k) == BLOCKED:
+                    continue
+                if not all(edge_ok(G, k, d, st, ct) for d in v["deps"]):
+                    continue
+                if v["kind"] == "input" and not any(st.get(p) == "PASS" for p in v.get("producers", [])):
+                    continue
+                if v["kind"] == "disposition":
+                    src = next(d["on"] for d in v["deps"] if d["need"] == "outcome")
+                    if st.get(src) in TERMINAL:
+                        st[k] = "SCIENTIFIC"
+                        changed = True
+                    continue
+                st[k] = "PASS" if v["kind"] == "receipt" else forced.get(k, "PASS")
+                changed = True
+    run()
+    while True:
+        pend = [k for k in order if G[k]["kind"] == "disposition" and k not in st and
+                st.get(next(d["on"] for d in G[k]["deps"] if d["on"].startswith("REQ."))) == "PASS"]
+        if pend:
+            for k in pend:
+                st[k] = "OPERATIONAL"
+            run()
+            continue
+        opt = [k for k in order if k in ct["OPTIONAL"] and k not in st]
+        if opt:
+            st[opt[0]] = UNAVAILABLE
+            run()
+            continue
+        break
+    return st
 
 
-# ================================================================ run
+# ================================================================ synthetic instance harness
+def join_ok(consumer, record, fields=("family", "parent", "version", "class", "lineage")):
+    """A typed join: every scope field the consumer names must equal the record's."""
+    return all(record.get(f) == consumer[f] for f in fields if f in consumer)
+
+
+def complete_set(universe, certs, version):
+    """A complete-set join: each universe ID exactly once, one version, no extras."""
+    ids = [c["id"] for c in certs]
+    if len(ids) != len(set(ids)):
+        return "duplicate"
+    if set(ids) != set(universe):
+        return "missing" if set(ids) < set(universe) else "extra or missing"
+    if any(c["version"] != version for c in certs):
+        return "mixed version"
+    return "ok"
+
+
+def version_chain(certs):
+    """A recursive producer's well-founded chain: version 0 with no predecessor, then each version
+    binds the immediately earlier one of the same lineage; unique IDs; an approval binds its own version."""
+    byid = {}
+    for c in certs:
+        if c["id"] in byid:
+            return "duplicate id"
+        byid[c["id"]] = c
+    for c in certs:
+        if c["approval_version"] != c["version"]:
+            return "stale approval"
+        if c["version"] == 0:
+            if c.get("pred") is not None:
+                return "base with predecessor"
+            continue
+        p = byid.get(c.get("pred"))
+        if p is None or p is c:
+            return "missing or self predecessor"
+        if p["lineage"] != c["lineage"]:
+            return "wrong lineage"
+        if p["version"] != c["version"] - 1:
+            return "skipped version"
+    return "ok"
+
+
+def receipt_view(request_id, slot, disposition):
+    """What development sees of a receipt: the same fixed fields whatever the disposition."""
+    return {"request_id": request_id, "slot": slot}
+
+
+def derive(G, DL):
+    """The generated contract tables, recomputed from a graph: used only to test what the hand-written
+    rules catch when a change to the graph is copied into the generated tables (the worst case)."""
+    nodes = {k: {"kind": G[k]["kind"], "role": d["role"], "fam": d["fam"], "lin": d["lin"], "ops": sorted(d["ops"] or ()),
+                 "ra": sorted(d["ra"]), "out": sorted(d["out"]), "floor": d["floor"]} for k, d in DL.items() if k in G}
+    inputs = {k: {"kind": DL[k].get("ikind"), "producers": sorted(G[k].get("producers", []))}
+              for k in G if G[k]["kind"] == "input"}
+    owner = {}
+    for k, sp in inputs.items():
+        owner.setdefault(sp["kind"], []).append(k)
+    return {"NODES": nodes, "INPUTS": inputs, "KIND_OWNER": owner}
+
+
+def guaranteed(G, i, memo, rec):
+    """Nodes i must wait for on every lawful schedule: every dependency of any type, and for a typed input
+    the intersection over its non-recursive producers."""
+    if i in memo:
+        return memo[i]
+    g = set()
+    for d in G[i]["deps"]:
+        g |= {d["on"]} | guaranteed(G, d["on"], memo, rec)
+    common = None
+    for p in G[i].get("producers", []):
+        if p in rec.get(i, ()):
+            continue
+        gp = {p} | guaranteed(G, p, memo, rec)
+        common = gp if common is None else common & gp
+    g |= common or set()
+    memo[i] = g
+    return g
+
+
+def extra_rules(G, DL, ct):
+    """Hand-written rules beyond operation capabilities: data consumption, floors, packing, disposition
+    shape and scheduling freedom of Track A from Track B."""
+    bad = []
+    for k, v in G.items():
+        for d in v["deps"]:
+            need = ct["CONSUME"].get(d["on"])
+            if need and not (DL[k]["ops"] & set(need)) and k not in ct["CONSUME_EXEMPT"].get(d["on"], ()):
+                bad.append("%s consumes %s without an operation that reads it" % (k, d["on"]))
+        fl = DL[k]["floor"]
+        if fl is not None:
+            if fl not in ct["FLOOR_NODES"]:
+                bad.append("%s declares an unregistered floor %s" % (k, fl))
+            elif DL[k]["fam"] != ct["FLOOR_NODES"][fl]:
+                bad.append("%s (%s) declares the %s floor %s" % (k, DL[k]["fam"], ct["FLOOR_NODES"][fl], fl))
+        for op, must in ct["OP_IMPLIES"].items():
+            if op in DL[k]["ops"] and must not in DL[k]["ops"] and k not in ct["OP_IMPLIES_EXEMPT"]:
+                bad.append("%s does %s without %s" % (k, op, must))
+        if "pack" in DL[k]["ops"] and not any(o.startswith("strict_file") for o in DL[k]["out"]):
+            bad.append("%s packs but emits no strict file" % k)
+        if v["kind"] == "disposition":
+            rid = k[len("DISP."):]
+            outs = [d["on"] for d in v["deps"] if d["need"] == "outcome"]
+            reqs = [d["on"] for d in v["deps"] if d["on"] == "REQ." + rid and d["need"] == P]
+            if outs != [ct["RECEIPTS"].get(rid, {}).get("source")] or len(reqs) != 1:
+                bad.append("disposition %s does not read exactly its request and its registered source" % k)
+        if v["kind"] == "receipt":
+            if [(d["on"], d["need"]) for d in v["deps"] if d["on"] != "PLAN_CLOSED"] != [("DISP." + k[len("RECEIPT."):],
+                                                                                         DISP)]:
+                bad.append("receipt %s depends on something other than its disposition" % k)
+    for k in G:
+        for op in DL[k]["ops"]:
+            want = ct["OP_ROLE"].get(op)
+            if want and DL[k]["role"] not in want:
+                bad.append("%s does %s in role %s, allowed %s" % (k, op, DL[k]["role"], sorted(want)))
+        want = ct["NODE_ROLE_PIN"].get(k)
+        if want and DL[k]["role"] != want:
+            bad.append("%s has role %s, pinned %s" % (k, DL[k]["role"], want))
+    memo, rec = {}, ct["RECURSIVE"]
+    track_b = tuple(ct["TRACK_B_PREFIX"])
+    for a in ct["SCHED_FREE"]:
+        if a not in G:
+            continue
+        hit = sorted(x for x in guaranteed(G, a, memo, rec) if x.startswith(track_b) and x not in ct["TRACK_B_ALLOWED"])
+        if hit:
+            bad.append("%s must wait for Track B work: %s" % (a, hit[:4]))
+    return bad
+
+
+def full_check(G, DL, ct=None, recorded=RECORDED_SHA):
+    ct = ct or CT
+    bad = check(G, DL, ct, recorded)
+    if not bad:
+        bad = extra_rules(G, DL, ct)
+    return bad
+
+
 if __name__ == "__main__":
-    problems = check(N, OPS)
-    for p_ in problems:
-        print("FAIL " + p_)
-    assert not problems, "static checks failed"
-    Path(__file__).with_name("workflow.json").write_text(json.dumps(
-        {k: dict(v, ops=sorted(OPS[k]), role=ROLE[k], produces=sorted(PRODUCES.get(k, ()))) for k, v in N.items()},
-        indent=1) + "\n")
+    out = {"nodes": N, "declarations": {k: {**v, "ops": sorted(v["ops"]), "ra": sorted(v["ra"]),
+                                            "out": sorted(v["out"])} for k, v in DECL.items()}}
+    Path(__file__).with_name("workflow.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+    results = []
+
+    def report(name, ok, detail=""):
+        results.append(ok)
+        print(("PASS " if ok else "FAIL ") + name + (" (" + detail + ")" if detail and not ok else ""))
+
+    # ------------------------------------------------ level 1: static conformance and rules
     kinds = {}
     for v in N.values():
         kinds[v["kind"]] = kinds.get(v["kind"], 0) + 1
-    print("Graph: %d nodes (%s), %d dependencies, no cycle." % (
-        len(N), ", ".join("%d %s" % (n, k) for k, n in sorted(kinds.items())), sum(len(v["deps"]) for v in N.values())))
-    print("Static: %d independence checks, %d required capabilities; %d model tasks, each with its registered campaign, "
-          "D1, D2 and planning closure; every operation's requirements met; every done edge onto registered evidence; "
-          "every typed input's producers of the right kind; no development or steward node can receive restricted "
-          "information except through %d registered declassifiers." % (
-              len(ABSENT), len(PRESENT), sum(1 for k in N if OPS[k] & MODEL_OPS), len(DECLASSIFY)))
+    print("Graph: %d nodes (%s), %d dependencies." % (len(N), ", ".join("%d %s" % (n, k) for k, n in sorted(kinds.items())),
+                                                      sum(len(v["deps"]) for v in N.values())))
+    print("Contract: %s (recorded %s)." % (CONTRACT_SHA[:16], RECORDED_SHA[:16]))
+    bad = full_check(N, DECL)
+    report("Static: the graph conforms to the contract and every hand-written rule holds", not bad,
+           "; ".join(bad[:6]))
+    print("  %d node entries, %d typed inputs, %d non-pass edge policies, %d declassifiers, %d receipts, %d operation "
+          "rules, %d prohibited and %d required capabilities." % (len(CT["NODES"]), len(CT["INPUTS"]),
+                                                                    len(CT["EDGE_POLICY"]), len(CT["DECLASSIFY"]),
+                                                                    len(CT["RECEIPTS"]), len(CT["OP_RULES"]),
+                                                                    len(CT["ABSENT"]), len(CT["PRESENT"])))
 
-    MUTATIONS = []
-
-    def mutation(name, expect):
-        def wrap(fn):
-            MUTATIONS.append((name, expect, fn))
-            return fn
-        return wrap
-
-    def edge(G, a, b, need):
-        next(e for e in G[a]["deps"] if e["on"] == b)["need"] = need
+    # ------------------------------------------------ mutations
+    def ed(G, a, b):
+        return next(e for e in G[a]["deps"] if e["on"] == b)
 
     def add(G, a, b, need=P):
         G[a]["deps"].append({"on": b, "need": need})
 
-    def swap(G, a, old, new):
-        next(e for e in G[a]["deps"] if e["on"] == old)["on"] = new
+    def drop(G, a, b):
+        G[a]["deps"] = [d for d in G[a]["deps"] if d["on"] != b]
 
-    M = [
-        # the first reviewer's eleven, carried forward
-        ("a screen depends on a counted parent score", "can receive restricted information from A1.3parent",
-         lambda G, O: add(G, "SCREEN.static", "A1.3parent", D)),
-        ("A4.7 waits for the T4 verdict", "dev node A4.7 can receive restricted information",
-         lambda G, O: add(G, "A4.7", "T4", P)),
-        ("a transfer's run authorization accepts FAIL", "authorization edge not pass: A5.lfm3.conv",
-         lambda G, O: edge(G, "A5.lfm3.conv", "RA_transfer", D)),
-        ("X2_FILE omits A4.2", "X2_FILE omits registered producers", lambda G, O: G["X2_FILE"]["producers"].remove("A4.2")),
-        ("A4.7 reads A4.5's score directly", "receipt edge not onto a registered receipt endpoint: A4.7 -> A4.5score", lambda G, O: swap(G, "A4.7", "A4.5.done", "A4.5score")),
-        ("a KL task with no floor", "X.kl does kl but does not rest on B3",
-         lambda G, O: (G.__setitem__("X.kl", {"what": "x", "kind": "task", "deps": [{"on": "RA_diag", "need": P},
-                                              {"on": "PLAN_CLOSED", "need": P}]}), O.__setitem__("X.kl", {"fwd", "kl"}),
-                       CAMPAIGN.__setitem__("X.kl", {"RA_diag"}))),
-        ("training text loses the frozen teacher", "must require: A1.5 -> A1.1",
-         lambda G, O: [G[n].__setitem__("deps", [d for d in G[n]["deps"] if d["on"] != "A1.1"]) for n in ("A1.5", "A1.5gen")]),
-        ("an unregistered recursive producer", "unregistered recursive producer A4.6sel of START_SEL",
-         lambda G, O: G["START_SEL"]["producers"].append("A4.6sel")),
-        ("a selection task without the selection lock", "A3.sel does selV but does not rest on V_READY",
-         lambda G, O: G["A3.sel"].__setitem__("deps", [d for d in G["A3.sel"]["deps"] if d["on"] not in ("F1s", "V_READY")])),
-        ("a development task can see H", "dev node A4.4 can receive restricted information",
-         lambda G, O: add(G, "A4.4", "H_CONFIRM", D)),
-        ("an unknown edge type", "unknown edge type A4.4", lambda G, O: G["A4.4"]["deps"][0].__setitem__("need", "maybe")),
-        # the second reviewer's eighteen (review of 74d9b2c, section 1)
-        ("01 A3.1 accepts a failed recovery lock", "done edge onto a capability, not registered evidence: A3.1 -> L_rec",
-         lambda G, O: edge(G, "A3.1", "L_rec", D)),
-        ("02 role test after a rejected role lock", "done edge onto a capability, not registered evidence: B13.lfm3.roletest -> B13.lfm3.rolelock",
-         lambda G, O: edge(G, "B13.lfm3.roletest", "B13.lfm3.rolelock", D)),
-        ("03 role test under the data campaign", "run authorizations of B13.lfm3.roletest are ['RA_data']",
-         lambda G, O: swap(G, "B13.lfm3.roletest", "RA_map", "RA_data")),
-        ("04 static fingerprint reads counted results", "dev node A2.1 can receive restricted information from A1.3parent",
-         lambda G, O: add(G, "A2.1", "A1.3parent", D)),
-        ("05 frozen training reads comparator results", "dev node A4.5train can receive restricted information",
-         lambda G, O: add(G, "A4.5train", "T6_CMP", D)),
-        ("06 family data reads an early audit", "dev node A5.lfm3.gen can receive restricted information from B13.lfm2.gen",
-         lambda G, O: add(G, "A5.lfm3.gen", "B13.lfm2.gen", D)),
-        ("07 receipt from a trophy", "receipt edge not onto a registered receipt endpoint: A4.7 -> T4",
-         lambda G, O: add(G, "A4.7", "T4", RC)),
-        ("08 a decision produces a pilot pair", "producer of PILOT_PAIR is not a task, predicate or awarded claim: D1",
-         lambda G, O: G["PILOT_PAIR"]["producers"].append("D1")),
-        ("09 the original Boole score anchors the projected lineage", "producer A1.3rel.boole of ANCHOR_R does not emit kind anchor_rec",
-         lambda G, O: G["ANCHOR_R"]["producers"].append("A1.3rel.boole")),
-        ("10 a packer and its X2 registration removed together", "X2_FILE omits registered producers of kind strict_file: ['A4.1Lr']",
-         lambda G, O: (O["A4.1Lr"].discard("pack"), G["X2_FILE"]["producers"].remove("A4.1Lr"))),
-        ("11 a decision produces a recipe", "producer of RECIPE_SEL is not a task, predicate or awarded claim: D5",
-         lambda G, O: G["RECIPE_SEL"]["producers"].append("D5")),
-        ("12 an operations record is missing", "operations not declared (even an empty set) for A2.1",
-         lambda G, O: O.pop("A2.1")),
-        ("13 comparator scoring accepts failed core integrity", "done edge onto a capability, not registered evidence: T6_CMP -> RULER_INTEGRITY_CORE",
-         lambda G, O: add(G, "T6_CMP", "RULER_INTEGRITY_CORE", D)),
-        ("14 fresh recovery training reads parent results", "dev node A3.confirm can receive restricted information from A1.3parent",
-         lambda G, O: add(G, "A3.confirm", "A1.3parent", D)),
-        ("15 native map reads parent results", "dev node B7native can receive restricted information from A1.3parent",
-         lambda G, O: add(G, "B7native", "A1.3parent", D)),
-        ("16 a decision produces a role result", "producer of ROLE_RESULT is not a task, predicate or awarded claim: D12",
-         lambda G, O: G["ROLE_RESULT"]["producers"].append("D12")),
-        ("17 a duplicate producer", "duplicate producer of PILOT_PAIR", lambda G, O: G["PILOT_PAIR"]["producers"].append("RTN")),
-        ("18 cond on an unconditional decision", "cond edge onto an unregistered conditional B13.lfm3.rolelock -> D12",
-         lambda G, O: edge(G, "B13.lfm3.rolelock", "D12", C)),
-        # the first reviewer's new ones for this round
-        ("a mandatory step and its producer entry removed together", "PILOT_PAIR omits registered producers",
-         lambda G, O: G["PILOT_PAIR"]["producers"].remove("A4.1")),
-        ("a decision declares operations", "a non-task node declares operations: D3", lambda G, O: O.__setitem__("D3", {"fwd"})),
-        ("an LFM3 score without the LFM2 receipt", "must not require",
-         lambda G, O: add(G, "A5.lfm3.score", "A5.lfm2.score", P)),
-        ("LFM2 scored on a failed denominator", "done edge onto a capability, not registered evidence: A5.lfm2.score -> FAM_INTEGRITY.lfm2",
-         lambda G, O: edge(G, "A5.lfm2.score", "FAM_INTEGRITY.lfm2", D)),
-        ("H confirmation without its admission", "H_CONFIRM does scoreH but does not rest on H_ADMIT",
-         lambda G, O: G["H_CONFIRM"].__setitem__("deps", [d for d in G["H_CONFIRM"]["deps"] if d["on"] != "H_ADMIT"])),
-        ("an unregistered declassifier", "registered declassifier missing or not marked",
-         lambda G, O: ROLE.__setitem__("F2", "dev")),
-        ("a development node depends on a restricted archive", "dev node B12 can receive restricted information",
-         lambda G, O: add(G, "B12", "X5", P)),
-        ("a planning-closure edge removed from a root task", "does not rest on planning closure: B1",
-         lambda G, O: G["B1"].__setitem__("deps", [d for d in G["B1"]["deps"] if d["on"] != "PLAN_CLOSED"])),
-        ("disp used outside a receipt endpoint", "disp edge outside a receipt endpoint: T5a",
-         lambda G, O: edge(G, "T5a", "A5.lfm2.score", DISP)),
-        ("a family child loses its own floor registration", "CHILD.lfm2.sites does interv but does not rest on B3",
-         lambda G, O: FLOOR.pop("CHILD.lfm2.sites")),
+    def newnode(G, DL, i, kind, deps, role="dev", fam=None, ops=(), ra=(), out=(), floor=None, producers=None):
+        G[i] = {"what": "mutant", "kind": kind, "deps": [{"on": a, "need": b} for a, b in deps]}
+        if producers is not None:
+            G[i]["producers"] = list(producers)
+        DL[i] = {"role": role, "fam": fam, "lin": None, "ops": set(ops), "ra": set(ra), "out": set(out), "floor": floor}
+
+    M = [  # (name, mutation(G, DL, CT), reason expected when the generated tables follow the graph)
+        # the second reviewer's twenty-eight (review of d47cbc8), ported to this graph
+        ("R01 the second transfer loses its receipt", "lacks its receipt edge: A5.lfm3.score",
+         lambda G, DL, C: drop(G, "A5.lfm3.score", "RECEIPT.lfm2")),
+        ("R02 a disposition reads a claim instead of its source", "outcome edge not from a registered disposition",
+         lambda G, DL, C: ed(G, "DISP.lfm2", "A5.lfm2.score").__setitem__("on", "T5a")),
+        ("R03 a disposition no longer reads its source", "does not read exactly its request and its registered source",
+         lambda G, DL, C: drop(G, "DISP.a45", "A4.5score")),
+        ("R04 A4.7 waits for a passing receipt as a pass edge", "pass edge onto a receipt: A4.7 -> RECEIPT.a45",
+         lambda G, DL, C: ed(G, "A4.7", "RECEIPT.a45").__setitem__("need", P)),
+        ("R05 an unclassified role reads the parent score", "role outside the closed set",
+         lambda G, DL, C: (DL["A2.4fp.opt"].__setitem__("role", "unclassified"), add(G, "A2.4fp.opt", "A1.3parent", D))),
+        ("R06 a fingerprint produces a replication target", "does not emit kind awarded_qwen",
+         lambda G, DL, C: G["REPL_TARGET.T4"]["producers"].append("A2.4fp.opt")),
+        ("R07 a forensic task reads the protected manifest", "flow not allowed: RULER_ITEMS (steward_priv) -> A2.1",
+         lambda G, DL, C: add(G, "A2.1", "RULER_ITEMS")),
+        ("R08 an evaluator task waits on H", "flow not allowed: H_CONFIRM.qwen (H) -> A1.3tern",
+         lambda G, DL, C: add(G, "A1.3tern", "H_CONFIRM.qwen", D)),
+        ("R09 a retraining ladder loses its campaign", "model task with no direct run authorization: A4.1Lr",
+         lambda G, DL, C: (drop(G, "A4.1Lr", "RA_race"), DL["A4.1Lr"]["ra"].clear())),
+        ("R10 and its operations too", "A4.1Lr consumes ADMIT_TGEN without an operation that reads it",
+         lambda G, DL, C: (drop(G, "A4.1Lr", "RA_race"), DL["A4.1Lr"]["ra"].clear(), DL["A4.1Lr"]["ops"].clear(),
+                           DL["A4.1Lr"]["out"].clear(), G["X2_FILE"]["producers"].remove("A4.1Lr"))),
+        ("R11 an LFM3 child discovery uses planning closure as its floor", "declares an unregistered floor PLAN_CLOSED",
+         lambda G, DL, C: DL["CHILD.lfm3.disc"].__setitem__("floor", "PLAN_CLOSED")),
+        ("R12 LFM3 generation without admitted prompts", "A5.lfm3.gen does gen_lfm3 but does not rest on ADMIT_PROMPTS.lfm3",
+         lambda G, DL, C: drop(G, "A5.lfm3.gen", "ADMIT_PROMPTS.lfm3")),
+        ("R13 LFM3 scored without its family integrity", "A5.lfm3.score does score_lfm3 but does not rest on FAM_INTEGRITY.lfm3",
+         lambda G, DL, C: drop(G, "A5.lfm3.score", "FAM_INTEGRITY.lfm3")),
+        ("R14 LFM2 comparators scored without family integrity", "T6_CMP.lfm2 does score_lfm2 but does not rest on FAM_INTEGRITY.lfm2",
+         lambda G, DL, C: drop(G, "T6_CMP.lfm2", "FAM_INTEGRITY.lfm2")),
+        ("R15 the original Boole score anchors the projected lineage", "does not emit kind anchor_rec_boole",
+         lambda G, DL, C: G["ANCHOR_R.boole"].__setitem__("producers", ["A1.3rel.boole"])),
+        ("R16 LFM3 D admitted by the Qwen screen", "does not emit kind d_admission_lfm3",
+         lambda G, DL, C: G["ADMIT_D.lfm3"].__setitem__("producers", ["B2.screen"])),
+        ("R17 a grouping check produces role hypotheses", "must require: ROLE_HYP -> RA_map",
+         lambda G, DL, C: (DL["A2.2"]["out"].add("role_hypothesis"), G["ROLE_HYP"]["producers"].append("A2.2"))),
+        ("R18 PrismML stage 1 waits on proxy pilots", "done edge with no exact policy entry: A3.1 -> A4.3",
+         lambda G, DL, C: add(G, "A3.1", "A4.3", D)),
+        ("R19 the LFM3 floor without its calibration admission", "runs a forward pass with no declared data scope",
+         lambda G, DL, C: (drop(G, "A5.lfm3.floor", "CALIB_T.lfm3"), DL["A5.lfm3.floor"]["ops"].discard("calT_lfm3"))),
+        ("R20 a decision depends on the byte inventory", "a decision has dependencies: D8",
+         lambda G, DL, C: add(G, "D8", "B1")),
+        ("R21 the race waits on map weights, with a policy entry", "A4.4 must wait for Track B work",
+         lambda G, DL, C: (add(G, "A4.4", "B12", D), C["EDGE_POLICY"].__setitem__(("A4.4", "B12"), {
+             "statuses": ["PASS", "FAIL", "INCONCLUSIVE"], "reason": "mutant"}))),
+        ("R22 a role record is missing", "role outside the closed set: A2.1 None",
+         lambda G, DL, C: DL["A2.1"].__setitem__("role", None)),
+        ("R23 a role lock treated as conditional", "cond edge onto an unregistered conditional",
+         lambda G, DL, C: ed(G, "D12_ROLE", "D12").__setitem__("need", "cond")),
+        ("R24 an extra declassifier over the parent score", "unregistered declassifier: X.leak",
+         lambda G, DL, C: (newnode(G, DL, "X.leak", "task", [("A1.3parent", D), ("PLAN_CLOSED", P)], role="declass"),
+                           add(G, "B12", "X.leak"))),
+        ("R25 a receipt feeds H confirmation", "disp edge outside its receipt endpoint: H_CONFIRM.qwen",
+         lambda G, DL, C: add(G, "H_CONFIRM.qwen", "RECEIPT.a45", DISP)),
+        ("R26 a packer, its strict-file kind and its file registration removed together",
+         "A4.1Lr does train without pack",
+         lambda G, DL, C: (DL["A4.1Lr"]["ops"].discard("pack"), DL["A4.1Lr"]["out"].discard("strict_file"),
+                           G["X2_FILE"]["producers"].remove("A4.1Lr"))),
+        ("R27 labels lose their operations and campaign", "B6 consumes ADMIT_D without an operation that reads it",
+         lambda G, DL, C: (DL["B6"]["ops"].clear(), drop(G, "B6", "RA_map"), DL["B6"]["ra"].clear(),
+                           DL["B6"]["floor"] and DL["B6"].__setitem__("floor", None))),
+        ("R28 a receipt edge onto a non-receipt", "receipt edge not to a registered recipient of a receipt endpoint",
+         lambda G, DL, C: add(G, "A4.7", "T4", RC)),
+        # the earlier rounds' mutations, ported
+        ("E01 a screen depends on a counted parent score", "flow not allowed: A1.3parent (evaluator) -> SCREEN.static",
+         lambda G, DL, C: add(G, "SCREEN.static", "A1.3parent", D)),
+        ("E02 A4.7 waits for the T4 verdict", "flow not allowed: T4 (adjudicator) -> A4.7",
+         lambda G, DL, C: add(G, "A4.7", "T4", P)),
+        ("E03 a transfer's run authorization accepts FAIL", "authorization edge not pass: A5.lfm3.conv",
+         lambda G, DL, C: ed(G, "A5.lfm3.conv", "RA_transfer").__setitem__("need", D)),
+        ("E04 X2_FILE omits a packer", "emitters of kind strict_file not listed",
+         lambda G, DL, C: G["X2_FILE"]["producers"].remove("A4.2")),
+        ("E05 A4.7 reads A4.5's score directly", "flow not allowed: A4.5score (evaluator) -> A4.7",
+         lambda G, DL, C: ed(G, "A4.7", "RECEIPT.a45").update({"on": "A4.5score", "need": D})),
+        ("E06 a KL task with no floor", "X.kl does kl but does not rest on B3",
+         lambda G, DL, C: newnode(G, DL, "X.kl", "task", [("RA_diag", P), ("PLAN_CLOSED", P), ("ADMIT_D", P)],
+                                  ops={"fwd", "kl", "readD"}, ra={"RA_diag"}, fam="qwen")),
+        ("E07 training text loses the frozen teacher", "A1.5gen does gen but does not rest on A1.1",
+         lambda G, DL, C: [drop(G, n, "A1.1") for n in ("A1.5", "A1.5gen")]),
+        ("E08 an unregistered recursive producer", "cycle through",
+         lambda G, DL, C: (G["START_SEL"]["producers"].append("A4.6sel"), DL["A4.6sel"]["out"].add("start_selection"))),
+        ("E09 a selection task without the selection lock", "A3.sel.prism does selV but does not rest on V_READY",
+         lambda G, DL, C: [drop(G, "A3.sel.prism", x) for x in ("F1s", "V_READY")]),
+        ("E10 a development task can see H", "flow not allowed: H_CONFIRM.qwen (H) -> A4.4",
+         lambda G, DL, C: add(G, "A4.4", "H_CONFIRM.qwen", D)),
+        ("E11 an unknown edge type", "unknown edge type A4.4", lambda G, DL, C: G["A4.4"]["deps"][0].__setitem__("need", "maybe")),
+        ("E12 A3.1 accepts a failed recovery lock", "done edge with no exact policy entry: A3.1 -> L_rec",
+         lambda G, DL, C: ed(G, "A3.1", "L_rec").__setitem__("need", D)),
+        ("E13 role test under the data campaign", "direct run authorizations of B13.lfm3.roletest differ",
+         lambda G, DL, C: ed(G, "B13.lfm3.roletest", "RA_map").__setitem__("on", "RA_data")),
+        ("E14 static fingerprint reads counted results", "flow not allowed: A1.3parent (evaluator) -> A2.1",
+         lambda G, DL, C: add(G, "A2.1", "A1.3parent", D)),
+        ("E15 frozen training reads comparator results", "flow not allowed: T6_CMP (evaluator) -> A4.5train",
+         lambda G, DL, C: add(G, "A4.5train", "T6_CMP", D)),
+        ("E16 family data reads an early audit", "flow not allowed: B13.lfm2.gen (evaluator) -> A5.lfm3.gen",
+         lambda G, DL, C: add(G, "A5.lfm3.gen", "B13.lfm2.gen", D)),
+        ("E17 a decision produces a pilot pair", "producer of PILOT_PAIR is not a task",
+         lambda G, DL, C: (G["PILOT_PAIR"]["producers"].append("D1"), DL["D1"]["out"].add("legal_fixed_file"))),
+        ("E18 a duplicate producer", "duplicate producer of PILOT_PAIR",
+         lambda G, DL, C: G["PILOT_PAIR"]["producers"].append("RTN")),
+        ("E19 an LFM3 score without the LFM2 receipt but on its score", "must not require: A5.lfm3.score -> A5.lfm2.score",
+         lambda G, DL, C: add(G, "A5.lfm3.score", "A5.lfm2.score", P)),
+        ("E20 LFM2 scored on a failed denominator", "done edge with no exact policy entry: A5.lfm2.score -> FAM_INTEGRITY.lfm2",
+         lambda G, DL, C: ed(G, "A5.lfm2.score", "FAM_INTEGRITY.lfm2").__setitem__("need", D)),
+        ("E21 H confirmation without its admission", "H_CONFIRM.qwen does scoreH_qwen but does not rest on H_ADMIT.qwen",
+         lambda G, DL, C: drop(G, "H_CONFIRM.qwen", "H_ADMIT.qwen")),
+        ("E22 the freeze declassifier becomes a development node", "flow not allowed: QUAL (adjudicator) -> F2",
+         lambda G, DL, C: DL["F2"].__setitem__("role", "dev")),
+        ("E23 a development node depends on a restricted archive", "flow not allowed: X5 (evaluator) -> B7native",
+         lambda G, DL, C: add(G, "B7native", "X5")),
+        ("E24 a planning-closure edge removed from a root task", "does not rest on planning closure: B1",
+         lambda G, DL, C: drop(G, "B1", "PLAN_CLOSED")),
+        ("E25 a child loses its own floor", "CHILD.lfm2.sites does interv with no declared floor",
+         lambda G, DL, C: DL["CHILD.lfm2.sites"].__setitem__("floor", None)),
+        ("E26 a child uses the parent's floor across families", "CHILD.lfm2.sites crosses fam lfm2 -> B3 qwen",
+         lambda G, DL, C: (DL["CHILD.lfm2.sites"].__setitem__("floor", "B3"), add(G, "CHILD.lfm2.sites", "B3"))),
+        ("E27 a role test accepts a failed role lock", "done edge with no exact policy entry: B13.lfm3.roletest -> B13.lfm3.rolelock",
+         lambda G, DL, C: ed(G, "B13.lfm3.roletest", "B13.lfm3.rolelock").__setitem__("need", D)),
+        ("E28 a decision produces a recipe", "producer of RECIPE_SEL is not a task",
+         lambda G, DL, C: (G["RECIPE_SEL"]["producers"].append("D5"), DL["D5"]["out"].add("recipe_selection"))),
+        ("E29 an operations record is missing", "operations not declared (even an empty set) for A4.4",
+         lambda G, DL, C: DL["A4.4"].__setitem__("ops", None)),
+        ("E30 comparator scoring accepts failed core integrity", "done edge with no exact policy entry: T6_CMP -> RULER_INTEGRITY_CORE",
+         lambda G, DL, C: ed(G, "T6_CMP", "RULER_INTEGRITY_CORE").__setitem__("need", D)),
+        ("E31 fresh recovery training reads parent results", "flow not allowed: A1.3parent (evaluator) -> A3.confirm.prism",
+         lambda G, DL, C: add(G, "A3.confirm.prism", "A1.3parent", D)),
+        ("E32 the native map reads parent results", "flow not allowed: A1.3parent (evaluator) -> B7native",
+         lambda G, DL, C: add(G, "B7native", "A1.3parent", D)),
+        ("E33 a decision produces a role result", "producer of ROLE_RESULT is not a task",
+         lambda G, DL, C: (G["ROLE_RESULT"]["producers"].append("D12"), DL["D12"]["out"].add("role_result"))),
+        ("E34 a mandatory producer and its entry removed together", "emitters of kind legal_fixed_file not listed",
+         lambda G, DL, C: G["PILOT_PAIR"]["producers"].remove("A4.1cov")),
+        ("E35 a decision declares operations", "a non-task node declares model operations: D3",
+         lambda G, DL, C: DL["D3"].__setitem__("ops", {"fwd"})),
+        # this round's: family scope, identity, flow and receipts
+        ("N01 an LFM2 child built on a Qwen file", "CHILD.lfm2.struct crosses fam lfm2 -> X2_FILE qwen",
+         lambda G, DL, C: ed(G, "CHILD.lfm2.struct", "X2_FILE.lfm2").__setitem__("on", "X2_FILE")),
+        ("N02 a Qwen strict file enters the LFM2 file input", "producer A4.1cov of X2_FILE.lfm2 has fam qwen",
+         lambda G, DL, C: (G["X2_FILE.lfm2"]["producers"].append("A4.1cov"), DL["A4.1cov"]["out"].add("strict_file_lfm2"))),
+        ("N03 the protected manifest moves to an open role and a forensic task reads it", "RULER_ITEMS has role dev, pinned steward_priv",
+         lambda G, DL, C: (DL["RULER_ITEMS"].__setitem__("role", "dev"), add(G, "A2.1", "RULER_ITEMS"))),
+        ("N04 the family map reads the Qwen qualification", "flow not allowed: QUAL (adjudicator) -> B13.lfm2.struct",
+         lambda G, DL, C: add(G, "B13.lfm2.struct", "QUAL", D)),
+        ("N05 Track A reads the LFM2 family map", "flow not allowed: B13.lfm2.atlas (fmap_lfm2) -> A4.6",
+         lambda G, DL, C: add(G, "A4.6", "B13.lfm2.atlas")),
+        ("N06 a receipt carries its source's status", "done edge with no exact policy entry: RECEIPT.lfm2 -> A5.lfm2.score",
+         lambda G, DL, C: add(G, "RECEIPT.lfm2", "A5.lfm2.score", D)),
+        ("N07 T8 waits on a parent guardrail", "must not require: QUAL -> A1.3rel.prism",
+         lambda G, DL, C: add(G, "QUAL", "A1.3rel.prism")),
+        ("N08 the LFM3 transfer replicates on the LFM2 award", "must require: A6.fresh.T5b -> T5b",
+         lambda G, DL, C: (ed(G, "REPL_TARGET.T5b", "T5b").__setitem__("on", "T5a"),
+                           G["REPL_TARGET.T5b"].__setitem__("producers", ["T5a"]), DL["T5a"]["out"].add("awarded_lfm3"))),
+        ("N09 the reserve audit runs in a development role", "A4.4audit does auditV in role dev",
+         lambda G, DL, C: DL["A4.4audit"].__setitem__("role", "dev")),
+        ("N10 the A4.7 selection reuses V_select", "A4.7sel does selV but does not rest on V_READY",
+         lambda G, DL, C: (DL["A4.7sel"]["ops"].discard("selVfresh"), DL["A4.7sel"]["ops"].add("selV"))),
+        ("N11 PrismML stage 2 from an unselected checkpoint", "must require: A3.2 -> REC_CKPT1.prism",
+         lambda G, DL, C: ed(G, "A3.2", "REC_CKPT1.prism").__setitem__("on", "STAGE1.prism")),
+        ("N12 a Boole candidate enters the PrismML selection", "producer A3.4 of REC_CAND.prism has lin boole",
+         lambda G, DL, C: (G["REC_CAND.prism"]["producers"].append("A3.4"), DL["A3.4"]["out"].add("rec_cand_prism"))),
+        ("N13 the race is complete without the raw-text arm", "policy entry with no matching done edge: RACE_COMPLETE -> A4.4armRaw",
+         lambda G, DL, C: drop(G, "RACE_COMPLETE", "A4.4armRaw")),
+        ("N14 an LFM score's comparator is read before the primary receipt", "lacks its receipt edge: T6_CMP.lfm2",
+         lambda G, DL, C: drop(G, "T6_CMP.lfm2", "RECEIPT.lfm2")),
+        ("N15 H for LFM2 uses Qwen core integrity only", "H_CONFIRM.lfm2 does scoreH_lfm2 but does not rest on FAM_INTEGRITY.lfm2",
+         lambda G, DL, C: ed(G, "H_CONFIRM.lfm2", "FAM_INTEGRITY.lfm2").__setitem__("on", "RULER_INTEGRITY_CORE")),
+        ("N16 B13 discovery labelled dev", "flow not allowed",
+         lambda G, DL, C: DL["B13.lfm2.disc"].__setitem__("role", "dev")),
+        ("N17 a declassifier releases an unlisted field", "releases unreleasable fields",
+         lambda G, DL, C: C["DECLASSIFY"]["F2"].__setitem__("fields", C["DECLASSIFY"]["F2"]["fields"] + ["scores"])),
+        ("N18 the flow matrix lets the evaluator reach development", "flow matrix lets evaluator reach ['dev']",
+         lambda G, DL, C: C["FLOW"].__setitem__("evaluator", C["FLOW"]["evaluator"] + ["dev"])),
+        ("N19 a covariance anchor from the rounding floor", "does not emit kind anchor_form",
+         lambda G, DL, C: G["ANCHOR_F"].__setitem__("producers", ["T2score.rtn"])),
+        ("N20 the LFM2 conversion reads its family's parent denominator", "flow not allowed: FAM_INTEGRITY.lfm2 (evaluator) -> A5.lfm2.conv",
+         lambda G, DL, C: add(G, "A5.lfm2.conv", "FAM_INTEGRITY.lfm2")),
     ]
+    caught_a, caught_b = 0, 0
     for name, expect, fn in M:
-        G2, O2 = copy.deepcopy(N), copy.deepcopy(OPS)
-        saved = (dict(ROLE), {k: set(v) for k, v in CAMPAIGN.items()}, dict(FLOOR))
-        fn(G2, O2)
+        G2, DL2, C2 = copy.deepcopy(N), copy.deepcopy(DECL), copy.deepcopy(CT)
         try:
-            found = check(G2, O2)
-        except Exception as e:                    # an exception is not a rejection
-            found = ["EXCEPTION " + repr(e)]
-        ROLE.clear(); ROLE.update(saved[0]); CAMPAIGN.clear(); CAMPAIGN.update(saved[1])
-        FLOOR.clear(); FLOOR.update(saved[2])
-        hit = [c for c in found if expect in c]
-        print(("PASS " if hit else "FAIL ") + "rejects: " + name + (" (" + hit[0] + ")" if hit else " " + repr(found[:2])))
-        assert hit, name
+            fn(G2, DL2, C2)
+        except Exception as e:
+            report("mutation applies: " + name, False, repr(e))
+            continue
+        try:
+            a = full_check(G2, DL2, C2, None)
+        except Exception as e:
+            a = ["EXCEPTION " + repr(e)]
+        C3 = dict(C2)
+        C3.update(derive(G2, DL2))
+        try:
+            b = full_check(G2, DL2, C3, None)
+        except Exception as e:
+            b = ["EXCEPTION " + repr(e)]
+        hit = [x for x in b if expect in x and not x.startswith("EXCEPTION")]
+        caught_a += bool(a)
+        caught_b += bool(hit)
+        report("rejects: " + name, bool(a) and bool(hit), "as submitted: %r; with tables regenerated: %r" % (a[:1], b[:2]))
+    print("  %d of %d mutations rejected as submitted (contract conformance or a rule); %d of %d rejected by the named "
+          "hand-written rule even when every generated table is regenerated from the mutated graph." % (
+              caught_a, len(M), caught_b, len(M)))
 
-    # ------------------------------------------------ readiness rules
-    base = simulate(N)
-    R = []
-    R.append(("Before planning closes, no task runs",
-              not any(N[k]["kind"] == "task" for k in simulate(N, decisions={"PLAN_CLOSED": "BLOCKED_OWNER"})
-                      if k in N and N[k]["kind"] == "task")))
-    R.append(("With every decision ruled, every node is reachable on a lawful schedule",
-              not [k for k in N if k not in base]))
+    # ------------------------------------------------ level 2: lawful schedules
+    base = simulate()
+    report("With every decision ruled, every node reaches a status on a lawful schedule",
+           not [k for k in N if k not in base], str([k for k in N if k not in base][:8]))
+    report("Before planning closes, no task runs",
+           not any(N[k]["kind"] == "task" and v != UNAVAILABLE for k, v in simulate(decisions={"PLAN_CLOSED": "BLOCKED"}).items()))
     try:
-        edge_ok("maybe", "PASS")
-        R.append(("An unknown edge type is an error", False))
+        edge_ok(N, "A4.4", {"on": "A4.3", "need": "maybe"}, {})
+        report("An unknown edge type is an error", False)
     except ValueError:
-        R.append(("An unknown edge type is an error", True))
-    R.append(("A rejected decision is no permission: D8 FAIL blocks A1.1",
-              "A1.1" not in simulate(N, decisions={"D8": "FAIL"})))
-    R.append(("D8 NOT_APPLICABLE lets A1.1 run", "A1.1" in simulate(N, decisions={"D8": "NOT_APPLICABLE"})))
-    R.append(("A missing run authorization blocks its model tasks",
-              "A1.2c" not in simulate(N, forced={"RA_ref": "BLOCKED_OWNER"})))
-    R.append(("A receipt endpoint passes on a registered technical disposition",
-              "A5.lfm3.score" in simulate(N, forced={"A5.lfm2.score": TECH})))
-    for name, ok in R:
-        print(("PASS " if ok else "FAIL ") + name)
-    assert all(ok for _, ok in R)
+        report("An unknown edge type is an error", True)
+
+    def st(**forced):
+        return simulate(forced=forced)
+
+    def ran(k, s):
+        return s.get(k) not in (None, UNAVAILABLE)
+
+    TECH = "TECH"
+    S = []
+    s = st(**{"A5.lfm2.score": TECH})
+    S.append(("C1: LFM2's scorer cannot produce a valid record: an operational disposition, the fixed receipt, "
+              "LFM3 scored, LFM2 comparators and floor still scored, no T5a",
+              s.get("DISP.lfm2") == "OPERATIONAL" and s.get("RECEIPT.lfm2") == "PASS" and ran("A5.lfm3.score", s)
+              and ran("T6_CMP.lfm2", s) and ran("A5.lfm2.floorscore", s) and not ran("T5a", s)))
+    s = st(**{"A5.lfm2.conv": "FAIL"})
+    S.append(("LFM2's conversion fails, so its scorer never runs: operational disposition, LFM3 scored",
+              s.get("DISP.lfm2") == "OPERATIONAL" and ran("A5.lfm3.score", s)))
+    s = st(**{"FAM_INTEGRITY.lfm2": "FAIL"})
+    S.append(("LFM2's parent denominator is invalid: no LFM2 student, comparator, floor or H score; LFM3 goes on",
+              not ran("A5.lfm2.score", s) and not ran("T6_CMP.lfm2", s) and not ran("A5.lfm2.floorscore", s)
+              and not ran("H_CONFIRM.lfm2", s) and ran("A5.lfm3.score", s) and ran("H_CONFIRM.lfm3", s)))
+    s = st(**{"A5.lfm2.score": "FAIL"})
+    S.append(("LFM2's transfer fails scientifically: a scientific disposition, the same receipt, LFM3 scored",
+              s.get("DISP.lfm2") == "SCIENTIFIC" and s.get("RECEIPT.lfm2") == "PASS" and ran("A5.lfm3.score", s)))
+    for o in ("FAIL", TECH, BLOCKED):
+        s = st(**{"A4.5score": o})
+        S.append(("A4.5's cohort ends %s: the A4.5 receipt still lets A4.7 run" % o,
+                  s.get("RECEIPT.a45") == "PASS" and ran("A4.7", s)))
+    s = st(**{"A4.3": BLOCKED})
+    S.append(("No proxy pilots: the specification, start P1 and the race go on with an UNAVAILABLE disposition",
+              s.get("A4.3") == UNAVAILABLE and ran("A4.4", s) and ran("A4.2", s)))
+    s = st(**{"B4p": BLOCKED})
+    S.append(("No first parent measurement: the freeze and both family maps go on",
+              s.get("B4p") == UNAVAILABLE and ran("B13freeze", s) and ran("MAP-LFM2", s) and ran("MAP-LFM3", s)))
+    s = st(LABEL_TOOL="FAIL")
+    S.append(("No label tool: Qwen discovery goes on without labels", ran("B8.first", s) and ran("MAP-CLOSED", s)))
+    s = st(QUAL="FAIL")
+    S.append(("C5: no qualifying recipe: no LFM child map of any file; the family maps and the Qwen map go on",
+              not ran("CHILD.lfm2.struct", s) and not ran("CHILD.lfm3.struct", s) and ran("MAP-LFM2", s)
+              and ran("MAP-CLOSED", s) and ran("MAP-CHILD.qwen", s)))
+    s = st(T8="FAIL")
+    S.append(("C6: T4 awarded and T8 not: only T4's replication runs", ran("A6.fresh.T4", s) and not ran("A6.fresh.T8", s)))
+    s = st(T5a="FAIL")
+    S.append(("C6: T5a not awarded: no LFM2 replication; LFM3's runs on its own award",
+              not ran("A6.fresh.T5a", s) and ran("A6.fresh.T5b", s)))
+    s = st(**{"A4.4armRaw": BLOCKED})
+    S.append(("H6: a required arm never runs: the design is incomplete and T3 is not awarded",
+              not ran("RACE_COMPLETE", s) and not ran("T3", s)))
+    s = st(**{"A4.4armN": BLOCKED})
+    S.append(("A design that stops at stage 0: completeness holds with an UNAVAILABLE later stage",
+              ran("RACE_COMPLETE", s) and ran("T3", s)))
+    s = st(**{"A4.4audit": "FAIL"})
+    S.append(("The reserve audit reports regret: T3 still reads it", ran("T3", s)))
+    s = st(**{"A3.1": "FAIL"})
+    S.append(("H7: PrismML stage 1 fails: no PrismML stage 2; the Boole lineage runs to its rungs",
+              not ran("A3.2", s) and ran("R-rungs.boole", s)))
+    s = st(**{"A2.4adm": "FAIL"})
+    S.append(("Boole projection not admitted: PrismML recovery goes on, the Boole branch waits",
+              not ran("A3.4", s) and ran("A3.ckptsel.prism", s) and ran("R-rungs.prism", s)))
+    s = st(**{"A1.3rel.boole": "FAIL"})
+    S.append(("H7: the original Boole file's score is not the Boole lineage's anchor",
+              ran("ANCHOR_R.boole", s)))
+    s = st(**{"T2score.cov": "FAIL"})
+    S.append(("A formula rung and the first qualification need the covariance floor's score; confirmation does not",
+              not ran("F-rungs", s) and not ran("QUAL", s) and ran("A4.5score", s) and ran("T2score.rtn", s)))
+    s = st(**{"A1.2c": "FAIL"})
+    S.append(("Stock runtime cannot load the strict file: floors and confirmation go on",
+              ran("A4.1cov", s) and ran("A4.5score", s)))
+    s = st(**{"A1.2import.prism": "FAIL"})
+    S.append(("PrismML's import fails: covariance floor, confirmation, parent paths, Boole's view and projection go on;"
+              " PrismML recovery, T1 and T4 wait",
+              all(ran(k, s) for k in ("A4.1cov", "T2score.cov", "A4.5score", "B10parent", "B4d.boole", "A2.4", "A1.4"))
+              and not any(ran(k, s) for k in ("A3.1", "T1", "T4"))))
+    s = st(RULER_INTEGRITY_CORE="FAIL")
+    S.append(("Core integrity fails: every counted Qwen score waits",
+              not any(ran(k, s) for k in ("T2score.cov", "A4.5score", "A1.3rel.prism", "A3.score.prism", "B10parent",
+                                          "H_CONFIRM.qwen"))))
+    s = st(EVALUATOR="FAIL")
+    S.append(("Evaluator not approved: no counted score; foundation work runs",
+              not ran("A1.3parent", s) and ran("A1.2build", s) and ran("B1", s)))
+    s = st(STEWARD_READY="FAIL")
+    S.append(("Steward boundary fails: no protected manifest, screen or H; the codec, byte work and parent certificate run",
+              not ran("RULER_ITEMS", s) and not ran("H_ALLOC.qwen", s) and ran("A1.2layout", s) and ran("A1.1", s)))
+    s = st(**{"B2.screen": "FAIL", "SCREEN": "FAIL"})
+    S.append(("A static-only admission path completes D without a model screen", ran("B2", s)))
+    s = st(**{"A1.5desc": "FAIL"})
+    S.append(("An unscreened generated batch never enters T", not ran("A1.5", s)))
+    s = st(**{"A3.3desc.early": "FAIL"})
+    S.append(("H5: an unscreened on-policy batch never enters recovery", not ran("A3.3early", s)))
+    s = st(**{"B13.lfm2.joint": "FAIL"})
+    S.append(("LFM2's map stays open: LFM3's map goes on", ran("MAP-LFM3", s)))
+    s = st(**{"B8.roletest": "FAIL"})
+    S.append(("An LFM file is audited against its own family atlas, with no Qwen role",
+              ran("B11.lfm2", s) and not ran("MAP-WIRING", s)))
+    s = st(**{"B8.confirm": "FAIL"})
+    S.append(("One site fails to close: X4, parent paths and the LFM maps go on",
+              ran("B12", s) and ran("B10parent", s) and ran("MAP-LFM2", s)))
+    s = st(**{"CHILD.qwen.joint": "FAIL"})
+    S.append(("A child map needs its own closure", not ran("MAP-CHILD.qwen", s)))
+    s = st(B9="FAIL")
+    S.append(("A child map does not need the parent's joint closure", ran("MAP-CHILD.qwen", s)))
+    s = st(**{"A4.7": "FAIL", "A4.7sel": "FAIL"})
+    S.append(("A first confirmation at 99% earns T8 with no further campaign", ran("T8", s)))
+    s = st(**{"A4.2": "FAIL"})
+    S.append(("A finished scientific FAIL keeps its consumers that accept evidence",
+              ran("RACE_COMPLETE", s) and ran("A4.4", s)))
+    s = st(**{"A5.check350": "FAIL"})
+    S.append(("The 350M engineering check fails: both primary conversions wait, parent audits go on",
+              not ran("A5.lfm2.conv", s) and ran("A5.lfm2.parent", s) and ran("B13.lfm2.gen", s)))
+    s = st(T0="FAIL")
+    S.append(("Historical band missed, integrity passes: both floors still scored", ran("T2score.cov", s) and ran("T2", s)))
+    s = st(B12="FAIL")
+    S.append(("No X4: the plain race, confirmation and F2 still run",
+              ran("A4.4", s) and ran("A4.5score", s) and ran("F2", s)))
+    s = st(T4="FAIL")
+    S.append(("T4 fails but the recipe qualifies: F2 runs", ran("F2", s)))
+    s = st(**{"B4.basis": "FAIL"})
+    S.append(("No compatible dictionary: the native ledger, the freeze and the family structure still run; the overlay waits",
+              ran("B5native", s) and ran("B13freeze", s) and ran("B13.lfm2.struct", s) and not ran("B5overlay", s)))
+    s = st(**{"A4.5score": "FAIL"})
+    S.append(("A failed confirmation score does not hold the sealed audit of other eligible files",
+              ran("AUDITSCORE.qwen", s)))
+    for name, ok in S:
+        report(name, ok)
 
     # ------------------------------------------------ noninterference
-    restricted = [k for k in N if ROLE[k] in RESTRICTED_ROLES and N[k]["kind"] in ("task", "predicate")]
-    leaks = []
-    for r in restricted:
-        a, b = simulate(N, forced={r: "PASS"}), simulate(N, forced={r: "FAIL"})
-        for x in N:
-            if ROLE[x] in OPEN_ROLES and (x in a) != (x in b):
-                via = [z for z in DECLASSIFY if r in anc_plain(N, z) and (z == x or z in anc_plain(N, x))]
-                if not via:
-                    leaks.append((r, x))
-    print(("PASS " if not leaks else "FAIL ") + "Noninterference: flipping each of %d restricted outcomes changes no "
-          "development or steward schedule except through a registered declassifier" % len(restricted))
-    assert not leaks, leaks[:5]
+    restricted = [k for k in N if DECL[k]["role"] in CT["RESTRICTED"] and N[k]["kind"] in ("task", "predicate")]
+    declass_nr = [z for z in CT["DECLASSIFY"] if not z.startswith("RECEIPT.")]
+    ancm = {}
 
-    # ------------------------------------------------ scenarios on lawful schedules
-    def runs(k, **forced):
-        return k in simulate(N, forced=forced)
-    S = [
-        ("Historical band fails, integrity passes: T2 still scored", runs("T2score", T0="FAIL")),
-        ("Stock runtime cannot load the strict file: floors and confirmation go on",
-         runs("A4.1", **{"A1.2c": "FAIL"}) and runs("A4.5score", **{"A1.2c": "FAIL"})),
-        ("No compatible published dictionary: ledger and overlay still run",
-         runs("B5native", B4p="FAIL") and runs("B5overlay", B4p="FAIL")),
-        ("No X4: the plain race, confirmation and F2 still run",
-         runs("A4.4", B12="FAIL") and runs("A4.5score", B12="FAIL") and runs("F2", B12="FAIL")),
-        ("T4 fails but the recipe qualifies: F2 runs", runs("F2", T4="FAIL")),
-        ("LFM2's transfer fails: LFM3 is still scored", runs("A5.lfm3.score", **{"A5.lfm2.score": "FAIL"})),
-        ("LFM2 cannot be scored at all: a registered technical disposition still lets LFM3 be scored",
-         runs("A5.lfm3.score", **{"A5.lfm2.score": TECH}) and not runs("T5a", **{"A5.lfm2.score": TECH})),
-        ("LFM2's parent denominator is invalid: no LFM2 student or comparator score; LFM3 goes on",
-         not runs("A5.lfm2.score", **{"FAM_INTEGRITY.lfm2": "FAIL"}) and not runs("T6_CMP.lfm2", **{"FAM_INTEGRITY.lfm2": "FAIL"})
-         and runs("A5.lfm3.conv", **{"FAM_INTEGRITY.lfm2": "FAIL"})),
-        ("The 350M engineering check fails: both primary conversions wait, parent audits go on",
-         not runs("A5.lfm2.conv", **{"A5.check350": "FAIL"}) and runs("A5.lfm2.parent", **{"A5.check350": "FAIL"})
-         and runs("B13.lfm2.gen", **{"A5.check350": "FAIL"})),
-        ("No LFM comparator or floor is scored before the primary attempt of its family",
-         "A5.lfm2.done" in anc_plain(N, "T6_CMP.lfm2") and "A5.lfm2.done" in anc_plain(N, "A5.lfm2.floorscore")),
-        ("One site fails to close: X4, parent paths, other sites and LFM maps go on",
-         runs("B12", **{"B8.confirm": "FAIL"}) and runs("B10parent", **{"B8.confirm": "FAIL"})
-         and runs("B13.lfm2.close", **{"B8.confirm": "FAIL"})),
-        ("Conversion never qualifies: parent paths, MAP-M4 and the LFM maps go on",
-         runs("MAP-M4", QUAL="FAIL") and runs("MAP-LFM3", QUAL="FAIL")),
-        ("No recovery winner: the formula board and transfer go on",
-         runs("F2", **{"A3.sel": "FAIL"}) and not runs("A3.confirm", **{"A3.sel": "FAIL"})),
-        ("Recovery training starts before any ruler score, F0 or S4",
-         not ({"A1.3parent", "F0", "A2.3"} & anc_plain(N, "A3.1"))),
-        ("Evaluator not approved: no counted score; foundation work runs",
-         not runs("A1.3parent", EVALUATOR="FAIL") and runs("A1.2build", EVALUATOR="FAIL") and runs("B1", EVALUATOR="FAIL")),
-        ("Steward boundary fails: no protected manifest, screen or H; the codec and byte work run",
-         not runs("RULER_ITEMS", STEWARD_READY="FAIL") and not runs("H_ALLOC", STEWARD_READY="FAIL")
-         and runs("A1.2layout", STEWARD_READY="FAIL")),
-        ("Boole projection not admitted: PrismML recovery goes on, the Boole branch waits",
-         not runs("A3.4", **{"A2.4adm": "FAIL"}) and runs("A3.ckptsel", **{"A2.4adm": "FAIL"})),
-        ("PrismML's import fails: floors, confirmation, parent paths, Boole's view, audit and projection go on;"
-         " PrismML recovery, T1, T4 and T0 wait",
-         all(runs(k, **{"A1.2import.prism": "FAIL"}) for k in ("A4.1", "T2score", "A4.5score", "B10parent", "B4d.boole",
-                                                              "B11.boole", "A2.4", "A1.4"))
-         and not any(runs(k, **{"A1.2import.prism": "FAIL"}) for k in ("A3.1", "T1", "T4", "T0"))),
-        ("Core integrity fails: every counted Qwen score waits",
-         not any(runs(k, RULER_INTEGRITY_CORE="FAIL") for k in ("T2score", "A4.5score", "A1.3rel.prism", "A3.score",
-                                                                 "B10parent", "H_CONFIRM"))),
-        ("A static-only admission path completes D without a model screen", runs("B2", **{"B2.screen": "FAIL"})),
-        ("An unpinned reference set blocks every screen; an unscreened batch never enters T",
-         not runs("SCREEN", EXCLUSION_LOCK="FAIL") and not runs("A1.5", **{"A1.5desc": "FAIL", "SCREEN": "FAIL",
-                                                                              "SCREEN.static": "FAIL"})),
-        ("LFM2's map stays open: LFM3's map goes on", runs("MAP-LFM3", **{"B13.lfm2.close": "FAIL"})),
-        ("An LFM file is audited against its own family atlas, with no Qwen role", runs("B11", **{"B8.roletest": "FAIL"})),
-        ("A rung needs its anchor; the cohort is scored without it",
-         not runs("R-rungs", **{"A3.anchor.boole": "FAIL", "A1.3rel.prism": "FAIL"})
-         and runs("A3.score", **{"A3.anchor.boole": "FAIL", "A1.3rel.prism": "FAIL"})),
-        ("A formula rung and the first qualification need the canonical floor's score; confirmation does not",
-         not runs("F-rungs", T2score="FAIL") and not runs("QUAL", T2score="FAIL") and runs("A4.5score", T2score="FAIL")),
-        ("A failed start comparison leaves plain race arms and the E_init arm running",
-         runs("A4.4arm0", **{"A4.startsel": "FAIL"}) and runs("A4.6einit", **{"A4.startsel": "FAIL"})),
-        ("A child map needs its own closure, not the parent's", not runs("MAP-CHILD", **{"CHILD.qwen.joint": "FAIL"})
-         and runs("MAP-CHILD", B9="FAIL")),
-        ("Semantic wiring counts only validated roles", not runs("MAP-WIRING", **{"B8.roletest": "FAIL"})),
-        ("H confirmation needs its own admission", not runs("H_CONFIRM", H_ADMIT="FAIL")),
-        ("A first confirmation at 99% earns T8 with no further campaign",
-         "A4.7" not in capability(N, "T8", {}) and runs("T8", **{"A4.7": "FAIL", "A4.7sel": "FAIL"})),
-        ("A finished scientific FAIL keeps its consumers that accept evidence",
-         runs("A4.4", **{"A4.2": "FAIL"}) and runs("A2.4adm", **{"A2.4": "FAIL"})),
-    ]
-    for name, ok in S:
-        print(("PASS " if ok else "FAIL ") + name)
-    assert all(ok for _, ok in S)
-    closed = simulate(N)
-    first = sorted(k for k in N if N[k]["kind"] == "task" and all(
-        d["on"] in ("PLAN_CLOSED",) or N[d["on"]]["kind"] == "decision" for d in N[k]["deps"]))
+    def anc(x):
+        if x not in ancm:
+            ancm[x] = anc_plain(N, x)
+        return ancm[x]
+    leaks = []
+    opens = [x for x in N if DECL[x]["role"] in CT["OPEN"]]
+    for r in restricted:
+        views = []
+        for o in ("PASS", "FAIL", "TECH", BLOCKED):
+            sim = simulate(forced={r: o})
+            views.append({x: sim.get(x) for x in opens})
+        for x in opens:
+            if len({v[x] for v in views}) > 1:
+                if not [z for z in declass_nr if r in anc(z) and (z == x or z in anc(x))]:
+                    leaks.append((r, x))
+    report("Noninterference: across PASS, FAIL, technical failure and never-run, each of %d restricted outcomes leaves "
+           "every development status unchanged except through a registered non-receipt declassifier" % len(restricted),
+           not leaks, str(leaks[:4]))
+
+    # ------------------------------------------------ level 3: synthetic instance harness
+    H = []
+    cons = {"family": "lfm2", "parent": "lfm2-pin-1", "version": 3, "class": "strict"}
+    H.append(("join: matching record accepted", join_ok(cons, dict(cons))))
+    H.append(("join: Qwen strict file rejected for the LFM2 child", not join_ok(cons, dict(cons, family="qwen"))))
+    H.append(("join: wrong parent pin rejected", not join_ok(cons, dict(cons, parent="lfm2-pin-0"))))
+    H.append(("join: released binary rejected where a strict file is required", not join_ok(cons, dict(cons, **{
+        "class": "released"}))))
+    H.append(("join: stale version rejected", not join_ok(cons, dict(cons, version=2))))
+    U = ["s%02d" % i for i in range(CT["SITE_COUNT"]["qwen"])]
+    full = [{"id": u, "version": 1} for u in U]
+    H.append(("complete set: all 56 on one version accepted", complete_set(U, full, 1) == "ok"))
+    H.append(("complete set: 55 of 56 rejected", complete_set(U, full[:-1], 1) == "missing"))
+    H.append(("complete set: a duplicate rejected", complete_set(U, full + [full[0]], 1) == "duplicate"))
+    H.append(("complete set: mixed version rejected", complete_set(U, full[:-1] + [{"id": U[-1], "version": 2}], 1)
+              == "mixed version"))
+    H.append(("complete set: an extra site rejected", complete_set(U, full[:-1] + [{"id": "zz", "version": 1}], 1)
+              == "extra or missing"))
+    ch = [{"id": "a0", "version": 0, "pred": None, "lineage": "L", "approval_version": 0},
+          {"id": "a1", "version": 1, "pred": "a0", "lineage": "L", "approval_version": 1},
+          {"id": "a2", "version": 2, "pred": "a1", "lineage": "L", "approval_version": 2}]
+    H.append(("version chain: well founded chain accepted", version_chain(ch) == "ok"))
+    H.append(("version chain: skipped version rejected", version_chain([ch[0], dict(ch[2], pred="a0")]) ==
+              "skipped version"))
+    H.append(("version chain: duplicate id rejected", version_chain(ch + [ch[1]]) == "duplicate id"))
+    H.append(("version chain: wrong lineage rejected", version_chain([ch[0], dict(ch[1], lineage="M")]) ==
+              "wrong lineage"))
+    H.append(("version chain: self predecessor rejected", version_chain([ch[0], dict(ch[1], pred="a1")]) ==
+              "missing or self predecessor"))
+    H.append(("version chain: stale approval rejected", version_chain([ch[0], dict(ch[1], approval_version=0)]) ==
+              "stale approval"))
+    H.append(("receipt: identical fields for scientific and operational dispositions",
+              receipt_view("lfm2", 1, "SCIENTIFIC") == receipt_view("lfm2", 1, "OPERATIONAL")))
+    for name, ok in H:
+        report(name, ok)
+
     print("Dependency readiness once planning is closed and decisions are ruled (no authorization implied):",
-          ", ".join(first))
-    print("All checks passed. Static and synthetic only; no model was run.")
+          ", ".join(sorted(k for k in N if N[k]["kind"] == "task" and all(
+              d["on"] == "PLAN_CLOSED" or N[d["on"]]["kind"] == "decision" for d in N[k]["deps"]))))
+    print("%d checks, %d passed. Static and synthetic only; no model was run." % (len(results), sum(results)))
+    assert all(results)

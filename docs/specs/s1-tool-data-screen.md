@@ -133,7 +133,7 @@ Fixed before the run:
 - Installing software is the project owner's step. The agent lists what it needs before starting.
 - Downloaded files are treated as untrusted data: read by scripts, never executed.
 - The screen runs in the data steward's restricted context (`../plans/shared-rules.md`, section 3, rule 5). The agent writes and runs scripts and reads script output. It does not judge overlap by reading raw data itself, and it exports only opaque IDs and approved aggregate receipts.
-- Logs prune themselves within three days.
+- Disposable diagnostic logs prune themselves within three days; registered evidence, manifests and per-item records follow the evidence-retention policy (`../plans/shared-rules.md`, section 2A, rule 5).
 - Nothing from the machine (paths, account names, hostnames) enters results, code or commit messages.
 - Work is done on a local task branch. Nothing merges without the project owner's approval.
 

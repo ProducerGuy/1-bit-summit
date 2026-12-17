@@ -2,7 +2,7 @@
 
 Every script or run the project intends, with the justification the plan requires: which milestone or idea it moves, what each outcome changes, and why reading cannot answer it. Nothing here has run. Trials are carried out by a lower-cost agent from a written specification, on a local task branch, and nothing merges without the project owner's approval. The ranking of the model runs by probability is in `ranked-work.md`.
 
-**Authority.** `plans/shared-rules.md`, `plans/conversion-track.md`, `plans/map-track.md` and the typed graph of `plans/workflow.py` govern scheduling, inputs and pass predicates. The rows below record each trial's purpose, evidence and history; they grant no run permission of their own. Each trial runs as the plan steps below:
+**Authority.** Historical cells below are non-operational where they carry an imperative or a numerical criterion that conflicts with the plans. `plans/shared-rules.md`, `plans/conversion-track.md`, `plans/map-track.md` and the typed graph of `plans/workflow.py` govern scheduling, inputs and pass predicates. The rows below record each trial's purpose, evidence and history; they grant no run permission of their own. Each trial runs as the plan steps below:
 
 | ID | Runs as | Operative rule |
 |---|---|---|

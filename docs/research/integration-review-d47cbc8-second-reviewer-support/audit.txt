@@ -1,0 +1,149 @@
+ROOT /workspace/scratch/e6822e6016f3/1-bit-summit-d47cbc8 workflow sha256 10f7cb380e609dc50ffb035d819ad6e699d75267d6aed46987417afcb4263973
+BASELINE STATIC []
+BASELINE EXIT 0 LOG MATCH True JSON MATCH True
+Graph: 310 nodes (10 authorization, 18 decision, 45 input, 25 predicate, 3 receipt, 179 task, 30 trophy), 1013 dependencies, no cycle.
+Static: 92 independence checks, 120 required capabilities; 126 model tasks, each with its registered campaign, D1, D2 and planning closure; every operation's requirements met; every done edge onto registered evidence; every typed input's producers of the right kind; no development or steward node can receive restricted information except through 5 registered declassifiers.
+PASS rejects: a screen depends on a counted parent score (steward node SCREEN.static can receive restricted information from A1.3parent)
+PASS rejects: A4.7 waits for the T4 verdict (dev node A4.7 can receive restricted information from A1.3parent, A1.3rel.prism, A4.5score, RULER_INTEGRITY_CORE, T4)
+PASS rejects: a transfer's run authorization accepts FAIL (authorization edge not pass: A5.lfm3.conv -> RA_transfer)
+PASS rejects: X2_FILE omits A4.2 (X2_FILE omits registered producers of kind strict_file: ['A4.2'])
+PASS rejects: A4.7 reads A4.5's score directly (receipt edge not onto a registered receipt endpoint: A4.7 -> A4.5score)
+PASS rejects: a KL task with no floor (X.kl does kl but does not rest on B3)
+PASS rejects: training text loses the frozen teacher (must require: A1.5 -> A1.1)
+PASS rejects: an unregistered recursive producer (unregistered recursive producer A4.6sel of START_SEL)
+PASS rejects: a selection task without the selection lock (A3.sel does selV but does not rest on V_READY)
+PASS rejects: a development task can see H (dev node A4.4 can receive restricted information from A1.3parent, H_ADMIT, H_ALLOC, H_CONFIRM, RULER_INTEGRITY_CORE)
+PASS rejects: an unknown edge type (unknown edge type A4.4 -> ARM_CKPT: maybe)
+PASS rejects: 01 A3.1 accepts a failed recovery lock (done edge onto a capability, not registered evidence: A3.1 -> L_rec)
+PASS rejects: 02 role test after a rejected role lock (done edge onto a capability, not registered evidence: B13.lfm3.roletest -> B13.lfm3.rolelock)
+PASS rejects: 03 role test under the data campaign (run authorizations of B13.lfm3.roletest are ['RA_data'], its registered campaign is ['RA_map'])
+PASS rejects: 04 static fingerprint reads counted results (dev node A2.1 can receive restricted information from A1.3parent)
+PASS rejects: 05 frozen training reads comparator results (dev node A4.5train can receive restricted information from A1.3parent, RULER_INTEGRITY_CORE, T6_CMP)
+PASS rejects: 06 family data reads an early audit (dev node A5.lfm3.gen can receive restricted information from B13.lfm2.gen)
+PASS rejects: 07 receipt from a trophy (receipt edge not onto a registered receipt endpoint: A4.7 -> T4)
+PASS rejects: 08 a decision produces a pilot pair (producer of PILOT_PAIR is not a task, predicate or awarded claim: D1)
+PASS rejects: 09 the original Boole score anchors the projected lineage (producer A1.3rel.boole of ANCHOR_R does not emit kind anchor_rec)
+PASS rejects: 10 a packer and its X2 registration removed together (X2_FILE omits registered producers of kind strict_file: ['A4.1Lr'])
+PASS rejects: 11 a decision produces a recipe (producer of RECIPE_SEL is not a task, predicate or awarded claim: D5)
+PASS rejects: 12 an operations record is missing (operations not declared (even an empty set) for A2.1)
+PASS rejects: 13 comparator scoring accepts failed core integrity (done edge onto a capability, not registered evidence: T6_CMP -> RULER_INTEGRITY_CORE)
+PASS rejects: 14 fresh recovery training reads parent results (dev node A3.confirm can receive restricted information from A1.3parent)
+PASS rejects: 15 native map reads parent results (dev node B7native can receive restricted information from A1.3parent)
+PASS rejects: 16 a decision produces a role result (producer of ROLE_RESULT is not a task, predicate or awarded claim: D12)
+PASS rejects: 17 a duplicate producer (duplicate producer of PILOT_PAIR)
+PASS rejects: 18 cond on an unconditional decision (cond edge onto an unregistered conditional B13.lfm3.rolelock -> D12)
+PASS rejects: a mandatory step and its producer entry removed together (PILOT_PAIR omits registered producers of kind legal_fixed_file: ['A4.1'])
+PASS rejects: a decision declares operations (a non-task node declares operations: D3)
+PASS rejects: an LFM3 score without the LFM2 receipt (must not require: A5.lfm3.score -> A5.lfm2.score)
+PASS rejects: LFM2 scored on a failed denominator (done edge onto a capability, not registered evidence: A5.lfm2.score -> FAM_INTEGRITY.lfm2)
+PASS rejects: H confirmation without its admission (H_CONFIRM does scoreH but does not rest on H_ADMIT)
+PASS rejects: an unregistered declassifier (registered declassifier missing or not marked: F2)
+PASS rejects: a development node depends on a restricted archive (dev node B12 can receive restricted information from A1.3parent, A1.3rel.boole, A1.3rel.prism, A3.anchor.boole, A3.score, A4.5score, A6.score, RULER_INTEGRITY_CORE, T2score, X5)
+PASS rejects: a planning-closure edge removed from a root task (does not rest on planning closure: B1)
+PASS rejects: disp used outside a receipt endpoint (disp edge outside a receipt endpoint: T5a -> A5.lfm2.score)
+PASS rejects: a family child loses its own floor registration (CHILD.lfm2.sites does interv but does not rest on B3)
+PASS Before planning closes, no task runs
+PASS With every decision ruled, every node is reachable on a lawful schedule
+PASS An unknown edge type is an error
+PASS A rejected decision is no permission: D8 FAIL blocks A1.1
+PASS D8 NOT_APPLICABLE lets A1.1 run
+PASS A missing run authorization blocks its model tasks
+PASS A receipt endpoint passes on a registered technical disposition
+PASS Noninterference: flipping each of 36 restricted outcomes changes no development or steward schedule except through a registered declassifier
+PASS Historical band fails, integrity passes: T2 still scored
+PASS Stock runtime cannot load the strict file: floors and confirmation go on
+PASS No compatible published dictionary: ledger and overlay still run
+PASS No X4: the plain race, confirmation and F2 still run
+PASS T4 fails but the recipe qualifies: F2 runs
+PASS LFM2's transfer fails: LFM3 is still scored
+PASS LFM2 cannot be scored at all: a registered technical disposition still lets LFM3 be scored
+PASS LFM2's parent denominator is invalid: no LFM2 student or comparator score; LFM3 goes on
+PASS The 350M engineering check fails: both primary conversions wait, parent audits go on
+PASS No LFM comparator or floor is scored before the primary attempt of its family
+PASS One site fails to close: X4, parent paths, other sites and LFM maps go on
+PASS Conversion never qualifies: parent paths, MAP-M4 and the LFM maps go on
+PASS No recovery winner: the formula board and transfer go on
+PASS Recovery training starts before any ruler score, F0 or S4
+PASS Evaluator not approved: no counted score; foundation work runs
+PASS Steward boundary fails: no protected manifest, screen or H; the codec and byte work run
+PASS Boole projection not admitted: PrismML recovery goes on, the Boole branch waits
+PASS PrismML's import fails: floors, confirmation, parent paths, Boole's view, audit and projection go on; PrismML recovery, T1, T4 and T0 wait
+PASS Core integrity fails: every counted Qwen score waits
+PASS A static-only admission path completes D without a model screen
+PASS An unpinned reference set blocks every screen; an unscreened batch never enters T
+PASS LFM2's map stays open: LFM3's map goes on
+PASS An LFM file is audited against its own family atlas, with no Qwen role
+PASS A rung needs its anchor; the cohort is scored without it
+PASS A formula rung and the first qualification need the canonical floor's score; confirmation does not
+PASS A failed start comparison leaves plain race arms and the E_init arm running
+PASS A child map needs its own closure, not the parent's
+PASS Semantic wiring counts only validated roles
+PASS H confirmation needs its own admission
+PASS A first confirmation at 99% earns T8 with no further campaign
+PASS A finished scientific FAIL keeps its consumers that accept evidence
+Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, H_CLAIM, STEWARD_READY, T6_REG
+All checks passed. Static and synthetic only; no model was run.
+
+=== INDEPENDENT MUTATIONS ===
+01 remove second-transfer ordering receipt STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+02 receipt source becomes awarded claim STATIC ACCEPT FULL 1 FAILS ['FAIL A receipt endpoint passes on a registered technical disposition'] LAST_EXCEPTION ['AssertionError']
+03 false receipt with no source STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+04 receipt capability edge replaces receipt edge STATIC ACCEPT FULL 1 FAILS ["FAIL rejects: A4.7 reads A4.5's score directly ['dev node A4.7 can receive restricted information from A1.3parent, A4.5score, RULER_INTEGRITY_CORE', 'dev node A4.7sel can receive restricted information from A1.3parent, A4.5score, RULER_INTEGRITY_CORE']"] LAST_EXCEPTION ["AssertionError: A4.7 reads A4.5's score directly"]
+05 unknown role bypasses isolation STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+06 unrelated dev imports replication declassifier STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+07 dev reads protected item manifest directly STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+08 evaluator gets held-out outcome STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+09 jointly erase direct campaign registration STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+10 omit training operations and authorization jointly STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+11 erase real family floor by registry weakening STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+12 LFM3 generation drops prompt admission STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+13 LFM3 primary score drops denominator STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+14 LFM2 comparator drops denominator STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+15 original Boole registered as projected anchor STATIC ACCEPT FULL 1 FAILS ["FAIL rejects: 09 the original Boole score anchors the projected lineage ['duplicate producer of ANCHOR_R']"] LAST_EXCEPTION ['AssertionError: 09 the original Boole score anchors the projected lineage']
+16 Qwen screen substitutes LFM3 data admission STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+17 fingerprint masquerades as role hypothesis STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+18 recovery waits for unrelated formula proxy STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+19 erased family calibration operation and dependency STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+20 unconditional decision with ignored prerequisite STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+21 forbidden dependency acquired via done, not capability STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+22 unknown registry role removed STATIC ACCEPT FULL 1 FAILS [] LAST_EXCEPTION ["KeyError: 'A2.1'"]
+23 false conditional registration STATIC ACCEPT FULL 1 FAILS ['FAIL rejects: 18 cond on an unconditional decision []'] LAST_EXCEPTION ['AssertionError: 18 cond on an unconditional decision']
+24 alternative extra declassifier STATIC ACCEPT FULL 1 FAILS ['FAIL rejects: a screen depends on a counted parent score []'] LAST_EXCEPTION ['AssertionError: a screen depends on a counted parent score']
+25 receipt carries additional H dependency STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+26 packing removed from op, output, join together STATIC ACCEPT FULL 1 FAILS [] LAST_EXCEPTION ['ValueError: list.remove(x): x not in list']
+27 model operations record downgraded to empty STATIC ACCEPT FULL 0 FAILS [] LAST_EXCEPTION []
+28 failed receipt accepted as completion STATIC ['disp edge outside a receipt endpoint: A4.5.done -> A4.5score'] FULL 1 FAILS ['FAIL disp edge outside a receipt endpoint: A4.5.done -> A4.5score'] LAST_EXCEPTION ['AssertionError: static checks failed']
+TOTAL STATIC_ACCEPT 27 FULL_ACCEPT 20 ATTEMPTED 28
+=== BASELINE SCHEDULE WITNESSES ===
+invalid denominator, source score cannot run {'FAM_INTEGRITY.lfm2': 'FAIL', 'A5.lfm2.score': 'TECHNICAL_DISPOSITION'} {'A5.lfm2.score': 'UNREACHED', 'A5.lfm2.done': 'UNREACHED', 'A5.lfm3.conv': 'PASS', 'A5.lfm3.score': 'UNREACHED'}
+conversion failure, source score cannot run {'A5.lfm2.conv': 'FAIL', 'A5.lfm2.score': 'TECHNICAL_DISPOSITION'} {'A5.lfm2.score': 'UNREACHED', 'A5.lfm2.done': 'UNREACHED', 'A5.lfm3.score': 'UNREACHED'}
+first confirmation training failure {'A4.5train': 'FAIL', 'A4.5score': 'TECHNICAL_DISPOSITION'} {'A4.5score': 'UNREACHED', 'A4.5.done': 'UNREACHED', 'A4.7': 'UNREACHED'}
+no qualifying Qwen and no LFM child packed {'QUAL': 'FAIL'} {'F2': 'UNREACHED', 'A5.lfm2.conv': 'UNREACHED', 'A5.lfm3.conv': 'UNREACHED', 'RTN': 'PASS', 'X2_FILE': 'PASS', 'CHILD.lfm2.struct': 'PASS', 'CHILD.lfm3.struct': 'PASS', 'CHILD.lfm3.role': 'PASS'}
+only Qwen T4 awarded {'T8': 'FAIL', 'T5a': 'FAIL', 'T5b': 'FAIL'} {'T4': 'PASS', 'REPL_TARGET': 'PASS', 'A6.train': 'PASS', 'A6.score': 'PASS', 'A6.score.lfm2': 'PASS', 'A6.score.lfm3': 'PASS', 'T7': 'PASS'}
+Qwen map D denied, family floors cannot substitute {'B3': 'FAIL'} {'B11': 'UNREACHED', 'B13.lfm2.struct': 'UNREACHED', 'CHILD.lfm2.struct': 'PASS'}
+no dictionary technical outcome {'B4p': 'BLOCKED_DEPENDENCY'} {'B5native': 'PASS', 'B5overlay': 'UNREACHED', 'B13freeze': 'UNREACHED'}
+formula proxy unavailable {'A4.3': 'BLOCKED_DEPENDENCY'} {'A4.4spec': 'UNREACHED', 'A4.4': 'UNREACHED'}
+failed ordinary scientific result {'B4p': 'FAIL'} {'B5native': 'PASS', 'B5overlay': 'PASS', 'B13freeze': 'PASS'}
+only bare admission outputs; failed descendant screen {'A1.5gen': 'FAIL', 'A1.5desc': 'FAIL', 'SCREEN': 'FAIL'} {'SCREEN.static': 'PASS', 'ADMIT_T': 'PASS', 'ADMIT_PROMPTS.lfm2': 'PASS', 'ADMIT_D.lfm3': 'PASS', 'CALIB_T.lfm3': 'PASS', 'A1.5': 'PASS'}
+floor score unavailable {'T2score': 'FAIL'} {'T2score': 'FAIL', 'A4.5score': 'PASS', 'ANCHOR_F': 'UNREACHED', 'QUAL': 'UNREACHED', 'F2': 'UNREACHED'}
+no qualifying Qwen; H can still run on Qwen {'QUAL': 'FAIL'} {'F2': 'UNREACHED', 'H_CLAIM': 'PASS', 'H_ALLOC': 'PASS', 'H_CONFIRM': 'PASS', 'BROAD_CLAIM': 'PASS'}
+bare input readiness: True no producers in input state
+=== REGISTRY WITNESSES ===
+A1.2c {'what': 'a concrete strict file generates in an unmodified upstream runtime', 'kind': 'task', 'deps': [{'on': 'A1.2layout', 'need': 'pass'}, {'on': 'RTN', 'need': 'pass'}, {'on': 'RA_ref', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['fwd'] dev None
+A2.3pre {'what': 'PrismML runtime preflight on admitted non-R fixtures', 'kind': 'task', 'deps': [{'on': 'A2.1cfg.prism', 'need': 'pass'}, {'on': 'A1.1', 'need': 'pass'}, {'on': 'RA_ref', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['fwd', 'teacherQ'] dev None
+A4.4audit {'what': "V_audit: the selector's regret on its frozen compared set, read once", 'kind': 'task', 'deps': [{'on': 'A4.4', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['auditV', 'fwd', 'teacherQ'] dev None
+A6.train {'what': 'exact replay or fresh replication of one claimed result, packed', 'kind': 'task', 'deps': [{'on': 'REPL_TARGET', 'need': 'pass'}, {'on': 'D7', 'need': 'pass'}, {'on': 'F1p', 'need': 'pass'}, {'on': 'RA_repl', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['pack', 'trainF'] dev None
+A6.score.lfm2 {'what': 'lfm2: replication scored', 'kind': 'task', 'deps': [{'on': 'A6.train', 'need': 'pass'}, {'on': 'FAM_INTEGRITY.lfm2', 'need': 'pass'}, {'on': 'FAM_LOCK.lfm2', 'need': 'pass'}, {'on': 'EVALUATOR', 'need': 'pass'}, {'on': 'RA_eval', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['score_lfm2'] evaluator None
+B11 {'what': 'full damage gauge, one per X2 file', 'kind': 'task', 'deps': [{'on': 'X2_FILE', 'need': 'pass'}, {'on': 'PARENT_ATLAS', 'need': 'pass'}, {'on': 'A1.2build', 'need': 'pass'}, {'on': 'ADMIT_D', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['dict', 'fwd', 'interv', 'readD'] dev None
+CHILD.lfm3.disc {'what': 'lfm3 child: dictionaries, labels and discovery', 'kind': 'task', 'deps': [{'on': 'CHILD.lfm3.struct', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['dict', 'fwd', 'readD_lfm3'] dev CHILD.lfm3.struct
+B13.lfm3.disc {'what': 'lfm3: dictionaries, labels and discovery', 'kind': 'task', 'deps': [{'on': 'B13.lfm3.struct', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['dict', 'fwd', 'readD_lfm3'] dev B13.lfm3.struct
+H_CONFIRM {'what': 'isolated H confirmation, result to the adjudicator only', 'kind': 'task', 'deps': [{'on': 'H_ADMIT', 'need': 'pass'}, {'on': 'H_CLAIM', 'need': 'pass'}, {'on': 'CLAIM_CAND', 'need': 'pass'}, {'on': 'RULER_INTEGRITY_CORE', 'need': 'pass'}, {'on': 'EVALUATOR', 'need': 'pass'}, {'on': 'RA_eval', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['scoreH'] H None
+B10model.lfm3 {'what': "lfm3: 1-bit file's per-item paths beside the family parent's", 'kind': 'task', 'deps': [{'on': 'X5.lfm3', 'need': 'pass'}, {'on': 'PARENT_ATLAS', 'need': 'pass'}, {'on': 'PARENT_PATHS', 'need': 'pass'}, {'on': 'CHILD.lfm3.role', 'need': 'pass'}, {'on': 'CHILD.lfm3.locks', 'need': 'pass'}, {'on': 'AUDIT_AUTH_LFM', 'need': 'pass'}, {'on': 'AUDITOR_READY', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['audit_f', 'fwd', 'interv'] auditor CHILD.lfm3.struct
+A4.7 {'what': "toward 99%: further candidates after A4.5's receipt", 'kind': 'task', 'deps': [{'on': 'A4.5.done', 'need': 'receipt'}, {'on': 'A1.5', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['pack', 'readT', 'teacherQ', 'train'] dev None
+T3 {'what': 'the complete design run', 'kind': 'trophy', 'deps': [{'on': 'A4.4', 'need': 'pass'}, {'on': 'A4.4audit', 'need': 'done'}]} [] dev None
+A3.4 {'what': 'stage 1 from the admitted Boole projection', 'kind': 'task', 'deps': [{'on': 'A2.4adm', 'need': 'pass'}, {'on': 'L_rec', 'need': 'pass'}, {'on': 'RA_recovery', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} ['pack', 'readT', 'teacherQ', 'train'] dev None
+A4.5.done {'what': 'fixed-schema completion receipt of an A4.5 cohort; no verdict, fixed timing', 'kind': 'receipt', 'deps': [{'on': 'A4.5score', 'need': 'disp'}]} [] declass None
+A5.lfm2.done {'what': 'lfm2: fixed completion envelope, scientific or registered technical', 'kind': 'receipt', 'deps': [{'on': 'A5.lfm2.score', 'need': 'disp'}]} [] declass None
+OPS without explicit requirements: ['fwd', 'pack']
+ROLE values ['H', 'adjudicator', 'auditor', 'declass', 'dev', 'evaluator', 'steward']
+family B11 floor B3 Qwen D required True
