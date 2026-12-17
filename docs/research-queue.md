@@ -95,7 +95,7 @@ These do not change which trial runs first. They stay open until their goal is t
 |---|---|---|---|---|
 | Settle the learning-rate schedule, the form of the budget on sign changes, and the handling of the tied matrix's two roles | C111 | Parts C, E and H; the result of S4 | M3's specification | Open |
 | Specifications of M2, M3 and M4 | C107 | Section 3 done and approved; the results of S4 and M1 | The runs themselves | Not started, by the project owner's ruling |
-| Identify the assets the adversarial audit found missing: the identifier of any published 32-bit quantization-aware twin of LFM2.5-1.2B-Instruct (Liquid AI's announcement names only its 4-bit GGUF repository), LFM3-1.7B-Base's Hugging Face record, public low-bit LFM2-1.2B and LFM3-1.7B comparators for each family's T6 registry, the QDA loop and cut-off check's code and version, and any public fingerprint code S2 and S5 would reuse | C165 | Web search and the owner's staging | Ideas I27, I39 and I40; T6 for both LFM families; A1.4; S2 and S5 | Open. Candidates are recorded in `plans/inventory.md`, sections 3 and 8 |
+| Identify the assets the adversarial audit found missing: the immutable revision of the LFM2.5 QAD FP32 source file whose path and expected hash batch 7 recorded, the staged headers of LFM3-1.7B-Base (its card was read in batch 10), each family's T6 comparator registry built from the recorded discovery leads, the QDA loop and cut-off check's code and version, and any public fingerprint code S2 and S5 would reuse | C165 | Web search and the owner's staging | Ideas I27, I39 and I40; T6 for both LFM families; A1.4; S2 and S5 | Open. Candidates are recorded in `plans/inventory.md`, sections 3 and 8 |
 
 ## 6. Watched, not readable yet
 

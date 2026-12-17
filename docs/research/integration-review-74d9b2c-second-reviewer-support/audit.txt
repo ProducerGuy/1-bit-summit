@@ -1,0 +1,103 @@
+ROOT /workspace/scratch/e6822e6016f3/1-bit-summit-74d9b2c
+workflow.py sha256 d49c5cc71f848dd0b5c944d671bbd20924cb0958ed653e091b2366aade165951
+baseline static: []
+baseline full exit 0
+baseline log exact: True
+baseline JSON exact: True
+Graph: 231 nodes (137 tasks, 26 typed inputs, 29 trophy predicates, 12 other predicates, 10 run authorizations), 564 dependencies, no cycle.
+Static: 81 independence checks and 91 required dependencies (through typed inputs); 92 model tasks with declared operations, each with a direct run authorization, D1 and D2; every operation's requirements met; no development task can receive a result; X2_FILE takes every packing task.
+PASS rejects: a screen depends on a counted parent score (second reviewer) (development task A1.5gen can receive results from A1.3parent)
+PASS rejects: A4.7 waits for the T4 verdict instead of a receipt (second reviewer) (development task A4.7 can receive results from A1.3parent, A1.3rel.prism, A4.5)
+PASS rejects: a transfer's run authorization accepts a terminal FAIL (second reviewer) (authorization edge not pass: A5.lfm3.conv -> RA_transfer)
+PASS rejects: X2_FILE omits A4.2 (second reviewer) (X2_FILE producers differ from the packing tasks: missing ['A4.2'], extra [])
+PASS rejects: A4.7 reads A4.5 as a done edge with its verdict (development task A4.7 can receive results from A1.3parent, A4.5)
+PASS rejects: a new KL-screen task with no floor (X.kl does kl but does not rest on B3)
+PASS rejects: training text loses the frozen teacher (must require: A1.5 -> A1.1)
+PASS rejects: an unregistered recursive producer (unregistered recursive producer A4.6 of START_SEL)
+PASS rejects: a selection task without the selection lock (A3.sel does selV but does not rest on V_READY)
+PASS rejects: a development task can see H (development task A4.4 can receive results from A1.3parent, A4.5, H_CONFIRM)
+PASS rejects: an unknown edge type (unknown edge type A4.4 -> A4.4arm: maybe)
+PASS A pass edge rejects NOT_APPLICABLE
+PASS A rejected decision is no permission: D8 FAIL blocks A1.1
+PASS A done edge rejects NOT_APPLICABLE and bare absence
+PASS A missing run authorization blocks a model task
+PASS A retry is refused once the retry budget is spent, or when none is registered
+PASS An unknown edge type is an error, never a pass
+PASS An unselected recovery candidate is never confirmed or scored
+PASS A role certificate needs an actual role-test result, and the confirmatory test its lock
+PASS The LFM sealed generations wait for the family's audit lock
+PASS A receipt edge accepts a FAIL and passes no verdict
+PASS Historical band fails, integrity passes: T2 still scored
+PASS Stock runtime cannot load the strict file: floors and confirmation go on
+PASS No compatible published dictionary: native ledger and overlay still run
+PASS No X4 ever arrives: the plain race, confirmation and F2 still run
+PASS T4 fails but the recipe qualifies: F2 runs
+PASS LFM2 transfer fails: LFM3 is still scored on the same freeze
+PASS One site fails to close: X4, parent paths, other sites and the LFM procedure go on
+PASS Conversion never qualifies: the parent's paths, MAP-M4 and the LFM maps are not blocked
+PASS Recovery training starts before any ruler score, F0 or S4
+PASS Evaluator not approved: no counted score runs, foundation work does
+PASS A broken predecessor is never done: INVALID_TECHNICAL blocks its consumers and allows a budgeted retry
+PASS A finished task is not re-run: a scientific FAIL stays on record
+PASS D8 not applicable when the head equals the embedding: A1.1 proceeds
+PASS Trophy predicates are separate: a passed task awards nothing by itself
+PASS Boole projection not admitted: recovery from PrismML's file goes on, the Boole branch waits
+PASS A new 1-bit file is audited without waiting on the released files' first view
+PASS An unrelated file's audit passes: MAP-GAUGE stays open until both released audits pass
+PASS The map-guided race qualifies a recipe when the plain race has no winner
+PASS A first confirmation at 99% earns T8 with no further campaign
+PASS PrismML's import fails, Boole's passes: floors, their scores, confirmation, parent paths, Boole's first view, audit and projection go on; PrismML recovery, T1, T4 and T0 stay open
+PASS The parent's core integrity fails: every counted Qwen score is blocked
+PASS One source is rejected, another admitted: teacher generation goes on; with none admitted it waits
+PASS A static-only admission path completes D without a model screen
+PASS An unpinned reference set blocks every screen; an unscreened batch never enters T
+PASS LFM2's map stays open: LFM3's map goes on
+PASS An LFM file is audited against its own family atlas, with no Qwen role certificate
+PASS A recovery rung needs its lineage's scored anchor; the cohort can be scored without it
+PASS A formula rung needs the scored canonical floor; confirmation does not
+PASS The reserve pilot runs without a released file, and selection waits for admitted V_select
+PASS A failed LFM2-350M engineering check stops both primary conversions, and no score
+PASS A failed start comparison leaves plain race arms running
+Ready before any decision: A1.2build, A1.4write, B1
+Ready once decisions are ruled, before any run authorization or evaluator: A1.2build, A1.3build, A1.4write, B1, F1p, RULER_ITEMS, T6_REG
+All checks passed. Static and synthetic only; no model was run.
+
+01_teacher_requirement_via_failed_evidence STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+02_role_lock_accepts_fail STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+03_wrong_authorization_scope STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+04_static_diagnostic_reads_counted_results STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+05_frozen_training_reads_comparator_results STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+06_family_data_reads_early_audit STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+07_receipt_from_trophy STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+08_pilot_pair_from_decision STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+09_recovery_anchor_wrong_lineage STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+10_omit_packer_and_its_join_together STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+11_recipe_from_decision STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+12_missing_static_ops_record STATIC ACCEPT FULL_EXIT 1 FAILS [] EXCEPTION ["KeyError: 'A2.1'"]
+13_counted_comparator_before_integrity STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+14_recovery_final_training_reads_scores STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+15_map_diagnostic_reads_score_without_audit STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+16_confirmation_input_from_wrong_kind STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+17_duplicate_producer STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+18_cond_on_unconditional_decision STATIC ACCEPT FULL_EXIT 0 FAILS [] EXCEPTION []
+=== baseline readiness witnesses (hypothetical simulator states, not production certificates) ===
+A5.lfm2.score {'A5.lfm2.parent': 'FAIL'} True
+A5.check350 {'F2': 'NOT_RUN'} True
+T6_CMP.lfm3 {'F2': 'NOT_RUN', 'A5.lfm2.score': 'NOT_RUN'} True
+B8.roletest {'B8.first': 'NOT_RUN', 'B8.site': 'NOT_RUN'} True
+MAP-WIRING {'B8.role': 'NOT_RUN'} True
+MAP-CHILD {'B8.all': 'NOT_RUN', 'B9': 'NOT_RUN'} True
+F-rungs {'F-rungs.previous': 'NOT_RUN'} True
+H_CONFIRM {'H_ADMITTED': 'NOT_RUN'} True
+A5.lfm2.data {'ADMIT_PROMPTS': 'NOT_RUN'} True
+NODE A4.5 ops ['pack', 'readT', 'score', 'teacherQ', 'trainF'] require [{'on': 'RECIPE_SEL', 'need': 'pass'}, {'on': 'A1.5', 'need': 'pass'}, {'on': 'RULER_INTEGRITY_CORE', 'need': 'pass'}, {'on': 'EVALUATOR', 'need': 'pass'}, {'on': 'D6', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'RA_eval', 'need': 'pass'}]
+NODE A3.confirm ops ['pack', 'readT', 'teacherQ', 'trainF'] require [{'on': 'REC_SEL', 'need': 'pass'}, {'on': 'L_rec', 'need': 'pass'}, {'on': 'RA_recovery', 'need': 'pass'}]
+NODE A5.lfm2.conv ops ['pack', 'readT_lfm2', 'teacher_lfm2', 'trainF'] require [{'on': 'F2', 'need': 'pass'}, {'on': 'A5.check350', 'need': 'pass'}, {'on': 'ADMIT_T.lfm2', 'need': 'pass'}, {'on': 'RA_transfer', 'need': 'pass'}]
+NODE A5.lfm2.data ops ['embed', 'genF', 'teacher_lfm2'] require [{'on': 'F2', 'need': 'pass'}, {'on': 'EXCLUSION_LOCK', 'need': 'pass'}, {'on': 'RA_data', 'need': 'pass'}]
+NODE A2.1 ops [] require [{'on': 'A2.1cfg', 'need': 'pass'}]
+NODE B7native ops ['fwd', 'readD'] require [{'on': 'B5native', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}]
+NODE B13.lfm2.struct ops ['fwd', 'readD'] require [{'on': 'B13freeze', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}]
+NODE B10model ops ['auditQ', 'fwd', 'interv'] require [{'on': 'X5', 'need': 'pass'}, {'on': 'PARENT_ATLAS', 'need': 'pass'}, {'on': 'PARENT_PATHS', 'need': 'pass'}, {'on': 'AUDIT_AUTH', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}]
+NODE MAP-CHILD ops [] require [{'on': 'B11', 'need': 'pass'}, {'on': 'B10model', 'need': 'pass'}]
+NODE F-rungs ops [] require [{'on': 'A4.5', 'need': 'done'}, {'on': 'T2score', 'need': 'pass'}, {'on': 'D6', 'need': 'pass'}, {'on': 'D15', 'need': 'pass'}]
+NODE T8 ops [] require [{'on': 'A4.5', 'need': 'done'}]

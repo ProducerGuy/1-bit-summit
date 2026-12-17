@@ -62,7 +62,7 @@ On teacher-only items, for the 1-bit model:
 
 Diagnostic only. Nothing fitted here is a candidate; a change at inference earns nothing on the ruler.
 
-- On half K, fit to the 1-bit model's letter scores: a bias per letter (three free numbers), then a bias per letter and one temperature.
+- On half K, fit to the 1-bit model's letter scores: a bias per letter (three free numbers), then a bias per letter and one temperature. A positive temperature applied after an additive bias does not change which letter ranks first, so the temperature fit is a calibration measure only (log-likelihood on half L), never a source of recovered items; the bias alone is the item-recovery estimand. The four cyclic rotations average log probabilities as specified, not probabilities; they are choice probes, not R scoring. Multi-token letters, spacing variants and missing vocabulary mass are handled by registered structured contrasts.
 - On half L, apply them: teacher-only items returned, both-right items lost, net change in accuracy. Then K and L exchanged.
 
 ### 3D. Where the two models part
@@ -73,7 +73,7 @@ At the answer position of every multiple-choice presentation, and at every posit
 - Linear centered kernel alignment between the two models' states per block.
 - The norm of each model's residual state per block.
 - Lens reading: each model's own final normalization and output matrix applied to its state after each block, giving the option it prefers at that depth. For teacher-only items: whether the 1-bit model ever preferred the right option at some depth and lost it, or never preferred it; and the first block after which its preference differs from the teacher's lens preference and does not return.
-- Exchange of states, on all teacher-only items and an equal number of both-right items, only if the cosine similarity at the embedding is above 0.5:
+- Exchange of states, on all teacher-only items and an equal number of both-right items, only after S2 has verified the two models' coordinates; the embedding cosine above 0.5 is a screening heuristic, not a coordinate proof. Skipped strata are reported, alignments and mask and cache interventions are defined before reading, and no item is dropped from the complete diagnostic panel:
   - For each block b, the teacher completes the pass from the 1-bit model's state after block b. Accuracy as a function of b.
   - For each block b, the 1-bit model completes the pass from the teacher's state after block b. Accuracy as a function of b.
   - b ranges from the embedding to the last block.
@@ -92,12 +92,6 @@ At the answer position of every multiple-choice presentation, and at every posit
 - Answer format: items whose correct option is stated in the prompt, scored apart from closed-book items. A model that cannot copy a stated answer has a broken read-out, not missing knowledge. The same outside study measured this on its own ternary student (27.2% against 99.25% for full precision) and repaired most of it with a small share of formatted teacher answers.
 - Matrix class: every table of section 3D is also reported with the attention matrices and the MLP matrices apart. Two sources find that converting all MLP matrices costs more than converting all attention matrices (`research/batch-5-findings.md`, sections 1C and 2C). In both the MLP is most of the weights; on this model it is 75% of the block weights, 1,057 million against 352 million. Neither source shows a difference per weight. A comparison between classes at equal weight count on this model is all attention matrices against nine consecutive MLP layers (340 million).
 
-### 3H. Margin survival and block swaps
-
-- Margin survival, per decision kind (answer letter, call or abstain, tool name, first argument token, yes or no, digit): the competing token or structured-answer alternatives, the logit contrasts, the fitted slope and offset of the 1-bit model's margin against the teacher's, the fit and test partition, and the uncertainty of each, all defined before the run.
-- Block swaps for the call decision: the teacher's blocks exchanged into the 1-bit model four at a time over the registered legal four-block windows, with width, cache and precision controls and matched random restorations, the call rate recorded. They are interventions with matched controls, not causal localization.
-- All generated-answer terminations, parsers and style are recorded descriptively. Neither cosine similarity nor a plain-rounding fingerprint establishes training history or exact functional equivalence.
-
 ### 3G. Recall, copying and composition
 
 After an outside diagnostic of rounding at 8 to 2 bits (`research/batch-5-prism-comparison.md`). Under rounding, three abilities fail at different rates: recall of a memorized fact first, composition over supplied facts next, copying a stated fact last. The ruler's benchmarks mix the three. This measure separates them on the released model. Answers are generated greedily, thinking off, at most 32 new tokens (96 for two-hop items), and sorted into outcomes by a script.
@@ -111,6 +105,13 @@ After an outside diagnostic of rounding at 8 to 2 bits (`research/batch-5-prism-
 - Reported for the parent, the released 1-bit model and Boole-1.7B, with 95% Wilson intervals, and for the 1-bit model the list of items lost in each class.
 - Where the 1-bit model follows false-value passages more often than the parent: how many of those items also lost their closed-book answer.
 
+
+### 3H. Margin survival and block swaps
+
+- Long copy, two-hop, tool-name and argument alternatives may span several tokens; each is defined as a structured canonical contrast with its generation parser, source item ID and tokenizer-specific representation.
+- Margin survival, per decision kind (answer letter, call or abstain, tool name, first argument token, yes or no, digit): the competing token or structured-answer alternatives, the logit contrasts, the fitted slope and offset of the 1-bit model's margin against the teacher's, the fit and test partition, and the uncertainty of each, all defined before the run.
+- Block swaps for the call decision: the teacher's blocks exchanged into the 1-bit model four at a time over the registered legal four-block windows, with width, cache and precision controls and matched random restorations, the call rate recorded. They are interventions with matched controls, not causal localization.
+- All generated-answer terminations, parsers and style are recorded descriptively. Neither cosine similarity nor a plain-rounding fingerprint establishes training history or exact functional equivalence.
 ## 4. Outputs
 
 | File | Content |
@@ -134,32 +135,32 @@ After an outside diagnostic of rounding at 8 to 2 bits (`research/batch-5-prism-
 
 ## 6. How each outcome is read
 
-Fixed before the run. Each reading is a hypothesis for an arm or a repair ticket, tested against matched interventions before a cause is attributed; none removes an arm.
+Fixed before the run. Every fixed probe is reported on the intention-to-measure panel, with the predeclared conditional strata and paired uncertainty. Each reading names a hypothesis for a separately preregistered repair, not a necessary cause, a guarantee of recovery or a reason to exclude a competing legal method; none removes an arm. A suffix or head substitution estimates the effect of that substitution on matching prefixes and cache state, conditional on co-adapted contexts, and does not locate the original loss uniquely. Copy, support, closed-book, forced-letter, free-generation, parser and termination failures are distinct measurements; a causal attribution to read-out or knowledge needs an independent controlled intervention. Failed conflicting-prompt trials stay in the denominator beside the other outcome classes.
 
 | Result | Reading |
 |---|---|
-| On teacher-only items, 60% or more at rank 2 with a median gap under 0.5 nats | Narrow misses. Knowledge is expected to return under scale-only training, and its text carries knowledge items |
-| 40% or fewer at rank 2 | Not narrow misses. Knowledge waits for sign training |
-| The teacher completing from the 1-bit model's state in the last quarter of depth recovers half or more of teacher-only items | The loss sits at the last decision: the last blocks, the final normalization or the output matrix |
-| That recovery is reached only when the exchange is made in the first quarter of depth | The loss is made early. The same matrices are the first to examine in S2's tables |
-| The 1-bit model completing from the teacher's late states fails where the teacher succeeds | The 1-bit model's last blocks and output matrix are themselves damaged |
+| On teacher-only items, 60% or more at rank 2 with a median gap under 0.5 nats | Narrow misses. Prioritizes a scale-control experiment and knowledge items in its text; sign training stays an arm |
+| 40% or fewer at rank 2 | Broad or early divergence. Prioritizes sign training; scale-only training stays an arm |
+| The teacher completing from the 1-bit model's state in the last quarter of depth recovers half or more of teacher-only items | Substituting the teacher's late computation recovers these items: the last blocks, the final normalization or the output matrix are the first repair hypothesis |
+| That recovery is reached only when the exchange is made in the first quarter of depth | Only an early substitution recovers them: early matrices are the first repair hypothesis, examined in S2's tables |
+| The 1-bit model completing from the teacher's late states fails where the teacher succeeds | A hypothesis that the 1-bit model's last blocks and output matrix are themselves damaged, for a controlled test |
 | The teacher's matrix in the output role alone returns a third or more of teacher-only items | The output role carries a large part of the measured loss. Scale training of the tied matrix, with its output role handled separately, gains priority in the scale-only trial |
-| The teacher's matrix in either role returns almost nothing | The loss is measured in the body, not the tied matrix; one hypothesis is that the body absorbed the plain conversion's error. The tied-matrix arm loses priority |
-| Agreement with the teacher on digits and on brackets and braces is far below agreement on other classes, and the output-role exchange closes that gap | The mathematics and tool-calling losses sit partly in the output rows |
-| A three-number letter bias returns a quarter or more of teacher-only items with a net gain | A moved decision in its narrowest form. The output role of the tied matrix is where scale training should have the most effect |
-| The letters together receive under half the probability on a tenth or more of presentations for the 1-bit model and not for the teacher | The 1-bit model is failing to answer in the asked form. Part of its knowledge loss is format, as its GPQA score suggests, and the baseline run's "no choice extractable" class is expected to be large |
+| The teacher's matrix in either role returns almost nothing | A null swap: the tied matrix alone does not restore these items. A state can still be misaligned in dense coordinates, so this does not establish where the damage is; the tied-matrix arm loses priority, not its place |
+| Agreement with the teacher on digits and on brackets and braces is far below agreement on other classes, and the output-role exchange closes that gap | A hypothesis that the mathematics and tool-calling losses sit partly in the output rows |
+| A three-number letter bias returns a quarter or more of teacher-only items with a net gain | A moved decision in its narrowest form, in this encoding. Prioritizes scale training of the tied matrix's output role |
+| The letters together receive under half the probability on a tenth or more of presentations for the 1-bit model and not for the teacher | Low probability mass on the letters in this encoding; it does not show that free generation fails to answer. Format failure is a hypothesis, tested against free-generation and parser records |
 | Mean cosine of 0.8 or more in at least three quarters of the blocks, on every kind of text | The layers line up. Hidden-state matching enters sign-and-scale training as an arm |
 | Mean cosine under 0.5 in most blocks | The layers do not line up. Hidden-state matching stays at lower priority |
 | Cosine holding on general text and falling on mathematics or code | The parting is specific to those abilities, and the depth where it starts is where their repair is aimed |
 | More than 0.5% of choices change between widths, or an output score above 1,000 in size | Arithmetic matters for this model. That file's scoring fixes the arithmetic type before it is scored, and the handling of the output role (I12) becomes a required setting of sign training |
 | The 1-bit model's openings differ from the parent's on most prompts, as the ternary model's do | A descriptive difference; it does not identify the training targets. A next-token term on response text becomes an arm of M3 |
 | The 1-bit model keeps the parent's openings | A descriptive match at the start of an answer. The next-token arm loses priority |
-| Copying a stated answer fails far more often than for the parent | The read-out for that answer format is broken. M2's text carries teacher answers in that format before anything else is concluded about knowledge |
-| Closed-book accuracy on the anchor falls by 0.3 or more while short support accuracy stays within 0.05 of the parent | Recall is lost and the read-out is intact. M2's text carries knowledge items, and the narrow-miss table says whether scales can return them |
-| Two-hop accuracy falls by more than closed-book accuracy does | Composition is the larger loss. Complete reasoning traces come before knowledge items in the text of M2 and M3 |
-| Long copy falls by 0.2 or more beyond the fall of short copy | Reading under load is damaged with the read-out intact. Long-context text enters M2 |
-| On false-value passages the third outcome is above 0.2 for the 1-bit model and not for the parent | The model breaks under a conflicting prompt. Its conflict figures are not read |
-| The 1-bit model follows false-value passages more than the parent, and most of those items also lost their closed-book answer | Lost competition, not better reading. A context score is never read without the closed-book score beside it |
+| Copying a stated answer fails far more often than for the parent | Copy failure may be instruction, format, parser or retrieval failure, not only read-out. Prioritizes teacher answers in that format in M2's text, with a controlled test of read-out |
+| Closed-book accuracy on the anchor falls by 0.3 or more while short support accuracy stays within 0.05 of the parent | Consistent with impaired recall in this probe; it does not prove every competing read-out intact. Prioritizes knowledge items in M2's text |
+| Two-hop accuracy falls by more than closed-book accuracy does | Composition fell more in this probe. Prioritizes complete reasoning traces in the text of M2 and M3 |
+| Long copy falls by 0.2 or more beyond the fall of short copy | Consistent with damage to reading under load. Long-context text enters M2 as an arm |
+| On false-value passages the third outcome is above 0.2 for the 1-bit model and not for the parent | More third outcomes under a conflicting prompt; these trials stay in the denominator and are shown beside the other classes |
+| The 1-bit model follows false-value passages more than the parent, and most of those items also lost their closed-book answer | Consistent with lost competition rather than better reading. A context score is never read without the closed-book score beside it |
 
 ## 7. Running constraints
 
@@ -175,7 +176,7 @@ Fixed before the run. Each reading is a hypothesis for an arm or a repair ticket
 
 ## 8. Decision needed from the project owner
 
-Whether to accept the access agreement for GPQA so that its items outside the Diamond subset can be used. Without it the trial runs on the MMLU items alone.
+Whether to accept the access agreement for GPQA. The all-ten exclusion screen needs the protected Diamond reference itself: without it no real D model use proceeds (`../plans/inventory.md`, the GPQA Diamond row). With the Diamond reference held by the steward, the items outside Diamond are an optional stratum, and without them the trial runs on the MMLU items alone.
 
 ## 9. Gaps
 
@@ -187,4 +188,4 @@ Whether to accept the access agreement for GPQA so that its items outside the Di
 - Not used as locators of damage anywhere in this trial: weight or layer reconstruction error, weight statistics, circuit analysis. In an outside study of nine models none of them predicted the layers that mattered, and reconstruction error rose with depth where the recoverable damage did not (`research/batch-6-findings.md`, section 4B).
 - Damage by class need not add up. In an outside study the whole model converted at 4 bits lost twice the sum of what the MLP matrices and the attention matrices lost when converted alone. Every table by matrix class is reported beside the whole-model figure and is not summed.
 - An outside study found the place where conversion damage shows moving with the converter and with the model. Every table of this trial describes this released model under its own training. None is carried to another model or another recipe.
-- Mathematics, code and tool calling, which are most of the lost points, are measured here only through hidden-state agreement. Their failures are sorted by the baseline run's failure split, not by this trial.
+- Mathematics, code and tool calling, which are most of the lost points, are measured here only through hidden-state agreement. This trial does not localize them; the baseline run's failure split is descriptive and restricted.
