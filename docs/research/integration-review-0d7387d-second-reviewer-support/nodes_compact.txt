@@ -1,0 +1,449 @@
+792 A1.1 task dev qwen - fwdFix RA_ref effective_parent -
+800 A1.2build task dev - -    -
+808 A1.2c task dev qwen - fwdFix RA_ref  -
+816 A1.2import.boole task dev qwen -   released_binary -
+824 A1.2import.prism task dev qwen -   legal_fixed_file,released_binary -
+832 A1.2import.tern task dev qwen -   ternary_diagnostic -
+840 A1.2layout task dev qwen -    -
+848 A1.3build task dev - -    -
+856 A1.3parent task evaluator qwen - score RA_eval parent_archive -
+864 A1.3rel.boole task evaluator qwen - score RA_eval comparator_score,released_archive -
+872 A1.3rel.prism task evaluator qwen prism score RA_eval anchor_rec_prism,comparator_score,pred_rec_prism,released_archive -
+880 A1.3tern task evaluator qwen - score RA_eval  -
+888 A1.4 task dev qwen - fwd,kl,pilotV,readD,teacherQ RA_pilot  -
+896 A1.4draw task dev qwen -    -
+904 A1.4write task dev - -    -
+912 A1.5 task dev qwen - readT,teacherQ,train RA_pilot  -
+920 A1.5desc task steward_priv qwen - embed RA_data target_admission -
+928 A1.5gen task dev qwen - gen,teacherQ RA_data generated_batch -
+936 A1.7 task dev qwen - readT,teacherQ,train RA_pilot  -
+944 A2.1 task dev qwen -    -
+945 A2.1cfg.boole task dev qwen -    -
+953 A2.1cfg.prism task dev qwen -    -
+961 A2.2 task dev qwen -    -
+962 A2.3 task dev qwen - fwd,kl,readD,teacherQ RA_diag  -
+970 A2.3.boole task dev qwen - fwd,kl,readD,teacherQ RA_diag  -
+978 A2.3pre task dev qwen - fwdFix,teacherQ RA_ref  -
+986 A2.3pre.boole task dev qwen - fwdFix,teacherQ RA_ref  -
+994 A2.4 task dev qwen boole fwd,pack,pilotV,teacherQ RA_diag strict_file -
+1002 A2.4adm predicate dev qwen boole    -
+1010 A2.4core predicate dev qwen -    -
+1018 A2.4fp.boole task dev qwen -    -
+1026 A2.4fp.opt task dev qwen -    -
+1034 A2.4swap task dev qwen - fwd,interv,readD,teacherQ RA_diag  B3
+1042 A3.1 task dev qwen prism pack,readT,teacherQ,train RA_recovery rec_cand_prism,stage1_prism,strict_file -
+1050 A3.2 task dev qwen prism pack,readT,teacherQ,train RA_recovery rec_cand_prism,stage2_prism,strict_file -
+1058 A3.3desc.early task steward_priv qwen - embed RA_data onpolicy_admission_early -
+1066 A3.3desc.late task steward_priv qwen - embed RA_data onpolicy_admission_late -
+1074 A3.3early task dev qwen prism pack,readT,teacherQ,train RA_recovery rec_cand_prism,strict_file -
+1082 A3.3gen.early task dev qwen prism gen,teacherQ RA_recovery onpolicy_batch -
+1090 A3.3gen.late task dev qwen prism gen,teacherQ RA_recovery onpolicy_batch -
+1098 A3.3late task dev qwen prism pack,readT,teacherQ,train RA_recovery rec_cand_prism,strict_file -
+1106 A3.4 task dev qwen boole pack,readT,teacherQ,train RA_recovery rec_cand_boole,stage1_boole,strict_file -
+1114 A3.4b task dev qwen boole pack,readT,teacherQ,train RA_recovery rec_cand_boole,strict_file -
+1122 A3.anchor.boole task evaluator qwen boole score RA_eval anchor_rec_boole,binary_archive,pred_rec_boole -
+1130 A3.ckptsel.boole task dev qwen boole fwd,kl,selV,teacherQ RA_recovery ckpt1_boole -
+1138 A3.ckptsel.prism task dev qwen prism fwd,kl,selV,teacherQ RA_recovery ckpt1_prism -
+1146 A3.ckptsel.prism2 task dev qwen prism fwd,kl,selV,teacherQ RA_recovery ckpt2_prism -
+1154 A3.confirm.boole task dev qwen boole pack,readT,teacherQ,trainF RA_recovery claim_candidate_qwen,strict_file -
+1162 A3.confirm.prism task dev qwen prism pack,readT,teacherQ,trainF RA_recovery claim_candidate_qwen,strict_file -
+1170 A3.score.boole task evaluator qwen boole score RA_eval binary_archive,pred_rec_boole -
+1178 A3.score.prism task evaluator qwen prism score RA_eval binary_archive,pred_rec_prism -
+1186 A3.sel.boole task dev qwen boole fwd,kl,selV,teacherQ RA_recovery rec_selection_boole -
+1194 A3.sel.prism task dev qwen prism fwd,kl,selV,teacherQ RA_recovery rec_selection_prism -
+1202 A4.1Lf task dev qwen - fwd,kl,pilotV,readD,teacherQ RA_diag  -
+1210 A4.1Lr task dev qwen - pack,readT,teacherQ,train RA_race strict_file -
+1218 A4.1cov task dev qwen formula calT,fwd,pack,teacherQ RA_diag legal_fixed_file,start_candidate,strict_file -
+1226 A4.2 task dev qwen - calT,fwd,pack,teacherQ RA_race start_candidate,strict_file -
+1234 A4.3 task dev - - trainP RA_pilot  -
+1242 A4.4 task dev qwen - fwd,kl,selV,teacherQ RA_race recipe_selection -
+1250 A4.4arm0 task dev qwen - pack,readT,teacherQ,train RA_race arm_checkpoint,strict_file -
+1258 A4.4armN task dev qwen - pack,readT,teacherQ,train RA_race arm_checkpoint,strict_file -
+1266 A4.4armRaw task dev qwen - pack,readTraw,train RA_race arm_checkpoint,strict_file -
+1274 A4.4audit task reserve_audit qwen - auditV,fwd,teacherQ RA_race  -
+1282 A4.4cut task dev qwen - fwd,kl,selV,teacherQ RA_race stage_cert -
+1290 A4.4pilot task dev qwen - pack,readT,teacherQ,train RA_race strict_file -
+1298 A4.4spec task dev qwen -    -
+1306 A4.5score task evaluator qwen formula score RA_eval binary_archive,pred_form -
+1314 A4.5train task dev qwen formula pack,readT,teacherQ,trainF RA_race claim_candidate_qwen,strict_file -
+1322 A4.6 task dev qwen - pack,readT,teacherQ,train RA_race guided_candidate,strict_file -
+1330 A4.6einit task dev qwen - pack,readT,teacherQ,train RA_race guided_candidate,strict_file -
+1338 A4.6sel task dev qwen - fwd,kl,selV,teacherQ RA_race recipe_selection -
+1346 A4.7 task dev qwen - pack,readT,teacherQ,train RA_race strict_file -
+1354 A4.7sel task dev qwen - fwd,kl,selVfresh,teacherQ RA_race recipe_selection -
+1362 A4.7vdraw task dev qwen -    -
+1370 A4.startgen task dev qwen - calT,fwd,pack,teacherQ RA_race start_candidate,strict_file -
+1378 A4.startsel task dev qwen - fwd,kl,selV,teacherQ RA_race start_selection -
+1386 A5.check350 task dev lfm2 - fwdFix,trainE RA_transfer  -
+1394 A5.lfm2.conv task dev lfm2 - pack,readT_lfm2,teacher_lfm2,trainF RA_transfer claim_candidate_lfm2,strict_file_lfm2 -
+1402 A5.lfm2.desc task steward_priv lfm2 - embed RA_data target_admission_lfm2 -
+1410 A5.lfm2.floor task dev lfm2 - calT_lfm2,fwd,pack,teacher_lfm2 RA_transfer strict_file_lfm2 -
+1418 A5.lfm2.floorscore task evaluator lfm2 - score_lfm2 RA_eval binary_archive_lfm2 -
+1426 A5.lfm2.gen task dev lfm2 - gen_lfm2,teacher_lfm2 RA_data generated_batch -
+1434 A5.lfm2.parent task evaluator lfm2 - scoreParent_lfm2 RA_eval  -
+1442 A5.lfm2.pin task dev lfm2 - fwdFix RA_ref effective_parent -
+1450 A5.lfm2.score task evaluator lfm2 - score_lfm2 RA_eval binary_archive_lfm2 -
+1458 A5.lfm3.conv task dev lfm3 - pack,readT_lfm3,teacher_lfm3,trainF RA_transfer claim_candidate_lfm3,strict_file_lfm3 -
+1466 A5.lfm3.desc task steward_priv lfm3 - embed RA_data target_admission_lfm3 -
+1474 A5.lfm3.floor task dev lfm3 - calT_lfm3,fwd,pack,teacher_lfm3 RA_transfer strict_file_lfm3 -
+1482 A5.lfm3.floorscore task evaluator lfm3 - score_lfm3 RA_eval binary_archive_lfm3 -
+1490 A5.lfm3.gen task dev lfm3 - gen_lfm3,teacher_lfm3 RA_data generated_batch -
+1498 A5.lfm3.parent task evaluator lfm3 - scoreParent_lfm3 RA_eval  -
+1506 A5.lfm3.pin task dev lfm3 - fwdFix RA_ref effective_parent -
+1514 A5.lfm3.score task evaluator lfm3 - score_lfm3 RA_eval binary_archive_lfm3 -
+1522 A6.fresh.T4 task dev qwen - pack,readT,teacherQ,trainF RA_repl strict_file -
+1530 A6.fresh.T5a task dev lfm2 - pack,readT_lfm2,teacher_lfm2,trainF RA_repl strict_file_lfm2 -
+1538 A6.fresh.T5b task dev lfm3 - pack,readT_lfm3,teacher_lfm3,trainF RA_repl strict_file_lfm3 -
+1546 A6.fresh.T8 task dev qwen - pack,readT,teacherQ,trainF RA_repl strict_file -
+1554 A6.freshscore.T4 task evaluator qwen - score RA_eval binary_archive -
+1562 A6.freshscore.T5a task evaluator lfm2 - score_lfm2 RA_eval binary_archive_lfm2 -
+1570 A6.freshscore.T5b task evaluator lfm3 - score_lfm3 RA_eval binary_archive_lfm3 -
+1578 A6.freshscore.T8 task evaluator qwen - score RA_eval binary_archive -
+1586 A6.replay.T4 task dev qwen - pack,readT,teacherQ,trainF RA_repl strict_file -
+1594 A6.replay.T5a task dev lfm2 - pack,readT_lfm2,teacher_lfm2,trainF RA_repl strict_file_lfm2 -
+1602 A6.replay.T5b task dev lfm3 - pack,readT_lfm3,teacher_lfm3,trainF RA_repl strict_file_lfm3 -
+1610 A6.replay.T8 task dev qwen - pack,readT,teacherQ,trainF RA_repl strict_file -
+1618 A6.replayscore.T4 task evaluator qwen - score RA_eval binary_archive -
+1626 A6.replayscore.T5a task evaluator lfm2 - score_lfm2 RA_eval binary_archive_lfm2 -
+1634 A6.replayscore.T5b task evaluator lfm3 - score_lfm3 RA_eval binary_archive_lfm3 -
+1642 A6.replayscore.T8 task evaluator qwen - score RA_eval binary_archive -
+1650 ADMIT_D input declass qwen -    -
+1658 ADMIT_D.lfm2 input declass lfm2 -    -
+1666 ADMIT_D.lfm3 input declass lfm3 -    -
+1674 ADMIT_ENG input declass lfm2 -    -
+1682 ADMIT_PROMPTS input declass qwen -    -
+1690 ADMIT_PROMPTS.lfm2 input declass lfm2 -    -
+1698 ADMIT_PROMPTS.lfm3 input declass lfm3 -    -
+1706 ADMIT_TGEN input declass qwen -    -
+1714 ADMIT_TGEN.lfm2 input declass lfm2 -    -
+1722 ADMIT_TGEN.lfm3 input declass lfm3 -    -
+1730 ADMIT_TRAW input declass qwen -    -
+1738 ADMIT_VFINAL input declass qwen -    -
+1746 ADMIT_VPILOT input declass qwen -    -
+1754 ANCHOR_F input evaluator qwen formula    -
+1762 ANCHOR_R.boole input evaluator qwen boole    -
+1770 ANCHOR_R.prism input evaluator qwen prism    -
+1778 ARM_CKPT input dev qwen -    -
+1786 ATLAS predicate dev qwen -   parent_atlas_qwen -
+1794 AUDITOR_READY task dev - -    -
+1802 AUDITSCORE.lfm2 task evaluator lfm2 - score_lfm2 RA_eval binary_archive_lfm2 -
+1810 AUDITSCORE.lfm3 task evaluator lfm3 - score_lfm3 RA_eval binary_archive_lfm3 -
+1818 AUDITSCORE.qwen task evaluator qwen - score RA_eval binary_archive -
+1826 AUDIT_AUTH decision dev - -    -
+1834 AUDIT_AUTH_LFM decision dev - -    -
+1842 AUDIT_ONLY_AUTH decision dev - -    -
+1850 B1 task dev - -   byte_inventory -
+1858 B10model.lfm2 task auditor lfm2 - audit_lfm2,fwd,interv RA_map  CHILD.lfm2.struct
+1866 B10model.lfm3 task auditor lfm3 - audit_lfm3,fwd,interv RA_map  CHILD.lfm3.struct
+1874 B10model.qwen task auditor qwen - auditQ,fwd,interv RA_map  CHILD.qwen.struct
+1882 B10model.rel task auditor qwen - auditQ,fwd,interv RA_map  CHILD.rel.struct
+1890 B10parent task auditor qwen - auditQ,fwd,interv RA_map parent_item_paths_qwen B3
+1898 B11.lfm2 task fmap_lfm2 lfm2 - dict,fwd,interv,readD_lfm2 RA_map  CHILD.lfm2.struct
+1906 B11.lfm3 task fmap_lfm3 lfm3 - dict,fwd,interv,readD_lfm3 RA_map  CHILD.lfm3.struct
+1914 B11.qwen task dev qwen - dict,fwd,interv,readD RA_map  CHILD.qwen.struct
+1922 B11.rel task dev qwen - dict,fwd,interv,readD RA_map  CHILD.rel.struct
+1930 B11.rel.boole task dev qwen - dict,fwd,interv,readD,teacherQ RA_map  B3
+1938 B11.rel.prism task dev qwen - dict,fwd,interv,readD,teacherQ RA_map  B3
+1946 B12 task dev qwen - fwd,readD RA_map  -
+1954 B13.lfm2.allsites predicate fmap_lfm2 lfm2 -    -
+1962 B13.lfm2.atlas predicate fmap_lfm2 lfm2 -   parent_atlas_lfm2 -
+1970 B13.lfm2.disc task fmap_lfm2 lfm2 - dict,fwd,interv,labelModel,readD_lfm2 RA_map role_hypothesis_lfm2 B13.lfm2.struct
+1978 B13.lfm2.gen task evaluator lfm2 - audit_gen_lfm2 RA_eval parent_archive_lfm2 -
+1986 B13.lfm2.joint task fmap_lfm2 lfm2 - fwd,interv,readD_lfm2 RA_map  B13.lfm2.struct
+1994 B13.lfm2.lock task fmap_lfm2 lfm2 -    -
+2002 B13.lfm2.pathlock task fmap_lfm2 lfm2 -    -
+2010 B13.lfm2.paths task auditor lfm2 - audit_lfm2,fwd,interv RA_map parent_item_paths_lfm2 B13.lfm2.struct
+2018 B13.lfm2.role predicate fmap_lfm2 lfm2 -    -
+2026 B13.lfm2.rolelock task fmap_lfm2 lfm2 -    -
+2034 B13.lfm2.roleset predicate fmap_lfm2 lfm2 -    -
+2042 B13.lfm2.roletest task fmap_lfm2 lfm2 - fwd,interv,readD_lfm2 RA_map role_result_lfm2 B13.lfm2.struct
+2050 B13.lfm2.sitelock task fmap_lfm2 lfm2 -    -
+2058 B13.lfm2.sites task fmap_lfm2 lfm2 - fwd,interv,readD_lfm2 RA_map  B13.lfm2.struct
+2066 B13.lfm2.struct task fmap_lfm2 lfm2 - fwd,readD_lfm2 RA_map  -
+2074 B13.lfm2.wiring predicate fmap_lfm2 lfm2 -    -
+2082 B13.lfm3.allsites predicate fmap_lfm3 lfm3 -    -
+2090 B13.lfm3.atlas predicate fmap_lfm3 lfm3 -   parent_atlas_lfm3 -
+2098 B13.lfm3.disc task fmap_lfm3 lfm3 - dict,fwd,interv,labelModel,readD_lfm3 RA_map role_hypothesis_lfm3 B13.lfm3.struct
+2106 B13.lfm3.gen task evaluator lfm3 - audit_gen_lfm3 RA_eval parent_archive_lfm3 -
+2114 B13.lfm3.joint task fmap_lfm3 lfm3 - fwd,interv,readD_lfm3 RA_map  B13.lfm3.struct
+2122 B13.lfm3.lock task fmap_lfm3 lfm3 -    -
+2130 B13.lfm3.pathlock task fmap_lfm3 lfm3 -    -
+2138 B13.lfm3.paths task auditor lfm3 - audit_lfm3,fwd,interv RA_map parent_item_paths_lfm3 B13.lfm3.struct
+2146 B13.lfm3.role predicate fmap_lfm3 lfm3 -    -
+2154 B13.lfm3.rolelock task fmap_lfm3 lfm3 -    -
+2162 B13.lfm3.roleset predicate fmap_lfm3 lfm3 -    -
+2170 B13.lfm3.roletest task fmap_lfm3 lfm3 - fwd,interv,readD_lfm3 RA_map role_result_lfm3 B13.lfm3.struct
+2178 B13.lfm3.sitelock task fmap_lfm3 lfm3 -    -
+2186 B13.lfm3.sites task fmap_lfm3 lfm3 - fwd,interv,readD_lfm3 RA_map  B13.lfm3.struct
+2194 B13.lfm3.struct task fmap_lfm3 lfm3 - fwd,readD_lfm3 RA_map  -
+2202 B13.lfm3.wiring predicate fmap_lfm3 lfm3 -    -
+2210 B13freeze task dev qwen -    -
+2218 B2 task dev qwen -    -
+2219 B2.screen task steward_priv - - embed RA_data d_admission_qwen -
+2227 B3 task dev qwen - fwd,readD,teacherQ RA_ref  -
+2235 B3.parity task dev qwen - fwdFix RA_ref  -
+2243 B4.basis task dev qwen - dict,fwd,readD RA_map basis B3
+2251 B4d task dev qwen - fwd,readD,teacherQ RA_map  -
+2259 B4d.boole task dev qwen - fwd,readD,teacherQ RA_map  -
+2267 B4p task dev qwen - fwd,readD,teacherQ RA_map  -
+2275 B5native task dev qwen - fwd,readD,teacherQ RA_map  -
+2283 B5overlay task dev qwen - dict,fwd,readD RA_map  B3
+2291 B6 task dev qwen - fwd,labelModel,readD RA_map role_hypothesis B3
+2299 B7cov task dev qwen - fwd,readD RA_map  -
+2307 B7native task dev qwen -    -
+2315 B7sem task dev qwen - fwd,readD RA_map  -
+2323 B8.all predicate dev qwen -    -
+2331 B8.confirm task dev qwen - fwd,interv,readD RA_map  B3
+2339 B8.first task dev qwen - dict,fwd,interv,readD RA_map role_hypothesis B3
+2347 B8.role predicate dev qwen -    -
+2355 B8.roletest task dev qwen - fwd,interv,readD RA_map role_result B3
+2363 B8.site task dev qwen - dict,fwd,interv,readD RA_map role_hypothesis B3
+2371 B9 task dev qwen - fwd,interv,readD RA_map  B3
+2379 BASIS input dev qwen -    -
+2380 BROAD_CLAIM.lfm2 trophy adjudicator lfm2 -    -
+2388 BROAD_CLAIM.lfm3 trophy adjudicator lfm3 -    -
+2396 BROAD_CLAIM.qwen trophy adjudicator qwen -    -
+2404 CALIB_T input declass qwen -    -
+2412 CALIB_T.lfm2 input declass lfm2 -    -
+2420 CALIB_T.lfm3 input declass lfm3 -    -
+2428 CHILD.lfm2.allsites predicate fmap_lfm2 lfm2 -    -
+2436 CHILD.lfm2.disc task fmap_lfm2 lfm2 - dict,fwd,interv,labelModel,readD_lfm2 RA_map child_role_hypothesis_lfm2 CHILD.lfm2.struct
+2444 CHILD.lfm2.joint task fmap_lfm2 lfm2 - fwd,interv,readD_lfm2 RA_map  CHILD.lfm2.struct
+2452 CHILD.lfm2.locks task fmap_lfm2 lfm2 -    -
+2460 CHILD.lfm2.role predicate fmap_lfm2 lfm2 -    -
+2468 CHILD.lfm2.roleset predicate fmap_lfm2 lfm2 -    -
+2476 CHILD.lfm2.roletest task fmap_lfm2 lfm2 - fwd,interv,readD_lfm2 RA_map child_role_result_lfm2 CHILD.lfm2.struct
+2484 CHILD.lfm2.sites task fmap_lfm2 lfm2 - fwd,interv,readD_lfm2 RA_map  CHILD.lfm2.struct
+2492 CHILD.lfm2.sites_universe task fmap_lfm2 lfm2 -    -
+2500 CHILD.lfm2.struct task fmap_lfm2 lfm2 - fwd,readD_lfm2 RA_map  -
+2508 CHILD.lfm2.wiring predicate fmap_lfm2 lfm2 -    -
+2516 CHILD.lfm3.allsites predicate fmap_lfm3 lfm3 -    -
+2524 CHILD.lfm3.disc task fmap_lfm3 lfm3 - dict,fwd,interv,labelModel,readD_lfm3 RA_map child_role_hypothesis_lfm3 CHILD.lfm3.struct
+2532 CHILD.lfm3.joint task fmap_lfm3 lfm3 - fwd,interv,readD_lfm3 RA_map  CHILD.lfm3.struct
+2540 CHILD.lfm3.locks task fmap_lfm3 lfm3 -    -
+2548 CHILD.lfm3.role predicate fmap_lfm3 lfm3 -    -
+2556 CHILD.lfm3.roleset predicate fmap_lfm3 lfm3 -    -
+2564 CHILD.lfm3.roletest task fmap_lfm3 lfm3 - fwd,interv,readD_lfm3 RA_map child_role_result_lfm3 CHILD.lfm3.struct
+2572 CHILD.lfm3.sites task fmap_lfm3 lfm3 - fwd,interv,readD_lfm3 RA_map  CHILD.lfm3.struct
+2580 CHILD.lfm3.sites_universe task fmap_lfm3 lfm3 -    -
+2588 CHILD.lfm3.struct task fmap_lfm3 lfm3 - fwd,readD_lfm3 RA_map  -
+2596 CHILD.lfm3.wiring predicate fmap_lfm3 lfm3 -    -
+2604 CHILD.qwen.allsites predicate dev qwen -    -
+2612 CHILD.qwen.disc task dev qwen - dict,fwd,interv,labelModel,readD RA_map child_role_hypothesis_qwen CHILD.qwen.struct
+2620 CHILD.qwen.joint task dev qwen - fwd,interv,readD RA_map  CHILD.qwen.struct
+2628 CHILD.qwen.locks task dev qwen -    -
+2636 CHILD.qwen.role predicate dev qwen -    -
+2644 CHILD.qwen.roleset predicate dev qwen -    -
+2652 CHILD.qwen.roletest task dev qwen - fwd,interv,readD RA_map child_role_result_qwen CHILD.qwen.struct
+2660 CHILD.qwen.sites task dev qwen - fwd,interv,readD RA_map  CHILD.qwen.struct
+2668 CHILD.qwen.sites_universe task dev qwen -    -
+2676 CHILD.qwen.struct task dev qwen - fwd,readD RA_map  -
+2684 CHILD.qwen.wiring predicate dev qwen -    -
+2692 CHILD.rel.allsites predicate dev qwen -    -
+2700 CHILD.rel.disc task dev qwen - dict,fwd,interv,labelModel,readD RA_map child_role_hypothesis_rel CHILD.rel.struct
+2708 CHILD.rel.joint task dev qwen - fwd,interv,readD RA_map  CHILD.rel.struct
+2716 CHILD.rel.locks task dev qwen -    -
+2724 CHILD.rel.role predicate dev qwen -    -
+2732 CHILD.rel.roleset predicate dev qwen -    -
+2740 CHILD.rel.roletest task dev qwen - fwd,interv,readD RA_map child_role_result_rel CHILD.rel.struct
+2748 CHILD.rel.sites task dev qwen - fwd,interv,readD RA_map  CHILD.rel.struct
+2756 CHILD.rel.sites_universe task dev qwen -    -
+2764 CHILD.rel.struct task dev qwen - fwd,readD RA_map  -
+2772 CHILD.rel.wiring predicate dev qwen -    -
+2780 CHILD_ROLE_HYP.lfm2 input fmap_lfm2 lfm2 -    -
+2788 CHILD_ROLE_HYP.lfm3 input fmap_lfm3 lfm3 -    -
+2796 CHILD_ROLE_HYP.qwen input dev qwen -    -
+2804 CHILD_ROLE_HYP.rel input dev qwen -    -
+2812 CHILD_ROLE_RESULT.lfm2 input fmap_lfm2 lfm2 -    -
+2820 CHILD_ROLE_RESULT.lfm3 input fmap_lfm3 lfm3 -    -
+2828 CHILD_ROLE_RESULT.qwen input dev qwen -    -
+2836 CHILD_ROLE_RESULT.rel input dev qwen -    -
+2844 CLAIM_CAND.lfm2 input dev lfm2 -    -
+2852 CLAIM_CAND.lfm3 input dev lfm3 -    -
+2860 CLAIM_CAND.qwen input dev qwen -    -
+2868 D1 decision dev - -    -
+2869 D10 decision dev - -    -
+2870 D11 decision dev - -    -
+2871 D12 decision dev - -    -
+2872 D12_PATH task dev qwen -    -
+2880 D12_ROLE task dev qwen -    -
+2888 D12_SITE task dev qwen -    -
+2896 D13 decision dev - -    -
+2897 D14 decision dev - -    -
+2898 D15 decision dev - -    -
+2899 D2 decision dev - -    -
+2900 D3 decision dev - -    -
+2901 D4 decision dev - -    -
+2902 D5 decision dev - -    -
+2903 D6 decision dev - -    -
+2904 D7 decision dev - -    -
+2905 D8 decision dev - -    -
+2906 D9 decision dev - -    -
+2907 DISP.a45 disposition control qwen -    -
+2915 DISP.lfm2 disposition control lfm2 -    -
+2923 DISP.lfm3 disposition control lfm3 -    -
+2931 EVALUATOR task dev - -    -
+2939 EXCLUSION.pub task declass - -    -
+2947 EXCLUSION_LOCK task steward_priv - -    -
+2955 F-rungs trophy adjudicator qwen formula    -
+2963 F0 task dev qwen -    -
+2964 F0rel.boole task dev qwen -    -
+2972 F0rel.prism task dev qwen -    -
+2980 F1p task dev - -    -
+2981 F1s task dev qwen -    -
+2982 F1s.v2 task dev qwen -    -
+2983 F2 task declass - -    -
+2984 FAM_INTEGRITY.lfm2 predicate evaluator lfm2 -    -
+2992 FAM_INTEGRITY.lfm3 predicate evaluator lfm3 -    -
+3000 FAM_LOCK.lfm2 task dev lfm2 -    -
+3008 FAM_LOCK.lfm3 task dev lfm3 -    -
+3016 FIXTURE input declass - -    -
+3024 GUIDED_CAND input dev qwen -    -
+3032 H_ADMIT.lfm2 task H lfm2 -    -
+3040 H_ADMIT.lfm3 task H lfm3 -    -
+3048 H_ADMIT.qwen task H qwen -    -
+3056 H_ALLOC.lfm2 task H lfm2 -    -
+3064 H_ALLOC.lfm3 task H lfm3 -    -
+3072 H_ALLOC.qwen task H qwen -    -
+3080 H_CLAIM.lfm2 task adjudicator lfm2 -    -
+3088 H_CLAIM.lfm3 task adjudicator lfm3 -    -
+3096 H_CLAIM.qwen task adjudicator qwen -    -
+3104 H_CONFIRM.lfm2 task H lfm2 - scoreH_lfm2 RA_eval  -
+3112 H_CONFIRM.lfm3 task H lfm3 - scoreH_lfm3 RA_eval  -
+3120 H_CONFIRM.qwen task H qwen - scoreH_qwen RA_eval  -
+3128 LABEL_TOOL task dev - -   label_tool -
+3136 L_rec task dev qwen -    -
+3137 MAP-1BIT.lfm2 trophy fmap_lfm2 lfm2 -    -
+3145 MAP-1BIT.lfm3 trophy fmap_lfm3 lfm3 -    -
+3153 MAP-1BIT.qwen trophy dev qwen -    -
+3161 MAP-1BIT.rel trophy dev qwen -    -
+3169 MAP-CHILD.lfm2 trophy adjudicator lfm2 -    -
+3177 MAP-CHILD.lfm3 trophy adjudicator lfm3 -    -
+3185 MAP-CHILD.qwen trophy adjudicator qwen -    -
+3193 MAP-CHILD.rel trophy adjudicator qwen -    -
+3201 MAP-CLOSED trophy adjudicator qwen -    -
+3209 MAP-FIRST trophy dev qwen -    -
+3217 MAP-GAUGE trophy dev qwen -    -
+3225 MAP-L-sites trophy dev qwen -    -
+3233 MAP-LFM2 trophy adjudicator lfm2 -    -
+3241 MAP-LFM3 trophy adjudicator lfm3 -    -
+3249 MAP-M0 trophy dev - -    -
+3250 MAP-M1 trophy dev qwen -    -
+3258 MAP-M2 trophy dev qwen -    -
+3266 MAP-M4 trophy adjudicator qwen -    -
+3274 MAP-WIRING trophy dev qwen -    -
+3282 ONPOL.early input declass qwen prism    -
+3290 ONPOL.late input declass qwen prism    -
+3298 PARENT_ARCHIVE.lfm2 input evaluator lfm2 -    -
+3306 PARENT_ARCHIVE.lfm3 input evaluator lfm3 -    -
+3314 PARENT_ARCHIVE.qwen input evaluator qwen -    -
+3322 PARENT_ATLAS input dev qwen -    -
+3330 PARENT_ATLAS.lfm2 input fmap_lfm2 lfm2 -    -
+3338 PARENT_ATLAS.lfm3 input fmap_lfm3 lfm3 -    -
+3346 PARENT_PATHS input auditor qwen -    -
+3354 PARENT_PATHS.lfm2 input auditor lfm2 -    -
+3362 PARENT_PATHS.lfm3 input auditor lfm3 -    -
+3370 PILOT_PAIR input dev qwen -    -
+3378 PLAN_CLOSED decision dev - -    -
+3386 PRED_F input evaluator qwen formula    -
+3394 PRED_R.boole input evaluator qwen boole    -
+3402 PRED_R.prism input evaluator qwen prism    -
+3410 PROXY_ADMIT input declass - -    -
+3418 QUAL predicate adjudicator qwen -    -
+3426 R-rungs.boole trophy adjudicator qwen boole    -
+3434 R-rungs.prism trophy adjudicator qwen prism    -
+3442 RACE_COMPLETE predicate dev qwen -    -
+3450 RACE_DESIGN task dev qwen -    -
+3458 RA_data authorization dev - -    -
+3466 RA_diag authorization dev - -    -
+3474 RA_eval authorization dev - -    -
+3482 RA_map authorization dev - -    -
+3490 RA_pilot authorization dev - -    -
+3498 RA_race authorization dev - -    -
+3506 RA_recovery authorization dev - -    -
+3514 RA_ref authorization dev - -    -
+3522 RA_repl authorization dev - -    -
+3530 RA_transfer authorization dev - -    -
+3538 RECEIPT.a45 receipt declass qwen -    -
+3546 RECEIPT.lfm2 receipt declass lfm2 -    -
+3554 RECEIPT.lfm3 receipt declass lfm3 -    -
+3562 RECIPE_SEL input dev qwen -    -
+3570 REC_CAND.boole input dev qwen boole    -
+3578 REC_CAND.prism input dev qwen prism    -
+3586 REC_CKPT1.boole input dev qwen boole    -
+3594 REC_CKPT1.prism input dev qwen prism    -
+3602 REC_CKPT2.prism input dev qwen prism    -
+3610 REC_SEL.boole input dev qwen boole    -
+3618 REC_SEL.prism input dev qwen prism    -
+3626 RELEASED_FILE input dev qwen -    -
+3634 REPL_TARGET.T4 input declass qwen -    -
+3642 REPL_TARGET.T5a input declass lfm2 -    -
+3650 REPL_TARGET.T5b input declass lfm3 -    -
+3658 REPL_TARGET.T8 input declass qwen -    -
+3666 REQ.a45 request control qwen -    -
+3674 REQ.lfm2 request control lfm2 -    -
+3682 REQ.lfm3 request control lfm3 -    -
+3690 RESERVE_AUDITOR_READY task dev - -    -
+3698 ROLE_HYP input dev qwen -    -
+3706 ROLE_HYP.lfm2 input fmap_lfm2 lfm2 -    -
+3714 ROLE_HYP.lfm3 input fmap_lfm3 lfm3 -    -
+3722 ROLE_INVENTORY task dev qwen -    -
+3730 ROLE_RESULT input dev qwen -    -
+3738 ROLE_RESULT.lfm2 input fmap_lfm2 lfm2 -    -
+3746 ROLE_RESULT.lfm3 input fmap_lfm3 lfm3 -    -
+3754 ROLE_SET predicate dev qwen -    -
+3762 RTN task dev qwen - pack  legal_fixed_file,start_candidate,strict_file -
+3770 RULER_INTEGRITY predicate evaluator qwen -    -
+3778 RULER_INTEGRITY_CORE predicate evaluator qwen -    -
+3786 RULER_ITEMS task steward_priv - -    -
+3794 RULER_ITEMS.pub task declass - -    -
+3802 S4.boole predicate dev qwen -    -
+3810 S4.prism predicate dev qwen -    -
+3818 SCREEN task steward_priv - - embed RA_data calib_admission_lfm2,calib_admission_lfm3,calib_admission_qwen,d_admission_lfm2,d_admission_lfm3,d_admission_qwen,prompt_admission_lfm2,prompt_admission_lfm3,prompt_admission_qwen,raw_admission_qwen,vfinal_admission_qwen,vpilot_admission_qwen -
+3837 SCREEN.static task steward_priv - -   calib_admission_lfm2,calib_admission_lfm3,calib_admission_qwen,d_admission_lfm2,d_admission_lfm3,d_admission_qwen,eng_admission_lfm2,fixture_admission_any,prompt_admission_lfm2,prompt_admission_lfm3,prompt_admission_qwen,proxy_admission_any,raw_admission_qwen,vfinal_admission_qwen,vpilot_admission_qwen -
+3859 SITES.lfm2 task dev lfm2 -    -
+3867 SITES.lfm3 task dev lfm3 -    -
+3875 SITES.qwen task dev qwen -    -
+3883 STAGE1.boole input dev qwen boole    -
+3891 STAGE1.prism input dev qwen prism    -
+3899 STAGE2.prism input dev qwen prism    -
+3907 STAGE_CERT input dev qwen -    -
+3915 START_CAND input dev qwen -    -
+3923 START_SEL input dev qwen -    -
+3931 STEWARD_READY task dev - -    -
+3939 SYNTH_FIX task dev - -   fixture_admission_any -
+3947 T0 trophy adjudicator qwen -    -
+3955 T1 trophy dev qwen -    -
+3956 T2 trophy adjudicator qwen -    -
+3964 T2score.cov task evaluator qwen formula score RA_eval anchor_form,binary_archive,pred_form -
+3972 T2score.rtn task evaluator qwen - score RA_eval binary_archive -
+3980 T3 trophy adjudicator qwen -    -
+3988 T4 trophy adjudicator qwen -   awarded_qwen -
+3996 T5a trophy adjudicator lfm2 -   awarded_lfm2 -
+4004 T5b trophy adjudicator lfm3 -   awarded_lfm3 -
+4012 T6 trophy adjudicator qwen -    -
+4020 T6-LFM2 trophy adjudicator lfm2 -    -
+4028 T6-LFM3 trophy adjudicator lfm3 -    -
+4036 T6_CMP task evaluator qwen - score RA_eval comparator_score -
+4044 T6_CMP.lfm2 task evaluator lfm2 - score_lfm2 RA_eval comparator_score -
+4052 T6_CMP.lfm3 task evaluator lfm3 - score_lfm3 RA_eval comparator_score -
+4060 T6_REG task dev - -    -
+4061 T7a.T4 trophy adjudicator qwen -    -
+4069 T7a.T5a trophy adjudicator lfm2 -    -
+4077 T7a.T5b trophy adjudicator lfm3 -    -
+4085 T7a.T8 trophy adjudicator qwen -    -
+4093 T7b.T4 trophy adjudicator qwen -    -
+4101 T7b.T5a trophy adjudicator lfm2 -    -
+4109 T7b.T5b trophy adjudicator lfm3 -    -
+4117 T7b.T8 trophy adjudicator qwen -    -
+4125 T8 trophy adjudicator qwen -   awarded_qwen -
+4133 VALID_WIRING predicate dev qwen -    -
+4141 V_READY task dev qwen -    -
+4149 X2_FILE input dev qwen -    -
+4157 X2_FILE.lfm2 input dev lfm2 -    -
+4165 X2_FILE.lfm3 input dev lfm3 -    -
+4173 X4_READY predicate dev qwen -    -
+4181 X5 input evaluator qwen -    -
+4189 X5.lfm2 input evaluator lfm2 -    -
+4197 X5.lfm3 input evaluator lfm3 -    -
+4205 X5.rel input evaluator qwen -    -

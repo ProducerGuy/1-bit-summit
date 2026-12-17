@@ -127,7 +127,7 @@ After an outside diagnostic of rounding at 8 to 2 bits (`research/batch-5-prism-
 
 ## 5. Acceptance of the script
 
-- The 1-bit model as loaded here against the runtime PrismML ships for it, on 2,000 next-token positions of the general text: the same top token at 99% of positions or more. Below that, what is loaded is not the released model and the run stops.
+- The 1-bit model as loaded here against the runtime PrismML ships for it, on 2,000 next-token positions of the general text: the same top token at 99% of positions or more. Below that gate the registered runtime-parity check fails and the probe stops pending diagnosis; compare raw artifact bytes, exact runtime revision, data type and kernel policy, and matched token inputs. A different artifact is never inferred from numerical disagreement alone.
 - The teacher against itself: cosine 1 at every block; exchange of states reproduces the teacher's own answers exactly at every b.
 - The lens reading after the last block equals each model's actual choice on every item.
 - Sanity band, not a gate: an independent harness scored the two models at 55.5 and 41.7 on MMLU. Accuracies here more than 8 points from those are explained in the report before any reading is made.
@@ -150,8 +150,8 @@ Fixed before the run. Every fixed probe is reported on the intention-to-measure 
 | A three-number letter bias returns a quarter or more of teacher-only items with a net gain | A moved decision in its narrowest form, in this encoding. Prioritizes scale training of the tied matrix's output role |
 | The letters together receive under half the probability on a tenth or more of presentations for the 1-bit model and not for the teacher | Low probability mass on the letters in this encoding; it does not show that free generation fails to answer. Format failure is a hypothesis, tested against free-generation and parser records |
 | Mean cosine of 0.8 or more in at least three quarters of the blocks, on every kind of text | Compatible with aggregate activation agreement on the measured contexts, not with equality of the subspace or causality of a swap. The coordinate validity at the exact swap hook, stratified tail disagreement and a held-out causal swap control are tested. Hidden-state matching is a candidate arm, not shown compatible by mean cosine alone |
-| Mean cosine under 0.5 in most blocks | The layers do not line up. Hidden-state matching stays at lower priority |
-| Cosine holding on general text and falling on mathematics or code | The parting is specific to those abilities, and the depth where it starts is where their repair is aimed |
+| Mean cosine under 0.5 in most blocks | Low aggregate agreement on the measured panel; exact-hook and stratified coordinate compatibility are tested before hidden-state matching is used. The matching arm remains eligible |
+| Cosine holding on general text and falling on mathematics or code | Observed domain-conditioned activation disagreement. Matched length, tokenization and prefix strata are compared, then the proposed depth is tested by a held-out controlled intervention. This prioritizes a diagnosis, not an established localization |
 | More than 0.5% of choices change between widths, or an output score above 1,000 in size | The scoring backend's arithmetic and numerical stability are frozen and verified before the file's quality is recorded. The matched output-role training control (I12) is prioritized; an inference change is not a strict conversion result, and no setting is promoted from this observation alone |
 | The 1-bit model's openings differ from the parent's on most prompts, as the ternary model's do | A descriptive difference; it does not identify the training targets. A next-token term on response text becomes an arm of M3 |
 | The 1-bit model keeps the parent's openings | A descriptive match at the start of an answer. The next-token arm loses priority |

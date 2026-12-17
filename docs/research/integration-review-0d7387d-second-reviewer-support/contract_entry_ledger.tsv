@@ -1,0 +1,711 @@
+table	line	key	entry	graph_dependencies
+NODES	792	A1.1	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwdFix"],"out":["effective_parent"],"ra":["RA_ref"],"role":"dev"}	B1:pass;B3.parity:pass;D8:cond;FIXTURE:pass;RA_ref:pass;PLAN_CLOSED:pass
+NODES	800	A1.2build	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	PLAN_CLOSED:pass
+NODES	808	A1.2c	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwdFix"],"out":[],"ra":["RA_ref"],"role":"dev"}	A1.2layout:pass;RTN:pass;FIXTURE:pass;RA_ref:pass;PLAN_CLOSED:pass
+NODES	816	A1.2import.boole	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":["released_binary"],"ra":[],"role":"dev"}	A1.2build:pass;PLAN_CLOSED:pass
+NODES	824	A1.2import.prism	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":["legal_fixed_file","released_binary"],"ra":[],"role":"dev"}	A1.2build:pass;PLAN_CLOSED:pass
+NODES	832	A1.2import.tern	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":["ternary_diagnostic"],"ra":[],"role":"dev"}	A1.2build:pass;PLAN_CLOSED:pass
+NODES	840	A1.2layout	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.2build:pass;B1:pass;PLAN_CLOSED:pass
+NODES	848	A1.3build	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D4:pass;PLAN_CLOSED:pass
+NODES	856	A1.3parent	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":["parent_archive"],"ra":["RA_eval"],"role":"evaluator"}	F0:pass;EVALUATOR:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	864	A1.3rel.boole	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":["comparator_score","released_archive"],"ra":["RA_eval"],"role":"evaluator"}	F0rel.boole:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	872	A1.3rel.prism	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["score"],"out":["anchor_rec_prism","comparator_score","pred_rec_prism","released_archive"],"ra":["RA_eval"],"role":"evaluator"}	F0rel.prism:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	880	A1.3tern	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":[],"ra":["RA_eval"],"role":"evaluator"}	A1.2import.tern:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	888	A1.4	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","kl","pilotV","readD","teacherQ"],"out":[],"ra":["RA_pilot"],"role":"dev"}	F1p:pass;A1.1:pass;B3:pass;ADMIT_VPILOT:pass;A1.4write:pass;PILOT_PAIR:pass;ADMIT_D:pass;RA_pilot:pass;PLAN_CLOSED:pass
+NODES	896	A1.4draw	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.4:pass;PLAN_CLOSED:pass
+NODES	904	A1.4write	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	PLAN_CLOSED:pass
+NODES	912	A1.5	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["readT","teacherQ","train"],"out":[],"ra":["RA_pilot"],"role":"dev"}	ADMIT_TGEN:pass;A1.1:pass;F1p:pass;RA_pilot:pass;PLAN_CLOSED:pass
+NODES	920	A1.5desc	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["embed"],"out":["target_admission"],"ra":["RA_data"],"role":"steward_priv"}	A1.5gen:done;EXCLUSION_LOCK:pass;STEWARD_READY:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	928	A1.5gen	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["gen","teacherQ"],"out":["generated_batch"],"ra":["RA_data"],"role":"dev"}	A1.1:pass;F1p:pass;ADMIT_PROMPTS:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	936	A1.7	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["readT","teacherQ","train"],"out":[],"ra":["RA_pilot"],"role":"dev"}	F1p:pass;A1.1:pass;ADMIT_TGEN:pass;RA_pilot:pass;PLAN_CLOSED:pass
+NODES	944	A2.1	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A2.1cfg.prism:pass;PLAN_CLOSED:pass
+NODES	945	A2.1cfg.boole	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B1:pass;A1.2import.boole:pass;PLAN_CLOSED:pass
+NODES	953	A2.1cfg.prism	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B1:pass;A1.2import.prism:pass;PLAN_CLOSED:pass
+NODES	961	A2.2	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.2build:pass;B1:pass;PLAN_CLOSED:pass
+NODES	962	A2.3	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","kl","readD","teacherQ"],"out":[],"ra":["RA_diag"],"role":"dev"}	A2.3pre:pass;B3:pass;ADMIT_D:pass;RA_diag:pass;PLAN_CLOSED:pass
+NODES	970	A2.3.boole	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","kl","readD","teacherQ"],"out":[],"ra":["RA_diag"],"role":"dev"}	A2.3pre.boole:pass;B3:pass;ADMIT_D:pass;RA_diag:pass;PLAN_CLOSED:pass
+NODES	978	A2.3pre	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwdFix","teacherQ"],"out":[],"ra":["RA_ref"],"role":"dev"}	A2.1cfg.prism:pass;A1.1:pass;FIXTURE:pass;RA_ref:pass;PLAN_CLOSED:pass
+NODES	986	A2.3pre.boole	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwdFix","teacherQ"],"out":[],"ra":["RA_ref"],"role":"dev"}	A2.1cfg.boole:pass;A1.1:pass;FIXTURE:pass;RA_ref:pass;PLAN_CLOSED:pass
+NODES	994	A2.4	{"fam":"qwen","floor":null,"kind":"task","lin":"boole","ops":["fwd","pack","pilotV","teacherQ"],"out":["strict_file"],"ra":["RA_diag"],"role":"dev"}	A1.1:pass;A2.1cfg.boole:pass;F1p:pass;A1.4:pass;ADMIT_VPILOT:pass;RA_diag:pass;PLAN_CLOSED:pass
+NODES	1002	A2.4adm	{"fam":"qwen","floor":null,"kind":"predicate","lin":"boole","ops":[],"out":[],"ra":[],"role":"dev"}	A2.4:done
+NODES	1010	A2.4core	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A2.1:pass;A2.4fp.boole:pass
+NODES	1018	A2.4fp.boole	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A2.1cfg.boole:pass;B1:pass;PLAN_CLOSED:pass
+NODES	1026	A2.4fp.opt	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B1:pass;PLAN_CLOSED:pass
+NODES	1034	A2.4swap	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["fwd","interv","readD","teacherQ"],"out":[],"ra":["RA_diag"],"role":"dev"}	A1.1:pass;A2.1cfg.prism:pass;B3:pass;ADMIT_D:pass;RA_diag:pass;PLAN_CLOSED:pass
+NODES	1042	A3.1	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["pack","readT","teacherQ","train"],"out":["rec_cand_prism","stage1_prism","strict_file"],"ra":["RA_recovery"],"role":"dev"}	L_rec:pass;A2.1cfg.prism:pass;ADMIT_TGEN:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1050	A3.2	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["pack","readT","teacherQ","train"],"out":["rec_cand_prism","stage2_prism","strict_file"],"ra":["RA_recovery"],"role":"dev"}	REC_CKPT1.prism:pass;L_rec:pass;ADMIT_TGEN:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1058	A3.3desc.early	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["embed"],"out":["onpolicy_admission_early"],"ra":["RA_data"],"role":"steward_priv"}	A3.3gen.early:done;EXCLUSION_LOCK:pass;STEWARD_READY:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	1066	A3.3desc.late	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["embed"],"out":["onpolicy_admission_late"],"ra":["RA_data"],"role":"steward_priv"}	A3.3gen.late:done;EXCLUSION_LOCK:pass;STEWARD_READY:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	1074	A3.3early	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["pack","readT","teacherQ","train"],"out":["rec_cand_prism","strict_file"],"ra":["RA_recovery"],"role":"dev"}	L_rec:pass;A2.1cfg.prism:pass;ONPOL.early:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1082	A3.3gen.early	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["gen","teacherQ"],"out":["onpolicy_batch"],"ra":["RA_recovery"],"role":"dev"}	L_rec:pass;A2.1cfg.prism:pass;ADMIT_PROMPTS:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1090	A3.3gen.late	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["gen","teacherQ"],"out":["onpolicy_batch"],"ra":["RA_recovery"],"role":"dev"}	REC_CKPT2.prism:pass;L_rec:pass;ADMIT_PROMPTS:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1098	A3.3late	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["pack","readT","teacherQ","train"],"out":["rec_cand_prism","strict_file"],"ra":["RA_recovery"],"role":"dev"}	REC_CKPT2.prism:pass;L_rec:pass;ONPOL.late:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1106	A3.4	{"fam":"qwen","floor":null,"kind":"task","lin":"boole","ops":["pack","readT","teacherQ","train"],"out":["rec_cand_boole","stage1_boole","strict_file"],"ra":["RA_recovery"],"role":"dev"}	A2.4adm:pass;L_rec:pass;ADMIT_TGEN:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1114	A3.4b	{"fam":"qwen","floor":null,"kind":"task","lin":"boole","ops":["pack","readT","teacherQ","train"],"out":["rec_cand_boole","strict_file"],"ra":["RA_recovery"],"role":"dev"}	REC_CKPT1.boole:pass;A2.4adm:pass;L_rec:pass;ADMIT_TGEN:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1122	A3.anchor.boole	{"fam":"qwen","floor":null,"kind":"task","lin":"boole","ops":["score"],"out":["anchor_rec_boole","binary_archive","pred_rec_boole"],"ra":["RA_eval"],"role":"evaluator"}	A2.4adm:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1130	A3.ckptsel.boole	{"fam":"qwen","floor":null,"kind":"task","lin":"boole","ops":["fwd","kl","selV","teacherQ"],"out":["ckpt1_boole"],"ra":["RA_recovery"],"role":"dev"}	STAGE1.boole:pass;F1s:pass;V_READY:pass;B3:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1138	A3.ckptsel.prism	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["fwd","kl","selV","teacherQ"],"out":["ckpt1_prism"],"ra":["RA_recovery"],"role":"dev"}	STAGE1.prism:pass;F1s:pass;V_READY:pass;B3:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1146	A3.ckptsel.prism2	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["fwd","kl","selV","teacherQ"],"out":["ckpt2_prism"],"ra":["RA_recovery"],"role":"dev"}	STAGE2.prism:pass;F1s:pass;V_READY:pass;B3:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1154	A3.confirm.boole	{"fam":"qwen","floor":null,"kind":"task","lin":"boole","ops":["pack","readT","teacherQ","trainF"],"out":["claim_candidate_qwen","strict_file"],"ra":["RA_recovery"],"role":"dev"}	REC_SEL.boole:pass;L_rec:pass;ADMIT_TGEN:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1162	A3.confirm.prism	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["pack","readT","teacherQ","trainF"],"out":["claim_candidate_qwen","strict_file"],"ra":["RA_recovery"],"role":"dev"}	REC_SEL.prism:pass;L_rec:pass;ADMIT_TGEN:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1170	A3.score.boole	{"fam":"qwen","floor":null,"kind":"task","lin":"boole","ops":["score"],"out":["binary_archive","pred_rec_boole"],"ra":["RA_eval"],"role":"evaluator"}	A3.confirm.boole:pass;D6:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1178	A3.score.prism	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["score"],"out":["binary_archive","pred_rec_prism"],"ra":["RA_eval"],"role":"evaluator"}	A3.confirm.prism:pass;D6:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1186	A3.sel.boole	{"fam":"qwen","floor":null,"kind":"task","lin":"boole","ops":["fwd","kl","selV","teacherQ"],"out":["rec_selection_boole"],"ra":["RA_recovery"],"role":"dev"}	REC_CAND.boole:pass;F1s:pass;V_READY:pass;B3:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1194	A3.sel.prism	{"fam":"qwen","floor":null,"kind":"task","lin":"prism","ops":["fwd","kl","selV","teacherQ"],"out":["rec_selection_prism"],"ra":["RA_recovery"],"role":"dev"}	REC_CAND.prism:pass;F1s:pass;V_READY:pass;B3:pass;RA_recovery:pass;PLAN_CLOSED:pass
+NODES	1202	A4.1Lf	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","kl","pilotV","readD","teacherQ"],"out":[],"ra":["RA_diag"],"role":"dev"}	A4.1cov:pass;A1.4:pass;ADMIT_D:pass;ADMIT_VPILOT:pass;RA_diag:pass;PLAN_CLOSED:pass
+NODES	1210	A4.1Lr	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","train"],"out":["strict_file"],"ra":["RA_race"],"role":"dev"}	A4.1Lf:done;A4.4pilot:pass;ADMIT_TGEN:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1218	A4.1cov	{"fam":"qwen","floor":null,"kind":"task","lin":"formula","ops":["calT","fwd","pack","teacherQ"],"out":["legal_fixed_file","start_candidate","strict_file"],"ra":["RA_diag"],"role":"dev"}	F0:pass;A1.2layout:pass;B3:pass;CALIB_T:pass;RA_diag:pass;PLAN_CLOSED:pass
+NODES	1226	A4.2	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["calT","fwd","pack","teacherQ"],"out":["start_candidate","strict_file"],"ra":["RA_race"],"role":"dev"}	A4.1cov:pass;A4.3:done;CALIB_T:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1234	A4.3	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":["trainP"],"out":[],"ra":["RA_pilot"],"role":"dev"}	F1p:pass;A1.2build:pass;PROXY_ADMIT:pass;RA_pilot:pass;PLAN_CLOSED:pass
+NODES	1242	A4.4	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","kl","selV","teacherQ"],"out":["recipe_selection"],"ra":["RA_race"],"role":"dev"}	RACE_COMPLETE:pass;ARM_CKPT:pass;F1s:pass;V_READY:pass;B3:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1250	A4.4arm0	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","train"],"out":["arm_checkpoint","strict_file"],"ra":["RA_race"],"role":"dev"}	START_CAND:pass;A4.4pilot:pass;A1.5:pass;RACE_DESIGN:pass;ADMIT_TGEN:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1258	A4.4armN	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","train"],"out":["arm_checkpoint","strict_file"],"ra":["RA_race"],"role":"dev"}	STAGE_CERT:pass;A4.4pilot:pass;A1.5:pass;ADMIT_TGEN:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1266	A4.4armRaw	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readTraw","train"],"out":["arm_checkpoint","strict_file"],"ra":["RA_race"],"role":"dev"}	START_CAND:pass;A4.4pilot:pass;RACE_DESIGN:pass;ADMIT_TRAW:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1274	A4.4audit	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["auditV","fwd","teacherQ"],"out":[],"ra":["RA_race"],"role":"reserve_audit"}	A4.4:pass;RESERVE_AUDITOR_READY:pass;V_READY:pass;F1s:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1282	A4.4cut	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","kl","selV","teacherQ"],"out":["stage_cert"],"ra":["RA_race"],"role":"dev"}	ARM_CKPT:pass;F1s:pass;V_READY:pass;B3:pass;RACE_DESIGN:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1290	A4.4pilot	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","train"],"out":["strict_file"],"ra":["RA_race"],"role":"dev"}	A4.4spec:pass;A1.5:pass;ADMIT_TGEN:pass;A1.2layout:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1298	A4.4spec	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A4.3:done;A1.7:pass;PLAN_CLOSED:pass
+NODES	1306	A4.5score	{"fam":"qwen","floor":null,"kind":"task","lin":"formula","ops":["score"],"out":["binary_archive","pred_form"],"ra":["RA_eval"],"role":"evaluator"}	A4.5train:pass;D6:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1314	A4.5train	{"fam":"qwen","floor":null,"kind":"task","lin":"formula","ops":["pack","readT","teacherQ","trainF"],"out":["claim_candidate_qwen","strict_file"],"ra":["RA_race"],"role":"dev"}	RECIPE_SEL:pass;A1.5:pass;ADMIT_TGEN:pass;D6:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1322	A4.6	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","train"],"out":["guided_candidate","strict_file"],"ra":["RA_race"],"role":"dev"}	X4_READY:pass;START_SEL:pass;A1.5:pass;A4.4pilot:pass;ADMIT_TGEN:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1330	A4.6einit	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","train"],"out":["guided_candidate","strict_file"],"ra":["RA_race"],"role":"dev"}	X4_READY:pass;A1.5:pass;A4.4pilot:pass;ADMIT_TGEN:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1338	A4.6sel	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","kl","selV","teacherQ"],"out":["recipe_selection"],"ra":["RA_race"],"role":"dev"}	GUIDED_CAND:pass;F1s:pass;V_READY:pass;B3:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1346	A4.7	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","train"],"out":["strict_file"],"ra":["RA_race"],"role":"dev"}	RECEIPT.a45:receipt;A1.5:pass;ADMIT_TGEN:pass;A1.2layout:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1354	A4.7sel	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","kl","selVfresh","teacherQ"],"out":["recipe_selection"],"ra":["RA_race"],"role":"dev"}	A4.7:done;F1s.v2:pass;A4.7vdraw:pass;B3:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1362	A4.7vdraw	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.4:pass;ADMIT_VFINAL:pass;PLAN_CLOSED:pass
+NODES	1370	A4.startgen	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["calT","fwd","pack","teacherQ"],"out":["start_candidate","strict_file"],"ra":["RA_race"],"role":"dev"}	F0:pass;A1.2layout:pass;B3:pass;CALIB_T:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1378	A4.startsel	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","kl","selV","teacherQ"],"out":["start_selection"],"ra":["RA_race"],"role":"dev"}	START_CAND:pass;F1s:pass;V_READY:pass;B3:pass;RA_race:pass;PLAN_CLOSED:pass
+NODES	1386	A5.check350	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["fwdFix","trainE"],"out":[],"ra":["RA_transfer"],"role":"dev"}	F2:pass;ADMIT_ENG:pass;A1.2build:pass;FIXTURE:pass;RA_transfer:pass;PLAN_CLOSED:pass
+NODES	1394	A5.lfm2.conv	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["pack","readT_lfm2","teacher_lfm2","trainF"],"out":["claim_candidate_lfm2","strict_file_lfm2"],"ra":["RA_transfer"],"role":"dev"}	F2:pass;A5.check350:pass;ADMIT_TGEN.lfm2:pass;F1p:pass;RA_transfer:pass;PLAN_CLOSED:pass
+NODES	1402	A5.lfm2.desc	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["embed"],"out":["target_admission_lfm2"],"ra":["RA_data"],"role":"steward_priv"}	A5.lfm2.gen:done;EXCLUSION_LOCK:pass;STEWARD_READY:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	1410	A5.lfm2.floor	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["calT_lfm2","fwd","pack","teacher_lfm2"],"out":["strict_file_lfm2"],"ra":["RA_transfer"],"role":"dev"}	F2:pass;A5.lfm2.pin:pass;CALIB_T.lfm2:pass;A1.2build:pass;RA_transfer:pass;PLAN_CLOSED:pass
+NODES	1418	A5.lfm2.floorscore	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["score_lfm2"],"out":["binary_archive_lfm2"],"ra":["RA_eval"],"role":"evaluator"}	A5.lfm2.floor:pass;FAM_INTEGRITY.lfm2:pass;FAM_LOCK.lfm2:pass;EVALUATOR:pass;RECEIPT.lfm2:receipt;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1426	A5.lfm2.gen	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["gen_lfm2","teacher_lfm2"],"out":["generated_batch"],"ra":["RA_data"],"role":"dev"}	F2:pass;ADMIT_PROMPTS.lfm2:pass;A5.lfm2.pin:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	1434	A5.lfm2.parent	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["scoreParent_lfm2"],"out":[],"ra":["RA_eval"],"role":"evaluator"}	F2:pass;FAM_LOCK.lfm2:pass;EVALUATOR:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1442	A5.lfm2.pin	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["fwdFix"],"out":["effective_parent"],"ra":["RA_ref"],"role":"dev"}	FIXTURE:pass;RA_ref:pass;PLAN_CLOSED:pass
+NODES	1450	A5.lfm2.score	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["score_lfm2"],"out":["binary_archive_lfm2"],"ra":["RA_eval"],"role":"evaluator"}	A5.lfm2.conv:pass;FAM_INTEGRITY.lfm2:pass;FAM_LOCK.lfm2:pass;EVALUATOR:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1458	A5.lfm3.conv	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["pack","readT_lfm3","teacher_lfm3","trainF"],"out":["claim_candidate_lfm3","strict_file_lfm3"],"ra":["RA_transfer"],"role":"dev"}	F2:pass;A5.check350:pass;ADMIT_TGEN.lfm3:pass;F1p:pass;RA_transfer:pass;PLAN_CLOSED:pass
+NODES	1466	A5.lfm3.desc	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["embed"],"out":["target_admission_lfm3"],"ra":["RA_data"],"role":"steward_priv"}	A5.lfm3.gen:done;EXCLUSION_LOCK:pass;STEWARD_READY:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	1474	A5.lfm3.floor	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["calT_lfm3","fwd","pack","teacher_lfm3"],"out":["strict_file_lfm3"],"ra":["RA_transfer"],"role":"dev"}	F2:pass;A5.lfm3.pin:pass;CALIB_T.lfm3:pass;A1.2build:pass;RA_transfer:pass;PLAN_CLOSED:pass
+NODES	1482	A5.lfm3.floorscore	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["score_lfm3"],"out":["binary_archive_lfm3"],"ra":["RA_eval"],"role":"evaluator"}	A5.lfm3.floor:pass;FAM_INTEGRITY.lfm3:pass;FAM_LOCK.lfm3:pass;EVALUATOR:pass;RECEIPT.lfm3:receipt;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1490	A5.lfm3.gen	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["gen_lfm3","teacher_lfm3"],"out":["generated_batch"],"ra":["RA_data"],"role":"dev"}	F2:pass;ADMIT_PROMPTS.lfm3:pass;A5.lfm3.pin:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	1498	A5.lfm3.parent	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["scoreParent_lfm3"],"out":[],"ra":["RA_eval"],"role":"evaluator"}	F2:pass;FAM_LOCK.lfm3:pass;EVALUATOR:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1506	A5.lfm3.pin	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["fwdFix"],"out":["effective_parent"],"ra":["RA_ref"],"role":"dev"}	FIXTURE:pass;RA_ref:pass;PLAN_CLOSED:pass
+NODES	1514	A5.lfm3.score	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["score_lfm3"],"out":["binary_archive_lfm3"],"ra":["RA_eval"],"role":"evaluator"}	A5.lfm3.conv:pass;FAM_INTEGRITY.lfm3:pass;FAM_LOCK.lfm3:pass;EVALUATOR:pass;RECEIPT.lfm2:receipt;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1522	A6.fresh.T4	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","trainF"],"out":["strict_file"],"ra":["RA_repl"],"role":"dev"}	REPL_TARGET.T4:pass;D7:pass;F1p:pass;ADMIT_TGEN:pass;A1.1:pass;A1.2build:pass;RA_repl:pass;PLAN_CLOSED:pass
+NODES	1530	A6.fresh.T5a	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["pack","readT_lfm2","teacher_lfm2","trainF"],"out":["strict_file_lfm2"],"ra":["RA_repl"],"role":"dev"}	REPL_TARGET.T5a:pass;D7:pass;F1p:pass;ADMIT_TGEN.lfm2:pass;A5.lfm2.pin:pass;A1.2build:pass;RA_repl:pass;PLAN_CLOSED:pass
+NODES	1538	A6.fresh.T5b	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["pack","readT_lfm3","teacher_lfm3","trainF"],"out":["strict_file_lfm3"],"ra":["RA_repl"],"role":"dev"}	REPL_TARGET.T5b:pass;D7:pass;F1p:pass;ADMIT_TGEN.lfm3:pass;A5.lfm3.pin:pass;A1.2build:pass;RA_repl:pass;PLAN_CLOSED:pass
+NODES	1546	A6.fresh.T8	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","trainF"],"out":["strict_file"],"ra":["RA_repl"],"role":"dev"}	REPL_TARGET.T8:pass;D7:pass;F1p:pass;ADMIT_TGEN:pass;A1.1:pass;A1.2build:pass;RA_repl:pass;PLAN_CLOSED:pass
+NODES	1554	A6.freshscore.T4	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":["binary_archive"],"ra":["RA_eval"],"role":"evaluator"}	A6.fresh.T4:pass;EVALUATOR:pass;RULER_INTEGRITY_CORE:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1562	A6.freshscore.T5a	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["score_lfm2"],"out":["binary_archive_lfm2"],"ra":["RA_eval"],"role":"evaluator"}	A6.fresh.T5a:pass;EVALUATOR:pass;FAM_INTEGRITY.lfm2:pass;FAM_LOCK.lfm2:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1570	A6.freshscore.T5b	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["score_lfm3"],"out":["binary_archive_lfm3"],"ra":["RA_eval"],"role":"evaluator"}	A6.fresh.T5b:pass;EVALUATOR:pass;FAM_INTEGRITY.lfm3:pass;FAM_LOCK.lfm3:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1578	A6.freshscore.T8	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":["binary_archive"],"ra":["RA_eval"],"role":"evaluator"}	A6.fresh.T8:pass;EVALUATOR:pass;RULER_INTEGRITY_CORE:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1586	A6.replay.T4	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","trainF"],"out":["strict_file"],"ra":["RA_repl"],"role":"dev"}	REPL_TARGET.T4:pass;D7:pass;F1p:pass;ADMIT_TGEN:pass;A1.1:pass;A1.2build:pass;RA_repl:pass;PLAN_CLOSED:pass
+NODES	1594	A6.replay.T5a	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["pack","readT_lfm2","teacher_lfm2","trainF"],"out":["strict_file_lfm2"],"ra":["RA_repl"],"role":"dev"}	REPL_TARGET.T5a:pass;D7:pass;F1p:pass;ADMIT_TGEN.lfm2:pass;A5.lfm2.pin:pass;A1.2build:pass;RA_repl:pass;PLAN_CLOSED:pass
+NODES	1602	A6.replay.T5b	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["pack","readT_lfm3","teacher_lfm3","trainF"],"out":["strict_file_lfm3"],"ra":["RA_repl"],"role":"dev"}	REPL_TARGET.T5b:pass;D7:pass;F1p:pass;ADMIT_TGEN.lfm3:pass;A5.lfm3.pin:pass;A1.2build:pass;RA_repl:pass;PLAN_CLOSED:pass
+NODES	1610	A6.replay.T8	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack","readT","teacherQ","trainF"],"out":["strict_file"],"ra":["RA_repl"],"role":"dev"}	REPL_TARGET.T8:pass;D7:pass;F1p:pass;ADMIT_TGEN:pass;A1.1:pass;A1.2build:pass;RA_repl:pass;PLAN_CLOSED:pass
+NODES	1618	A6.replayscore.T4	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":["binary_archive"],"ra":["RA_eval"],"role":"evaluator"}	A6.replay.T4:pass;EVALUATOR:pass;RULER_INTEGRITY_CORE:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1626	A6.replayscore.T5a	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["score_lfm2"],"out":["binary_archive_lfm2"],"ra":["RA_eval"],"role":"evaluator"}	A6.replay.T5a:pass;EVALUATOR:pass;FAM_INTEGRITY.lfm2:pass;FAM_LOCK.lfm2:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1634	A6.replayscore.T5b	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["score_lfm3"],"out":["binary_archive_lfm3"],"ra":["RA_eval"],"role":"evaluator"}	A6.replay.T5b:pass;EVALUATOR:pass;FAM_INTEGRITY.lfm3:pass;FAM_LOCK.lfm3:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1642	A6.replayscore.T8	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":["binary_archive"],"ra":["RA_eval"],"role":"evaluator"}	A6.replay.T8:pass;EVALUATOR:pass;RULER_INTEGRITY_CORE:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1650	ADMIT_D	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1658	ADMIT_D.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1666	ADMIT_D.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1674	ADMIT_ENG	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1682	ADMIT_PROMPTS	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1690	ADMIT_PROMPTS.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1698	ADMIT_PROMPTS.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1706	ADMIT_TGEN	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1714	ADMIT_TGEN.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1722	ADMIT_TGEN.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1730	ADMIT_TRAW	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1738	ADMIT_VFINAL	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass;A1.4draw:pass
+NODES	1746	ADMIT_VPILOT	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	1754	ANCHOR_F	{"fam":"qwen","floor":null,"kind":"input","lin":"formula","ops":[],"out":[],"ra":[],"role":"evaluator"}	D15:pass
+NODES	1762	ANCHOR_R.boole	{"fam":"qwen","floor":null,"kind":"input","lin":"boole","ops":[],"out":[],"ra":[],"role":"evaluator"}	D15:pass
+NODES	1770	ANCHOR_R.prism	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"evaluator"}	D15:pass
+NODES	1778	ARM_CKPT	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A4.4pilot:pass
+NODES	1786	ATLAS	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":["parent_atlas_qwen"],"ra":[],"role":"dev"}	B8.role:pass;B5native:pass
+NODES	1794	AUDITOR_READY	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D13:pass;PLAN_CLOSED:pass
+NODES	1802	AUDITSCORE.lfm2	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["score_lfm2"],"out":["binary_archive_lfm2"],"ra":["RA_eval"],"role":"evaluator"}	X2_FILE.lfm2:pass;AUDIT_ONLY_AUTH:pass;EVALUATOR:pass;FAM_INTEGRITY.lfm2:pass;FAM_LOCK.lfm2:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1810	AUDITSCORE.lfm3	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["score_lfm3"],"out":["binary_archive_lfm3"],"ra":["RA_eval"],"role":"evaluator"}	X2_FILE.lfm3:pass;AUDIT_ONLY_AUTH:pass;EVALUATOR:pass;FAM_INTEGRITY.lfm3:pass;FAM_LOCK.lfm3:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1818	AUDITSCORE.qwen	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":["binary_archive"],"ra":["RA_eval"],"role":"evaluator"}	X2_FILE:pass;AUDIT_ONLY_AUTH:pass;EVALUATOR:pass;RULER_INTEGRITY_CORE:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1826	AUDIT_AUTH	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	1834	AUDIT_AUTH_LFM	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	1842	AUDIT_ONLY_AUTH	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	1850	B1	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":["byte_inventory"],"ra":[],"role":"dev"}	PLAN_CLOSED:pass
+NODES	1858	B10model.lfm2	{"fam":"lfm2","floor":"CHILD.lfm2.struct","kind":"task","lin":null,"ops":["audit_lfm2","fwd","interv"],"out":[],"ra":["RA_map"],"role":"auditor"}	X5.lfm2:pass;PARENT_ATLAS.lfm2:pass;PARENT_PATHS.lfm2:pass;CHILD.lfm2.role:pass;CHILD.lfm2.locks:pass;AUDIT_AUTH_LFM:pass;AUDITOR_READY:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1866	B10model.lfm3	{"fam":"lfm3","floor":"CHILD.lfm3.struct","kind":"task","lin":null,"ops":["audit_lfm3","fwd","interv"],"out":[],"ra":["RA_map"],"role":"auditor"}	X5.lfm3:pass;PARENT_ATLAS.lfm3:pass;PARENT_PATHS.lfm3:pass;CHILD.lfm3.role:pass;CHILD.lfm3.locks:pass;AUDIT_AUTH_LFM:pass;AUDITOR_READY:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1874	B10model.qwen	{"fam":"qwen","floor":"CHILD.qwen.struct","kind":"task","lin":null,"ops":["auditQ","fwd","interv"],"out":[],"ra":["RA_map"],"role":"auditor"}	X5:pass;PARENT_ATLAS:pass;PARENT_PATHS:pass;CHILD.qwen.role:pass;CHILD.qwen.locks:pass;AUDIT_AUTH:pass;AUDITOR_READY:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1882	B10model.rel	{"fam":"qwen","floor":"CHILD.rel.struct","kind":"task","lin":null,"ops":["auditQ","fwd","interv"],"out":[],"ra":["RA_map"],"role":"auditor"}	X5.rel:pass;PARENT_ATLAS:pass;PARENT_PATHS:pass;CHILD.rel.role:pass;CHILD.rel.locks:pass;AUDIT_AUTH:pass;AUDITOR_READY:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1890	B10parent	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["auditQ","fwd","interv"],"out":["parent_item_paths_qwen"],"ra":["RA_map"],"role":"auditor"}	PARENT_ARCHIVE.qwen:pass;RULER_INTEGRITY_CORE:pass;B8.role:pass;D12_PATH:pass;AUDIT_AUTH:pass;AUDITOR_READY:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1898	B11.lfm2	{"fam":"lfm2","floor":"CHILD.lfm2.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","readD_lfm2"],"out":[],"ra":["RA_map"],"role":"fmap_lfm2"}	X2_FILE.lfm2:pass;PARENT_ATLAS.lfm2:pass;A1.2build:pass;ADMIT_D.lfm2:pass;CHILD.lfm2.struct:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1906	B11.lfm3	{"fam":"lfm3","floor":"CHILD.lfm3.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","readD_lfm3"],"out":[],"ra":["RA_map"],"role":"fmap_lfm3"}	X2_FILE.lfm3:pass;PARENT_ATLAS.lfm3:pass;A1.2build:pass;ADMIT_D.lfm3:pass;CHILD.lfm3.struct:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1914	B11.qwen	{"fam":"qwen","floor":"CHILD.qwen.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	X2_FILE:pass;PARENT_ATLAS:pass;A1.2build:pass;ADMIT_D:pass;CHILD.qwen.struct:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1922	B11.rel	{"fam":"qwen","floor":"CHILD.rel.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	RELEASED_FILE:pass;PARENT_ATLAS:pass;A1.2build:pass;ADMIT_D:pass;CHILD.rel.struct:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1930	B11.rel.boole	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["dict","fwd","interv","readD","teacherQ"],"out":[],"ra":["RA_map"],"role":"dev"}	ATLAS:pass;A2.1cfg.boole:pass;ADMIT_D:pass;B3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1938	B11.rel.prism	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["dict","fwd","interv","readD","teacherQ"],"out":[],"ra":["RA_map"],"role":"dev"}	ATLAS:pass;A2.1cfg.prism:pass;ADMIT_D:pass;B3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1946	B12	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	B8.role:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1954	B13.lfm2.allsites	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	B13.lfm2.sites:pass;SITES.lfm2:pass
+NODES	1962	B13.lfm2.atlas	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":["parent_atlas_lfm2"],"ra":[],"role":"fmap_lfm2"}	B13.lfm2.role:pass;B13.lfm2.struct:pass
+NODES	1970	B13.lfm2.disc	{"fam":"lfm2","floor":"B13.lfm2.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","labelModel","readD_lfm2"],"out":["role_hypothesis_lfm2"],"ra":["RA_map"],"role":"fmap_lfm2"}	B13.lfm2.struct:pass;LABEL_TOOL:pass;ADMIT_D.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1978	B13.lfm2.gen	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["audit_gen_lfm2"],"out":["parent_archive_lfm2"],"ra":["RA_eval"],"role":"evaluator"}	B13.lfm2.lock:pass;EVALUATOR:pass;AUDIT_AUTH_LFM:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	1986	B13.lfm2.joint	{"fam":"lfm2","floor":"B13.lfm2.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm2"],"out":[],"ra":["RA_map"],"role":"fmap_lfm2"}	B13.lfm2.allsites:pass;B13.lfm2.struct:pass;ADMIT_D.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	1994	B13.lfm2.lock	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	B13.lfm2.struct:pass;RULER_ITEMS.pub:pass;A1.3build:pass;D4:pass;PLAN_CLOSED:pass
+NODES	2002	B13.lfm2.pathlock	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	D12:pass;B13.lfm2.struct:pass;PLAN_CLOSED:pass
+NODES	2010	B13.lfm2.paths	{"fam":"lfm2","floor":"B13.lfm2.struct","kind":"task","lin":null,"ops":["audit_lfm2","fwd","interv"],"out":["parent_item_paths_lfm2"],"ra":["RA_map"],"role":"auditor"}	PARENT_ARCHIVE.lfm2:pass;B13.lfm2.pathlock:pass;B13.lfm2.role:pass;B13.lfm2.struct:pass;AUDIT_AUTH_LFM:pass;AUDITOR_READY:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2018	B13.lfm2.role	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	ROLE_RESULT.lfm2:pass;B13.lfm2.rolelock:pass
+NODES	2026	B13.lfm2.rolelock	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	D12:pass;B13.lfm2.struct:pass;PLAN_CLOSED:pass
+NODES	2034	B13.lfm2.roleset	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	B13.lfm2.role:pass;SITES.lfm2:pass
+NODES	2042	B13.lfm2.roletest	{"fam":"lfm2","floor":"B13.lfm2.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm2"],"out":["role_result_lfm2"],"ra":["RA_map"],"role":"fmap_lfm2"}	ROLE_HYP.lfm2:pass;B13.lfm2.rolelock:pass;B13.lfm2.struct:pass;ADMIT_D.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2050	B13.lfm2.sitelock	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	D12:pass;B13.lfm2.struct:pass;PLAN_CLOSED:pass
+NODES	2058	B13.lfm2.sites	{"fam":"lfm2","floor":"B13.lfm2.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm2"],"out":[],"ra":["RA_map"],"role":"fmap_lfm2"}	B13.lfm2.roleset:pass;B13.lfm2.sitelock:pass;B13.lfm2.struct:pass;ADMIT_D.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2066	B13.lfm2.struct	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["fwd","readD_lfm2"],"out":[],"ra":["RA_map"],"role":"fmap_lfm2"}	B13freeze:pass;A5.lfm2.pin:pass;ADMIT_D.lfm2:pass;SITES.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2074	B13.lfm2.wiring	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	B13.lfm2.roleset:pass;B13.lfm2.struct:pass
+NODES	2082	B13.lfm3.allsites	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	B13.lfm3.sites:pass;SITES.lfm3:pass
+NODES	2090	B13.lfm3.atlas	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":["parent_atlas_lfm3"],"ra":[],"role":"fmap_lfm3"}	B13.lfm3.role:pass;B13.lfm3.struct:pass
+NODES	2098	B13.lfm3.disc	{"fam":"lfm3","floor":"B13.lfm3.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","labelModel","readD_lfm3"],"out":["role_hypothesis_lfm3"],"ra":["RA_map"],"role":"fmap_lfm3"}	B13.lfm3.struct:pass;LABEL_TOOL:pass;ADMIT_D.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2106	B13.lfm3.gen	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["audit_gen_lfm3"],"out":["parent_archive_lfm3"],"ra":["RA_eval"],"role":"evaluator"}	B13.lfm3.lock:pass;EVALUATOR:pass;AUDIT_AUTH_LFM:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	2114	B13.lfm3.joint	{"fam":"lfm3","floor":"B13.lfm3.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm3"],"out":[],"ra":["RA_map"],"role":"fmap_lfm3"}	B13.lfm3.allsites:pass;B13.lfm3.struct:pass;ADMIT_D.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2122	B13.lfm3.lock	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	B13.lfm3.struct:pass;RULER_ITEMS.pub:pass;A1.3build:pass;D4:pass;PLAN_CLOSED:pass
+NODES	2130	B13.lfm3.pathlock	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	D12:pass;B13.lfm3.struct:pass;PLAN_CLOSED:pass
+NODES	2138	B13.lfm3.paths	{"fam":"lfm3","floor":"B13.lfm3.struct","kind":"task","lin":null,"ops":["audit_lfm3","fwd","interv"],"out":["parent_item_paths_lfm3"],"ra":["RA_map"],"role":"auditor"}	PARENT_ARCHIVE.lfm3:pass;B13.lfm3.pathlock:pass;B13.lfm3.role:pass;B13.lfm3.struct:pass;AUDIT_AUTH_LFM:pass;AUDITOR_READY:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2146	B13.lfm3.role	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	ROLE_RESULT.lfm3:pass;B13.lfm3.rolelock:pass
+NODES	2154	B13.lfm3.rolelock	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	D12:pass;B13.lfm3.struct:pass;PLAN_CLOSED:pass
+NODES	2162	B13.lfm3.roleset	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	B13.lfm3.role:pass;SITES.lfm3:pass
+NODES	2170	B13.lfm3.roletest	{"fam":"lfm3","floor":"B13.lfm3.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm3"],"out":["role_result_lfm3"],"ra":["RA_map"],"role":"fmap_lfm3"}	ROLE_HYP.lfm3:pass;B13.lfm3.rolelock:pass;B13.lfm3.struct:pass;ADMIT_D.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2178	B13.lfm3.sitelock	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	D12:pass;B13.lfm3.struct:pass;PLAN_CLOSED:pass
+NODES	2186	B13.lfm3.sites	{"fam":"lfm3","floor":"B13.lfm3.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm3"],"out":[],"ra":["RA_map"],"role":"fmap_lfm3"}	B13.lfm3.roleset:pass;B13.lfm3.sitelock:pass;B13.lfm3.struct:pass;ADMIT_D.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2194	B13.lfm3.struct	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["fwd","readD_lfm3"],"out":[],"ra":["RA_map"],"role":"fmap_lfm3"}	B13freeze:pass;A5.lfm3.pin:pass;ADMIT_D.lfm3:pass;SITES.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2202	B13.lfm3.wiring	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	B13.lfm3.roleset:pass;B13.lfm3.struct:pass
+NODES	2210	B13freeze	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B3:pass;B5native:pass;B4p:done;PLAN_CLOSED:pass
+NODES	2218	B2	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B1:pass;ADMIT_D:pass;PLAN_CLOSED:pass
+NODES	2219	B2.screen	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":["embed"],"out":["d_admission_qwen"],"ra":["RA_data"],"role":"steward_priv"}	B1:pass;EXCLUSION_LOCK:pass;STEWARD_READY:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	2227	B3	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD","teacherQ"],"out":[],"ra":["RA_ref"],"role":"dev"}	B3.parity:pass;A1.1:pass;B2:pass;ADMIT_D:pass;RA_ref:pass;PLAN_CLOSED:pass
+NODES	2235	B3.parity	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwdFix"],"out":[],"ra":["RA_ref"],"role":"dev"}	B1:pass;FIXTURE:pass;RA_ref:pass;PLAN_CLOSED:pass
+NODES	2243	B4.basis	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["dict","fwd","readD"],"out":["basis"],"ra":["RA_map"],"role":"dev"}	B3:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2251	B4d	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD","teacherQ"],"out":[],"ra":["RA_map"],"role":"dev"}	B4p:done;A2.3pre:pass;RTN:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2259	B4d.boole	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD","teacherQ"],"out":[],"ra":["RA_map"],"role":"dev"}	B4p:done;A2.3pre.boole:pass;RTN:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2267	B4p	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD","teacherQ"],"out":[],"ra":["RA_map"],"role":"dev"}	B3:pass;BASIS:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2275	B5native	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD","teacherQ"],"out":[],"ra":["RA_map"],"role":"dev"}	B3:pass;B2:pass;ADMIT_D:pass;SITES.qwen:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2283	B5overlay	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["dict","fwd","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	B5native:pass;BASIS:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2291	B6	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["fwd","labelModel","readD"],"out":["role_hypothesis"],"ra":["RA_map"],"role":"dev"}	B5overlay:pass;LABEL_TOOL:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2299	B7cov	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	B7native:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2307	B7native	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B5native:pass;PLAN_CLOSED:pass
+NODES	2315	B7sem	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	B5overlay:pass;B6:done;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2323	B8.all	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	MAP-L-sites:pass;SITES.qwen:pass
+NODES	2331	B8.confirm	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["fwd","interv","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	B8.site:done;ROLE_SET:pass;D12_SITE:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2339	B8.first	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["dict","fwd","interv","readD"],"out":["role_hypothesis"],"ra":["RA_map"],"role":"dev"}	B6:done;B7sem:done;B3:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2347	B8.role	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	ROLE_RESULT:pass;D12_ROLE:pass
+NODES	2355	B8.roletest	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["fwd","interv","readD"],"out":["role_result"],"ra":["RA_map"],"role":"dev"}	ROLE_HYP:pass;D12_ROLE:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2363	B8.site	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["dict","fwd","interv","readD"],"out":["role_hypothesis"],"ra":["RA_map"],"role":"dev"}	B6:done;B7sem:done;B3:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2371	B9	{"fam":"qwen","floor":"B3","kind":"task","lin":null,"ops":["fwd","interv","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	B8.all:pass;B5native:pass;D12_SITE:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2379	BASIS	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B3:pass
+NODES	2380	BROAD_CLAIM.lfm2	{"fam":"lfm2","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	H_CONFIRM.lfm2:done;H_CLAIM.lfm2:pass;A5.lfm2.score:done
+NODES	2388	BROAD_CLAIM.lfm3	{"fam":"lfm3","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	H_CONFIRM.lfm3:done;H_CLAIM.lfm3:pass;A5.lfm3.score:done
+NODES	2396	BROAD_CLAIM.qwen	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	H_CONFIRM.qwen:done;H_CLAIM.qwen:pass;A4.5score:done
+NODES	2404	CALIB_T	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	2412	CALIB_T.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	2420	CALIB_T.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	2428	CHILD.lfm2.allsites	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	CHILD.lfm2.sites:pass;CHILD.lfm2.sites_universe:pass
+NODES	2436	CHILD.lfm2.disc	{"fam":"lfm2","floor":"CHILD.lfm2.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","labelModel","readD_lfm2"],"out":["child_role_hypothesis_lfm2"],"ra":["RA_map"],"role":"fmap_lfm2"}	CHILD.lfm2.struct:pass;LABEL_TOOL:pass;ADMIT_D.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2444	CHILD.lfm2.joint	{"fam":"lfm2","floor":"CHILD.lfm2.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm2"],"out":[],"ra":["RA_map"],"role":"fmap_lfm2"}	CHILD.lfm2.allsites:pass;CHILD.lfm2.struct:pass;ADMIT_D.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2452	CHILD.lfm2.locks	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	D12:pass;CHILD.lfm2.struct:pass;PLAN_CLOSED:pass
+NODES	2460	CHILD.lfm2.role	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	CHILD_ROLE_RESULT.lfm2:pass;CHILD.lfm2.locks:pass
+NODES	2468	CHILD.lfm2.roleset	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	CHILD.lfm2.role:pass;CHILD.lfm2.sites_universe:pass
+NODES	2476	CHILD.lfm2.roletest	{"fam":"lfm2","floor":"CHILD.lfm2.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm2"],"out":["child_role_result_lfm2"],"ra":["RA_map"],"role":"fmap_lfm2"}	CHILD_ROLE_HYP.lfm2:pass;CHILD.lfm2.locks:pass;CHILD.lfm2.struct:pass;ADMIT_D.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2484	CHILD.lfm2.sites	{"fam":"lfm2","floor":"CHILD.lfm2.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm2"],"out":[],"ra":["RA_map"],"role":"fmap_lfm2"}	CHILD.lfm2.roleset:pass;CHILD.lfm2.locks:pass;CHILD.lfm2.struct:pass;ADMIT_D.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2492	CHILD.lfm2.sites_universe	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	CHILD.lfm2.struct:pass;PLAN_CLOSED:pass
+NODES	2500	CHILD.lfm2.struct	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["fwd","readD_lfm2"],"out":[],"ra":["RA_map"],"role":"fmap_lfm2"}	X2_FILE.lfm2:pass;ADMIT_D.lfm2:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2508	CHILD.lfm2.wiring	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	CHILD.lfm2.roleset:pass;CHILD.lfm2.struct:pass
+NODES	2516	CHILD.lfm3.allsites	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	CHILD.lfm3.sites:pass;CHILD.lfm3.sites_universe:pass
+NODES	2524	CHILD.lfm3.disc	{"fam":"lfm3","floor":"CHILD.lfm3.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","labelModel","readD_lfm3"],"out":["child_role_hypothesis_lfm3"],"ra":["RA_map"],"role":"fmap_lfm3"}	CHILD.lfm3.struct:pass;LABEL_TOOL:pass;ADMIT_D.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2532	CHILD.lfm3.joint	{"fam":"lfm3","floor":"CHILD.lfm3.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm3"],"out":[],"ra":["RA_map"],"role":"fmap_lfm3"}	CHILD.lfm3.allsites:pass;CHILD.lfm3.struct:pass;ADMIT_D.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2540	CHILD.lfm3.locks	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	D12:pass;CHILD.lfm3.struct:pass;PLAN_CLOSED:pass
+NODES	2548	CHILD.lfm3.role	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	CHILD_ROLE_RESULT.lfm3:pass;CHILD.lfm3.locks:pass
+NODES	2556	CHILD.lfm3.roleset	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	CHILD.lfm3.role:pass;CHILD.lfm3.sites_universe:pass
+NODES	2564	CHILD.lfm3.roletest	{"fam":"lfm3","floor":"CHILD.lfm3.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm3"],"out":["child_role_result_lfm3"],"ra":["RA_map"],"role":"fmap_lfm3"}	CHILD_ROLE_HYP.lfm3:pass;CHILD.lfm3.locks:pass;CHILD.lfm3.struct:pass;ADMIT_D.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2572	CHILD.lfm3.sites	{"fam":"lfm3","floor":"CHILD.lfm3.struct","kind":"task","lin":null,"ops":["fwd","interv","readD_lfm3"],"out":[],"ra":["RA_map"],"role":"fmap_lfm3"}	CHILD.lfm3.roleset:pass;CHILD.lfm3.locks:pass;CHILD.lfm3.struct:pass;ADMIT_D.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2580	CHILD.lfm3.sites_universe	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	CHILD.lfm3.struct:pass;PLAN_CLOSED:pass
+NODES	2588	CHILD.lfm3.struct	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["fwd","readD_lfm3"],"out":[],"ra":["RA_map"],"role":"fmap_lfm3"}	X2_FILE.lfm3:pass;ADMIT_D.lfm3:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2596	CHILD.lfm3.wiring	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	CHILD.lfm3.roleset:pass;CHILD.lfm3.struct:pass
+NODES	2604	CHILD.qwen.allsites	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.qwen.sites:pass;CHILD.qwen.sites_universe:pass
+NODES	2612	CHILD.qwen.disc	{"fam":"qwen","floor":"CHILD.qwen.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","labelModel","readD"],"out":["child_role_hypothesis_qwen"],"ra":["RA_map"],"role":"dev"}	CHILD.qwen.struct:pass;LABEL_TOOL:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2620	CHILD.qwen.joint	{"fam":"qwen","floor":"CHILD.qwen.struct","kind":"task","lin":null,"ops":["fwd","interv","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	CHILD.qwen.allsites:pass;CHILD.qwen.struct:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2628	CHILD.qwen.locks	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D12:pass;CHILD.qwen.struct:pass;PLAN_CLOSED:pass
+NODES	2636	CHILD.qwen.role	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD_ROLE_RESULT.qwen:pass;CHILD.qwen.locks:pass
+NODES	2644	CHILD.qwen.roleset	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.qwen.role:pass;CHILD.qwen.sites_universe:pass
+NODES	2652	CHILD.qwen.roletest	{"fam":"qwen","floor":"CHILD.qwen.struct","kind":"task","lin":null,"ops":["fwd","interv","readD"],"out":["child_role_result_qwen"],"ra":["RA_map"],"role":"dev"}	CHILD_ROLE_HYP.qwen:pass;CHILD.qwen.locks:pass;CHILD.qwen.struct:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2660	CHILD.qwen.sites	{"fam":"qwen","floor":"CHILD.qwen.struct","kind":"task","lin":null,"ops":["fwd","interv","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	CHILD.qwen.roleset:pass;CHILD.qwen.locks:pass;CHILD.qwen.struct:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2668	CHILD.qwen.sites_universe	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.qwen.struct:pass;PLAN_CLOSED:pass
+NODES	2676	CHILD.qwen.struct	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	X2_FILE:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2684	CHILD.qwen.wiring	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.qwen.roleset:pass;CHILD.qwen.struct:pass
+NODES	2692	CHILD.rel.allsites	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.rel.sites:pass;CHILD.rel.sites_universe:pass
+NODES	2700	CHILD.rel.disc	{"fam":"qwen","floor":"CHILD.rel.struct","kind":"task","lin":null,"ops":["dict","fwd","interv","labelModel","readD"],"out":["child_role_hypothesis_rel"],"ra":["RA_map"],"role":"dev"}	CHILD.rel.struct:pass;LABEL_TOOL:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2708	CHILD.rel.joint	{"fam":"qwen","floor":"CHILD.rel.struct","kind":"task","lin":null,"ops":["fwd","interv","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	CHILD.rel.allsites:pass;CHILD.rel.struct:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2716	CHILD.rel.locks	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D12:pass;CHILD.rel.struct:pass;PLAN_CLOSED:pass
+NODES	2724	CHILD.rel.role	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD_ROLE_RESULT.rel:pass;CHILD.rel.locks:pass
+NODES	2732	CHILD.rel.roleset	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.rel.role:pass;CHILD.rel.sites_universe:pass
+NODES	2740	CHILD.rel.roletest	{"fam":"qwen","floor":"CHILD.rel.struct","kind":"task","lin":null,"ops":["fwd","interv","readD"],"out":["child_role_result_rel"],"ra":["RA_map"],"role":"dev"}	CHILD_ROLE_HYP.rel:pass;CHILD.rel.locks:pass;CHILD.rel.struct:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2748	CHILD.rel.sites	{"fam":"qwen","floor":"CHILD.rel.struct","kind":"task","lin":null,"ops":["fwd","interv","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	CHILD.rel.roleset:pass;CHILD.rel.locks:pass;CHILD.rel.struct:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2756	CHILD.rel.sites_universe	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.rel.struct:pass;PLAN_CLOSED:pass
+NODES	2764	CHILD.rel.struct	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["fwd","readD"],"out":[],"ra":["RA_map"],"role":"dev"}	RELEASED_FILE:pass;ADMIT_D:pass;RA_map:pass;PLAN_CLOSED:pass
+NODES	2772	CHILD.rel.wiring	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.rel.roleset:pass;CHILD.rel.struct:pass
+NODES	2780	CHILD_ROLE_HYP.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	CHILD.lfm2.locks:pass
+NODES	2788	CHILD_ROLE_HYP.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	CHILD.lfm3.locks:pass
+NODES	2796	CHILD_ROLE_HYP.qwen	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.qwen.locks:pass
+NODES	2804	CHILD_ROLE_HYP.rel	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.rel.locks:pass
+NODES	2812	CHILD_ROLE_RESULT.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	CHILD.lfm2.locks:pass
+NODES	2820	CHILD_ROLE_RESULT.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	CHILD.lfm3.locks:pass
+NODES	2828	CHILD_ROLE_RESULT.qwen	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.qwen.locks:pass
+NODES	2836	CHILD_ROLE_RESULT.rel	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	CHILD.rel.locks:pass
+NODES	2844	CLAIM_CAND.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D3:pass
+NODES	2852	CLAIM_CAND.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D3:pass
+NODES	2860	CLAIM_CAND.qwen	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D3:pass
+NODES	2868	D1	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2869	D10	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2870	D11	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2871	D12	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2872	D12_PATH	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D12:pass;B3:pass;PLAN_CLOSED:pass
+NODES	2880	D12_ROLE	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D12:pass;B3:pass;PLAN_CLOSED:pass
+NODES	2888	D12_SITE	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D12:pass;B3:pass;PLAN_CLOSED:pass
+NODES	2896	D13	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2897	D14	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2898	D15	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2899	D2	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2900	D3	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2901	D4	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2902	D5	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2903	D6	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2904	D7	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2905	D8	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2906	D9	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	2907	DISP.a45	{"fam":"qwen","floor":null,"kind":"disposition","lin":null,"ops":[],"out":[],"ra":[],"role":"control"}	REQ.a45:pass;A4.5score:outcome
+NODES	2915	DISP.lfm2	{"fam":"lfm2","floor":null,"kind":"disposition","lin":null,"ops":[],"out":[],"ra":[],"role":"control"}	REQ.lfm2:pass;A5.lfm2.score:outcome
+NODES	2923	DISP.lfm3	{"fam":"lfm3","floor":null,"kind":"disposition","lin":null,"ops":[],"out":[],"ra":[],"role":"control"}	REQ.lfm3:pass;A5.lfm3.score:outcome
+NODES	2931	EVALUATOR	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D13:pass;A1.3build:pass;PLAN_CLOSED:pass
+NODES	2939	EXCLUSION.pub	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION_LOCK:pass;PLAN_CLOSED:pass
+NODES	2947	EXCLUSION_LOCK	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"steward_priv"}	RULER_ITEMS:pass;PLAN_CLOSED:pass
+NODES	2955	F-rungs	{"fam":"qwen","floor":null,"kind":"trophy","lin":"formula","ops":[],"out":[],"ra":[],"role":"adjudicator"}	A4.5score:done;ANCHOR_F:pass;PRED_F:pass;D6:pass;D15:pass
+NODES	2963	F0	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.1:pass;A1.2layout:pass;A1.3build:pass;RULER_ITEMS.pub:pass;D3:pass;D4:pass;D5:pass;D15:pass;PLAN_CLOSED:pass
+NODES	2964	F0rel.boole	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	F0:pass;A1.2import.boole:pass;A2.1cfg.boole:pass;A2.3pre.boole:pass;PLAN_CLOSED:pass
+NODES	2972	F0rel.prism	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	F0:pass;A1.2import.prism:pass;A2.1cfg.prism:pass;A2.3pre:pass;PLAN_CLOSED:pass
+NODES	2980	F1p	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D2:pass;D3:pass;PLAN_CLOSED:pass
+NODES	2981	F1s	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	V_READY:pass;F1p:pass;PLAN_CLOSED:pass
+NODES	2982	F1s.v2	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A4.7vdraw:pass;F1p:pass;PLAN_CLOSED:pass
+NODES	2983	F2	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	QUAL:pass;D3:pass;A5.lfm2.pin:pass;A5.lfm3.pin:pass;FAM_LOCK.lfm2:pass;FAM_LOCK.lfm3:pass;PLAN_CLOSED:pass
+NODES	2984	FAM_INTEGRITY.lfm2	{"fam":"lfm2","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	A5.lfm2.parent:done
+NODES	2992	FAM_INTEGRITY.lfm3	{"fam":"lfm3","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	A5.lfm3.parent:done
+NODES	3000	FAM_LOCK.lfm2	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A5.lfm2.pin:pass;RULER_ITEMS.pub:pass;A1.3build:pass;D4:pass;PLAN_CLOSED:pass
+NODES	3008	FAM_LOCK.lfm3	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A5.lfm3.pin:pass;RULER_ITEMS.pub:pass;A1.3build:pass;D4:pass;PLAN_CLOSED:pass
+NODES	3016	FIXTURE	{"fam":null,"floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	
+NODES	3024	GUIDED_CAND	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A4.4pilot:pass
+NODES	3032	H_ADMIT.lfm2	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"H"}	H_ALLOC.lfm2:pass;EXCLUSION_LOCK:pass;PLAN_CLOSED:pass
+NODES	3040	H_ADMIT.lfm3	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"H"}	H_ALLOC.lfm3:pass;EXCLUSION_LOCK:pass;PLAN_CLOSED:pass
+NODES	3048	H_ADMIT.qwen	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"H"}	H_ALLOC.qwen:pass;EXCLUSION_LOCK:pass;PLAN_CLOSED:pass
+NODES	3056	H_ALLOC.lfm2	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"H"}	STEWARD_READY:pass;EXCLUSION_LOCK:pass;H_CLAIM.lfm2:pass;PLAN_CLOSED:pass
+NODES	3064	H_ALLOC.lfm3	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"H"}	STEWARD_READY:pass;EXCLUSION_LOCK:pass;H_CLAIM.lfm3:pass;PLAN_CLOSED:pass
+NODES	3072	H_ALLOC.qwen	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"H"}	STEWARD_READY:pass;EXCLUSION_LOCK:pass;H_CLAIM.qwen:pass;PLAN_CLOSED:pass
+NODES	3080	H_CLAIM.lfm2	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	D3:pass;PLAN_CLOSED:pass
+NODES	3088	H_CLAIM.lfm3	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	D3:pass;PLAN_CLOSED:pass
+NODES	3096	H_CLAIM.qwen	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	D3:pass;PLAN_CLOSED:pass
+NODES	3104	H_CONFIRM.lfm2	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["scoreH_lfm2"],"out":[],"ra":["RA_eval"],"role":"H"}	H_ADMIT.lfm2:pass;H_CLAIM.lfm2:pass;CLAIM_CAND.lfm2:pass;EVALUATOR:pass;FAM_INTEGRITY.lfm2:pass;FAM_LOCK.lfm2:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	3112	H_CONFIRM.lfm3	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["scoreH_lfm3"],"out":[],"ra":["RA_eval"],"role":"H"}	H_ADMIT.lfm3:pass;H_CLAIM.lfm3:pass;CLAIM_CAND.lfm3:pass;EVALUATOR:pass;FAM_INTEGRITY.lfm3:pass;FAM_LOCK.lfm3:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	3120	H_CONFIRM.qwen	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["scoreH_qwen"],"out":[],"ra":["RA_eval"],"role":"H"}	H_ADMIT.qwen:pass;H_CLAIM.qwen:pass;CLAIM_CAND.qwen:pass;EVALUATOR:pass;RULER_INTEGRITY_CORE:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	3128	LABEL_TOOL	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":["label_tool"],"ra":[],"role":"dev"}	D10:pass;PLAN_CLOSED:pass
+NODES	3136	L_rec	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.2layout:pass;A1.5:pass;F1p:pass;PLAN_CLOSED:pass
+NODES	3137	MAP-1BIT.lfm2	{"fam":"lfm2","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	B11.lfm2:pass;D11:pass
+NODES	3145	MAP-1BIT.lfm3	{"fam":"lfm3","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	B11.lfm3:pass;D11:pass
+NODES	3153	MAP-1BIT.qwen	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B11.qwen:pass;D11:pass
+NODES	3161	MAP-1BIT.rel	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B11.rel:pass;D11:pass
+NODES	3169	MAP-CHILD.lfm2	{"fam":"lfm2","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	CHILD.lfm2.struct:pass;CHILD.lfm2.wiring:pass;CHILD.lfm2.allsites:pass;CHILD.lfm2.joint:pass;B10model.lfm2:pass;B11.lfm2:pass
+NODES	3177	MAP-CHILD.lfm3	{"fam":"lfm3","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	CHILD.lfm3.struct:pass;CHILD.lfm3.wiring:pass;CHILD.lfm3.allsites:pass;CHILD.lfm3.joint:pass;B10model.lfm3:pass;B11.lfm3:pass
+NODES	3185	MAP-CHILD.qwen	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	CHILD.qwen.struct:pass;CHILD.qwen.wiring:pass;CHILD.qwen.allsites:pass;CHILD.qwen.joint:pass;B10model.qwen:pass;B11.qwen:pass
+NODES	3193	MAP-CHILD.rel	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	CHILD.rel.struct:pass;CHILD.rel.wiring:pass;CHILD.rel.allsites:pass;CHILD.rel.joint:pass;B10model.rel:pass;B11.rel:pass
+NODES	3201	MAP-CLOSED	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	MAP-M0:pass;MAP-M1:pass;MAP-M2:pass;MAP-WIRING:pass;B8.all:pass;B9:pass;MAP-M4:pass
+NODES	3209	MAP-FIRST	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B4p:pass;D10:pass
+NODES	3217	MAP-GAUGE	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B11.rel.prism:pass;B11.rel.boole:pass
+NODES	3225	MAP-L-sites	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B8.confirm:pass
+NODES	3233	MAP-LFM2	{"fam":"lfm2","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	B13.lfm2.wiring:pass;B13.lfm2.allsites:pass;B13.lfm2.joint:pass;B13.lfm2.paths:pass
+NODES	3241	MAP-LFM3	{"fam":"lfm3","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	B13.lfm3.wiring:pass;B13.lfm3.allsites:pass;B13.lfm3.joint:pass;B13.lfm3.paths:pass
+NODES	3249	MAP-M0	{"fam":null,"floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B1:pass
+NODES	3250	MAP-M1	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B3:pass
+NODES	3258	MAP-M2	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B5native:pass
+NODES	3266	MAP-M4	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	B10parent:pass
+NODES	3274	MAP-WIRING	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B7native:pass;VALID_WIRING:pass;D12:pass
+NODES	3282	ONPOL.early	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	3290	ONPOL.late	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	3298	PARENT_ARCHIVE.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	EVALUATOR:pass
+NODES	3306	PARENT_ARCHIVE.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	EVALUATOR:pass
+NODES	3314	PARENT_ARCHIVE.qwen	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	EVALUATOR:pass
+NODES	3322	PARENT_ATLAS	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D12:pass
+NODES	3330	PARENT_ATLAS.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	D12:pass
+NODES	3338	PARENT_ATLAS.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	D12:pass
+NODES	3346	PARENT_PATHS	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"auditor"}	D12:pass
+NODES	3354	PARENT_PATHS.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"auditor"}	D12:pass
+NODES	3362	PARENT_PATHS.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"auditor"}	D12:pass
+NODES	3370	PILOT_PAIR	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.1:pass
+NODES	3378	PLAN_CLOSED	{"fam":null,"floor":null,"kind":"decision","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	
+NODES	3386	PRED_F	{"fam":"qwen","floor":null,"kind":"input","lin":"formula","ops":[],"out":[],"ra":[],"role":"evaluator"}	D15:pass
+NODES	3394	PRED_R.boole	{"fam":"qwen","floor":null,"kind":"input","lin":"boole","ops":[],"out":[],"ra":[],"role":"evaluator"}	D15:pass
+NODES	3402	PRED_R.prism	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"evaluator"}	D15:pass
+NODES	3410	PROXY_ADMIT	{"fam":null,"floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	EXCLUSION.pub:pass
+NODES	3418	QUAL	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A4.5score:done;ANCHOR_F:pass;PRED_F:pass;RULER_INTEGRITY_CORE:pass;D3:pass;D5:pass;D14:pass
+NODES	3426	R-rungs.boole	{"fam":"qwen","floor":null,"kind":"trophy","lin":"boole","ops":[],"out":[],"ra":[],"role":"adjudicator"}	A3.score.boole:done;ANCHOR_R.boole:pass;PRED_R.boole:pass;D6:pass;D15:pass
+NODES	3434	R-rungs.prism	{"fam":"qwen","floor":null,"kind":"trophy","lin":"prism","ops":[],"out":[],"ra":[],"role":"adjudicator"}	A3.score.prism:done;ANCHOR_R.prism:pass;PRED_R.prism:pass;D6:pass;D15:pass
+NODES	3442	RACE_COMPLETE	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	RACE_DESIGN:pass;A4.4arm0:done;A4.4armRaw:done;A4.4armN:done;A4.4cut:done;A4.2:done;A4.1Lf:done
+NODES	3450	RACE_DESIGN	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	F1p:pass;D3:pass;PLAN_CLOSED:pass
+NODES	3458	RA_data	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3466	RA_diag	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3474	RA_eval	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3482	RA_map	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3490	RA_pilot	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3498	RA_race	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3506	RA_recovery	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3514	RA_ref	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3522	RA_repl	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3530	RA_transfer	{"fam":null,"floor":null,"kind":"authorization","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D1:pass;D2:pass;PLAN_CLOSED:pass
+NODES	3538	RECEIPT.a45	{"fam":"qwen","floor":null,"kind":"receipt","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	DISP.a45:disp
+NODES	3546	RECEIPT.lfm2	{"fam":"lfm2","floor":null,"kind":"receipt","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	DISP.lfm2:disp
+NODES	3554	RECEIPT.lfm3	{"fam":"lfm3","floor":null,"kind":"receipt","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	DISP.lfm3:disp
+NODES	3562	RECIPE_SEL	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	F1p:pass
+NODES	3570	REC_CAND.boole	{"fam":"qwen","floor":null,"kind":"input","lin":"boole","ops":[],"out":[],"ra":[],"role":"dev"}	L_rec:pass
+NODES	3578	REC_CAND.prism	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"dev"}	L_rec:pass
+NODES	3586	REC_CKPT1.boole	{"fam":"qwen","floor":null,"kind":"input","lin":"boole","ops":[],"out":[],"ra":[],"role":"dev"}	F1s:pass
+NODES	3594	REC_CKPT1.prism	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"dev"}	F1s:pass
+NODES	3602	REC_CKPT2.prism	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"dev"}	F1s:pass
+NODES	3610	REC_SEL.boole	{"fam":"qwen","floor":null,"kind":"input","lin":"boole","ops":[],"out":[],"ra":[],"role":"dev"}	F1s:pass
+NODES	3618	REC_SEL.prism	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"dev"}	F1s:pass
+NODES	3626	RELEASED_FILE	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.2build:pass
+NODES	3634	REPL_TARGET.T4	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	T4:pass;D7:pass
+NODES	3642	REPL_TARGET.T5a	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	T5a:pass;D7:pass
+NODES	3650	REPL_TARGET.T5b	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	T5b:pass;D7:pass
+NODES	3658	REPL_TARGET.T8	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	T8:pass;D7:pass
+NODES	3666	REQ.a45	{"fam":"qwen","floor":null,"kind":"request","lin":null,"ops":[],"out":[],"ra":[],"role":"control"}	RECIPE_SEL:pass;PLAN_CLOSED:pass
+NODES	3674	REQ.lfm2	{"fam":"lfm2","floor":null,"kind":"request","lin":null,"ops":[],"out":[],"ra":[],"role":"control"}	F2:pass;PLAN_CLOSED:pass
+NODES	3682	REQ.lfm3	{"fam":"lfm3","floor":null,"kind":"request","lin":null,"ops":[],"out":[],"ra":[],"role":"control"}	F2:pass;PLAN_CLOSED:pass
+NODES	3690	RESERVE_AUDITOR_READY	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D13:pass;PLAN_CLOSED:pass
+NODES	3698	ROLE_HYP	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D12_ROLE:pass
+NODES	3706	ROLE_HYP.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	B13.lfm2.rolelock:pass
+NODES	3714	ROLE_HYP.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	B13.lfm3.rolelock:pass
+NODES	3722	ROLE_INVENTORY	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B5native:pass;SITES.qwen:pass;PLAN_CLOSED:pass
+NODES	3730	ROLE_RESULT	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D12_ROLE:pass
+NODES	3738	ROLE_RESULT.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm2"}	B13.lfm2.rolelock:pass
+NODES	3746	ROLE_RESULT.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"fmap_lfm3"}	B13.lfm3.rolelock:pass
+NODES	3754	ROLE_SET	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B8.role:pass;ROLE_INVENTORY:pass
+NODES	3762	RTN	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["pack"],"out":["legal_fixed_file","start_candidate","strict_file"],"ra":[],"role":"dev"}	A1.2layout:pass;A1.1:pass;PLAN_CLOSED:pass
+NODES	3770	RULER_INTEGRITY	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	RULER_INTEGRITY_CORE:pass;A1.3rel.prism:done;A1.3rel.boole:done
+NODES	3778	RULER_INTEGRITY_CORE	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	A1.3parent:done
+NODES	3786	RULER_ITEMS	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"steward_priv"}	D4:pass;STEWARD_READY:pass;PLAN_CLOSED:pass
+NODES	3794	RULER_ITEMS.pub	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"declass"}	RULER_ITEMS:pass;PLAN_CLOSED:pass
+NODES	3802	S4.boole	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A2.3.boole:done;B4d.boole:done
+NODES	3810	S4.prism	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A2.3:done;B4d:done
+NODES	3818	SCREEN	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":["embed"],"out":["calib_admission_lfm2","calib_admission_lfm3","calib_admission_qwen","d_admission_lfm2","d_admission_lfm3","d_admission_qwen","prompt_admission_lfm2","prompt_admission_lfm3","prompt_admission_qwen","raw_admission_qwen","vfinal_admission_qwen","vpilot_admission_qwen"],"ra":["RA_data"],"role":"steward_priv"}	EXCLUSION_LOCK:pass;STEWARD_READY:pass;RA_data:pass;PLAN_CLOSED:pass
+NODES	3837	SCREEN.static	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":["calib_admission_lfm2","calib_admission_lfm3","calib_admission_qwen","d_admission_lfm2","d_admission_lfm3","d_admission_qwen","eng_admission_lfm2","fixture_admission_any","prompt_admission_lfm2","prompt_admission_lfm3","prompt_admission_qwen","proxy_admission_any","raw_admission_qwen","vfinal_admission_qwen","vpilot_admission_qwen"],"ra":[],"role":"steward_priv"}	EXCLUSION_LOCK:pass;STEWARD_READY:pass;PLAN_CLOSED:pass
+NODES	3859	SITES.lfm2	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A5.lfm2.pin:pass;PLAN_CLOSED:pass
+NODES	3867	SITES.lfm3	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A5.lfm3.pin:pass;PLAN_CLOSED:pass
+NODES	3875	SITES.qwen	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B1:pass;PLAN_CLOSED:pass
+NODES	3883	STAGE1.boole	{"fam":"qwen","floor":null,"kind":"input","lin":"boole","ops":[],"out":[],"ra":[],"role":"dev"}	L_rec:pass
+NODES	3891	STAGE1.prism	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"dev"}	L_rec:pass
+NODES	3899	STAGE2.prism	{"fam":"qwen","floor":null,"kind":"input","lin":"prism","ops":[],"out":[],"ra":[],"role":"dev"}	L_rec:pass
+NODES	3907	STAGE_CERT	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	F1s:pass
+NODES	3915	START_CAND	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	F0:pass
+NODES	3923	START_SEL	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	F1s:pass
+NODES	3931	STEWARD_READY	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D13:pass;PLAN_CLOSED:pass
+NODES	3939	SYNTH_FIX	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":["fixture_admission_any"],"ra":[],"role":"dev"}	PLAN_CLOSED:pass
+NODES	3947	T0	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	RULER_INTEGRITY:pass;D9:pass
+NODES	3955	T1	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.2import.prism:pass;A1.2layout:pass;A1.2c:pass
+NODES	3956	T2	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	T2score.rtn:pass;T2score.cov:pass
+NODES	3964	T2score.cov	{"fam":"qwen","floor":null,"kind":"task","lin":"formula","ops":["score"],"out":["anchor_form","binary_archive","pred_form"],"ra":["RA_eval"],"role":"evaluator"}	A4.1cov:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	3972	T2score.rtn	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":["binary_archive"],"ra":["RA_eval"],"role":"evaluator"}	RTN:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	3980	T3	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A4.4:pass;A4.4audit:done
+NODES	3988	T4	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":["awarded_qwen"],"ra":[],"role":"adjudicator"}	A4.5score:done;A1.3rel.prism:pass
+NODES	3996	T5a	{"fam":"lfm2","floor":null,"kind":"trophy","lin":null,"ops":[],"out":["awarded_lfm2"],"ra":[],"role":"adjudicator"}	A5.lfm2.score:done;FAM_INTEGRITY.lfm2:pass
+NODES	4004	T5b	{"fam":"lfm3","floor":null,"kind":"trophy","lin":null,"ops":[],"out":["awarded_lfm3"],"ra":[],"role":"adjudicator"}	A5.lfm3.score:done;FAM_INTEGRITY.lfm3:pass
+NODES	4012	T6	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A4.5score:done;T6_CMP:pass
+NODES	4020	T6-LFM2	{"fam":"lfm2","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A5.lfm2.score:done;T6_CMP.lfm2:pass
+NODES	4028	T6-LFM3	{"fam":"lfm3","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A5.lfm3.score:done;T6_CMP.lfm3:pass
+NODES	4036	T6_CMP	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":["score"],"out":["comparator_score"],"ra":["RA_eval"],"role":"evaluator"}	T6_REG:pass;RULER_INTEGRITY_CORE:pass;EVALUATOR:pass;F0:pass;RA_eval:pass;PLAN_CLOSED:pass
+NODES	4044	T6_CMP.lfm2	{"fam":"lfm2","floor":null,"kind":"task","lin":null,"ops":["score_lfm2"],"out":["comparator_score"],"ra":["RA_eval"],"role":"evaluator"}	T6_REG:pass;F2:pass;FAM_INTEGRITY.lfm2:pass;FAM_LOCK.lfm2:pass;EVALUATOR:pass;RECEIPT.lfm2:receipt;RA_eval:pass;PLAN_CLOSED:pass
+NODES	4052	T6_CMP.lfm3	{"fam":"lfm3","floor":null,"kind":"task","lin":null,"ops":["score_lfm3"],"out":["comparator_score"],"ra":["RA_eval"],"role":"evaluator"}	T6_REG:pass;F2:pass;FAM_INTEGRITY.lfm3:pass;FAM_LOCK.lfm3:pass;EVALUATOR:pass;RECEIPT.lfm3:receipt;RA_eval:pass;PLAN_CLOSED:pass
+NODES	4060	T6_REG	{"fam":null,"floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	D3:pass;PLAN_CLOSED:pass
+NODES	4061	T7a.T4	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A6.replayscore.T4:done
+NODES	4069	T7a.T5a	{"fam":"lfm2","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A6.replayscore.T5a:done
+NODES	4077	T7a.T5b	{"fam":"lfm3","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A6.replayscore.T5b:done
+NODES	4085	T7a.T8	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A6.replayscore.T8:done
+NODES	4093	T7b.T4	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A6.freshscore.T4:done
+NODES	4101	T7b.T5a	{"fam":"lfm2","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A6.freshscore.T5a:done
+NODES	4109	T7b.T5b	{"fam":"lfm3","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A6.freshscore.T5b:done
+NODES	4117	T7b.T8	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":[],"ra":[],"role":"adjudicator"}	A6.freshscore.T8:done
+NODES	4125	T8	{"fam":"qwen","floor":null,"kind":"trophy","lin":null,"ops":[],"out":["awarded_qwen"],"ra":[],"role":"adjudicator"}	A4.5score:done;RULER_INTEGRITY_CORE:pass;ANCHOR_F:pass;PRED_F:pass;D5:pass
+NODES	4133	VALID_WIRING	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B7sem:done;B7cov:pass;ROLE_SET:pass;B7native:pass
+NODES	4141	V_READY	{"fam":"qwen","floor":null,"kind":"task","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.4draw:pass;ADMIT_VFINAL:pass;PLAN_CLOSED:pass
+NODES	4149	X2_FILE	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.2build:pass
+NODES	4157	X2_FILE.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.2build:pass
+NODES	4165	X2_FILE.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	A1.2build:pass
+NODES	4173	X4_READY	{"fam":"qwen","floor":null,"kind":"predicate","lin":null,"ops":[],"out":[],"ra":[],"role":"dev"}	B12:pass
+NODES	4181	X5	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	EVALUATOR:pass
+NODES	4189	X5.lfm2	{"fam":"lfm2","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	EVALUATOR:pass
+NODES	4197	X5.lfm3	{"fam":"lfm3","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	EVALUATOR:pass
+NODES	4205	X5.rel	{"fam":"qwen","floor":null,"kind":"input","lin":null,"ops":[],"out":[],"ra":[],"role":"evaluator"}	EVALUATOR:pass
+INPUTS	572	ADMIT_D	{"kind":"d_admission_qwen","producers":["B2.screen","SCREEN","SCREEN.static"]}	
+INPUTS	573	ADMIT_D.lfm2	{"kind":"d_admission_lfm2","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	574	ADMIT_D.lfm3	{"kind":"d_admission_lfm3","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	575	ADMIT_ENG	{"kind":"eng_admission_lfm2","producers":["SCREEN.static"]}	
+INPUTS	576	ADMIT_PROMPTS	{"kind":"prompt_admission_qwen","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	577	ADMIT_PROMPTS.lfm2	{"kind":"prompt_admission_lfm2","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	578	ADMIT_PROMPTS.lfm3	{"kind":"prompt_admission_lfm3","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	579	ADMIT_TGEN	{"kind":"target_admission","producers":["A1.5desc"]}	
+INPUTS	580	ADMIT_TGEN.lfm2	{"kind":"target_admission_lfm2","producers":["A5.lfm2.desc"]}	
+INPUTS	581	ADMIT_TGEN.lfm3	{"kind":"target_admission_lfm3","producers":["A5.lfm3.desc"]}	
+INPUTS	582	ADMIT_TRAW	{"kind":"raw_admission_qwen","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	583	ADMIT_VFINAL	{"kind":"vfinal_admission_qwen","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	584	ADMIT_VPILOT	{"kind":"vpilot_admission_qwen","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	585	ANCHOR_F	{"kind":"anchor_form","producers":["T2score.cov"]}	
+INPUTS	586	ANCHOR_R.boole	{"kind":"anchor_rec_boole","producers":["A3.anchor.boole"]}	
+INPUTS	587	ANCHOR_R.prism	{"kind":"anchor_rec_prism","producers":["A1.3rel.prism"]}	
+INPUTS	588	ARM_CKPT	{"kind":"arm_checkpoint","producers":["A4.4arm0","A4.4armN","A4.4armRaw"]}	
+INPUTS	589	BASIS	{"kind":"basis","producers":["B4.basis"]}	
+INPUTS	590	CALIB_T	{"kind":"calib_admission_qwen","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	591	CALIB_T.lfm2	{"kind":"calib_admission_lfm2","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	592	CALIB_T.lfm3	{"kind":"calib_admission_lfm3","producers":["SCREEN","SCREEN.static"]}	
+INPUTS	593	CHILD_ROLE_HYP.lfm2	{"kind":"child_role_hypothesis_lfm2","producers":["CHILD.lfm2.disc"]}	
+INPUTS	594	CHILD_ROLE_HYP.lfm3	{"kind":"child_role_hypothesis_lfm3","producers":["CHILD.lfm3.disc"]}	
+INPUTS	595	CHILD_ROLE_HYP.qwen	{"kind":"child_role_hypothesis_qwen","producers":["CHILD.qwen.disc"]}	
+INPUTS	596	CHILD_ROLE_HYP.rel	{"kind":"child_role_hypothesis_rel","producers":["CHILD.rel.disc"]}	
+INPUTS	597	CHILD_ROLE_RESULT.lfm2	{"kind":"child_role_result_lfm2","producers":["CHILD.lfm2.roletest"]}	
+INPUTS	598	CHILD_ROLE_RESULT.lfm3	{"kind":"child_role_result_lfm3","producers":["CHILD.lfm3.roletest"]}	
+INPUTS	599	CHILD_ROLE_RESULT.qwen	{"kind":"child_role_result_qwen","producers":["CHILD.qwen.roletest"]}	
+INPUTS	600	CHILD_ROLE_RESULT.rel	{"kind":"child_role_result_rel","producers":["CHILD.rel.roletest"]}	
+INPUTS	601	CLAIM_CAND.lfm2	{"kind":"claim_candidate_lfm2","producers":["A5.lfm2.conv"]}	
+INPUTS	602	CLAIM_CAND.lfm3	{"kind":"claim_candidate_lfm3","producers":["A5.lfm3.conv"]}	
+INPUTS	603	CLAIM_CAND.qwen	{"kind":"claim_candidate_qwen","producers":["A3.confirm.boole","A3.confirm.prism","A4.5train"]}	
+INPUTS	605	FIXTURE	{"kind":"fixture_admission_any","producers":["SCREEN.static","SYNTH_FIX"]}	
+INPUTS	606	GUIDED_CAND	{"kind":"guided_candidate","producers":["A4.6","A4.6einit"]}	
+INPUTS	607	ONPOL.early	{"kind":"onpolicy_admission_early","producers":["A3.3desc.early"]}	
+INPUTS	608	ONPOL.late	{"kind":"onpolicy_admission_late","producers":["A3.3desc.late"]}	
+INPUTS	609	PARENT_ARCHIVE.lfm2	{"kind":"parent_archive_lfm2","producers":["B13.lfm2.gen"]}	
+INPUTS	610	PARENT_ARCHIVE.lfm3	{"kind":"parent_archive_lfm3","producers":["B13.lfm3.gen"]}	
+INPUTS	611	PARENT_ARCHIVE.qwen	{"kind":"parent_archive","producers":["A1.3parent"]}	
+INPUTS	612	PARENT_ATLAS	{"kind":"parent_atlas_qwen","producers":["ATLAS"]}	
+INPUTS	613	PARENT_ATLAS.lfm2	{"kind":"parent_atlas_lfm2","producers":["B13.lfm2.atlas"]}	
+INPUTS	614	PARENT_ATLAS.lfm3	{"kind":"parent_atlas_lfm3","producers":["B13.lfm3.atlas"]}	
+INPUTS	615	PARENT_PATHS	{"kind":"parent_item_paths_qwen","producers":["B10parent"]}	
+INPUTS	616	PARENT_PATHS.lfm2	{"kind":"parent_item_paths_lfm2","producers":["B13.lfm2.paths"]}	
+INPUTS	617	PARENT_PATHS.lfm3	{"kind":"parent_item_paths_lfm3","producers":["B13.lfm3.paths"]}	
+INPUTS	618	PILOT_PAIR	{"kind":"legal_fixed_file","producers":["A1.2import.prism","A4.1cov","RTN"]}	
+INPUTS	619	PRED_F	{"kind":"pred_form","producers":["A4.5score","T2score.cov"]}	
+INPUTS	620	PRED_R.boole	{"kind":"pred_rec_boole","producers":["A3.anchor.boole","A3.score.boole"]}	
+INPUTS	621	PRED_R.prism	{"kind":"pred_rec_prism","producers":["A1.3rel.prism","A3.score.prism"]}	
+INPUTS	622	PROXY_ADMIT	{"kind":"proxy_admission_any","producers":["SCREEN.static"]}	
+INPUTS	623	RECIPE_SEL	{"kind":"recipe_selection","producers":["A4.4","A4.6sel","A4.7sel"]}	
+INPUTS	624	REC_CAND.boole	{"kind":"rec_cand_boole","producers":["A3.4","A3.4b"]}	
+INPUTS	625	REC_CAND.prism	{"kind":"rec_cand_prism","producers":["A3.1","A3.2","A3.3early","A3.3late"]}	
+INPUTS	626	REC_CKPT1.boole	{"kind":"ckpt1_boole","producers":["A3.ckptsel.boole"]}	
+INPUTS	627	REC_CKPT1.prism	{"kind":"ckpt1_prism","producers":["A3.ckptsel.prism"]}	
+INPUTS	628	REC_CKPT2.prism	{"kind":"ckpt2_prism","producers":["A3.ckptsel.prism2"]}	
+INPUTS	629	REC_SEL.boole	{"kind":"rec_selection_boole","producers":["A3.sel.boole"]}	
+INPUTS	630	REC_SEL.prism	{"kind":"rec_selection_prism","producers":["A3.sel.prism"]}	
+INPUTS	631	RELEASED_FILE	{"kind":"released_binary","producers":["A1.2import.boole","A1.2import.prism"]}	
+INPUTS	632	REPL_TARGET.T4	{"kind":"awarded_qwen","producers":["T4"]}	
+INPUTS	633	REPL_TARGET.T5a	{"kind":"awarded_lfm2","producers":["T5a"]}	
+INPUTS	634	REPL_TARGET.T5b	{"kind":"awarded_lfm3","producers":["T5b"]}	
+INPUTS	635	REPL_TARGET.T8	{"kind":"awarded_qwen","producers":["T8"]}	
+INPUTS	636	ROLE_HYP	{"kind":"role_hypothesis","producers":["B6","B8.first","B8.site"]}	
+INPUTS	637	ROLE_HYP.lfm2	{"kind":"role_hypothesis_lfm2","producers":["B13.lfm2.disc"]}	
+INPUTS	638	ROLE_HYP.lfm3	{"kind":"role_hypothesis_lfm3","producers":["B13.lfm3.disc"]}	
+INPUTS	639	ROLE_RESULT	{"kind":"role_result","producers":["B8.roletest"]}	
+INPUTS	640	ROLE_RESULT.lfm2	{"kind":"role_result_lfm2","producers":["B13.lfm2.roletest"]}	
+INPUTS	641	ROLE_RESULT.lfm3	{"kind":"role_result_lfm3","producers":["B13.lfm3.roletest"]}	
+INPUTS	642	STAGE1.boole	{"kind":"stage1_boole","producers":["A3.4"]}	
+INPUTS	643	STAGE1.prism	{"kind":"stage1_prism","producers":["A3.1"]}	
+INPUTS	644	STAGE2.prism	{"kind":"stage2_prism","producers":["A3.2"]}	
+INPUTS	645	STAGE_CERT	{"kind":"stage_cert","producers":["A4.4cut"]}	
+INPUTS	646	START_CAND	{"kind":"start_candidate","producers":["A4.1cov","A4.2","A4.startgen","RTN"]}	
+INPUTS	647	START_SEL	{"kind":"start_selection","producers":["A4.startsel"]}	
+INPUTS	648	X2_FILE	{"kind":"strict_file","producers":["A2.4","A3.1","A3.2","A3.3early","A3.3late","A3.4","A3.4b","A3.confirm.boole","A3.confirm.prism","A4.1Lr","A4.1cov","A4.2","A4.4arm0","A4.4armN","A4.4armRaw","A4.4pilot","A4.5train","A4.6","A4.6einit","A4.7","A4.startgen","A6.fresh.T4","A6.fresh.T8","A6.replay.T4","A6.replay.T8","RTN"]}	
+INPUTS	675	X2_FILE.lfm2	{"kind":"strict_file_lfm2","producers":["A5.lfm2.conv","A5.lfm2.floor","A6.fresh.T5a","A6.replay.T5a"]}	
+INPUTS	677	X2_FILE.lfm3	{"kind":"strict_file_lfm3","producers":["A5.lfm3.conv","A5.lfm3.floor","A6.fresh.T5b","A6.replay.T5b"]}	
+INPUTS	679	X5	{"kind":"binary_archive","producers":["A3.anchor.boole","A3.score.boole","A3.score.prism","A4.5score","A6.freshscore.T4","A6.freshscore.T8","A6.replayscore.T4","A6.replayscore.T8","AUDITSCORE.qwen","T2score.cov","T2score.rtn"]}	
+INPUTS	691	X5.lfm2	{"kind":"binary_archive_lfm2","producers":["A5.lfm2.floorscore","A5.lfm2.score","A6.freshscore.T5a","A6.replayscore.T5a","AUDITSCORE.lfm2"]}	
+INPUTS	697	X5.lfm3	{"kind":"binary_archive_lfm3","producers":["A5.lfm3.floorscore","A5.lfm3.score","A6.freshscore.T5b","A6.replayscore.T5b","AUDITSCORE.lfm3"]}	
+INPUTS	703	X5.rel	{"kind":"released_archive","producers":["A1.3rel.boole","A1.3rel.prism"]}	
+EDGE_POLICY	238	('A1.5desc', 'A1.5gen')	{"reason":"the screen reads each generated batch","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	240	('A2.4adm', 'A2.4')	{"reason":"admission reads the projection run's outcome and records NOT_ADMITTED with a reason","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	243	('A3.3desc.early', 'A3.3gen.early')	{"reason":"the screen reads each generated batch","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	245	('A3.3desc.late', 'A3.3gen.late')	{"reason":"the screen reads each generated batch","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	247	('A4.1Lr', 'A4.1Lf')	{"reason":"the retraining ladder uses the forward ladder if it ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	249	('A4.2', 'A4.3')	{"reason":"the compensating start uses the proxy pilots if they ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	251	('A4.4spec', 'A4.3')	{"reason":"the specification uses the proxy pilots if they ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	253	('A4.7sel', 'A4.7')	{"reason":"selection reads each further candidate's training outcome","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	255	('A5.lfm2.desc', 'A5.lfm2.gen')	{"reason":"the screen reads each generated batch","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	257	('A5.lfm3.desc', 'A5.lfm3.gen')	{"reason":"the screen reads each generated batch","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	259	('B13freeze', 'B4p')	{"reason":"the freeze records the first measurement if it ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	261	('B4d', 'B4p')	{"reason":"the damage view uses the parent measurement if it ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	263	('B4d.boole', 'B4p')	{"reason":"the damage view uses the parent measurement if it ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	265	('B7sem', 'B6')	{"reason":"semantic wiring uses labels if they ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	267	('B8.confirm', 'B8.site')	{"reason":"closure confirmation reads each site discovery's outcome","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	269	('B8.first', 'B6')	{"reason":"discovery uses labels and semantic wiring if they ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	271	('B8.first', 'B7sem')	{"reason":"discovery uses labels and semantic wiring if they ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	273	('B8.site', 'B6')	{"reason":"discovery uses labels and semantic wiring if they ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	275	('B8.site', 'B7sem')	{"reason":"discovery uses labels and semantic wiring if they ran","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	277	('BROAD_CLAIM.lfm2', 'A5.lfm2.score')	{"reason":"the broad claim joins H's verdict with the R evidence of the same cohort","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	280	('BROAD_CLAIM.lfm2', 'H_CONFIRM.lfm2')	{"reason":"the broad claim joins H's verdict with the R evidence of the same cohort","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	283	('BROAD_CLAIM.lfm3', 'A5.lfm3.score')	{"reason":"the broad claim joins H's verdict with the R evidence of the same cohort","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	286	('BROAD_CLAIM.lfm3', 'H_CONFIRM.lfm3')	{"reason":"the broad claim joins H's verdict with the R evidence of the same cohort","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	289	('BROAD_CLAIM.qwen', 'A4.5score')	{"reason":"the broad claim joins H's verdict with the R evidence of the same cohort","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	292	('BROAD_CLAIM.qwen', 'H_CONFIRM.qwen')	{"reason":"the broad claim joins H's verdict with the R evidence of the same cohort","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	295	('F-rungs', 'A4.5score')	{"reason":"the rung reads the scored cohort's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	297	('FAM_INTEGRITY.lfm2', 'A5.lfm2.parent')	{"reason":"family integrity reads the parent scorer's record","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	299	('FAM_INTEGRITY.lfm3', 'A5.lfm3.parent')	{"reason":"family integrity reads the parent scorer's record","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	301	('QUAL', 'A4.5score')	{"reason":"qualification reads the scored cohort's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	303	('R-rungs.boole', 'A3.score.boole')	{"reason":"a rung reads a scored cohort's verdict, whatever it is","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	305	('R-rungs.prism', 'A3.score.prism')	{"reason":"a rung reads a scored cohort's verdict, whatever it is","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	307	('RACE_COMPLETE', 'A4.1Lf')	{"reason":"completeness reads each registered arm, cut and start's record","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	309	('RACE_COMPLETE', 'A4.2')	{"reason":"completeness reads each registered arm, cut and start's record","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	311	('RACE_COMPLETE', 'A4.4arm0')	{"reason":"completeness reads each registered arm, cut and start's record","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	313	('RACE_COMPLETE', 'A4.4armN')	{"reason":"completeness reads each registered arm, cut and start's record","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+EDGE_POLICY	315	('RACE_COMPLETE', 'A4.4armRaw')	{"reason":"completeness reads each registered arm, cut and start's record","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	317	('RACE_COMPLETE', 'A4.4cut')	{"reason":"completeness reads each registered arm, cut and start's record","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	319	('RULER_INTEGRITY', 'A1.3rel.boole')	{"reason":"the comparators' scored evidence, whatever the verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	321	('RULER_INTEGRITY', 'A1.3rel.prism')	{"reason":"the comparators' scored evidence, whatever the verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	323	('RULER_INTEGRITY_CORE', 'A1.3parent')	{"reason":"the integrity predicate reads the parent scorer's valid terminal record","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	326	('S4.boole', 'A2.3.boole')	{"reason":"S4 joins both views' outcomes","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	328	('S4.boole', 'B4d.boole')	{"reason":"S4 joins both views' outcomes","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	329	('S4.prism', 'A2.3')	{"reason":"S4 joins both views' outcomes","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	330	('S4.prism', 'B4d')	{"reason":"S4 joins both views' outcomes","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	331	('T3', 'A4.4audit')	{"reason":"the design run is complete only with the reserve audit's record","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	333	('T4', 'A4.5score')	{"reason":"the claim reads the scored cohort's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	335	('T5a', 'A5.lfm2.score')	{"reason":"the claim reads the scored transfer's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	337	('T5b', 'A5.lfm3.score')	{"reason":"the claim reads the scored transfer's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	339	('T6', 'A4.5score')	{"reason":"the comparison reads the scored cohort's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	341	('T6-LFM2', 'A5.lfm2.score')	{"reason":"the comparison reads the scored transfer's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	343	('T6-LFM3', 'A5.lfm3.score')	{"reason":"the comparison reads the scored transfer's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	345	('T7a.T4', 'A6.replayscore.T4')	{"reason":"replication reads the replay score's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	347	('T7a.T5a', 'A6.replayscore.T5a')	{"reason":"replication reads the replay score's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	349	('T7a.T5b', 'A6.replayscore.T5b')	{"reason":"replication reads the replay score's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	351	('T7a.T8', 'A6.replayscore.T8')	{"reason":"replication reads the replay score's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	353	('T7b.T4', 'A6.freshscore.T4')	{"reason":"replication reads the fresh score's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	355	('T7b.T5a', 'A6.freshscore.T5a')	{"reason":"replication reads the fresh score's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	357	('T7b.T5b', 'A6.freshscore.T5b')	{"reason":"replication reads the fresh score's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	359	('T7b.T8', 'A6.freshscore.T8')	{"reason":"replication reads the fresh score's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	361	('T8', 'A4.5score')	{"reason":"the claim reads the scored cohort's verdict","statuses":["FAIL","INCONCLUSIVE","PASS"]}	
+EDGE_POLICY	363	('VALID_WIRING', 'B7sem')	{"reason":"validation reads the semantic build's outcome","statuses":["FAIL","INCONCLUSIVE","PASS","UNAVAILABLE"]}	
+DECLASSIFY	372	ADMIT_D	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["B2.screen","EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A1.4","A2.3","A2.3.boole","A2.4swap","A4.1Lf","B11.qwen","B11.rel","B11.rel.boole","B11.rel.prism","B12","B2","B3","B4.basis","B4d","B4d.boole","B4p","B5native","B5overlay","B6","B7cov","B7sem","B8.confirm","B8.first","B8.roletest","B8.site","B9","CHILD.qwen.disc","CHILD.qwen.joint","CHILD.qwen.roletest","CHILD.qwen.sites","CHILD.qwen.struct","CHILD.rel.disc","CHILD.rel.joint","CHILD.rel.roletest","CHILD.rel.sites","CHILD.rel.struct"]}	
+DECLASSIFY	410	ADMIT_D.lfm2	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["B11.lfm2","B13.lfm2.disc","B13.lfm2.joint","B13.lfm2.roletest","B13.lfm2.sites","B13.lfm2.struct","CHILD.lfm2.disc","CHILD.lfm2.joint","CHILD.lfm2.roletest","CHILD.lfm2.sites","CHILD.lfm2.struct"]}	
+DECLASSIFY	423	ADMIT_D.lfm3	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["B11.lfm3","B13.lfm3.disc","B13.lfm3.joint","B13.lfm3.roletest","B13.lfm3.sites","B13.lfm3.struct","CHILD.lfm3.disc","CHILD.lfm3.joint","CHILD.lfm3.roletest","CHILD.lfm3.sites","CHILD.lfm3.struct"]}	
+DECLASSIFY	436	ADMIT_ENG	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN.static"],"to":["A5.check350"]}	
+DECLASSIFY	439	ADMIT_PROMPTS	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A1.5gen","A3.3gen.early","A3.3gen.late"]}	
+DECLASSIFY	442	ADMIT_PROMPTS.lfm2	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A5.lfm2.gen"]}	
+DECLASSIFY	445	ADMIT_PROMPTS.lfm3	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A5.lfm3.gen"]}	
+DECLASSIFY	448	ADMIT_TGEN	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["A1.5desc","EXCLUSION.pub"],"to":["A1.5","A1.7","A3.1","A3.2","A3.4","A3.4b","A3.confirm.boole","A3.confirm.prism","A4.1Lr","A4.4arm0","A4.4armN","A4.4pilot","A4.5train","A4.6","A4.6einit","A4.7","A6.fresh.T4","A6.fresh.T8","A6.replay.T4","A6.replay.T8"]}	
+DECLASSIFY	470	ADMIT_TGEN.lfm2	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["A5.lfm2.desc","EXCLUSION.pub"],"to":["A5.lfm2.conv","A6.fresh.T5a","A6.replay.T5a"]}	
+DECLASSIFY	473	ADMIT_TGEN.lfm3	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["A5.lfm3.desc","EXCLUSION.pub"],"to":["A5.lfm3.conv","A6.fresh.T5b","A6.replay.T5b"]}	
+DECLASSIFY	476	ADMIT_TRAW	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A4.4armRaw"]}	
+DECLASSIFY	479	ADMIT_VFINAL	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["A1.4draw","EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A4.7vdraw","V_READY"]}	
+DECLASSIFY	482	ADMIT_VPILOT	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A1.4","A2.4","A4.1Lf"]}	
+DECLASSIFY	485	CALIB_T	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A4.1cov","A4.2","A4.startgen"]}	
+DECLASSIFY	488	CALIB_T.lfm2	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A5.lfm2.floor"]}	
+DECLASSIFY	491	CALIB_T.lfm3	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN","SCREEN.static"],"to":["A5.lfm3.floor"]}	
+DECLASSIFY	494	EXCLUSION.pub	{"fields":["opaque_id"],"from":["EXCLUSION_LOCK","PLAN_CLOSED"],"to":["ADMIT_D","ADMIT_D.lfm2","ADMIT_D.lfm3","ADMIT_ENG","ADMIT_PROMPTS","ADMIT_PROMPTS.lfm2","ADMIT_PROMPTS.lfm3","ADMIT_TGEN","ADMIT_TGEN.lfm2","ADMIT_TGEN.lfm3","ADMIT_TRAW","ADMIT_VFINAL","ADMIT_VPILOT","CALIB_T","CALIB_T.lfm2","CALIB_T.lfm3","ONPOL.early","ONPOL.late","PROXY_ADMIT"]}	
+DECLASSIFY	515	F2	{"fields":["recipe_identity","recipe_version","target_specs"],"from":["A5.lfm2.pin","A5.lfm3.pin","D3","FAM_LOCK.lfm2","FAM_LOCK.lfm3","PLAN_CLOSED","QUAL"],"to":["A5.check350","A5.lfm2.conv","A5.lfm2.floor","A5.lfm2.gen","A5.lfm2.parent","A5.lfm3.conv","A5.lfm3.floor","A5.lfm3.gen","A5.lfm3.parent","REQ.lfm2","REQ.lfm3","T6_CMP.lfm2","T6_CMP.lfm3"]}	
+DECLASSIFY	530	FIXTURE	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["SCREEN.static","SYNTH_FIX"],"to":["A1.1","A1.2c","A2.3pre","A2.3pre.boole","A5.check350","A5.lfm2.pin","A5.lfm3.pin","B3.parity"]}	
+DECLASSIFY	540	ONPOL.early	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["A3.3desc.early","EXCLUSION.pub"],"to":["A3.3early"]}	
+DECLASSIFY	543	ONPOL.late	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["A3.3desc.late","EXCLUSION.pub"],"to":["A3.3late"]}	
+DECLASSIFY	546	PROXY_ADMIT	{"fields":["admission_id","manifest_hash","membership_hash"],"from":["EXCLUSION.pub","SCREEN.static"],"to":["A4.3"]}	
+DECLASSIFY	549	RECEIPT.a45	{"fields":["request_id","slot"],"from":["DISP.a45"],"to":["A4.7"]}	
+DECLASSIFY	550	RECEIPT.lfm2	{"fields":["request_id","slot"],"from":["DISP.lfm2"],"to":["A5.lfm2.floorscore","A5.lfm3.score","T6_CMP.lfm2"]}	
+DECLASSIFY	553	RECEIPT.lfm3	{"fields":["request_id","slot"],"from":["DISP.lfm3"],"to":["A5.lfm3.floorscore","T6_CMP.lfm3"]}	
+DECLASSIFY	556	REPL_TARGET.T4	{"fields":["recipe_identity","cohort_ids","protocol","margins"],"from":["D7","T4"],"to":["A6.fresh.T4","A6.replay.T4"]}	
+DECLASSIFY	559	REPL_TARGET.T5a	{"fields":["recipe_identity","cohort_ids","protocol","margins"],"from":["D7","T5a"],"to":["A6.fresh.T5a","A6.replay.T5a"]}	
+DECLASSIFY	562	REPL_TARGET.T5b	{"fields":["recipe_identity","cohort_ids","protocol","margins"],"from":["D7","T5b"],"to":["A6.fresh.T5b","A6.replay.T5b"]}	
+DECLASSIFY	565	REPL_TARGET.T8	{"fields":["recipe_identity","cohort_ids","protocol","margins"],"from":["D7","T8"],"to":["A6.fresh.T8","A6.replay.T8"]}	
+DECLASSIFY	568	RULER_ITEMS.pub	{"fields":["opaque_id"],"from":["PLAN_CLOSED","RULER_ITEMS"],"to":["B13.lfm2.lock","B13.lfm3.lock","F0","FAM_LOCK.lfm2","FAM_LOCK.lfm3"]}	
+RECEIPTS	366	a45	{"fields":["request_id","slot"],"source":"A4.5score","to":["A4.7"]}	
+RECEIPTS	367	lfm2	{"fields":["request_id","slot"],"source":"A5.lfm2.score","to":["A5.lfm2.floorscore","A5.lfm3.score","T6_CMP.lfm2"]}	
+RECEIPTS	370	lfm3	{"fields":["request_id","slot"],"source":"A5.lfm3.score","to":["A5.lfm3.floorscore","T6_CMP.lfm3"]}	
+CROSS_SCOPE	787	('A5.lfm3.conv', 'A5.check350')	["A5.lfm3.conv","A5.check350"]	
+CROSS_SCOPE	787	('A5.lfm3.score', 'RECEIPT.lfm2')	["A5.lfm3.score","RECEIPT.lfm2"]	
+CROSS_SCOPE	787	('B13.lfm2.struct', 'B13freeze')	["B13.lfm2.struct","B13freeze"]	
+CROSS_SCOPE	787	('B13.lfm3.struct', 'B13freeze')	["B13.lfm3.struct","B13freeze"]	
+KIND_OWNER	705	anchor_form	["ANCHOR_F"]	
+KIND_OWNER	706	anchor_rec_boole	["ANCHOR_R.boole"]	
+KIND_OWNER	707	anchor_rec_prism	["ANCHOR_R.prism"]	
+KIND_OWNER	708	arm_checkpoint	["ARM_CKPT"]	
+KIND_OWNER	709	awarded_lfm2	["REPL_TARGET.T5a"]	
+KIND_OWNER	710	awarded_lfm3	["REPL_TARGET.T5b"]	
+KIND_OWNER	711	awarded_qwen	["REPL_TARGET.T4","REPL_TARGET.T8"]	
+KIND_OWNER	712	basis	["BASIS"]	
+KIND_OWNER	713	binary_archive	["X5"]	
+KIND_OWNER	714	binary_archive_lfm2	["X5.lfm2"]	
+KIND_OWNER	715	binary_archive_lfm3	["X5.lfm3"]	
+KIND_OWNER	716	calib_admission_lfm2	["CALIB_T.lfm2"]	
+KIND_OWNER	717	calib_admission_lfm3	["CALIB_T.lfm3"]	
+KIND_OWNER	718	calib_admission_qwen	["CALIB_T"]	
+KIND_OWNER	719	child_role_hypothesis_lfm2	["CHILD_ROLE_HYP.lfm2"]	
+KIND_OWNER	720	child_role_hypothesis_lfm3	["CHILD_ROLE_HYP.lfm3"]	
+KIND_OWNER	721	child_role_hypothesis_qwen	["CHILD_ROLE_HYP.qwen"]	
+KIND_OWNER	722	child_role_hypothesis_rel	["CHILD_ROLE_HYP.rel"]	
+KIND_OWNER	723	child_role_result_lfm2	["CHILD_ROLE_RESULT.lfm2"]	
+KIND_OWNER	724	child_role_result_lfm3	["CHILD_ROLE_RESULT.lfm3"]	
+KIND_OWNER	725	child_role_result_qwen	["CHILD_ROLE_RESULT.qwen"]	
+KIND_OWNER	726	child_role_result_rel	["CHILD_ROLE_RESULT.rel"]	
+KIND_OWNER	727	ckpt1_boole	["REC_CKPT1.boole"]	
+KIND_OWNER	728	ckpt1_prism	["REC_CKPT1.prism"]	
+KIND_OWNER	729	ckpt2_prism	["REC_CKPT2.prism"]	
+KIND_OWNER	730	claim_candidate_lfm2	["CLAIM_CAND.lfm2"]	
+KIND_OWNER	731	claim_candidate_lfm3	["CLAIM_CAND.lfm3"]	
+KIND_OWNER	732	claim_candidate_qwen	["CLAIM_CAND.qwen"]	
+KIND_OWNER	733	d_admission_lfm2	["ADMIT_D.lfm2"]	
+KIND_OWNER	734	d_admission_lfm3	["ADMIT_D.lfm3"]	
+KIND_OWNER	735	d_admission_qwen	["ADMIT_D"]	
+KIND_OWNER	736	eng_admission_lfm2	["ADMIT_ENG"]	
+KIND_OWNER	737	fixture_admission_any	["FIXTURE"]	
+KIND_OWNER	738	guided_candidate	["GUIDED_CAND"]	
+KIND_OWNER	739	legal_fixed_file	["PILOT_PAIR"]	
+KIND_OWNER	740	onpolicy_admission_early	["ONPOL.early"]	
+KIND_OWNER	741	onpolicy_admission_late	["ONPOL.late"]	
+KIND_OWNER	742	parent_archive	["PARENT_ARCHIVE.qwen"]	
+KIND_OWNER	743	parent_archive_lfm2	["PARENT_ARCHIVE.lfm2"]	
+KIND_OWNER	744	parent_archive_lfm3	["PARENT_ARCHIVE.lfm3"]	
+KIND_OWNER	745	parent_atlas_lfm2	["PARENT_ATLAS.lfm2"]	
+KIND_OWNER	746	parent_atlas_lfm3	["PARENT_ATLAS.lfm3"]	
+KIND_OWNER	747	parent_atlas_qwen	["PARENT_ATLAS"]	
+KIND_OWNER	748	parent_item_paths_lfm2	["PARENT_PATHS.lfm2"]	
+KIND_OWNER	749	parent_item_paths_lfm3	["PARENT_PATHS.lfm3"]	
+KIND_OWNER	750	parent_item_paths_qwen	["PARENT_PATHS"]	
+KIND_OWNER	751	pred_form	["PRED_F"]	
+KIND_OWNER	752	pred_rec_boole	["PRED_R.boole"]	
+KIND_OWNER	753	pred_rec_prism	["PRED_R.prism"]	
+KIND_OWNER	754	prompt_admission_lfm2	["ADMIT_PROMPTS.lfm2"]	
+KIND_OWNER	755	prompt_admission_lfm3	["ADMIT_PROMPTS.lfm3"]	
+KIND_OWNER	756	prompt_admission_qwen	["ADMIT_PROMPTS"]	
+KIND_OWNER	757	proxy_admission_any	["PROXY_ADMIT"]	
+KIND_OWNER	758	raw_admission_qwen	["ADMIT_TRAW"]	
+KIND_OWNER	759	rec_cand_boole	["REC_CAND.boole"]	
+KIND_OWNER	760	rec_cand_prism	["REC_CAND.prism"]	
+KIND_OWNER	761	rec_selection_boole	["REC_SEL.boole"]	
+KIND_OWNER	762	rec_selection_prism	["REC_SEL.prism"]	
+KIND_OWNER	763	recipe_selection	["RECIPE_SEL"]	
+KIND_OWNER	764	released_archive	["X5.rel"]	
+KIND_OWNER	765	released_binary	["RELEASED_FILE"]	
+KIND_OWNER	766	role_hypothesis	["ROLE_HYP"]	
+KIND_OWNER	767	role_hypothesis_lfm2	["ROLE_HYP.lfm2"]	
+KIND_OWNER	768	role_hypothesis_lfm3	["ROLE_HYP.lfm3"]	
+KIND_OWNER	769	role_result	["ROLE_RESULT"]	
+KIND_OWNER	770	role_result_lfm2	["ROLE_RESULT.lfm2"]	
+KIND_OWNER	771	role_result_lfm3	["ROLE_RESULT.lfm3"]	
+KIND_OWNER	772	stage1_boole	["STAGE1.boole"]	
+KIND_OWNER	773	stage1_prism	["STAGE1.prism"]	
+KIND_OWNER	774	stage2_prism	["STAGE2.prism"]	
+KIND_OWNER	775	stage_cert	["STAGE_CERT"]	
+KIND_OWNER	776	start_candidate	["START_CAND"]	
+KIND_OWNER	777	start_selection	["START_SEL"]	
+KIND_OWNER	778	strict_file	["X2_FILE"]	
+KIND_OWNER	779	strict_file_lfm2	["X2_FILE.lfm2"]	
+KIND_OWNER	780	strict_file_lfm3	["X2_FILE.lfm3"]	
+KIND_OWNER	781	target_admission	["ADMIT_TGEN"]	
+KIND_OWNER	782	target_admission_lfm2	["ADMIT_TGEN.lfm2"]	
+KIND_OWNER	783	target_admission_lfm3	["ADMIT_TGEN.lfm3"]	
+KIND_OWNER	784	vfinal_admission_qwen	["ADMIT_VFINAL"]	
+KIND_OWNER	785	vpilot_admission_qwen	["ADMIT_VPILOT"]	
