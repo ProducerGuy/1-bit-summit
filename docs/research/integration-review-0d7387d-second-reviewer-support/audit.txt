@@ -1,0 +1,164 @@
+Baseline: []
+  schedule {'A5.lfm2.score': 'TECH'} {'DISP.lfm2': 'OPERATIONAL', 'RECEIPT.lfm2': 'PASS', 'DISP.lfm3': 'OPERATIONAL', 'RECEIPT.lfm3': 'PASS', 'A5.lfm3.score': 'PASS', 'T5b': 'PASS'}
+  schedule {'REQ.lfm2': 'FAIL'} {'REQ.lfm2': 'FAIL', 'A5.lfm2.score': 'PASS', 'DISP.lfm2': 'NOT_RUN', 'RECEIPT.lfm2': 'NOT_RUN', 'AUDITSCORE.lfm3': 'PASS', 'A5.lfm3.score': 'NOT_RUN'}
+  schedule {'RA_eval': 'FAIL'} {'REQ.a45': 'PASS', 'DISP.a45': 'OPERATIONAL', 'RECEIPT.a45': 'PASS', 'A4.7': 'PASS'}
+  schedule {'A4.5train': 'FAIL'} {'A3.confirm.prism': 'PASS', 'H_CONFIRM.qwen': 'PASS', 'A4.5score': 'NOT_RUN', 'BROAD_CLAIM.qwen': 'NOT_RUN'}
+  schedule {'A2.3pre': 'FAIL', 'A2.3pre.boole': 'FAIL'} {'B4d': 'NOT_RUN', 'B4d.boole': 'NOT_RUN', 'B11.rel.prism': 'PASS', 'B11.rel.boole': 'PASS', 'MAP-GAUGE': 'PASS'}
+  schedule {'B4.basis': 'FAIL'} {'B4p': 'UNAVAILABLE', 'B4d': 'PASS', 'B4d.boole': 'PASS'}
+  schedule {'T6_REG': 'BLOCKED'} {'A4.5score': 'PASS', 'T6_REG': 'NOT_RUN', 'T6': 'NOT_RUN'}
+  schedule {'A1.3rel.prism': 'FAIL'} {'RULER_INTEGRITY': 'PASS', 'T0': 'PASS'}
+
+M01 T1 without runtime generation
+  frozen ACCEPTED
+  schedule {'A1.2c': 'FAIL'} {'A1.2c': 'FAIL', 'T1': 'PASS'}
+  shipped-derive ACCEPTED
+  schedule {'A1.2c': 'FAIL'} {'A1.2c': 'FAIL', 'T1': 'PASS'}
+  all-topology ACCEPTED
+  schedule {'A1.2c': 'FAIL'} {'A1.2c': 'FAIL', 'T1': 'PASS'}
+
+M02 layout without byte inventory
+  frozen ACCEPTED
+  shipped-derive ACCEPTED
+  all-topology ACCEPTED
+
+M03 wrong scoped campaign
+  frozen REJECTED: A1.2c: declared ra ['RA_data'], contract ['RA_ref']
+  shipped-derive ACCEPTED
+  schedule {} {'A1.2c': 'PASS'}
+  all-topology ACCEPTED
+  schedule {} {'A1.2c': 'PASS'}
+
+M04 H leaks to evaluator with edited flow
+  frozen REJECTED: done edge with no exact policy entry: A1.3tern -> H_CONFIRM.qwen
+  shipped-derive REJECTED: done edge with no exact policy entry: A1.3tern -> H_CONFIRM.qwen
+  all-topology ACCEPTED
+
+M05 receipt extra globally allowed field
+  frozen ACCEPTED
+  shipped-derive ACCEPTED
+  all-topology ACCEPTED
+
+M06 disposition unnecessarily reads award
+  frozen ACCEPTED
+  shipped-derive ACCEPTED
+  all-topology ACCEPTED
+
+M07 drop a required raw arm record
+  frozen REJECTED: policy entry with no matching done edge: RACE_COMPLETE -> A4.4armRaw
+  shipped-derive REJECTED: policy entry with no matching done edge: RACE_COMPLETE -> A4.4armRaw
+  all-topology ACCEPTED
+  schedule {'A4.4armRaw': 'BLOCKED'} {'RACE_COMPLETE': 'PASS', 'T3': 'PASS'}
+
+M08 remove first transfer receipt from second scorer
+  frozen REJECTED: registered receipt recipient lacks its receipt edge: A5.lfm3.score -> RECEIPT.lfm2
+  shipped-derive REJECTED: registered receipt recipient lacks its receipt edge: A5.lfm3.score -> RECEIPT.lfm2
+  all-topology ACCEPTED
+  schedule {'REQ.lfm2': 'FAIL'} {'A5.lfm2.score': 'PASS', 'RECEIPT.lfm2': 'NOT_RUN', 'A5.lfm3.score': 'PASS'}
+
+M09 T8 cert masquerades as T4 replication target
+  frozen REJECTED: producers of REPL_TARGET.T4 are ['T8'], contract ['T4'] | emitters of kind awarded_qwen not listed by ['REPL_TARGET.T4', 'REPL_TARGET.T8']: ['T4'] | declassifier REPL_TARGET.T4 takes ['D7', 'T4', 'T8'], contract ['D7', 'T4']
+  shipped-derive REJECTED: emitters of kind awarded_qwen not listed by ['REPL_TARGET.T4', 'REPL_TARGET.T8']: ['T4'] | declassifier REPL_TARGET.T4 takes ['D7', 'T4', 'T8'], contract ['D7', 'T4']
+  all-topology REJECTED: emitters of kind awarded_qwen not listed by ['REPL_TARGET.T4', 'REPL_TARGET.T8']: ['T4']
+
+M10 child uses parent floor
+  frozen REJECTED: CHILD.qwen.sites: declared floor 'B3', contract 'CHILD.qwen.struct'
+  shipped-derive ACCEPTED
+  all-topology ACCEPTED
+
+M11 technical scorer record counts as done
+  frozen ACCEPTED
+  schedule {'A4.5score': 'TECH'} {'A4.5score': 'TECH', 'T4': 'PASS'}
+  shipped-derive ACCEPTED
+  schedule {'A4.5score': 'TECH'} {'A4.5score': 'TECH', 'T4': 'PASS'}
+  all-topology ACCEPTED
+  schedule {'A4.5score': 'TECH'} {'A4.5score': 'TECH', 'T4': 'PASS'}
+
+M12 weakening independent operation obligation
+  frozen ACCEPTED
+  schedule {'RULER_INTEGRITY_CORE': 'FAIL'} {'A1.3tern': 'PASS'}
+  shipped-derive ACCEPTED
+  schedule {'RULER_INTEGRITY_CORE': 'FAIL'} {'A1.3tern': 'PASS'}
+  all-topology ACCEPTED
+  schedule {'RULER_INTEGRITY_CORE': 'FAIL'} {'A1.3tern': 'PASS'}
+
+M13 early recovery made to wait on unrelated proxy pilots
+  frozen ACCEPTED
+  schedule {'A4.3': 'BLOCKED'} {'A3.1': 'NOT_RUN'}
+  shipped-derive ACCEPTED
+  schedule {'A4.3': 'BLOCKED'} {'A3.1': 'NOT_RUN'}
+  all-topology ACCEPTED
+  schedule {'A4.3': 'BLOCKED'} {'A3.1': 'NOT_RUN'}
+
+M14 empty OPEN class makes closure vacuous
+  frozen ACCEPTED
+  shipped-derive ACCEPTED
+  all-topology ACCEPTED
+
+M15 qualification itself may read extra unrelated evaluation award
+  frozen ACCEPTED
+  shipped-derive ACCEPTED
+  all-topology ACCEPTED
+
+M16 add status-free receipt recipient unrelated to request
+  frozen REJECTED: receipt edge not to a registered recipient of a receipt endpoint: A2.4fp.opt -> RECEIPT.a45 | A2.4fp.opt receives from declassifier RECEIPT.a45 without being a registered recipient
+  shipped-derive REJECTED: receipt edge not to a registered recipient of a receipt endpoint: A2.4fp.opt -> RECEIPT.a45 | A2.4fp.opt receives from declassifier RECEIPT.a45 without being a registered recipient
+  all-topology ACCEPTED
+
+M17 exact score obligation stripped and operation pin edited
+  frozen REJECTED: A1.3tern: declared role 'dev', contract 'evaluator'
+  shipped-derive REJECTED: flow not allowed: RULER_INTEGRITY_CORE (evaluator) -> A1.3tern (dev)
+  all-topology REJECTED: flow not allowed: RULER_INTEGRITY_CORE (evaluator) -> A1.3tern (dev)
+
+Instance helper checks:
+join wrong artifact/cohort True
+join empty scope True
+complete set duplicate universe ok
+complete set FAIL status ok
+version fork + two roots ok
+disp arbitrary FAIL True
+receipt bogus disposition {'request_id': 'r', 'slot': 1}
+shipped derive keys ['INPUTS', 'KIND_OWNER', 'NODES']
+
+M18 graph input kind differs from frozen contract
+  frozen ACCEPTED
+  shipped-derive REJECTED: producer A1.2import.prism of PILOT_PAIR does not emit kind strict_file
+  all-topology REJECTED: producer A1.2import.prism of PILOT_PAIR does not emit kind strict_file
+
+M19 a missing scope field treated as explicit null
+  frozen REJECTED: EXCEPTION (not a named rejection): KeyError: 'lin'
+  shipped-derive REJECTED: EXCEPTION (not a named rejection): KeyError: 'lin'
+  all-topology REJECTED: EXCEPTION (not a named rejection): KeyError: 'lin'
+
+M20 remove exact asset-layout prerequisite from a strict packing job
+  frozen REJECTED: RTN does pack but does not rest on A1.2build
+  shipped-derive REJECTED: RTN does pack but does not rest on A1.2build
+  all-topology REJECTED: RTN does pack but does not rest on A1.2build
+
+M21 both Qwen award input types accept the other award
+  frozen REJECTED: producers of REPL_TARGET.T4 are ['T8'], contract ['T4'] | producers of REPL_TARGET.T8 are ['T4'], contract ['T8'] | declassifier REPL_TARGET.T4 takes ['D7', 'T4', 'T8'], contract ['D7', 'T4']
+  shipped-derive REJECTED: declassifier REPL_TARGET.T4 takes ['D7', 'T4', 'T8'], contract ['D7', 'T4'] | declassifier REPL_TARGET.T8 takes ['D7', 'T4', 'T8'], contract ['D7', 'T8']
+  all-topology ACCEPTED
+
+M22 a pass edge is duplicated
+  frozen ACCEPTED
+  shipped-derive ACCEPTED
+  all-topology ACCEPTED
+
+M23 an unused F2 recipient remains in declassifier contract
+  frozen ACCEPTED
+  shipped-derive ACCEPTED
+  all-topology ACCEPTED
+
+Baseline policy distinctions:
+T4 PASS {'REPL_TARGET.T4': 'PASS', 'A6.replay.T4': 'PASS', 'A6.fresh.T4': 'PASS', 'T7a.T4': 'PASS'} replicator task role dev
+T4 FAIL {'REPL_TARGET.T4': 'NOT_RUN', 'A6.replay.T4': 'NOT_RUN', 'A6.fresh.T4': 'NOT_RUN', 'T7a.T4': 'NOT_RUN'} replicator task role dev
+T4 TECH {'REPL_TARGET.T4': 'NOT_RUN', 'A6.replay.T4': 'NOT_RUN', 'A6.fresh.T4': 'NOT_RUN', 'T7a.T4': 'NOT_RUN'} replicator task role dev
+T4 BLOCKED {'REPL_TARGET.T4': 'NOT_RUN', 'A6.replay.T4': 'NOT_RUN', 'A6.fresh.T4': 'NOT_RUN', 'T7a.T4': 'NOT_RUN'} replicator task role dev
+Noninterference excludes T4 by node kind: trophy
+Observed roles at H author, admission, scoring: ['H', 'H', 'H']
+H author direct prerequisite [{'on': 'STEWARD_READY', 'need': 'pass'}, {'on': 'EXCLUSION_LOCK', 'need': 'pass'}, {'on': 'H_CLAIM.qwen', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+V readiness and audit producer kinds: {'what': 'V_select and V_audit admitted and allocated', 'kind': 'task', 'deps': [{'on': 'A1.4draw', 'need': 'pass'}, {'on': 'ADMIT_VFINAL', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} {'what': 'V_audit: selector regret on the locked compared set, read once', 'kind': 'task', 'deps': [{'on': 'A4.4', 'need': 'pass'}, {'on': 'RESERVE_AUDITOR_READY', 'need': 'pass'}, {'on': 'V_READY', 'need': 'pass'}, {'on': 'F1s', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} {'fields': ['admission_id', 'manifest_hash', 'membership_hash'], 'from': ['A1.4draw', 'EXCLUSION.pub', 'SCREEN', 'SCREEN.static'], 'to': ['A4.7vdraw', 'V_READY']}
+F2 field schema: {'fields': ['recipe_identity', 'recipe_version', 'target_specs'], 'from': ['A5.lfm2.pin', 'A5.lfm3.pin', 'D3', 'FAM_LOCK.lfm2', 'FAM_LOCK.lfm3', 'PLAN_CLOSED', 'QUAL'], 'to': ['A5.check350', 'A5.lfm2.conv', 'A5.lfm2.floor', 'A5.lfm2.gen', 'A5.lfm2.parent', 'A5.lfm3.conv', 'A5.lfm3.floor', 'A5.lfm3.gen', 'A5.lfm3.parent', 'REQ.lfm2', 'REQ.lfm3', 'T6_CMP.lfm2', 'T6_CMP.lfm3']}
+Scopes of formula, recovery, and arbitrary Qwen strict file producer: [('A2.4', 'boole'), ('A3.1', 'prism'), ('A3.2', 'prism'), ('A3.3early', 'prism'), ('A3.3late', 'prism'), ('A3.4', 'boole'), ('A3.4b', 'boole'), ('A3.confirm.boole', 'boole'), ('A3.confirm.prism', 'prism'), ('A4.1Lr', None), ('A4.1cov', 'formula'), ('A4.2', None), ('A4.4arm0', None), ('A4.4armN', None), ('A4.4armRaw', None), ('A4.4pilot', None), ('A4.5train', 'formula'), ('A4.6', None), ('A4.6einit', None), ('A4.7', None), ('A4.startgen', None), ('A6.fresh.T4', None), ('A6.fresh.T8', None), ('A6.replay.T4', None), ('A6.replay.T8', None), ('RTN', None)]
+  schedule {'T2score.cov': 'TECH'} {'A4.5score': 'PASS', 'QUAL': 'NOT_RUN', 'T8': 'NOT_RUN', 'T4': 'PASS', 'T6': 'PASS'}
+  schedule {'A1.5desc': 'FAIL'} {'ADMIT_TRAW': 'PASS', 'ADMIT_TGEN': 'NOT_RUN', 'A4.4armRaw': 'NOT_RUN'}
