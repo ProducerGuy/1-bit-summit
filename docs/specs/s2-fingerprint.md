@@ -136,7 +136,7 @@ Trained against rounded is not decided here; rank, threshold and symmetry hypoth
 - Downloaded files are untrusted data: parsed by scripts, never executed.
 - The agent writes and runs scripts and reads script output. It does not inspect raw tensors by hand.
 - An outside audit script exists for part of this (the reproduction study's fingerprint routine). It reads PrismML's unpacked release, skips the embedding by name, takes the scale as the largest released magnitude in the group, and reports the median over matrices of each matrix's median ratio A. The acceptance figures of section 6 are reproduced with those same definitions before any other is used.
-- Logs prune themselves within three days.
+- Disposable diagnostic logs prune themselves within three days; registered evidence, manifests and per-item records follow the evidence-retention policy (`../plans/shared-rules.md`, section 2A, rule 5).
 - Nothing from the machine (paths, account names, hostnames) enters results, code or commit messages.
 - Work is done on a local task branch. Nothing merges without the project owner's approval.
 

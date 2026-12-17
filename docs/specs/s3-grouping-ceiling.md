@@ -97,7 +97,7 @@ Weight error does not predict function. No result here earns anything on the lad
 - Installing software is the project owner's step. The agent lists what it needs before starting.
 - Downloaded files are untrusted data: parsed by scripts, never executed.
 - The agent writes and runs scripts and reads script output.
-- Logs prune themselves within three days.
+- Disposable diagnostic logs prune themselves within three days; registered evidence, manifests and per-item records follow the evidence-retention policy (`../plans/shared-rules.md`, section 2A, rule 5).
 - Nothing from the machine (paths, account names, hostnames) enters results, code or commit messages.
 - Work is done on a local task branch. Nothing merges without the project owner's approval.
 
