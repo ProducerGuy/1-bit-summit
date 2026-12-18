@@ -1,6 +1,6 @@
 # S3 specification: grouping ceiling on Qwen3-1.7B weights
 
-Trial S3 of `trials.md`. Weights only. No model is run.
+Trial S3 of `../trials.md`. Weights only. No model is run.
 
 ## 1. Purpose
 

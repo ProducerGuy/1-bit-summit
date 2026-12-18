@@ -210,13 +210,15 @@
    ],
    "out": [
     "target_admission",
-    "tdata_conf",
-    "tdata_race",
-    "tdata_recconf.boole",
-    "tdata_recconf.prism",
-    "tdata_rep.T4",
-    "tdata_rep.T8",
-    "tdata_static"
+    "tdata_teacher_conf",
+    "tdata_teacher_race",
+    "tdata_teacher_recconf.boole",
+    "tdata_teacher_recconf.prism",
+    "tdata_teacher_repfresh.T4",
+    "tdata_teacher_repfresh.T8",
+    "tdata_teacher_repreplay.T4",
+    "tdata_teacher_repreplay.T8",
+    "tdata_teacher_static"
    ],
    "ra": [
     "RA_data"
@@ -460,36 +462,6 @@
    ],
    "role": "dev"
   },
-  "A3.3desc.early": {
-   "fam": "qwen",
-   "floor": null,
-   "lin": "prism",
-   "ops": [
-    "embed"
-   ],
-   "out": [
-    "onpolicy_admission_early"
-   ],
-   "ra": [
-    "RA_data"
-   ],
-   "role": "steward_priv"
-  },
-  "A3.3desc.late": {
-   "fam": "qwen",
-   "floor": null,
-   "lin": "prism",
-   "ops": [
-    "embed"
-   ],
-   "out": [
-    "onpolicy_admission_late"
-   ],
-   "ra": [
-    "RA_data"
-   ],
-   "role": "steward_priv"
-  },
   "A3.3early": {
    "fam": "qwen",
    "floor": null,
@@ -502,37 +474,8 @@
    ],
    "out": [
     "rec_cand_prism",
-    "strict_file"
-   ],
-   "ra": [
-    "RA_recovery"
-   ],
-   "role": "dev"
-  },
-  "A3.3gen.early": {
-   "fam": "qwen",
-   "floor": null,
-   "lin": "prism",
-   "ops": [
-    "genStudent"
-   ],
-   "out": [
-    "onpolicy_batch"
-   ],
-   "ra": [
-    "RA_recovery"
-   ],
-   "role": "dev"
-  },
-  "A3.3gen.late": {
-   "fam": "qwen",
-   "floor": null,
-   "lin": "prism",
-   "ops": [
-    "genStudent"
-   ],
-   "out": [
-    "onpolicy_batch"
+    "strict_file",
+    "student_ckpt_early"
    ],
    "ra": [
     "RA_recovery"
@@ -551,7 +494,8 @@
    ],
    "out": [
     "rec_cand_prism",
-    "strict_file"
+    "strict_file",
+    "student_ckpt_late"
    ],
    "ra": [
     "RA_recovery"
@@ -1144,6 +1088,25 @@
    ],
    "role": "dev"
   },
+  "A4.startP6": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "pack",
+    "readTD",
+    "teacherQ",
+    "train"
+   ],
+   "out": [
+    "start_candidate",
+    "strict_file"
+   ],
+   "ra": [
+    "RA_race"
+   ],
+   "role": "dev"
+  },
   "A4.startgen": {
    "fam": "qwen",
    "floor": null,
@@ -1224,8 +1187,9 @@
    ],
    "out": [
     "target_admission_lfm2",
-    "tdata_lfm2",
-    "tdata_rep.T5a"
+    "tdata_teacher_lfm2",
+    "tdata_teacher_repfresh.T5a",
+    "tdata_teacher_repreplay.T5a"
    ],
    "ra": [
     "RA_data"
@@ -1354,8 +1318,9 @@
    ],
    "out": [
     "target_admission_lfm3",
-    "tdata_lfm3",
-    "tdata_rep.T5b"
+    "tdata_teacher_lfm3",
+    "tdata_teacher_repfresh.T5b",
+    "tdata_teacher_repreplay.T5b"
    ],
    "ra": [
     "RA_data"
@@ -1467,7 +1432,7 @@
    ],
    "out": [
     "replica_file_qwen",
-    "student_ckpt_rep.T4"
+    "student_ckpt_repfresh.T4"
    ],
    "ra": [
     "RA_repl"
@@ -1486,7 +1451,7 @@
    ],
    "out": [
     "replica_file_lfm2",
-    "student_ckpt_rep.T5a"
+    "student_ckpt_repfresh.T5a"
    ],
    "ra": [
     "RA_repl"
@@ -1505,7 +1470,7 @@
    ],
    "out": [
     "replica_file_lfm3",
-    "student_ckpt_rep.T5b"
+    "student_ckpt_repfresh.T5b"
    ],
    "ra": [
     "RA_repl"
@@ -1524,7 +1489,7 @@
    ],
    "out": [
     "replica_file_qwen",
-    "student_ckpt_rep.T8"
+    "student_ckpt_repfresh.T8"
    ],
    "ra": [
     "RA_repl"
@@ -1603,7 +1568,7 @@
    ],
    "out": [
     "replica_file_qwen",
-    "student_ckpt_rep.T4"
+    "student_ckpt_repreplay.T4"
    ],
    "ra": [
     "RA_repl"
@@ -1622,7 +1587,7 @@
    ],
    "out": [
     "replica_file_lfm2",
-    "student_ckpt_rep.T5a"
+    "student_ckpt_repreplay.T5a"
    ],
    "ra": [
     "RA_repl"
@@ -1641,7 +1606,7 @@
    ],
    "out": [
     "replica_file_lfm3",
-    "student_ckpt_rep.T5b"
+    "student_ckpt_repreplay.T5b"
    ],
    "ra": [
     "RA_repl"
@@ -1660,7 +1625,7 @@
    ],
    "out": [
     "replica_file_qwen",
-    "student_ckpt_rep.T8"
+    "student_ckpt_repreplay.T8"
    ],
    "ra": [
     "RA_repl"
@@ -2234,6 +2199,22 @@
     "dict",
     "fwd",
     "interv",
+    "readD_lfm2"
+   ],
+   "out": [
+    "role_hypothesis_lfm2"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "fmap_lfm2"
+  },
+  "B13.lfm2.discmodel": {
+   "fam": "lfm2",
+   "floor": "B13.lfm2.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
     "labelModel",
     "readD_lfm2"
    ],
@@ -2438,6 +2419,22 @@
     "dict",
     "fwd",
     "interv",
+    "readD_lfm3"
+   ],
+   "out": [
+    "role_hypothesis_lfm3"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "fmap_lfm3"
+  },
+  "B13.lfm3.discmodel": {
+   "fam": "lfm3",
+   "floor": "B13.lfm3.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
     "labelModel",
     "readD_lfm3"
    ],
@@ -2769,11 +2766,36 @@
   },
   "B6": {
    "fam": "qwen",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "B6model": {
+   "fam": "qwen",
    "floor": "B3",
    "lin": "none",
    "ops": [
     "fwd",
     "labelModel",
+    "readD"
+   ],
+   "out": [
+    "role_hypothesis"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "dev"
+  },
+  "B6native": {
+   "fam": "qwen",
+   "floor": "B3",
+   "lin": "none",
+   "ops": [
+    "fwd",
     "readD"
    ],
    "out": [
@@ -3006,6 +3028,22 @@
     "dict",
     "fwd",
     "interv",
+    "readD_lfm2"
+   ],
+   "out": [
+    "child_role_hypothesis_lfm2"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "fmap_lfm2"
+  },
+  "CHILD.lfm2.discmodel": {
+   "fam": "lfm2",
+   "floor": "CHILD.lfm2.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
     "labelModel",
     "readD_lfm2"
    ],
@@ -3149,6 +3187,22 @@
     "dict",
     "fwd",
     "interv",
+    "readD_lfm3"
+   ],
+   "out": [
+    "child_role_hypothesis_lfm3"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "fmap_lfm3"
+  },
+  "CHILD.lfm3.discmodel": {
+   "fam": "lfm3",
+   "floor": "CHILD.lfm3.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
     "labelModel",
     "readD_lfm3"
    ],
@@ -3292,6 +3346,22 @@
     "dict",
     "fwd",
     "interv",
+    "readD"
+   ],
+   "out": [
+    "child_role_hypothesis_qwen"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "dev"
+  },
+  "CHILD.qwen.discmodel": {
+   "fam": "qwen",
+   "floor": "CHILD.qwen.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
     "labelModel",
     "readD"
    ],
@@ -3435,6 +3505,22 @@
     "dict",
     "fwd",
     "interv",
+    "readD"
+   ],
+   "out": [
+    "child_role_hypothesis_relboole"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "dev"
+  },
+  "CHILD.relboole.discmodel": {
+   "fam": "qwen",
+   "floor": "CHILD.relboole.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
     "labelModel",
     "readD"
    ],
@@ -3578,6 +3664,22 @@
     "dict",
     "fwd",
     "interv",
+    "readD"
+   ],
+   "out": [
+    "child_role_hypothesis_relprism"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "dev"
+  },
+  "CHILD.relprism.discmodel": {
+   "fam": "qwen",
+   "floor": "CHILD.relprism.struct",
+   "lin": "prism",
+   "ops": [
+    "fwd",
     "labelModel",
     "readD"
    ],
@@ -3814,6 +3916,26 @@
    "ra": [],
    "role": "dev"
   },
+  "CKPT.early": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "student_ckpt_early",
+   "lin": "prism",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "CKPT.late": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "student_ckpt_late",
+   "lin": "prism",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
   "CKPT.lfm2": {
    "fam": "lfm2",
    "floor": null,
@@ -3864,40 +3986,80 @@
    "ra": [],
    "role": "dev"
   },
-  "CKPT.rep.T4": {
+  "CKPT.repfresh.T4": {
    "fam": "qwen",
    "floor": null,
-   "ikind": "student_ckpt_rep.T4",
+   "ikind": "student_ckpt_repfresh.T4",
    "lin": "formula",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "replicator"
   },
-  "CKPT.rep.T5a": {
+  "CKPT.repfresh.T5a": {
    "fam": "lfm2",
    "floor": null,
-   "ikind": "student_ckpt_rep.T5a",
+   "ikind": "student_ckpt_repfresh.T5a",
    "lin": "formula",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "replicator"
   },
-  "CKPT.rep.T5b": {
+  "CKPT.repfresh.T5b": {
    "fam": "lfm3",
    "floor": null,
-   "ikind": "student_ckpt_rep.T5b",
+   "ikind": "student_ckpt_repfresh.T5b",
    "lin": "formula",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "replicator"
   },
-  "CKPT.rep.T8": {
+  "CKPT.repfresh.T8": {
    "fam": "qwen",
    "floor": null,
-   "ikind": "student_ckpt_rep.T8",
+   "ikind": "student_ckpt_repfresh.T8",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "replicator"
+  },
+  "CKPT.repreplay.T4": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "student_ckpt_repreplay.T4",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "replicator"
+  },
+  "CKPT.repreplay.T5a": {
+   "fam": "lfm2",
+   "floor": null,
+   "ikind": "student_ckpt_repreplay.T5a",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "replicator"
+  },
+  "CKPT.repreplay.T5b": {
+   "fam": "lfm3",
+   "floor": null,
+   "ikind": "student_ckpt_repreplay.T5b",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "replicator"
+  },
+  "CKPT.repreplay.T8": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "student_ckpt_repreplay.T8",
    "lin": "formula",
    "ops": [],
    "out": [],
@@ -4297,6 +4459,33 @@
    "ra": [],
    "role": "dev"
   },
+  "HONLY_CLAIM.lfm2": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "adjudicator"
+  },
+  "HONLY_CLAIM.lfm3": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "adjudicator"
+  },
+  "HONLY_CLAIM.qwen": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "adjudicator"
+  },
   "H_ADMIT.lfm2": {
    "fam": "lfm2",
    "floor": null,
@@ -4482,6 +4671,182 @@
    "out": [],
    "ra": [],
    "role": "declass"
+  },
+  "INIT.conf": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_conf"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.early": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [],
+   "out": [
+    "student_ckpt_early"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.late": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [],
+   "out": [
+    "student_ckpt_late"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.lfm2": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_lfm2"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.lfm3": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_lfm3"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.race": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_race"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.recconf.boole": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "boole",
+   "ops": [],
+   "out": [
+    "student_ckpt_recconf.boole"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.recconf.prism": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [],
+   "out": [
+    "student_ckpt_recconf.prism"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.repfresh.T4": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_repfresh.T4"
+   ],
+   "ra": [],
+   "role": "replicator"
+  },
+  "INIT.repfresh.T5a": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_repfresh.T5a"
+   ],
+   "ra": [],
+   "role": "replicator"
+  },
+  "INIT.repfresh.T5b": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_repfresh.T5b"
+   ],
+   "ra": [],
+   "role": "replicator"
+  },
+  "INIT.repfresh.T8": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_repfresh.T8"
+   ],
+   "ra": [],
+   "role": "replicator"
+  },
+  "INIT.repreplay.T4": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_repreplay.T4"
+   ],
+   "ra": [],
+   "role": "replicator"
+  },
+  "INIT.repreplay.T5a": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_repreplay.T5a"
+   ],
+   "ra": [],
+   "role": "replicator"
+  },
+  "INIT.repreplay.T5b": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_repreplay.T5b"
+   ],
+   "ra": [],
+   "role": "replicator"
+  },
+  "INIT.repreplay.T8": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "student_ckpt_repreplay.T8"
+   ],
+   "ra": [],
+   "role": "replicator"
   },
   "LABEL_TOOL": {
    "fam": "shared",
@@ -4700,7 +5065,37 @@
     "embed"
    ],
    "out": [
-    "tdata_conf"
+    "tdata_onpol_conf"
+   ],
+   "ra": [
+    "RA_data"
+   ],
+   "role": "steward_priv"
+  },
+  "ONDESC.early": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [
+    "embed"
+   ],
+   "out": [
+    "tdata_onpol_early"
+   ],
+   "ra": [
+    "RA_data"
+   ],
+   "role": "steward_priv"
+  },
+  "ONDESC.late": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [
+    "embed"
+   ],
+   "out": [
+    "tdata_onpol_late"
    ],
    "ra": [
     "RA_data"
@@ -4715,7 +5110,7 @@
     "embed"
    ],
    "out": [
-    "tdata_lfm2"
+    "tdata_onpol_lfm2"
    ],
    "ra": [
     "RA_data"
@@ -4730,7 +5125,7 @@
     "embed"
    ],
    "out": [
-    "tdata_lfm3"
+    "tdata_onpol_lfm3"
    ],
    "ra": [
     "RA_data"
@@ -4745,7 +5140,7 @@
     "embed"
    ],
    "out": [
-    "tdata_race"
+    "tdata_onpol_race"
    ],
    "ra": [
     "RA_data"
@@ -4760,7 +5155,7 @@
     "embed"
    ],
    "out": [
-    "tdata_recconf.boole"
+    "tdata_onpol_recconf.boole"
    ],
    "ra": [
     "RA_data"
@@ -4775,14 +5170,14 @@
     "embed"
    ],
    "out": [
-    "tdata_recconf.prism"
+    "tdata_onpol_recconf.prism"
    ],
    "ra": [
     "RA_data"
    ],
    "role": "steward_priv"
   },
-  "ONDESC.rep.T4": {
+  "ONDESC.repfresh.T4": {
    "fam": "qwen",
    "floor": null,
    "lin": "formula",
@@ -4790,14 +5185,14 @@
     "embed"
    ],
    "out": [
-    "tdata_rep.T4"
+    "tdata_onpol_repfresh.T4"
    ],
    "ra": [
     "RA_data"
    ],
    "role": "steward_priv"
   },
-  "ONDESC.rep.T5a": {
+  "ONDESC.repfresh.T5a": {
    "fam": "lfm2",
    "floor": null,
    "lin": "formula",
@@ -4805,14 +5200,14 @@
     "embed"
    ],
    "out": [
-    "tdata_rep.T5a"
+    "tdata_onpol_repfresh.T5a"
    ],
    "ra": [
     "RA_data"
    ],
    "role": "steward_priv"
   },
-  "ONDESC.rep.T5b": {
+  "ONDESC.repfresh.T5b": {
    "fam": "lfm3",
    "floor": null,
    "lin": "formula",
@@ -4820,14 +5215,14 @@
     "embed"
    ],
    "out": [
-    "tdata_rep.T5b"
+    "tdata_onpol_repfresh.T5b"
    ],
    "ra": [
     "RA_data"
    ],
    "role": "steward_priv"
   },
-  "ONDESC.rep.T8": {
+  "ONDESC.repfresh.T8": {
    "fam": "qwen",
    "floor": null,
    "lin": "formula",
@@ -4835,7 +5230,67 @@
     "embed"
    ],
    "out": [
-    "tdata_rep.T8"
+    "tdata_onpol_repfresh.T8"
+   ],
+   "ra": [
+    "RA_data"
+   ],
+   "role": "steward_priv"
+  },
+  "ONDESC.repreplay.T4": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "embed"
+   ],
+   "out": [
+    "tdata_onpol_repreplay.T4"
+   ],
+   "ra": [
+    "RA_data"
+   ],
+   "role": "steward_priv"
+  },
+  "ONDESC.repreplay.T5a": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "embed"
+   ],
+   "out": [
+    "tdata_onpol_repreplay.T5a"
+   ],
+   "ra": [
+    "RA_data"
+   ],
+   "role": "steward_priv"
+  },
+  "ONDESC.repreplay.T5b": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "embed"
+   ],
+   "out": [
+    "tdata_onpol_repreplay.T5b"
+   ],
+   "ra": [
+    "RA_data"
+   ],
+   "role": "steward_priv"
+  },
+  "ONDESC.repreplay.T8": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "embed"
+   ],
+   "out": [
+    "tdata_onpol_repreplay.T8"
    ],
    "ra": [
     "RA_data"
@@ -4854,6 +5309,36 @@
    ],
    "ra": [
     "RA_race"
+   ],
+   "role": "dev"
+  },
+  "ONGEN.early": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [
+    "genStudent"
+   ],
+   "out": [
+    "onpolicy_batch"
+   ],
+   "ra": [
+    "RA_recovery"
+   ],
+   "role": "dev"
+  },
+  "ONGEN.late": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [
+    "genStudent"
+   ],
+   "out": [
+    "onpolicy_batch"
+   ],
+   "ra": [
+    "RA_recovery"
    ],
    "role": "dev"
   },
@@ -4932,7 +5417,7 @@
    ],
    "role": "dev"
   },
-  "ONGEN.rep.T4": {
+  "ONGEN.repfresh.T4": {
    "fam": "qwen",
    "floor": null,
    "lin": "formula",
@@ -4947,7 +5432,7 @@
    ],
    "role": "replicator"
   },
-  "ONGEN.rep.T5a": {
+  "ONGEN.repfresh.T5a": {
    "fam": "lfm2",
    "floor": null,
    "lin": "formula",
@@ -4962,7 +5447,7 @@
    ],
    "role": "replicator"
   },
-  "ONGEN.rep.T5b": {
+  "ONGEN.repfresh.T5b": {
    "fam": "lfm3",
    "floor": null,
    "lin": "formula",
@@ -4977,7 +5462,7 @@
    ],
    "role": "replicator"
   },
-  "ONGEN.rep.T8": {
+  "ONGEN.repfresh.T8": {
    "fam": "qwen",
    "floor": null,
    "lin": "formula",
@@ -4992,25 +5477,65 @@
    ],
    "role": "replicator"
   },
-  "ONPOL.early": {
+  "ONGEN.repreplay.T4": {
    "fam": "qwen",
    "floor": null,
-   "ikind": "onpolicy_admission_early",
-   "lin": "prism",
-   "ops": [],
-   "out": [],
-   "ra": [],
-   "role": "declass"
+   "lin": "formula",
+   "ops": [
+    "genStudent"
+   ],
+   "out": [
+    "onpolicy_batch"
+   ],
+   "ra": [
+    "RA_repl"
+   ],
+   "role": "replicator"
   },
-  "ONPOL.late": {
+  "ONGEN.repreplay.T5a": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "genStudent"
+   ],
+   "out": [
+    "onpolicy_batch"
+   ],
+   "ra": [
+    "RA_repl"
+   ],
+   "role": "replicator"
+  },
+  "ONGEN.repreplay.T5b": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "genStudent"
+   ],
+   "out": [
+    "onpolicy_batch"
+   ],
+   "ra": [
+    "RA_repl"
+   ],
+   "role": "replicator"
+  },
+  "ONGEN.repreplay.T8": {
    "fam": "qwen",
    "floor": null,
-   "ikind": "onpolicy_admission_late",
-   "lin": "prism",
-   "ops": [],
-   "out": [],
-   "ra": [],
-   "role": "declass"
+   "lin": "formula",
+   "ops": [
+    "genStudent"
+   ],
+   "out": [
+    "onpolicy_batch"
+   ],
+   "ra": [
+    "RA_repl"
+   ],
+   "role": "replicator"
   },
   "PARENT_ARCHIVE.lfm2": {
    "fam": "lfm2",
@@ -5214,13 +5739,15 @@
    "lin": "none",
    "ops": [],
    "out": [
-    "tdata_conf",
-    "tdata_race",
-    "tdata_recconf.boole",
-    "tdata_recconf.prism",
-    "tdata_rep.T4",
-    "tdata_rep.T8",
-    "tdata_static"
+    "tdata_raw_conf",
+    "tdata_raw_race",
+    "tdata_raw_recconf.boole",
+    "tdata_raw_recconf.prism",
+    "tdata_raw_repfresh.T4",
+    "tdata_raw_repfresh.T8",
+    "tdata_raw_repreplay.T4",
+    "tdata_raw_repreplay.T8",
+    "tdata_raw_static"
    ],
    "ra": [],
    "role": "dev"
@@ -5231,8 +5758,9 @@
    "lin": "none",
    "ops": [],
    "out": [
-    "tdata_lfm2",
-    "tdata_rep.T5a"
+    "tdata_raw_lfm2",
+    "tdata_raw_repfresh.T5a",
+    "tdata_raw_repreplay.T5a"
    ],
    "ra": [],
    "role": "dev"
@@ -5243,8 +5771,9 @@
    "lin": "none",
    "ops": [],
    "out": [
-    "tdata_lfm3",
-    "tdata_rep.T5b"
+    "tdata_raw_lfm3",
+    "tdata_raw_repfresh.T5b",
+    "tdata_raw_repreplay.T5b"
    ],
    "ra": [],
    "role": "dev"
@@ -6154,110 +6683,460 @@
    "ra": [],
    "role": "adjudicator"
   },
-  "TDATA.conf": {
+  "TDATA.conf.onpol": {
    "fam": "qwen",
    "floor": null,
-   "ikind": "tdata_conf",
+   "ikind": "tdata_onpol_conf",
    "lin": "formula",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "declass"
   },
-  "TDATA.lfm2": {
-   "fam": "lfm2",
+  "TDATA.conf.raw": {
+   "fam": "qwen",
    "floor": null,
-   "ikind": "tdata_lfm2",
+   "ikind": "tdata_raw_conf",
    "lin": "formula",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "declass"
   },
-  "TDATA.lfm3": {
-   "fam": "lfm3",
+  "TDATA.conf.teacher": {
+   "fam": "qwen",
    "floor": null,
-   "ikind": "tdata_lfm3",
+   "ikind": "tdata_teacher_conf",
    "lin": "formula",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "declass"
   },
-  "TDATA.race": {
+  "TDATA.early.onpol": {
    "fam": "qwen",
    "floor": null,
-   "ikind": "tdata_race",
-   "lin": "formula",
-   "ops": [],
-   "out": [],
-   "ra": [],
-   "role": "declass"
-  },
-  "TDATA.recconf.boole": {
-   "fam": "qwen",
-   "floor": null,
-   "ikind": "tdata_recconf.boole",
-   "lin": "boole",
-   "ops": [],
-   "out": [],
-   "ra": [],
-   "role": "declass"
-  },
-  "TDATA.recconf.prism": {
-   "fam": "qwen",
-   "floor": null,
-   "ikind": "tdata_recconf.prism",
+   "ikind": "tdata_onpol_early",
    "lin": "prism",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "declass"
   },
-  "TDATA.rep.T4": {
+  "TDATA.late.onpol": {
    "fam": "qwen",
    "floor": null,
-   "ikind": "tdata_rep.T4",
-   "lin": "formula",
+   "ikind": "tdata_onpol_late",
+   "lin": "prism",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "declass"
   },
-  "TDATA.rep.T5a": {
+  "TDATA.lfm2.onpol": {
    "fam": "lfm2",
    "floor": null,
-   "ikind": "tdata_rep.T5a",
+   "ikind": "tdata_onpol_lfm2",
    "lin": "formula",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "declass"
   },
-  "TDATA.rep.T5b": {
+  "TDATA.lfm2.raw": {
+   "fam": "lfm2",
+   "floor": null,
+   "ikind": "tdata_raw_lfm2",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.lfm2.teacher": {
+   "fam": "lfm2",
+   "floor": null,
+   "ikind": "tdata_teacher_lfm2",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.lfm3.onpol": {
    "fam": "lfm3",
    "floor": null,
-   "ikind": "tdata_rep.T5b",
+   "ikind": "tdata_onpol_lfm3",
    "lin": "formula",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "declass"
   },
-  "TDATA.rep.T8": {
-   "fam": "qwen",
+  "TDATA.lfm3.raw": {
+   "fam": "lfm3",
    "floor": null,
-   "ikind": "tdata_rep.T8",
+   "ikind": "tdata_raw_lfm3",
    "lin": "formula",
    "ops": [],
    "out": [],
    "ra": [],
    "role": "declass"
   },
-  "TDATA.static": {
+  "TDATA.lfm3.teacher": {
+   "fam": "lfm3",
+   "floor": null,
+   "ikind": "tdata_teacher_lfm3",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.race.onpol": {
    "fam": "qwen",
    "floor": null,
-   "ikind": "tdata_static",
+   "ikind": "tdata_onpol_race",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.race.raw": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_raw_race",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.race.teacher": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_teacher_race",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.recconf.boole.onpol": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_onpol_recconf.boole",
+   "lin": "boole",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.recconf.boole.raw": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_raw_recconf.boole",
+   "lin": "boole",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.recconf.boole.teacher": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_teacher_recconf.boole",
+   "lin": "boole",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.recconf.prism.onpol": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_onpol_recconf.prism",
+   "lin": "prism",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.recconf.prism.raw": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_raw_recconf.prism",
+   "lin": "prism",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.recconf.prism.teacher": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_teacher_recconf.prism",
+   "lin": "prism",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T4.onpol": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_onpol_repfresh.T4",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T4.raw": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_raw_repfresh.T4",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T4.teacher": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_teacher_repfresh.T4",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T5a.onpol": {
+   "fam": "lfm2",
+   "floor": null,
+   "ikind": "tdata_onpol_repfresh.T5a",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T5a.raw": {
+   "fam": "lfm2",
+   "floor": null,
+   "ikind": "tdata_raw_repfresh.T5a",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T5a.teacher": {
+   "fam": "lfm2",
+   "floor": null,
+   "ikind": "tdata_teacher_repfresh.T5a",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T5b.onpol": {
+   "fam": "lfm3",
+   "floor": null,
+   "ikind": "tdata_onpol_repfresh.T5b",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T5b.raw": {
+   "fam": "lfm3",
+   "floor": null,
+   "ikind": "tdata_raw_repfresh.T5b",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T5b.teacher": {
+   "fam": "lfm3",
+   "floor": null,
+   "ikind": "tdata_teacher_repfresh.T5b",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T8.onpol": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_onpol_repfresh.T8",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T8.raw": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_raw_repfresh.T8",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repfresh.T8.teacher": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_teacher_repfresh.T8",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T4.onpol": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_onpol_repreplay.T4",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T4.raw": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_raw_repreplay.T4",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T4.teacher": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_teacher_repreplay.T4",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T5a.onpol": {
+   "fam": "lfm2",
+   "floor": null,
+   "ikind": "tdata_onpol_repreplay.T5a",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T5a.raw": {
+   "fam": "lfm2",
+   "floor": null,
+   "ikind": "tdata_raw_repreplay.T5a",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T5a.teacher": {
+   "fam": "lfm2",
+   "floor": null,
+   "ikind": "tdata_teacher_repreplay.T5a",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T5b.onpol": {
+   "fam": "lfm3",
+   "floor": null,
+   "ikind": "tdata_onpol_repreplay.T5b",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T5b.raw": {
+   "fam": "lfm3",
+   "floor": null,
+   "ikind": "tdata_raw_repreplay.T5b",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T5b.teacher": {
+   "fam": "lfm3",
+   "floor": null,
+   "ikind": "tdata_teacher_repreplay.T5b",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T8.onpol": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_onpol_repreplay.T8",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T8.raw": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_raw_repreplay.T8",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.repreplay.T8.teacher": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_teacher_repreplay.T8",
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.static.raw": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_raw_static",
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "declass"
+  },
+  "TDATA.static.teacher": {
+   "fam": "qwen",
+   "floor": null,
+   "ikind": "tdata_teacher_static",
    "lin": "none",
    "ops": [],
    "out": [],
@@ -6803,8 +7682,12 @@
      "on": "A1.1"
     },
     {
-     "need": "pass",
-     "on": "TDATA.static"
+     "need": "cond",
+     "on": "TDATA.static.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.static.teacher"
     },
     {
      "need": "pass",
@@ -7121,8 +8004,12 @@
      "on": "A2.1cfg.prism"
     },
     {
-     "need": "pass",
-     "on": "TDATA.static"
+     "need": "cond",
+     "on": "TDATA.static.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.static.teacher"
     },
     {
      "need": "pass",
@@ -7147,8 +8034,12 @@
      "on": "L_rec"
     },
     {
-     "need": "pass",
-     "on": "TDATA.static"
+     "need": "cond",
+     "on": "TDATA.static.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.static.teacher"
     },
     {
      "need": "pass",
@@ -7162,58 +8053,6 @@
    "kind": "task",
    "what": "PrismML stage 2 from its selected A3.1 checkpoint"
   },
-  "A3.3desc.early": {
-   "deps": [
-    {
-     "need": "done",
-     "on": "A3.3gen.early"
-    },
-    {
-     "need": "pass",
-     "on": "EXCLUSION_LOCK"
-    },
-    {
-     "need": "pass",
-     "on": "STEWARD_READY"
-    },
-    {
-     "need": "pass",
-     "on": "RA_data"
-    },
-    {
-     "need": "pass",
-     "on": "PLAN_CLOSED"
-    }
-   ],
-   "kind": "task",
-   "what": "descendant screen and admission of each on-policy batch"
-  },
-  "A3.3desc.late": {
-   "deps": [
-    {
-     "need": "done",
-     "on": "A3.3gen.late"
-    },
-    {
-     "need": "pass",
-     "on": "EXCLUSION_LOCK"
-    },
-    {
-     "need": "pass",
-     "on": "STEWARD_READY"
-    },
-    {
-     "need": "pass",
-     "on": "RA_data"
-    },
-    {
-     "need": "pass",
-     "on": "PLAN_CLOSED"
-    }
-   ],
-   "kind": "task",
-   "what": "descendant screen and admission, late stage"
-  },
   "A3.3early": {
    "deps": [
     {
@@ -7225,8 +8064,8 @@
      "on": "A2.1cfg.prism"
     },
     {
-     "need": "pass",
-     "on": "ONPOL.early"
+     "need": "cond",
+     "on": "TDATA.early.onpol"
     },
     {
      "need": "pass",
@@ -7238,59 +8077,7 @@
     }
    ],
    "kind": "task",
-   "what": "on-policy stage from the registered initializer"
-  },
-  "A3.3gen.early": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "L_rec"
-    },
-    {
-     "need": "pass",
-     "on": "A2.1cfg.prism"
-    },
-    {
-     "need": "pass",
-     "on": "ADMIT_PROMPTS"
-    },
-    {
-     "need": "pass",
-     "on": "RA_recovery"
-    },
-    {
-     "need": "pass",
-     "on": "PLAN_CLOSED"
-    }
-   ],
-   "kind": "task",
-   "what": "on-policy batch from the registered initializer's student"
-  },
-  "A3.3gen.late": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "REC_CKPT2.prism"
-    },
-    {
-     "need": "pass",
-     "on": "L_rec"
-    },
-    {
-     "need": "pass",
-     "on": "ADMIT_PROMPTS"
-    },
-    {
-     "need": "pass",
-     "on": "RA_recovery"
-    },
-    {
-     "need": "pass",
-     "on": "PLAN_CLOSED"
-    }
-   ],
-   "kind": "task",
-   "what": "on-policy batch from the selected A3.2 student"
+   "what": "pure on-policy stage from the registered initializer"
   },
   "A3.3late": {
    "deps": [
@@ -7303,8 +8090,8 @@
      "on": "L_rec"
     },
     {
-     "need": "pass",
-     "on": "ONPOL.late"
+     "need": "cond",
+     "on": "TDATA.late.onpol"
     },
     {
      "need": "pass",
@@ -7316,7 +8103,7 @@
     }
    ],
    "kind": "task",
-   "what": "on-policy stage from the selected A3.2 checkpoint"
+   "what": "pure on-policy stage from the selected A3.2 checkpoint"
   },
   "A3.4": {
    "deps": [
@@ -7329,8 +8116,12 @@
      "on": "L_rec"
     },
     {
-     "need": "pass",
-     "on": "TDATA.static"
+     "need": "cond",
+     "on": "TDATA.static.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.static.teacher"
     },
     {
      "need": "pass",
@@ -7359,8 +8150,12 @@
      "on": "L_rec"
     },
     {
-     "need": "pass",
-     "on": "TDATA.static"
+     "need": "cond",
+     "on": "TDATA.static.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.static.teacher"
     },
     {
      "need": "pass",
@@ -7505,8 +8300,16 @@
      "on": "L_rec"
     },
     {
-     "need": "pass",
-     "on": "TDATA.recconf.boole"
+     "need": "cond",
+     "on": "TDATA.recconf.boole.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.recconf.boole.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.recconf.boole.onpol"
     },
     {
      "need": "pass",
@@ -7531,8 +8334,16 @@
      "on": "L_rec"
     },
     {
-     "need": "pass",
-     "on": "TDATA.recconf.prism"
+     "need": "cond",
+     "on": "TDATA.recconf.prism.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.recconf.prism.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.recconf.prism.onpol"
     },
     {
      "need": "pass",
@@ -7715,8 +8526,12 @@
      "on": "A4.4pilot"
     },
     {
-     "need": "pass",
-     "on": "TDATA.race"
+     "need": "cond",
+     "on": "TDATA.static.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.static.teacher"
     },
     {
      "need": "pass",
@@ -7865,8 +8680,16 @@
      "on": "RACE_DESIGN"
     },
     {
-     "need": "pass",
-     "on": "TDATA.race"
+     "need": "cond",
+     "on": "TDATA.race.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.onpol"
     },
     {
      "need": "pass",
@@ -7891,8 +8714,16 @@
      "on": "A1.2layout"
     },
     {
-     "need": "pass",
-     "on": "TDATA.race"
+     "need": "cond",
+     "on": "TDATA.race.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.onpol"
     },
     {
      "need": "pass",
@@ -7922,7 +8753,7 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.race"
+     "on": "TDATA.race.raw"
     },
     {
      "need": "pass",
@@ -8016,11 +8847,15 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.static"
+     "on": "A1.2layout"
     },
     {
-     "need": "pass",
-     "on": "A1.2layout"
+     "need": "cond",
+     "on": "TDATA.static.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.static.teacher"
     },
     {
      "need": "pass",
@@ -8098,15 +8933,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.conf"
-    },
-    {
-     "need": "pass",
      "on": "D6"
     },
     {
      "need": "pass",
      "on": "A1.2layout"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.conf.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.conf.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.conf.onpol"
     },
     {
      "need": "pass",
@@ -8139,8 +8982,16 @@
      "on": "A4.4pilot"
     },
     {
-     "need": "pass",
-     "on": "TDATA.race"
+     "need": "cond",
+     "on": "TDATA.race.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.onpol"
     },
     {
      "need": "pass",
@@ -8169,8 +9020,16 @@
      "on": "A4.4pilot"
     },
     {
-     "need": "pass",
-     "on": "TDATA.race"
+     "need": "cond",
+     "on": "TDATA.race.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.onpol"
     },
     {
      "need": "pass",
@@ -8222,10 +9081,6 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.race"
-    },
-    {
-     "need": "pass",
      "on": "A1.1"
     },
     {
@@ -8235,6 +9090,18 @@
     {
      "need": "pass",
      "on": "RACE_DESIGN"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.race.onpol"
     },
     {
      "need": "pass",
@@ -8296,6 +9163,48 @@
    "kind": "task",
    "what": "selection among further candidates on the fresh panel"
   },
+  "A4.startP6": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "F0"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2layout"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
+     "on": "A4.4spec"
+    },
+    {
+     "need": "pass",
+     "on": "RACE_DESIGN"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.static.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.static.teacher"
+    },
+    {
+     "need": "pass",
+     "on": "RA_race"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "P6 progressive compensation: staged training updates, published only as a verified strict file"
+  },
   "A4.startgen": {
    "deps": [
     {
@@ -8324,7 +9233,7 @@
     }
    ],
    "kind": "task",
-   "what": "registered start generators P2, P4, P5, P6 and alternative sign patterns"
+   "what": "registered analytic start generators P2, P4, P5 and alternative sign patterns, no update"
   },
   "A4.startsel": {
    "deps": [
@@ -8398,15 +9307,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.lfm2"
-    },
-    {
-     "need": "pass",
      "on": "F1p"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.lfm2.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.lfm2.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.lfm2.onpol"
     },
     {
      "need": "pass",
@@ -8626,15 +9543,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.lfm3"
-    },
-    {
-     "need": "pass",
      "on": "F1p"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.lfm3.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.lfm3.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.lfm3.onpol"
     },
     {
      "need": "pass",
@@ -8862,15 +9787,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.rep.T4"
-    },
-    {
-     "need": "pass",
      "on": "A1.1"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T4.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T4.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T4.onpol"
     },
     {
      "need": "pass",
@@ -8900,15 +9833,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.rep.T5a"
-    },
-    {
-     "need": "pass",
      "on": "A5.lfm2.pin"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T5a.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T5a.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T5a.onpol"
     },
     {
      "need": "pass",
@@ -8938,15 +9879,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.rep.T5b"
-    },
-    {
-     "need": "pass",
      "on": "A5.lfm3.pin"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T5b.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T5b.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T5b.onpol"
     },
     {
      "need": "pass",
@@ -8976,15 +9925,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.rep.T8"
-    },
-    {
-     "need": "pass",
      "on": "A1.1"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T8.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T8.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repfresh.T8.onpol"
     },
     {
      "need": "pass",
@@ -9134,15 +10091,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.rep.T4"
-    },
-    {
-     "need": "pass",
      "on": "A1.1"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T4.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T4.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T4.onpol"
     },
     {
      "need": "pass",
@@ -9172,15 +10137,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.rep.T5a"
-    },
-    {
-     "need": "pass",
      "on": "A5.lfm2.pin"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T5a.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T5a.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T5a.onpol"
     },
     {
      "need": "pass",
@@ -9210,15 +10183,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.rep.T5b"
-    },
-    {
-     "need": "pass",
      "on": "A5.lfm3.pin"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T5b.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T5b.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T5b.onpol"
     },
     {
      "need": "pass",
@@ -9248,15 +10229,23 @@
     },
     {
      "need": "pass",
-     "on": "TDATA.rep.T8"
-    },
-    {
-     "need": "pass",
      "on": "A1.1"
     },
     {
      "need": "pass",
      "on": "A1.2build"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T8.raw"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T8.teacher"
+    },
+    {
+     "need": "cond",
+     "on": "TDATA.repreplay.T8.onpol"
     },
     {
      "need": "pass",
@@ -10309,6 +11298,28 @@
     },
     {
      "need": "pass",
+     "on": "ADMIT_D.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm2: dictionaries, native label hypotheses and discovery"
+  },
+  "B13.lfm2.discmodel": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "B13.lfm2.struct"
+    },
+    {
+     "need": "pass",
      "on": "LABEL_TOOL"
     },
     {
@@ -10325,7 +11336,7 @@
     }
    ],
    "kind": "task",
-   "what": "lfm2: dictionaries, labels and discovery"
+   "what": "lfm2: optional model-assisted label hypotheses"
   },
   "B13.lfm2.gen": {
    "deps": [
@@ -10683,6 +11694,28 @@
     },
     {
      "need": "pass",
+     "on": "ADMIT_D.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm3: dictionaries, native label hypotheses and discovery"
+  },
+  "B13.lfm3.discmodel": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "B13.lfm3.struct"
+    },
+    {
+     "need": "pass",
      "on": "LABEL_TOOL"
     },
     {
@@ -10699,7 +11732,7 @@
     }
    ],
    "kind": "task",
-   "what": "lfm3: dictionaries, labels and discovery"
+   "what": "lfm3: optional model-assisted label hypotheses"
   },
   "B13.lfm3.gen": {
    "deps": [
@@ -11315,6 +12348,20 @@
    "deps": [
     {
      "need": "pass",
+     "on": "B6native"
+    },
+    {
+     "need": "done",
+     "on": "B6model"
+    }
+   ],
+   "kind": "predicate",
+   "what": "the label-hypothesis record: the native route with the model route's record if it ran"
+  },
+  "B6model": {
+   "deps": [
+    {
+     "need": "pass",
      "on": "B5overlay"
     },
     {
@@ -11335,7 +12382,29 @@
     }
    ],
    "kind": "task",
-   "what": "labels proposed and role hypotheses"
+   "what": "optional model-assisted label hypotheses"
+  },
+  "B6native": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "B5overlay"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "native deterministic label hypotheses or explicit unresolved entries"
   },
   "B7cov": {
    "deps": [
@@ -11602,7 +12671,7 @@
     }
    ],
    "kind": "trophy",
-   "what": "lfm2: a registered broad claim joined with exactly its required R evidence"
+   "what": "lfm2: an H_R claim: H joined with exactly the R evidence its registration names"
   },
   "BROAD_CLAIM.lfm3": {
    "deps": [
@@ -11620,7 +12689,7 @@
     }
    ],
    "kind": "trophy",
-   "what": "lfm3: a registered broad claim joined with exactly its required R evidence"
+   "what": "lfm3: an H_R claim: H joined with exactly the R evidence its registration names"
   },
   "BROAD_CLAIM.qwen": {
    "deps": [
@@ -11638,7 +12707,7 @@
     }
    ],
    "kind": "trophy",
-   "what": "qwen: a registered broad claim joined with exactly its required R evidence"
+   "what": "qwen: an H_R claim: H joined with exactly the R evidence its registration names"
   },
   "CALIB_T": {
    "deps": [
@@ -11704,6 +12773,28 @@
     },
     {
      "need": "pass",
+     "on": "ADMIT_D.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm2 child: dictionaries, native label hypotheses and discovery"
+  },
+  "CHILD.lfm2.discmodel": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.lfm2.struct"
+    },
+    {
+     "need": "pass",
      "on": "LABEL_TOOL"
     },
     {
@@ -11720,7 +12811,7 @@
     }
    ],
    "kind": "task",
-   "what": "lfm2 child: dictionaries, labels and discovery"
+   "what": "lfm2 child: optional model-assisted label hypotheses"
   },
   "CHILD.lfm2.inventory": {
    "deps": [
@@ -11944,6 +13035,28 @@
     },
     {
      "need": "pass",
+     "on": "ADMIT_D.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm3 child: dictionaries, native label hypotheses and discovery"
+  },
+  "CHILD.lfm3.discmodel": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.lfm3.struct"
+    },
+    {
+     "need": "pass",
      "on": "LABEL_TOOL"
     },
     {
@@ -11960,7 +13073,7 @@
     }
    ],
    "kind": "task",
-   "what": "lfm3 child: dictionaries, labels and discovery"
+   "what": "lfm3 child: optional model-assisted label hypotheses"
   },
   "CHILD.lfm3.inventory": {
    "deps": [
@@ -12184,6 +13297,28 @@
     },
     {
      "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "qwen child: dictionaries, native label hypotheses and discovery"
+  },
+  "CHILD.qwen.discmodel": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.qwen.struct"
+    },
+    {
+     "need": "pass",
      "on": "LABEL_TOOL"
     },
     {
@@ -12200,7 +13335,7 @@
     }
    ],
    "kind": "task",
-   "what": "qwen child: dictionaries, labels and discovery"
+   "what": "qwen child: optional model-assisted label hypotheses"
   },
   "CHILD.qwen.inventory": {
    "deps": [
@@ -12424,6 +13559,28 @@
     },
     {
      "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "relboole child: dictionaries, native label hypotheses and discovery"
+  },
+  "CHILD.relboole.discmodel": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.relboole.struct"
+    },
+    {
+     "need": "pass",
      "on": "LABEL_TOOL"
     },
     {
@@ -12440,7 +13597,7 @@
     }
    ],
    "kind": "task",
-   "what": "relboole child: dictionaries, labels and discovery"
+   "what": "relboole child: optional model-assisted label hypotheses"
   },
   "CHILD.relboole.inventory": {
    "deps": [
@@ -12668,6 +13825,28 @@
     },
     {
      "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "relprism child: dictionaries, native label hypotheses and discovery"
+  },
+  "CHILD.relprism.discmodel": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.relprism.struct"
+    },
+    {
+     "need": "pass",
      "on": "LABEL_TOOL"
     },
     {
@@ -12684,7 +13863,7 @@
     }
    ],
    "kind": "task",
-   "what": "relprism child: dictionaries, labels and discovery"
+   "what": "relprism child: optional model-assisted label hypotheses"
   },
   "CHILD.relprism.inventory": {
    "deps": [
@@ -12899,7 +14078,8 @@
    ],
    "kind": "input",
    "producers": [
-    "CHILD.lfm2.disc"
+    "CHILD.lfm2.disc",
+    "CHILD.lfm2.discmodel"
    ],
    "what": "lfm2 child: a registered role hypothesis"
   },
@@ -12912,7 +14092,8 @@
    ],
    "kind": "input",
    "producers": [
-    "CHILD.lfm3.disc"
+    "CHILD.lfm3.disc",
+    "CHILD.lfm3.discmodel"
    ],
    "what": "lfm3 child: a registered role hypothesis"
   },
@@ -12925,7 +14106,8 @@
    ],
    "kind": "input",
    "producers": [
-    "CHILD.qwen.disc"
+    "CHILD.qwen.disc",
+    "CHILD.qwen.discmodel"
    ],
    "what": "qwen child: a registered role hypothesis"
   },
@@ -12938,7 +14120,8 @@
    ],
    "kind": "input",
    "producers": [
-    "CHILD.relboole.disc"
+    "CHILD.relboole.disc",
+    "CHILD.relboole.discmodel"
    ],
    "what": "relboole child: a registered role hypothesis"
   },
@@ -12951,7 +14134,8 @@
    ],
    "kind": "input",
    "producers": [
-    "CHILD.relprism.disc"
+    "CHILD.relprism.disc",
+    "CHILD.relprism.discmodel"
    ],
    "what": "relprism child: a registered role hypothesis"
   },
@@ -13024,30 +14208,52 @@
    "deps": [],
    "kind": "input",
    "producers": [
+    "INIT.conf",
     "A4.5train"
    ],
-   "what": "conf: the current student checkpoint of this training context"
+   "what": "conf: the context's current student checkpoint, by version"
+  },
+  "CKPT.early": {
+   "deps": [],
+   "kind": "input",
+   "producers": [
+    "INIT.early",
+    "A3.3early"
+   ],
+   "what": "early: the context's current student checkpoint, by version"
+  },
+  "CKPT.late": {
+   "deps": [],
+   "kind": "input",
+   "producers": [
+    "INIT.late",
+    "A3.3late"
+   ],
+   "what": "late: the context's current student checkpoint, by version"
   },
   "CKPT.lfm2": {
    "deps": [],
    "kind": "input",
    "producers": [
+    "INIT.lfm2",
     "A5.lfm2.conv"
    ],
-   "what": "lfm2: the current student checkpoint of this training context"
+   "what": "lfm2: the context's current student checkpoint, by version"
   },
   "CKPT.lfm3": {
    "deps": [],
    "kind": "input",
    "producers": [
+    "INIT.lfm3",
     "A5.lfm3.conv"
    ],
-   "what": "lfm3: the current student checkpoint of this training context"
+   "what": "lfm3: the context's current student checkpoint, by version"
   },
   "CKPT.race": {
    "deps": [],
    "kind": "input",
    "producers": [
+    "INIT.race",
     "A4.4arm0",
     "A4.4armRaw",
     "A4.4armN",
@@ -13055,59 +14261,97 @@
     "A4.6einit",
     "A4.7"
    ],
-   "what": "race: the current student checkpoint of this training context"
+   "what": "race: the context's current student checkpoint, by version"
   },
   "CKPT.recconf.boole": {
    "deps": [],
    "kind": "input",
    "producers": [
+    "INIT.recconf.boole",
     "A3.confirm.boole"
    ],
-   "what": "recconf.boole: the current student checkpoint of this training context"
+   "what": "recconf.boole: the context's current student checkpoint, by version"
   },
   "CKPT.recconf.prism": {
    "deps": [],
    "kind": "input",
    "producers": [
+    "INIT.recconf.prism",
     "A3.confirm.prism"
    ],
-   "what": "recconf.prism: the current student checkpoint of this training context"
+   "what": "recconf.prism: the context's current student checkpoint, by version"
   },
-  "CKPT.rep.T4": {
+  "CKPT.repfresh.T4": {
    "deps": [],
    "kind": "input",
    "producers": [
-    "A6.replay.T4",
+    "INIT.repfresh.T4",
     "A6.fresh.T4"
    ],
-   "what": "rep.T4: the current student checkpoint of this training context"
+   "what": "repfresh.T4: the context's current student checkpoint, by version"
   },
-  "CKPT.rep.T5a": {
+  "CKPT.repfresh.T5a": {
    "deps": [],
    "kind": "input",
    "producers": [
-    "A6.replay.T5a",
+    "INIT.repfresh.T5a",
     "A6.fresh.T5a"
    ],
-   "what": "rep.T5a: the current student checkpoint of this training context"
+   "what": "repfresh.T5a: the context's current student checkpoint, by version"
   },
-  "CKPT.rep.T5b": {
+  "CKPT.repfresh.T5b": {
    "deps": [],
    "kind": "input",
    "producers": [
-    "A6.replay.T5b",
+    "INIT.repfresh.T5b",
     "A6.fresh.T5b"
    ],
-   "what": "rep.T5b: the current student checkpoint of this training context"
+   "what": "repfresh.T5b: the context's current student checkpoint, by version"
   },
-  "CKPT.rep.T8": {
+  "CKPT.repfresh.T8": {
    "deps": [],
    "kind": "input",
    "producers": [
-    "A6.replay.T8",
+    "INIT.repfresh.T8",
     "A6.fresh.T8"
    ],
-   "what": "rep.T8: the current student checkpoint of this training context"
+   "what": "repfresh.T8: the context's current student checkpoint, by version"
+  },
+  "CKPT.repreplay.T4": {
+   "deps": [],
+   "kind": "input",
+   "producers": [
+    "INIT.repreplay.T4",
+    "A6.replay.T4"
+   ],
+   "what": "repreplay.T4: the context's current student checkpoint, by version"
+  },
+  "CKPT.repreplay.T5a": {
+   "deps": [],
+   "kind": "input",
+   "producers": [
+    "INIT.repreplay.T5a",
+    "A6.replay.T5a"
+   ],
+   "what": "repreplay.T5a: the context's current student checkpoint, by version"
+  },
+  "CKPT.repreplay.T5b": {
+   "deps": [],
+   "kind": "input",
+   "producers": [
+    "INIT.repreplay.T5b",
+    "A6.replay.T5b"
+   ],
+   "what": "repreplay.T5b: the context's current student checkpoint, by version"
+  },
+  "CKPT.repreplay.T8": {
+   "deps": [],
+   "kind": "input",
+   "producers": [
+    "INIT.repreplay.T8",
+    "A6.replay.T8"
+   ],
+   "what": "repreplay.T8: the context's current student checkpoint, by version"
   },
   "CLAIM_CAND.lfm2": {
    "deps": [
@@ -13697,6 +14941,48 @@
    ],
    "what": "a map-guided candidate"
   },
+  "HONLY_CLAIM.lfm2": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "H_CONFIRM.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "H_CLAIM.lfm2"
+    }
+   ],
+   "kind": "trophy",
+   "what": "lfm2: an H_ONLY claim registered so before data: its own endpoint only, no trophy"
+  },
+  "HONLY_CLAIM.lfm3": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "H_CONFIRM.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "H_CLAIM.lfm3"
+    }
+   ],
+   "kind": "trophy",
+   "what": "lfm3: an H_ONLY claim registered so before data: its own endpoint only, no trophy"
+  },
+  "HONLY_CLAIM.qwen": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "H_CONFIRM.qwen"
+    },
+    {
+     "need": "pass",
+     "on": "H_CLAIM.qwen"
+    }
+   ],
+   "kind": "trophy",
+   "what": "qwen: an H_ONLY claim registered so before data: its own endpoint only, no trophy"
+  },
   "H_ADMIT.lfm2": {
    "deps": [
     {
@@ -14052,6 +15338,294 @@
    ],
    "kind": "task",
    "what": "qwen: the safe endpoint specification released to the independent author"
+  },
+  "INIT.conf": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "RECIPE_SEL"
+    },
+    {
+     "need": "pass",
+     "on": "D6"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "conf: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.early": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "L_rec"
+    },
+    {
+     "need": "pass",
+     "on": "A2.1cfg.prism"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "early: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.late": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REC_CKPT2.prism"
+    },
+    {
+     "need": "pass",
+     "on": "L_rec"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "late: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.lfm2": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "F2"
+    },
+    {
+     "need": "pass",
+     "on": "A5.lfm2.pin"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm2: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.lfm3": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "F2"
+    },
+    {
+     "need": "pass",
+     "on": "A5.lfm3.pin"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm3: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.race": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "START_CAND"
+    },
+    {
+     "need": "pass",
+     "on": "RACE_DESIGN"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "race: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.recconf.boole": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REC_SEL.boole"
+    },
+    {
+     "need": "pass",
+     "on": "L_rec"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "recconf.boole: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.recconf.prism": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REC_SEL.prism"
+    },
+    {
+     "need": "pass",
+     "on": "L_rec"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "recconf.prism: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.repfresh.T4": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REPL_TARGET.T4"
+    },
+    {
+     "need": "pass",
+     "on": "A1.1"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repfresh.T4: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.repfresh.T5a": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REPL_TARGET.T5a"
+    },
+    {
+     "need": "pass",
+     "on": "A5.lfm2.pin"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repfresh.T5a: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.repfresh.T5b": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REPL_TARGET.T5b"
+    },
+    {
+     "need": "pass",
+     "on": "A5.lfm3.pin"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repfresh.T5b: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.repfresh.T8": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REPL_TARGET.T8"
+    },
+    {
+     "need": "pass",
+     "on": "A1.1"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repfresh.T8: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.repreplay.T4": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REPL_TARGET.T4"
+    },
+    {
+     "need": "pass",
+     "on": "A1.1"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repreplay.T4: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.repreplay.T5a": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REPL_TARGET.T5a"
+    },
+    {
+     "need": "pass",
+     "on": "A5.lfm2.pin"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repreplay.T5a: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.repreplay.T5b": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REPL_TARGET.T5b"
+    },
+    {
+     "need": "pass",
+     "on": "A5.lfm3.pin"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repreplay.T5b: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.repreplay.T8": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REPL_TARGET.T8"
+    },
+    {
+     "need": "pass",
+     "on": "A1.1"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repreplay.T8: the verified initializer certificate, checkpoint version 0"
   },
   "LABEL_TOOL": {
    "deps": [
@@ -14513,6 +16087,58 @@
    "kind": "task",
    "what": "conf: descendant screen and admission of each on-policy batch"
   },
+  "ONDESC.early": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "ONGEN.early"
+    },
+    {
+     "need": "pass",
+     "on": "EXCLUSION_LOCK"
+    },
+    {
+     "need": "pass",
+     "on": "STEWARD_READY"
+    },
+    {
+     "need": "pass",
+     "on": "RA_data"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "early: descendant screen and admission of each on-policy batch"
+  },
+  "ONDESC.late": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "ONGEN.late"
+    },
+    {
+     "need": "pass",
+     "on": "EXCLUSION_LOCK"
+    },
+    {
+     "need": "pass",
+     "on": "STEWARD_READY"
+    },
+    {
+     "need": "pass",
+     "on": "RA_data"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "late: descendant screen and admission of each on-policy batch"
+  },
   "ONDESC.lfm2": {
    "deps": [
     {
@@ -14643,11 +16269,11 @@
    "kind": "task",
    "what": "recconf.prism: descendant screen and admission of each on-policy batch"
   },
-  "ONDESC.rep.T4": {
+  "ONDESC.repfresh.T4": {
    "deps": [
     {
      "need": "done",
-     "on": "ONGEN.rep.T4"
+     "on": "ONGEN.repfresh.T4"
     },
     {
      "need": "pass",
@@ -14667,13 +16293,13 @@
     }
    ],
    "kind": "task",
-   "what": "rep.T4: descendant screen and admission of each on-policy batch"
+   "what": "repfresh.T4: descendant screen and admission of each on-policy batch"
   },
-  "ONDESC.rep.T5a": {
+  "ONDESC.repfresh.T5a": {
    "deps": [
     {
      "need": "done",
-     "on": "ONGEN.rep.T5a"
+     "on": "ONGEN.repfresh.T5a"
     },
     {
      "need": "pass",
@@ -14693,13 +16319,13 @@
     }
    ],
    "kind": "task",
-   "what": "rep.T5a: descendant screen and admission of each on-policy batch"
+   "what": "repfresh.T5a: descendant screen and admission of each on-policy batch"
   },
-  "ONDESC.rep.T5b": {
+  "ONDESC.repfresh.T5b": {
    "deps": [
     {
      "need": "done",
-     "on": "ONGEN.rep.T5b"
+     "on": "ONGEN.repfresh.T5b"
     },
     {
      "need": "pass",
@@ -14719,13 +16345,13 @@
     }
    ],
    "kind": "task",
-   "what": "rep.T5b: descendant screen and admission of each on-policy batch"
+   "what": "repfresh.T5b: descendant screen and admission of each on-policy batch"
   },
-  "ONDESC.rep.T8": {
+  "ONDESC.repfresh.T8": {
    "deps": [
     {
      "need": "done",
-     "on": "ONGEN.rep.T8"
+     "on": "ONGEN.repfresh.T8"
     },
     {
      "need": "pass",
@@ -14745,7 +16371,111 @@
     }
    ],
    "kind": "task",
-   "what": "rep.T8: descendant screen and admission of each on-policy batch"
+   "what": "repfresh.T8: descendant screen and admission of each on-policy batch"
+  },
+  "ONDESC.repreplay.T4": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "ONGEN.repreplay.T4"
+    },
+    {
+     "need": "pass",
+     "on": "EXCLUSION_LOCK"
+    },
+    {
+     "need": "pass",
+     "on": "STEWARD_READY"
+    },
+    {
+     "need": "pass",
+     "on": "RA_data"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repreplay.T4: descendant screen and admission of each on-policy batch"
+  },
+  "ONDESC.repreplay.T5a": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "ONGEN.repreplay.T5a"
+    },
+    {
+     "need": "pass",
+     "on": "EXCLUSION_LOCK"
+    },
+    {
+     "need": "pass",
+     "on": "STEWARD_READY"
+    },
+    {
+     "need": "pass",
+     "on": "RA_data"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repreplay.T5a: descendant screen and admission of each on-policy batch"
+  },
+  "ONDESC.repreplay.T5b": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "ONGEN.repreplay.T5b"
+    },
+    {
+     "need": "pass",
+     "on": "EXCLUSION_LOCK"
+    },
+    {
+     "need": "pass",
+     "on": "STEWARD_READY"
+    },
+    {
+     "need": "pass",
+     "on": "RA_data"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repreplay.T5b: descendant screen and admission of each on-policy batch"
+  },
+  "ONDESC.repreplay.T8": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "ONGEN.repreplay.T8"
+    },
+    {
+     "need": "pass",
+     "on": "EXCLUSION_LOCK"
+    },
+    {
+     "need": "pass",
+     "on": "STEWARD_READY"
+    },
+    {
+     "need": "pass",
+     "on": "RA_data"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repreplay.T8: descendant screen and admission of each on-policy batch"
   },
   "ONGEN.conf": {
    "deps": [
@@ -14768,6 +16498,50 @@
    ],
    "kind": "task",
    "what": "conf: on-policy batch from the current student on admitted prompts"
+  },
+  "ONGEN.early": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CKPT.early"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_PROMPTS"
+    },
+    {
+     "need": "pass",
+     "on": "RA_recovery"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "early: on-policy batch from the current student on admitted prompts"
+  },
+  "ONGEN.late": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CKPT.late"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_PROMPTS"
+    },
+    {
+     "need": "pass",
+     "on": "RA_recovery"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "late: on-policy batch from the current student on admitted prompts"
   },
   "ONGEN.lfm2": {
    "deps": [
@@ -14879,11 +16653,11 @@
    "kind": "task",
    "what": "recconf.prism: on-policy batch from the current student on admitted prompts"
   },
-  "ONGEN.rep.T4": {
+  "ONGEN.repfresh.T4": {
    "deps": [
     {
      "need": "pass",
-     "on": "CKPT.rep.T4"
+     "on": "CKPT.repfresh.T4"
     },
     {
      "need": "pass",
@@ -14899,13 +16673,13 @@
     }
    ],
    "kind": "task",
-   "what": "rep.T4: on-policy batch from the current student on admitted prompts"
+   "what": "repfresh.T4: on-policy batch from the current student on admitted prompts"
   },
-  "ONGEN.rep.T5a": {
+  "ONGEN.repfresh.T5a": {
    "deps": [
     {
      "need": "pass",
-     "on": "CKPT.rep.T5a"
+     "on": "CKPT.repfresh.T5a"
     },
     {
      "need": "pass",
@@ -14921,13 +16695,13 @@
     }
    ],
    "kind": "task",
-   "what": "rep.T5a: on-policy batch from the current student on admitted prompts"
+   "what": "repfresh.T5a: on-policy batch from the current student on admitted prompts"
   },
-  "ONGEN.rep.T5b": {
+  "ONGEN.repfresh.T5b": {
    "deps": [
     {
      "need": "pass",
-     "on": "CKPT.rep.T5b"
+     "on": "CKPT.repfresh.T5b"
     },
     {
      "need": "pass",
@@ -14943,13 +16717,13 @@
     }
    ],
    "kind": "task",
-   "what": "rep.T5b: on-policy batch from the current student on admitted prompts"
+   "what": "repfresh.T5b: on-policy batch from the current student on admitted prompts"
   },
-  "ONGEN.rep.T8": {
+  "ONGEN.repfresh.T8": {
    "deps": [
     {
      "need": "pass",
-     "on": "CKPT.rep.T8"
+     "on": "CKPT.repfresh.T8"
     },
     {
      "need": "pass",
@@ -14965,33 +16739,95 @@
     }
    ],
    "kind": "task",
-   "what": "rep.T8: on-policy batch from the current student on admitted prompts"
+   "what": "repfresh.T8: on-policy batch from the current student on admitted prompts"
   },
-  "ONPOL.early": {
+  "ONGEN.repreplay.T4": {
    "deps": [
     {
      "need": "pass",
-     "on": "EXCLUSION.pub"
+     "on": "CKPT.repreplay.T4"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_PROMPTS"
+    },
+    {
+     "need": "pass",
+     "on": "RA_repl"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
     }
    ],
-   "kind": "input",
-   "producers": [
-    "A3.3desc.early"
-   ],
-   "what": "an admitted on-policy batch, early stage"
+   "kind": "task",
+   "what": "repreplay.T4: on-policy batch from the current student on admitted prompts"
   },
-  "ONPOL.late": {
+  "ONGEN.repreplay.T5a": {
    "deps": [
     {
      "need": "pass",
-     "on": "EXCLUSION.pub"
+     "on": "CKPT.repreplay.T5a"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_PROMPTS.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "RA_repl"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
     }
    ],
-   "kind": "input",
-   "producers": [
-    "A3.3desc.late"
+   "kind": "task",
+   "what": "repreplay.T5a: on-policy batch from the current student on admitted prompts"
+  },
+  "ONGEN.repreplay.T5b": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CKPT.repreplay.T5b"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_PROMPTS.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "RA_repl"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
    ],
-   "what": "an admitted on-policy batch, late stage"
+   "kind": "task",
+   "what": "repreplay.T5b: on-policy batch from the current student on admitted prompts"
+  },
+  "ONGEN.repreplay.T8": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CKPT.repreplay.T8"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_PROMPTS"
+    },
+    {
+     "need": "pass",
+     "on": "RA_repl"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "repreplay.T8: on-policy batch from the current student on admitted prompts"
   },
   "PARENT_ARCHIVE.lfm2": {
    "deps": [
@@ -15880,7 +17716,8 @@
    ],
    "kind": "input",
    "producers": [
-    "B6",
+    "B6native",
+    "B6model",
     "B8.first",
     "B8.site"
    ],
@@ -15895,7 +17732,8 @@
    ],
    "kind": "input",
    "producers": [
-    "B13.lfm2.disc"
+    "B13.lfm2.disc",
+    "B13.lfm2.discmodel"
    ],
    "what": "lfm2: a registered role hypothesis"
   },
@@ -15908,7 +17746,8 @@
    ],
    "kind": "input",
    "producers": [
-    "B13.lfm3.disc"
+    "B13.lfm3.disc",
+    "B13.lfm3.discmodel"
    ],
    "what": "lfm3: a registered role hypothesis"
   },
@@ -16289,7 +18128,8 @@
     "RTN",
     "A4.1cov",
     "A4.2",
-    "A4.startgen"
+    "A4.startgen",
+    "A4.startP6"
    ],
    "what": "an immutable legal start candidate"
   },
@@ -16764,7 +18604,7 @@
    "kind": "trophy",
    "what": "99% by the direct contrast, with the D3 guardrail against anchor and predecessor"
   },
-  "TDATA.conf": {
+  "TDATA.conf.onpol": {
    "deps": [
     {
      "need": "pass",
@@ -16773,13 +18613,11 @@
    ],
    "kind": "input",
    "producers": [
-    "A1.5desc",
-    "RAW_ASM",
     "ONDESC.conf"
    ],
-   "what": "conf: admitted training data for this context, static or on-policy"
+   "what": "conf: admitted on-policy batches of this context"
   },
-  "TDATA.lfm2": {
+  "TDATA.conf.raw": {
    "deps": [
     {
      "need": "pass",
@@ -16788,145 +18626,581 @@
    ],
    "kind": "input",
    "producers": [
-    "A5.lfm2.desc",
-    "RAW_ASM.lfm2",
-    "ONDESC.lfm2"
-   ],
-   "what": "lfm2: admitted training data for this context, static or on-policy"
-  },
-  "TDATA.lfm3": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "A5.lfm3.desc",
-    "RAW_ASM.lfm3",
-    "ONDESC.lfm3"
-   ],
-   "what": "lfm3: admitted training data for this context, static or on-policy"
-  },
-  "TDATA.race": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "A1.5desc",
-    "RAW_ASM",
-    "ONDESC.race"
-   ],
-   "what": "race: admitted training data for this context, static or on-policy"
-  },
-  "TDATA.recconf.boole": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "A1.5desc",
-    "RAW_ASM",
-    "ONDESC.recconf.boole"
-   ],
-   "what": "recconf.boole: admitted training data for this context, static or on-policy"
-  },
-  "TDATA.recconf.prism": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "A1.5desc",
-    "RAW_ASM",
-    "ONDESC.recconf.prism"
-   ],
-   "what": "recconf.prism: admitted training data for this context, static or on-policy"
-  },
-  "TDATA.rep.T4": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "A1.5desc",
-    "RAW_ASM",
-    "ONDESC.rep.T4"
-   ],
-   "what": "rep.T4: admitted training data for this context, static or on-policy"
-  },
-  "TDATA.rep.T5a": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "A5.lfm2.desc",
-    "RAW_ASM.lfm2",
-    "ONDESC.rep.T5a"
-   ],
-   "what": "rep.T5a: admitted training data for this context, static or on-policy"
-  },
-  "TDATA.rep.T5b": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "A5.lfm3.desc",
-    "RAW_ASM.lfm3",
-    "ONDESC.rep.T5b"
-   ],
-   "what": "rep.T5b: admitted training data for this context, static or on-policy"
-  },
-  "TDATA.rep.T8": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "A1.5desc",
-    "RAW_ASM",
-    "ONDESC.rep.T8"
-   ],
-   "what": "rep.T8: admitted training data for this context, static or on-policy"
-  },
-  "TDATA.static": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "A1.5desc",
     "RAW_ASM"
    ],
-   "what": "static: admitted static training data"
+   "what": "conf: admitted raw text"
+  },
+  "TDATA.conf.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A1.5desc"
+   ],
+   "what": "conf: admitted teacher targets"
+  },
+  "TDATA.early.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.early"
+   ],
+   "what": "early: admitted on-policy batches of this context"
+  },
+  "TDATA.late.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.late"
+   ],
+   "what": "late: admitted on-policy batches of this context"
+  },
+  "TDATA.lfm2.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.lfm2"
+   ],
+   "what": "lfm2: admitted on-policy batches of this context"
+  },
+  "TDATA.lfm2.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM.lfm2"
+   ],
+   "what": "lfm2: admitted raw text"
+  },
+  "TDATA.lfm2.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A5.lfm2.desc"
+   ],
+   "what": "lfm2: admitted teacher targets"
+  },
+  "TDATA.lfm3.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.lfm3"
+   ],
+   "what": "lfm3: admitted on-policy batches of this context"
+  },
+  "TDATA.lfm3.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM.lfm3"
+   ],
+   "what": "lfm3: admitted raw text"
+  },
+  "TDATA.lfm3.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A5.lfm3.desc"
+   ],
+   "what": "lfm3: admitted teacher targets"
+  },
+  "TDATA.race.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.race"
+   ],
+   "what": "race: admitted on-policy batches of this context"
+  },
+  "TDATA.race.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM"
+   ],
+   "what": "race: admitted raw text"
+  },
+  "TDATA.race.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A1.5desc"
+   ],
+   "what": "race: admitted teacher targets"
+  },
+  "TDATA.recconf.boole.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.recconf.boole"
+   ],
+   "what": "recconf.boole: admitted on-policy batches of this context"
+  },
+  "TDATA.recconf.boole.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM"
+   ],
+   "what": "recconf.boole: admitted raw text"
+  },
+  "TDATA.recconf.boole.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A1.5desc"
+   ],
+   "what": "recconf.boole: admitted teacher targets"
+  },
+  "TDATA.recconf.prism.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.recconf.prism"
+   ],
+   "what": "recconf.prism: admitted on-policy batches of this context"
+  },
+  "TDATA.recconf.prism.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM"
+   ],
+   "what": "recconf.prism: admitted raw text"
+  },
+  "TDATA.recconf.prism.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A1.5desc"
+   ],
+   "what": "recconf.prism: admitted teacher targets"
+  },
+  "TDATA.repfresh.T4.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.repfresh.T4"
+   ],
+   "what": "repfresh.T4: admitted on-policy batches of this context"
+  },
+  "TDATA.repfresh.T4.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM"
+   ],
+   "what": "repfresh.T4: admitted raw text"
+  },
+  "TDATA.repfresh.T4.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A1.5desc"
+   ],
+   "what": "repfresh.T4: admitted teacher targets"
+  },
+  "TDATA.repfresh.T5a.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.repfresh.T5a"
+   ],
+   "what": "repfresh.T5a: admitted on-policy batches of this context"
+  },
+  "TDATA.repfresh.T5a.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM.lfm2"
+   ],
+   "what": "repfresh.T5a: admitted raw text"
+  },
+  "TDATA.repfresh.T5a.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A5.lfm2.desc"
+   ],
+   "what": "repfresh.T5a: admitted teacher targets"
+  },
+  "TDATA.repfresh.T5b.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.repfresh.T5b"
+   ],
+   "what": "repfresh.T5b: admitted on-policy batches of this context"
+  },
+  "TDATA.repfresh.T5b.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM.lfm3"
+   ],
+   "what": "repfresh.T5b: admitted raw text"
+  },
+  "TDATA.repfresh.T5b.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A5.lfm3.desc"
+   ],
+   "what": "repfresh.T5b: admitted teacher targets"
+  },
+  "TDATA.repfresh.T8.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.repfresh.T8"
+   ],
+   "what": "repfresh.T8: admitted on-policy batches of this context"
+  },
+  "TDATA.repfresh.T8.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM"
+   ],
+   "what": "repfresh.T8: admitted raw text"
+  },
+  "TDATA.repfresh.T8.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A1.5desc"
+   ],
+   "what": "repfresh.T8: admitted teacher targets"
+  },
+  "TDATA.repreplay.T4.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.repreplay.T4"
+   ],
+   "what": "repreplay.T4: admitted on-policy batches of this context"
+  },
+  "TDATA.repreplay.T4.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM"
+   ],
+   "what": "repreplay.T4: admitted raw text"
+  },
+  "TDATA.repreplay.T4.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A1.5desc"
+   ],
+   "what": "repreplay.T4: admitted teacher targets"
+  },
+  "TDATA.repreplay.T5a.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.repreplay.T5a"
+   ],
+   "what": "repreplay.T5a: admitted on-policy batches of this context"
+  },
+  "TDATA.repreplay.T5a.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM.lfm2"
+   ],
+   "what": "repreplay.T5a: admitted raw text"
+  },
+  "TDATA.repreplay.T5a.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A5.lfm2.desc"
+   ],
+   "what": "repreplay.T5a: admitted teacher targets"
+  },
+  "TDATA.repreplay.T5b.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.repreplay.T5b"
+   ],
+   "what": "repreplay.T5b: admitted on-policy batches of this context"
+  },
+  "TDATA.repreplay.T5b.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM.lfm3"
+   ],
+   "what": "repreplay.T5b: admitted raw text"
+  },
+  "TDATA.repreplay.T5b.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A5.lfm3.desc"
+   ],
+   "what": "repreplay.T5b: admitted teacher targets"
+  },
+  "TDATA.repreplay.T8.onpol": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "ONDESC.repreplay.T8"
+   ],
+   "what": "repreplay.T8: admitted on-policy batches of this context"
+  },
+  "TDATA.repreplay.T8.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM"
+   ],
+   "what": "repreplay.T8: admitted raw text"
+  },
+  "TDATA.repreplay.T8.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A1.5desc"
+   ],
+   "what": "repreplay.T8: admitted teacher targets"
+  },
+  "TDATA.static.raw": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "RAW_ASM"
+   ],
+   "what": "static: admitted raw text"
+  },
+  "TDATA.static.teacher": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "EXCLUSION.pub"
+    }
+   ],
+   "kind": "input",
+   "producers": [
+    "A1.5desc"
+   ],
+   "what": "static: admitted teacher targets"
   },
   "VALID_WIRING": {
    "deps": [
@@ -17041,6 +19315,7 @@
     "A4.6",
     "A4.6einit",
     "A4.7",
+    "A4.startP6",
     "A4.startgen",
     "RTN"
    ],

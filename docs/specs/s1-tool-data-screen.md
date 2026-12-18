@@ -1,6 +1,6 @@
 # S1 specification: cleanliness screen of tool-calling training sources against the protected benchmarks
 
-Trial S1 of `trials.md`. No language model is trained or scored. Every model the screen runs (an embedding model, any local model that writes control restatements) is model execution under its own restricted authorization (`../plans/shared-rules.md`, section 2C, item 9); file-only matching is static.
+Trial S1 of `../trials.md`. No language model is trained or scored. Every model the screen runs (an embedding model, any local model that writes control restatements) is model execution under its own restricted authorization (`../plans/shared-rules.md`, section 2C, item 9); file-only matching is static.
 
 ## 1. Purpose
 

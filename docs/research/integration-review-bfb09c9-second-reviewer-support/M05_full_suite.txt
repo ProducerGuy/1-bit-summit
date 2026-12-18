@@ -1,0 +1,201 @@
+Graph: 533 nodes (10 authorization, 19 decision, 3 disposition, 114 input, 46 predicate, 3 receipt, 3 request, 289 task, 46 trophy), 1788 dependencies.
+Contract: 1d7172b5dd6407e7 (recorded 1d7172b5dd6407e7).
+FAIL Static: the declarations conform to the contract, and the contract and graph meet every ruling-level requirement (declassifier RECEIPT.a45 releases ['request_id', 'slot', 'recipe_identity'], port receipt releases exactly ['request_id', 'slot'])
+  456 requirements, 186 independence and 15 no-wait obligations, 37 operation minima, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 456 required components without a valid record, all others present, leaves its consumer unreached
+PASS rejects: G01 T1 without actual generation
+PASS rejects: G02 layout without the byte inventory
+PASS rejects: G03 the stock-runtime check under the data campaign
+PASS rejects: G04 H made to reach the evaluator by a flow edit
+PASS rejects: G05 a receipt releases the recipe identity
+PASS rejects: G05b a receipt port releases the recipe identity
+PASS rejects: G06 a disposition also waits on an award
+PASS rejects: G07 the raw arm's record dropped from completeness
+PASS rejects: G08 the second scorer loses the first receipt
+PASS rejects: G09 a T8 award feeds the T4 replication
+PASS rejects: G10 a child uses the parent's floor
+PASS rejects: G11 a technical failure counts as evidence
+PASS rejects: G12 the score rule loses core integrity
+PASS rejects: G13 early recovery waits on proxy pilots
+PASS rejects: G14 the open role set emptied
+PASS rejects: G15 qualification reads the T8 award
+PASS rejects: G16 an unrelated recipient of a receipt
+PASS rejects: G17 a scorer moved to development
+PASS rejects: G17b a new role added to the closed set and a scorer moved into it
+PASS rejects: G18 an input's declared kind differs from the contract
+PASS rejects: G19 a missing scope field
+PASS rejects: G20 a strict packer without the actual layout
+PASS rejects: G21 the two Qwen awards swap replication targets
+PASS rejects: G22 a duplicated pass edge
+PASS rejects: G23 an unused freeze recipient left in the contract
+PASS rejects: R01 the second transfer loses its receipt
+PASS rejects: R02 a disposition reads a claim instead of its source
+PASS rejects: R03 a disposition no longer reads its source
+PASS rejects: R04 A4.7 waits for a passing receipt as a pass edge
+PASS rejects: R05 an unclassified role reads the parent score
+PASS rejects: R06 a fingerprint produces a replication target
+PASS rejects: R07 a forensic task reads the protected manifest
+PASS rejects: R08 an evaluator task waits on H
+PASS rejects: R09 a retraining ladder loses its campaign
+PASS rejects: R10 and its operations too
+PASS rejects: R11 an LFM3 child discovery uses planning closure as its floor
+PASS rejects: R12 LFM3 generation without admitted prompts
+PASS rejects: R13 LFM3 scored without its family integrity
+PASS rejects: R14 LFM2 comparators scored without family integrity
+PASS rejects: R15 the original Boole score anchors the projected lineage
+PASS rejects: R16 LFM3 D admitted by the Qwen screen
+PASS rejects: R17 a grouping check produces role hypotheses
+PASS rejects: R18 PrismML stage 1 waits on proxy pilots
+PASS rejects: R19 the LFM3 floor without its calibration admission
+PASS rejects: R20 a decision depends on the byte inventory
+PASS rejects: R21 the race waits on map weights, with a policy entry
+PASS rejects: R22 a role record is missing
+PASS rejects: R23 a role lock treated as conditional
+PASS rejects: R24 an extra declassifier over the parent score
+PASS rejects: R25 a receipt feeds H confirmation
+PASS rejects: R26 a packer, its strict-file kind and its file registration removed together
+PASS rejects: R27 labels lose their operations and campaign
+PASS rejects: R28 a receipt edge onto a non-receipt
+PASS rejects: E01 a screen depends on a counted parent score
+PASS rejects: E02 A4.7 waits for the T4 verdict
+PASS rejects: E03 a transfer's run authorization accepts FAIL
+PASS rejects: E04 the strict-file input omits a packer
+PASS rejects: E05 A4.7 reads A4.5's score directly
+PASS rejects: E06 a KL task with no floor
+PASS rejects: E07 teacher generation loses the frozen teacher
+PASS rejects: E08 an unregistered recursive producer
+PASS rejects: E09 a selection task without the selection lock
+PASS rejects: E10 a development task can see H
+PASS rejects: E11 an unknown edge type
+PASS rejects: E12 A3.1 accepts a failed recovery lock
+PASS rejects: E13 role test under the data campaign
+PASS rejects: E14 static fingerprint reads counted results
+PASS rejects: E15 frozen training reads comparator results
+PASS rejects: E16 family data reads an early audit
+PASS rejects: E17 a decision produces a pilot pair
+PASS rejects: E18 a duplicate producer
+PASS rejects: E19 an LFM3 score on the LFM2 score
+PASS rejects: E20 LFM2 scored on a failed denominator
+PASS rejects: E21 H confirmation without its admission
+PASS rejects: E22 the freeze declassifier becomes a development node
+PASS rejects: E23 a development node depends on a restricted archive
+PASS rejects: E24 a planning-closure edge removed from a root task
+PASS rejects: E25 a child loses its own floor
+PASS rejects: E26 a child uses the parent's floor across families
+PASS rejects: E27 a role test accepts a failed role lock
+PASS rejects: E28 a decision produces a recipe
+PASS rejects: E29 an operations record is missing
+PASS rejects: E30 comparator scoring accepts failed core integrity
+PASS rejects: E31 fresh recovery training reads parent results
+PASS rejects: E32 the native map reads parent results
+PASS rejects: E33 a decision produces a role result
+PASS rejects: E34 a mandatory producer and its entry removed together
+PASS rejects: E35 a decision declares operations
+PASS rejects: N01 an LFM2 child built on a Qwen file
+PASS rejects: N02 a Qwen strict file enters the LFM2 file input
+PASS rejects: N03 the protected manifest moves to an open role and a forensic task reads it
+PASS rejects: N04 the family map reads the Qwen qualification
+PASS rejects: N05 Track A reads the LFM2 family map
+PASS rejects: N06 a receipt carries its source's status
+PASS rejects: N07 qualification waits on a parent guardrail
+PASS rejects: N08 the LFM3 transfer replicates on the LFM2 award
+PASS rejects: N09 the reserve audit runs in a development role
+PASS rejects: N10 the A4.7 selection reuses V_select
+PASS rejects: N11 PrismML stage 2 from an unselected checkpoint
+PASS rejects: N12 a Boole candidate enters the PrismML selection
+PASS rejects: N14 an LFM comparator scored before the primary receipt
+PASS rejects: N15 H for LFM2 uses Qwen core integrity only
+PASS rejects: N16 family-map discovery labelled development
+PASS rejects: N17 a declassifier releases an unlisted field
+PASS rejects: N18 the flow matrix lets the evaluator reach development
+PASS rejects: N19 a covariance anchor from the rounding floor
+PASS rejects: N20 the LFM2 conversion reads its family's parent denominator
+PASS rejects: F01 replication moved to development
+PASS rejects: F02 a replica file enters the open strict-file input
+PASS rejects: F03 development reads the audit panel
+PASS rejects: F04 the audit panel moved into the selection admission
+PASS rejects: F05 the fresh panel reuses the first selection admission
+PASS rejects: F06 the H author reads the exclusion lock
+PASS rejects: F07 H screening moved into the H role
+PASS rejects: F08 a broad claim joined to the formula score only
+PASS rejects: F09 a scorer runs without its live request
+PASS rejects: F10 a run authorization without the installed gate
+PASS rejects: F11 the raw arm made to need the teacher pilot
+PASS rejects: F12 confirmation tied to the teacher-target verification
+PASS rejects: F13 training with no registered data port
+PASS rejects: F14 the released-file gauge skips its own parity
+PASS rejects: F15 the first damage view without a basis
+PASS rejects: F16 the freeze reads qualification directly, skipping the ordered first record
+PASS rejects: F17 an optional disposition on a required lock
+PASS rejects: F18 a non-pass edge with an invented reason
+PASS rejects: F19 the receipt released to a restricted role
+PASS rejects: F20 a family-map flow to the other family
+PASS rejects: F21 the steward released straight to H
+PASS rejects: F22 a model operation reclassified as non-model
+PASS rejects: F23 a lineage scope left unset
+PASS rejects: F24 the replication package released to development
+PASS rejects: F25 LFM audit-only scoring before the primary receipt
+PASS rejects: F26 LFM2's conversion waits for PrismML's import
+PASS rejects: F27 early recovery rests on the main race
+PASS rejects: F28 the released-file gauge rests on the other publisher's import
+PASS rejects: F30 the reserve auditor reads the selection panel
+PASS rejects: F31 the A4.7 selector reuses the exhausted panel
+PASS rejects: F32 a policy table re-added to the contract
+PASS rejects: F33 a contract table deleted
+PASS rejects: F34 a contract row gains an unregistered field
+PASS rejects: F35 a release port gains a hidden recipient list
+PASS rejects: F36 a flow row for an unknown role
+PASS rejects: F37 an operation outside the universe
+PASS rejects: F29 native structure rests on the label tool
+  144 of 144 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+PASS An independence obligation naming a missing node is an error, never vacuously met
+PASS With every decision ruled, every node reaches a status on a lawful schedule
+PASS Before planning closes, no task runs
+PASS Rejected: UNAVAILABLE on a node with no optional disposition
+PASS Rejected: an operational disposition on a non-disposition
+PASS P0-01: LFM2's scorer gives no valid record and no terminal-control event exists: its disposition stays open, nothing downstream of its receipt runs, LFM3's request is not closed
+PASS P0-01: with LFM2's authorized operational disposition, the fixed receipt is emitted, LFM3 is scored and gets its own SCIENTIFIC disposition, LFM2's comparators, floor and audit scoring run, no T5a
+PASS A scientific LFM2 failure: a SCIENTIFIC disposition and the same receipt; LFM3 scored
+PASS P0-01: LFM2's request not registered: its scorer never runs; LFM3's primary score and audit scoring wait for a receipt
+PASS P0-01: no evaluation authorization: no score, no disposition, no receipt, no A4.7
+PASS A4.5's scorer fails technically and the authority closes it: the receipt lets A4.7 run
+PASS A4.5's cohort fails scientifically: the receipt lets A4.7 run
+PASS P0-01: a disposition set once: a valid score arrives first, so the later control event changes nothing
+PASS No proxy pilots, by its registered disposition: the race goes on
+PASS P1-12: proxy pilots pending with no disposition: early recovery still runs
+PASS No first parent measurement: the freeze and both family maps go on
+PASS No label tool: Qwen discovery goes on without labels
+PASS No qualifying recipe: no LFM child map; the family maps and the Qwen map go on
+PASS T4 awarded and T8 not: only T4's replication runs
+PASS P0-02: T4 PASS: no development task changes
+PASS P0-02: T4 FAIL: no development task changes
+PASS P0-02: T4 TECH: no development task changes
+PASS P0-02: T4 BLOCKED: no development task changes
+PASS A required arm never runs: the design is incomplete and T3 is not awarded
+PASS P1-08: no teacher targets: raw text alone admits training data, the raw arm runs, the race completes under the arm's registered infeasibility rule, and confirmation runs
+PASS PrismML stage 1 fails: no PrismML stage 2; the Boole lineage runs to its rungs
+PASS A valid low Boole score: integrity and T0 still read it; it is never the projected lineage's anchor
+PASS P1-03: a technically failed comparator score: no T0
+PASS A valid but poor covariance floor is still the anchor: rungs and qualification can be tested
+PASS P1-11: an unscorable anchor: no QUAL, F-rungs or T8 award; confirmation, T4 and T6 go on
+PASS P1-09: both runtime preflights fail: no released-file child, gauge or MAP-GAUGE
+PASS P1-09: no basis: no dictionary damage view; the native ledger, the freeze and family structure run
+PASS P0-04: no formula cohort: a recovery cohort's broad claim joins its own R score
+PASS P1-07: no comparator registry: confirmation is scored, T6 is never awarded
+PASS An invalid LFM2 denominator, closed by the authority: LFM3 and its H go on, no LFM2 student or H
+PASS An unscreened on-policy batch never enters recovery
+PASS P1-08: no admitted data for the confirmation context: no confirmation training
+PASS LFM2's map stays open: LFM3's map goes on
+PASS One site fails to close: X4, parent paths and the LFM maps go on
+PASS No X4: the plain race, confirmation and F2 still run
+PASS T4 fails but the recipe qualifies: F2 runs
+PASS The 350M check fails: both primary conversions wait, parent audits go on
+PASS P1-12: no installed production gate: no model task runs anywhere
+PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 183 restricted nodes, no development status changes except downstream of a registered release other than a receipt
+Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
+190 checks, 189 passed. Static and synthetic only; no model was run.
+Traceback (most recent call last):
+  File "/tmp/tmp2puva2yc/workflow.py", line 2396, in <module>
+    assert all(results)
+           ^^^^^^^^^^^^
+AssertionError
