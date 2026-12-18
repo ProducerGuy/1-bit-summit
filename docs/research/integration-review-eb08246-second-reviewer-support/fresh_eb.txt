@@ -1,0 +1,36 @@
+E01 plain startgen depends on complete map {'errors': [], 'statuses': {'A4.startgen': None, 'A4.4': 'PASS', 'A4.5train': 'PASS'}}
+E02 further plain campaign depends on complete map {'errors': [], 'statuses': {'A4.7': None, 'A4.4': 'PASS', 'A4.5train': 'PASS'}}
+E03 A4.4pilot admitted objectives ['kl', 'raw', 'teacher_answer_ce']
+E04 raw pilot and teacher failure {'TDATA.static.teacher': None, 'A4.4pilot': 'PASS', 'A4.4arm0': 'PASS', 'A4.5train': 'PASS'}
+E05 explicit KL candidates but verified-only confirmation {'A4.4arm0': 'PASS', 'A4.4armN': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4': 'PASS', 'A4.6sel': 'PASS', 'RECIPE_SEL': 'PASS', 'A4.5train': 'PASS', 'A5.lfm2.conv': 'PASS'}
+E06 raw-only receipt forced TECH {'DISP.lfm2': 'SCIENTIFIC', 'RECEIPT.lfm2': 'PASS', 'A5.lfm3.score': 'PASS'}
+E07 exhaustion forced without technical outcome {'A4.5score': 'PASS', 'DISP.a45': 'SCIENTIFIC', 'RECEIPT.a45': 'PASS'}
+E08 illegal instance_ops for raw arm ['pack', 'readTD', 'train']
+E09 all components default vs registry {'ports': ['onpol', 'raw', 'teacher', 'verified'], 'registry_has_all': False}
+E10 wrong forced value container TypeError unhashable type: 'list'
+E11 wrong forced key type TypeError can only concatenate str (not "int") to str
+E12 wrong decision key type ValueError an invalid decision fixture: 123='PASS'
+E13 wrong disposition reason type TypeError unhashable type: 'list'
+E14 H exclusive independent {'H_REG_R.qwen': None, 'H_REG_ONLY.qwen': 'PASS', 'H_CONFIRM.qwen': 'PASS', 'HONLY_CLAIM.qwen': 'PASS'}
+E15 direct initializer failure {'INIT.conf': 'FAIL', 'ONGEN.conf': None, 'A4.5train': None}
+E16 technically ended exhaustion {'A4.5score': 'TECH', 'DISP.a45': 'OPERATIONAL', 'RECEIPT.a45': 'PASS'}
+E17 exhaustion with blocked source {'A4.5score': None, 'DISP.a45': None, 'RECEIPT.a45': None}
+E18 incorrect ancestor as training initializer []
+E19 wrong but existing output class []
+E20 all catalogue counts {'SIGNATURES': 654, 'INTERFACES': 176, 'RELEASES': 99, 'STARTS': 32, 'OUTPUT_CLASSES': 193, 'TASK_ASSETS': 216}
+E21 mixed graph keys ['schema: the graph must be a mapping keyed by node name']
+E22 malformed graph fields ['schema: graph record A4.5train must be a mapping of named fields']
+E23 malformed contract DEPS ['schema: contract DEPS row A4.5train is not a list of distinct (node, edge type) pairs']
+E24 malformed contract NODES ['schema: contract NODES row A4.5train field fam has type list']
+E25 null input record ["schema: contract INPUTS row TDATA.conf.onpol has fields NoneType, required ['kind', 'producers']"]
+E26 empty contract ["schema: the contract has tables [], required ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']"]
+E27 exact floor forward subjects (('A4.1cov',), False, 'development evidence')
+E28 exact engineering init prerequisites (('F2', 'pass'),)
+E29 balanced-rotation calibration {'items': 1000, 'changed_choices': 0, 'max_pairwise_difference_error': 7.105427357601002e-15}
+E30 direct wrong race initializer for confirmation []
+E31 direct wrong raw-arm initializer for generic arm []
+E32 wrong initializer for stage-1 recovery ['catalogue: A3.1 executes on INIT.A3.1, which neither precedes it nor is an inventory asset']
+E33 wrong initializer for engineering ['catalogue: A5.check350 executes on INIT.A5.check350, which neither precedes it nor is an inventory asset']
+E34 wrong initializer for teacher verification ['catalogue: A1.5 executes on INIT.A1.5, which neither precedes it nor is an inventory asset']
+E35 strict file classified as calibration data []
+E36 actual map roles/sites fail but plain route remains {'B8.all': None, 'B12': None, 'A4.4': 'PASS', 'A4.5train': 'PASS', 'A5.lfm2.score': 'PASS'}

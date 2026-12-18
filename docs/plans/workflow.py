@@ -38,6 +38,7 @@ point.
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 
 P, C, D, RC, DISP, OBS = "pass", "cond", "done", "receipt", "disp", "outcome"
@@ -92,7 +93,7 @@ TRAIN_CONSUMERS = {}                        # port -> consumers, filled by tdata
 
 
 def train_port(name, fam, lin, raw, teacher, students, prompts, ra, gen_role="dev", inits=(), verified=(),
-               teacher_deps=()):
+               teacher_deps=(), onpol_deps=()):
     """The training data of one context, one typed port per objective component: admitted raw text, admitted
     independently verified answers, admitted teacher targets, and, for an on-policy objective, admitted batches
     the context's own current student generated. A consumer names each component port its registered objective
@@ -131,7 +132,8 @@ def train_port(name, fam, lin, raw, teacher, students, prompts, ra, gen_role="de
     task("ONDESC." + name, name + ": descendant screen and admission of each on-policy batch",
          [("ONGEN." + name, D), ("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], role="steward_priv", fam=fam, lin=lin,
          ops={"embed"}, ra=["RA_data"], out={"tdata_onpol_" + name})
-    inp("TDATA." + name + ".onpol", name + ": admitted on-policy batches of this context", [("EXCLUSION.pub", P)],
+    inp("TDATA." + name + ".onpol", name + ": admitted on-policy batches of this context",
+        [("EXCLUSION.pub", P)] + list(onpol_deps),
         ["ONDESC." + name], ik="tdata_onpol_" + name, role="declass", fam=fam, lin=lin)
 
 
@@ -315,16 +317,22 @@ initc("INIT.A3.4", "A3.4: verified start, Boole's admitted projection", [("A2.4a
 initc("INIT.A3.4b", "A3.4b: verified start, the selected stage-1 checkpoint", [("REC_CKPT1.boole", P)], lin="boole")
 initc("INIT.A4.4pilot", "A4.4pilot: verified start, a registered legal start", [("START_CAND", P), ("A4.4spec", P)],
       lin="formula")
-initc("INIT.A4.1Lr", "A4.1Lr: verified start, the legal floor files", [("A4.1cov", P)], lin="formula")
+for fl, src in (("rtn", "RTN"), ("cov", "A4.1cov")):
+    initc("INIT.A4.1Lr." + fl, "A4.1Lr." + fl + ": verified start, the " + fl + " legal floor file", [(src, P)],
+          lin="formula")
 initc("INIT.A4.startP6", "A4.startP6: verified start, the pinned effective parent", [("A1.1", P), ("B3", P)],
       lin="formula")
-initc("INIT.A4.3", "A4.3: verified start, the pinned proxy model (SmolLM2-135M) under the pilot lock", [("F1p", P)])
-initc("INIT.A5.check350", "A5.check350: verified start, the pinned LFM2-350M engineering model under F2", [("F2", P)],
+task("PROXY_PIN", "the proxy model (SmolLM2-135M) pinned: revision, hash, configuration, tokenizer, parity on "
+     "fixtures", [("FIXTURE", P)], ops={"fwdFix"}, ra=["RA_ref"], out={"proxy_model"})
+initc("INIT.A4.3", "A4.3: verified start, the pinned proxy model under the pilot lock", [("F1p", P), ("PROXY_PIN", P)])
+task("ENG_PIN", "the engineering model (LFM2-350M) pinned: revision, hash, configuration, tokenizer, parity on "
+     "fixtures; never a confirmatory parent", [("FIXTURE", P)], fam="lfm2", ops={"fwdFix"}, ra=["RA_ref"],
+     out={"engineering_model"})
+initc("INIT.A5.check350", "A5.check350: verified start, the pinned engineering model under F2", [("F2", P), ("ENG_PIN", P)],
       fam="lfm2")
-task("A1.7", "training memory and throughput", [("F1p", P), ("A1.1", P), ("INIT.A1.7", P)] +
-     tdata("static", ("raw", "teacher")),
-     fam="qwen",
-     ops={"train", "readTD", "teacherQ"}, ra=["RA_pilot"])
+task("A1.7", "training memory and throughput of one KL step on synthetic fixture text; no quality conclusion",
+     [("F1p", P), ("A1.1", P), ("INIT.A1.7", P), ("SYNTH_FIX", P)], fam="qwen", ops={"train", "teacherQ"},
+     ra=["RA_pilot"])
 
 # ================================================================ diagnostics
 task("A2.1", "S2 forensics on PrismML's packages", [("A2.1cfg.prism", P)], fam="qwen", lin="prism")
@@ -348,17 +356,17 @@ task("A2.4swap", "bidirectional block swaps with matched controls", [("A1.1", P)
 # ================================================================ recovery board, per lineage
 task("L_rec", "recovery pre-data lock", [("A1.2layout", P), ("F1p", P)], fam="qwen")
 task("A3.1", "PrismML stage 1 from its verified import", [("L_rec", P), ("A2.1cfg.prism", P), ("A1.1", P), ("INIT.A3.1", P)] +
-     tdata("static", ("raw", "teacher")),
+     [("TDATA.static.teacher", P)],
      fam="qwen", lin="prism", ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_recovery"],
      out={"strict_file", "stage1_prism", "rec_cand_prism"})
 task("A3.3early", "pure on-policy stage from the registered initializer", [("L_rec", P), ("A2.1cfg.prism", P), ("A1.1", P),
      ("INIT.early", P)] +
-     tdata("early", ("onpol",)), fam="qwen", lin="prism", ops={"train", "readTD", "teacherQ", "pack"},
+     [("TDATA.early.onpol", P)], fam="qwen", lin="prism", ops={"train", "readTD", "teacherQ", "pack"},
      ra=["RA_recovery"], out={"strict_file", "rec_cand_prism"})
 train_port("early", "qwen", "prism", [], [], ["A3.3early"], "ADMIT_PROMPTS", "RA_recovery",
            inits=[("INIT.early", [("L_rec", P), ("A2.1cfg.prism", P)])])
 task("A3.4", "Boole stage 1 from its admitted projection", [("A2.4adm", P), ("L_rec", P), ("A1.1", P), ("INIT.A3.4", P)] +
-     tdata("static", ("raw", "teacher")),
+     [("TDATA.static.teacher", P)],
      fam="qwen", lin="boole", ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_recovery"],
      out={"strict_file", "stage1_boole", "rec_cand_boole"})
 inp("STAGE1.prism", "a PrismML stage-1 checkpoint", [("L_rec", P)], ["A3.1"], ik="stage1_prism", fam="qwen",
@@ -372,7 +380,7 @@ for lin in ("prism", "boole"):
     inp("REC_CKPT1." + lin, lin + ": selected stage-1 checkpoint certificate", [("F1s", P)],
         ["A3.ckptsel." + lin], fam="qwen", lin=lin)
 task("A3.2", "PrismML stage 2 from its selected A3.1 checkpoint", [("L_rec", P), ("INIT.A3.2", P)] +
-     tdata("static", ("raw", "teacher")), fam="qwen", lin="prism", ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_recovery"],
+     [("TDATA.static.teacher", P), ("TDATA.static.raw", C)], fam="qwen", lin="prism", ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_recovery"],
      out={"strict_file", "stage2_prism", "rec_cand_prism"})
 inp("STAGE2.prism", "a PrismML stage-2 checkpoint", [("L_rec", P)], ["A3.2"], ik="stage2_prism", fam="qwen",
     lin="prism")
@@ -382,11 +390,11 @@ task("A3.ckptsel.prism2", "PrismML stage-2 checkpoint selected on V_select",
 inp("REC_CKPT2.prism", "selected PrismML stage-2 checkpoint certificate", [("F1s", P)], ["A3.ckptsel.prism2"],
     fam="qwen", lin="prism")
 task("A3.3late", "pure on-policy stage from the selected A3.2 checkpoint", [("L_rec", P), ("INIT.late", P)] +
-     tdata("late", ("onpol",)), fam="qwen", lin="prism", ops={"train", "readTD", "teacherQ", "pack"},
+     [("TDATA.late.onpol", P)], fam="qwen", lin="prism", ops={"train", "readTD", "teacherQ", "pack"},
      ra=["RA_recovery"], out={"strict_file", "rec_cand_prism"})
 train_port("late", "qwen", "prism", [], [], ["A3.3late"], "ADMIT_PROMPTS", "RA_recovery",
            inits=[("INIT.late", [("REC_CKPT2.prism", P), ("L_rec", P)])])
-task("A3.4b", "Boole stage 2 from its selected stage-1 checkpoint", [("A2.4adm", P), ("L_rec", P), ("INIT.A3.4b", P)] + tdata("static", ("raw", "teacher")), fam="qwen", lin="boole", ops={"train", "readTD", "teacherQ", "pack"},
+task("A3.4b", "Boole stage 2 from its selected stage-1 checkpoint", [("A2.4adm", P), ("L_rec", P), ("INIT.A3.4b", P)] + [("TDATA.static.teacher", P), ("TDATA.static.raw", C)], fam="qwen", lin="boole", ops={"train", "readTD", "teacherQ", "pack"},
      ra=["RA_recovery"], out={"strict_file", "rec_cand_boole"})
 inp("REC_CAND.prism", "a PrismML-lineage candidate", [("L_rec", P)], ["A3.1", "A3.2", "A3.3early", "A3.3late"],
     ik="rec_cand_prism", fam="qwen", lin="prism")
@@ -401,11 +409,14 @@ for lin, anchor_src in (("prism", "A1.3rel.prism"), ("boole", "A3.anchor.boole")
          ops={"fwd", "selV", "kl", "teacherQ"}, ra=["RA_recovery"], out={"rec_selection_" + lin})
     inp("REC_SEL." + lin, lin + ": the selected recovery recipe", [("F1s", P)], ["A3.sel." + lin], fam="qwen", lin=lin)
     task("A3.confirm." + lin, lin + ": fresh confirmation cohort from the original start",
-         [("REC_SEL." + lin, P), ("L_rec", P), ("INIT.recconf." + lin, P)] + tdata("recconf." + lin, COMPONENTS),
+         [("REC_SEL." + lin, P), ("L_rec", P), ("INIT.recconf." + lin, P)] + (
+             tdata("recconf." + lin, COMPONENTS) if lin == "prism" else   # Boole's recovery recipes are static KL
+             [("TDATA.recconf.boole.teacher", P), ("TDATA.recconf.boole.raw", C)]),
          fam="qwen", lin=lin,
          ops={"trainF", "readTD", "teacherQ", "pack"}, ra=["RA_recovery"],
          out={"strict_file", "claim_candidate_qwen"})
-    train_port("recconf." + lin, "qwen", lin, ["RAW_ASM"], ["A1.5desc"], ["A3.confirm." + lin], "ADMIT_PROMPTS",
+    train_port("recconf." + lin, "qwen", lin, ["RAW_ASM"], ["A1.5desc"],
+               ["A3.confirm." + lin] if lin == "prism" else [], "ADMIT_PROMPTS",
                "RA_recovery", teacher_deps=[("A1.5", P)],
                inits=[("INIT.recconf." + lin, [("REC_SEL." + lin, P), ("L_rec", P)])])
     task("A3.score." + lin, lin + ": sealed scores of the confirmation cohort", [("A3.confirm." + lin, P), ("D6", P)] + SC,
@@ -428,21 +439,26 @@ task("T2score.rtn", "the rounding floor scored", [("RTN", P)] + SC, role="evalua
 task("T2score.cov", "the covariance floor scored", [("A4.1cov", P)] + SC, role="evaluator", fam="qwen", lin="formula",
      ops={"score"}, ra=["RA_eval"], out={"anchor_form", "pred_form", "binary_archive"})
 claim("T2", "both canonical floors scored", [("T2score.rtn", D), ("T2score.cov", D)], fam="qwen", lin="formula")
-task("A4.1Lf", "forward-only bottleneck ladder on D and V_pilot: instant swaps and restorations, diagnostic only",
-     [("A4.1cov", P), ("A1.4", P), ("ADMIT_D", P), ("ADMIT_VPILOT", P), ("B3", P)], fam="qwen", lin="formula",
-     ops={"fwd", "kl", "pilotV", "readD", "teacherQ", "interv"}, ra=["RA_diag"], floor="B3")
+FLOORS = (("rtn", "RTN"), ("cov", "A4.1cov"))
+for fl, src in FLOORS:   # each legal floor file has its own ladder; neither waits for the other
+    task("A4.1Lf." + fl, fl + " floor: forward-only bottleneck ladder on D and V_pilot: instant swaps and "
+         "restorations, diagnostic only", [(src, P), ("A1.4", P), ("ADMIT_D", P), ("ADMIT_VPILOT", P), ("B3", P)],
+         fam="qwen", lin="formula", ops={"fwd", "kl", "pilotV", "readD", "teacherQ", "interv"}, ra=["RA_diag"],
+         floor="B3")
 task("A4.3", "small-decoder pilots on the pinned proxy", [("F1p", P), ("A1.2build", P), ("PROXY_ADMIT", P),
      ("INIT.A4.3", P)],
      ops={"trainP"}, ra=["RA_pilot"])
 task("A4.4spec", "objective-neutral common baseline specification and optimizer fixture", [("A4.3", D), ("A1.7", P)],
      fam="qwen", lin="formula")
 RACE_STUDENTS = ["A4.4arm0", "A4.4armRaw", "A4.4armN", "A4.6", "A4.6einit"]
-task("A4.4pilot", "common baseline piloted on Qwen development data", [("A4.4spec", P), ("A1.2layout", P),
-     ("INIT.A4.4pilot", P)] + tdata("static", ("raw", "teacher")), fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"},
+task("A4.4pilot", "the fixed reference pilot: plain STE, decoded binary forward, forward KL to the parent",
+     [("A4.4spec", P), ("A1.2layout", P), ("INIT.A4.4pilot", P), ("TDATA.static.teacher", P)], fam="qwen",
+     lin="formula", ops={"train", "readTD", "teacherQ", "pack"},
      ra=["RA_race"], out={"strict_file"})
-task("A4.1Lr", "retraining ladder, strict controls", [("A4.1Lf", D), ("A4.4pilot", P), ("INIT.A4.1Lr", P)] +
-     tdata("static", ("raw", "teacher")),
-     fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file"})
+for fl, src in FLOORS:
+    task("A4.1Lr." + fl, fl + " floor: retraining ladder, strict controls, under the common KL baseline",
+         [("A4.1Lf." + fl, D), ("A4.4pilot", P), ("INIT.A4.1Lr." + fl, P), ("TDATA.static.teacher", P)],
+         fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file"})
 task("A4.2", "compensating start P1", [("A4.1cov", P), ("A4.3", D), ("CALIB_T", P)], fam="qwen", lin="formula",
      ops={"fwd", "calT", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "start_candidate"})
 task("A4.startgen", "registered analytic start generators P2, P4, P5 and alternative sign patterns, no update",
@@ -450,15 +466,15 @@ task("A4.startgen", "registered analytic start generators P2, P4, P5 and alterna
      ops={"fwd", "calT", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "start_candidate"})
 task("A4.startP6", "P6 progressive compensation: staged training updates, published only as a verified strict file",
      [("F0", P), ("A1.2layout", P), ("B3", P), ("A4.4spec", P), ("RACE_DESIGN", P), ("INIT.A4.startP6", P)] +
-     tdata("static", ("raw", "teacher")), fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"},
+     [("TDATA.static.teacher", P)], fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"},
      ra=["RA_race"], out={"strict_file", "start_candidate"})
 inp("START_CAND", "an immutable legal start candidate", [("F0", P)], ["RTN", "A4.1cov", "A4.2", "A4.startgen",
     "A4.startP6"],
     ik="start_candidate", fam="qwen", lin="formula")
 task("RACE_DESIGN", "frozen design inventory: starts, mechanisms, objectives, controls, seeds, stages, budgets, cuts",
      [("F1p", P), ("D3", P)], fam="qwen", lin="formula")
-task("A4.4arm0", "first fixed stage of one arm from one start", [("START_CAND", P), ("A4.4pilot", P),
-     ("RACE_DESIGN", P), ("INIT.race.arm0", P)] + tdata("race", COMPONENTS_V), fam="qwen", lin="formula",
+task("A4.4arm0", "first fixed stage of one arm from one start", [("START_CAND", P), ("A4.4spec", P),
+     ("RACE_DESIGN", P), ("INIT.race.arm0", P)] + tdata("race", ("raw", "verified", "teacher")), fam="qwen", lin="formula",
      ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "arm_checkpoint"})
 task("A4.4armRaw", "the registered raw-text objective arm", [("START_CAND", P), ("A4.4spec", P), ("RACE_DESIGN", P),
      ("TDATA.race.raw", P), ("A1.2layout", P), ("INIT.race.armRaw", P)], fam="qwen", lin="formula",
@@ -476,7 +492,7 @@ task("A4.4armN", "a later fixed stage from a certified checkpoint, its arm's reg
      ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "arm_checkpoint"})
 pred("RACE_COMPLETE", "every required arm, control and cut of the frozen design has its record",
      [("RACE_DESIGN", P), ("A4.4arm0", D), ("A4.4armRaw", D), ("A4.4armN", D), ("A4.4cut", D), ("A4.2", D),
-      ("A4.1Lf", D)], fam="qwen", lin="formula")
+      ("A4.1Lf.rtn", D), ("A4.1Lf.cov", D), ("A4.4pilot", D)], fam="qwen", lin="formula")
 task("A4.4", "final race selection on V_select over the complete design", [("RACE_COMPLETE", P), ("ARM_CKPT", P),
      ("F1s", P), ("V_READY", P), ("B3", P)], fam="qwen", lin="formula", ops={"fwd", "selV", "kl", "teacherQ"},
      ra=["RA_race"], out={"recipe_selection", "selected_set"})
@@ -491,10 +507,10 @@ task("A4.startsel", "registered starts compared on V_select", [("START_CAND", P)
      out={"start_selection"})
 inp("START_SEL", "a V-selected legal start certificate", [("F1s", P)], ["A4.startsel"], fam="qwen", lin="formula")
 task("A4.6", "map-guided arms from the selected start", [("X4_READY", P), ("START_SEL", P), ("A4.4pilot", P),
-     ("INIT.race.a46", P)] + tdata("race", COMPONENTS_V), fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"},
+     ("INIT.race.a46", P)] + [("TDATA.race.teacher", P)], fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"},
      ra=["RA_race"], out={"strict_file", "guided_candidate"})
 task("A4.6einit", "map-guided E_init arm with its matched initialization control", [("X4_READY", P),
-     ("A4.4pilot", P), ("INIT.race.einit", P)] + tdata("race", COMPONENTS_V), fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"},
+     ("A4.4pilot", P), ("INIT.race.einit", P)] + [("TDATA.race.teacher", P)], fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"},
      ra=["RA_race"], out={"strict_file", "guided_candidate"})
 inp("GUIDED_CAND", "a map-guided candidate", [("A4.4pilot", P)], ["A4.6", "A4.6einit"], ik="guided_candidate",
     fam="qwen", lin="formula")
@@ -504,7 +520,7 @@ task("A4.7", "toward 99%: further candidates after the A4.5 request's receipt", 
      ("A1.1", P), ("A1.2layout", P), ("RACE_DESIGN", P), ("INIT.a47", P)] + tdata("a47", COMPONENTS_V), fam="qwen", lin="formula",
      ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file"})
 train_port("race", "qwen", "formula", ["RAW_ASM"], ["A1.5desc"], RACE_STUDENTS, "ADMIT_PROMPTS", "RA_race",
-           verified=["VA_DESC"], teacher_deps=[("A1.5", P)], inits=[
+           verified=["VA_DESC"], teacher_deps=[("A1.5", P), ("A4.4pilot", P)], onpol_deps=[("A4.4pilot", P)], inits=[
                ("INIT.race.arm0", [("START_CAND", P), ("RACE_DESIGN", P)]),
                ("INIT.race.armRaw", [("START_CAND", P), ("RACE_DESIGN", P)]),
                ("INIT.race.armN", [("STAGE_CERT", P), ("ARM_CKPT", P)]),
@@ -512,7 +528,7 @@ train_port("race", "qwen", "formula", ["RAW_ASM"], ["A1.5desc"], RACE_STUDENTS, 
                ("INIT.race.einit", [("X4_READY", P), ("START_CAND", P), ("RACE_DESIGN", P)])])
 # the campaign toward 99% after the A4.5 request's receipt has its own version chain, never the race's
 train_port("a47", "qwen", "formula", ["RAW_ASM"], ["A1.5desc"], ["A4.7"], "ADMIT_PROMPTS", "RA_race",
-           verified=["VA_DESC"], teacher_deps=[("A1.5", P)], inits=[
+           verified=["VA_DESC"], teacher_deps=[("A1.5", P), ("A4.4pilot", P)], onpol_deps=[("A4.4pilot", P)], inits=[
                ("INIT.a47", [("START_SEL", P), ("RACE_DESIGN", P), ("RECEIPT.a45", RC)])])
 task("A4.7design", "the next selection panel's design, from the reserve pilot only", [("A1.4", P),
      ("RECEIPT.a45", RC)], fam="qwen", lin="formula")
@@ -922,7 +938,7 @@ RECORDED_SHA = Path(__file__).with_name("contract.sha256").read_text().split()[0
 CATALOGUE_PATH = Path(__file__).with_name("catalogue.py")
 _CNS = {}
 exec(compile(CATALOGUE_PATH.read_text(), str(CATALOGUE_PATH), "exec"), _CNS)
-CAT_TABLES = ("SIGNATURES", "INTERFACES", "RELEASES", "STARTS", "OUTPUT_CLASSES", "TASK_ASSETS")
+CAT_TABLES = ("SIGNATURES", "INTERFACES", "RELEASES", "STARTS", "OUTPUT_CLASSES", "TASK_ASSETS", "COMPOSITES")
 CAT = {k: _CNS[k] for k in CAT_TABLES if k in _CNS}
 
 # ================================================================ ORACLE: ruling-level requirements
@@ -940,8 +956,14 @@ ASSET_CLASSES = ("Model weights", "Model configuration", "Runtime source", "Eval
 RETENTION_BY_ROLE = {   # evidence retention class of a model task's registered outputs (shared-rules.md, 3, rule 12)
     "dev": "development evidence", "steward_priv": "steward record", "replicator": "restricted replica evidence"}
 RETENTION_DEFAULT = "restricted evidence"
-# subjects a model task may execute on that are inventory assets rather than graph nodes (inventory.md, sections 6 and 8)
-ASSET_SUBJECTS = {"screen embedding model", "candidate source batch"}
+# subjects a model task may execute on that are inventory identities rather than graph outputs: external model
+# checkpoints before their pin, the screen's embedding model (inventory.md, sections 4 and 8), and data batches
+ASSET_MODELS = {"Qwen3-1.7B parent checkpoint", "LFM2-1.2B parent checkpoint", "LFM3-1.7B parent checkpoint",
+                "SmolLM2-135M proxy checkpoint", "LFM2-350M engineering checkpoint", "screen embedding model",
+                "registered T6 comparator checkpoints"}
+ASSET_DATA = {"candidate source batch"}
+ASSET_SUBJECTS = ASSET_MODELS | ASSET_DATA
+MODEL_CLASSES = {"Model weights", "Packed file or checkpoint"}   # the classes whose instances are model subjects
 LINEAGES = {"none", "prism", "boole", "formula"}
 NEUTRAL = {"shared", "none"}
 VALID = {"PASS", "FAIL", "INCONCLUSIVE"}
@@ -1073,25 +1095,64 @@ OBJECTIVES = {   # the registered objectives and their exact components (convers
     # (a KL stage, then an on-policy stage) takes the union of its stages' components.
     "raw": {"raw"}, "kl": {"teacher"}, "teacher_answer_ce": {"teacher"}, "verified_ce": {"verified"},
     "kl_verified": {"teacher", "verified"}, "onpol": {"onpol"}, "kl_then_onpol": {"teacher", "onpol"},
+    "kl_raw": {"teacher", "raw"},   # KL plus a next-token term on admitted text (ideas.md I23; A3.2, A4.4)
+}
+_ALL = ("kl", "raw", "verified_ce", "kl_verified", "teacher_answer_ce", "kl_raw", "onpol", "kl_then_onpol")
+_ARM = ("kl", "verified_ce", "kl_verified", "teacher_answer_ce", "kl_raw")
+TEMPLATE_PROFILES = {   # each training template's approved objective profiles, first the scenario default; a
+    # template's component ports are exactly their union, its mandatory ports exactly their intersection
+    "A3.1": ("kl",), "A3.4": ("kl",),                        # against the teacher's targets (A3.1, A3.4)
+    "A3.2": ("kl", "kl_raw"), "A3.4b": ("kl", "kl_raw"),     # M3 arms, the next-token term included (A3.2)
+    "A3.3early": ("onpol",), "A3.3late": ("onpol",),         # the on-policy stage (A3.3)
+    "A3.confirm.prism": ("kl", "kl_raw", "onpol", "kl_then_onpol"),   # PrismML's selectable recovery recipes
+    "A3.confirm.boole": ("kl", "kl_raw"),                    # Boole's selectable recovery recipes (A3.4)
+    "A4.1Lr.rtn": ("kl",), "A4.1Lr.cov": ("kl",),            # retraining under the common baseline (A4.1)
+    "A4.4pilot": ("kl",),                                    # the fixed reference pilot (A4.4)
+    "A4.startP6": ("kl",),                                   # progressive compensation (A4.4 starts)
+    "A4.4arm0": _ARM, "A4.4armN": _ARM + ("onpol",),          # race first and later stages (A4.4)
+    "A4.4armRaw": ("raw",),                                  # the raw-text arm (A4.4)
+    "A4.6": ("kl",), "A4.6einit": ("kl",),                   # map-guided arms: KL plus map terms (A4.6)
+    "A4.7": _ALL,                                            # further candidates (A4.7)
+    **{k: _ALL for k in ("A4.5train", "A5.lfm2.conv", "A5.lfm3.conv", "A6.replay.T4", "A6.fresh.T4",
+                         "A6.replay.T8", "A6.fresh.T8", "A6.replay.T5a", "A6.fresh.T5a", "A6.replay.T5b",
+                         "A6.fresh.T5b")},                   # a selected, frozen or awarded recipe
+}
+# a confirmation consumes exactly the recipe of the candidate its selection names
+SELECTION_POOLS = {
+    "A4.5train": ["A4.4arm0", "A4.4armN", "A4.4armRaw", "A4.6", "A4.6einit", "A4.7"],
+    "A3.confirm.prism": ["A3.1", "A3.2", "A3.3early", "A3.3late"],
+    "A3.confirm.boole": ["A3.4", "A3.4b"],
+}
+ANY = "*"   # a selection fixture's existential choice: any candidate that passed with the confirmation's recipe
+STAGED = {"A4.4armN": "A4.4arm0", "A3.3late": "A3.2"}   # an on-policy stage after a certified KL stage
+# recipe identity keys: each consumer runs exactly its source's recipe. The F2-frozen version is the first
+# qualified confirmation; a later confirmed version (A4.7) is its own key and may differ.
+RECIPE_KEYS = {
+    "A5.lfm2.conv": "F2", "A5.lfm3.conv": "F2",
+    "A6.replay.T5a": "A5.lfm2.conv", "A6.fresh.T5a": "A5.lfm2.conv",
+    "A6.replay.T5b": "A5.lfm3.conv", "A6.fresh.T5b": "A5.lfm3.conv",
+    "A6.replay.T4": "A4.5train", "A6.fresh.T4": "A4.5train", "A6.replay.T8": "A4.5train", "A6.fresh.T8": "A4.5train",
 }
 TEACHER_DEPENDENT = {"teacher", "onpol"}   # components whose objective may query the pinned teacher
 TEACHER_OPS = {"teacherQ", "teacher_lfm2", "teacher_lfm3"}
 TRAIN_OPS = {"train", "trainF", "trainP", "trainE"}
-# training instances bound to the one frozen formula recipe: their objective is the recipe's, never a substitute
-RECIPE_BOUND = ["A4.5train", "A5.lfm2.conv", "A5.lfm3.conv", "A6.replay.T4", "A6.fresh.T4", "A6.replay.T8",
-                "A6.fresh.T8", "A6.replay.T5a", "A6.fresh.T5a", "A6.replay.T5b", "A6.fresh.T5b"]
 TERMINAL_REASONS = {"owner_stop", "cancellation", "registered_operational"}
 # a producer whose outputs are exclusive alternatives emits exactly one of them per instance: one H claim
 # registration is of kind H_R or of kind H_ONLY, never both (shared-rules.md, H; conversion A4, H)
 EXCLUSIVE = {"H_CLAIM." + f: ["H_REG_R." + f, "H_REG_ONLY." + f] for f in ("qwen", "lfm2", "lfm3")}
-# map conclusions the plain formula branch never waits for on any of its legal routes (N11-01)
-MAP_CONCLUSIONS = ["B8.all", "B9", "B10model.qwen", "B12", "MAP-FIRST", "MAP-WIRING", "MAP-CLOSED", "X4_READY"]
-PLAIN_ROUTES = ["A4.4armRaw", "A4.4arm0", "A4.4armN", "A4.4", "RECIPE_SEL", "INIT.conf", "ONGEN.conf", "A4.5train",
-                "A4.5score", "A5.lfm2.conv", "A5.lfm3.conv", "A5.lfm2.score", "A5.lfm3.score", "A3.confirm.prism",
-                "A3.confirm.boole"]
+# N11-01: every plain route is checked on its own, each declared plain producer of a start, stage, candidate or
+# recipe included; the only map-track work a plain route may rest on is the parent's inventory, screen and floor
+MAP_TRACK = re.compile(r"^(B\d|MAP-|X[345]|CHILD\.|PARENT_|ATLAS|SITES\.|LABEL_TOOL)")
+PLAIN_MAP_PREREQS = {"B1", "B2", "B2.screen", "B3", "B3.parity"}
+PLAIN_ROUTES = ["RTN", "A4.1cov", "A4.2", "A4.startgen", "A4.startP6", "INIT.A4.startP6", "A4.1Lf.rtn", "A4.1Lf.cov",
+                "A4.1Lr.rtn", "A4.1Lr.cov", "A4.4spec", "A4.4pilot", "RACE_DESIGN", "INIT.race.arm0",
+                "INIT.race.armRaw", "INIT.race.armN", "A4.4armRaw", "A4.4arm0", "A4.4cut", "A4.4armN", "RACE_COMPLETE",
+                "A4.4", "A4.startsel", "RECIPE_SEL", "INIT.conf", "ONGEN.conf", "A4.5train", "A4.5score", "INIT.a47",
+                "ONGEN.a47", "A4.7", "A5.lfm2.conv", "A5.lfm3.conv", "A5.lfm2.score", "A5.lfm3.score",
+                "A3.confirm.prism", "A3.confirm.boole"]
 CONTEXT_STUDENTS = {   # each training context's later checkpoint versions (registered version chains)
     "early": ["A3.3early"], "late": ["A3.3late"], "recconf.prism": ["A3.confirm.prism"],
-    "recconf.boole": ["A3.confirm.boole"], "race": ["A4.4arm0", "A4.4armRaw", "A4.4armN", "A4.6", "A4.6einit"], "a47": ["A4.7"],
+"race": ["A4.4arm0", "A4.4armRaw", "A4.4armN", "A4.6", "A4.6einit"], "a47": ["A4.7"],
     "conf": ["A4.5train"], "lfm2": ["A5.lfm2.conv"], "lfm3": ["A5.lfm3.conv"],
     "repreplay.T4": ["A6.replay.T4"], "repfresh.T4": ["A6.fresh.T4"], "repreplay.T8": ["A6.replay.T8"],
     "repfresh.T8": ["A6.fresh.T8"], "repreplay.T5a": ["A6.replay.T5a"], "repfresh.T5a": ["A6.fresh.T5a"],
@@ -1161,7 +1222,10 @@ NODE_ROLE_PIN = {   # protected nodes whose role is fixed by name
 }
 OPTIONAL = {   # optional by plan: attempted, or closed as UNAVAILABLE by its own registered disposition event
     "A4.3": "the proxy pilots are a design aid; the baseline is specified from A1.7 without them",
-    "A4.1Lf": "the forward-only ladder informs, never gates, the retraining ladder and the race",
+    "A4.1Lf.rtn": "the forward-only ladder informs, never gates, the retraining ladder and the race",
+    "A4.1Lf.cov": "the forward-only ladder informs, never gates, the retraining ladder and the race",
+    "A4.4pilot": "the fixed reference pilot has a preapproved infeasibility record (teacher targets unavailable); "
+                 "the complete design records it, and a teacher-dependent arm then cannot run",
     "A4.2": "start P1 is one registered start among several",
     "A4.4armN": "a later stage runs only from a certified continuation the design registered",
     "A4.4arm0": "an arm whose objective's data cannot be admitted is closed only by the design's registered "
@@ -1228,9 +1292,9 @@ EARLIER_RESTS = [   # the capability obligations carried from earlier rounds, re
     ("B11.lfm2", "B13.lfm2.atlas"), ("B11.lfm3", "B13.lfm3.atlas"), ("B10model.lfm2", "B13.lfm2.paths"),
     ("B10model.lfm3", "B13.lfm3.paths"), ("A4.5train", "RECIPE_SEL"), ("A3.3late", "TDATA.late.onpol"),
     ("A3.3early", "TDATA.early.onpol"), ("T0", "D9"), ("MAP-FIRST", "D10"), ("MAP-WIRING", "D12"), ("MAP-LFM2", "D12"),
-    ("MAP-1BIT.qwen", "D11"), ("A3.1", "L_rec"), ("A3.2", "F1s"), ("A4.3", "F1p"), ("A4.1Lr", "A4.4pilot"),
+    ("MAP-1BIT.qwen", "D11"), ("A3.1", "L_rec"), ("A3.2", "F1s"), ("A4.3", "F1p"), ("A4.1Lr.rtn", "A4.4pilot"), ("A4.1Lr.cov", "A4.4pilot"),
     ("B4d", "A2.3pre"), ("MAP-CLOSED", "MAP-M4"), ("A1.7", "D1"), ("EVALUATOR", "A1.3build"), ("A1.7", "F1p"),
-    ("A4.6", "B12"), ("TDATA.race.teacher", "A1.5"), ("TDATA.a47.teacher", "A1.5"), ("A2.2", "B1"), ("B4d", "RTN"), ("A3.4", "A2.4adm"), ("MAP-CLOSED", "B8.all"),
+    ("A4.6", "B12"), ("TDATA.race.teacher", "A1.5"), ("TDATA.a47.teacher", "A1.5"), ("TDATA.race.teacher", "A4.4pilot"), ("TDATA.race.onpol", "A4.4pilot"), ("TDATA.a47.teacher", "A4.4pilot"), ("TDATA.a47.onpol", "A4.4pilot"), ("A2.2", "B1"), ("B4d", "RTN"), ("A3.4", "A2.4adm"), ("MAP-CLOSED", "B8.all"),
     ("MAP-CLOSED", "MAP-WIRING"), ("MAP-CLOSED", "MAP-M0"), ("MAP-CLOSED", "MAP-M1"), ("B9", "B8.all"),
     ("A1.2c", "D1"), ("A6.fresh.T4", "RA_repl"), ("A5.lfm2.conv", "RA_transfer"), ("MAP-LFM2", "AUDIT_AUTH_LFM"),
     ("A1.2c", "RTN"), ("RTN", "A1.1"), ("A4.3", "A1.2build"), ("A1.7", "A1.1"), ("B8.role", "D12_ROLE"),
@@ -1262,7 +1326,7 @@ EARLIER_INDEPENDENT = [
     ("A4.7", "A4.5score"), ("A4.7", "A4.5train"), ("A5.lfm3.score", "A5.lfm2.score"),
     ("A5.lfm3.score", "A5.lfm2.conv"), ("A5.lfm2.conv", "A5.lfm2.parent"), ("A5.lfm3.conv", "A5.lfm3.parent"),
     ("A5.lfm2.conv", "A5.lfm2.score"), ("F2", "A5.lfm2.score"), ("F2", "A5.lfm3.score"), ("A4.4", "A4.3"),
-    ("A4.4", "A4.1Lf"), ("B13freeze", "B4p"), ("B13.lfm2.struct", "QUAL"), ("B13.lfm2.struct", "A4.5score"),
+    ("A4.4", "A4.1Lf.rtn"), ("A4.4", "A4.1Lf.cov"), ("B13freeze", "B4p"), ("B13.lfm2.struct", "QUAL"), ("B13.lfm2.struct", "A4.5score"),
     ("B13.lfm3.struct", "QUAL"), ("CHILD.lfm2.struct", "RTN"), ("CHILD.lfm3.struct", "RTN"),
     ("A4.5train", "RULER_INTEGRITY_CORE"), ("A6.fresh.T4", "A5.lfm2.score"), ("A6.freshscore.T5a", "T5b"),
     ("A6.freshscore.T5b", "T5a"), ("QUAL", "A1.3rel.prism"), ("ANCHOR_R.boole", "A1.3rel.boole"),
@@ -1273,7 +1337,7 @@ EARLIER_INDEPENDENT = [
     ("B10parent", "A4.5score"), ("B13freeze", "B9"), ("B13freeze", "B8.first"), ("B12", "B8.all"),
     ("B5native", "B4p"), ("A3.1", "A1.3parent"), ("A3.1", "A2.3"), ("A3.1", "F0"), ("A4.2", "T2score.cov"),
     ("A4.4", "B12"), ("MAP-M4", "B9"), ("MAP-LFM3", "MAP-LFM2"), ("A4.3", "F0"), ("A3.3early", "A3.2"),
-    ("A3.1", "A2.4"), ("B8.site", "B8.first"), ("B11.qwen", "B4d"), ("B12", "B8.first"), ("A4.4", "A4.1Lr"),
+    ("A3.1", "A2.4"), ("B8.site", "B8.first"), ("B11.qwen", "B4d"), ("B12", "B8.first"), ("A4.4", "A4.1Lr.rtn"), ("A4.4", "A4.1Lr.cov"), ("A4.1Lr.rtn", "A4.1cov"), ("A4.1Lf.rtn", "A4.1cov"),
     ("A1.2build", "D1"), ("B1", "D1"), ("A1.3build", "D1"), ("MAP-LFM2", "F2"), ("MAP-LFM3", "B13.lfm2.joint"),
     ("A4.4", "X4_READY"), ("A4.1cov", "T2score.cov"), ("B10model.qwen", "A4.5score"), ("A4.5train", "A4.4"),
     ("A4.5train", "X4_READY"), ("T8", "A4.7"), ("A4.3", "A1.2import.prism"), ("A4.1cov", "A1.2import.prism"),
@@ -1400,7 +1464,7 @@ INDEPENDENT = [   # the first must not rest on the second (a pass-chain capabili
     ("B10model.lfm2", "B10parent"), ("B10model.lfm3", "B10parent"), ("A3.score.boole", "A1.2import.prism"),
     ("A3.4", "A1.2import.prism"), ("A6.freshscore.T5a", "T5b"), ("A6.freshscore.T5b", "T5a"),
     ("A6.fresh.T4", "T8"), ("A6.fresh.T8", "T4"), ("A4.5train", "RULER_INTEGRITY_CORE"), ("A4.5train", "EVALUATOR"),
-    ("A4.4armRaw", "A1.5"), ("A4.4armRaw", "ADMIT_TGEN"), ("A4.4armRaw", "A4.4pilot"), ("A4.5train", "A1.5"),
+    ("A4.4armRaw", "A1.5"), ("A4.4armRaw", "ADMIT_TGEN"), ("A4.4armRaw", "A4.4pilot"), ("A4.4arm0", "A4.4pilot"), ("A4.4arm0", "A1.5"), ("A4.4spec", "A4.4pilot"), ("A4.4spec", "A1.5desc"), ("A4.5train", "A1.5"),
     ("A4.4", "A4.4audit"), ("V_READY", "ADMIT_VAUDIT.1"), ("H_AUTHOR.qwen", "EXCLUSION_LOCK"),
     ("H_AUTHOR.qwen", "RULER_ITEMS"), ("A1.1", "EXCLUSION_LOCK"), ("B5native", "B4.basis"),
     ("T1", "A4.5score"), ("A3.1", "A4.3"), ("A1.2c", "A1.4"),
@@ -1483,10 +1547,10 @@ def components(G, k):
 
 
 def permitted(G, k):
-    """The registered objectives a training consumer may run: within its component ports, with every
-    mandatory component included."""
+    """The objectives an instance of a training template may run: its approved profiles that fit its ports."""
     allc, mand = components(G, k)
-    return {o for o, cs in OBJECTIVES.items() if cs <= allc and mand <= cs}
+    return {o for o in TEMPLATE_PROFILES.get(k, ()) if o in OBJECTIVES and OBJECTIVES[o] <= allc
+            and mand <= OBJECTIVES[o]}
 
 
 SIG_FIELDS = ("kind", "role", "family", "lineage", "operations", "run authorizations", "floor", "outputs")
@@ -1495,6 +1559,8 @@ SIG_FIELDS = ("kind", "role", "family", "lineage", "operations", "run authorizat
 def instance_ops(G, DL, k, obj):
     """The operations an instance of a training template may invoke under its frozen objective: the template's
     union, without any teacher operation unless the objective is teacher-dependent (shared-rules.md item 9)."""
+    if obj not in TEMPLATE_PROFILES.get(k, ()):
+        raise ValueError("%s has no approved profile %r" % (k, obj))
     ops = set(DL[k]["ops"] or ())
     return ops if OBJECTIVES[obj] & TEACHER_DEPENDENT else ops - TEACHER_OPS
 
@@ -1991,7 +2057,18 @@ def extra_rules(G, DL, ct):
         if DL[k]["ops"] & TRAIN_OPS:
             if not any(d["on"].startswith("INIT.") and d["need"] == P for d in v["deps"]):
                 bad.append("%s updates weights without a direct verified initializer" % k)
-            if any(is_component(d["on"]) for d in v["deps"]):
+            if any(is_component(d["on"]) for d in v["deps"]) or k in TEMPLATE_PROFILES:
+                prof = TEMPLATE_PROFILES.get(k)
+                allc, mand = components(G, k)
+                if not prof or any(o not in OBJECTIVES for o in prof):
+                    bad.append("%s trains with no approved objective profile" % k)
+                else:
+                    want_all = set().union(*(OBJECTIVES[o] for o in prof))
+                    want_mand = set.intersection(*(set(OBJECTIVES[o]) for o in prof))
+                    if allc != want_all or mand != want_mand:
+                        bad.append("%s names component ports %s (mandatory %s); its approved profiles need exactly "
+                                   "%s (mandatory %s)" % (k, sorted(allc), sorted(mand), sorted(want_all),
+                                                          sorted(want_mand)))
                 objs = permitted(G, k)
                 if not objs:
                     bad.append("%s names component ports no registered objective fits" % k)
@@ -2046,14 +2123,21 @@ def extra_rules(G, DL, ct):
     for p_, alts in EXCLUSIVE.items():
         if p_ not in G or any(a_ not in G or G[a_].get("producers") != [p_] for a_ in alts):
             bad.append("oracle: the exclusive kinds of %s must be inputs it alone produces" % p_)
+    for k in TEMPLATE_PROFILES:
+        if k not in G:
+            bad.append("oracle: an objective profile names a missing template: %s" % k)
+    for c, pool in SELECTION_POOLS.items():
+        for x in [c] + pool:
+            if x not in TEMPLATE_PROFILES:
+                bad.append("oracle: a selection names a template with no profile: %s" % x)
     rmemo = {}
     for a in PLAIN_ROUTES:
         if a not in G:
             bad.append("oracle: a plain-route obligation names a missing node: %s" % a)
             continue
-        hit = sorted(set(walk_routes(G, a, rmemo)) & set(MAP_CONCLUSIONS))
+        hit = sorted(x for x in walk_routes(G, a, rmemo) if MAP_TRACK.match(x) and x not in PLAIN_MAP_PREREQS)
         if hit:
-            bad.append("oracle: the plain route %s waits on some legal objective for the map conclusion %s"
+            bad.append("oracle: the plain route %s waits on some legal objective for the map-track work %s"
                        % (a, ", ".join(hit)))
     bad += catalogue_rules(G, DL, ct)
     for a, b in INDEPENDENT:
@@ -2144,6 +2228,12 @@ def catalogue_rules(G, DL, ct):
         have = sorted((d["on"], d["need"]) for d in G[k]["deps"] if d["on"] != "PLAN_CLOSED")
         if have != sorted(tuple(x) for x in starts[k]):
             bad.append("catalogue: the initializer %s rests on %s, catalogued %s" % (k, have, sorted(starts[k])))
+    for c, parts in CAT.get("COMPOSITES", {}).items():
+        if c not in G or not parts or any(y not in G and y not in ASSET_MODELS for y in parts):
+            bad.append("catalogue: the composite subject %s names a constituent that is neither a node nor an "
+                       "inventory model identity" % c)
+        elif any(y in G and y not in ancestry(G, c, {}) | {c} for y in parts):
+            bad.append("catalogue: the composite subject %s names a constituent that does not precede it" % c)
     oc = CAT.get("OUTPUT_CLASSES", {})
     used = set()
     for k in G:
@@ -2179,11 +2269,38 @@ def catalogue_rules(G, DL, ct):
         trains = bool(set(DL[k]["ops"]) & TRAIN_OPS)
         if state is not trains:
             bad.append("catalogue: %s %s temporary training state" % (k, "omits its" if trains else "claims"))
-        if trains and not any(x.startswith("INIT.") for x in subj):
-            bad.append("catalogue: the training task %s does not start from its verified initializer" % k)
+        if trains:   # exactly one declared initializer, and it is the task's one direct initializer edge
+            declared = [x for x in subj if x.startswith("INIT.")]
+            direct = [(d["on"], d["need"]) for d in G[k]["deps"] if d["on"].startswith("INIT.")]
+            if len(declared) != 1 or direct != [(declared[0], P)]:
+                bad.append("catalogue: %s must start from exactly its declared direct initializer %s, got %s"
+                           % (k, declared, direct))
+        if not any(model_subject(G, DL, x, set()) for x in subj):
+            bad.append("catalogue: %s names no model subject (an exact model, checkpoint, initializer, registered "
+                       "composite or inventory model identity): %s" % (k, list(subj)))
         if ret != RETENTION_BY_ROLE.get(DL[k]["role"], RETENTION_DEFAULT):
             bad.append("catalogue: %s keeps its evidence under %r, not its role's class" % (k, ret))
     return bad
+
+
+def model_subject(G, DL, x, seen):
+    """A subject is a model identity: an inventory model identity, a node whose output is of a model class (a
+    weight file, checkpoint or initializer), or a registered composite all of whose constituents are."""
+    if x in ASSET_MODELS:
+        return True
+    if x in seen:
+        return False
+    seen = seen | {x}
+    comp = CAT.get("COMPOSITES", {})
+    if x in comp:
+        return bool(comp[x]) and all(model_subject(G, DL, y, seen) for y in comp[x])
+    if x not in G:
+        return False
+    kinds = set(DL[x]["out"] or ())
+    if G[x]["kind"] == "input":
+        kinds.add(DL[x]["ikind"])
+    oc = CAT.get("OUTPUT_CLASSES", {})
+    return any(kd in oc and oc[kd][0] in MODEL_CLASSES for kd in kinds)
 
 
 def ancestry(G, k, memo):
@@ -2254,6 +2371,18 @@ def render_crosswalk(cat):
         out.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
             k, role, fam + ("" if lin == "none" else ", " + lin), ", ".join(ops), ", ".join(ra), fl or "none",
             ", ".join(subj), "kept with the run" if state else "none", ret))
+    out += ["", "## 3. Composite subjects and objective profiles", "",
+            "A composite subject is a frozen, admitted or locked artifact that resolves to exact model identities; "
+            "the gate verifies each constituent's identity before the task runs. An entry that is neither a node "
+            "nor a composite is an inventory model identity (`inventory.md`, sections 4 and 8).", "",
+            "| Composite | Resolves to |", "|---|---|"]
+    for k, parts in sorted(cat.get("COMPOSITES", {}).items()):
+        out.append("| %s | %s |" % (k, ", ".join(parts)))
+    out += ["", "Each training template's approved objective profiles (`workflow.py`, TEMPLATE_PROFILES; the first is "
+            "the scenario default). Its component ports are exactly their union and its mandatory ports exactly "
+            "their intersection.", "", "| Template | Approved profiles |", "|---|---|"]
+    for k, prof in sorted(TEMPLATE_PROFILES.items()):
+        out.append("| %s | %s |" % (k, ", ".join(prof)))
     return "\n".join(out) + "\n"
 
 
@@ -2312,7 +2441,8 @@ FORCED_VALUES = {"PASS", "FAIL", "INCONCLUSIVE", "TECH", "BLOCKED", UNAVAILABLE,
 DECISION_VALUES = {"PASS", "FAIL", "NOT_APPLICABLE", "BLOCKED"}
 
 
-def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, terminal_first=None, registrations=None):
+def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, terminal_first=None, registrations=None,
+             selected=None, frozen=None):
     """Decisions come only from fixtures (default PASS). Other nodes run when their dependencies are met and
     PASS unless forced: FAIL or INCONCLUSIVE (a valid scientific record), TECH (no valid record), BLOCKED
     (never runs), UNAVAILABLE (a registered optional step's own disposition event; any other node is an
@@ -2322,8 +2452,11 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     still waits for another request's receipt). A typed input passes when a legal producer
     passed; an evidence input when a producer has a valid terminal record. A disposition is SCIENTIFIC once
     its source has a valid record; it is set once, and its source never runs after a terminal disposition.
-    variants give a training instance's frozen registered objective (default: every component it names); the
-    instances bound to the frozen formula recipe share one objective. terminal_first maps dispositions to the
+    variants give a training instance's registered objective profile (default: its template's first approved
+    profile, never a union). selected names, per confirmation, the candidate template its selection chose
+    (default: the pool's first); the confirmation runs exactly that candidate's recipe, and the candidate must
+    have passed. frozen names the F2-frozen version's objective (default: the confirmation's); transfers and
+    their replicas run the frozen version, the T4 and T8 replicas the confirmation's award. terminal_first maps dispositions to the
     registered reason of an authorized control that comes before any score: once the request is registered the
     disposition is OPERATIONAL and its source never runs. registrations name the one kind each H claim registration takes (default: H_R); its other
     kind is never produced. An exhaustion event (forced OPERATIONAL) closes a
@@ -2334,9 +2467,17 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     G = N if G is None else G
     ct = CT if ct is None else ct
     for name, val in (("forced", forced), ("decisions", decisions), ("variants", variants),
-                      ("terminal_first", terminal_first), ("registrations", registrations)):
-        if val is not None and not isinstance(val, dict):
+                      ("terminal_first", terminal_first), ("registrations", registrations), ("selected", selected)):
+        if val is None:
+            continue
+        if not isinstance(val, dict):
             raise ValueError("the %s fixture must map nodes to values, not %s" % (name, type(val).__name__))
+        for k, v in val.items():   # type-first: before any lookup, set or formatting
+            if not isinstance(k, str) or not isinstance(v, str):
+                raise ValueError("the %s fixture maps a %s to a %s; both must be strings" % (
+                    name, type(k).__name__, type(v).__name__))
+    if frozen is not None and (not isinstance(frozen, str) or frozen not in OBJECTIVES):
+        raise ValueError("the frozen fixture names no registered objective: %r" % (frozen,))
     forced, decisions = dict(forced or {}), dict(decisions or {})
     variants, terminal_first = dict(variants or {}), dict(terminal_first or {})
     for k, v in forced.items():
@@ -2346,8 +2487,8 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
             raise ValueError("a fixture forces %s to %r, outside %s" % (k, v, sorted(FORCED_VALUES)))
         if G[k]["kind"] == "decision":
             raise ValueError("a decision is set through decisions, not forced: " + k)
-        if G[k]["kind"] == "input" and v != BLOCKED:
-            raise ValueError("an input is produced or not; only BLOCKED may be forced on it: " + k)
+        if G[k]["kind"] in ("input", "request", "receipt") and v != BLOCKED:
+            raise ValueError("a %s is issued or not; only BLOCKED may be forced on it: %s" % (G[k]["kind"], k))
         if v == UNAVAILABLE and k not in OPTIONAL:
             raise ValueError("UNAVAILABLE forced on a node with no registered optional disposition: " + k)
         if v == OPERATIONAL and G[k]["kind"] != "disposition":
@@ -2360,18 +2501,50 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
         if v == "NOT_APPLICABLE" and k not in CONDITIONAL:
             raise ValueError("NOT_APPLICABLE on an unconditional decision: " + k)
     for k, obj in variants.items():
-        if k not in G or not isinstance(obj, str) or obj not in OBJECTIVES or obj not in permitted(G, k):
-            raise ValueError("an unregistered objective variant for %s: %r (permitted %s)" % (
+        if k not in G or obj not in permitted(G, k):
+            raise ValueError("an unregistered objective variant for %s: %r (approved %s)" % (
                 k, obj, sorted(permitted(G, k)) if k in G else []))
-    bound = {variants[k] for k in RECIPE_BOUND if k in variants}
-    if len(bound) > 1:
-        raise ValueError("the frozen recipe's objective differs across its bound instances: %s" % sorted(bound))
-    for k in RECIPE_BOUND:
-        if bound and k in G:
-            obj = next(iter(bound))
-            if obj not in permitted(G, k):
-                raise ValueError("the frozen recipe's objective %s is not legal for %s" % (obj, k))
-            variants[k] = obj
+    bound = set(SELECTION_POOLS) | set(RECIPE_KEYS)
+    for k, prof in TEMPLATE_PROFILES.items():   # every free template runs one named profile, never a union
+        if k in G and k not in bound:
+            variants.setdefault(k, prof[0])
+    selected = dict(selected or {})
+    for c in selected:
+        if c not in SELECTION_POOLS or (selected[c] != ANY and selected[c] not in SELECTION_POOLS[c]):
+            raise ValueError("an invalid selection fixture: %s selects %r" % (c, selected[c]))
+
+    def recipes_of(sel):
+        r = {variants[sel]}
+        if sel in STAGED and variants.get(STAGED[sel]) == "kl" and variants[sel] == "onpol":
+            r.add("kl_then_onpol")
+        return r
+    for c, pool in SELECTION_POOLS.items():
+        if c not in G:
+            continue
+        sel = selected.setdefault(c, pool[0])
+        if sel != ANY and c in ancestry(G, sel, {}):
+            raise ValueError("%s cannot confirm %s, which comes after it; a later candidate is confirmed by its own "
+                             "later instance" % (c, sel))
+        if sel == ANY:   # a named existential route: checked against the candidates that actually passed
+            variants.setdefault(c, TEMPLATE_PROFILES[c][0])
+            continue
+        recipes = recipes_of(sel)
+        if c in variants and variants[c] not in recipes:
+            raise ValueError("%s runs %s, but its selection names %s, whose recipe is %s" % (
+                c, variants[c], sel, sorted(recipes)))
+        variants.setdefault(c, sorted(recipes, key=len)[0])
+        if variants[c] not in permitted(G, c):
+            raise ValueError("the selected recipe %s is not approved for %s" % (variants[c], c))
+    keys = {"F2": frozen or variants.get("A4.5train")}
+    for c, key in RECIPE_KEYS.items():
+        if c not in G:
+            continue
+        src = keys[key] if key in keys else variants[key]
+        if c in variants and variants[c] != src:
+            raise ValueError("%s runs %s, but its recipe key %s fixes %s" % (c, variants[c], key, src))
+        if src not in permitted(G, c):
+            raise ValueError("the recipe %s of key %s is not approved for %s" % (src, key, c))
+        variants[c] = src
     chosen = {}   # a producer of exclusive alternatives emits exactly one of them: its registered kind
     for p, pick in (registrations or {}).items():
         if p not in EXCLUSIVE or pick not in EXCLUSIVE[p]:
@@ -2396,6 +2569,8 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
             st[k] = UNAVAILABLE
     src_of = {rc["source"]: "DISP." + rid for rid, rc in ct["RECEIPTS"].items()}
     order = topo(G)
+    if order is None:
+        raise ValueError("the graph has a dependency cycle; no schedule exists")
     changed = True
     while changed:
         changed = False
@@ -2438,6 +2613,18 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                 if st.get(req) == "PASS" and st.get(src) == TECH and not waiting:
                     st[k] = OPERATIONAL
                     changed = True
+    for k, v in forced.items():   # an exhaustion event never coexists with a valid record, even a default one
+        if v == OPERATIONAL and st.get(disp_src.get(k)) in VALID:
+            raise ValueError("conflicting events: an exhaustion event on %s whose source has a valid record (%s)"
+                             % (k, st.get(disp_src.get(k))))
+    for c, sel in selected.items():
+        if st.get(c) in (None, UNAVAILABLE):
+            continue
+        ok = [x for x in (SELECTION_POOLS[c] if sel == ANY else [sel])
+              if st.get(x) == "PASS" and variants[c] in recipes_of(x)]
+        if not ok:
+            raise ValueError("%s ran on a selection naming %s, which never passed with recipe %s"
+                             % (c, sel, variants[c]))
     return st
 
 
@@ -2513,17 +2700,26 @@ if __name__ == "__main__":
                                  len(PORT_SCHEMA)))
 
     # ------------------------------------------------ requirement truth tables
+    sim_errors = []
+
+    def sim(**kw):   # a schedule the graph as declared refuses is a recorded failure, never a crash
+        try:
+            return simulate(**kw)
+        except ValueError as e:
+            sim_errors.append(repr(e))
+            return {}
     misses = []
     for rid, nd, comp, mode, _ in REQUIREMENTS:
         kind = N[comp]["kind"]
+        anysel = {c: ANY for c in SELECTION_POOLS}   # any candidate that passed may be the one selected
         if kind == "decision":
-            s = simulate(decisions={comp: "FAIL"})
-        elif kind == "input":
-            s = simulate(forced={comp: BLOCKED})
+            s = sim(decisions={comp: "FAIL"}, selected=anysel)
+        elif kind in ("input", "request", "receipt"):
+            s = sim(forced={comp: BLOCKED}, selected=anysel)
         elif kind == "disposition":   # its source ends technically and no exhaustion is certified
-            s = simulate(forced={CT["RECEIPTS"][comp[len("DISP."):]]["source"]: TECH})
+            s = sim(forced={CT["RECEIPTS"][comp[len("DISP."):]]["source"]: TECH}, selected=anysel)
         else:
-            s = simulate(forced={comp: TECH})
+            s = sim(forced={comp: TECH}, selected=anysel)
         if s.get(nd) is not None:
             misses.append(rid + " " + nd + " without " + comp)
     report("Truth tables: each of %d required components without a valid record, all others present, leaves its "
@@ -2623,11 +2819,11 @@ if __name__ == "__main__":
          lambda G, DL, C: add(G, "A2.1", "RULER_ITEMS")),
         ("R08 an evaluator task waits on H", "flow not allowed: H_CONFIRM.qwen (H) -> A1.3tern",
          lambda G, DL, C: (add(G, "A1.3tern", "H_CONFIRM.qwen", D), pol(C, "A1.3tern", "H_CONFIRM.qwen"))),
-        ("R09 a retraining ladder loses its campaign", "model task with no direct run authorization: A4.1Lr",
-         lambda G, DL, C: (drop(G, "A4.1Lr", "RA_race"), DL["A4.1Lr"]["ra"].clear())),
-        ("R10 and its operations too", "A4.1Lr consumes TDATA.static.raw without an operation that reads it",
-         lambda G, DL, C: (drop(G, "A4.1Lr", "RA_race"), DL["A4.1Lr"]["ra"].clear(), DL["A4.1Lr"]["ops"].clear(),
-                           DL["A4.1Lr"]["out"].clear(), G["X2_FILE"]["producers"].remove("A4.1Lr"))),
+        ("R09 a retraining ladder loses its campaign", "model task with no direct run authorization: A4.1Lr.cov",
+         lambda G, DL, C: (drop(G, "A4.1Lr.cov", "RA_race"), DL["A4.1Lr.cov"]["ra"].clear())),
+        ("R10 and its operations too", "A4.1Lr.cov consumes TDATA.static.teacher without an operation that reads it",
+         lambda G, DL, C: (drop(G, "A4.1Lr.cov", "RA_race"), DL["A4.1Lr.cov"]["ra"].clear(), DL["A4.1Lr.cov"]["ops"].clear(),
+                           DL["A4.1Lr.cov"]["out"].clear(), G["X2_FILE"]["producers"].remove("A4.1Lr.cov"))),
         ("R11 an LFM3 child discovery uses planning closure as its floor", "declares an unregistered floor PLAN_CLOSED",
          lambda G, DL, C: DL["CHILD.lfm3.disc"].__setitem__("floor", "PLAN_CLOSED")),
         ("R12 LFM3 generation without admitted prompts", "A5.lfm3.gen does genTeacher_lfm3 but does not rest on ADMIT_PROMPTS.lfm3",
@@ -2659,9 +2855,9 @@ if __name__ == "__main__":
                            add(G, "B12", "X.leak"), pol(C, "X.leak", "A1.3parent"))),
         ("R25 a receipt feeds H confirmation", "disp edge outside its receipt: H_CONFIRM.qwen",
          lambda G, DL, C: add(G, "H_CONFIRM.qwen", "RECEIPT.a45", DISP)),
-        ("R26 a packer, its strict-file kind and its file registration removed together", "A4.1Lr does train without pack",
-         lambda G, DL, C: (DL["A4.1Lr"]["ops"].discard("pack"), DL["A4.1Lr"]["out"].discard("strict_file"),
-                           G["X2_FILE"]["producers"].remove("A4.1Lr"))),
+        ("R26 a packer, its strict-file kind and its file registration removed together", "A4.1Lr.cov does train without pack",
+         lambda G, DL, C: (DL["A4.1Lr.cov"]["ops"].discard("pack"), DL["A4.1Lr.cov"]["out"].discard("strict_file"),
+                           G["X2_FILE"]["producers"].remove("A4.1Lr.cov"))),
         ("R27 labels lose their operations and campaign", "B6native consumes ADMIT_D without an operation that reads it",
          lambda G, DL, C: (DL["B6native"]["ops"].clear(), drop(G, "B6native", "RA_map"), DL["B6native"]["ra"].clear(),
                            DL["B6native"].__setitem__("floor", None))),
@@ -2962,6 +3158,31 @@ if __name__ == "__main__":
          lambda G, DL, C: add(G, "VA_DESC", "B8.all")),
         ("F44 a second producer of one registration kind", "the exclusive kinds of H_CLAIM.qwen",
          lambda G, DL, C: G["H_REG_R.qwen"]["producers"].append("H_CONFIRM.qwen")),
+        # the second reviewer's attacks on eb08246
+        ("E01 a plain start generator waits for the map", "the plain route A4.startgen waits",
+         lambda G, DL, C: add(G, "A4.startgen", "B8.all")),
+        ("E02 the further plain campaign waits for the map", "the plain route A4.7 waits",
+         lambda G, DL, C: add(G, "A4.7", "B8.all")),
+        ("E01b a plain start waits for a map stage short of any conclusion", "the plain route A4.2 waits",
+         lambda G, DL, C: add(G, "A4.2", "B8.site")),
+        ("E30 confirmation starts from a race arm's initializer", "A4.5train must start from exactly its declared",
+         lambda G, DL, C: ed(G, "A4.5train", "INIT.conf").__setitem__("on", "INIT.race.arm0")),
+        ("E31 an arm starts from another arm's initializer", "A4.4arm0 must start from exactly its declared",
+         lambda G, DL, C: ed(G, "A4.4arm0", "INIT.race.arm0").__setitem__("on", "INIT.race.armRaw")),
+        ("E30b a second initializer beside the declared one", "A4.5train must start from exactly its declared",
+         lambda G, DL, C: add(G, "A4.5train", "INIT.race.arm0")),
+        ("E30c the declared initializer made conditional", "A4.5train must start from exactly its declared",
+         lambda G, DL, C: ed(G, "A4.5train", "INIT.conf").__setitem__("need", "cond")),
+        ("E03 the fixed KL pilot offered a raw component", "A4.4pilot names component ports",
+         lambda G, DL, C: add(G, "A4.4pilot", "TDATA.static.raw", "cond")),
+        ("E09 a template offered a component no approved profile uses", "A3.1 names component ports",
+         lambda G, DL, C: add(G, "A3.1", "TDATA.static.raw", "cond")),
+        ("E27 the RTN-floor ladder starts from the covariance floor", "the initializer INIT.A4.1Lr.rtn rests on",
+         lambda G, DL, C: ed(G, "INIT.A4.1Lr.rtn", "RTN").__setitem__("on", "A4.1cov")),
+        ("E28 the engineering check loses its pinned model", "the initializer INIT.A5.check350 rests on",
+         lambda G, DL, C: drop(G, "INIT.A5.check350", "ENG_PIN")),
+        ("F3 the proxy pilot loses its pinned proxy model", "the initializer INIT.A4.3 rests on",
+         lambda G, DL, C: drop(G, "INIT.A4.3", "PROXY_PIN")),
     ]
     CONTRACT_ONLY = {"G23", "X14", "X15", "X16", "F33", "N11-02", "Y09", "Y10", "Y11", "Y12", "Y13", "Y14", "Y15", "Y17"}   # edits to a snapshot table that regeneration would erase: judged as submitted
     caught = 0
@@ -3004,12 +3225,45 @@ if __name__ == "__main__":
         ("C04 a duplicate conflicting row", canon.replace(row, row + "\n" + row.replace("RAW_ASM", "SCREEN"))),
     ]:
         report("rejects the crosswalk change: " + name, text != canon, "")
+    def cat_amend(fn):   # a reviewed catalogue row amended wrongly, judged by the catalogue rules
+        saved = copy.deepcopy(CAT)
+        try:
+            fn(CAT)
+            return catalogue_rules(N, DECL, CT)
+        finally:
+            CAT.clear()
+            CAT.update(saved)
+    for name, want, fn in [
+        ("E18 confirmation's start record names a race arm's initializer", "A4.5train must start from exactly",
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.5train", (("INIT.race.arm0",), True, "development evidence"))),
+        ("a model task's subject replaced by a data fixture", "A1.1 names no model subject",
+         lambda c: c["TASK_ASSETS"].__setitem__("A1.1", (("FIXTURE",), False, "development evidence"))),
+        ("a composite resolving to a non-model", "names a constituent",
+         lambda c: c["COMPOSITES"].__setitem__("F0", ("NO_SUCH_MODEL",))),
+        ("an initializer's start record loses a prerequisite", "the initializer INIT.A4.3 rests on",
+         lambda c: c["STARTS"].__setitem__("INIT.A4.3", (("F1p", "pass"),))),
+    ]:
+        b = cat_amend(fn)
+        report("rejects the catalogue amendment: " + name, any(want in x for x in b), b[:2])
     inv = Path(__file__).with_name("inventory.md")
     heads = []
     if inv.exists():
-        t1a = inv.read_text().split("### 1A.")[1].split("\n## ")[0]
+        t1a = inv.read_text().split("### 1A.")[1].split("\n## ")[0].split("\n### 1B.")[0]
         heads = [l.split("|")[1].strip() for l in t1a.splitlines()
                  if l.startswith("| ") and not l.startswith("| Class") and not l.startswith("|---")]
+    vocab = set()
+    if inv.exists():
+        t1b = inv.read_text().split("### 1B.")[1].split("\n## ")[0]
+        vocab = {tuple(c.strip() for c in l.strip().strip("|").split("|", 1)) for l in t1b.splitlines()
+                 if l.startswith("| ") and not l.startswith("| Class") and not l.startswith("|---")}
+    used = set(CAT["OUTPUT_CLASSES"].values())
+    report("Every registered artifact kind's class and subtype is a row of inventory.md section 1B, and every row is "
+           "used", vocab == used, "unregistered %s; unused %s" % (sorted(used - vocab)[:3], sorted(vocab - used)[:3]))
+    for name, kind, pair in [("E19 a strict file given a wrong subtype", "strict_file", ("Model weights", "parent checkpoint")),
+                             ("E35 a strict file given another class", "strict_file",
+                              ("Calibration T", "strict converted or recovered file"))]:
+        report("rejects the catalogue amendment: " + name + " (not in the inventory's vocabulary)",
+               pair not in vocab and CAT["OUTPUT_CLASSES"][kind] in vocab, "")
     lead = sorted(a for a in ASSET_CLASSES if sum(h.startswith(a) for h in heads) == 1)
     report("Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one",
            len(heads) == len(ASSET_CLASSES) and lead == sorted(ASSET_CLASSES),
@@ -3025,14 +3279,14 @@ if __name__ == "__main__":
            any("names a missing node" in x for x in got), str(got[:2]))
 
     # ------------------------------------------------ lawful schedules
-    base = simulate()
-    other = simulate(registrations={p: alts[1] for p, alts in EXCLUSIVE.items()})
+    base = sim()
+    other = sim(registrations={p: alts[1] for p, alts in EXCLUSIVE.items()})
     unreached = [k for k in N if k not in base and k not in other and k not in OPTIONAL
                  and N[k]["kind"] != "disposition"]
     report("With every decision ruled, every node reaches a status on a lawful schedule", not unreached,
            str(unreached[:8]))
     report("Before planning closes, no task runs", not any(
-        N[k]["kind"] == "task" for k in simulate(decisions={"PLAN_CLOSED": "BLOCKED"})))
+        N[k]["kind"] == "task" for k in sim(decisions={"PLAN_CLOSED": "BLOCKED"})))
     UNCONDITIONAL_DECISION = next(k for k in sorted(N) if N[k]["kind"] == "decision" and k not in CONDITIONAL)
     for fixture, label in (
             (dict(forced={"A1.1": UNAVAILABLE}), "UNAVAILABLE on a node with no optional disposition"),
@@ -3047,8 +3301,25 @@ if __name__ == "__main__":
             (dict(variants={"A4.5train": ["kl"]}), "an objective given as a free component list"),
             (dict(variants={"A4.5train": "kl", "A5.lfm2.conv": "raw"}),
              "S10 the frozen recipe's objective differs between confirmation and a family transfer"),
-            (dict(variants={"A6.fresh.T4": "verified_ce", "A4.5train": "raw"}),
-             "S10 a replication runs another objective than the frozen recipe"),
+            (dict(variants={"A6.fresh.T4": "verified_ce"}),
+             "S10 a replication runs another objective than the award it reproduces"),
+            (dict(variants={"A4.4arm0": "kl", "A4.4armN": "kl", "A4.5train": "verified_ce"}),
+             "E05 the confirmation runs a recipe the selected candidate never ran"),
+            (dict(variants={"A4.4pilot": "raw"}), "E04 the fixed KL pilot run as a raw objective"),
+            (dict(variants={"A4.4armRaw": "kl"}, selected={"A4.5train": "A4.4armRaw"}),
+             "E08 the raw arm run under KL"),
+            (dict(selected={"A4.5train": "A3.1"}), "a confirmation selecting another board's candidate"),
+            (dict(selected={"A4.5train": "A4.7"}), "a confirmation selecting its own successor"),
+            (dict(variants={"A4.4arm0": "verified_ce", "A4.4armN": "onpol", "A4.5train": "kl_then_onpol"},
+                  selected={"A4.5train": "A4.4armN"}), "a staged confirmation whose first stage was not KL"),
+            (dict(frozen="no_such"), "an unregistered frozen version"),
+            (dict(forced={"x": ["PASS"]}), "E10 a forced value of the wrong type"),
+            (dict(forced={1: "PASS"}), "E11 a forced key of the wrong type"),
+            (dict(decisions={123: "PASS"}), "E12 a decision key of the wrong type"),
+            (dict(terminal_first={"DISP.a45": ["owner_stop"]}), "E13 a terminal reason of the wrong type"),
+            (dict(forced={"RECEIPT.lfm2": TECH}), "E06 a receipt forced to a task outcome"),
+            (dict(forced={"REQ.lfm2": "FAIL"}), "a request forced to a task outcome"),
+            (dict(forced={"DISP.a45": OPERATIONAL}), "E07 an exhaustion event beside the default valid score"),
             (dict(terminal_first={"A4.5score": "owner_stop"}), "a terminal-control event on a non-disposition"),
             (dict(terminal_first={"DISP.a45": "because"}), "a terminal-first control with no registered reason"),
             (dict(terminal_first=["DISP.a45"]), "a terminal-first control with no reason at all"),
@@ -3073,8 +3344,20 @@ if __name__ == "__main__":
     def st(**forced):
         return simulate(forced=forced)
 
-    def sv(forced=None, variants=None, terminal_first=None):
-        return simulate(forced=forced, variants=variants, terminal_first=terminal_first)
+    def sv(forced=None, variants=None, terminal_first=None, selected=None, frozen=None):
+        return simulate(forced=forced, variants=variants, terminal_first=terminal_first, selected=selected,
+                        frozen=frozen)
+
+    def route(obj):   # the candidate and arm profiles whose selected recipe is obj
+        if obj == "raw":
+            return {"A4.5train": "A4.4armRaw"}, {}
+        if obj == "onpol":
+            return {"A4.5train": "A4.4armN"}, {"A4.4armN": "onpol"}
+        if obj == "kl_then_onpol":
+            return {"A4.5train": "A4.4armN"}, {"A4.4arm0": "kl", "A4.4armN": "onpol"}
+        return {"A4.5train": "A4.4arm0"}, {"A4.4arm0": obj}
+
+    NO_TEACHER = {"A1.5desc": "FAIL", "A4.4pilot": UNAVAILABLE, "A4.4armN": UNAVAILABLE}
 
     def ran(k, s):
         return s.get(k) not in (None, UNAVAILABLE)
@@ -3095,7 +3378,7 @@ if __name__ == "__main__":
         s = st(**{"A5.lfm2.score": "FAIL"})
         S.append(("A scientific LFM2 failure: a SCIENTIFIC disposition and the same receipt; LFM3 scored",
                   s.get("DISP.lfm2") == "SCIENTIFIC" and s.get("RECEIPT.lfm2") == "PASS" and ran("A5.lfm3.score", s)))
-        s = st(**{"REQ.lfm2": "FAIL"})
+        s = st(**{"REQ.lfm2": BLOCKED})
         S.append(("P0-01: LFM2's request not registered: its scorer never runs; LFM3's primary score and audit scoring "
                   "wait for a receipt", not ran("A5.lfm2.score", s) and not ran("A5.lfm3.score", s)
                   and not ran("AUDITSCORE.lfm3", s)))
@@ -3107,9 +3390,13 @@ if __name__ == "__main__":
                   s.get("RECEIPT.a45") == "PASS" and ran("A4.7", s)))
         s = st(**{"A4.5score": "FAIL"})
         S.append(("A4.5's cohort fails scientifically: the receipt lets A4.7 run", ran("A4.7", s)))
-        s = st(**{"DISP.a45": OPERATIONAL})
-        S.append(("P0-01: a disposition set once: a valid score arrives first, so the later control event changes nothing",
-                  s.get("DISP.a45") == "SCIENTIFIC"))
+        try:
+            st(**{"DISP.a45": OPERATIONAL})
+            refused = False
+        except ValueError:
+            refused = True
+        S.append(("P0-01 N10-03: an exhaustion event beside a valid score (even the schedule's default) is refused as "
+                  "a conflict, never silently overridden", refused))
         s = st(**{"A4.3": UNAVAILABLE})
         S.append(("No proxy pilots, by its registered disposition: the race goes on",
                   ran("A4.4", s) and ran("A4.2", s)))
@@ -3136,37 +3423,40 @@ if __name__ == "__main__":
         s = st(**{"A4.4armRaw": BLOCKED})
         S.append(("A required arm never runs: the design is incomplete and T3 is not awarded",
                   not ran("RACE_COMPLETE", s) and not ran("T3", s)))
-        s = sv({"A1.5desc": "FAIL", "A4.4arm0": UNAVAILABLE}, {"A4.5train": "raw", "A1.7": "raw", "A4.4armN": "raw"})
-        S.append(("P1-08: no teacher targets: the raw arm runs on raw text, the race completes under the arm's "
-                  "registered infeasibility rule, and a raw-objective confirmation runs",
+        s = sv(dict(NO_TEACHER, **{"A4.4arm0": UNAVAILABLE}), selected={"A4.5train": "A4.4armRaw"})
+        S.append(("P1-08: no teacher targets: the raw arm runs on raw text, the race completes under the reference "
+                  "pilot's and the teacher arms' registered infeasibility records, and the raw recipe is confirmed",
                   ran("TDATA.race.raw", s) and not ran("TDATA.race.teacher", s) and ran("A4.4armRaw", s)
                   and ran("RACE_COMPLETE", s) and ran("A4.5train", s)))
         s = st(RAW_ASM="FAIL")
         S.append(("P1-08: raw admission failed: the raw arm is blocked although teacher targets exist",
                   not ran("A4.4armRaw", s) and ran("TDATA.race.teacher", s)))
-        s = sv({"RAW_ASM": "FAIL"}, {"A4.4arm0": "kl", "A4.4pilot": "kl", "A1.7": "kl"})
+        s = sv({"RAW_ASM": "FAIL"}, {"A4.4arm0": "kl"})
         S.append(("P1-08: a teacher-target arm runs without raw text", ran("A4.4arm0", s)))
         s = sv({"A1.5desc": "FAIL"}, {"A4.4arm0": "kl"})
         S.append(("P1-08: a teacher-target arm is blocked with raw text only", not ran("A4.4arm0", s)))
         s = sv({"VA_DESC": "FAIL"}, {"A4.4arm0": "kl_verified"})
-        S.append(("P1-08: an objective needing raw and teacher components is blocked when one is missing",
+        S.append(("P1-08: an objective needing teacher and verified components is blocked when one is missing",
                   not ran("A4.4arm0", s)))
-        s = sv({"TDATA.conf.raw": BLOCKED, "TDATA.conf.teacher": BLOCKED}, {"A4.5train": "onpol"})
+        s = sv({"TDATA.conf.raw": BLOCKED, "TDATA.conf.teacher": BLOCKED}, {"A4.5train": "onpol", "A4.4armN": "onpol"}, selected={"A4.5train": "A4.4armN"})
         S.append(("P1-08: a pure on-policy confirmation starts from its verified initializer with no static target",
                   ran("INIT.conf", s) and ran("ONGEN.conf", s) and ran("TDATA.conf.onpol", s) and ran("A4.5train", s)))
-        s = sv({"INIT.conf": "FAIL"}, {"A4.5train": "onpol"})
+        s = sv({"INIT.conf": "FAIL"}, {"A4.5train": "onpol", "A4.4armN": "onpol"}, selected={"A4.5train": "A4.4armN"})
         S.append(("P1-08: no verified initializer: no on-policy batch and no update", not ran("ONGEN.conf", s)
                   and not ran("A4.5train", s)))
-        s = sv({"ONDESC.conf": "FAIL"}, {"A4.5train": "onpol"})
+        s = sv({"ONDESC.conf": "FAIL"}, {"A4.5train": "onpol", "A4.4armN": "onpol"}, selected={"A4.5train": "A4.4armN"})
         S.append(("P1-08: a failed descendant screen: no on-policy update", not ran("A4.5train", s)))
-        s = sv({"A1.5desc": "FAIL", "A5.lfm2.desc": "FAIL", "A5.lfm3.desc": "FAIL", "A4.4arm0": UNAVAILABLE},
-               {"A4.5train": "raw", "A1.7": "raw", "A4.4armN": "raw"})
+        s = sv(dict(NO_TEACHER, **{"A5.lfm2.desc": "FAIL", "A5.lfm3.desc": "FAIL", "A4.4arm0": UNAVAILABLE}),
+               selected={"A4.5train": "A4.4armRaw"})
         S.append(("P1-08: a raw objective end to end: confirmation, both family transfers and T4's fresh replication",
                   ran("A4.5score", s) and ran("A5.lfm2.score", s) and ran("A5.lfm3.score", s)
                   and ran("A6.freshscore.T4", s)))
-        s = st(**{"TDATA.static.raw": BLOCKED, "TDATA.static.teacher": BLOCKED})
-        S.append(("P1-08: the pure on-policy recovery stage runs from its registered initializer", ran("A3.3early", s)))
-        s = st(**{"A3.1": "FAIL"})
+        s = sv({"TDATA.static.raw": BLOCKED, "TDATA.static.teacher": BLOCKED},
+               selected={"A3.confirm.prism": "A3.3early", "A3.confirm.boole": "A3.4"})
+        S.append(("P1-08: the pure on-policy recovery stage runs from its registered initializer, and its recipe is the "
+                  "one PrismML's confirmation runs", ran("A3.3early", s) and ran("A3.confirm.prism", s)
+                  and not ran("A3.confirm.boole", s)))
+        s = sv({"A3.1": "FAIL"}, selected={"A3.confirm.prism": "A3.3early"})
         S.append(("PrismML stage 1 fails: no PrismML stage 2; the Boole lineage runs to its rungs",
                   not ran("A3.2", s) and ran("R-rungs.boole", s)))
         s = st(**{"A1.3rel.boole": "FAIL"})
@@ -3259,20 +3549,39 @@ if __name__ == "__main__":
                   and not instance_ops(N, DECL, "A4.5train", "verified_ce") & TEACHER_OPS
                   and "teacherQ" in instance_ops(N, DECL, "A4.5train", "onpol")
                   and "teacher_lfm2" in instance_ops(N, DECL, "A5.lfm2.conv", "kl")))
+        mapfail = {k: "FAIL" for k in N if MAP_TRACK.match(k) and k not in PLAIN_MAP_PREREQS
+                   and N[k]["kind"] in ("task", "predicate")}
         for obj in sorted(OBJECTIVES):
-            s = simulate(forced={"B8.all": "FAIL"}, variants={"A4.5train": obj})
-            S.append(("N11-01: the plain confirmation under %s, with every map site failed, is trained and scored" % obj,
-                      ran("A4.5train", s) and ran("A4.5score", s) and ran("A5.lfm2.score", s)))
+            sel, var = route(obj)
+            s = sv(mapfail, var, selected=sel)
+            S.append(("N11-01: the plain confirmation under %s, with every map-track task failed, is trained and "
+                      "scored" % obj, ran("A4.5train", s) and ran("A4.5score", s) and ran("A5.lfm2.score", s)
+                      and ran("A4.startgen", s) and ran("A4.startP6", s)))
         s = simulate(forced={"A1.5desc": "FAIL"}, variants={"A3.3early": "onpol"})
         S.append(("P1-08: pure early on-policy recovery runs with no admitted static teacher target",
                   ran("INIT.early", s) and ran("A3.3early", s)))
-        s = simulate(forced={"A1.5desc": "FAIL", "A4.4arm0": UNAVAILABLE},
-                     variants=every("verified_ce", **{"A4.4armRaw": "raw", "A1.7": "raw", "A4.4pilot": "raw"}))
-        S.append(("P1-08: a verified-answer recipe is confirmed with the teacher cache failed",
-                  ran("A4.5train", s) and ran("A4.5score", s)))
-        s = simulate(forced={"VA_DESC": "FAIL"}, variants=every("kl", **{"A4.4armRaw": "raw"}))
+        s = sv(NO_TEACHER, {"A4.4arm0": "verified_ce"}, selected={"A4.5train": "A4.4arm0"})
+        S.append(("P1-08 F1b: a verified-answer recipe is confirmed with the teacher cache failed, the fixed KL "
+                  "pilot recorded infeasible and never run as another objective",
+                  ran("A4.5train", s) and ran("A4.5score", s) and s.get("A4.4pilot") == UNAVAILABLE))
+        s = sv({"A1.5desc": "FAIL"})
+        S.append(("F1b: without teacher targets the fixed KL pilot cannot run, and without its record the complete "
+                  "design is not awarded", not ran("A4.4pilot", s) and not ran("RACE_COMPLETE", s)))
+        s = sv({"RAW_ASM": "FAIL", "VA_DESC": "FAIL"})
+        S.append(("F1b: the fixed KL pilot runs with no raw text and no verified answers", ran("A4.4pilot", s)))
+        s = sv(NO_TEACHER, {"A4.4arm0": "verified_ce"}, selected={"A4.5train": "A4.4arm0"}, frozen="verified_ce")
+        S.append(("F1c: two recipe keys: the frozen transfer version and the confirmed version coincide here",
+                  ran("A5.lfm2.conv", s)))
+        s = sv(variants={"A4.4arm0": "verified_ce", "A4.5train": "verified_ce"}, selected={"A4.5train": "A4.4arm0"},
+               frozen="kl")
+        S.append(("F1c: a later confirmed version (verified CE) and an earlier F2-frozen version (KL) are distinct keys: "
+                  "transfers run KL, T4 and T8 replicas run the confirmed award", ran("A5.lfm2.conv", s)
+                  and ran("A4.5score", s) and ran("A6.fresh.T4", s)))
+        s = sv({"A4.4cut": "FAIL"}, {"A4.4arm0": "kl", "A4.4armN": "onpol"})
+        S.append(("F1c: a staged recipe's on-policy stage needs its certified prior checkpoint", not ran("A4.4armN", s)))
+        s = sv({"VA_DESC": "FAIL"})
         S.append(("P1-08: a teacher-only recipe is confirmed with no admitted verified answers", ran("A4.5score", s)))
-        s = simulate(forced={"VA_DESC": "FAIL"}, variants={"A4.5train": "kl_verified"})
+        s = sv({"VA_DESC": "FAIL"}, {"A4.4arm0": "kl_verified", "A4.5train": "kl_verified"})
         S.append(("P1-08: a recipe needing verified answers waits without them", not ran("A4.5train", s)))
         s = simulate(forced={"RA_eval": BLOCKED, "DISP.a45": OPERATIONAL})
         S.append(("N10-03 S04: a pending approval is never exhaustion: the request stays open",
@@ -3289,7 +3598,9 @@ if __name__ == "__main__":
     try:
         scenarios()
     except Exception as e:   # a fixture the mutated graph refuses is a failed scenario, never a crash
-        S.append(("every scenario runs on the graph as declared (stopped at: %r)" % e, False))
+        import traceback
+        at = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.name == "scenarios"]
+        S.append(("every scenario runs on the graph as declared (stopped at line %s: %r)" % (at[-1:], e), False))
     for name, ok in S:
         report(name, ok)
 
@@ -3312,8 +3623,8 @@ if __name__ == "__main__":
             ev = {r: o}
             if o == TECH and r in sources:
                 ev[sources[r]] = OPERATIONAL
-            sim = simulate(forced=ev)
-            views.append({x: sim.get(x) for x in opens})
+            got = sim(forced=ev)
+            views.append({x: got.get(x) for x in opens})
         for x in opens:
             if len({v[x] for v in views}) > 1 and not [z for z in releases if r in anc(z) and (z == x or z in anc(x))]:
                 leaks.append((r, x))
@@ -3321,6 +3632,8 @@ if __name__ == "__main__":
            "where it is a request's source) of each of %d restricted nodes, no development status changes except "
            "downstream of a registered release other than a receipt" % len(restricted), not leaks, str(leaks[:4]))
 
+    report("Every truth-table, reachability and status-regression schedule runs on the graph as declared",
+           not sim_errors, str(sim_errors[:2]))
     print("Dependency readiness once planning is closed and decisions are ruled (no authorization implied):",
           ", ".join(sorted(k for k in N if N[k]["kind"] == "task" and all(
               d["on"] == "PLAN_CLOSED" or N[d["on"]]["kind"] == "decision" for d in N[k]["deps"]))))

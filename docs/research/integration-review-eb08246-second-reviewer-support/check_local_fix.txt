@@ -1,0 +1,5 @@
+Unmodified proposed local check []
+Swap A4.5train [('A4.5train', ['INIT.conf'], [('INIT.race.arm0', 'pass')])]
+Swap A4.4arm0 [('A4.4arm0', ['INIT.race.arm0'], [('INIT.race.armRaw', 'pass')])]
+Extra initializer [('A4.5train', ['INIT.conf'], [('INIT.conf', 'pass'), ('INIT.race.arm0', 'pass')])]
+Missing initializer [('A4.5train', ['INIT.conf'], [])]

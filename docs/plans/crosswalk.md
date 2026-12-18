@@ -8,11 +8,11 @@ Admission and identity, for every row: an instance enters a reader only under it
 
 | Port | Class: subtype | Made by | Readers (operations; need) | Roles: makers to readers | Scope | Required |
 |---|---|---|---|---|---|---|
-| ADMIT_D | D splits: admitted D panel, per family | B2.screen, SCREEN, SCREEN.static | A1.4 (fwd, kl, pilotV, readD, teacherQ; always); A2.3 (fwd, interv, kl, readD, teacherQ; always); A2.3.boole (fwd, interv, kl, readD, teacherQ; always); A2.4swap (fwd, interv, readD, teacherQ; always); A4.1Lf (fwd, interv, kl, pilotV, readD, teacherQ; always); B11.qwen (dict, fwd, interv, readD; always); B11.relboole (dict, fwd, interv, readD; always); B11.relprism (dict, fwd, interv, readD; always); B12 (fwd, readD; always); B2 (always); B3 (fwd, readD, teacherQ; always); B4.basis (dict, fwd, readD; always); B4d (fwd, readD, teacherQ; always); B4d.boole (fwd, readD, teacherQ; always); B4p (fwd, readD, teacherQ; always); B5native (fwd, readD, teacherQ; always); B5overlay (dict, fwd, readD; always); B6model (fwd, labelModel, readD; always); B6native (fwd, readD; always); B7cov (fwd, readD; always); B7sem (fwd, readD; always); B8.confirm (fwd, interv, readD; always); B8.first (dict, fwd, interv, readD; always); B8.roletest (fwd, interv, readD; always); B8.site (dict, fwd, interv, readD; always); B9 (fwd, interv, readD; always); CHILD.qwen.disc (dict, fwd, interv, readD; always); CHILD.qwen.discmodel (fwd, labelModel, readD; always); CHILD.qwen.joint (fwd, interv, readD; always); CHILD.qwen.roletest (fwd, interv, readD; always); CHILD.qwen.sites (fwd, interv, readD; always); CHILD.qwen.struct (fwd, readD; always); CHILD.relboole.disc (dict, fwd, interv, readD; always); CHILD.relboole.discmodel (fwd, labelModel, readD; always); CHILD.relboole.joint (fwd, interv, readD; always); CHILD.relboole.roletest (fwd, interv, readD; always); CHILD.relboole.sites (fwd, interv, readD; always); CHILD.relboole.struct (fwd, readD; always); CHILD.relprism.disc (dict, fwd, interv, readD; always); CHILD.relprism.discmodel (fwd, labelModel, readD; always); CHILD.relprism.joint (fwd, interv, readD; always); CHILD.relprism.roletest (fwd, interv, readD; always); CHILD.relprism.sites (fwd, interv, readD; always); CHILD.relprism.struct (fwd, readD; always) | steward_priv to dev | qwen | required by every reader |
+| ADMIT_D | D splits: admitted D panel, per family | B2.screen, SCREEN, SCREEN.static | A1.4 (fwd, kl, pilotV, readD, teacherQ; always); A2.3 (fwd, interv, kl, readD, teacherQ; always); A2.3.boole (fwd, interv, kl, readD, teacherQ; always); A2.4swap (fwd, interv, readD, teacherQ; always); A4.1Lf.cov (fwd, interv, kl, pilotV, readD, teacherQ; always); A4.1Lf.rtn (fwd, interv, kl, pilotV, readD, teacherQ; always); B11.qwen (dict, fwd, interv, readD; always); B11.relboole (dict, fwd, interv, readD; always); B11.relprism (dict, fwd, interv, readD; always); B12 (fwd, readD; always); B2 (always); B3 (fwd, readD, teacherQ; always); B4.basis (dict, fwd, readD; always); B4d (fwd, readD, teacherQ; always); B4d.boole (fwd, readD, teacherQ; always); B4p (fwd, readD, teacherQ; always); B5native (fwd, readD, teacherQ; always); B5overlay (dict, fwd, readD; always); B6model (fwd, labelModel, readD; always); B6native (fwd, readD; always); B7cov (fwd, readD; always); B7sem (fwd, readD; always); B8.confirm (fwd, interv, readD; always); B8.first (dict, fwd, interv, readD; always); B8.roletest (fwd, interv, readD; always); B8.site (dict, fwd, interv, readD; always); B9 (fwd, interv, readD; always); CHILD.qwen.disc (dict, fwd, interv, readD; always); CHILD.qwen.discmodel (fwd, labelModel, readD; always); CHILD.qwen.joint (fwd, interv, readD; always); CHILD.qwen.roletest (fwd, interv, readD; always); CHILD.qwen.sites (fwd, interv, readD; always); CHILD.qwen.struct (fwd, readD; always); CHILD.relboole.disc (dict, fwd, interv, readD; always); CHILD.relboole.discmodel (fwd, labelModel, readD; always); CHILD.relboole.joint (fwd, interv, readD; always); CHILD.relboole.roletest (fwd, interv, readD; always); CHILD.relboole.sites (fwd, interv, readD; always); CHILD.relboole.struct (fwd, readD; always); CHILD.relprism.disc (dict, fwd, interv, readD; always); CHILD.relprism.discmodel (fwd, labelModel, readD; always); CHILD.relprism.joint (fwd, interv, readD; always); CHILD.relprism.roletest (fwd, interv, readD; always); CHILD.relprism.sites (fwd, interv, readD; always); CHILD.relprism.struct (fwd, readD; always) | steward_priv to dev | qwen | required by every reader |
 | ADMIT_D.lfm2 | D splits: admitted D panel, per family | SCREEN, SCREEN.static | B11.lfm2 (dict, fwd, interv, readD_lfm2; always); B13.lfm2.disc (dict, fwd, interv, readD_lfm2; always); B13.lfm2.discmodel (fwd, labelModel, readD_lfm2; always); B13.lfm2.joint (fwd, interv, readD_lfm2; always); B13.lfm2.roletest (fwd, interv, readD_lfm2; always); B13.lfm2.sites (fwd, interv, readD_lfm2; always); B13.lfm2.struct (fwd, readD_lfm2; always); CHILD.lfm2.disc (dict, fwd, interv, readD_lfm2; always); CHILD.lfm2.discmodel (fwd, labelModel, readD_lfm2; always); CHILD.lfm2.joint (fwd, interv, readD_lfm2; always); CHILD.lfm2.roletest (fwd, interv, readD_lfm2; always); CHILD.lfm2.sites (fwd, interv, readD_lfm2; always); CHILD.lfm2.struct (fwd, readD_lfm2; always) | steward_priv to fmap_lfm2 | lfm2 | required by every reader |
 | ADMIT_D.lfm3 | D splits: admitted D panel, per family | SCREEN, SCREEN.static | B11.lfm3 (dict, fwd, interv, readD_lfm3; always); B13.lfm3.disc (dict, fwd, interv, readD_lfm3; always); B13.lfm3.discmodel (fwd, labelModel, readD_lfm3; always); B13.lfm3.joint (fwd, interv, readD_lfm3; always); B13.lfm3.roletest (fwd, interv, readD_lfm3; always); B13.lfm3.sites (fwd, interv, readD_lfm3; always); B13.lfm3.struct (fwd, readD_lfm3; always); CHILD.lfm3.disc (dict, fwd, interv, readD_lfm3; always); CHILD.lfm3.discmodel (fwd, labelModel, readD_lfm3; always); CHILD.lfm3.joint (fwd, interv, readD_lfm3; always); CHILD.lfm3.roletest (fwd, interv, readD_lfm3; always); CHILD.lfm3.sites (fwd, interv, readD_lfm3; always); CHILD.lfm3.struct (fwd, readD_lfm3; always) | steward_priv to fmap_lfm3 | lfm3 | required by every reader |
 | ADMIT_ENG | Calibration T: LFM2-350M engineering set | SCREEN.static | A5.check350 (fwdFix, trainE; always) | steward_priv to dev | lfm2 | required by every reader |
-| ADMIT_PROMPTS | Prompt pool and admitted prompt batches: admitted prompts, per family | SCREEN, SCREEN.static | A1.5gen (genTeacher, teacherQ; always); ONGEN.a47 (genStudent; always); ONGEN.conf (genStudent; always); ONGEN.early (genStudent; always); ONGEN.late (genStudent; always); ONGEN.race (genStudent; always); ONGEN.recconf.boole (genStudent; always); ONGEN.recconf.prism (genStudent; always); ONGEN.repfresh.T4 (genStudent; always); ONGEN.repfresh.T8 (genStudent; always); ONGEN.repreplay.T4 (genStudent; always); ONGEN.repreplay.T8 (genStudent; always) | steward_priv to dev, replicator | qwen | required by every reader |
+| ADMIT_PROMPTS | Prompt pool and admitted prompt batches: admitted prompts, per family | SCREEN, SCREEN.static | A1.5gen (genTeacher, teacherQ; always); ONGEN.a47 (genStudent; always); ONGEN.conf (genStudent; always); ONGEN.early (genStudent; always); ONGEN.late (genStudent; always); ONGEN.race (genStudent; always); ONGEN.recconf.prism (genStudent; always); ONGEN.repfresh.T4 (genStudent; always); ONGEN.repfresh.T8 (genStudent; always); ONGEN.repreplay.T4 (genStudent; always); ONGEN.repreplay.T8 (genStudent; always) | steward_priv to dev, replicator | qwen | required by every reader |
 | ADMIT_PROMPTS.lfm2 | Prompt pool and admitted prompt batches: admitted prompts, per family | SCREEN, SCREEN.static | A5.lfm2.gen (genTeacher_lfm2, teacher_lfm2; always); ONGEN.lfm2 (genStudent; always); ONGEN.repfresh.T5a (genStudent; always); ONGEN.repreplay.T5a (genStudent; always) | steward_priv to dev, replicator | lfm2 | required by every reader |
 | ADMIT_PROMPTS.lfm3 | Prompt pool and admitted prompt batches: admitted prompts, per family | SCREEN, SCREEN.static | A5.lfm3.gen (genTeacher_lfm3, teacher_lfm3; always); ONGEN.lfm3 (genStudent; always); ONGEN.repfresh.T5b (genStudent; always); ONGEN.repreplay.T5b (genStudent; always) | steward_priv to dev, replicator | lfm3 | required by every reader |
 | ADMIT_TGEN | Teacher response cache: admitted generated batch and cache | A1.5desc | A1.5 (readT, teacherQ, train; always) | steward_priv to dev | qwen | required by every reader |
@@ -20,7 +20,7 @@ Admission and identity, for every row: an instance enters a reader only under it
 | ADMIT_TRAW.lfm2 | Source corpus and admitted raw text: admitted raw text, per family | SCREEN, SCREEN.static | RAW_ASM.lfm2 (always) | steward_priv to dev | lfm2 | required by every reader |
 | ADMIT_TRAW.lfm3 | Source corpus and admitted raw text: admitted raw text, per family | SCREEN, SCREEN.static | RAW_ASM.lfm3 (always) | steward_priv to dev | lfm3 | required by every reader |
 | ADMIT_VAUDIT.1 | Calibration T: reserve audit panel | V_ALLOC.1 | A4.4audit (auditV, fwd, teacherQ; always) | steward_priv to reserve_audit | qwen | required by every reader |
-| ADMIT_VPILOT | Calibration T: reserve pilot V_pilot | SCREEN, SCREEN.static | A1.4 (fwd, kl, pilotV, readD, teacherQ; always); A2.4 (fwd, pack, pilotV, teacherQ; always); A4.1Lf (fwd, interv, kl, pilotV, readD, teacherQ; always) | steward_priv to dev | qwen | required by every reader |
+| ADMIT_VPILOT | Calibration T: reserve pilot V_pilot | SCREEN, SCREEN.static | A1.4 (fwd, kl, pilotV, readD, teacherQ; always); A2.4 (fwd, pack, pilotV, teacherQ; always); A4.1Lf.cov (fwd, interv, kl, pilotV, readD, teacherQ; always); A4.1Lf.rtn (fwd, interv, kl, pilotV, readD, teacherQ; always) | steward_priv to dev | qwen | required by every reader |
 | ADMIT_VSELECT.1 | Calibration T: selection panel | V_ALLOC.1 | V_READY (always) | steward_priv to dev | qwen | required by every reader |
 | ADMIT_VSELECT.2 | Calibration T: selection panel | V_ALLOC.2 | A4.7sel (fwd, kl, selVfresh, teacherQ; always); F1s.v2 (always) | steward_priv to dev | qwen | required by every reader |
 | ANCHOR_F | Score artifacts: registered anchor | T2score.cov | F-rungs (always); QUAL (always); T8 (always) | evaluator to adjudicator | qwen, formula | required by every reader |
@@ -48,7 +48,6 @@ Admission and identity, for every row: an instance enters a reader only under it
 | CKPT.lfm2 | Packed file or checkpoint: a context's student checkpoint, by version (version 0 is a verified initializer) | A5.lfm2.conv, INIT.lfm2 | ONGEN.lfm2 (genStudent; always) | dev to dev | lfm2, formula | required by every reader |
 | CKPT.lfm3 | Packed file or checkpoint: a context's student checkpoint, by version (version 0 is a verified initializer) | A5.lfm3.conv, INIT.lfm3 | ONGEN.lfm3 (genStudent; always) | dev to dev | lfm3, formula | required by every reader |
 | CKPT.race | Packed file or checkpoint: a context's student checkpoint, by version (version 0 is a verified initializer) | A4.4arm0, A4.4armN, A4.4armRaw, A4.6, A4.6einit, INIT.race.a46, INIT.race.arm0, INIT.race.armN, INIT.race.armRaw, INIT.race.einit | ONGEN.race (genStudent; always) | dev to dev | qwen, formula | required by every reader |
-| CKPT.recconf.boole | Packed file or checkpoint: a context's student checkpoint, by version (version 0 is a verified initializer) | A3.confirm.boole, INIT.recconf.boole | ONGEN.recconf.boole (genStudent; always) | dev to dev | qwen, boole | required by every reader |
 | CKPT.recconf.prism | Packed file or checkpoint: a context's student checkpoint, by version (version 0 is a verified initializer) | A3.confirm.prism, INIT.recconf.prism | ONGEN.recconf.prism (genStudent; always) | dev to dev | qwen, prism | required by every reader |
 | CKPT.repfresh.T4 | Packed file or checkpoint: a context's student checkpoint, by version (version 0 is a verified initializer) | A6.fresh.T4, INIT.repfresh.T4 | ONGEN.repfresh.T4 (genStudent; always) | replicator to replicator | qwen, formula | required by every reader |
 | CKPT.repfresh.T5a | Packed file or checkpoint: a context's student checkpoint, by version (version 0 is a verified initializer) | A6.fresh.T5a, INIT.repfresh.T5a | ONGEN.repfresh.T5a (genStudent; always) | replicator to replicator | lfm2, formula | required by every reader |
@@ -62,7 +61,7 @@ Admission and identity, for every row: an instance enters a reader only under it
 | CLAIM_CAND.lfm3 | Experiment and recipe registry: frozen confirmation cohort | A5.lfm3.conv | H_CONFIRM.lfm3 (scoreH_lfm3; always) | dev to H | lfm3 | required by every reader |
 | CLAIM_CAND.qwen | Experiment and recipe registry: frozen confirmation cohort | A3.confirm.boole, A3.confirm.prism, A4.5train | H_CONFIRM.qwen (scoreH_qwen; always) | dev to H | qwen | required by every reader |
 | FIRST_QUAL | Score artifacts: first-qualified record, adjudicator-private | QUAL | F2 (always) | adjudicator to declass | qwen, formula | required by every reader |
-| FIXTURE | Calibration T: admitted synthetic and public fixtures | SCREEN.static, SYNTH_FIX | A1.1 (fwdFix; always); A1.2c (fwdFix; always); A2.3pre (fwdFix, teacherQ; always); A2.3pre.boole (fwdFix, teacherQ; always); A5.check350 (fwdFix, trainE; always); A5.lfm2.pin (fwdFix; always); A5.lfm3.pin (fwdFix; always); B3.parity (fwdFix; always) | dev, steward_priv to dev | shared | required by every reader |
+| FIXTURE | Calibration T: admitted synthetic and public fixtures | SCREEN.static, SYNTH_FIX | A1.1 (fwdFix; always); A1.2c (fwdFix; always); A2.3pre (fwdFix, teacherQ; always); A2.3pre.boole (fwdFix, teacherQ; always); A5.check350 (fwdFix, trainE; always); A5.lfm2.pin (fwdFix; always); A5.lfm3.pin (fwdFix; always); B3.parity (fwdFix; always); ENG_PIN (fwdFix; always); PROXY_PIN (fwdFix; always) | dev, steward_priv to dev | shared | required by every reader |
 | GUIDED_CAND | Packed file or checkpoint: map-guided candidate | A4.6, A4.6einit | A4.6sel (fwd, kl, selV, teacherQ; always) | dev to dev | qwen, formula | required by every reader |
 | H_REG_ONLY.lfm2 | H: H claim registration of kind H_ONLY, with its no-R certificate | H_CLAIM.lfm2 | HONLY_CLAIM.lfm2 (always) | adjudicator to adjudicator | lfm2 | required by every reader |
 | H_REG_ONLY.lfm3 | H: H claim registration of kind H_ONLY, with its no-R certificate | H_CLAIM.lfm3 | HONLY_CLAIM.lfm3 (always) | adjudicator to adjudicator | lfm3 | required by every reader |
@@ -92,8 +91,8 @@ Admission and identity, for every row: an instance enters a reader only under it
 | REC_CKPT2.prism | Experiment and recipe registry: selected stage-2 checkpoint certificate | A3.ckptsel.prism2 | INIT.late (always) | dev to dev | qwen, prism | required by every reader |
 | REC_SEL.boole | Experiment and recipe registry: selected recovery recipe | A3.sel.boole | A3.confirm.boole (pack, readTD, teacherQ, trainF; always); INIT.recconf.boole (always) | dev to dev | qwen, boole | required by every reader |
 | REC_SEL.prism | Experiment and recipe registry: selected recovery recipe | A3.sel.prism | A3.confirm.prism (pack, readTD, teacherQ, trainF; always); INIT.recconf.prism (always) | dev to dev | qwen, prism | required by every reader |
-| RELEASED_FILE.boole | Model weights: released comparator outside the strict format | A1.2import.boole | B11.relboole (dict, fwd, interv, readD; always); CHILD.relboole.struct (fwd, readD; always) | dev to dev | qwen | required by every reader |
-| RELEASED_FILE.prism | Model weights: released comparator outside the strict format | A1.2import.prism | B11.relprism (dict, fwd, interv, readD; always); CHILD.relprism.struct (fwd, readD; always) | dev to dev | qwen, prism | required by every reader |
+| RELEASED_FILE.boole | Model weights: released comparator; format status recorded by import and codec evidence | A1.2import.boole | B11.relboole (dict, fwd, interv, readD; always); CHILD.relboole.struct (fwd, readD; always) | dev to dev | qwen | required by every reader |
+| RELEASED_FILE.prism | Model weights: released comparator; format status recorded by import and codec evidence | A1.2import.prism | B11.relprism (dict, fwd, interv, readD; always); CHILD.relprism.struct (fwd, readD; always) | dev to dev | qwen, prism | required by every reader |
 | REPL_TARGET.T4 | Replication replay and independent cohort input: award package to the replicator only | T4 | A6.fresh.T4 (pack, readTD, teacherQ, trainF; always); A6.replay.T4 (pack, readTD, teacherQ, trainF; always); INIT.repfresh.T4 (always); INIT.repreplay.T4 (always) | adjudicator to replicator | qwen, formula | required by every reader |
 | REPL_TARGET.T5a | Replication replay and independent cohort input: award package to the replicator only | T5a | A6.fresh.T5a (pack, readTD, teacher_lfm2, trainF; always); A6.replay.T5a (pack, readTD, teacher_lfm2, trainF; always); INIT.repfresh.T5a (always); INIT.repreplay.T5a (always) | adjudicator to replicator | lfm2, formula | required by every reader |
 | REPL_TARGET.T5b | Replication replay and independent cohort input: award package to the replicator only | T5b | A6.fresh.T5b (pack, readTD, teacher_lfm3, trainF; always); A6.replay.T5b (pack, readTD, teacher_lfm3, trainF; always); INIT.repfresh.T5b (always); INIT.repreplay.T5b (always) | adjudicator to replicator | lfm3, formula | required by every reader |
@@ -122,8 +121,8 @@ Admission and identity, for every row: an instance enters a reader only under it
 | TDATA.conf.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM | A4.5train (pack, readTD, teacherQ, trainF; under its objective) | dev to dev | qwen, formula | required when the reader's registered objective uses this component |
 | TDATA.conf.teacher | Teacher response cache: admitted teacher targets of one training context | A1.5desc | A4.5train (pack, readTD, teacherQ, trainF; under its objective) | steward_priv to dev | qwen, formula | required when the reader's registered objective uses this component |
 | TDATA.conf.verified | Teacher response cache: admitted independently verified answers of one training context | VA_DESC | A4.5train (pack, readTD, teacherQ, trainF; under its objective) | steward_priv to dev | qwen, formula | required when the reader's registered objective uses this component |
-| TDATA.early.onpol | Teacher response cache: screened on-policy batches of one training context | ONDESC.early | A3.3early (pack, readTD, teacherQ, train; under its objective) | steward_priv to dev | qwen, prism | required when the reader's registered objective uses this component |
-| TDATA.late.onpol | Teacher response cache: screened on-policy batches of one training context | ONDESC.late | A3.3late (pack, readTD, teacherQ, train; under its objective) | steward_priv to dev | qwen, prism | required when the reader's registered objective uses this component |
+| TDATA.early.onpol | Teacher response cache: screened on-policy batches of one training context | ONDESC.early | A3.3early (pack, readTD, teacherQ, train; always) | steward_priv to dev | qwen, prism | required by every reader |
+| TDATA.late.onpol | Teacher response cache: screened on-policy batches of one training context | ONDESC.late | A3.3late (pack, readTD, teacherQ, train; always) | steward_priv to dev | qwen, prism | required by every reader |
 | TDATA.lfm2.onpol | Teacher response cache: screened on-policy batches of one training context | ONDESC.lfm2 | A5.lfm2.conv (pack, readTD, teacher_lfm2, trainF; under its objective) | steward_priv to dev | lfm2, formula | required when the reader's registered objective uses this component |
 | TDATA.lfm2.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM.lfm2 | A5.lfm2.conv (pack, readTD, teacher_lfm2, trainF; under its objective) | dev to dev | lfm2, formula | required when the reader's registered objective uses this component |
 | TDATA.lfm2.teacher | Teacher response cache: admitted teacher targets of one training context | A5.lfm2.desc | A5.lfm2.conv (pack, readTD, teacher_lfm2, trainF; under its objective) | steward_priv to dev | lfm2, formula | required when the reader's registered objective uses this component |
@@ -132,13 +131,12 @@ Admission and identity, for every row: an instance enters a reader only under it
 | TDATA.lfm3.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM.lfm3 | A5.lfm3.conv (pack, readTD, teacher_lfm3, trainF; under its objective) | dev to dev | lfm3, formula | required when the reader's registered objective uses this component |
 | TDATA.lfm3.teacher | Teacher response cache: admitted teacher targets of one training context | A5.lfm3.desc | A5.lfm3.conv (pack, readTD, teacher_lfm3, trainF; under its objective) | steward_priv to dev | lfm3, formula | required when the reader's registered objective uses this component |
 | TDATA.lfm3.verified | Teacher response cache: admitted independently verified answers of one training context | VA_DESC.lfm3 | A5.lfm3.conv (pack, readTD, teacher_lfm3, trainF; under its objective) | steward_priv to dev | lfm3, formula | required when the reader's registered objective uses this component |
-| TDATA.race.onpol | Teacher response cache: screened on-policy batches of one training context | ONDESC.race | A4.4arm0 (pack, readTD, teacherQ, train; under its objective); A4.4armN (pack, readTD, teacherQ, train; under its objective); A4.6 (pack, readTD, teacherQ, train; under its objective); A4.6einit (pack, readTD, teacherQ, train; under its objective) | steward_priv to dev | qwen, formula | required when the reader's registered objective uses this component |
-| TDATA.race.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM | A4.4arm0 (pack, readTD, teacherQ, train; under its objective); A4.4armN (pack, readTD, teacherQ, train; under its objective); A4.4armRaw (pack, readTD, train; always); A4.6 (pack, readTD, teacherQ, train; under its objective); A4.6einit (pack, readTD, teacherQ, train; under its objective) | dev to dev | qwen, formula | mixed: as each reader states |
-| TDATA.race.teacher | Teacher response cache: admitted teacher targets of one training context | A1.5desc | A4.4arm0 (pack, readTD, teacherQ, train; under its objective); A4.4armN (pack, readTD, teacherQ, train; under its objective); A4.6 (pack, readTD, teacherQ, train; under its objective); A4.6einit (pack, readTD, teacherQ, train; under its objective) | steward_priv to dev | qwen, formula | required when the reader's registered objective uses this component |
-| TDATA.race.verified | Teacher response cache: admitted independently verified answers of one training context | VA_DESC | A4.4arm0 (pack, readTD, teacherQ, train; under its objective); A4.4armN (pack, readTD, teacherQ, train; under its objective); A4.6 (pack, readTD, teacherQ, train; under its objective); A4.6einit (pack, readTD, teacherQ, train; under its objective) | steward_priv to dev | qwen, formula | required when the reader's registered objective uses this component |
-| TDATA.recconf.boole.onpol | Teacher response cache: screened on-policy batches of one training context | ONDESC.recconf.boole | A3.confirm.boole (pack, readTD, teacherQ, trainF; under its objective) | steward_priv to dev | qwen, boole | required when the reader's registered objective uses this component |
+| TDATA.race.onpol | Teacher response cache: screened on-policy batches of one training context | ONDESC.race | A4.4armN (pack, readTD, teacherQ, train; under its objective) | steward_priv to dev | qwen, formula | required when the reader's registered objective uses this component |
+| TDATA.race.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM | A4.4arm0 (pack, readTD, teacherQ, train; under its objective); A4.4armN (pack, readTD, teacherQ, train; under its objective); A4.4armRaw (pack, readTD, train; always) | dev to dev | qwen, formula | mixed: as each reader states |
+| TDATA.race.teacher | Teacher response cache: admitted teacher targets of one training context | A1.5desc | A4.4arm0 (pack, readTD, teacherQ, train; under its objective); A4.4armN (pack, readTD, teacherQ, train; under its objective); A4.6 (pack, readTD, teacherQ, train; always); A4.6einit (pack, readTD, teacherQ, train; always) | steward_priv to dev | qwen, formula | mixed: as each reader states |
+| TDATA.race.verified | Teacher response cache: admitted independently verified answers of one training context | VA_DESC | A4.4arm0 (pack, readTD, teacherQ, train; under its objective); A4.4armN (pack, readTD, teacherQ, train; under its objective) | steward_priv to dev | qwen, formula | required when the reader's registered objective uses this component |
 | TDATA.recconf.boole.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM | A3.confirm.boole (pack, readTD, teacherQ, trainF; under its objective) | dev to dev | qwen, boole | required when the reader's registered objective uses this component |
-| TDATA.recconf.boole.teacher | Teacher response cache: admitted teacher targets of one training context | A1.5desc | A3.confirm.boole (pack, readTD, teacherQ, trainF; under its objective) | steward_priv to dev | qwen, boole | required when the reader's registered objective uses this component |
+| TDATA.recconf.boole.teacher | Teacher response cache: admitted teacher targets of one training context | A1.5desc | A3.confirm.boole (pack, readTD, teacherQ, trainF; always) | steward_priv to dev | qwen, boole | required by every reader |
 | TDATA.recconf.prism.onpol | Teacher response cache: screened on-policy batches of one training context | ONDESC.recconf.prism | A3.confirm.prism (pack, readTD, teacherQ, trainF; under its objective) | steward_priv to dev | qwen, prism | required when the reader's registered objective uses this component |
 | TDATA.recconf.prism.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM | A3.confirm.prism (pack, readTD, teacherQ, trainF; under its objective) | dev to dev | qwen, prism | required when the reader's registered objective uses this component |
 | TDATA.recconf.prism.teacher | Teacher response cache: admitted teacher targets of one training context | A1.5desc | A3.confirm.prism (pack, readTD, teacherQ, trainF; under its objective) | steward_priv to dev | qwen, prism | required when the reader's registered objective uses this component |
@@ -174,9 +172,9 @@ Admission and identity, for every row: an instance enters a reader only under it
 | TDATA.repreplay.T8.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM | A6.replay.T8 (pack, readTD, teacherQ, trainF; under its objective) | dev to replicator | qwen, formula | required when the reader's registered objective uses this component |
 | TDATA.repreplay.T8.teacher | Teacher response cache: admitted teacher targets of one training context | A1.5desc | A6.replay.T8 (pack, readTD, teacherQ, trainF; under its objective) | steward_priv to replicator | qwen, formula | required when the reader's registered objective uses this component |
 | TDATA.repreplay.T8.verified | Teacher response cache: admitted independently verified answers of one training context | VA_DESC | A6.replay.T8 (pack, readTD, teacherQ, trainF; under its objective) | steward_priv to replicator | qwen, formula | required when the reader's registered objective uses this component |
-| TDATA.static.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM | A1.7 (readTD, teacherQ, train; under its objective); A3.1 (pack, readTD, teacherQ, train; under its objective); A3.2 (pack, readTD, teacherQ, train; under its objective); A3.4 (pack, readTD, teacherQ, train; under its objective); A3.4b (pack, readTD, teacherQ, train; under its objective); A4.1Lr (pack, readTD, teacherQ, train; under its objective); A4.4pilot (pack, readTD, teacherQ, train; under its objective); A4.startP6 (pack, readTD, teacherQ, train; under its objective) | dev to dev | qwen | required when the reader's registered objective uses this component |
-| TDATA.static.teacher | Teacher response cache: admitted teacher targets of one training context | A1.5desc | A1.7 (readTD, teacherQ, train; under its objective); A3.1 (pack, readTD, teacherQ, train; under its objective); A3.2 (pack, readTD, teacherQ, train; under its objective); A3.4 (pack, readTD, teacherQ, train; under its objective); A3.4b (pack, readTD, teacherQ, train; under its objective); A4.1Lr (pack, readTD, teacherQ, train; under its objective); A4.4pilot (pack, readTD, teacherQ, train; under its objective); A4.startP6 (pack, readTD, teacherQ, train; under its objective) | steward_priv to dev | qwen | required when the reader's registered objective uses this component |
-| X2_FILE | Model weights: strict converted or recovered file | A2.4, A3.1, A3.2, A3.3early, A3.3late, A3.4, A3.4b, A3.confirm.boole, A3.confirm.prism, A4.1Lr, A4.1cov, A4.2, A4.4arm0, A4.4armN, A4.4armRaw, A4.4pilot, A4.5train, A4.6, A4.6einit, A4.7, A4.startP6, A4.startgen, RTN | AUDITSCORE.qwen (score; always); B11.qwen (dict, fwd, interv, readD; always); CHILD.qwen.struct (fwd, readD; always) | dev to dev, evaluator | qwen | required by every reader |
+| TDATA.static.raw | Source corpus and admitted raw text: admitted raw text of one training context | RAW_ASM | A3.2 (pack, readTD, teacherQ, train; under its objective); A3.4b (pack, readTD, teacherQ, train; under its objective) | dev to dev | qwen | required when the reader's registered objective uses this component |
+| TDATA.static.teacher | Teacher response cache: admitted teacher targets of one training context | A1.5desc | A3.1 (pack, readTD, teacherQ, train; always); A3.2 (pack, readTD, teacherQ, train; always); A3.4 (pack, readTD, teacherQ, train; always); A3.4b (pack, readTD, teacherQ, train; always); A4.1Lr.cov (pack, readTD, teacherQ, train; always); A4.1Lr.rtn (pack, readTD, teacherQ, train; always); A4.4pilot (pack, readTD, teacherQ, train; always); A4.startP6 (pack, readTD, teacherQ, train; always) | steward_priv to dev | qwen | required by every reader |
+| X2_FILE | Model weights: strict converted or recovered file | A2.4, A3.1, A3.2, A3.3early, A3.3late, A3.4, A3.4b, A3.confirm.boole, A3.confirm.prism, A4.1Lr.cov, A4.1Lr.rtn, A4.1cov, A4.2, A4.4arm0, A4.4armN, A4.4armRaw, A4.4pilot, A4.5train, A4.6, A4.6einit, A4.7, A4.startP6, A4.startgen, RTN | AUDITSCORE.qwen (score; always); B11.qwen (dict, fwd, interv, readD; always); CHILD.qwen.struct (fwd, readD; always) | dev to dev, evaluator | qwen | required by every reader |
 | X2_FILE.lfm2 | Model weights: strict converted or recovered file | A5.lfm2.conv, A5.lfm2.floor | AUDITSCORE.lfm2 (score_lfm2; always); B11.lfm2 (dict, fwd, interv, readD_lfm2; always); CHILD.lfm2.struct (fwd, readD_lfm2; always) | dev to evaluator, fmap_lfm2 | lfm2 | required by every reader |
 | X2_FILE.lfm3 | Model weights: strict converted or recovered file | A5.lfm3.conv, A5.lfm3.floor | AUDITSCORE.lfm3 (score_lfm3; always); B11.lfm3 (dict, fwd, interv, readD_lfm3; always); CHILD.lfm3.struct (fwd, readD_lfm3; always) | dev to evaluator, fmap_lfm3 | lfm3 | required by every reader |
 | X5 | Score artifacts: sealed per-item archive | A3.anchor.boole, A3.score.boole, A3.score.prism, A4.5score, AUDITSCORE.qwen, T2score.cov, T2score.rtn | B10model.qwen (auditQ, fwd, interv; always) | evaluator to auditor | qwen | required by every reader |
@@ -191,7 +189,7 @@ Every task below also needs: the pinned executable stack of its operations (runt
 
 | Task | Role | Scope | Operations | Campaign | Floor | Executes on | Temporary training state | Retention |
 |---|---|---|---|---|---|---|---|---|
-| A1.1 | dev | qwen | fwdFix | RA_ref | none | FIXTURE | none | development evidence |
+| A1.1 | dev | qwen | fwdFix | RA_ref | none | B1 | none | development evidence |
 | A1.2c | dev | qwen | fwdFix | RA_ref | none | FIXTURE, RTN | none | development evidence |
 | A1.3parent | evaluator | qwen | score | RA_eval | none | F0 | none | restricted evidence |
 | A1.3rel.boole | evaluator | qwen | score | RA_eval | none | F0rel.boole | none | restricted evidence |
@@ -201,7 +199,7 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | A1.5 | dev | qwen | readT, teacherQ, train | RA_pilot | none | INIT.A1.5 | kept with the run | development evidence |
 | A1.5desc | steward_priv | qwen | embed | RA_data | none | A1.5gen, screen embedding model | none | steward record |
 | A1.5gen | dev | qwen | genTeacher, teacherQ | RA_data | none | A1.1 | none | development evidence |
-| A1.7 | dev | qwen | readTD, teacherQ, train | RA_pilot | none | INIT.A1.7 | kept with the run | development evidence |
+| A1.7 | dev | qwen | teacherQ, train | RA_pilot | none | INIT.A1.7 | kept with the run | development evidence |
 | A2.3 | dev | qwen, prism | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A2.3pre, RTN | none | development evidence |
 | A2.3.boole | dev | qwen, boole | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A2.3pre.boole, RTN | none | development evidence |
 | A2.3pre | dev | qwen, prism | fwdFix, teacherQ | RA_ref | none | A1.1, A2.1cfg.prism, FIXTURE | none | development evidence |
@@ -224,8 +222,10 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | A3.score.prism | evaluator | qwen, prism | score | RA_eval | none | A3.confirm.prism | none | restricted evidence |
 | A3.sel.boole | dev | qwen, boole | fwd, kl, selV, teacherQ | RA_recovery | none | REC_CAND.boole | none | development evidence |
 | A3.sel.prism | dev | qwen, prism | fwd, kl, selV, teacherQ | RA_recovery | none | REC_CAND.prism | none | development evidence |
-| A4.1Lf | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | A4.1cov | none | development evidence |
-| A4.1Lr | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.A4.1Lr | kept with the run | development evidence |
+| A4.1Lf.cov | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | A4.1cov | none | development evidence |
+| A4.1Lf.rtn | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | RTN | none | development evidence |
+| A4.1Lr.cov | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.A4.1Lr.cov | kept with the run | development evidence |
+| A4.1Lr.rtn | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.A4.1Lr.rtn | kept with the run | development evidence |
 | A4.1cov | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_diag | none | A1.1 | none | development evidence |
 | A4.2 | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_race | none | A4.1cov | none | development evidence |
 | A4.3 | dev | shared | trainP | RA_pilot | none | INIT.A4.3 | kept with the run | development evidence |
@@ -253,7 +253,7 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | A5.lfm2.floorscore | evaluator | lfm2 | score_lfm2 | RA_eval | none | A5.lfm2.floor | none | restricted evidence |
 | A5.lfm2.gen | dev | lfm2 | genTeacher_lfm2, teacher_lfm2 | RA_data | none | A5.lfm2.pin | none | development evidence |
 | A5.lfm2.parent | evaluator | lfm2 | scoreParent_lfm2 | RA_eval | none | FAM_LOCK.lfm2 | none | restricted evidence |
-| A5.lfm2.pin | dev | lfm2 | fwdFix | RA_ref | none | FIXTURE | none | development evidence |
+| A5.lfm2.pin | dev | lfm2 | fwdFix | RA_ref | none | LFM2-1.2B parent checkpoint | none | development evidence |
 | A5.lfm2.score | evaluator | lfm2, formula | score_lfm2 | RA_eval | none | A5.lfm2.conv | none | restricted evidence |
 | A5.lfm3.conv | dev | lfm3, formula | pack, readTD, teacher_lfm3, trainF | RA_transfer | none | INIT.lfm3 | kept with the run | development evidence |
 | A5.lfm3.desc | steward_priv | lfm3 | embed | RA_data | none | A5.lfm3.gen, screen embedding model | none | steward record |
@@ -261,7 +261,7 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | A5.lfm3.floorscore | evaluator | lfm3 | score_lfm3 | RA_eval | none | A5.lfm3.floor | none | restricted evidence |
 | A5.lfm3.gen | dev | lfm3 | genTeacher_lfm3, teacher_lfm3 | RA_data | none | A5.lfm3.pin | none | development evidence |
 | A5.lfm3.parent | evaluator | lfm3 | scoreParent_lfm3 | RA_eval | none | FAM_LOCK.lfm3 | none | restricted evidence |
-| A5.lfm3.pin | dev | lfm3 | fwdFix | RA_ref | none | FIXTURE | none | development evidence |
+| A5.lfm3.pin | dev | lfm3 | fwdFix | RA_ref | none | LFM3-1.7B parent checkpoint | none | development evidence |
 | A5.lfm3.score | evaluator | lfm3, formula | score_lfm3 | RA_eval | none | A5.lfm3.conv | none | restricted evidence |
 | A6.fresh.T4 | replicator | qwen, formula | pack, readTD, teacherQ, trainF | RA_repl | none | INIT.repfresh.T4 | kept with the run | restricted replica evidence |
 | A6.fresh.T5a | replicator | lfm2, formula | pack, readTD, teacher_lfm2, trainF | RA_repl | none | INIT.repfresh.T5a | kept with the run | restricted replica evidence |
@@ -295,7 +295,7 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | B11.relprism | dev | qwen, prism | dict, fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct, PARENT_ATLAS, RELEASED_FILE.prism | none | development evidence |
 | B12 | dev | qwen | fwd, readD | RA_map | none | A1.1 | none | development evidence |
 | B13.lfm2.disc | fmap_lfm2 | lfm2 | dict, fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct | none | restricted evidence |
-| B13.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct | none | restricted evidence |
+| B13.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct, LABEL_TOOL | none | restricted evidence |
 | B13.lfm2.gen | evaluator | lfm2 | audit_gen_lfm2 | RA_eval | none | B13.lfm2.lock | none | restricted evidence |
 | B13.lfm2.joint | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct | none | restricted evidence |
 | B13.lfm2.paths | auditor | lfm2 | audit_lfm2, fwd, interv | RA_map | B13.lfm2.struct | B13.lfm2.struct, PARENT_ARCHIVE.lfm2 | none | restricted evidence |
@@ -303,23 +303,23 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | B13.lfm2.sites | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct | none | restricted evidence |
 | B13.lfm2.struct | fmap_lfm2 | lfm2 | fwd, readD_lfm2 | RA_map | none | A5.lfm2.pin | none | restricted evidence |
 | B13.lfm3.disc | fmap_lfm3 | lfm3 | dict, fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct | none | restricted evidence |
-| B13.lfm3.discmodel | fmap_lfm3 | lfm3 | fwd, labelModel, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct | none | restricted evidence |
+| B13.lfm3.discmodel | fmap_lfm3 | lfm3 | fwd, labelModel, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct, LABEL_TOOL | none | restricted evidence |
 | B13.lfm3.gen | evaluator | lfm3 | audit_gen_lfm3 | RA_eval | none | B13.lfm3.lock | none | restricted evidence |
 | B13.lfm3.joint | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct | none | restricted evidence |
 | B13.lfm3.paths | auditor | lfm3 | audit_lfm3, fwd, interv | RA_map | B13.lfm3.struct | B13.lfm3.struct, PARENT_ARCHIVE.lfm3 | none | restricted evidence |
 | B13.lfm3.roletest | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct | none | restricted evidence |
 | B13.lfm3.sites | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct | none | restricted evidence |
 | B13.lfm3.struct | fmap_lfm3 | lfm3 | fwd, readD_lfm3 | RA_map | none | A5.lfm3.pin | none | restricted evidence |
-| B2.screen | steward_priv | shared | embed | RA_data | none | B1, screen embedding model | none | steward record |
+| B2.screen | steward_priv | shared | embed | RA_data | none | candidate source batch, screen embedding model | none | steward record |
 | B3 | dev | qwen | fwd, readD, teacherQ | RA_ref | none | A1.1 | none | development evidence |
-| B3.parity | dev | qwen | fwdFix | RA_ref | none | FIXTURE | none | development evidence |
+| B3.parity | dev | qwen | fwdFix | RA_ref | none | B1 | none | development evidence |
 | B4.basis | dev | qwen | dict, fwd, readD | RA_map | B3 | A1.1 | none | development evidence |
 | B4d | dev | qwen | fwd, readD, teacherQ | RA_map | none | A2.3pre, RTN | none | development evidence |
 | B4d.boole | dev | qwen | fwd, readD, teacherQ | RA_map | none | A2.3pre.boole, RTN | none | development evidence |
 | B4p | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 | none | development evidence |
 | B5native | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 | none | development evidence |
 | B5overlay | dev | qwen | dict, fwd, readD | RA_map | B3 | A1.1 | none | development evidence |
-| B6model | dev | qwen | fwd, labelModel, readD | RA_map | B3 | A1.1 | none | development evidence |
+| B6model | dev | qwen | fwd, labelModel, readD | RA_map | B3 | A1.1, LABEL_TOOL | none | development evidence |
 | B6native | dev | qwen | fwd, readD | RA_map | B3 | A1.1 | none | development evidence |
 | B7cov | dev | qwen | fwd, readD | RA_map | none | A1.1 | none | development evidence |
 | B7sem | dev | qwen | fwd, readD | RA_map | none | A1.1 | none | development evidence |
@@ -329,35 +329,36 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | B8.site | dev | qwen | dict, fwd, interv, readD | RA_map | B3 | A1.1 | none | development evidence |
 | B9 | dev | qwen | fwd, interv, readD | RA_map | B3 | A1.1 | none | development evidence |
 | CHILD.lfm2.disc | fmap_lfm2 | lfm2 | dict, fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct | none | restricted evidence |
-| CHILD.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct | none | restricted evidence |
+| CHILD.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct, LABEL_TOOL | none | restricted evidence |
 | CHILD.lfm2.joint | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct | none | restricted evidence |
 | CHILD.lfm2.roletest | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct | none | restricted evidence |
 | CHILD.lfm2.sites | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct | none | restricted evidence |
 | CHILD.lfm2.struct | fmap_lfm2 | lfm2 | fwd, readD_lfm2 | RA_map | none | X2_FILE.lfm2 | none | restricted evidence |
 | CHILD.lfm3.disc | fmap_lfm3 | lfm3 | dict, fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct | none | restricted evidence |
-| CHILD.lfm3.discmodel | fmap_lfm3 | lfm3 | fwd, labelModel, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct | none | restricted evidence |
+| CHILD.lfm3.discmodel | fmap_lfm3 | lfm3 | fwd, labelModel, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct, LABEL_TOOL | none | restricted evidence |
 | CHILD.lfm3.joint | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct | none | restricted evidence |
 | CHILD.lfm3.roletest | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct | none | restricted evidence |
 | CHILD.lfm3.sites | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct | none | restricted evidence |
 | CHILD.lfm3.struct | fmap_lfm3 | lfm3 | fwd, readD_lfm3 | RA_map | none | X2_FILE.lfm3 | none | restricted evidence |
 | CHILD.qwen.disc | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct | none | development evidence |
-| CHILD.qwen.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct | none | development evidence |
+| CHILD.qwen.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct, LABEL_TOOL | none | development evidence |
 | CHILD.qwen.joint | dev | qwen | fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct | none | development evidence |
 | CHILD.qwen.roletest | dev | qwen | fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct | none | development evidence |
 | CHILD.qwen.sites | dev | qwen | fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct | none | development evidence |
 | CHILD.qwen.struct | dev | qwen | fwd, readD | RA_map | none | X2_FILE | none | development evidence |
 | CHILD.relboole.disc | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
-| CHILD.relboole.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
+| CHILD.relboole.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct, LABEL_TOOL | none | development evidence |
 | CHILD.relboole.joint | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
 | CHILD.relboole.roletest | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
 | CHILD.relboole.sites | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
 | CHILD.relboole.struct | dev | qwen | fwd, readD | RA_map | none | A2.3pre.boole, RELEASED_FILE.boole | none | development evidence |
 | CHILD.relprism.disc | dev | qwen, prism | dict, fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
-| CHILD.relprism.discmodel | dev | qwen, prism | fwd, labelModel, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
+| CHILD.relprism.discmodel | dev | qwen, prism | fwd, labelModel, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct, LABEL_TOOL | none | development evidence |
 | CHILD.relprism.joint | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
 | CHILD.relprism.roletest | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
 | CHILD.relprism.sites | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
 | CHILD.relprism.struct | dev | qwen, prism | fwd, readD | RA_map | none | A2.3pre, RELEASED_FILE.prism | none | development evidence |
+| ENG_PIN | dev | lfm2 | fwdFix | RA_ref | none | LFM2-350M engineering checkpoint | none | development evidence |
 | H_CONFIRM.lfm2 | H | lfm2 | scoreH_lfm2 | RA_eval | none | CLAIM_CAND.lfm2 | none | restricted evidence |
 | H_CONFIRM.lfm3 | H | lfm3 | scoreH_lfm3 | RA_eval | none | CLAIM_CAND.lfm3 | none | restricted evidence |
 | H_CONFIRM.qwen | H | qwen | scoreH_qwen | RA_eval | none | CLAIM_CAND.qwen | none | restricted evidence |
@@ -371,7 +372,6 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | ONDESC.lfm2 | steward_priv | lfm2, formula | embed | RA_data | none | ONGEN.lfm2, screen embedding model | none | steward record |
 | ONDESC.lfm3 | steward_priv | lfm3, formula | embed | RA_data | none | ONGEN.lfm3, screen embedding model | none | steward record |
 | ONDESC.race | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.race, screen embedding model | none | steward record |
-| ONDESC.recconf.boole | steward_priv | qwen, boole | embed | RA_data | none | ONGEN.recconf.boole, screen embedding model | none | steward record |
 | ONDESC.recconf.prism | steward_priv | qwen, prism | embed | RA_data | none | ONGEN.recconf.prism, screen embedding model | none | steward record |
 | ONDESC.repfresh.T4 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.repfresh.T4, screen embedding model | none | steward record |
 | ONDESC.repfresh.T5a | steward_priv | lfm2, formula | embed | RA_data | none | ONGEN.repfresh.T5a, screen embedding model | none | steward record |
@@ -388,7 +388,6 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | ONGEN.lfm2 | dev | lfm2, formula | genStudent | RA_transfer | none | CKPT.lfm2 | none | development evidence |
 | ONGEN.lfm3 | dev | lfm3, formula | genStudent | RA_transfer | none | CKPT.lfm3 | none | development evidence |
 | ONGEN.race | dev | qwen, formula | genStudent | RA_race | none | CKPT.race | none | development evidence |
-| ONGEN.recconf.boole | dev | qwen, boole | genStudent | RA_recovery | none | CKPT.recconf.boole | none | development evidence |
 | ONGEN.recconf.prism | dev | qwen, prism | genStudent | RA_recovery | none | CKPT.recconf.prism | none | development evidence |
 | ONGEN.repfresh.T4 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repfresh.T4 | none | restricted replica evidence |
 | ONGEN.repfresh.T5a | replicator | lfm2, formula | genStudent | RA_repl | none | CKPT.repfresh.T5a | none | restricted replica evidence |
@@ -398,6 +397,7 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | ONGEN.repreplay.T5a | replicator | lfm2, formula | genStudent | RA_repl | none | CKPT.repreplay.T5a | none | restricted replica evidence |
 | ONGEN.repreplay.T5b | replicator | lfm3, formula | genStudent | RA_repl | none | CKPT.repreplay.T5b | none | restricted replica evidence |
 | ONGEN.repreplay.T8 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repreplay.T8 | none | restricted replica evidence |
+| PROXY_PIN | dev | shared | fwdFix | RA_ref | none | SmolLM2-135M proxy checkpoint | none | development evidence |
 | SCREEN | steward_priv | shared | embed | RA_data | none | candidate source batch, screen embedding model | none | steward record |
 | T2score.cov | evaluator | qwen, formula | score | RA_eval | none | A4.1cov | none | restricted evidence |
 | T2score.rtn | evaluator | qwen, formula | score | RA_eval | none | RTN | none | restricted evidence |
@@ -407,3 +407,72 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | VA_DESC | steward_priv | shared | embed | RA_data | none | VA_GEN, screen embedding model | none | steward record |
 | VA_DESC.lfm2 | steward_priv | lfm2 | embed | RA_data | none | VA_GEN, screen embedding model | none | steward record |
 | VA_DESC.lfm3 | steward_priv | lfm3 | embed | RA_data | none | VA_GEN, screen embedding model | none | steward record |
+
+## 3. Composite subjects and objective profiles
+
+A composite subject is a frozen, admitted or locked artifact that resolves to exact model identities; the gate verifies each constituent's identity before the task runs. An entry that is neither a node nor a composite is an inventory model identity (`inventory.md`, sections 4 and 8).
+
+| Composite | Resolves to |
+|---|---|
+| A2.4adm | A2.4 |
+| B13.lfm2.lock | A5.lfm2.pin |
+| B13.lfm2.struct | A5.lfm2.pin |
+| B13.lfm3.lock | A5.lfm3.pin |
+| B13.lfm3.struct | A5.lfm3.pin |
+| CHILD.lfm2.struct | A5.lfm2.pin, X2_FILE.lfm2 |
+| CHILD.lfm3.struct | A5.lfm3.pin, X2_FILE.lfm3 |
+| CHILD.qwen.struct | A1.1, X2_FILE |
+| CHILD.relboole.struct | A1.1, RELEASED_FILE.boole |
+| CHILD.relprism.struct | A1.1, RELEASED_FILE.prism |
+| CLAIM_CAND.lfm2 | A5.lfm2.conv, A5.lfm2.pin |
+| CLAIM_CAND.lfm3 | A5.lfm3.conv, A5.lfm3.pin |
+| CLAIM_CAND.qwen | A1.1, A3.confirm.boole, A3.confirm.prism, A4.5train |
+| F0 | A1.1 |
+| F0rel.boole | A1.1, A1.2import.boole |
+| F0rel.prism | A1.1, A1.2import.prism |
+| FAM_LOCK.lfm2 | A5.lfm2.pin |
+| FAM_LOCK.lfm3 | A5.lfm3.pin |
+| PARENT_ARCHIVE.lfm2 | A5.lfm2.pin |
+| PARENT_ARCHIVE.lfm3 | A5.lfm3.pin |
+| PARENT_ARCHIVE.qwen | A1.1 |
+| SELECTED_SET | A4.4arm0, A4.4armN, A4.4armRaw, A4.6, A4.6einit |
+| T6_REG | registered T6 comparator checkpoints |
+| X5 | A1.1, X2_FILE |
+| X5.lfm2 | A5.lfm2.pin, X2_FILE.lfm2 |
+| X5.lfm3 | A5.lfm3.pin, X2_FILE.lfm3 |
+| X5.relboole | A1.1, A1.2import.boole |
+| X5.relprism | A1.1, A1.2import.prism |
+
+Each training template's approved objective profiles (`workflow.py`, TEMPLATE_PROFILES; the first is the scenario default). Its component ports are exactly their union and its mandatory ports exactly their intersection.
+
+| Template | Approved profiles |
+|---|---|
+| A3.1 | kl |
+| A3.2 | kl, kl_raw |
+| A3.3early | onpol |
+| A3.3late | onpol |
+| A3.4 | kl |
+| A3.4b | kl, kl_raw |
+| A3.confirm.boole | kl, kl_raw |
+| A3.confirm.prism | kl, kl_raw, onpol, kl_then_onpol |
+| A4.1Lr.cov | kl |
+| A4.1Lr.rtn | kl |
+| A4.4arm0 | kl, verified_ce, kl_verified, teacher_answer_ce, kl_raw |
+| A4.4armN | kl, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A4.4armRaw | raw |
+| A4.4pilot | kl |
+| A4.5train | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A4.6 | kl |
+| A4.6einit | kl |
+| A4.7 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A4.startP6 | kl |
+| A5.lfm2.conv | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A5.lfm3.conv | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A6.fresh.T4 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A6.fresh.T5a | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A6.fresh.T5b | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A6.fresh.T8 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A6.replay.T4 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A6.replay.T5a | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A6.replay.T5b | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A6.replay.T8 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |

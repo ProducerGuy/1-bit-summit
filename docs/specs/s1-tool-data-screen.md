@@ -68,7 +68,7 @@ Also recorded and not used alone to flag: a candidate tool whose name equals a B
 ### 3C. Uncertain cases
 
 - A query or tool definition with embedding similarity from 0.8 up to 0.9 and no other flag is uncertain.
-- Uncertain cases are clustered by their nearest BFCL item and written to a restricted review file with both texts side by side.
+- Uncertain cases are clustered by the restricted reference domain and the item or prohibited source they matched, with every matched field kept, and written to a restricted review file with both texts side by side. BFCL subsets are reported for the BFCL-specific diagnostic; every other protected reference is reported by task and split, detector, ancestry and matched field.
 - Uncertain clusters stay quarantined. Only the authorized data steward, or a separately scoped restricted reviewer, inspects both texts and adjudicates. No development agent or development-facing reviewer receives protected text, excerpts, match identities, nearest-neighbour scores or paraphrases. A reviewer exposed through stewardship logs the exposure and does not use that evidence in recipe selection.
 
 ### 3D. What is removed
@@ -96,7 +96,7 @@ For each set after removal, and for the union, the number of items of each kind:
 |---|---|
 | Report | Sources, revisions, hashes, licenses; the embedding model; every table below; every acceptance check with its result |
 | Overlap table | Per set: items, queries flagged by each test, tool definitions flagged by each test, items removed, items uncertain, items kept, and whether the set is dropped |
-| Exclusion ledger (restricted) | One row per removed or uncertain item: set, item identifier, which test fired, the BFCL subset and item it matched, the score |
+| Exclusion ledger (restricted) | One row per removed or uncertain item: set, item identifier, which test fired, the protected reference it matched (benchmark, task and split, item or prohibited source, and matched field; the BFCL subset for BFCL matches), ancestry, the score. Never released through admission |
 | Kept lists | Per set, the identifiers of kept items, so the pool can be rebuilt from the public source |
 | Review file (restricted) | Uncertain cases with both texts |
 | Coverage table | Section 3F |
@@ -132,7 +132,7 @@ Fixed before the run:
 - Downloads that require an account, an access agreement or a token are the project owner's to perform. The agent does not request, read or print any credential. If a set cannot be fetched without one, the agent stops on that set and reports it.
 - Installing software is the project owner's step. The agent lists what it needs before starting.
 - Downloaded files are treated as untrusted data: read by scripts, never executed.
-- The screen runs in the data steward's restricted context (`../plans/shared-rules.md`, section 3, rule 5). The agent writes and runs scripts and reads script output. It does not judge overlap by reading raw data itself, and it exports only opaque IDs and approved aggregate receipts.
+- The screen runs only in the data steward's restricted context (`../plans/shared-rules.md`, section 3, rule 5). The agent writes and runs scripts and reads script output; it does not judge overlap by reading raw data itself. The current admission port releases exactly the admission ID, the manifest hash and the kept-bytes handle, with the admitted bytes through that handle. No aggregate, exclusion ID, protected matching information or data-dependent recommendation is an additional field; uncertain evidence is adjudicated only in the scoped restricted role, and any future additional release is a plan amendment.
 - Disposable diagnostic logs prune themselves within three days; registered evidence, manifests and per-item records follow the evidence-retention policy (`../plans/shared-rules.md`, section 2A, rule 5).
 - Nothing from the machine (paths, account names, hostnames) enters results, code or commit messages.
 - Work is done on a local task branch. Nothing merges without the project owner's approval.
