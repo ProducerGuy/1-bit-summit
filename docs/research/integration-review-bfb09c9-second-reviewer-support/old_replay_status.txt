@@ -1,0 +1,4 @@
+audit exit=1
+arithmetic exit=0
+catalogue exit=1
+full_suite_mutations exit=0

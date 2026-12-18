@@ -1,0 +1,201 @@
+Graph: 533 nodes (10 authorization, 19 decision, 3 disposition, 114 input, 46 predicate, 3 receipt, 3 request, 289 task, 46 trophy), 1788 dependencies.
+Contract: 1d7172b5dd6407e7 (recorded 1d7172b5dd6407e7).
+FAIL Static: the declarations conform to the contract, and the contract and graph meet every ruling-level requirement (oracle: the open role set must be exactly ['dev'])
+  456 requirements, 186 independence and 15 no-wait obligations, 37 operation minima, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 456 required components without a valid record, all others present, leaves its consumer unreached
+PASS rejects: G01 T1 without actual generation
+PASS rejects: G02 layout without the byte inventory
+FAIL rejects: G03 the stock-runtime check under the data campaign (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: G04 H made to reach the evaluator by a flow edit (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: G05 a receipt releases the recipe identity (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: G05b a receipt port releases the recipe identity (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: G06 a disposition also waits on an award (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: G07 the raw arm's record dropped from completeness
+FAIL rejects: G08 the second scorer loses the first receipt (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: G09 a T8 award feeds the T4 replication (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle T7r.T4: A6.fresh.T4 must rest on T4'])
+PASS rejects: G10 a child uses the parent's floor
+FAIL rejects: G11 a technical failure counts as evidence (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: G12 the score rule loses core integrity (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: G13 early recovery waits on proxy pilots
+PASS rejects: G14 the open role set emptied
+PASS rejects: G15 qualification reads the T8 award
+FAIL rejects: G16 an unrelated recipient of a receipt (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: G17 a scorer moved to development
+PASS rejects: G17b a new role added to the closed set and a scorer moved into it
+FAIL rejects: G18 an input's declared kind differs from the contract (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: G19 a missing scope field
+PASS rejects: G20 a strict packer without the actual layout
+FAIL rejects: G21 the two Qwen awards swap replication targets (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle T7r.T4: A6.fresh.T4 must rest on T4'])
+FAIL rejects: G22 a duplicated pass edge (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: G23 an unused freeze recipient left in the contract (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R01 the second transfer loses its receipt (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R02 a disposition reads a claim instead of its source (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R03 a disposition no longer reads its source (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R04 A4.7 waits for a passing receipt as a pass edge (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: R05 an unclassified role reads the parent score
+FAIL rejects: R06 a fingerprint produces a replication target (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle T7r.T4: A6.fresh.T4 must rest on T4'])
+FAIL rejects: R07 a forensic task reads the protected manifest (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R08 an evaluator task waits on H (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R09 a retraining ladder loses its campaign (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: R10 and its operations too
+PASS rejects: R11 an LFM3 child discovery uses planning closure as its floor
+FAIL rejects: R12 LFM3 generation without admitted prompts (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R13 LFM3 scored without its family integrity (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle G6.lfm3: A5.lfm3.score must rest on FAM_INTEGRITY.lfm3'])
+FAIL rejects: R14 LFM2 comparators scored without family integrity (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R15 the original Boole score anchors the projected lineage (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle ANCB: ANCHOR_R.boole must rest on A2.4adm'])
+FAIL rejects: R16 LFM3 D admitted by the Qwen screen (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: R17 a grouping check produces role hypotheses
+FAIL rejects: R18 PrismML stage 1 waits on proxy pilots (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R19 the LFM3 floor without its calibration admission (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R20 a decision depends on the byte inventory (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: R21 the race waits on map weights, with a policy entry
+PASS rejects: R22 a role record is missing
+FAIL rejects: R23 a role lock treated as conditional (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R24 an extra declassifier over the parent score (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: R25 a receipt feeds H confirmation (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: R26 a packer, its strict-file kind and its file registration removed together
+PASS rejects: R27 labels lose their operations and campaign
+FAIL rejects: R28 a receipt edge onto a non-receipt (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E01 a screen depends on a counted parent score (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'EXCEPTION ValueError: cycle through T0 > RULER_INTEGRITY > RULER_INTEGRITY_CORE > A1.3parent > F0 > A1.1 > B3.parity > FIXTURE > SCREEN.static > A1.3parent'])
+FAIL rejects: E02 A4.7 waits for the T4 verdict (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E03 a transfer's run authorization accepts FAIL (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E04 the strict-file input omits a packer (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E05 A4.7 reads A4.5's score directly (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E06 a KL task with no floor (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E07 teacher generation loses the frozen teacher (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle E087: A1.5 must rest on A1.1'])
+FAIL rejects: E08 an unregistered recursive producer (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'EXCEPTION ValueError: cycle through T4 > A4.5score > A4.5train > RECIPE_SEL > A4.6sel > GUIDED_CAND > A4.6 > START_SEL > A4.6sel'])
+FAIL rejects: E09 a selection task without the selection lock (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle: the registered reader A3.sel.prism does not read the panel V_READY'])
+FAIL rejects: E10 a development task can see H (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'EXCEPTION ValueError: cycle through T3 > A4.4 > H_CONFIRM.qwen > CLAIM_CAND.qwen > A4.5train > RECIPE_SEL > A4.4'])
+FAIL rejects: E11 an unknown edge type (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle T3: T3 must rest on RACE_COMPLETE'])
+FAIL rejects: E12 A3.1 accepts a failed recovery lock (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle E047: A3.1 must rest on L_rec'])
+FAIL rejects: E13 role test under the data campaign (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E14 static fingerprint reads counted results (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E15 frozen training reads comparator results (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle: A4.5score must not wait for T6_REG'])
+FAIL rejects: E16 family data reads an early audit (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E17 a decision produces a pilot pair (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E18 a duplicate producer (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: E19 an LFM3 score on the LFM2 score
+FAIL rejects: E20 LFM2 scored on a failed denominator (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle G6.lfm2: A5.lfm2.score must rest on FAM_INTEGRITY.lfm2'])
+FAIL rejects: E21 H confirmation without its admission (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle BCe.qwen: BROAD_CLAIM.qwen must read a valid record of H_ADMIT.qwen'])
+FAIL rejects: E22 the freeze declassifier becomes a development node (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E23 a development node depends on a restricted archive (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E24 a planning-closure edge removed from a root task (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle E146: B1 must rest on PLAN_CLOSED'])
+FAIL rejects: E25 a child loses its own floor (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E26 a child uses the parent's floor across families (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", "oracle: CHILD.lfm2.sites must use its own subject's floor CHILD.lfm2.struct, not B3"])
+FAIL rejects: E27 a role test accepts a failed role lock (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E28 a decision produces a recipe (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: E29 an operations record is missing
+FAIL rejects: E30 comparator scoring accepts failed core integrity (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E31 fresh recovery training reads parent results (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E32 the native map reads parent results (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E33 a decision produces a role result (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E34 a mandatory producer and its entry removed together (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: E35 a decision declares operations (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: N01 an LFM2 child built on a Qwen file (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle G7.lfm2: CHILD.lfm2.struct must rest on X2_FILE.lfm2'])
+FAIL rejects: N02 a Qwen strict file enters the LFM2 file input (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: N03 the protected manifest moves to an open role and a forensic task reads it
+FAIL rejects: N04 the family map reads the Qwen qualification (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: N05 Track A reads the LFM2 family map (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: N06 a receipt carries its source's status (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle: A5.lfm3.score must not wait for A5.lfm2.score'])
+PASS rejects: N07 qualification waits on a parent guardrail
+PASS rejects: N08 the LFM3 transfer replicates on the LFM2 award
+PASS rejects: N09 the reserve audit runs in a development role
+FAIL rejects: N10 the A4.7 selection reuses V_select (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'A4.7sel consumes ADMIT_VSELECT.2 without an operation that reads it'])
+PASS rejects: N11 PrismML stage 2 from an unselected checkpoint
+FAIL rejects: N12 a Boole candidate enters the PrismML selection (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: N14 an LFM comparator scored before the primary receipt (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: N15 H for LFM2 uses Qwen core integrity only (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle HC.lfm2: H_CONFIRM.lfm2 must rest on FAM_INTEGRITY.lfm2'])
+FAIL rejects: N16 family-map discovery labelled development (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", "B13.lfm2.disc does readD_lfm2 in role dev, allowed ['fmap_lfm2']"])
+FAIL rejects: N17 a declassifier releases an unlisted field (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: N18 the flow matrix lets the evaluator reach development (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: N19 a covariance anchor from the rounding floor (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle FRe: F-rungs must read a valid record of T2score.cov'])
+FAIL rejects: N20 the LFM2 conversion reads its family's parent denominator (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: F01 replication moved to development
+FAIL rejects: F02 a replica file enters the open strict-file input (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: F03 development reads the audit panel (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", "A4.4 does auditV in role dev, allowed ['reserve_audit']"])
+PASS rejects: F04 the audit panel moved into the selection admission
+PASS rejects: F05 the fresh panel reuses the first selection admission
+FAIL rejects: F06 the H author reads the exclusion lock (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle: H_AUTHOR.qwen must not rest on EXCLUSION_LOCK'])
+PASS rejects: F07 H screening moved into the H role
+PASS rejects: F08 a broad claim joined to the formula score only
+FAIL rejects: F09 a scorer runs without its live request (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'oracle T5ae: T5a must read a valid record of REQ.lfm2'])
+FAIL rejects: F10 a run authorization without the installed gate (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: F11 the raw arm made to need the teacher pilot
+PASS rejects: F12 confirmation tied to the teacher-target verification
+PASS rejects: F13 training with no registered data port
+PASS rejects: F14 the released-file gauge skips its own parity
+PASS rejects: F15 the first damage view without a basis
+PASS rejects: F16 the freeze reads qualification directly, skipping the ordered first record
+FAIL rejects: F17 an optional disposition on a required lock (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: F18 a non-pass edge with an invented reason (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: F19 the receipt released to a restricted role (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: F20 a family-map flow to the other family (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: F21 the steward released straight to H (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+FAIL rejects: F22 a model operation reclassified as non-model (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: F23 a lineage scope left unset
+FAIL rejects: F24 the replication package released to development (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']", 'EXCEPTION ValueError: cycle through T4 > A4.5score > A4.5train > RECIPE_SEL > A4.6sel > GUIDED_CAND > A4.6 > X4_READY > B12 > REPL_TARGET.T4 > T4'])
+FAIL rejects: F25 LFM audit-only scoring before the primary receipt (as submitted: ["oracle: the open role set must be exactly ['dev']"]; snapshot regenerated: ["oracle: the open role set must be exactly ['dev']"])
+PASS rejects: F26 LFM2's conversion waits for PrismML's import
+PASS rejects: F27 early recovery rests on the main race
+PASS rejects: F28 the released-file gauge rests on the other publisher's import
+PASS rejects: F30 the reserve auditor reads the selection panel
+PASS rejects: F31 the A4.7 selector reuses the exhausted panel
+PASS rejects: F32 a policy table re-added to the contract
+PASS rejects: F33 a contract table deleted
+PASS rejects: F34 a contract row gains an unregistered field
+PASS rejects: F35 a release port gains a hidden recipient list
+PASS rejects: F36 a flow row for an unknown role
+PASS rejects: F37 an operation outside the universe
+PASS rejects: F29 native structure rests on the label tool
+  50 of 144 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+PASS An independence obligation naming a missing node is an error, never vacuously met
+PASS With every decision ruled, every node reaches a status on a lawful schedule
+PASS Before planning closes, no task runs
+PASS Rejected: UNAVAILABLE on a node with no optional disposition
+PASS Rejected: an operational disposition on a non-disposition
+PASS P0-01: LFM2's scorer gives no valid record and no terminal-control event exists: its disposition stays open, nothing downstream of its receipt runs, LFM3's request is not closed
+PASS P0-01: with LFM2's authorized operational disposition, the fixed receipt is emitted, LFM3 is scored and gets its own SCIENTIFIC disposition, LFM2's comparators, floor and audit scoring run, no T5a
+PASS A scientific LFM2 failure: a SCIENTIFIC disposition and the same receipt; LFM3 scored
+PASS P0-01: LFM2's request not registered: its scorer never runs; LFM3's primary score and audit scoring wait for a receipt
+PASS P0-01: no evaluation authorization: no score, no disposition, no receipt, no A4.7
+PASS A4.5's scorer fails technically and the authority closes it: the receipt lets A4.7 run
+PASS A4.5's cohort fails scientifically: the receipt lets A4.7 run
+PASS P0-01: a disposition set once: a valid score arrives first, so the later control event changes nothing
+PASS No proxy pilots, by its registered disposition: the race goes on
+PASS P1-12: proxy pilots pending with no disposition: early recovery still runs
+PASS No first parent measurement: the freeze and both family maps go on
+PASS No label tool: Qwen discovery goes on without labels
+PASS No qualifying recipe: no LFM child map; the family maps and the Qwen map go on
+PASS T4 awarded and T8 not: only T4's replication runs
+PASS P0-02: T4 PASS: no development task changes
+PASS P0-02: T4 FAIL: no development task changes
+PASS P0-02: T4 TECH: no development task changes
+PASS P0-02: T4 BLOCKED: no development task changes
+PASS A required arm never runs: the design is incomplete and T3 is not awarded
+PASS P1-08: no teacher targets: raw text alone admits training data, the raw arm runs, the race completes under the arm's registered infeasibility rule, and confirmation runs
+PASS PrismML stage 1 fails: no PrismML stage 2; the Boole lineage runs to its rungs
+PASS A valid low Boole score: integrity and T0 still read it; it is never the projected lineage's anchor
+PASS P1-03: a technically failed comparator score: no T0
+PASS A valid but poor covariance floor is still the anchor: rungs and qualification can be tested
+PASS P1-11: an unscorable anchor: no QUAL, F-rungs or T8 award; confirmation, T4 and T6 go on
+PASS P1-09: both runtime preflights fail: no released-file child, gauge or MAP-GAUGE
+PASS P1-09: no basis: no dictionary damage view; the native ledger, the freeze and family structure run
+PASS P0-04: no formula cohort: a recovery cohort's broad claim joins its own R score
+PASS P1-07: no comparator registry: confirmation is scored, T6 is never awarded
+PASS An invalid LFM2 denominator, closed by the authority: LFM3 and its H go on, no LFM2 student or H
+PASS An unscreened on-policy batch never enters recovery
+PASS P1-08: no admitted data for the confirmation context: no confirmation training
+PASS LFM2's map stays open: LFM3's map goes on
+PASS One site fails to close: X4, parent paths and the LFM maps go on
+PASS No X4: the plain race, confirmation and F2 still run
+PASS T4 fails but the recipe qualifies: F2 runs
+PASS The 350M check fails: both primary conversions wait, parent audits go on
+PASS P1-12: no installed production gate: no model task runs anywhere
+PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 183 restricted nodes, no development status changes except downstream of a registered release other than a receipt
+Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
+190 checks, 95 passed. Static and synthetic only; no model was run.
+Traceback (most recent call last):
+  File "/tmp/tmp0svc15qk/workflow.py", line 2396, in <module>
+    assert all(results)
+           ^^^^^^^^^^^^
+AssertionError

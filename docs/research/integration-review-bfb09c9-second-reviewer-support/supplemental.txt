@@ -1,0 +1,15 @@
+X17 unknown node kind alone []
+T2 status policy baseline {'reason': 'VALID_RECORD', 'statuses': ['FAIL', 'INCONCLUSIVE', 'PASS']} broken {'reason': 'VALID_RECORD', 'statuses': ['PASS']}
+narrow check []
+simulation API (G=None, forced=None, decisions=None, ct=None)
+raw unavailable {'RAW_ASM': 'FAIL', 'A1.5desc': 'PASS', 'TDATA.race': 'PASS', 'A4.4armRaw': 'PASS'}
+label model absent {'B6': 'UNAVAILABLE', 'B7sem': 'PASS', 'B13.lfm2.disc': 'ABSENT', 'B13.lfm3.disc': 'ABSENT', 'CHILD.relprism.disc': 'ABSENT', 'B13.lfm2.struct': 'PASS'}
+no R candidate score {'H_CONFIRM.qwen': 'PASS', 'R_SCORE.qwen': 'ABSENT', 'BROAD_CLAIM.qwen': 'ABSENT'}
+forced operational disposition {'A4.5score': 'PASS', 'DISP.a45': 'SCIENTIFIC', 'RECEIPT.a45': 'PASS'}
+startgen operations {'fwd', 'teacherQ', 'pack', 'calT'}
+startgen deps [{'on': 'F0', 'need': 'pass'}, {'on': 'A1.2layout', 'need': 'pass'}, {'on': 'B3', 'need': 'pass'}, {'on': 'CALIB_T', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+closed panel inputs [('ADMIT_VPILOT', 'vpilot_admission_qwen', ['SCREEN', 'SCREEN.static']), ('V_ALLOC.1', None, None), ('ADMIT_VSELECT.1', 'vselect_admission_1', ['V_ALLOC.1']), ('V_ALLOC.2', None, None), ('ADMIT_VSELECT.2', 'vselect_admission_2', ['V_ALLOC.2']), ('ADMIT_VAUDIT.1', 'vaudit_admission_1', ['V_ALLOC.1'])]
+table columns docs/plans/inventory.md 121 0
+table columns docs/plans/closure-ledger.md 34 0
+T2 scientific FAIL original {'T2score.cov': 'FAIL', 'T2score.rtn': 'PASS', 'T2': 'PASS'}
+T2 scientific FAIL narrowed {'T2score.cov': 'FAIL', 'T2score.rtn': 'PASS', 'T2': 'UNREACHED'}

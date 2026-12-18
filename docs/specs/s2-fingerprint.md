@@ -1,6 +1,6 @@
 # S2 specification: fingerprint of the released 1-bit 1.7B against Qwen3-1.7B
 
-Trial S2 of `trials.md`. Weights and file metadata only. No model is run.
+Trial S2 of `../trials.md`. Weights and file metadata only. No model is run.
 
 ## 1. Purpose
 
@@ -49,7 +49,7 @@ All measures are computed for each of the 196 block matrices and for the embeddi
 - By group index along the row, and by position within the group, each with a fitted trend.
 - Dispersion across rows and across columns: the variance of the per-row and per-column sign-change rate divided by the variance expected if changes were independent with the matrix's overall rate.
 - Sign balance: for each group, the share of positive signs in the released model beside the same share in the base.
-- Curve test: sign change in twenty bins of the base weight's absolute value divided by its group's root-mean-square, each bin's rate passed through the inverse of the bell curve's cumulative function. Reported per matrix: the fitted slope and intercept of that transformed rate against weight size, the largest departure of any bin from the line, and r, the reciprocal of the slope's magnitude. Bins whose observed rate is exactly 0 or 1 have no inverse and are handled by a defined binomial endpoint rule, with counts and uncertainty. Only a conditional bell-shaped displacement fit justifies reading the slope as r; real groups need not be normal, and correlated, heteroskedastic and order models are fitted beside it, with exact synthetic controls. An independent bell-shaped displacement of the base weights gives a straight line through zero (`research/fingerprint-displacement-reading.md`).
+- Curve test: sign change in twenty bins of the base weight's absolute value divided by its group's root-mean-square, each bin's rate passed through the inverse of the bell curve's cumulative function. Reported per matrix: the fitted slope and intercept of that transformed rate against weight size, the largest departure of any bin from the line, and r, the reciprocal of the slope's magnitude. Bins whose observed rate is exactly 0 or 1 have no inverse and are handled by a defined binomial endpoint rule, with counts and uncertainty. Only a conditional bell-shaped displacement fit justifies reading the slope as r; real groups need not be normal, and correlated, heteroskedastic and order models are fitted beside it, with exact synthetic controls. An independent bell-shaped displacement of the base weights gives a straight line through zero (`../research/fingerprint-displacement-reading.md`).
 
 ### 4B. Scale
 

@@ -1,0 +1,4 @@
+X01 1 190 checks, 189 passed. Static and synthetic only; no model was run. ["FAIL rejects: F19 the receipt released to a restricted role (as submitted: ['conformance: dependencies of A4.4audit differ from the contract']; snapshot regenerated: ['oracle: A4.4audit is not a registered recipient of RECEIPT.a45"]
+X03 0 190 checks, 190 passed. Static and synthetic only; no model was run. []
+X05 0 190 checks, 190 passed. Static and synthetic only; no model was run. []
+X14 0 190 checks, 190 passed. Static and synthetic only; no model was run. []

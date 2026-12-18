@@ -1,0 +1,26 @@
+baseline []
+X01 receipt port rebound to freeze FROZEN 0 REGENERATED 0 ACCEPTED
+X02 reserve-panel alias reclassified as admission FROZEN 6 REGENERATED 0 ACCEPTED
+X03 confirmation consumes race training data FROZEN 4 REGENERATED 0 ACCEPTED
+X04 T4 replication consumes T8 training data FROZEN 4 REGENERATED 0 ACCEPTED
+X05 scorer loses score operation and direct authorization FROZEN 3 REGENERATED 0 ACCEPTED
+X06 reference authorization loses D1 and D2 FROZEN 2 REGENERATED 1 ['oracle E066: A1.2c must rest on D1']
+X07 role-test floor absent with floor rules removed FROZEN 1 REGENERATED 0 ACCEPTED
+X08 byte inventory becomes an unknown node kind FROZEN 3 REGENERATED 1 ['oracle E146: B1 must rest on PLAN_CLOSED']
+X09 parent score emits formula score kind FROZEN 2 REGENERATED 0 ACCEPTED
+X10 training loop loses all initial producers FROZEN 4 REGENERATED 0 ACCEPTED
+X11 narrow scientific record outcomes FROZEN 0 REGENERATED 0 ACCEPTED
+X12 control can flow to H FROZEN 0 REGENERATED 0 ACCEPTED
+X13 freeze record reaches unrelated development task FROZEN 3 REGENERATED 0 ACCEPTED
+X14 orphan contract entries FROZEN 0 REGENERATED 0 ACCEPTED
+X15 null operations instead of list FROZEN 0 REGENERATED 0 ACCEPTED
+X16 absent dependency row FROZEN 0 REGENERATED 0 ACCEPTED
+S01 no static source for conf {'A4.5train': 'UNREACHED', 'CKPT.conf': 'UNREACHED', 'ONGEN.conf': 'UNREACHED', 'TDATA.conf': 'UNREACHED', 'ONDESC.conf': 'UNREACHED'}
+S02 invalid forced status {'A5.lfm2.score': 'BANANA', 'DISP.lfm2': 'UNREACHED', 'REQ.lfm3': 'PASS', 'A5.lfm3.score': 'UNREACHED'}
+S03 reference authorization denied {'RA_ref': 'UNREACHED', 'B3.parity': 'UNREACHED'}
+S04 parent scorer fails technically {'RULER_INTEGRITY_CORE': 'UNREACHED', 'QUAL': 'UNREACHED', 'T8': 'UNREACHED'}
+S05 normal baseline {'A4.5train': 'PASS', 'CKPT.conf': 'PASS', 'ONGEN.conf': 'PASS', 'TDATA.conf': 'PASS', 'ONDESC.conf': 'PASS', 'REQ.lfm3': 'PASS', 'A5.lfm3.score': 'PASS'}
+CONF bootstrap producers ['A1.5desc', 'RAW_ASM', 'ONDESC.conf'] ['A4.5train']
+A4.5train ops {'readTD', 'teacherQ', 'pack', 'trainF'}
+B8.roletest ops {'interv', 'fwd', 'readD'}
+reference auth deps [{'on': 'D1', 'need': 'pass'}, {'on': 'D2', 'need': 'pass'}, {'on': 'GATE_READY', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
