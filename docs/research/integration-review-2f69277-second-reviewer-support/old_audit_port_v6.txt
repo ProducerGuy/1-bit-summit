@@ -1,0 +1,119 @@
+Baseline: []
+  schedule {'A5.lfm2.score': 'TECH'} {'DISP.lfm2': 'NOT_RUN', 'RECEIPT.lfm2': 'NOT_RUN', 'DISP.lfm3': 'NOT_RUN', 'RECEIPT.lfm3': 'NOT_RUN', 'A5.lfm3.score': 'NOT_RUN', 'T5b': 'NOT_RUN'}
+  schedule {'REQ.lfm2': 'FAIL'} {'REQ.lfm2': 'FAIL', 'A5.lfm2.score': 'NOT_RUN', 'DISP.lfm2': 'NOT_RUN', 'RECEIPT.lfm2': 'NOT_RUN', 'AUDITSCORE.lfm3': 'NOT_RUN', 'A5.lfm3.score': 'NOT_RUN'}
+  schedule {'RA_eval': 'FAIL'} {'REQ.a45': 'PASS', 'DISP.a45': 'NOT_RUN', 'RECEIPT.a45': 'NOT_RUN', 'A4.7': 'NOT_RUN'}
+  schedule {'A4.5train': 'FAIL'} {'A3.confirm.prism': 'PASS', 'H_CONFIRM.qwen': 'PASS', 'A4.5score': 'NOT_RUN', 'BROAD_CLAIM.qwen': 'PASS'}
+  schedule {'A2.3pre': 'FAIL', 'A2.3pre.boole': 'FAIL'} {'B4d': 'NOT_RUN', 'B4d.boole': 'NOT_RUN', 'B11.relprism': 'NOT_RUN', 'B11.relboole': 'NOT_RUN', 'MAP-GAUGE': 'NOT_RUN'}
+  schedule {'B4.basis': 'FAIL'} {'B4p': 'NOT_RUN', 'B4d': 'NOT_RUN', 'B4d.boole': 'NOT_RUN'}
+  schedule {'T6_REG': 'BLOCKED'} {'A4.5score': 'PASS', 'T6_REG': 'NOT_RUN', 'T6': 'NOT_RUN'}
+  schedule {'A1.3rel.prism': 'FAIL'} {'RULER_INTEGRITY': 'PASS', 'T0': 'PASS'}
+
+M01 T1 without runtime generation
+  frozen REJECTED: conformance: dependencies of T1 differ from the contract | oracle T1: T1 must rest on A1.2c | oracle T1: T1 must rest on RTN
+  regenerated REJECTED: oracle T1: T1 must rest on A1.2c | oracle T1: T1 must rest on RTN
+
+M02 layout without byte inventory
+  frozen REJECTED: conformance: dependencies of A1.2layout differ from the contract | oracle G2: A1.2layout must rest on B1
+  regenerated REJECTED: oracle G2: A1.2layout must rest on B1
+
+M03 wrong scoped campaign
+  frozen REJECTED: conformance: A1.2c declares ra ['RA_data'], contract ['RA_ref'] | conformance: dependencies of A1.2c differ from the contract | oracle: A1.2c does fwdFix under ['RA_data'], allowed ['RA_ref', 'RA_transfer']
+  regenerated REJECTED: oracle: A1.2c does fwdFix under ['RA_data'], allowed ['RA_ref', 'RA_transfer'] | oracle: A1.2c holds campaign RA_data that none of its operations may use | catalogue: the signature of A1.2c is ('task', 'dev', ('fwdFix',), ('RA_data',), None), catalogued ('task', 'dev', ('fwdFix',), ('RA_ref',), None)
+
+M04 H leaks to evaluator with edited flow
+  frozen REJECTED: schema: the contract has tables ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'FLOW', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS'], required ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']
+  regenerated REJECTED: schema: the contract has tables ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'FLOW', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS'], required ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']
+
+M05 receipt extra globally allowed field
+  frozen REJECTED: declassifier RECEIPT.a45 releases ['request_id', 'slot', 'recipe_identity'], port receipt releases exactly ['request_id', 'slot'] | catalogue: receipt RECEIPT.a45 and its declassifier disagree on the envelope
+  regenerated REJECTED: declassifier RECEIPT.a45 releases ['request_id', 'slot', 'recipe_identity'], port receipt releases exactly ['request_id', 'slot'] | catalogue: receipt RECEIPT.a45 and its declassifier disagree on the envelope
+
+M06 disposition unnecessarily reads award
+  frozen REJECTED: conformance: dependencies of DISP.a45 differ from the contract | disposition DISP.a45 must read exactly its request and its registered source | flow not allowed: T4 (adjudicator) -> DISP.a45 (control)
+  regenerated REJECTED: disposition DISP.a45 must read exactly its request and its registered source | flow not allowed: T4 (adjudicator) -> DISP.a45 (control)
+
+M07 drop a required raw arm record
+  frozen REJECTED: conformance: dependencies of RACE_COMPLETE differ from the contract | policy entry with no matching done edge: RACE_COMPLETE -> A4.4armRaw | oracle T3e: T3 must read a valid record of A4.4armRaw
+  regenerated REJECTED: oracle T3e: T3 must read a valid record of A4.4armRaw
+
+M08 remove first transfer receipt from second scorer
+  frozen REJECTED: conformance: dependencies of A5.lfm3.score differ from the contract | receipt lfm2 recipients ['A5.lfm2.floorscore', 'AUDITSCORE.lfm2', 'T6_CMP.lfm2'] differ from the registered ['A5.lfm2.floorscore', 'A5.lfm3.score', 'AUDITSCORE.lfm2', 'T6_CMP.lfm2'] | oracle: A5.lfm3.score must consume RECEIPT.lfm2
+  regenerated REJECTED: oracle: A5.lfm3.score must consume RECEIPT.lfm2 | catalogue: release RECEIPT.lfm2 reaches ['A5.lfm2.floorscore', 'AUDITSCORE.lfm2', 'T6_CMP.lfm2'], catalogued ['A5.lfm2.floorscore', 'A5.lfm3.score', 'AUDITSCORE.lfm2', 'T6_CMP.lfm2']
+
+M09 T8 cert masquerades as T4 replication target
+  frozen REJECTED: conformance: producers of REPL_TARGET.T4 differ from the contract | producer T8 of REPL_TARGET.T4 does not emit kind awarded_T4 | emitters of kind awarded_T4 not listed by ['REPL_TARGET.T4']: ['T4']
+  regenerated REJECTED: producer T8 of REPL_TARGET.T4 does not emit kind awarded_T4 | emitters of kind awarded_T4 not listed by ['REPL_TARGET.T4']: ['T4'] | oracle T7r.T4: A6.fresh.T4 must rest on T4
+
+M10 child uses parent floor
+  frozen REJECTED: conformance: CHILD.qwen.sites declares floor 'B3', contract 'CHILD.qwen.struct' | conformance: dependencies of CHILD.qwen.sites differ from the contract | oracle: CHILD.qwen.sites must use its own subject's floor CHILD.qwen.struct, not B3
+  regenerated REJECTED: oracle: CHILD.qwen.sites must use its own subject's floor CHILD.qwen.struct, not B3 | catalogue: the signature of CHILD.qwen.sites is ('task', 'dev', ('fwd', 'interv', 'readD'), ('RA_map',), 'B3'), catalogued ('task', 'dev', ('fwd', 'interv', 'readD'), ('RA_map',), 'CHILD.qwen.struct')
+
+M11 technical scorer record counts as done
+  frozen REJECTED: policy T4 -> A4.5score allows ['FAIL', 'INCONCLUSIVE', 'PASS', 'TECH'], its reason VALID_RECORD admits exactly ['FAIL', 'INCONCLUSIVE', 'PASS']
+  regenerated REJECTED: policy T4 -> A4.5score allows ['FAIL', 'INCONCLUSIVE', 'PASS', 'TECH'], its reason VALID_RECORD admits exactly ['FAIL', 'INCONCLUSIVE', 'PASS']
+
+M12 weakening independent operation obligation
+  frozen REJECTED: schema: the contract has tables ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'OP_RULES', 'RECEIPTS'], required ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']
+  regenerated REJECTED: schema: the contract has tables ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'OP_RULES', 'RECEIPTS'], required ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']
+
+M13 early recovery made to wait on unrelated proxy pilots
+  frozen REJECTED: conformance: dependencies of A3.1 differ from the contract | oracle: A3.1 must not rest on A4.3 | oracle: A3.1 must not wait for A4.3
+  regenerated REJECTED: oracle: A3.1 must not rest on A4.3 | oracle: A3.1 must not wait for A4.3
+
+M14 empty OPEN class makes closure vacuous
+  frozen REJECTED: schema: the contract has tables ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'OPEN', 'RECEIPTS'], required ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']
+  regenerated REJECTED: schema: the contract has tables ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'OPEN', 'RECEIPTS'], required ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']
+
+M15 qualification itself may read extra unrelated evaluation award
+  frozen REJECTED: conformance: dependencies of QUAL differ from the contract | oracle: QUAL must not rest on T8 | oracle: F2 must not rest on T8
+  regenerated REJECTED: oracle: QUAL must not rest on T8 | oracle: F2 must not rest on T8
+
+M16 add status-free receipt recipient unrelated to request
+  frozen REJECTED: conformance: dependencies of A2.4fp.opt differ from the contract | receipt edge not to a registered recipient of a receipt: A2.4fp.opt -> RECEIPT.a45 | receipt a45 recipients ['A2.4fp.opt', 'A4.7', 'A4.7design'] differ from the registered ['A4.7', 'A4.7design']
+  regenerated REJECTED: oracle: A2.4fp.opt is not a registered recipient of RECEIPT.a45 | catalogue: release RECEIPT.a45 reaches ['A2.4fp.opt', 'A4.7', 'A4.7design'], catalogued ['A4.7', 'A4.7design']
+
+M17 exact score obligation stripped and operation pin edited
+  frozen REJECTED: schema: the contract has tables ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'OP_ROLE', 'RECEIPTS'], required ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']
+  regenerated REJECTED: schema: the contract has tables ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'OP_ROLE', 'RECEIPTS'], required ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']
+
+Instance helpers: absent in this commit; explicit production-gate acceptance tests replace them.
+disp arbitrary FAIL False
+shipped derive keys ['DECLASSIFY', 'DEPS', 'EDGE_POLICY', 'INPUTS', 'KIND_OWNER', 'NODES', 'RECEIPTS']
+
+M18 graph input kind differs from frozen contract
+  frozen REJECTED: conformance: contract KIND_OWNER orphan or missing kind legal_fixed_file | conformance: contract KIND_OWNER legal_fixed_file names ['PILOT_PAIR'] | conformance: contract KIND_OWNER strict_file names ['X2_FILE']
+  regenerated REJECTED: producer A1.2import.prism of PILOT_PAIR does not emit kind strict_file | catalogue: interface PILOT_PAIR carries kind strict_file, catalogued legal_fixed_file
+
+M19 a missing scope field treated as explicit null
+  frozen REJECTED: schema: A2.1 has fields ['fam', 'floor', 'ops', 'out', 'ra', 'role'], required ['fam', 'floor', 'lin', 'ops', 'out', 'ra', 'role']
+  regenerated REJECTED: schema: contract NODES row A2.1 field lin has type NoneType | schema: A2.1 has fields ['fam', 'floor', 'ops', 'out', 'ra', 'role'], required ['fam', 'floor', 'lin', 'ops', 'out', 'ra', 'role']
+
+M20 remove exact asset-layout prerequisite from a strict packing job
+  frozen REJECTED: conformance: dependencies of RTN differ from the contract | RTN does pack but does not rest on A1.2build | oracle G3: RTN must rest on A1.2layout
+  regenerated REJECTED: RTN does pack but does not rest on A1.2build | oracle G3: RTN must rest on A1.2layout
+
+M21 both Qwen award input types accept the other award
+  frozen REJECTED: conformance: producers of REPL_TARGET.T4 differ from the contract | conformance: producers of REPL_TARGET.T8 differ from the contract | producer T8 of REPL_TARGET.T4 does not emit kind awarded_T4
+  regenerated REJECTED: producer T8 of REPL_TARGET.T4 does not emit kind awarded_T4 | producer T4 of REPL_TARGET.T8 does not emit kind awarded_T8 | emitters of kind awarded_T4 not listed by ['REPL_TARGET.T4']: ['T4']
+
+M22 a pass edge is duplicated
+  frozen REJECTED: duplicate dependency in T1
+  regenerated REJECTED: duplicate dependency in T1
+
+M23 an unused F2 recipient remains in declassifier contract
+  frozen REJECTED: declassifier F2 recipients ['A5.check350', 'A5.lfm2.conv', 'A5.lfm2.floor', 'A5.lfm2.gen', 'A5.lfm2.parent', 'A5.lfm3.conv', 'A5.lfm3.floor', 'A5.lfm3.gen', 'A5.lfm3.parent', 'INIT.lfm2', 'INIT.lfm3', 'RAW_ASM.lfm2', 'RAW_ASM.lfm3', 'REQ.lfm2', 'REQ.lfm3', 'T6_CMP.lfm2', 'T6_CMP.lfm3'] differ from the contract ['A2.4fp.opt', 'A5.check350', 'A5.lfm2.conv', 'A5.lfm2.floor', 'A5.lfm2.gen', 'A5.lfm2.parent', 'A5.lfm3.conv', 'A5.lfm3.floor', 'A5.lfm3.gen', 'A5.lfm3.parent', 'INIT.lfm2', 'INIT.lfm3', 'RAW_ASM.lfm2', 'RAW_ASM.lfm3', 'REQ.lfm2', 'REQ.lfm3', 'T6_CMP.lfm2', 'T6_CMP.lfm3']
+  regenerated ACCEPTED
+
+Baseline policy distinctions:
+T4 PASS {'REPL_TARGET.T4': 'PASS', 'A6.replay.T4': 'PASS', 'A6.fresh.T4': 'PASS', 'T7a.T4': 'PASS'} replicator task role replicator
+T4 FAIL {'REPL_TARGET.T4': 'NOT_RUN', 'A6.replay.T4': 'NOT_RUN', 'A6.fresh.T4': 'NOT_RUN', 'T7a.T4': 'NOT_RUN'} replicator task role replicator
+T4 TECH {'REPL_TARGET.T4': 'NOT_RUN', 'A6.replay.T4': 'NOT_RUN', 'A6.fresh.T4': 'NOT_RUN', 'T7a.T4': 'NOT_RUN'} replicator task role replicator
+T4 BLOCKED {'REPL_TARGET.T4': 'NOT_RUN', 'A6.replay.T4': 'NOT_RUN', 'A6.fresh.T4': 'NOT_RUN', 'T7a.T4': 'NOT_RUN'} replicator task role replicator
+Noninterference excludes T4 by node kind: trophy
+Observed roles at H author, admission, scoring: ['h_author', 'declass', 'H']
+H author direct prerequisite [{'on': 'H_SPEC.qwen', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+V readiness and audit producer kinds: {'what': 'V_select admitted and its query ledger opened', 'kind': 'task', 'deps': [{'on': 'A1.4design', 'need': 'pass'}, {'on': 'ADMIT_VSELECT.1', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} {'what': 'V_audit: selector regret on the locked compared set, read once', 'kind': 'task', 'deps': [{'on': 'SELECTED_SET', 'need': 'pass'}, {'on': 'RESERVE_AUDITOR_READY', 'need': 'pass'}, {'on': 'ADMIT_VAUDIT.1', 'need': 'pass'}, {'on': 'B3', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]} {'fields': ['admission_id', 'manifest_hash', 'kept_bytes_handle'], 'from': ['EXCLUSION.pub', 'V_ALLOC.1'], 'port': 'admission', 'to': ['V_READY']}
+F2 field schema: {'fields': ['recipe_identity', 'recipe_version', 'target_specs'], 'from': ['A5.lfm2.pin', 'A5.lfm3.pin', 'D3', 'FAM_LOCK.lfm2', 'FAM_LOCK.lfm3', 'FIRST_QUAL', 'PLAN_CLOSED'], 'port': 'freeze', 'to': ['A5.check350', 'A5.lfm2.conv', 'A5.lfm2.floor', 'A5.lfm2.gen', 'A5.lfm2.parent', 'A5.lfm3.conv', 'A5.lfm3.floor', 'A5.lfm3.gen', 'A5.lfm3.parent', 'INIT.lfm2', 'INIT.lfm3', 'RAW_ASM.lfm2', 'RAW_ASM.lfm3', 'REQ.lfm2', 'REQ.lfm3', 'T6_CMP.lfm2', 'T6_CMP.lfm3']}
+Scopes of formula, recovery, and arbitrary Qwen strict file producer: [('A2.4', 'boole'), ('A3.1', 'prism'), ('A3.2', 'prism'), ('A3.3early', 'prism'), ('A3.3late', 'prism'), ('A3.4', 'boole'), ('A3.4b', 'boole'), ('A3.confirm.boole', 'boole'), ('A3.confirm.prism', 'prism'), ('A4.1Lr', 'formula'), ('A4.1cov', 'formula'), ('A4.2', 'formula'), ('A4.4arm0', 'formula'), ('A4.4armN', 'formula'), ('A4.4armRaw', 'formula'), ('A4.4pilot', 'formula'), ('A4.5train', 'formula'), ('A4.6', 'formula'), ('A4.6einit', 'formula'), ('A4.7', 'formula'), ('A4.startP6', 'formula'), ('A4.startgen', 'formula'), ('RTN', 'formula')]
+  schedule {'T2score.cov': 'TECH'} {'A4.5score': 'PASS', 'QUAL': 'NOT_RUN', 'T8': 'NOT_RUN', 'T4': 'PASS', 'T6': 'PASS'}
+  schedule {'A1.5desc': 'FAIL'} {'ADMIT_TRAW': 'PASS', 'ADMIT_TGEN': 'NOT_RUN', 'A4.4armRaw': 'NOT_RUN'}

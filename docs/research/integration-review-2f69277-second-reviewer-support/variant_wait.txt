@@ -1,0 +1,3 @@
+Y19 []
+baseline {'B8.all': 'FAIL', 'A4.4': 'PASS', 'RECIPE_SEL': 'PASS', 'INIT.conf': 'PASS', 'ONGEN.conf': 'PASS', 'A4.5train': 'PASS', 'A4.5score': 'PASS'}
+mutant {'B8.all': 'FAIL', 'A4.4': 'PASS', 'RECIPE_SEL': 'PASS', 'INIT.conf': 'PASS', 'ONGEN.conf': 'ABSENT', 'A4.5train': 'ABSENT', 'A4.5score': 'ABSENT'}

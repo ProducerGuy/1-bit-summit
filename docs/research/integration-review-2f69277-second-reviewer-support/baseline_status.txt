@@ -1,0 +1,2 @@
+baseline exit=0
+baseline cmp=0
