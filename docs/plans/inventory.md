@@ -48,7 +48,79 @@ The minimum closed classes and their additional fields follow; the checker names
 | Campaign authorization, approved specification, production-gate readiness, signer and principal, launch record | Plan and contract version, exact permitted operations and read and write scope, resources and seed policy, attempt and retry counter, stop authority, approval identities | Every applicable invocation; static checking authorizes no model execution |
 | Manifest, opaque release receipt, operational log and evidence-retention record | Schema and release port, recipients and approved fields, fixed slot and exposure policy; retention class and exact evidence references | All output ports; restricted evidence immutable under the retention policy, disposable logs separate |
 
-The final admission validator enumerates every declared input port of every invocation, not only model operations, and a task with no inputs still declares its executable stack and authority. Its acceptance tests include positive cases (native-only mapping, an unavailable optional comparator, an independent raw-text source, a per-family transfer, a generated descendant with a new immutable hash) and negative cases (an unknown class, a missing executable dependency, an alternate model silently substituted, a same-family wrong artifact, an invalidated approval, a wrong operation or split, protected reference leakage, a stale cache, an unapproved raw weight load, an optional input hiding a required field, and an unverified upstream hash used by inference). The tests record which of them check the schema's completeness independently, rather than validating example manifests against themselves.
+A model subject is an exact verified model or checkpoint manifest, a registered composite that resolves to its exact weight, configuration and tokenizer constituents (`catalogue.py`, COMPOSITES: a ruler freeze, a family lock, a child's structure, a scored archive, a claim's cohort, the locked compared set or the comparator registry), or an exact inventory identity for a job that runs before its pin (the external parents, the proxy and engineering models, the screen's embedding model, the registered comparators). A data fixture, an admission receipt, a graph lock or an arbitrary ancestor is not a model subject. Every training task names exactly its own directly required initializer, and an initializer binds an admitted start artifact of its declared class and model identity, the distinct proxy and engineering models included. Optional auxiliaries are required whenever the selected operation invokes them, with their exact identity and scope: the admitted labelling model for every model-assisted label invocation, the embedding model for every screen. A missing subject or an unverified substitute is an admission failure, not a permitted assumption.
+
+The final admission validator enumerates every declared input port of every invocation, not only model operations, and a task with no inputs still declares its executable stack and authority. Its acceptance tests include positive cases (native-only mapping, an unavailable optional comparator, an independent raw-text source, a per-family transfer, a generated descendant with a new immutable hash) and negative cases (an unknown class, a missing executable dependency, an alternate model silently substituted, a same-family wrong artifact, an invalidated approval, a wrong operation or split, protected reference leakage, a stale cache, an unapproved raw weight load, an optional input hiding a required field, an unverified upstream hash used by inference, an identity of a wrong but valid class, a wrong model of the same family, and a choice between two distinct eligible floor or initializer manifests). The tests record which of them check the schema's completeness independently, rather than validating example manifests against themselves.
+
+### 1B. The closed subtype vocabulary
+
+Every artifact kind a task may emit or a typed port may carry is registered to exactly one class of section 1A and one subtype below (`catalogue.py`, OUTPUT_CLASSES). The checker compares the registered pairs with this table both ways, so an unknown subtype, a subtype moved to another class, or a vocabulary row nothing uses fails. A new subtype is a reviewed amendment of this table and of the catalogue together, checked against its producer and every consumer's purpose; it is never inferred from a graph change. A class's required fields (section 1A) apply to each of its subtypes.
+
+| Class | Subtype |
+|---|---|
+| Calibration T | LFM2-350M engineering set |
+| Calibration T | admitted calibration text, per family |
+| Calibration T | admitted proxy corpus |
+| Calibration T | admitted synthetic and public fixtures |
+| Calibration T | reserve audit panel |
+| Calibration T | reserve pilot V_pilot |
+| Calibration T | selection panel |
+| D splits | admitted D panel, per family |
+| Dictionary, feature or transcoder asset | optional admitted local labelling model |
+| Dictionary, feature or transcoder asset | per-site basis certificate |
+| Experiment and recipe registry | frozen confirmation cohort |
+| Experiment and recipe registry | locked compared set, to the reserve auditor |
+| Experiment and recipe registry | selected recipe version |
+| Experiment and recipe registry | selected recovery recipe |
+| Experiment and recipe registry | selected stage-1 checkpoint certificate |
+| Experiment and recipe registry | selected stage-2 checkpoint certificate |
+| Experiment and recipe registry | selected start certificate |
+| Experiment and recipe registry | stage certificate |
+| H | H claim registration of kind H_ONLY, with its no-R certificate |
+| H | H claim registration of kind H_R |
+| Model weights | legal fixed comparator file |
+| Model weights | legal start candidate |
+| Model weights | exact parent checkpoint manifest: byte and tensor inventory |
+| Model weights | pinned effective parent with its configuration and tokenizer |
+| Model weights | pinned engineering model (LFM2-350M) |
+| Model weights | pinned proxy model (SmolLM2-135M) |
+| Model weights | released comparator; format status recorded by import and codec evidence |
+| Model weights | replica's packed file, restricted |
+| Model weights | strict converted or recovered file |
+| Model weights | ternary diagnostic comparator |
+| Native rebuild | child role hypothesis |
+| Native rebuild | child role-test result |
+| Native rebuild | partial parent atlas |
+| Native rebuild | role hypothesis |
+| Native rebuild | role-test result |
+| Packed file or checkpoint | a context's student checkpoint, by version (version 0 is a verified initializer) |
+| Packed file or checkpoint | arm checkpoint |
+| Packed file or checkpoint | map-guided candidate |
+| Packed file or checkpoint | recovery candidate |
+| Packed file or checkpoint | recovery stage-1 checkpoint |
+| Packed file or checkpoint | recovery stage-2 checkpoint |
+| Packed file or checkpoint | verified initializer certificate, checkpoint version 0 |
+| Path replay and trace | parent per-item paths |
+| Path replay and trace | sealed parent generations |
+| Prompt pool and admitted prompt batches | admitted prompts, per family |
+| Replication replay and independent cohort input | award package to the replicator only |
+| Score artifacts | R score record keyed by claim, cohort and lineage |
+| Score artifacts | first-qualified record, adjudicator-private |
+| Score artifacts | registered anchor |
+| Score artifacts | registered comparator score record |
+| Score artifacts | released file's sealed archive |
+| Score artifacts | replica's sealed score archive, restricted |
+| Score artifacts | sealed per-item archive |
+| Score artifacts | sealed predecessor |
+| Source corpus and admitted raw text | admitted raw text of one training context |
+| Source corpus and admitted raw text | admitted raw text, per family |
+| Teacher response cache | admitted generated batch and cache |
+| Teacher response cache | admitted independently verified answers of one training context |
+| Teacher response cache | admitted teacher targets of one training context |
+| Teacher response cache | own generators' answers with the oracle's proof, before the screen |
+| Teacher response cache | screened on-policy batches of one training context |
+| Teacher response cache | teacher-generated batch before its screen |
+| Teacher response cache | unscreened on-policy batch, never read before its screen |
 
 ## 2. The models the project is about
 
@@ -68,8 +140,8 @@ The final admission validator enumerates every declared input port of every invo
 | PrismML's ternary 1.7B, a comparator | `prism-ml/Ternary-Bonsai-1.7B-gguf` | https://huggingface.co/prism-ml/Ternary-Bonsai-1.7B-gguf | A1.2import.tern, A1.3tern (row C55: item correlation between PrismML's two 1.7B models) | Never a step on the binary ladder (decision D4), never required for a strict floor or an unrelated score, and never treated as a binary result |
 | Boole-1.7B, a second 1-bit Qwen | `precision-numerics/Boole-1.7B` | https://huggingface.co/precision-numerics/Boole-1.7B | A1.2import.boole, A2.1cfg.boole, A2.4fp.boole, A1.3rel.boole (its original-file baseline only), A2.4 (projection, its own anchor A3.anchor.boole), A3.4, B4d.boole, B11.relboole | Recorded in four states (A3). Stored copies of its card (October 2026) list `Boole-1.7B.safetensors` (packed, for vLLM with Humming) and `Boole-1.7B-Q1_0.gguf`, which stores the embedding and output matrices separately. The two packagings are not interchangeable and are recorded separately |
 | Boole-1.7B, GGUF export, a reference for parity | `precision-numerics/Boole-1.7B-GGUF` | https://huggingface.co/precision-numerics/Boole-1.7B-GGUF | A1.2import.boole per package, for parity between Boole's packagings | A stored copy of its card (19 October 2026) lists `Boole-1.7B-Q1_0.gguf`, 292.1 MB. Compared with the GGUF inside `precision-numerics/Boole-1.7B` by SHA-256; only identical files are deduplicated. The packed and GGUF variants may tie differently and never substitute for each other in scoring or re-tying |
-| Code check before LFM transfer | `LiquidAI/LFM2-350M` | https://huggingface.co/LiquidAI/LFM2-350M | A5.check350, after F2, with its own admitted engineering fixtures (ADMIT_ENG) | Format, shapes, packing, passes, operators, cache and finite loss only, under its own authorization; its quality is never read; static shape fixtures may precede F2 |
-| Small decoder for pilots | `HuggingFaceTB/SmolLM2-135M` | https://huggingface.co/HuggingFaceTB/SmolLM2-135M | A4.3 | Pilots set priority and catch defects; they never remove a route from the 1.7B race. The base model is a new proxy, distinct from the earlier evidence; width 576 is not a multiple of 128, so any tail geometry is labelled and no strict Qwen parity is claimed |
+| Code check before LFM transfer | `LiquidAI/LFM2-350M` | https://huggingface.co/LiquidAI/LFM2-350M | Pinned by ENG_PIN (revision, hash, configuration, tokenizer, fixture parity; never a confirmatory parent); A5.check350 starts from it after F2, with its own admitted engineering fixtures (ADMIT_ENG) | Format, shapes, packing, passes, operators, cache and finite loss only, under its own authorization; its quality is never read; static shape fixtures may precede F2 |
+| Small decoder for pilots | `HuggingFaceTB/SmolLM2-135M` | https://huggingface.co/HuggingFaceTB/SmolLM2-135M | Pinned by PROXY_PIN (revision, hash, configuration, tokenizer, fixture parity); A4.3 starts from it, with the pilot corpus admitted separately (PROXY_ADMIT) | Pilots set priority and catch defects; they never remove a route from the 1.7B race. The base model is a new proxy, distinct from the earlier evidence; width 576 is not a multiple of 128, so any tail geometry is labelled and no strict Qwen parity is claimed |
 | The earlier proxy, kept separate | `SmolLM2-135M-Instruct.Q4_1.gguf` inside the `llm-smollm2` 0.1.2 package | https://pypi.org/project/llm-smollm2/ (PLAN source S59) | A4.3, only if the pilot reuses that evidence | The decoder of `../../PLAN.md`, sections 2K to 2M and row C81: an instruction model read from a 4-bit file, so its teacher is already quantized |
 | Optional LFM2.5 control, original | `LiquidAI/LFM2.5-1.2B-Instruct` | https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct | Ideas I27 and I39, after the primary freeze, a separately reported diagnostic arm with its own authorization, data and score joins, registered before it runs | Evidenced; not verified, admission pending. Researched in batches 7 and 10 (`../research/batch-7-findings.md`, the published-results table and section 2; `../research/batch-10-findings.md`, sources read). No staged bytes verified. Never part of the primary transfer |
 | Optional LFM2.5 control, the quantization-aware distilled release (QAD) | `LiquidAI/LFM2.5-1.2B-Instruct-GGUF`, file `qad/model.safetensors` (FP32 after QAD, before packing) and `qad/provenance.json` | https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/tree/main/qad | Ideas I27 and I39, same arm | Evidenced; not verified, admission pending. The publisher's path and expected hashes were identified in batch 7 from full reads of the `qad` README and provenance file (`../research/batch-7-second-reviewer.md`, section on the full-precision QAD source): FP32 source SHA-256 `992954801538bcb9462f129df78b5ff961ee598148977bb8fbf401d1e35e13ec`; QAD GGUF revision `6767265158422fb8a19c62ceb45f16f05363615b`, GGUF SHA-256 `bb741ebb106d543e9de114b843a3d3d73d51c74b5801e69da2abde821a0cb3e1`; llama.cpp revision `74ade52741203e5c8f81eaf06a96cb1cfe15f2a3`. These are recorded publisher assertions, not a new byte retrieval; the FP32 file's own immutable revision is pinned at staging and not assumed equal to the GGUF revision. No BF16 cast. Original, QAD source, quantized and matched-rounding controls are separate |

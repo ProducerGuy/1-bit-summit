@@ -1,0 +1,2 @@
+baseline exit 0
+cmp exit 0

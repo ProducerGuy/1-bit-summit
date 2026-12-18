@@ -1,0 +1,68 @@
+OK   Y01 scope erased A4.5train
+OK   Y02 scope erased A5.lfm2.conv
+OK   Y03 input scope erased REC_SEL.prism
+OK   Y04 component made mandatory
+OK   Y05 mandatory component made conditional
+OK   Y06 D6 removed from INIT.conf
+OK   Y07 RACE_DESIGN removed from INIT.race.arm0
+OK   Y08 L_rec removed from INIT.early
+OK   Y09 malformed declaration, named schema error
+OK   Y10 malformed declaration, named schema error
+OK   Y11 malformed declaration, named schema error
+OK   Y12 malformed declaration, named schema error
+OK   Y13 malformed declaration, named schema error
+OK   Y15 malformed declaration, named schema error
+OK   Y17 malformed declaration, named schema error
+OK   Y14 empty contract is a named schema error
+OK   Y16 orphan output kind
+OK   Y18 shared scope on RELEASED_FILE.boole
+OK   Y19 ONGEN.conf waits for B8.all
+OK   S01 a failed initializer blocks A4.5train under raw
+OK   S01 a failed initializer blocks A4.5train under kl
+OK   S01 a failed initializer blocks A3.confirm.prism under kl
+OK   S01 a failed initializer blocks A5.lfm2.conv under raw
+OK   S01 a failed initializer blocks A6.fresh.T4 under raw
+OK   S02 pure early on-policy runs with no static teacher targets
+OK   S03 the recipe's objective diverges across confirmation and transfers
+OK   S04 pending approval is never exhaustion
+OK   S05 pending training is never exhaustion
+OK   S06 a terminal-first stop of LFM3 closes it without a score, independent of LFM2's wait
+OK   S07 forced status conflicting with terminal-first
+OK   S08 one registration never awards both kinds
+OK   S09 NOT_APPLICABLE on an unconditional decision
+OK   S10 a free component list as a variant
+OK   S11 a typed input forced FAIL
+OK   S12 a raw-only confirmation is blocked without raw text
+OK   F01 a training task loses its direct initializer
+OK   F02 a raw-only arm declares a teacher operation
+OK   F03 a teacher-capable trainer drops its teacher operation
+OK   F04 the confirmation's verified-answer port removed
+OK   F05 the verified-answer screen waits for the map
+OK   F06 a family initializer waits for the map closure
+OK   F07 the teacher port of the confirmation waits for X4
+OK   F08 a second producer of one H registration kind
+OK   F09 a training task's objective port moved to a mandatory edge
+OK   F10 an initializer loses the receipt it waits for
+OK   F11 a model task's start artifact is not its initializer
+OK   F12 an artifact kind given an unregistered class
+OK   F13 a reader listed twice
+OK   F14 a training task claims no temporary state
+OK   F15 evidence kept under another role's class
+OK   F16 an unpinned initializer row
+OK   F17 an executes-on artifact that does not precede the task
+OK   F18 a verified objective on a context with no verified port
+OK   F19 a registration of the other family's kind
+OK   F20 a request still waiting for a preceding receipt is never closed by exhaustion
+OK   F21 an attempted, technically ended score with an exhaustion certificate closes OPERATIONAL
+OK   F22 plain confirmation under kl with the map failed is scored
+OK   F22 plain confirmation under kl_then_onpol with the map failed is scored
+OK   F22 plain confirmation under kl_verified with the map failed is scored
+OK   F22 plain confirmation under onpol with the map failed is scored
+OK   F22 plain confirmation under raw with the map failed is scored
+OK   F22 plain confirmation under teacher_answer_ce with the map failed is scored
+OK   F22 plain confirmation under verified_ce with the map failed is scored
+OK   F23 a teacher-only recipe runs without verified answers
+OK   F24 a verified-only recipe runs without teacher targets
+OK   F25 a recipe needing verified answers waits without them
+OK   F26 the shipped crosswalk equals the canonical rendering
+0 misses

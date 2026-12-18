@@ -247,7 +247,6 @@
    "floor": null,
    "lin": "none",
    "ops": [
-    "readTD",
     "teacherQ",
     "train"
    ],
@@ -627,8 +626,7 @@
    ],
    "out": [
     "claim_candidate_qwen",
-    "strict_file",
-    "student_ckpt_recconf.boole"
+    "strict_file"
    ],
    "ra": [
     "RA_recovery"
@@ -725,7 +723,7 @@
    ],
    "role": "dev"
   },
-  "A4.1Lf": {
+  "A4.1Lf.cov": {
    "fam": "qwen",
    "floor": "B3",
    "lin": "formula",
@@ -743,7 +741,43 @@
    ],
    "role": "dev"
   },
-  "A4.1Lr": {
+  "A4.1Lf.rtn": {
+   "fam": "qwen",
+   "floor": "B3",
+   "lin": "formula",
+   "ops": [
+    "fwd",
+    "interv",
+    "kl",
+    "pilotV",
+    "readD",
+    "teacherQ"
+   ],
+   "out": [],
+   "ra": [
+    "RA_diag"
+   ],
+   "role": "dev"
+  },
+  "A4.1Lr.cov": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "pack",
+    "readTD",
+    "teacherQ",
+    "train"
+   ],
+   "out": [
+    "strict_file"
+   ],
+   "ra": [
+    "RA_race"
+   ],
+   "role": "dev"
+  },
+  "A4.1Lr.rtn": {
    "fam": "qwen",
    "floor": null,
    "lin": "formula",
@@ -3980,16 +4014,6 @@
    "ra": [],
    "role": "dev"
   },
-  "CKPT.recconf.boole": {
-   "fam": "qwen",
-   "floor": null,
-   "ikind": "student_ckpt_recconf.boole",
-   "lin": "boole",
-   "ops": [],
-   "out": [],
-   "ra": [],
-   "role": "dev"
-  },
   "CKPT.recconf.prism": {
    "fam": "qwen",
    "floor": null,
@@ -4298,6 +4322,21 @@
    "out": [],
    "ra": [],
    "role": "control"
+  },
+  "ENG_PIN": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "none",
+   "ops": [
+    "fwdFix"
+   ],
+   "out": [
+    "engineering_model"
+   ],
+   "ra": [
+    "RA_ref"
+   ],
+   "role": "dev"
   },
   "EVALUATOR": {
    "fam": "shared",
@@ -4821,7 +4860,18 @@
    "ra": [],
    "role": "dev"
   },
-  "INIT.A4.1Lr": {
+  "INIT.A4.1Lr.cov": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "init_cert"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.A4.1Lr.rtn": {
    "fam": "qwen",
    "floor": null,
    "lin": "formula",
@@ -5014,8 +5064,7 @@
    "lin": "boole",
    "ops": [],
    "out": [
-    "init_cert",
-    "student_ckpt_recconf.boole"
+    "init_cert"
    ],
    "ra": [],
    "role": "dev"
@@ -5442,21 +5491,6 @@
    ],
    "role": "steward_priv"
   },
-  "ONDESC.recconf.boole": {
-   "fam": "qwen",
-   "floor": null,
-   "lin": "boole",
-   "ops": [
-    "embed"
-   ],
-   "out": [
-    "tdata_onpol_recconf.boole"
-   ],
-   "ra": [
-    "RA_data"
-   ],
-   "role": "steward_priv"
-  },
   "ONDESC.recconf.prism": {
    "fam": "qwen",
    "floor": null,
@@ -5694,21 +5728,6 @@
    ],
    "ra": [
     "RA_race"
-   ],
-   "role": "dev"
-  },
-  "ONGEN.recconf.boole": {
-   "fam": "qwen",
-   "floor": null,
-   "lin": "boole",
-   "ops": [
-    "genStudent"
-   ],
-   "out": [
-    "onpolicy_batch"
-   ],
-   "ra": [
-    "RA_recovery"
    ],
    "role": "dev"
   },
@@ -5995,6 +6014,21 @@
    "out": [],
    "ra": [],
    "role": "declass"
+  },
+  "PROXY_PIN": {
+   "fam": "shared",
+   "floor": null,
+   "lin": "none",
+   "ops": [
+    "fwdFix"
+   ],
+   "out": [
+    "proxy_model"
+   ],
+   "ra": [
+    "RA_ref"
+   ],
+   "role": "dev"
   },
   "QUAL": {
    "fam": "qwen",
@@ -7214,16 +7248,6 @@
    "ra": [],
    "role": "declass"
   },
-  "TDATA.recconf.boole.onpol": {
-   "fam": "qwen",
-   "floor": null,
-   "ikind": "tdata_onpol_recconf.boole",
-   "lin": "boole",
-   "ops": [],
-   "out": [],
-   "ra": [],
-   "role": "declass"
-  },
   "TDATA.recconf.boole.raw": {
    "fam": "qwen",
    "floor": null,
@@ -8227,12 +8251,8 @@
      "on": "INIT.A1.7"
     },
     {
-     "need": "cond",
-     "on": "TDATA.static.raw"
-    },
-    {
-     "need": "cond",
-     "on": "TDATA.static.teacher"
+     "need": "pass",
+     "on": "SYNTH_FIX"
     },
     {
      "need": "pass",
@@ -8244,7 +8264,7 @@
     }
    ],
    "kind": "task",
-   "what": "training memory and throughput"
+   "what": "training memory and throughput of one KL step on synthetic fixture text; no quality conclusion"
   },
   "A2.1": {
    "deps": [
@@ -8565,11 +8585,7 @@
      "on": "INIT.A3.1"
     },
     {
-     "need": "cond",
-     "on": "TDATA.static.raw"
-    },
-    {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.static.teacher"
     },
     {
@@ -8595,12 +8611,12 @@
      "on": "INIT.A3.2"
     },
     {
-     "need": "cond",
-     "on": "TDATA.static.raw"
+     "need": "pass",
+     "on": "TDATA.static.teacher"
     },
     {
      "need": "cond",
-     "on": "TDATA.static.teacher"
+     "on": "TDATA.static.raw"
     },
     {
      "need": "pass",
@@ -8633,7 +8649,7 @@
      "on": "INIT.early"
     },
     {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.early.onpol"
     },
     {
@@ -8659,7 +8675,7 @@
      "on": "INIT.late"
     },
     {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.late.onpol"
     },
     {
@@ -8693,11 +8709,7 @@
      "on": "INIT.A3.4"
     },
     {
-     "need": "cond",
-     "on": "TDATA.static.raw"
-    },
-    {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.static.teacher"
     },
     {
@@ -8727,12 +8739,12 @@
      "on": "INIT.A3.4b"
     },
     {
-     "need": "cond",
-     "on": "TDATA.static.raw"
+     "need": "pass",
+     "on": "TDATA.static.teacher"
     },
     {
      "need": "cond",
-     "on": "TDATA.static.teacher"
+     "on": "TDATA.static.raw"
     },
     {
      "need": "pass",
@@ -8881,16 +8893,12 @@
      "on": "INIT.recconf.boole"
     },
     {
-     "need": "cond",
-     "on": "TDATA.recconf.boole.raw"
-    },
-    {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.recconf.boole.teacher"
     },
     {
      "need": "cond",
-     "on": "TDATA.recconf.boole.onpol"
+     "on": "TDATA.recconf.boole.raw"
     },
     {
      "need": "pass",
@@ -9070,7 +9078,7 @@
    "kind": "task",
    "what": "prism: final recovery selection on V_select"
   },
-  "A4.1Lf": {
+  "A4.1Lf.cov": {
    "deps": [
     {
      "need": "pass",
@@ -9102,13 +9110,47 @@
     }
    ],
    "kind": "task",
-   "what": "forward-only bottleneck ladder on D and V_pilot: instant swaps and restorations, diagnostic only"
+   "what": "cov floor: forward-only bottleneck ladder on D and V_pilot: instant swaps and restorations, diagnostic only"
   },
-  "A4.1Lr": {
+  "A4.1Lf.rtn": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "RTN"
+    },
+    {
+     "need": "pass",
+     "on": "A1.4"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VPILOT"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
+     "on": "RA_diag"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "rtn floor: forward-only bottleneck ladder on D and V_pilot: instant swaps and restorations, diagnostic only"
+  },
+  "A4.1Lr.cov": {
    "deps": [
     {
      "need": "done",
-     "on": "A4.1Lf"
+     "on": "A4.1Lf.cov"
     },
     {
      "need": "pass",
@@ -9116,14 +9158,10 @@
     },
     {
      "need": "pass",
-     "on": "INIT.A4.1Lr"
+     "on": "INIT.A4.1Lr.cov"
     },
     {
-     "need": "cond",
-     "on": "TDATA.static.raw"
-    },
-    {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.static.teacher"
     },
     {
@@ -9136,7 +9174,37 @@
     }
    ],
    "kind": "task",
-   "what": "retraining ladder, strict controls"
+   "what": "cov floor: retraining ladder, strict controls, under the common KL baseline"
+  },
+  "A4.1Lr.rtn": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "A4.1Lf.rtn"
+    },
+    {
+     "need": "pass",
+     "on": "A4.4pilot"
+    },
+    {
+     "need": "pass",
+     "on": "INIT.A4.1Lr.rtn"
+    },
+    {
+     "need": "pass",
+     "on": "TDATA.static.teacher"
+    },
+    {
+     "need": "pass",
+     "on": "RA_race"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "rtn floor: retraining ladder, strict controls, under the common KL baseline"
   },
   "A4.1cov": {
    "deps": [
@@ -9266,7 +9334,7 @@
     },
     {
      "need": "pass",
-     "on": "A4.4pilot"
+     "on": "A4.4spec"
     },
     {
      "need": "pass",
@@ -9287,10 +9355,6 @@
     {
      "need": "cond",
      "on": "TDATA.race.teacher"
-    },
-    {
-     "need": "cond",
-     "on": "TDATA.race.onpol"
     },
     {
      "need": "pass",
@@ -9463,11 +9527,7 @@
      "on": "INIT.A4.4pilot"
     },
     {
-     "need": "cond",
-     "on": "TDATA.static.raw"
-    },
-    {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.static.teacher"
     },
     {
@@ -9480,7 +9540,7 @@
     }
    ],
    "kind": "task",
-   "what": "common baseline piloted on Qwen development data"
+   "what": "the fixed reference pilot: plain STE, decoded binary forward, forward KL to the parent"
   },
   "A4.4spec": {
    "deps": [
@@ -9603,20 +9663,8 @@
      "on": "INIT.race.a46"
     },
     {
-     "need": "cond",
-     "on": "TDATA.race.raw"
-    },
-    {
-     "need": "cond",
-     "on": "TDATA.race.verified"
-    },
-    {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.race.teacher"
-    },
-    {
-     "need": "cond",
-     "on": "TDATA.race.onpol"
     },
     {
      "need": "pass",
@@ -9645,20 +9693,8 @@
      "on": "INIT.race.einit"
     },
     {
-     "need": "cond",
-     "on": "TDATA.race.raw"
-    },
-    {
-     "need": "cond",
-     "on": "TDATA.race.verified"
-    },
-    {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.race.teacher"
-    },
-    {
-     "need": "cond",
-     "on": "TDATA.race.onpol"
     },
     {
      "need": "pass",
@@ -9827,11 +9863,7 @@
      "on": "INIT.A4.startP6"
     },
     {
-     "need": "cond",
-     "on": "TDATA.static.raw"
-    },
-    {
-     "need": "cond",
+     "need": "pass",
      "on": "TDATA.static.teacher"
     },
     {
@@ -15000,15 +15032,6 @@
    ],
    "what": "race: the context's current student checkpoint, by version"
   },
-  "CKPT.recconf.boole": {
-   "deps": [],
-   "kind": "input",
-   "producers": [
-    "INIT.recconf.boole",
-    "A3.confirm.boole"
-   ],
-   "what": "recconf.boole: the context's current student checkpoint, by version"
-  },
   "CKPT.recconf.prism": {
    "deps": [],
    "kind": "input",
@@ -15301,6 +15324,24 @@
    ],
    "kind": "disposition",
    "what": "disposition of lfm3: scientific record or authorized operational disposition"
+  },
+  "ENG_PIN": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "FIXTURE"
+    },
+    {
+     "need": "pass",
+     "on": "RA_ref"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "the engineering model (LFM2-350M) pinned: revision, hash, configuration, tokenizer, parity on fixtures; never a confirmatory parent"
   },
   "EVALUATOR": {
    "deps": [
@@ -16246,7 +16287,7 @@
    "kind": "task",
    "what": "A3.4b: verified start, the selected stage-1 checkpoint"
   },
-  "INIT.A4.1Lr": {
+  "INIT.A4.1Lr.cov": {
    "deps": [
     {
      "need": "pass",
@@ -16258,7 +16299,21 @@
     }
    ],
    "kind": "task",
-   "what": "A4.1Lr: verified start, the legal floor files"
+   "what": "A4.1Lr.cov: verified start, the cov legal floor file"
+  },
+  "INIT.A4.1Lr.rtn": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "RTN"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "A4.1Lr.rtn: verified start, the rtn legal floor file"
   },
   "INIT.A4.3": {
    "deps": [
@@ -16268,11 +16323,15 @@
     },
     {
      "need": "pass",
+     "on": "PROXY_PIN"
+    },
+    {
+     "need": "pass",
      "on": "PLAN_CLOSED"
     }
    ],
    "kind": "task",
-   "what": "A4.3: verified start, the pinned proxy model (SmolLM2-135M) under the pilot lock"
+   "what": "A4.3: verified start, the pinned proxy model under the pilot lock"
   },
   "INIT.A4.4pilot": {
    "deps": [
@@ -16318,11 +16377,15 @@
     },
     {
      "need": "pass",
+     "on": "ENG_PIN"
+    },
+    {
+     "need": "pass",
      "on": "PLAN_CLOSED"
     }
    ],
    "kind": "task",
-   "what": "A5.check350: verified start, the pinned LFM2-350M engineering model under F2"
+   "what": "A5.check350: verified start, the pinned engineering model under F2"
   },
   "INIT.a47": {
    "deps": [
@@ -17322,32 +17385,6 @@
    "kind": "task",
    "what": "race: descendant screen and admission of each on-policy batch"
   },
-  "ONDESC.recconf.boole": {
-   "deps": [
-    {
-     "need": "done",
-     "on": "ONGEN.recconf.boole"
-    },
-    {
-     "need": "pass",
-     "on": "EXCLUSION_LOCK"
-    },
-    {
-     "need": "pass",
-     "on": "STEWARD_READY"
-    },
-    {
-     "need": "pass",
-     "on": "RA_data"
-    },
-    {
-     "need": "pass",
-     "on": "PLAN_CLOSED"
-    }
-   ],
-   "kind": "task",
-   "what": "recconf.boole: descendant screen and admission of each on-policy batch"
-  },
   "ONDESC.recconf.prism": {
    "deps": [
     {
@@ -17735,28 +17772,6 @@
    ],
    "kind": "task",
    "what": "race: on-policy batch from the current student on admitted prompts"
-  },
-  "ONGEN.recconf.boole": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "CKPT.recconf.boole"
-    },
-    {
-     "need": "pass",
-     "on": "ADMIT_PROMPTS"
-    },
-    {
-     "need": "pass",
-     "on": "RA_recovery"
-    },
-    {
-     "need": "pass",
-     "on": "PLAN_CLOSED"
-    }
-   ],
-   "kind": "task",
-   "what": "recconf.boole: on-policy batch from the current student on admitted prompts"
   },
   "ONGEN.recconf.prism": {
    "deps": [
@@ -18148,6 +18163,24 @@
    ],
    "what": "admitted proxy admission shared"
   },
+  "PROXY_PIN": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "FIXTURE"
+    },
+    {
+     "need": "pass",
+     "on": "RA_ref"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "the proxy model (SmolLM2-135M) pinned: revision, hash, configuration, tokenizer, parity on fixtures"
+  },
   "QUAL": {
    "deps": [
     {
@@ -18262,7 +18295,15 @@
     },
     {
      "need": "done",
-     "on": "A4.1Lf"
+     "on": "A4.1Lf.rtn"
+    },
+    {
+     "need": "done",
+     "on": "A4.1Lf.cov"
+    },
+    {
+     "need": "done",
+     "on": "A4.4pilot"
     }
    ],
    "kind": "predicate",
@@ -19736,6 +19777,10 @@
     {
      "need": "pass",
      "on": "EXCLUSION.pub"
+    },
+    {
+     "need": "pass",
+     "on": "A4.4pilot"
     }
    ],
    "kind": "input",
@@ -19766,6 +19811,10 @@
     {
      "need": "pass",
      "on": "A1.5"
+    },
+    {
+     "need": "pass",
+     "on": "A4.4pilot"
     }
    ],
    "kind": "input",
@@ -19978,6 +20027,10 @@
     {
      "need": "pass",
      "on": "EXCLUSION.pub"
+    },
+    {
+     "need": "pass",
+     "on": "A4.4pilot"
     }
    ],
    "kind": "input",
@@ -20008,6 +20061,10 @@
     {
      "need": "pass",
      "on": "A1.5"
+    },
+    {
+     "need": "pass",
+     "on": "A4.4pilot"
     }
    ],
    "kind": "input",
@@ -20028,19 +20085,6 @@
     "VA_DESC"
    ],
    "what": "race: admitted independently verified answers with the oracle's proof"
-  },
-  "TDATA.recconf.boole.onpol": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "EXCLUSION.pub"
-    }
-   ],
-   "kind": "input",
-   "producers": [
-    "ONDESC.recconf.boole"
-   ],
-   "what": "recconf.boole: admitted on-policy batches of this context"
   },
   "TDATA.recconf.boole.raw": {
    "deps": [
@@ -20771,7 +20815,8 @@
     "A3.4b",
     "A3.confirm.boole",
     "A3.confirm.prism",
-    "A4.1Lr",
+    "A4.1Lr.cov",
+    "A4.1Lr.rtn",
     "A4.1cov",
     "A4.2",
     "A4.4arm0",
