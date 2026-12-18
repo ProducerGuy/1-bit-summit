@@ -1,0 +1,34 @@
+Y01 scope erased A4.5train ACCEPTED []
+Y02 scope erased A5.lfm2.conv ACCEPTED []
+Y03 input scope erased REC_SEL.prism ACCEPTED []
+Y04 component optionality lost A4.5train.raw ACCEPTED []
+Y05 component mandatory changed to conditional A4.4armRaw.raw ACCEPTED []
+Y06 remove D6 from INIT.conf ACCEPTED []
+Y07 remove RACE_DESIGN from INIT.race ACCEPTED []
+Y08 remove L_rec from INIT.early ACCEPTED []
+Y09 graph what wrong type ACCEPTED []
+Y10 node-kind wrong type REJECTED ["EXCEPTION TypeError: unhashable type: 'list'"]
+Y11 dependency edge type wrong type REJECTED ["EXCEPTION TypeError: unhashable type: 'list'"]
+Y12 malformed contract table REJECTED ["EXCEPTION AttributeError: 'NoneType' object has no attribute 'items'"]
+Y13 malformed DEPS row REJECTED ["EXCEPTION TypeError: 'int' object is not iterable"]
+Y14 empty contract []
+Y15 unknown dunder contract table ACCEPTED []
+Y16 orphan output kind ACCEPTED []
+Y17 unknown field value in graph ACCEPTED []
+Y18 shared scope on RELEASED_FILE.boole ACCEPTED []
+S01 initializer failed A4.5train raw {'INIT.conf': 'FAIL', 'A4.5train': 'PASS'}
+S01 initializer failed A4.5train teacher {'INIT.conf': 'FAIL', 'A4.5train': 'PASS'}
+S01 initializer failed A3.confirm.prism teacher {'INIT.recconf.prism': 'FAIL', 'A3.confirm.prism': 'PASS'}
+S01 initializer failed A5.lfm2.conv raw {'INIT.lfm2': 'FAIL', 'A5.lfm2.conv': 'PASS'}
+S01 initializer failed A6.fresh.T4 raw {'INIT.repfresh.T4': 'FAIL', 'A6.fresh.T4': 'PASS'}
+S02 no verified static targets, pure early on-policy {'A1.5desc': 'FAIL', 'A1.5': 'ABSENT', 'L_rec': 'ABSENT', 'INIT.early': 'ABSENT', 'ONGEN.early': 'ABSENT', 'A3.3early': 'ABSENT'}
+S03 selected objective diverges between confirmation and both transfers {'A4.5train': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm3.conv': 'PASS', 'T5a': 'PASS', 'T5b': 'PASS', 'A6.fresh.T4': 'PASS'}
+S04 pending approval not exhausted {'REQ.a45': 'PASS', 'RA_eval': 'ABSENT', 'A4.5score': 'ABSENT', 'DISP.a45': 'OPERATIONAL', 'RECEIPT.a45': 'PASS', 'A4.7': 'PASS'}
+S05 pending training not exhausted {'REQ.a45': 'PASS', 'A4.5train': 'ABSENT', 'A4.5score': 'ABSENT', 'DISP.a45': 'OPERATIONAL', 'RECEIPT.a45': 'PASS'}
+S06 terminal-first while waiting for preceding receipt {'REQ.lfm2': 'PASS', 'A5.lfm2.score': 'TECH', 'DISP.lfm2': 'ABSENT', 'RECEIPT.lfm2': 'ABSENT', 'REQ.lfm3': 'PASS', 'A5.lfm3.score': 'ABSENT', 'DISP.lfm3': 'OPERATIONAL', 'RECEIPT.lfm3': 'PASS'}
+S07 forced status conflicts with terminal-first {'REQ.a45': 'PASS', 'A4.5score': 'ABSENT', 'DISP.a45': 'ABSENT', 'RECEIPT.a45': 'ABSENT'}
+S08 incompatible H claim kinds both award {'H_CLAIM.qwen': 'PASS', 'H_CONFIRM.qwen': 'PASS', 'BROAD_CLAIM.qwen': 'PASS', 'HONLY_CLAIM.qwen': 'PASS'}
+S09 nonconditional decision NOT_APPLICABLE {'D1': 'NOT_APPLICABLE', 'RA_ref': 'ABSENT', 'A1.1': 'ABSENT'}
+S10 invalid optional raw variant on teacher arm {'A4.4arm0': 'PASS'}
+S11 typed input invented FAIL status {'TDATA.conf.raw': 'FAIL', 'A4.5train': 'ABSENT'}
+S12 raw-only confirmed, no raw input, teacher still available {'TDATA.conf.raw': 'ABSENT', 'A4.5train': 'ABSENT'}

@@ -1,0 +1,195 @@
+Graph: 609 nodes (10 authorization, 19 decision, 3 disposition, 153 input, 47 predicate, 3 receipt, 3 request, 322 task, 49 trophy), 1995 dependencies.
+Contract: cbe4c6b044453fa2 (recorded cbe4c6b044453fa2).
+PASS Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement
+  456 requirements, 197 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 456 required components without a valid record, all others present, leaves its consumer unreached
+PASS rejects: G01 T1 without actual generation
+PASS rejects: G02 layout without the byte inventory
+PASS rejects: G03 the stock-runtime check under the data campaign
+PASS rejects: G04 H made to reach the evaluator by a flow edit carried in the contract
+PASS rejects: G05 a receipt releases the recipe identity
+PASS rejects: G05b a receipt port releases the recipe identity
+PASS rejects: G06 a disposition also waits on an award
+PASS rejects: G07 the raw arm's record dropped from completeness
+PASS rejects: G08 the second scorer loses the first receipt
+PASS rejects: G09 a T8 award feeds the T4 replication
+PASS rejects: G10 a child uses the parent's floor
+PASS rejects: G11 a technical failure counts as evidence
+PASS rejects: G12 the score rule loses core integrity in a contract copy
+PASS rejects: G13 early recovery waits on proxy pilots
+PASS rejects: G14 the open role set emptied in a contract copy
+PASS rejects: G15 qualification reads the T8 award
+PASS rejects: G16 an unrelated recipient of a receipt
+PASS rejects: G17 a scorer moved to development
+PASS rejects: G17b a new role added to a contract copy of the role set and a scorer moved into it
+PASS rejects: G18 an input's declared kind differs from the contract
+PASS rejects: G19 a missing scope field
+PASS rejects: G20 a strict packer without the actual layout
+PASS rejects: G21 the two Qwen awards swap replication targets
+PASS rejects: G22 a duplicated pass edge
+PASS rejects: G23 an unused freeze recipient left in the contract
+PASS rejects: R01 the second transfer loses its receipt
+PASS rejects: R02 a disposition reads a claim instead of its source
+PASS rejects: R03 a disposition no longer reads its source
+PASS rejects: R04 A4.7 waits for a passing receipt as a pass edge
+PASS rejects: R05 an unclassified role reads the parent score
+PASS rejects: R06 a fingerprint produces a replication target
+PASS rejects: R07 a forensic task reads the protected manifest
+PASS rejects: R08 an evaluator task waits on H
+PASS rejects: R09 a retraining ladder loses its campaign
+PASS rejects: R10 and its operations too
+PASS rejects: R11 an LFM3 child discovery uses planning closure as its floor
+PASS rejects: R12 LFM3 generation without admitted prompts
+PASS rejects: R13 LFM3 scored without its family integrity
+PASS rejects: R14 LFM2 comparators scored without family integrity
+PASS rejects: R15 the original Boole score anchors the projected lineage
+PASS rejects: R16 LFM3 D admitted by the Qwen screen
+PASS rejects: R17 a grouping check produces role hypotheses
+PASS rejects: R18 PrismML stage 1 waits on proxy pilots
+PASS rejects: R19 the LFM3 floor without its calibration admission
+PASS rejects: R20 a decision depends on the byte inventory
+PASS rejects: R21 the race waits on map weights, with a policy entry
+PASS rejects: R22 a role record is missing
+PASS rejects: R23 a role lock treated as conditional
+PASS rejects: R24 an extra declassifier over the parent score
+PASS rejects: R25 a receipt feeds H confirmation
+PASS rejects: R26 a packer, its strict-file kind and its file registration removed together
+PASS rejects: R27 labels lose their operations and campaign
+PASS rejects: R28 a receipt edge onto a non-receipt
+PASS rejects: E01 a screen depends on a counted parent score
+PASS rejects: E02 A4.7 waits for the T4 verdict
+PASS rejects: E03 a transfer's run authorization accepts FAIL
+PASS rejects: E04 the strict-file input omits a packer
+PASS rejects: E05 A4.7 reads A4.5's score directly
+PASS rejects: E06 a KL task with no floor
+PASS rejects: E07 teacher generation loses the frozen teacher
+PASS rejects: E08 an unregistered recursive producer
+PASS rejects: E09 a selection task without the selection lock
+PASS rejects: E10 a development task can see H
+PASS rejects: E11 an unknown edge type
+PASS rejects: E12 A3.1 accepts a failed recovery lock
+PASS rejects: E13 role test under the data campaign
+PASS rejects: E14 static fingerprint reads counted results
+PASS rejects: E15 frozen training reads comparator results
+PASS rejects: E16 family data reads an early audit
+PASS rejects: E17 a decision produces a pilot pair
+PASS rejects: E18 a duplicate producer
+PASS rejects: E19 an LFM3 score on the LFM2 score
+PASS rejects: E20 LFM2 scored on a failed denominator
+PASS rejects: E21 H confirmation without its admission
+PASS rejects: E22 the freeze declassifier becomes a development node
+PASS rejects: E23 a development node depends on a restricted archive
+PASS rejects: E24 a planning-closure edge removed from a root task
+PASS rejects: E25 a child loses its own floor
+PASS rejects: E26 a child uses the parent's floor across families
+PASS rejects: E27 a role test accepts a failed role lock
+PASS rejects: E28 a decision produces a recipe
+PASS rejects: E29 an operations record is missing
+PASS rejects: E30 comparator scoring accepts failed core integrity
+PASS rejects: E31 fresh recovery training reads parent results
+PASS rejects: E32 the native map reads parent results
+PASS rejects: E33 a decision produces a role result
+PASS rejects: E34 a mandatory producer and its entry removed together
+PASS rejects: E35 a decision declares operations
+PASS rejects: N01 an LFM2 child built on a Qwen file
+PASS rejects: N02 a Qwen strict file enters the LFM2 file input
+PASS rejects: N03 the protected manifest moves to an open role and a forensic task reads it
+PASS rejects: N04 the family map reads the Qwen qualification
+PASS rejects: N05 Track A reads the LFM2 family map
+PASS rejects: N06 a receipt carries its source's status
+PASS rejects: N07 qualification waits on a parent guardrail
+PASS rejects: N08 the LFM3 transfer replicates on the LFM2 award
+PASS rejects: N09 the reserve audit runs in a development role
+PASS rejects: N10 the A4.7 selection reuses V_select
+PASS rejects: N11 PrismML stage 2 from an unselected checkpoint
+PASS rejects: N12 a Boole candidate enters the PrismML selection
+PASS rejects: N14 an LFM comparator scored before the primary receipt
+PASS rejects: N15 H for LFM2 uses Qwen core integrity only
+PASS rejects: N16 family-map discovery labelled development
+PASS rejects: N17 a declassifier releases an unlisted field
+PASS rejects: N18 a contract copy of the flow matrix lets the evaluator reach development
+PASS rejects: N19 a covariance anchor from the rounding floor
+PASS rejects: N20 the LFM2 conversion reads its family's parent denominator
+PASS rejects: F01 replication moved to development
+PASS rejects: F02 a replica file enters the open strict-file input
+PASS rejects: F03 development reads the audit panel
+PASS rejects: F04 the audit panel moved into the selection admission
+PASS rejects: F05 the fresh panel reuses the first selection admission
+PASS rejects: F06 the H author reads the exclusion lock
+PASS rejects: F07 H screening moved into the H role
+PASS rejects: F08 a broad claim joined to the formula score only
+PASS rejects: F09 a scorer runs without its live request
+PASS rejects: F10 a run authorization without the installed gate
+PASS rejects: F11 the raw arm made to need the teacher pilot
+PASS rejects: F12 confirmation tied to the teacher-target verification
+PASS rejects: F13 training with no registered data port
+PASS rejects: F14 the released-file gauge skips its own parity
+PASS rejects: F15 the first damage view without a basis
+PASS rejects: F16 the freeze reads qualification directly, skipping the ordered first record
+PASS rejects: F17 an optional disposition on a required lock
+PASS rejects: F18 a non-pass edge with an invented reason
+PASS rejects: F19 the receipt released to a restricted role
+PASS rejects: F20 a family-map flow to the other family in a contract copy
+PASS rejects: F21 the steward released straight to H in a contract copy
+PASS rejects: F22 a model operation reclassified as non-model in a contract copy
+PASS rejects: F23 a lineage scope left unset
+PASS rejects: F24 the replication package released to development
+PASS rejects: F25 LFM audit-only scoring before the primary receipt
+PASS rejects: F26 LFM2's conversion waits for PrismML's import
+PASS rejects: F27 early recovery rests on the main race
+PASS rejects: F28 the released-file gauge rests on the other publisher's import
+PASS rejects: F30 the reserve auditor reads the selection panel
+PASS rejects: F31 the A4.7 selector reuses the exhausted panel
+PASS rejects: F32 a policy table re-added to the contract
+PASS rejects: F33 a contract table deleted
+PASS rejects: F34 a contract row gains an unregistered field
+PASS rejects: F35 a release port gains a hidden recipient list
+PASS rejects: F36 a flow row for an unknown role in a contract copy
+PASS rejects: F37 an operation outside the universe in a contract copy
+PASS rejects: F29 native structure rests on the label tool
+PASS rejects: F38 the label record waits for the labelling model again
+PASS rejects: F39 family discovery waits for the labelling model
+PASS rejects: F40 a run authorization loses D1
+PASS rejects: X01 the a45 receipt rebound to the freeze port
+PASS rejects: X02 an alias of the audit panel under a general admission port
+PASS rejects: X03 the confirmation reads the race's training data
+PASS rejects: X04 T4's fresh replication reads T8's replication data
+PASS rejects: X05 a scorer loses its scoring operation and authorization
+PASS rejects: X06 the reference authorization loses D1 and D2
+PASS rejects: X07 the role test loses its floor
+PASS rejects: X08 the byte inventory becomes an unknown kind and loses closure
+PASS rejects: X09 the parent score emits the candidate R score
+PASS rejects: X10 the confirmation's version chain loses its initializer
+PASS rejects: X11 a valid-record policy narrowed to PASS
+PASS rejects: X12 a contract copy of the flow matrix lets control reach H
+PASS rejects: X13 the freeze release reaches an unrelated development task
+PASS rejects: X14 orphan contract rows
+PASS rejects: X15 null operations in place of a list
+PASS rejects: X16 an absent dependency row
+PASS rejects: X17 an unregistered node kind alone
+  164 of 164 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+PASS The crosswalk names exactly the catalogue's interfaces, producers and readers, both ways
+PASS An independence obligation naming a missing node is an error, never vacuously met
+PASS With every decision ruled, every node reaches a status on a lawful schedule
+PASS Before planning closes, no task runs
+PASS Rejected fixture: UNAVAILABLE on a node with no optional disposition
+PASS Rejected fixture: an operational disposition on a non-disposition
+PASS Rejected fixture: a forced value outside the enumeration
+PASS Rejected fixture: a fixture naming an unknown node
+PASS Rejected fixture: a decision forced as a task outcome
+PASS Rejected fixture: a decision fixture on a non-decision
+PASS Rejected fixture: a decision value outside the enumeration
+PASS Rejected fixture: an unregistered objective variant
+PASS Rejected fixture: a variant on a fixed-objective arm
+PASS Rejected fixture: an empty objective variant
+PASS Rejected fixture: a terminal-control event on a non-disposition
+Traceback (most recent call last):
+  File "/tmp/tmpfi4x2mne/workflow.py", line 2646, in <module>
+    s = sv({"A1.5desc": "FAIL", "A4.4arm0": UNAVAILABLE}, {"A4.5train": ["raw"], "A1.7": ["raw"], "A4.4armN": ["raw"]})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpfi4x2mne/workflow.py", line 2586, in sv
+    return simulate(forced=forced, variants=variants, terminal_first=terminal_first)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmpfi4x2mne/workflow.py", line 1991, in simulate
+    raise ValueError("an unregistered objective variant for %s: %s (registered %s)" % (k, comps, named))
+ValueError: an unregistered objective variant for A4.5train: ['raw'] (registered {'onpol', 'teacher'})

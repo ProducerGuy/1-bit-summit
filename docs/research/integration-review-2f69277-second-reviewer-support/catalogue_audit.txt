@@ -1,0 +1,18 @@
+catalogue size [('SIGNATURES', 609), ('INTERFACES', 153), ('RELEASES', 83)]
+checker comparison []
+node roles Counter({'dev': 275, 'declass': 83, 'evaluator': 53, 'adjudicator': 41, 'fmap_lfm2': 36, 'fmap_lfm3': 36, 'replicator': 32, 'steward_priv': 29, 'auditor': 11, 'control': 6, 'h_author': 3, 'H': 3, 'reserve_audit': 1})
+node families, lineages Counter({('qwen', 'none'): 157, ('qwen', 'formula'): 101, ('lfm2', 'none'): 77, ('lfm3', 'none'): 75, ('qwen', 'prism'): 63, ('shared', 'none'): 51, ('lfm2', 'formula'): 31, ('lfm3', 'formula'): 31, ('qwen', 'boole'): 23})
+duplicate keys SIGNATURES []
+duplicate keys INTERFACES []
+duplicate keys RELEASES []
+crosswalk interface rows 153 missing/extra []
+outside-port rows 211 missing/extra model task []
+crosswalk field issues []
+C01 wrong asset class, scope and role ACCEPTED
+C02 wrong requiredness and reader ops ACCEPTED
+C03 delete all per-task requirements ACCEPTED
+C04 duplicate contradictory row ACCEPTED
+S06 path scan s1-tool-data-screen.md []
+S06 path scan s2-fingerprint.md []
+S06 path scan s3-grouping-ceiling.md []
+S06 path scan s4-damage-map.md []
