@@ -1,8 +1,8 @@
-Graph: 655 nodes (10 authorization, 19 decision, 3 disposition, 174 input, 50 predicate, 3 receipt, 3 request, 347 task, 46 trophy), 2147 dependencies.
-Contract: 825ab3311505938d (recorded 825ab3311505938d).
+Graph: 655 nodes (10 authorization, 19 decision, 3 disposition, 174 input, 50 predicate, 3 receipt, 3 request, 347 task, 46 trophy), 2151 dependencies.
+Contract: 6bbc766aaf15a3cc (recorded 6bbc766aaf15a3cc).
 PASS Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement
-  468 requirements, 217 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
-PASS Truth tables: each of 468 required components without a valid record, all others present, leaves its consumer unreached
+  477 requirements, 217 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 477 required components without a valid record, all others present, leaves its consumer unreached
 PASS rejects: G01 T1 without actual generation
 PASS rejects: G02 layout without the byte inventory
 PASS rejects: G03 the stock-runtime check under the data campaign
@@ -91,6 +91,12 @@ PASS rejects: E32 the native map reads parent results
 PASS rejects: E33 a decision produces a role result
 PASS rejects: E34 a mandatory producer and its entry removed together
 PASS rejects: E35 a decision declares operations
+PASS rejects: J16 early recovery waits on the full map
+PASS rejects: J17 the proxy pilots wait on the full map
+PASS rejects: J18 the race's reserve audit waits on the full map
+PASS rejects: N11-01 PrismML stage 1 waits on the full map
+PASS rejects: N11-01 the engineering check waits on the full map
+PASS rejects: N11-01 a start generator waits on the map freeze
 PASS rejects: N01 an LFM2 child built on a Qwen file
 PASS rejects: N02 a Qwen strict file enters the LFM2 file input
 PASS rejects: N03 the protected manifest moves to an open role and a forensic task reads it
@@ -206,7 +212,7 @@ PASS rejects: E09 a template offered a component no approved profile uses
 PASS rejects: E27 the RTN-floor ladder starts from the covariance floor
 PASS rejects: E28 the engineering check loses its pinned model
 PASS rejects: F3 the proxy pilot loses its pinned proxy model
-  203 of 203 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+  209 of 209 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
 PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, both tables
 PASS rejects the crosswalk change: C01 a wrong class, role and scope on one port
 PASS rejects the crosswalk change: C02 a changed requiredness and operation text
@@ -215,6 +221,19 @@ PASS rejects the crosswalk change: C04 a duplicate conflicting row
 PASS rejects the catalogue amendment: E18 confirmation's start record names a race arm's initializer
 PASS rejects the catalogue amendment: a model task's subject replaced by a data fixture
 PASS rejects the catalogue amendment: a composite resolving to a non-model
+PASS rejects the catalogue amendment: N13-01 a malformed composite row is named, never an exception
+PASS rejects the catalogue amendment: N13-01 a malformed signature row is named
+PASS rejects the catalogue amendment: N13-01 a malformed asset row is named
+PASS rejects the catalogue amendment: J11 B4d compares RTN only
+PASS rejects the catalogue amendment: J12 a released file's freeze reduced to the parent
+PASS rejects the catalogue amendment: J13 the pilot names the parent without its comparator
+PASS rejects the catalogue amendment: J14 a family pin names another family's parent
+PASS rejects the catalogue amendment: J15 the screen names a parent as its embedding identity
+PASS rejects the catalogue amendment: INV the S4 diagnosis loses its released file
+PASS rejects the catalogue amendment: INV a forward ladder names its floor without the parent
+PASS rejects the catalogue amendment: INV a claim cohort binds every alternative conjunctively
+PASS rejects the catalogue amendment: INV the plain compared set includes unrun map candidates
+PASS rejects the catalogue amendment: INV a registry bound as one model
 PASS rejects the catalogue amendment: an initializer's start record loses a prerequisite
 PASS Every registered artifact kind's class and subtype is a row of inventory.md section 1B, and every row is used
 PASS rejects the catalogue amendment: E19 a strict file given a wrong subtype (not in the inventory's vocabulary)
@@ -241,7 +260,24 @@ PASS Rejected fixture: E08 the raw arm run under KL
 PASS Rejected fixture: a confirmation selecting another board's candidate
 PASS Rejected fixture: a confirmation selecting its own successor
 PASS Rejected fixture: a staged confirmation whose first stage was not KL
-PASS Rejected fixture: an unregistered frozen version
+PASS Rejected fixture: a staged recipe named as one free objective
+PASS Rejected fixture: a prior version given as a free value, not an earlier schedule
+PASS Rejected fixture: a prior version whose freeze never passed
+PASS Rejected fixture: a prior award with no earlier schedule
+PASS Rejected fixture: an award key that names no replicated award
+PASS Rejected fixture: a continuation naming itself as its predecessor
+PASS Rejected fixture: a continuation naming another board's stage
+PASS Rejected fixture: a recipe with an unregistered stage
+PASS Rejected fixture: an empty recipe
+PASS Rejected fixture: a recipe tuple on a single-stage template
+PASS Rejected fixture: J02 a staged candidate confirmed as its last stage only
+PASS Rejected fixture: J03 a three-stage recovery candidate confirmed as its last stage only
+PASS Rejected fixture: J07 a map-guided candidate selected while its own selector is blocked
+PASS Rejected fixture: J24 a plain candidate selected while the plain selector is blocked
+PASS Rejected fixture: J08 the pilot closed infeasible with its teacher targets admitted
+PASS Rejected fixture: J10 an infeasibility record with no evidence
+PASS Rejected fixture: an optional raw arm closed infeasible with its raw text admitted
+PASS Rejected fixture: J23 a staged recipe standing on a failed KL predecessor
 PASS Rejected fixture: E10 a forced value of the wrong type
 PASS Rejected fixture: E11 a forced key of the wrong type
 PASS Rejected fixture: E12 a decision key of the wrong type
@@ -285,7 +321,7 @@ PASS P1-08: raw admission failed: the raw arm is blocked although teacher target
 PASS P1-08: a teacher-target arm runs without raw text
 PASS P1-08: a teacher-target arm is blocked with raw text only
 PASS P1-08: an objective needing teacher and verified components is blocked when one is missing
-PASS P1-08: a pure on-policy confirmation starts from its verified initializer with no static target
+PASS P1-08: a pure on-policy confirmation (a later A4.7 candidate) starts from its verified initializer with no static target
 PASS P1-08: no verified initializer: no on-policy batch and no update
 PASS P1-08: a failed descendant screen: no on-policy update
 PASS P1-08: a raw objective end to end: confirmation, both family transfers and T4's fresh replication
@@ -307,6 +343,11 @@ PASS One site fails to close: X4, parent paths and the LFM maps go on
 PASS No X4: the plain race, confirmation and F2 still run
 PASS T4 fails but the recipe qualifies: F2 runs
 PASS The 350M check fails: both primary conversions wait, parent audits go on
+PASS N10-03 J26: a live request whose scorer is blocked is closed by an owner stop: OPERATIONAL, one receipt, no score
+PASS N10-03: a terminal-first stop beside a scorer outcome PASS is a conflict
+PASS N10-03: a terminal-first stop beside a scorer outcome FAIL is a conflict
+PASS N10-03: a terminal-first stop beside a scorer outcome INCONCLUSIVE is a conflict
+PASS N10-03: a terminal-first stop beside a scorer outcome TECH is a conflict
 PASS N10-03: terminal control first: the scorer never runs, the disposition is OPERATIONAL, the receipt lets A4.7 run
 PASS N10-03: a technical attempt with retry remaining: no disposition, no receipt, A4.7 waits
 PASS N10-03: LFM2 closed first by its authority: LFM2 never scored, LFM3 scored after the receipt
@@ -321,18 +362,35 @@ PASS P1-12: no installed production gate: no model task runs anywhere
 PASS P1-08: a raw or verified-only instance invokes no teacher operation; a teacher-dependent one may
 PASS N11-01: the plain confirmation under kl, with every map-track task failed, is trained and scored
 PASS N11-01: the plain confirmation under kl_raw, with every map-track task failed, is trained and scored
-PASS N11-01: the plain confirmation under kl_then_onpol, with every map-track task failed, is trained and scored
 PASS N11-01: the plain confirmation under kl_verified, with every map-track task failed, is trained and scored
 PASS N11-01: the plain confirmation under onpol, with every map-track task failed, is trained and scored
 PASS N11-01: the plain confirmation under raw, with every map-track task failed, is trained and scored
 PASS N11-01: the plain confirmation under teacher_answer_ce, with every map-track task failed, is trained and scored
 PASS N11-01: the plain confirmation under verified_ce, with every map-track task failed, is trained and scored
+PASS N11-01: with every map-track task failed, early recovery, both recovery confirmations, the proxy pilots, the race's reserve audit and T3 still run
+PASS N11-01: the full map fails: A3.3early, A4.4audit and T3 still run
+PASS P1-08 3A1: the KL stage runs while its later on-policy batch is unavailable; the staged recipe cannot finish
+PASS P1-08 3A1: a confirmation of a staged recipe cannot finish without its later stage's batch
+PASS P1-08 3A4: the label-only control runs and, when selected, its lineage confirms it exactly
+PASS P1-08 3A4: Boole runs the same label-only control from its admitted start
+PASS P1-08 3A5: raw text not admitted: the raw arm closes UNAVAILABLE with its evidence, the race completes, a reduced-design selection is confirmed, and the original T3 is not awarded
+PASS P1-08 3A5: no teacher targets: the reduced design selects the raw arm, and T3 is not awarded
+PASS P1-08 3A5: a P6 start trains without the fixed KL pilot; the teacher arms wait for it
 PASS P1-08: pure early on-policy recovery runs with no admitted static teacher target
 PASS P1-08 F1b: a verified-answer recipe is confirmed with the teacher cache failed, the fixed KL pilot recorded infeasible and never run as another objective
 PASS F1b: without teacher targets the fixed KL pilot cannot run, and without its record the complete design is not awarded
 PASS F1b: the fixed KL pilot runs with no raw text and no verified answers
-PASS F1c: two recipe keys: the frozen transfer version and the confirmed version coincide here
-PASS F1c: a later confirmed version (verified CE) and an earlier F2-frozen version (KL) are distinct keys: transfers run KL, T4 and T8 replicas run the confirmed award
+PASS F1c: one schedule: the frozen transfer version is this confirmation's own recipe
+PASS P1-08 3A1: a staged race candidate carries its whole recipe: KL then on-policy
+PASS P1-08 3A3: a later instance confirms A4.7 from the earlier schedule; transfers keep the earlier F2-frozen staged recipe; T4 reproduces the later award and T8 the earlier one
+PASS P1-08 3A3: a third version keeps the first qualified F2 recipe and the earlier T8 award through the chain, never the intermediate version
+PASS P1-08 3A3: both T4 and T8 default to the current award, each keyed on its own
+PASS P1-08 3A2: the race selector fails; selecting A4.4arm0 is refused or waits
+PASS P1-08 3A2: the race selector fails; selecting A4.6 still confirms
+PASS P1-08 3A2: the guided selector fails; selecting A4.4arm0 still confirms
+PASS P1-08 3A2: the guided selector fails; selecting A4.6 is refused or waits
+PASS P1-08 3A1: a continuation stage on a failed predecessor is never a selectable candidate
+PASS P1-08 3A1: an on-policy stage from the passed raw arm carries raw then on-policy
 PASS F1c: a staged recipe's on-policy stage needs its certified prior checkpoint
 PASS P1-08: a teacher-only recipe is confirmed with no admitted verified answers
 PASS P1-08: a recipe needing verified answers waits without them
@@ -343,4 +401,4 @@ PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independ
 PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 209 restricted nodes, no development status changes except downstream of a registered release other than a receipt
 PASS Every truth-table, reachability and status-regression schedule runs on the graph as declared
 Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
-340 checks, 340 passed. Static and synthetic only; no model was run.
+398 checks, 398 passed. Static and synthetic only; no model was run.

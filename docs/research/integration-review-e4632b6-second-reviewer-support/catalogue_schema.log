@@ -1,0 +1,5 @@
+NULL_SUBJECT NAMED ["EXCEPTION TypeError: 'NoneType' object is not iterable"]
+NULL_COMPOSITE NAMED ['catalogue: the composite subject F0 names a constituent that is neither a node nor an inventory model identity', "catalogue: A1.3parent names no model subject (an exact model, checkpoint, initializer, registered composite or inventory model identity): ['F0']"]
+NULL_START NAMED ["EXCEPTION TypeError: 'NoneType' object is not iterable"]
+NULL_INTERFACE NAMED ['EXCEPTION TypeError: cannot unpack non-iterable NoneType object']
+NULL_OUTPUT_CLASS NAMED ["EXCEPTION TypeError: 'NoneType' object is not subscriptable"]
