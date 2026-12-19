@@ -78,6 +78,7 @@ Every artifact kind a task may emit or a typed port may carry is registered to e
 | Experiment and recipe registry | stage certificate |
 | H | H claim registration of kind H_ONLY, with its no-R certificate |
 | H | H claim registration of kind H_R |
+| H | independently authored candidate H panel, before its overlap screen |
 | Model weights | legal fixed comparator file |
 | Model weights | legal start candidate |
 | Model weights | exact parent checkpoint manifest: byte and tensor inventory |

@@ -204,8 +204,8 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | A2.3.boole | dev | qwen, boole | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A1.1, A1.2import.boole, RTN | none | development evidence |
 | A2.3pre | dev | qwen, prism | fwdFix, teacherQ | RA_ref | none | A1.1, A1.2import.prism, FIXTURE | none | development evidence |
 | A2.3pre.boole | dev | qwen | fwdFix, teacherQ | RA_ref | none | A1.1, A1.2import.boole, FIXTURE | none | development evidence |
-| A2.4 | dev | qwen, boole | fwd, pack, pilotV, teacherQ | RA_diag | none | A1.1, A2.1cfg.boole | none | development evidence |
-| A2.4swap | dev | qwen | fwd, interv, readD, teacherQ | RA_diag | B3 | A1.1, A2.1cfg.prism | none | development evidence |
+| A2.4 | dev | qwen, boole | fwd, pack, pilotV, teacherQ | RA_diag | none | A1.1, A1.2import.boole | none | development evidence |
+| A2.4swap | dev | qwen | fwd, interv, readD, teacherQ | RA_diag | B3 | A1.1, A1.2import.prism | none | development evidence |
 | A3.1 | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | INIT.A3.1 | kept with the run | development evidence |
 | A3.2 | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | INIT.A3.2 | kept with the run | development evidence |
 | A3.3early | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | INIT.early | kept with the run | development evidence |
@@ -351,13 +351,13 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | CHILD.relboole.joint | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
 | CHILD.relboole.roletest | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
 | CHILD.relboole.sites | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
-| CHILD.relboole.struct | dev | qwen | fwd, readD | RA_map | none | A2.3pre.boole, RELEASED_FILE.boole | none | development evidence |
+| CHILD.relboole.struct | dev | qwen | fwd, readD | RA_map | none | RELEASED_FILE.boole | none | development evidence |
 | CHILD.relprism.disc | dev | qwen, prism | dict, fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
 | CHILD.relprism.discmodel | dev | qwen, prism | fwd, labelModel, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct, LABEL_TOOL | none | development evidence |
 | CHILD.relprism.joint | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
 | CHILD.relprism.roletest | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
 | CHILD.relprism.sites | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
-| CHILD.relprism.struct | dev | qwen, prism | fwd, readD | RA_map | none | A2.3pre, RELEASED_FILE.prism | none | development evidence |
+| CHILD.relprism.struct | dev | qwen, prism | fwd, readD | RA_map | none | RELEASED_FILE.prism | none | development evidence |
 | ENG_PIN | dev | lfm2 | fwdFix | RA_ref | none | LFM2-350M engineering checkpoint | none | development evidence |
 | H_CONFIRM.lfm2 | H | lfm2 | scoreH_lfm2 | RA_eval | none | CLAIM_CAND.lfm2 | none | restricted evidence |
 | H_CONFIRM.lfm3 | H | lfm3 | scoreH_lfm3 | RA_eval | none | CLAIM_CAND.lfm3 | none | restricted evidence |

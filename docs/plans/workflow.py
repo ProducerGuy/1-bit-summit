@@ -683,7 +683,7 @@ for f in ALLF:
     node("H_SPEC." + f, f + ": the safe endpoint specification released to the independent author",
          [("H_CLAIM." + f, P)], kind="task", role="declass", fam=f)
     task("H_AUTHOR." + f, f + ": independent authoring of a candidate panel, with no protected item universe",
-         [("H_SPEC." + f, P)], role="h_author", fam=f)
+         [("H_SPEC." + f, P)], role="h_author", fam=f, out={"h_items_" + f})
     task("H_SCREEN." + f, f + ": the steward's overlap screen against R, T, V, D and other H; sealed membership",
          [("H_AUTHOR." + f, P), ("EXCLUSION_LOCK", P), ("STEWARD_READY", P)], role="steward_priv", fam=f,
          ops={"embed"}, ra=["RA_data"])
@@ -979,6 +979,9 @@ COMPARISON_SUBJECTS = {
     "A2.3pre": {"A1.1", "A1.2import.prism", "FIXTURE"}, "A2.3pre.boole": {"A1.1", "A1.2import.boole", "FIXTURE"},
     "B4d": {"A1.1", "A1.2import.prism", "RTN"}, "B4d.boole": {"A1.1", "A1.2import.boole", "RTN"},
     "A4.1Lf.rtn": {"A1.1", "RTN"}, "A4.1Lf.cov": {"A1.1", "A4.1cov"},
+    "A2.4": {"A1.1", "A1.2import.boole"}, "A2.4swap": {"A1.1", "A1.2import.prism"},
+    "CHILD.relprism.struct": {"RELEASED_FILE.prism"}, "CHILD.relboole.struct": {"RELEASED_FILE.boole"},
+    "H_SCREEN.qwen": {"H_AUTHOR.qwen", "screen embedding model"},
     "B2.screen": {"screen embedding model", "candidate source batch"},
     "F0rel.prism": {"A1.1", "A1.2import.prism"}, "F0rel.boole": {"A1.1", "A1.2import.boole"},
     "A4.4audit": {"SELECTED_SET"}, "H_CONFIRM.qwen": {"CLAIM_CAND.qwen"},
@@ -1261,6 +1264,8 @@ OPTIONAL = {   # optional by plan: attempted, or closed as UNAVAILABLE by its ow
     "A4.4armRaw": "the raw-text arm's objective data could not be admitted; its infeasibility record closes its "
                   "design accounting, never a completed comparison",
     "A4.3": "the proxy pilots are a design aid; the baseline is specified from A1.7 without them",
+    "A4.4cut": "with no first-stage checkpoint (every first-stage arm ended with a valid failing or infeasibility "
+               "record) there is nothing to cut; its record closes the cut rule's accounting",
     "A4.1Lf.rtn": "the forward-only ladder informs, never gates, the retraining ladder and the race",
     "A4.1Lf.cov": "the forward-only ladder informs, never gates, the retraining ladder and the race",
     "A4.4pilot": "the fixed reference pilot has a preapproved infeasibility record (teacher targets unavailable); "
@@ -2197,6 +2202,8 @@ def extra_rules(G, DL, ct):
     for a in sorted(MAP_GUIDED):
         if a not in G:
             bad.append("oracle: a reviewed map-guided route names a missing node: %s" % a)
+        elif not any(MAP_TRACK.match(x) and x not in PLAIN_MAP_PREREQS for x in walk_routes(G, a, rmemo)):
+            bad.append("oracle: the reviewed map-guided entry %s rests on no map-track work; it is a plain route" % a)
     for a in sorted(G):
         if MAP_TRACK.match(a) or a in MAP_GUIDED:
             continue
@@ -2394,6 +2401,10 @@ def catalogue_rules(G, DL, ct):
         for x in subj:
             if x not in anc and x not in ASSET_SUBJECTS:
                 bad.append("catalogue: %s executes on %s, which neither precedes it nor is an inventory asset" % (k, x))
+            if x in G and x not in CAT.get("COMPOSITES", {}) and not (
+                    set(DL[x]["out"] or ()) | ({DL[x]["ikind"]} if G[x]["kind"] == "input" else set())):
+                bad.append("catalogue: %s executes on %s, which emits no registered artifact and is no registered "
+                           "composite (a check or preflight is a dependency, never a subject)" % (k, x))
             if x in ASSET_MODELS:   # an inventory identity only for its registered family and purpose
                 fam, use = ASSET_MODELS[x]
                 if (fam is not None and DL[k]["fam"] != fam) or use not in set(DL[k]["ops"] or ()) | set(DL[k]["out"] or ()):
@@ -2440,15 +2451,15 @@ def ancestry(G, k, memo):
     """Every node a task can reach backwards: its dependencies of any kind and any producer of an input."""
     if k in memo:
         return memo[k]
-    memo[k] = set()
-    a = set()
-    for d in G[k]["deps"]:
-        a |= {d["on"]} | ancestry(G, d["on"], memo)
-    for p in G[k].get("producers", []):
-        if p != k:
-            a |= {p} | ancestry(G, p, memo)
-    memo[k] = a
-    return a
+    seen, stack = set(), [k]   # a full walk per entry: an entry cached part-way round a loop would be incomplete
+    while stack:
+        x = stack.pop()
+        for y in [d["on"] for d in G[x]["deps"]] + [p for p in G[x].get("producers", []) if p != x]:
+            if y not in seen:
+                seen.add(y)
+                stack.append(y)
+    memo[k] = seen
+    return seen
 
 
 def render_crosswalk(cat):
@@ -2611,12 +2622,15 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     for a recipe consumer its complete recipe, a tuple of stage profiles. predecessors name the exact template
     each continuation stage continues (default: its first); a continuation's recipe is its predecessor's
     followed by its own stage, and the predecessor must have passed. selected names, per confirmation, the
-    candidate its own selector chose (default: the pool's first; "*" for one complete eligible route); the
+    candidate its own selector chose (default "*": the first complete eligible route, with its own selector and
+    recipe); the
     confirmation runs exactly that candidate's complete recipe, and the candidate and its selector must have
     passed. prior is an earlier Schedule: it alone can supply the F2-frozen version (its first qualified
     confirmation, when its F2 passed) and a successor candidate (A4.7) confirmed by this later instance; awards
-    map T4 and T8 to "current" or "prior", the award each replication reproduces. An UNAVAILABLE event on a
-    training template needs its evidence: a prerequisite of its profile left unmet. terminal_first maps dispositions to the
+    map T4 and T8 to "current" or "prior", the award each replication reproduces. An UNAVAILABLE event needs its
+    evidence: for a training template its own profile's data not admitted (or, for a continuation, no certified
+    continuation) with every other prerequisite met; for any optional step an unmet prerequisite resting on a
+    recorded negative result; never a pending approval or ruling. terminal_first maps dispositions to the
     registered reason of an authorized control that comes before any score: once the request is registered the
     disposition is OPERATIONAL and its source never runs. registrations name the one kind each H claim registration takes (default: H_R); its other
     kind is never produced. An exhaustion event (forced OPERATIONAL) closes a
@@ -2724,6 +2738,12 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
             raise ValueError("the %s award comes from an earlier schedule only if that schedule awarded it" % t)
     if prior is not None and prior.get("F2") != "PASS":
         raise ValueError("an earlier schedule supplies the frozen version only if its F2 passed")
+    if prior is not None:   # the records a later version takes from the earlier schedule are not rewritten
+        taken = {"F2", "FIRST_QUAL", "QUAL", "A4.7", "A4.7sel"} | {t for t, w in awards.items() if w == "prior"}
+        for k, v in list(forced.items()) + list(decisions.items()):
+            if k in taken and prior.get(k) != v:
+                raise ValueError("a later version rewrites the earlier record of %s that it takes over (%s, "
+                                 "earlier %s)" % (k, v, prior.get(k)))
     # the earlier schedule's own keys carry forward: its F2 version (first qualified, never a later one) and the
     # recipe of each award it made
     keys = {"F2": prior.recipes["F2"] if prior is not None else variants.get("A4.5train")}
@@ -2811,6 +2831,13 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
         if v == OPERATIONAL and st.get(disp_src.get(k)) in VALID:
             raise ValueError("conflicting events: an exhaustion event on %s whose source has a valid record (%s)"
                              % (k, st.get(disp_src.get(k))))
+    for t in CONTINUES:   # an unnamed continuation continues the first of its predecessors that passed,
+        # resolved before any selection is judged, so a named candidate is checked on its actual chain
+        if t not in named_preds and st.get(t) not in (None, UNAVAILABLE) and st.get(preds[t]) != "PASS":
+            alt = next((x for x in CONTINUES[t] if st.get(x) == "PASS"), None)
+            if alt is not None:
+                return simulate(G, forced, decisions, ct, variants_in, terminal_first, registrations, selected_in,
+                                dict(named_preds, **{t: alt}), prior, awards_in)
     for c, sel in selected.items():   # an unnamed existential recipe is the first eligible route's own recipe
         if sel == ANY and c not in (variants_in or {}):
             elig = [x for x in SELECTORS[c] if c not in ancestry(G, x, {}) and st.get(SELECTORS[c][x]) == "PASS"
@@ -2829,20 +2856,37 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
         if not ok:
             raise ValueError("%s ran on a selection naming %s, but no such candidate with its whole stage chain and "
                              "its own selector passed with recipe %s" % (c, sel, variants[c]))
-    for t in CONTINUES:   # an unnamed continuation continues the first of its predecessors that passed
-        if t not in named_preds and st.get(t) not in (None, UNAVAILABLE) and st.get(preds[t]) != "PASS":
-            alt = next((x for x in CONTINUES[t] if st.get(x) == "PASS"), None)
-            if alt is not None:
-                return simulate(G, forced, decisions, ct, variants_in, terminal_first, registrations, selected_in,
-                                dict(named_preds, **{t: alt}), prior, awards_in)
     for t in CONTINUES:   # a continuation never stands on a predecessor that did not pass
         if st.get(t) not in (None, UNAVAILABLE) and st.get(preds[t]) != "PASS":
             raise ValueError("%s ran as a continuation of %s, which never passed" % (t, preds[t]))
     for k, v in forced.items():   # an infeasibility record needs its evidence, never a bare optional name
-        if v == UNAVAILABLE and k in TEMPLATE_PROFILES and all(edge_ok(G, k, d, st, ct, variants)
-                                                                  for d in G[k]["deps"]):
-            raise ValueError("%s closed UNAVAILABLE although every prerequisite of its %s profile is met; an "
-                             "infeasibility record needs its evidence" % (k, variants.get(k)))
+        if v != UNAVAILABLE:
+            continue
+        unmet = [d["on"] for d in G[k]["deps"] if not edge_ok(G, k, d, st, ct, variants)]
+
+        def definitive(x):   # the absence rests on a recorded negative result, never on waiting alone
+            return any(st.get(y) in ("FAIL", "INCONCLUSIVE", TECH, UNAVAILABLE)
+                       for y in ancestry(G, x, {}) | {x})   # a fresh walk: a shared memo is partial on loops
+        pending = [x for x in unmet if G[x]["kind"] in ("authorization", "decision")]
+        if pending:   # a pending approval or ruling is waiting, never infeasibility
+            raise ValueError("%s closed UNAVAILABLE while %s is still pending; a pending approval or ruling is "
+                             "never an infeasibility record" % (k, ", ".join(pending)))
+        if k in TEMPLATE_PROFILES:   # its evidence: its profile's data not admitted, or, for a continuation, no
+            # certified continuation; every other prerequisite (design, start, lock) met
+            # a continuation's certificate chain (its initializer and stage certificate) rests on its predecessors
+            init = [d["on"] for d in G[k]["deps"] if k in CONTINUES and (d["on"] in CONTINUES[k] or any(
+                p in ancestry(G, d["on"], {}) for p in CONTINUES[k]))]
+            evidence = [x for x in unmet if (is_component(x) or x in init) and definitive(x)]
+            other = [x for x in unmet if x not in evidence and not ((is_component(x) or x in init))]
+            if not evidence or other:
+                raise ValueError("%s closed UNAVAILABLE with %s; an infeasibility record needs its profile's data "
+                                 "not admitted%s, with every other prerequisite met" % (
+                                     k, "its %s profile's data admitted" % variants.get(k) if not evidence
+                                     else "unmet prerequisites %s" % ", ".join(other),
+                                     " or no certified continuation" if k in CONTINUES else ""))
+        elif not any(definitive(x) for x in unmet):
+            raise ValueError("%s closed UNAVAILABLE without a recorded negative result behind an unmet prerequisite; "
+                             "an infeasibility record needs its evidence, never waiting alone" % k)
     out = Schedule(st)
     out.recipes = {k: (variants[k] if k in RECIPE_CONSUMERS else recipe_of(k)) for k in variants}
     out.recipes.update({k: keys[k] for k in ("F2", "T4", "T8")})
@@ -3510,6 +3554,15 @@ if __name__ == "__main__":
         ("INV the plain compared set includes unrun map candidates", "the composite subject SELECTED_SET binds",
          lambda c: c["COMPOSITES"].__setitem__("SELECTED_SET", (("selected_set", ("A4.4arm0", "A4.4armN",
                                                                                   "A4.4armRaw", "A4.6")),))),
+        ("INV a block swap names a configuration check instead of the released file",
+         "A2.4swap executes on A2.1cfg.prism, which emits no registered artifact",
+         lambda c: c["TASK_ASSETS"].__setitem__("A2.4swap", (("A1.1", "A2.1cfg.prism"), False, "development evidence"))),
+        ("INV the Boole projection names a configuration check instead of Boole's file",
+         "A2.4 must bind every comparison subject",
+         lambda c: c["TASK_ASSETS"].__setitem__("A2.4", (("A1.1", "A2.1cfg.boole"), False, "development evidence"))),
+        ("INV a released file's structure names its preflight", "CHILD.relprism.struct executes on A2.3pre, which emits",
+         lambda c: c["TASK_ASSETS"].__setitem__("CHILD.relprism.struct", (("A2.3pre", "RELEASED_FILE.prism"), False,
+                                                                           "development evidence"))),
         ("INV a registry bound as one model", "binds a registry as if it were one model",
          lambda c: c["COMPOSITES"].__setitem__("T6_REG", (("all", ("registered T6 comparator checkpoints",)),))),
         ("an initializer's start record loses a prerequisite", "the initializer INIT.A4.3 rests on",
@@ -3542,6 +3595,14 @@ if __name__ == "__main__":
            "%d rows, %d classes, unmatched %s" % (len(heads), len(ASSET_CLASSES),
                                                    sorted(set(ASSET_CLASSES) - set(lead))))
 
+    MAP_GUIDED.add("A4.5train")
+    try:
+        got = full_check(N, DECL, CT, None)
+    finally:
+        MAP_GUIDED.discard("A4.5train")
+    report("A plain node hidden in the reviewed map-guided list is refused as stale",
+           any("map-guided entry A4.5train rests on no map-track work" in x for x in got), str(got[:2]))
+
     INDEPENDENT.append(("A3.1", "NO_SUCH_NODE"))
     try:
         got = full_check(N, DECL, CT, None)
@@ -3560,6 +3621,7 @@ if __name__ == "__main__":
     report("Before planning closes, no task runs", not any(
         N[k]["kind"] == "task" for k in sim(decisions={"PLAN_CLOSED": "BLOCKED"})))
     PRIOR_FAILED_F2 = sim(forced={"F2": "FAIL"})   # guarded: a refused baseline is a recorded failure
+    PRIOR_DEFAULT = sim()
     UNCONDITIONAL_DECISION = next(k for k in sorted(N) if N[k]["kind"] == "decision" and k not in CONDITIONAL)
     for fixture, label in (
             (dict(forced={"A1.1": UNAVAILABLE}), "UNAVAILABLE on a node with no optional disposition"),
@@ -3607,6 +3669,26 @@ if __name__ == "__main__":
                   selected={"A4.5train": "A4.4arm0"}), "J08 the pilot closed infeasible with its teacher targets admitted"),
             (dict(forced={"A4.4pilot": UNAVAILABLE}), "J10 an infeasibility record with no evidence"),
             (dict(forced={"A4.4armRaw": UNAVAILABLE}), "an optional raw arm closed infeasible with its raw text admitted"),
+            (dict(forced={"RA_race": BLOCKED, "A4.4armRaw": UNAVAILABLE}),
+             "K2 an arm closed infeasible while its run authorization is pending"),
+            (dict(forced={"RA_race": BLOCKED, "A4.4pilot": UNAVAILABLE}),
+             "K3 the pilot closed infeasible while its run authorization is pending"),
+            (dict(forced={"RACE_DESIGN": BLOCKED, "A4.4armRaw": UNAVAILABLE}),
+             "K4 an arm closed infeasible because the race design is not yet frozen"),
+            (dict(forced={"RA_race": BLOCKED, "A4.4armN": UNAVAILABLE}),
+             "K5 a later stage closed infeasible while its predecessors wait for approval"),
+            (dict(forced={"A4.3": UNAVAILABLE}), "K7 the proxy pilots closed unavailable with everything present"),
+            (dict(forced={"A4.4cut": UNAVAILABLE}), "K10 the cut closed unavailable with first-stage checkpoints present"),
+            (dict(forced={"TDATA.race.raw": BLOCKED, "A4.4armRaw": UNAVAILABLE}),
+             "K9 the raw arm closed infeasible while its raw text is only pending"),
+            (dict(forced={"PROXY_PIN": BLOCKED, "A4.3": UNAVAILABLE}),
+             "K9 the proxy pilots closed unavailable while the pin is only pending"),
+            (dict(forced={"A4.7sel": "FAIL"}, selected={"A4.5train": "A4.7"}, prior=PRIOR_DEFAULT),
+             "K8 a later version rewrites the earlier selection of the candidate it confirms"),
+            (dict(forced={"F2": "FAIL"}, prior=PRIOR_DEFAULT), "K8 a later version rewrites the earlier freeze it keeps"),
+            (dict(forced={"A4.1Lf.rtn": UNAVAILABLE}), "K7 a forward ladder closed unavailable with everything present"),
+            (dict(forced={"RA_diag": BLOCKED, "A4.1Lf.rtn": UNAVAILABLE}),
+             "K7 a forward ladder closed unavailable while its authorization is pending"),
             (dict(forced={"A4.4arm0": "FAIL"}, variants={"A4.4armN": "onpol", "A4.5train": ("kl", "onpol")},
                   selected={"A4.5train": "A4.4armN"}), "J23 a staged recipe standing on a failed KL predecessor"),
             (dict(forced={"x": ["PASS"]}), "E10 a forced value of the wrong type"),
@@ -3690,13 +3772,13 @@ if __name__ == "__main__":
             refused = True
         S.append(("P0-01 N10-03: an exhaustion event beside a valid score (even the schedule's default) is refused as "
                   "a conflict, never silently overridden", refused))
-        s = st(**{"A4.3": UNAVAILABLE})
-        S.append(("No proxy pilots, by its registered disposition: the race goes on",
+        s = st(**{"PROXY_PIN": "FAIL", "A4.3": UNAVAILABLE})
+        S.append(("No proxy pilots (the proxy model cannot be pinned), by its registered disposition: the race goes on",
                   ran("A4.4", s) and ran("A4.2", s)))
         s = st(**{"A4.3": BLOCKED})
         S.append(("P1-12: proxy pilots pending with no disposition: early recovery still runs", ran("A3.1", s)))
-        s = st(**{"B4p": UNAVAILABLE})
-        S.append(("No first parent measurement: the freeze and both family maps go on",
+        s = st(**{"B4.basis": "FAIL", "B4p": UNAVAILABLE})
+        S.append(("No first parent measurement (no certified basis): the freeze and both family maps go on",
                   ran("B13freeze", s) and ran("MAP-LFM2", s) and ran("MAP-LFM3", s)))
         s = st(LABEL_TOOL="FAIL", B6model=UNAVAILABLE)
         S.append(("N10-07: no label tool: the native routes give Qwen, family and child discovery; the maps go on",
@@ -3892,6 +3974,18 @@ if __name__ == "__main__":
         s = sv(dict(NO_TEACHER, **{"A4.4arm0": UNAVAILABLE}), selected={"A4.5train": "A4.4armRaw"})
         S.append(("P1-08 3A5: no teacher targets: the reduced design selects the raw arm, and T3 is not awarded",
                   ran("A4.4", s) and ran("A4.4audit", s) and not ran("T3", s)))
+        s = sv({"A4.4arm0": "FAIL", "A4.4armRaw": "FAIL", "A4.4armN": UNAVAILABLE, "A4.4cut": UNAVAILABLE})
+        S.append(("P1-08 3A5: both first-stage arms fail validly: the cut and the later stage close by their registered "
+                  "records, the race completes, nothing is selected from it and T3 is not awarded",
+                  s.get("A4.4armN") == UNAVAILABLE and ran("RACE_COMPLETE", s) and not ran("A4.4", s)
+                  and not ran("T3", s)))
+        s = sv({"A4.4pilot": "FAIL", "A4.4arm0": UNAVAILABLE, "A4.4armN": UNAVAILABLE})
+        S.append(("P1-08 3A5: the fixed KL pilot fails validly: the teacher arms close by their records, the race "
+                  "completes, the raw recipe is confirmed and T3 is not awarded", ran("RACE_COMPLETE", s)
+                  and s.recipes["A4.5train"] == ("raw",) and ran("A4.5train", s) and not ran("T3", s)))
+        s = sv({"A4.4cut": "FAIL", "A4.4armN": UNAVAILABLE})
+        S.append(("P1-08 3A5: the precommitted cut certifies no continuation: the later stage closes by its record",
+                  s.get("A4.4armN") == UNAVAILABLE))
         s = sv({"A4.4pilot": "FAIL"})
         S.append(("P1-08 3A5: a P6 start trains without the fixed KL pilot; the teacher arms wait for it",
                   ran("A4.startP6", s) and not ran("A4.4arm0", s)))
@@ -3950,8 +4044,7 @@ if __name__ == "__main__":
         except ValueError:
             ok = True
         S.append(("P1-08 3A1: a continuation stage on a failed predecessor is never a selectable candidate", ok))
-        s = simulate(forced={"A4.4arm0": "FAIL"}, variants={"A4.4armN": "onpol"},
-                     predecessors={"A4.4armN": "A4.4armRaw"}, selected={"A4.5train": "A4.4armN"})
+        s = simulate(forced={"A4.4arm0": "FAIL"}, variants={"A4.4armN": "onpol"}, selected={"A4.5train": "A4.4armN"})
         S.append(("P1-08 3A1: an on-policy stage from the passed raw arm carries raw then on-policy",
                   s.recipes["A4.5train"] == ("raw", "onpol") and ran("A4.5train", s)))
         s = sv({"A4.4cut": "FAIL"}, {"A4.4arm0": "kl", "A4.4armN": "onpol"})
