@@ -195,15 +195,15 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | A1.3rel.boole | evaluator | qwen | score | RA_eval | none | F0rel.boole | none | restricted evidence |
 | A1.3rel.prism | evaluator | qwen, prism | score | RA_eval | none | F0rel.prism | none | restricted evidence |
 | A1.3tern | evaluator | qwen | score | RA_eval | none | A1.2import.tern | none | restricted evidence |
-| A1.4 | dev | qwen | fwd, kl, pilotV, readD, teacherQ | RA_pilot | none | A1.1 | none | development evidence |
+| A1.4 | dev | qwen | fwd, kl, pilotV, readD, teacherQ | RA_pilot | none | A1.1, PILOT_PAIR | none | development evidence |
 | A1.5 | dev | qwen | readT, teacherQ, train | RA_pilot | none | INIT.A1.5 | kept with the run | development evidence |
 | A1.5desc | steward_priv | qwen | embed | RA_data | none | A1.5gen, screen embedding model | none | steward record |
 | A1.5gen | dev | qwen | genTeacher, teacherQ | RA_data | none | A1.1 | none | development evidence |
 | A1.7 | dev | qwen | teacherQ, train | RA_pilot | none | INIT.A1.7 | kept with the run | development evidence |
-| A2.3 | dev | qwen, prism | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A2.3pre, RTN | none | development evidence |
-| A2.3.boole | dev | qwen, boole | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A2.3pre.boole, RTN | none | development evidence |
-| A2.3pre | dev | qwen, prism | fwdFix, teacherQ | RA_ref | none | A1.1, A2.1cfg.prism, FIXTURE | none | development evidence |
-| A2.3pre.boole | dev | qwen | fwdFix, teacherQ | RA_ref | none | A1.1, A2.1cfg.boole, FIXTURE | none | development evidence |
+| A2.3 | dev | qwen, prism | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A1.1, A1.2import.prism, RTN | none | development evidence |
+| A2.3.boole | dev | qwen, boole | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A1.1, A1.2import.boole, RTN | none | development evidence |
+| A2.3pre | dev | qwen, prism | fwdFix, teacherQ | RA_ref | none | A1.1, A1.2import.prism, FIXTURE | none | development evidence |
+| A2.3pre.boole | dev | qwen | fwdFix, teacherQ | RA_ref | none | A1.1, A1.2import.boole, FIXTURE | none | development evidence |
 | A2.4 | dev | qwen, boole | fwd, pack, pilotV, teacherQ | RA_diag | none | A1.1, A2.1cfg.boole | none | development evidence |
 | A2.4swap | dev | qwen | fwd, interv, readD, teacherQ | RA_diag | B3 | A1.1, A2.1cfg.prism | none | development evidence |
 | A3.1 | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | INIT.A3.1 | kept with the run | development evidence |
@@ -222,8 +222,8 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | A3.score.prism | evaluator | qwen, prism | score | RA_eval | none | A3.confirm.prism | none | restricted evidence |
 | A3.sel.boole | dev | qwen, boole | fwd, kl, selV, teacherQ | RA_recovery | none | REC_CAND.boole | none | development evidence |
 | A3.sel.prism | dev | qwen, prism | fwd, kl, selV, teacherQ | RA_recovery | none | REC_CAND.prism | none | development evidence |
-| A4.1Lf.cov | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | A4.1cov | none | development evidence |
-| A4.1Lf.rtn | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | RTN | none | development evidence |
+| A4.1Lf.cov | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | A1.1, A4.1cov | none | development evidence |
+| A4.1Lf.rtn | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | A1.1, RTN | none | development evidence |
 | A4.1Lr.cov | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.A4.1Lr.cov | kept with the run | development evidence |
 | A4.1Lr.rtn | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.A4.1Lr.rtn | kept with the run | development evidence |
 | A4.1cov | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_diag | none | A1.1 | none | development evidence |
@@ -314,8 +314,8 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | B3 | dev | qwen | fwd, readD, teacherQ | RA_ref | none | A1.1 | none | development evidence |
 | B3.parity | dev | qwen | fwdFix | RA_ref | none | B1 | none | development evidence |
 | B4.basis | dev | qwen | dict, fwd, readD | RA_map | B3 | A1.1 | none | development evidence |
-| B4d | dev | qwen | fwd, readD, teacherQ | RA_map | none | A2.3pre, RTN | none | development evidence |
-| B4d.boole | dev | qwen | fwd, readD, teacherQ | RA_map | none | A2.3pre.boole, RTN | none | development evidence |
+| B4d | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1, A1.2import.prism, RTN | none | development evidence |
+| B4d.boole | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1, A1.2import.boole, RTN | none | development evidence |
 | B4p | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 | none | development evidence |
 | B5native | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 | none | development evidence |
 | B5overlay | dev | qwen | dict, fwd, readD | RA_map | B3 | A1.1 | none | development evidence |
@@ -410,69 +410,84 @@ Every task below also needs: the pinned executable stack of its operations (runt
 
 ## 3. Composite subjects and objective profiles
 
-A composite subject is a frozen, admitted or locked artifact that resolves to exact model identities; the gate verifies each constituent's identity before the task runs. An entry that is neither a node nor a composite is an inventory model identity (`inventory.md`, sections 4 and 8).
+A composite subject is a frozen, admitted or locked artifact that resolves to exact model identities. Each constituent group states how it binds: all (every member), one of (exactly one member of the explicit alternative set, the one registered for that instance), selected set (the members one selector version actually compared; an unrun optional candidate is not a constituent) or registry (the exact admitted entries the registry selects, filtered by family). The gate resolves the declared required constituents, never the union of all possible producers, and verifies each one's identity, lineage and purpose before the task runs. An entry that is neither a node nor a composite is an inventory model identity, valid only for its registered family and purpose (`inventory.md`, sections 1A, 4 and 8).
 
-| Composite | Resolves to |
+| Composite | Binds |
 |---|---|
-| A2.4adm | A2.4 |
-| B13.lfm2.lock | A5.lfm2.pin |
-| B13.lfm2.struct | A5.lfm2.pin |
-| B13.lfm3.lock | A5.lfm3.pin |
-| B13.lfm3.struct | A5.lfm3.pin |
-| CHILD.lfm2.struct | A5.lfm2.pin, X2_FILE.lfm2 |
-| CHILD.lfm3.struct | A5.lfm3.pin, X2_FILE.lfm3 |
-| CHILD.qwen.struct | A1.1, X2_FILE |
-| CHILD.relboole.struct | A1.1, RELEASED_FILE.boole |
-| CHILD.relprism.struct | A1.1, RELEASED_FILE.prism |
-| CLAIM_CAND.lfm2 | A5.lfm2.conv, A5.lfm2.pin |
-| CLAIM_CAND.lfm3 | A5.lfm3.conv, A5.lfm3.pin |
-| CLAIM_CAND.qwen | A1.1, A3.confirm.boole, A3.confirm.prism, A4.5train |
-| F0 | A1.1 |
-| F0rel.boole | A1.1, A1.2import.boole |
-| F0rel.prism | A1.1, A1.2import.prism |
-| FAM_LOCK.lfm2 | A5.lfm2.pin |
-| FAM_LOCK.lfm3 | A5.lfm3.pin |
-| PARENT_ARCHIVE.lfm2 | A5.lfm2.pin |
-| PARENT_ARCHIVE.lfm3 | A5.lfm3.pin |
-| PARENT_ARCHIVE.qwen | A1.1 |
-| SELECTED_SET | A4.4arm0, A4.4armN, A4.4armRaw, A4.6, A4.6einit |
-| T6_REG | registered T6 comparator checkpoints |
-| X5 | A1.1, X2_FILE |
-| X5.lfm2 | A5.lfm2.pin, X2_FILE.lfm2 |
-| X5.lfm3 | A5.lfm3.pin, X2_FILE.lfm3 |
-| X5.relboole | A1.1, A1.2import.boole |
-| X5.relprism | A1.1, A1.2import.prism |
+| A2.4adm | all of A2.4 |
+| B13.lfm2.lock | all of A5.lfm2.pin |
+| B13.lfm2.struct | all of A5.lfm2.pin |
+| B13.lfm3.lock | all of A5.lfm3.pin |
+| B13.lfm3.struct | all of A5.lfm3.pin |
+| CHILD.lfm2.struct | all of A5.lfm2.pin, X2_FILE.lfm2 |
+| CHILD.lfm3.struct | all of A5.lfm3.pin, X2_FILE.lfm3 |
+| CHILD.qwen.struct | all of A1.1, X2_FILE |
+| CHILD.relboole.struct | all of A1.1, RELEASED_FILE.boole |
+| CHILD.relprism.struct | all of A1.1, RELEASED_FILE.prism |
+| CLAIM_CAND.lfm2 | all of A5.lfm2.conv, A5.lfm2.pin |
+| CLAIM_CAND.lfm3 | all of A5.lfm3.conv, A5.lfm3.pin |
+| CLAIM_CAND.qwen | all of A1.1; one of A3.confirm.boole, A3.confirm.prism, A4.5train |
+| F0 | all of A1.1 |
+| F0rel.boole | all of A1.1, A1.2import.boole |
+| F0rel.prism | all of A1.1, A1.2import.prism |
+| FAM_LOCK.lfm2 | all of A5.lfm2.pin |
+| FAM_LOCK.lfm3 | all of A5.lfm3.pin |
+| PARENT_ARCHIVE.lfm2 | all of A5.lfm2.pin |
+| PARENT_ARCHIVE.lfm3 | all of A5.lfm3.pin |
+| PARENT_ARCHIVE.qwen | all of A1.1 |
+| SELECTED_SET | the selected set of A4.4arm0, A4.4armN, A4.4armRaw |
+| T6_REG | the registry registered T6 comparator checkpoints |
+| X5 | all of A1.1, X2_FILE |
+| X5.lfm2 | all of A5.lfm2.pin, X2_FILE.lfm2 |
+| X5.lfm3 | all of A5.lfm3.pin, X2_FILE.lfm3 |
+| X5.relboole | all of A1.1, A1.2import.boole |
+| X5.relprism | all of A1.1, A1.2import.prism |
 
 Each training template's approved objective profiles (`workflow.py`, TEMPLATE_PROFILES; the first is the scenario default). Its component ports are exactly their union and its mandatory ports exactly their intersection.
 
 | Template | Approved profiles |
 |---|---|
-| A3.1 | kl |
+| A3.1 | kl, teacher_answer_ce |
 | A3.2 | kl, kl_raw |
 | A3.3early | onpol |
 | A3.3late | onpol |
-| A3.4 | kl |
+| A3.4 | kl, teacher_answer_ce |
 | A3.4b | kl, kl_raw |
-| A3.confirm.boole | kl, kl_raw |
-| A3.confirm.prism | kl, kl_raw, onpol, kl_then_onpol |
+| A3.confirm.boole | kl, teacher_answer_ce, kl_raw |
+| A3.confirm.prism | kl, teacher_answer_ce, kl_raw, onpol |
 | A4.1Lr.cov | kl |
 | A4.1Lr.rtn | kl |
 | A4.4arm0 | kl, verified_ce, kl_verified, teacher_answer_ce, kl_raw |
-| A4.4armN | kl, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A4.4armN | kl, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, raw |
 | A4.4armRaw | raw |
 | A4.4pilot | kl |
-| A4.5train | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A4.5train | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
 | A4.6 | kl |
 | A4.6einit | kl |
-| A4.7 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A4.7 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
 | A4.startP6 | kl |
-| A5.lfm2.conv | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
-| A5.lfm3.conv | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
-| A6.fresh.T4 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
-| A6.fresh.T5a | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
-| A6.fresh.T5b | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
-| A6.fresh.T8 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
-| A6.replay.T4 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
-| A6.replay.T5a | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
-| A6.replay.T5b | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
-| A6.replay.T8 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol, kl_then_onpol |
+| A5.lfm2.conv | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A5.lfm3.conv | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A6.fresh.T4 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A6.fresh.T5a | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A6.fresh.T5b | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A6.fresh.T8 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A6.replay.T4 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A6.replay.T5a | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A6.replay.T5b | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+| A6.replay.T8 | kl, raw, verified_ce, kl_verified, teacher_answer_ce, kl_raw, onpol |
+
+A complete recipe is the ordered tuple of its stage profiles. A continuation stage starts from the exact passed checkpoint of one named predecessor, and its recipe is that predecessor's complete recipe followed by its own stage (`workflow.py`, CONTINUES). A confirmation runs exactly the complete recipe of the candidate its own selector chose (SELECTORS).
+
+| Continuation | Predecessors |
+|---|---|
+| A3.2 | A3.1 |
+| A3.3late | A3.2 |
+| A3.4b | A3.4 |
+| A4.4armN | A4.4arm0, A4.4armRaw |
+
+| Confirmation | Candidate: its selector |
+|---|---|
+| A3.confirm.boole | A3.4: A3.sel.boole; A3.4b: A3.sel.boole |
+| A3.confirm.prism | A3.1: A3.sel.prism; A3.2: A3.sel.prism; A3.3early: A3.sel.prism; A3.3late: A3.sel.prism |
+| A4.5train | A4.4arm0: A4.4; A4.4armN: A4.4; A4.4armRaw: A4.4; A4.6: A4.6sel; A4.6einit: A4.6sel; A4.7: A4.7sel |

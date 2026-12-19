@@ -1,0 +1,83 @@
+Static baseline []
+J01 late raw stage required by frozen checkpoint schedule ValueError an unregistered objective variant for A4.4armN: 'raw' (approved ['kl', 'kl_raw', 'kl_verified', 'onpol', 'teacher_answer_ce', 'verified_ce'])
+J02 staged KL+onpolicy candidate confirmed as only onpolicy ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'PASS', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'PASS', 'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'PASS', 'RACE_COMPLETE': 'PASS', 'A4.4': 'PASS', 'A4.5train': 'PASS', 'A4.5score': 'PASS', 'QUAL': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm3.conv': 'PASS', 'A6.fresh.T4': 'PASS', 'A6.fresh.T8': 'PASS'}
+J03 late Prism recovery from KL+raw stage confirmed as onpolicy ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'PASS', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'PASS', 'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'PASS', 'RACE_COMPLETE': 'PASS', 'A4.4': 'PASS', 'A4.5train': 'PASS', 'A4.5score': 'PASS', 'QUAL': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm3.conv': 'PASS', 'A6.fresh.T4': 'PASS', 'A6.fresh.T8': 'PASS'}
+J04 frozen objective absent from all successful candidate recipes ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'NOT_RUN', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'PASS', 'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'UNAVAILABLE', 'RACE_COMPLETE': 'PASS', 'A4.4': 'PASS', 'A4.5train': 'PASS', 'A4.5score': 'PASS', 'QUAL': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm3.conv': 'PASS', 'A6.fresh.T4': 'PASS', 'A6.fresh.T8': 'PASS'}
+J05 unsupported label-only recovery control ValueError an unregistered objective variant for A3.1: 'teacher_answer_ce' (approved ['kl'])
+J06 conflicting valid forced result and failed prerequisite ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'PASS', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'PASS', 'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'PASS', 'RACE_COMPLETE': 'PASS', 'A4.4': 'PASS', 'A4.5train': 'PASS', 'A4.5score': 'NOT_RUN', 'QUAL': 'NOT_RUN', 'F2': 'NOT_RUN', 'A5.lfm2.conv': 'NOT_RUN', 'A5.lfm3.conv': 'NOT_RUN', 'A6.fresh.T4': 'NOT_RUN', 'A6.fresh.T8': 'NOT_RUN'}
+J07 selected map candidate with its selector blocked, plain selection available ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'PASS', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'PASS', 'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'PASS', 'RACE_COMPLETE': 'PASS', 'A4.4': 'PASS', 'A4.5train': 'PASS', 'A4.5score': 'PASS', 'QUAL': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm3.conv': 'PASS', 'A6.fresh.T4': 'PASS', 'A6.fresh.T8': 'PASS'}
+J08 KL stage marked infeasible although teacher targets verified ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'PASS', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'UNAVAILABLE', 'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'NOT_RUN', 'RACE_COMPLETE': 'NOT_RUN', 'A4.4': 'NOT_RUN', 'A4.5train': 'NOT_RUN', 'A4.5score': 'NOT_RUN', 'QUAL': 'NOT_RUN', 'F2': 'NOT_RUN', 'A5.lfm2.conv': 'NOT_RUN', 'A5.lfm3.conv': 'NOT_RUN', 'A6.fresh.T4': 'NOT_RUN', 'A6.fresh.T8': 'NOT_RUN'}
+J09 staged KL plus raw then onpolicy missing profile ValueError A4.5train runs kl_then_onpol, but its selection names A4.4armN, whose recipe is ['onpol']
+J10 teacher-dependent P6 can train without fixed KL pilot ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'PASS', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'UNAVAILABLE', 'A4.4arm0': 'NOT_RUN', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'NOT_RUN', 'RACE_COMPLETE': 'NOT_RUN', 'A4.4': 'NOT_RUN', 'A4.5train': 'NOT_RUN', 'A4.5score': 'NOT_RUN', 'QUAL': 'NOT_RUN', 'F2': 'NOT_RUN', 'A5.lfm2.conv': 'NOT_RUN', 'A5.lfm3.conv': 'NOT_RUN', 'A6.fresh.T4': 'NOT_RUN', 'A6.fresh.T8': 'NOT_RUN'}
+Jgraph A3.1 waits B8.all ["oracle: A3.1 must wait for Track B work: ['B4.basis', 'B5native', 'B5overlay', 'B6']"]
+Jgraph A3.3early waits B8.all []
+Jgraph A4.startgen waits B13freeze ['oracle: the plain route A4.startgen waits on some legal objective for the map-track work B13freeze, B5native, SITES.qwen']
+Jgraph A4.3 waits B8.all []
+Jgraph A4.4audit waits B8.all []
+Jgraph A5.check350 waits B8.all ['A5.check350 crosses fam lfm2 -> B8.all qwen without a registered crossing', 'oracle: the plain route A5.lfm2.conv waits on some legal objective for the map-track work B4.basis, B5native, B5overlay, B6, B6native, B8.all, B8.confirm, B8.role, B8.roletest, B8.site, MAP-L-sites, SITES.qwen', 'oracle: the plain route A5.lfm3.conv waits on some legal objective for the map-track work B4.basis, B5native, B5overlay, B6, B6native, B8.all, B8.confirm, B8.role, B8.roletest, B8.site, MAP-L-sites, SITES.qwen', 'oracle: the plain route A5.lfm2.score waits on some legal objective for the map-track work B4.basis, B5native, B5overlay, B6, B6native, B8.all, B8.confirm, B8.role, B8.roletest, B8.site, MAP-L-sites, SITES.qwen', 'oracle: the plain route A5.lfm3.score waits on some legal objective for the map-track work B4.basis, B5native, B5overlay, B6, B6native, B8.all, B8.confirm, B8.role, B8.roletest, B8.site, MAP-L-sites, SITES.qwen', "oracle: A5.lfm2.conv must wait for Track B work: ['B4.basis', 'B5native', 'B5overlay', 'B6']", "oracle: A5.lfm3.conv must wait for Track B work: ['B4.basis', 'B5native', 'B5overlay', 'B6']"]
+Jgraph A4.4armRaw waits A4.4pilot ['oracle: A4.4armRaw must not rest on A1.5', 'oracle: A4.4armRaw must not rest on ADMIT_TGEN', 'oracle: A4.4armRaw must not rest on A4.4pilot', 'oracle: A4.4armRaw must not rest on A1.5desc', 'oracle: A4.4armRaw must not wait for A1.5desc', 'oracle: A4.4armRaw must not wait for A1.5', 'oracle: A4.4armRaw must not wait for A1.5gen', 'oracle: A4.5train must not wait for A1.5']
+J11 wrong exact subject for B4d (RTN not released) []
+J12 changed composite to wrong parent earlier ancestor []
+J13 missing comparator as pilot subject []
+J14 cross-family external identity for pin []
+J15 unrelated inventory model used for embedding screen []
+J21 raw text unavailable, explicit infeasibility certificate on the raw arm ValueError UNAVAILABLE forced on a node with no registered optional disposition: A4.4armRaw
+J22 early recovery candidate can select pure on-policy correctly ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'PASS', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'PASS', 'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'PASS', 'RACE_COMPLETE': 'PASS', 'A4.4': 'PASS', 'A4.5train': 'PASS', 'A4.5score': 'PASS', 'QUAL': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm3.conv': 'PASS', 'A6.fresh.T4': 'PASS', 'A6.fresh.T8': 'PASS'}
+SUBJECT A1.4 (('A1.1',), False, 'development evidence') direct [{'on': 'F1p', 'need': 'pass'}, {'on': 'A1.1', 'need': 'pass'}, {'on': 'B3', 'need': 'pass'}, {'on': 'ADMIT_VPILOT', 'need': 'pass'}, {'on': 'A1.4write', 'need': 'pass'}, {'on': 'PILOT_PAIR', 'need': 'pass'}, {'on': 'ADMIT_D', 'need': 'pass'}, {'on': 'RA_pilot', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+SUBJECT A2.3 (('A2.3pre', 'RTN'), False, 'development evidence') direct [{'on': 'A2.3pre', 'need': 'pass'}, {'on': 'B3', 'need': 'pass'}, {'on': 'ADMIT_D', 'need': 'pass'}, {'on': 'RTN', 'need': 'pass'}, {'on': 'RA_diag', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+SUBJECT A2.3.boole (('A2.3pre.boole', 'RTN'), False, 'development evidence') direct [{'on': 'A2.3pre.boole', 'need': 'pass'}, {'on': 'B3', 'need': 'pass'}, {'on': 'ADMIT_D', 'need': 'pass'}, {'on': 'RTN', 'need': 'pass'}, {'on': 'RA_diag', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+SUBJECT B4d (('A2.3pre', 'RTN'), False, 'development evidence') direct [{'on': 'B4p', 'need': 'done'}, {'on': 'BASIS', 'need': 'pass'}, {'on': 'A2.3pre', 'need': 'pass'}, {'on': 'RTN', 'need': 'pass'}, {'on': 'ADMIT_D', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+SUBJECT B4d.boole (('A2.3pre.boole', 'RTN'), False, 'development evidence') direct [{'on': 'B4p', 'need': 'done'}, {'on': 'BASIS', 'need': 'pass'}, {'on': 'A2.3pre.boole', 'need': 'pass'}, {'on': 'RTN', 'need': 'pass'}, {'on': 'ADMIT_D', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+SUBJECT A4.4audit (('SELECTED_SET',), False, 'restricted evidence') direct [{'on': 'SELECTED_SET', 'need': 'pass'}, {'on': 'RESERVE_AUDITOR_READY', 'need': 'pass'}, {'on': 'ADMIT_VAUDIT.1', 'need': 'pass'}, {'on': 'B3', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+SUBJECT H_CONFIRM.qwen (('CLAIM_CAND.qwen',), False, 'restricted evidence') direct [{'on': 'H_ADMIT.qwen', 'need': 'pass'}, {'on': 'H_CLAIM.qwen', 'need': 'pass'}, {'on': 'CLAIM_CAND.qwen', 'need': 'pass'}, {'on': 'EVALUATOR', 'need': 'pass'}, {'on': 'RULER_INTEGRITY_CORE', 'need': 'pass'}, {'on': 'RA_eval', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+PORT PILOT_PAIR ('legal_fixed_file', ('A1.2import.prism', 'A4.1cov', 'RTN'), (('A1.4', 'pass'),))
+PORT CLAIM_CAND.qwen ('claim_candidate_qwen', ('A3.confirm.boole', 'A3.confirm.prism', 'A4.5train'), (('H_CONFIRM.qwen', 'pass'),))
+PORT SELECTED_SET ('selected_set', ('A4.4',), (('A4.4audit', 'pass'),))
+PORT RECIPE_SEL ('recipe_selection', ('A4.4', 'A4.6sel', 'A4.7sel'), (('A4.5train', 'pass'), ('INIT.conf', 'pass'), ('REQ.a45', 'pass')))
+PORT ARM_CKPT ('arm_checkpoint', ('A4.4arm0', 'A4.4armN', 'A4.4armRaw'), (('A4.4', 'pass'), ('A4.4cut', 'pass'), ('INIT.race.armN', 'pass')))
+PORT START_CAND ('start_candidate', ('A4.1cov', 'A4.2', 'A4.startP6', 'A4.startgen', 'RTN'), (('A4.4arm0', 'pass'), ('A4.4armRaw', 'pass'), ('A4.startsel', 'pass'), ('INIT.A4.4pilot', 'pass'), ('INIT.race.arm0', 'pass'), ('INIT.race.armRaw', 'pass'), ('INIT.race.einit', 'pass')))
+PARTIAL SUBJECT A4.4 PASS
+PARTIAL SUBJECT A4.4audit PASS
+PARTIAL SUBJECT SELECTED_SET PASS
+PARTIAL SUBJECT T3 PASS
+PARTIAL SUBJECT A4.6 NOT_RUN
+PARTIAL SUBJECT A4.6einit NOT_RUN
+PARTIAL SUBJECT CLAIM_CAND.qwen PASS
+PARTIAL SUBJECT H_CONFIRM.qwen PASS
+PARTIAL SUBJECT A3.confirm.boole NOT_RUN
+PARTIAL SUBJECT A3.confirm.prism NOT_RUN
+J19 direct full_check: ['schema: B1 kind must be a string, not list']
+J20 direct full_check: ['schema: B1 operations, campaign and outputs must be sets of names']
+J23 staged KL+onpolicy claims failed KL predecessor ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'PASS', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'PASS', 'A4.4arm0': 'FAIL', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'PASS', 'RACE_COMPLETE': 'PASS', 'A4.4': 'PASS', 'A4.5train': 'PASS', 'A4.5score': 'PASS', 'QUAL': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm3.conv': 'PASS', 'A6.fresh.T4': 'PASS', 'A6.fresh.T8': 'PASS'}
+J24 plain candidate selected despite plain selector blocked ACCEPTED {'A3.2': 'PASS', 'A3.3late': 'PASS', 'A3.confirm.prism': 'PASS', 'A4.4pilot': 'PASS', 'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4cut': 'PASS', 'A4.4armN': 'PASS', 'RACE_COMPLETE': 'PASS', 'A4.4': 'NOT_RUN', 'A4.5train': 'PASS', 'A4.5score': 'PASS', 'QUAL': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm3.conv': 'PASS', 'A6.fresh.T4': 'PASS', 'A6.fresh.T8': 'PASS'}
+J25 different T4 and T8 awards forced to one current recipe ValueError A6.replay.T4 runs kl, but its recipe key A4.5train fixes verified_ce
+J26 terminal-first cancellation of request whose scorer has not been scheduled ValueError conflicting events: a terminal-first control and another event on DISP.a45
+J27 later eligible candidate selected in later confirmation representation ValueError A4.5train cannot confirm A4.7, which comes after it; a later candidate is confirmed by its own later instance
+PILOT UNAVAILABLE A4.startP6 PASS
+PILOT UNAVAILABLE TDATA.static.teacher PASS
+PILOT UNAVAILABLE TDATA.race.teacher NOT_RUN
+PILOT UNAVAILABLE A1.5 PASS
+TYPE REFUSED forced []
+TYPE REFUSED forced {1: 'PASS'}
+TYPE REFUSED forced {'A4.5train': []}
+TYPE REFUSED forced {'A4.5train': None}
+TYPE REFUSED decisions []
+TYPE REFUSED decisions {1: 'PASS'}
+TYPE REFUSED decisions {'A4.5train': []}
+TYPE REFUSED decisions {'A4.5train': None}
+TYPE REFUSED variants []
+TYPE REFUSED variants {1: 'PASS'}
+TYPE REFUSED variants {'A4.5train': []}
+TYPE REFUSED variants {'A4.5train': None}
+TYPE REFUSED terminal_first []
+TYPE REFUSED terminal_first {1: 'PASS'}
+TYPE REFUSED terminal_first {'A4.5train': []}
+TYPE REFUSED terminal_first {'A4.5train': None}
+TYPE REFUSED registrations []
+TYPE REFUSED registrations {1: 'PASS'}
+TYPE REFUSED registrations {'A4.5train': []}
+TYPE REFUSED registrations {'A4.5train': None}
+TYPE REFUSED selected []
+TYPE REFUSED selected {1: 'PASS'}
+TYPE REFUSED selected {'A4.5train': []}
+TYPE REFUSED selected {'A4.5train': None}

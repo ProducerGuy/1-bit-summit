@@ -19453,6 +19453,22 @@
     {
      "need": "done",
      "on": "A4.4audit"
+    },
+    {
+     "need": "pass",
+     "on": "A4.4pilot"
+    },
+    {
+     "need": "pass",
+     "on": "A4.4arm0"
+    },
+    {
+     "need": "pass",
+     "on": "A4.4armRaw"
+    },
+    {
+     "need": "done",
+     "on": "A4.4cut"
     }
    ],
    "kind": "trophy",

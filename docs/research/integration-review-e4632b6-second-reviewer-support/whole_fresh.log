@@ -1,0 +1,32 @@
+J16 exit 0 340 checks, 340 passed. Static and synthetic only; no model was run. 
+  
+J17 exit 1 340 checks, 332 passed. Static and synthetic only; no model was run. 
+ FAIL N11-01: the plain confirmation under kl, with every map-track task failed, is trained and scored
+FAIL N11-01: the plain confirmation under kl_raw, with every map-track task failed, is trained and scored
+FAIL N11-01: the plain confirmation under kl_then_onpol, with every map-track task failed, is trained and scored
+FAIL N11-01: the plain confirmation under kl_verified, with every map-track task failed, is trained and scored
+FAIL N11-01: the plain confirmation under onpol, with every map-track task failed, is trained and scored
+FAIL N11-01: the plain confirmation under raw, with every map-track task failed, is trained and scored
+FAIL N11-01: the plain confirmation under teacher_answer_ce, with every map-track task failed, is trained and scored
+FAIL N11-01: the plain confirmation under verified_ce, with every map-track task failed, is trained and scored Traceback (most recent call last):
+  File "/tmp/tmp8i22drex/workflow.py", line 3644, in <module>
+    assert all(results)
+           ^^^^^^^^^^^^
+AssertionError
+
+J19 exit 1 NO SUMMARY 
+  Traceback (most recent call last):
+  File "/tmp/tmp_38rl7p0/workflow.py", line 2693, in <module>
+    kinds[v["kind"]] = kinds.get(v["kind"], 0) + 1
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+
+J20 exit 1 NO SUMMARY 
+  Traceback (most recent call last):
+  File "/tmp/tmp2_jvvn0x/workflow.py", line 2681, in <module>
+    out = {"nodes": N, "declarations": {k: {**v, "ops": sorted(v["ops"]), "ra": sorted(v["ra"]),
+                                                        ^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+
+J18 exit 0 340 checks, 340 passed. Static and synthetic only; no model was run. 
+  

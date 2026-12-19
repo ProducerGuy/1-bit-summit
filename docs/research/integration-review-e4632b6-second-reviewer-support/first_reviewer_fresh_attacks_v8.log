@@ -1,0 +1,96 @@
+OK   Y01 scope erased A4.5train
+OK   Y02 scope erased A5.lfm2.conv
+OK   Y03 input scope erased REC_SEL.prism
+OK   Y04 component made mandatory
+OK   Y05 mandatory component made conditional
+OK   Y06 D6 removed from INIT.conf
+OK   Y07 RACE_DESIGN removed from INIT.race.arm0
+OK   Y08 L_rec removed from INIT.early
+OK   Y09 malformed declaration, named schema error
+OK   Y10 malformed declaration, named schema error
+OK   Y11 malformed declaration, named schema error
+OK   Y12 malformed declaration, named schema error
+OK   Y13 malformed declaration, named schema error
+OK   Y15 malformed declaration, named schema error
+OK   Y17 malformed declaration, named schema error
+OK   Y14 empty contract is a named schema error
+OK   Y16 orphan output kind
+OK   Y18 shared scope on RELEASED_FILE.boole
+OK   Y19 ONGEN.conf waits for B8.all
+OK   S01 a failed initializer blocks A4.5train under raw
+OK   S01 a failed initializer blocks A4.5train under kl
+OK   S01 a failed initializer blocks A3.confirm.prism under kl
+OK   S01 a failed initializer blocks A5.lfm2.conv under kl
+OK   S01 a failed initializer blocks A6.fresh.T4 under kl
+OK   S02 pure early on-policy runs with no static teacher targets
+OK   S03 the transfers diverge from each other
+OK   S04 pending approval is never exhaustion
+OK   S05 pending training is never exhaustion
+OK   S06 a terminal-first stop of LFM3 closes it without a score, independent of LFM2's wait
+OK   S07 forced status conflicting with terminal-first
+OK   S08 one registration never awards both kinds
+OK   S09 NOT_APPLICABLE on an unconditional decision
+OK   S10 a free component list as a variant
+OK   S11 a typed input forced FAIL
+OK   S12 a raw-only confirmation is blocked without raw text
+OK   E04 the fixed KL pilot run as raw
+OK   E05 a confirmation running a recipe its selected candidate never ran
+OK   E06 a receipt forced to a task outcome
+OK   E07 an exhaustion event beside the default valid score
+OK   E10 a fixture of the wrong type is a named error
+OK   E11 a fixture of the wrong type is a named error
+OK   E12 a fixture of the wrong type is a named error
+OK   E13 a fixture of the wrong type is a named error
+OK   E08 the raw arm has no KL instance
+OK   E36 every map-track task failed: the plain branch still confirms and transfers
+OK   F01 a training task loses its direct initializer
+OK   E30 confirmation starts from a race initializer
+OK   E31 an arm starts from another arm's initializer
+OK   E01 a start generator waits for the map
+OK   E02 the further campaign waits for the map
+OK   F02 a raw-only arm declares a teacher operation
+OK   G01 the reference pilot offered raw text
+OK   G02 the neutral specification waits for the KL pilot
+OK   G03 the RTN ladder waits for the covariance floor
+OK   G04 a race teacher port no longer waits for the pilot
+OK   G05 a map-guided arm offered verified answers
+OK   G06 a plain floor waits for a map role
+OK   G07 confirmation's initializer conditional
+OK   F03 a teacher-capable trainer drops its teacher operation
+OK   F04 the confirmation's verified-answer port removed
+OK   F05 the verified-answer screen waits for the map
+OK   F06 a family initializer waits for the map closure
+OK   F07 the teacher port of the confirmation waits for X4
+OK   F08 a second producer of one H registration kind
+OK   G08 a recovery confirmation selecting a formula candidate
+OK   G09 Boole's confirmation run on-policy
+OK   G10 a map-guided arm run verified-only
+OK   G11 a staged confirmation whose first stage was not KL
+OK   G12 a family replica diverging from its transfer
+OK   G13 a selection value of the wrong type
+OK   G14 a frozen version of the wrong type
+OK   G15 a confirmation of its own successor
+OK   G16 a staged KL-then-on-policy recipe is confirmed from its later stage
+OK   G17 a later version and the F2-frozen version are distinct keys
+OK   G18 a blocked request leaves its scorer and the next receipt waiting
+OK   F09 a training task's objective port moved to a mandatory edge
+OK   F10 an initializer loses the receipt it waits for
+OK   F11 a model task's start artifact is not its initializer
+OK   G19 a pin's subject replaced by a fixture
+OK   G20 a composite resolving to an unrelated later file
+OK   F12 an artifact kind given an unregistered class
+OK   F13 a reader listed twice
+OK   F14 a training task claims no temporary state
+OK   F15 evidence kept under another role's class
+OK   F16 an unpinned initializer row
+OK   F17 an executes-on artifact that does not precede the task
+OK   F18 a verified objective on a context with no verified port
+OK   F19 a registration of the other family's kind
+OK   F20 a request still waiting for a preceding receipt is never closed by exhaustion
+OK   F21 an attempted, technically ended score with an exhaustion certificate closes OPERATIONAL
+OK   F24 a verified-only recipe runs without teacher targets, the KL pilot recorded infeasible
+OK   F23 a teacher-only recipe runs without verified answers
+OK   F25 a recipe needing verified answers waits without them
+OK   F27 without teacher targets and without the pilot's infeasibility record the design is never complete
+OK   F26 the shipped crosswalk equals the canonical rendering
+0 misses
