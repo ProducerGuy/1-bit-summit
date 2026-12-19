@@ -4571,7 +4571,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "h_items_lfm2"
+   ],
    "ra": [],
    "role": "h_author"
   },
@@ -4580,7 +4582,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "h_items_lfm3"
+   ],
    "ra": [],
    "role": "h_author"
   },
@@ -4589,7 +4593,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "h_items_qwen"
+   ],
    "ra": [],
    "role": "h_author"
   },
