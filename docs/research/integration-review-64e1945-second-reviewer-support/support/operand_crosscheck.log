@@ -1,0 +1,245 @@
+KEY_DOMAIN
+('A5.lfm2.conv', ('F2', 'F2'), 'F2', [('F2', 'pass')])
+('A5.lfm3.conv', ('F2', 'F2'), 'F2', [('F2', 'pass')])
+('A6.replay.T4', ('T4', 'REPL_TARGET.T4'), 'T4', [('REPL_TARGET.T4', 'pass')])
+('A6.fresh.T4', ('T4', 'REPL_TARGET.T4'), 'T4', [('REPL_TARGET.T4', 'pass')])
+('A6.replay.T8', ('T8', 'REPL_TARGET.T8'), 'T8', [('REPL_TARGET.T8', 'pass')])
+('A6.fresh.T8', ('T8', 'REPL_TARGET.T8'), 'T8', [('REPL_TARGET.T8', 'pass')])
+('A6.replay.T5a', ('A5.lfm2.conv', 'REPL_TARGET.T5a'), 'A5.lfm2.conv', [('REPL_TARGET.T5a', 'pass')])
+('A6.fresh.T5a', ('A5.lfm2.conv', 'REPL_TARGET.T5a'), 'A5.lfm2.conv', [('REPL_TARGET.T5a', 'pass')])
+('A6.replay.T5b', ('A5.lfm3.conv', 'REPL_TARGET.T5b'), 'A5.lfm3.conv', [('REPL_TARGET.T5b', 'pass')])
+('A6.fresh.T5b', ('A5.lfm3.conv', 'REPL_TARGET.T5b'), 'A5.lfm3.conv', [('REPL_TARGET.T5b', 'pass')])
+SPECIAL_CLOSURES {'A4.4cut': {'members': ('A4.4arm0', 'A4.4armRaw'), 'absent': 'ARM_CKPT'}} [{'on': 'ARM_CKPT', 'need': 'pass'}, {'on': 'F1s', 'need': 'pass'}, {'on': 'V_READY', 'need': 'pass'}, {'on': 'B3', 'need': 'pass'}, {'on': 'RACE_DESIGN', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+DIRECT_OPERANDS {'A4.2': ('A1.1', 'RTN', 'A4.1cov')} [{'on': 'A1.1', 'need': 'pass'}, {'on': 'RTN', 'need': 'pass'}, {'on': 'A4.1cov', 'need': 'pass'}, {'on': 'A4.3', 'need': 'done'}, {'on': 'CALIB_T', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+REFERENCE_BY_OP {'teacherQ': 'A1.1', 'genTeacher': 'A1.1', 'teacher_lfm2': 'A5.lfm2.pin', 'genTeacher_lfm2': 'A5.lfm2.pin', 'teacher_lfm3': 'A5.lfm3.pin', 'genTeacher_lfm3': 'A5.lfm3.pin'}
+REFERENCE_BY_FAMILY {'qwen': 'A1.1', 'lfm2': 'A5.lfm2.pin', 'lfm3': 'A5.lfm3.pin'}
+OPERAND_ROLES rows 22
+TASK_ASSETS rows 218
+REFERENCE uses 62
+roles
+A1.1 B1=subject
+A1.2c FIXTURE=admitted data, RTN=subject
+A1.3parent F0=subject
+A1.3rel.boole F0rel.boole=subject
+A1.3rel.prism F0rel.prism=subject
+A1.3tern A1.2import.tern=subject
+A1.4 A1.1=reference teacher, PILOT_PAIR=comparison file
+A1.5 A1.1=reference teacher, INIT.A1.5=initializer
+A1.5desc A1.5gen=subject, screen embedding model=admitted tool
+A1.5gen A1.1=reference teacher
+A1.7 A1.1=reference teacher, INIT.A1.7=initializer
+A2.3 A1.1=reference teacher, A1.2import.prism=comparison file, RTN=atlas or floor
+A2.3.boole A1.1=reference teacher, A1.2import.boole=comparison file, RTN=atlas or floor
+A2.3pre A1.1=reference teacher, A1.2import.prism=comparison file, FIXTURE=admitted data
+A2.3pre.boole A1.1=reference teacher, A1.2import.boole=comparison file, FIXTURE=admitted data
+A2.4 A1.1=reference teacher, A1.2import.boole=comparison file
+A2.4swap A1.1=reference teacher, A1.2import.prism=comparison file
+A3.1 A1.1=reference teacher, INIT.A3.1=initializer
+A3.2 A1.1=reference teacher, INIT.A3.2=initializer
+A3.3early A1.1=reference teacher, INIT.early=initializer
+A3.3late A1.1=reference teacher, INIT.late=initializer
+A3.4 A1.1=reference teacher, INIT.A3.4=initializer
+A3.4b A1.1=reference teacher, INIT.A3.4b=initializer
+A3.anchor.boole A2.4adm=subject
+A3.ckptsel.boole A1.1=reference teacher, STAGE1.boole=subject
+A3.ckptsel.prism A1.1=reference teacher, STAGE1.prism=subject
+A3.ckptsel.prism2 A1.1=reference teacher, STAGE2.prism=subject
+A3.confirm.boole A1.1=reference teacher, INIT.recconf.boole=initializer
+A3.confirm.prism A1.1=reference teacher, INIT.recconf.prism=initializer
+A3.score.boole A3.confirm.boole=subject
+A3.score.prism A3.confirm.prism=subject
+A3.sel.boole A1.1=reference teacher, REC_CAND.boole=subject
+A3.sel.prism A1.1=reference teacher, REC_CAND.prism=subject
+A4.1Lf.cov A1.1=reference teacher, A4.1cov=atlas or floor
+A4.1Lf.rtn A1.1=reference teacher, RTN=atlas or floor
+A4.1Lr.cov A1.1=reference teacher, INIT.A4.1Lr.cov=initializer
+A4.1Lr.rtn A1.1=reference teacher, INIT.A4.1Lr.rtn=initializer
+A4.1cov A1.1=reference teacher
+A4.2 A1.1=reference teacher, A4.1cov=atlas or floor, RTN=atlas or floor
+A4.3 INIT.A4.3=initializer
+A4.4 A1.1=reference teacher, ARM_CKPT=subject
+A4.4arm0 A1.1=reference teacher, INIT.race.arm0=initializer
+A4.4armN A1.1=reference teacher, INIT.race.armN=initializer
+A4.4armRaw INIT.race.armRaw=initializer
+A4.4audit SELECTED_SET=subject
+A4.4cut A1.1=reference teacher, ARM_CKPT=subject
+A4.4pilot A1.1=reference teacher, INIT.A4.4pilot=initializer
+A4.5score A4.5train=subject
+A4.5train A1.1=reference teacher, INIT.conf=initializer
+A4.6 A1.1=reference teacher, INIT.race.a46=initializer
+A4.6einit A1.1=reference teacher, INIT.race.einit=initializer
+A4.6sel A1.1=reference teacher, GUIDED_CAND=subject
+A4.7 A1.1=reference teacher, INIT.a47=initializer
+A4.7sel A1.1=reference teacher, A4.7=subject
+A4.startP6 A1.1=reference teacher, INIT.A4.startP6=initializer
+A4.startgen A1.1=reference teacher
+A4.startsel A1.1=reference teacher, START_CAND=subject
+A5.check350 INIT.A5.check350=initializer
+A5.lfm2.conv A5.lfm2.pin=reference teacher, INIT.lfm2=initializer
+A5.lfm2.desc A5.lfm2.gen=subject, screen embedding model=admitted tool
+A5.lfm2.floor A5.lfm2.pin=reference teacher
+A5.lfm2.floorscore A5.lfm2.floor=subject
+A5.lfm2.gen A5.lfm2.pin=reference teacher
+A5.lfm2.parent FAM_LOCK.lfm2=subject
+A5.lfm2.pin LFM2-1.2B parent checkpoint=subject
+A5.lfm2.score A5.lfm2.conv=subject
+A5.lfm3.conv A5.lfm3.pin=reference teacher, INIT.lfm3=initializer
+A5.lfm3.desc A5.lfm3.gen=subject, screen embedding model=admitted tool
+A5.lfm3.floor A5.lfm3.pin=reference teacher
+A5.lfm3.floorscore A5.lfm3.floor=subject
+A5.lfm3.gen A5.lfm3.pin=reference teacher
+A5.lfm3.parent FAM_LOCK.lfm3=subject
+A5.lfm3.pin LFM3-1.7B parent checkpoint=subject
+A5.lfm3.score A5.lfm3.conv=subject
+A6.fresh.T4 A1.1=reference teacher, INIT.repfresh.T4=initializer
+A6.fresh.T5a A5.lfm2.pin=reference teacher, INIT.repfresh.T5a=initializer
+A6.fresh.T5b A5.lfm3.pin=reference teacher, INIT.repfresh.T5b=initializer
+A6.fresh.T8 A1.1=reference teacher, INIT.repfresh.T8=initializer
+A6.freshscore.T4 A6.fresh.T4=subject
+A6.freshscore.T5a A6.fresh.T5a=subject
+A6.freshscore.T5b A6.fresh.T5b=subject
+A6.freshscore.T8 A6.fresh.T8=subject
+A6.replay.T4 A1.1=reference teacher, INIT.repreplay.T4=initializer
+A6.replay.T5a A5.lfm2.pin=reference teacher, INIT.repreplay.T5a=initializer
+A6.replay.T5b A5.lfm3.pin=reference teacher, INIT.repreplay.T5b=initializer
+A6.replay.T8 A1.1=reference teacher, INIT.repreplay.T8=initializer
+A6.replayscore.T4 A6.replay.T4=subject
+A6.replayscore.T5a A6.replay.T5a=subject
+A6.replayscore.T5b A6.replay.T5b=subject
+A6.replayscore.T8 A6.replay.T8=subject
+AUDITSCORE.lfm2 X2_FILE.lfm2=subject
+AUDITSCORE.lfm3 X2_FILE.lfm3=subject
+AUDITSCORE.qwen X2_FILE=subject
+B10model.lfm2 PARENT_ATLAS.lfm2=atlas or floor, PARENT_PATHS.lfm2=teacher output, X5.lfm2=subject
+B10model.lfm3 PARENT_ATLAS.lfm3=atlas or floor, PARENT_PATHS.lfm3=teacher output, X5.lfm3=subject
+B10model.qwen PARENT_ATLAS=atlas or floor, PARENT_PATHS=teacher output, X5=subject
+B10model.relboole PARENT_ATLAS=atlas or floor, PARENT_PATHS=teacher output, X5.relboole=subject
+B10model.relprism PARENT_ATLAS=atlas or floor, PARENT_PATHS=teacher output, X5.relprism=subject
+B10parent PARENT_ARCHIVE.qwen=teacher output
+B11.lfm2 B13.lfm2.struct=atlas or floor, CHILD.lfm2.struct=subject, PARENT_ATLAS.lfm2=atlas or floor, X2_FILE.lfm2=subject
+B11.lfm3 B13.lfm3.struct=atlas or floor, CHILD.lfm3.struct=subject, PARENT_ATLAS.lfm3=atlas or floor, X2_FILE.lfm3=subject
+B11.qwen CHILD.qwen.struct=subject, PARENT_ATLAS=atlas or floor, X2_FILE=subject
+B11.relboole CHILD.relboole.struct=subject, PARENT_ATLAS=atlas or floor, RELEASED_FILE.boole=subject
+B11.relprism CHILD.relprism.struct=subject, PARENT_ATLAS=atlas or floor, RELEASED_FILE.prism=subject
+B12 A1.1=subject
+B13.lfm2.disc B13.lfm2.struct=subject
+B13.lfm2.discmodel B13.lfm2.struct=subject, LABEL_TOOL=admitted tool
+B13.lfm2.gen B13.lfm2.lock=subject
+B13.lfm2.joint B13.lfm2.struct=subject
+B13.lfm2.paths B13.lfm2.struct=subject, PARENT_ARCHIVE.lfm2=teacher output
+B13.lfm2.roletest B13.lfm2.struct=subject
+B13.lfm2.sites B13.lfm2.struct=subject
+B13.lfm2.struct A5.lfm2.pin=subject
+B13.lfm3.disc B13.lfm3.struct=subject
+B13.lfm3.discmodel B13.lfm3.struct=subject, LABEL_TOOL=admitted tool
+B13.lfm3.gen B13.lfm3.lock=subject
+B13.lfm3.joint B13.lfm3.struct=subject
+B13.lfm3.paths B13.lfm3.struct=subject, PARENT_ARCHIVE.lfm3=teacher output
+B13.lfm3.roletest B13.lfm3.struct=subject
+B13.lfm3.sites B13.lfm3.struct=subject
+B13.lfm3.struct A5.lfm3.pin=subject
+B2.screen candidate source batch=admitted data, screen embedding model=admitted tool
+B3 A1.1=reference teacher
+B3.parity B1=subject
+B4.basis A1.1=subject
+B4d A1.1=reference teacher, A1.2import.prism=comparison file, RTN=atlas or floor
+B4d.boole A1.1=reference teacher, A1.2import.boole=comparison file, RTN=atlas or floor
+B4p A1.1=reference teacher
+B5native A1.1=reference teacher
+B5overlay A1.1=subject
+B6model A1.1=subject, LABEL_TOOL=admitted tool
+B6native A1.1=subject
+B7cov A1.1=subject
+B7sem A1.1=subject
+B8.confirm A1.1=subject
+B8.first A1.1=subject
+B8.roletest A1.1=subject
+B8.site A1.1=subject
+B9 A1.1=subject
+CHILD.lfm2.disc CHILD.lfm2.struct=subject
+CHILD.lfm2.discmodel CHILD.lfm2.struct=subject, LABEL_TOOL=admitted tool
+CHILD.lfm2.joint CHILD.lfm2.struct=subject
+CHILD.lfm2.roletest CHILD.lfm2.struct=subject
+CHILD.lfm2.sites CHILD.lfm2.struct=subject
+CHILD.lfm2.struct X2_FILE.lfm2=subject
+CHILD.lfm3.disc CHILD.lfm3.struct=subject
+CHILD.lfm3.discmodel CHILD.lfm3.struct=subject, LABEL_TOOL=admitted tool
+CHILD.lfm3.joint CHILD.lfm3.struct=subject
+CHILD.lfm3.roletest CHILD.lfm3.struct=subject
+CHILD.lfm3.sites CHILD.lfm3.struct=subject
+CHILD.lfm3.struct X2_FILE.lfm3=subject
+CHILD.qwen.disc CHILD.qwen.struct=subject
+CHILD.qwen.discmodel CHILD.qwen.struct=subject, LABEL_TOOL=admitted tool
+CHILD.qwen.joint CHILD.qwen.struct=subject
+CHILD.qwen.roletest CHILD.qwen.struct=subject
+CHILD.qwen.sites CHILD.qwen.struct=subject
+CHILD.qwen.struct X2_FILE=subject
+CHILD.relboole.disc CHILD.relboole.struct=subject
+CHILD.relboole.discmodel CHILD.relboole.struct=subject, LABEL_TOOL=admitted tool
+CHILD.relboole.joint CHILD.relboole.struct=subject
+CHILD.relboole.roletest CHILD.relboole.struct=subject
+CHILD.relboole.sites CHILD.relboole.struct=subject
+CHILD.relboole.struct RELEASED_FILE.boole=subject
+CHILD.relprism.disc CHILD.relprism.struct=subject
+CHILD.relprism.discmodel CHILD.relprism.struct=subject, LABEL_TOOL=admitted tool
+CHILD.relprism.joint CHILD.relprism.struct=subject
+CHILD.relprism.roletest CHILD.relprism.struct=subject
+CHILD.relprism.sites CHILD.relprism.struct=subject
+CHILD.relprism.struct RELEASED_FILE.prism=subject
+ENG_PIN LFM2-350M engineering checkpoint=subject
+H_CONFIRM.lfm2 CLAIM_CAND.lfm2=subject
+H_CONFIRM.lfm3 CLAIM_CAND.lfm3=subject
+H_CONFIRM.qwen CLAIM_CAND.qwen=subject
+H_SCREEN.lfm2 H_AUTHOR.lfm2=subject, screen embedding model=admitted tool
+H_SCREEN.lfm3 H_AUTHOR.lfm3=subject, screen embedding model=admitted tool
+H_SCREEN.qwen H_AUTHOR.qwen=subject, screen embedding model=admitted tool
+ONDESC.a47 ONGEN.a47=subject, screen embedding model=admitted tool
+ONDESC.conf ONGEN.conf=subject, screen embedding model=admitted tool
+ONDESC.early ONGEN.early=subject, screen embedding model=admitted tool
+ONDESC.late ONGEN.late=subject, screen embedding model=admitted tool
+ONDESC.lfm2 ONGEN.lfm2=subject, screen embedding model=admitted tool
+ONDESC.lfm3 ONGEN.lfm3=subject, screen embedding model=admitted tool
+ONDESC.race ONGEN.race=subject, screen embedding model=admitted tool
+ONDESC.recconf.prism ONGEN.recconf.prism=subject, screen embedding model=admitted tool
+ONDESC.repfresh.T4 ONGEN.repfresh.T4=subject, screen embedding model=admitted tool
+ONDESC.repfresh.T5a ONGEN.repfresh.T5a=subject, screen embedding model=admitted tool
+ONDESC.repfresh.T5b ONGEN.repfresh.T5b=subject, screen embedding model=admitted tool
+ONDESC.repfresh.T8 ONGEN.repfresh.T8=subject, screen embedding model=admitted tool
+ONDESC.repreplay.T4 ONGEN.repreplay.T4=subject, screen embedding model=admitted tool
+ONDESC.repreplay.T5a ONGEN.repreplay.T5a=subject, screen embedding model=admitted tool
+ONDESC.repreplay.T5b ONGEN.repreplay.T5b=subject, screen embedding model=admitted tool
+ONDESC.repreplay.T8 ONGEN.repreplay.T8=subject, screen embedding model=admitted tool
+ONGEN.a47 CKPT.a47=subject
+ONGEN.conf CKPT.conf=subject
+ONGEN.early CKPT.early=subject
+ONGEN.late CKPT.late=subject
+ONGEN.lfm2 CKPT.lfm2=subject
+ONGEN.lfm3 CKPT.lfm3=subject
+ONGEN.race CKPT.race=subject
+ONGEN.recconf.prism CKPT.recconf.prism=subject
+ONGEN.repfresh.T4 CKPT.repfresh.T4=subject
+ONGEN.repfresh.T5a CKPT.repfresh.T5a=subject
+ONGEN.repfresh.T5b CKPT.repfresh.T5b=subject
+ONGEN.repfresh.T8 CKPT.repfresh.T8=subject
+ONGEN.repreplay.T4 CKPT.repreplay.T4=subject
+ONGEN.repreplay.T5a CKPT.repreplay.T5a=subject
+ONGEN.repreplay.T5b CKPT.repreplay.T5b=subject
+ONGEN.repreplay.T8 CKPT.repreplay.T8=subject
+PROXY_PIN SmolLM2-135M proxy checkpoint=subject
+SCREEN candidate source batch=admitted data, screen embedding model=admitted tool
+T2score.cov A4.1cov=subject
+T2score.rtn RTN=subject
+T6_CMP T6_REG=subject
+T6_CMP.lfm2 T6_REG=subject
+T6_CMP.lfm3 T6_REG=subject
+VA_DESC VA_GEN=subject, screen embedding model=admitted tool
+VA_DESC.lfm2 VA_GEN=subject, screen embedding model=admitted tool
+VA_DESC.lfm3 VA_GEN=subject, screen embedding model=admitted tool
+operand row alternatives; scope is same family but different lineage
+A3.sel.boole boole ['A1.2import.prism', 'A4.1cov', 'RTN']
+A3.sel.prism prism ['A4.1cov', 'RTN']
+A3.score.boole boole ['A1.2import.prism', 'A4.1cov', 'RTN']
+A3.score.prism prism ['A4.1cov', 'RTN']
+A4.5score formula ['A1.2import.prism']
+B10model.lfm2 none ['A5.lfm2.conv', 'CKPT.lfm2', 'INIT.lfm2']
+render equal True

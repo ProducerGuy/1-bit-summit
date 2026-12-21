@@ -1,0 +1,7 @@
+Lossless exact data round-trip: 655 graph + declaration records; all fields and list order; all seven contract tables; all eight catalogue tables. Exact JSON bytes and contract.sha256 verified.
+nodes_compact.jsonl 655 150289
+contract_extra.jsonl 190 32569
+catalogue_extra.jsonl 485 45390
+Human compact TSV: node, description, kind/role/family/lineage/operations/campaign/floor/outputs, ordered deps, input kind (if any), producers (if any); "-" means empty/null; edge sigil: pass none, ? cond, ! done, ~ receipt, % disp, ^ outcome.
+nodes_compact.tsv 655 108276
+Canonical crosswalk, exact complete bytes from compact-reviewed tables plus raw-read renderer and profile constants: 89933 bytes, 508 lines.

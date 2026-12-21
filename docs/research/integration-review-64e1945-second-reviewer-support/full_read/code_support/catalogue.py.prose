@@ -1,0 +1,41 @@
+The reviewed catalogue that workflow.py checks the graph against, exactly and both ways.
+
+An approved requirements record, not a generated snapshot: its first draft was generated once from the graph
+and reviewed against the plans, and it is amended by hand for each reviewed requirement. The mutation tests
+never regenerate it, so a weakened graph cannot pass by being re-snapshotted. A change here is a plan
+amendment.
+
+SIGNATURES: node -> (kind, role, family, lineage, operations, direct run authorizations, floor, output kinds).
+The minimum signature of the work, its scope and what it may emit; neutral scope is legal only where written
+here.
+
+INTERFACES: typed input -> (kind, producers, readers), each reader with its edge kind (pass, cond, done, ...).
+The interface crosswalk: who may make each asset, exactly which tasks read it, and whether each reader needs
+it always or only under its objective.
+
+RELEASES: declassifier -> (port, sources, recipients). Each port fixes its exact fields (workflow.py
+PORT_SCHEMA).
+
+STARTS: verified initializer -> its exact prerequisites. What each training instance's version 0 certifies.
+
+OUTPUT_CLASSES: every artifact kind a node may emit or a typed input may carry -> (asset class of inventory
+section 1A, subtype). An unregistered kind is refused.
+
+TASK_ASSETS: model-executing task -> (subject or start artifacts it executes on, whether it keeps temporary
+training state, evidence retention class). Its requirements outside the graph's ports. A training task names
+exactly its one direct initializer; every task names at least one model subject.
+
+COMPOSITES: a frozen, admitted or locked subject -> its constituent groups, each (membership, identities): "all"
+binds every identity, "one_of" exactly one member of an explicit alternative set, "selected_set" the members one
+selector version actually compared, "registry" the exact admitted entries a registry selects. Each identity is a
+node of a model class or an inventory model identity that precedes it.
+
+2001 # reviewed: each recipe-key consumer and the exact issued record it reproduces
+2002 # the LFM2 transfer runs the first qualified, F2-frozen recipe
+2003 # the LFM3 transfer runs the same F2-frozen recipe
+2004 # the T4 replay reproduces the T4 award
+2005 # and its fresh replication
+2006 # the T8 replay reproduces the T8 award
+2007 # and its fresh replication
+2008 # the T5a replicas reproduce the LFM2 transfer
+2010 # the T5b replicas reproduce the LFM3 transfer

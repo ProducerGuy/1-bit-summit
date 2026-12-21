@@ -1,0 +1,25 @@
+path	first_line	last_line	method
+docs/plans/catalogue.py	1	2012	fresh lossless compact exact reconstructed tables: all 655 graph rows, 485 extras, signatures/interfaces/releases; comments/docstring
+docs/plans/contract.py	1	8203	fresh lossless compact exact reconstructed tables: all 655 graph rows, 190 extras; comments/docstring
+docs/plans/contract.sha256	1	1	raw full and SHA verified
+docs/plans/workflow.json	1	20979	fresh lossless compact full 655 records with all fields and ordered deps and producers; exact bytes verified
+docs/plans/workflow.py	1	285	raw fresh
+docs/plans/workflow.py	286	600	raw fresh
+docs/plans/workflow.py	601	925	raw fresh
+docs/plans/workflow.py	926	1235	raw fresh
+docs/plans/workflow.py	1236	1580	raw fresh
+docs/plans/workflow.py	1581	1920	raw fresh
+docs/plans/workflow.py	1921	2260	raw fresh
+docs/plans/workflow.py	2261	2585	raw fresh
+docs/plans/workflow.py	2586	2910	raw fresh
+docs/plans/workflow.py	2911	3230	raw fresh
+docs/plans/workflow.py	3231	3550	raw fresh
+docs/plans/workflow.py	3551	3850	raw fresh
+docs/plans/workflow.py	3851	4150	raw fresh
+docs/plans/workflow.py	4151	4450	raw fresh
+docs/plans/workflow.py	4451	4700	raw fresh
+docs/plans/workflow.py	4701	4946	raw fresh
+docs/plans/crosswalk.md	1	508	fresh exact compact reconstruction of all generated rows + raw unique prose and section 3
+docs/plans/workflow_check.txt	1	200	raw fresh
+docs/plans/workflow_check.txt	201	400	raw fresh
+docs/plans/workflow_check.txt	401	563	raw fresh

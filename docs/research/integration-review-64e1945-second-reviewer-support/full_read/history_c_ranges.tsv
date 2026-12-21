@@ -1,0 +1,185 @@
+path	first_line	last_line	method
+docs/research/consensus-1.md	1	70	raw_1
+docs/research/consensus-14-replay/README.md	1	9	raw_1
+docs/research/consensus-14-replay/first_reviewer_fresh_attacks_v9.py	1	268	raw_1
+docs/research/consensus-14-replay/first_reviewer_fresh_attacks_v9.py	269	310	raw_2
+docs/research/consensus-14-replay/fuzz_schedules_v9.py	1	46	raw_2
+docs/research/consensus-14-replay/recipe_cases_v9.py	1	39	raw_2
+docs/research/consensus-14-replay/whole_suite_mutants_v9.py	1	63	raw_2
+docs/research/consensus-14.md	1	64	raw_2
+docs/research/consensus-14.md	65	85	raw_3
+docs/research/consensus-15.md	1	73	raw_3
+docs/research/consensus-6.md	1	39	raw_3
+docs/research/consensus-8.md	1	55	raw_3
+docs/research/consensus-9.md	1	66	raw_4
+docs/research/first-reviewer-audit-be01108.md	1	30	raw_4
+docs/research/independent-plans-second-reviewer/00_START_HERE.md	1	28	raw_4
+docs/research/independent-plans-second-reviewer/01_SHARED_EXECUTION.md	1	30	raw_4
+docs/research/independent-plans-second-reviewer/01_SHARED_EXECUTION.md	31	84	raw_5
+docs/research/independent-plans-second-reviewer/02_CONVERSION.md	1	40	raw_5
+docs/research/independent-plans-second-reviewer/02_CONVERSION.md	41	128	raw_6
+docs/research/independent-plans-second-reviewer/03_FULL_MAP.md	1	14	raw_6
+docs/research/independent-plans-second-reviewer/03_FULL_MAP.md	15	87	raw_7
+docs/research/independent-plans-second-reviewer/03_FULL_MAP.md	88	120	raw_8
+docs/research/independent-plans-second-reviewer/support/build_workflow.py	1	48	raw_8
+docs/research/independent-plans-second-reviewer/support/source_manifest.sha256	1	10	raw_8
+docs/research/independent-plans-second-reviewer/support/verification.txt	1	11	raw_8
+docs/research/independent-plans-second-reviewer/support/verify_design.py	1	69	raw_8
+docs/research/independent-plans-second-reviewer/support/workflow.json	1	77	raw_8
+docs/research/independent-plans-second-reviewer/support/workflow.json	78	634	raw_9
+docs/research/integration-review-2b435e9-second-reviewer-support/README.md	1	27	raw_9
+docs/research/integration-review-2b435e9-second-reviewer-support/baseline_status.log	1	1	raw_9
+docs/research/integration-review-2b435e9-second-reviewer-support/cut_witness.log	1	2	raw_9
+docs/research/integration-review-2b435e9-second-reviewer-support/cut_witness.py	1	6	raw_9
+docs/research/integration-review-2b435e9-second-reviewer-support/expected_cases.tsv	1	19	raw_9
+docs/research/integration-review-2b435e9-second-reviewer-support/first_reviewer_fresh_attacks_v9.log	1	121	raw_9
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_catalogue.log	1	5	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_catalogue.py	1	20	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_schedule.log	1	17	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_schedule.py	1	33	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_whole_suite.log	1	4	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_whole_suite.py	1	22	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/fuzz_23.log	1	13	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/fuzz_7.log	1	13	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/package_replay_status.py	1	26	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/recipe_cases_v9.log	1	23	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_catalogue_schema.log	1	5	raw_10
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_catalogue_schema.py	1	20	raw_11
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_fresh_e463.log	1	62	raw_11
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_fresh_e463.py	1	72	raw_11
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_map_route_case.log	1	3	raw_11
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_map_route_case.py	1	11	raw_11
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_race_disposition.log	1	5	raw_11
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_race_disposition.py	1	14	raw_12
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_s4_check.log	1	5	raw_12
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_s4_check.py	1	36	raw_12
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_status.md	1	46	raw_12
+docs/research/integration-review-2b435e9-second-reviewer-support/row_register.py	1	92	raw_12
+docs/research/integration-review-2b435e9-second-reviewer-support/row_register.tsv	1	69	raw_12
+docs/research/integration-review-2b435e9-second-reviewer-support/row_register.tsv	70	150	raw_13
+docs/research/integration-review-2b435e9-second-reviewer-support/schema_replay_only.log	1	4	raw_13
+docs/research/integration-review-2b435e9-second-reviewer-support/schema_replay_only.py	1	64	raw_13
+docs/research/integration-review-2b435e9-second-reviewer-support/whole_suite_completion.log	1	7	raw_13
+docs/research/integration-review-2b435e9-second-reviewer-support/whole_suite_completion.log	8	13	raw_14
+docs/research/integration-review-2b435e9-second-reviewer-support/whole_suite_completion.py	1	66	raw_14
+docs/research/integration-review-2b435e9-second-reviewer-support/whole_suite_mutants_v9.log	1	20	raw_14
+docs/research/integration-review-2b435e9-second-reviewer.md	1	105	raw_14
+docs/research/integration-review-2b435e9-second-reviewer.md	106	245	raw_15
+docs/research/integration-review-8ba2b07-second-reviewer-support/FULL_READ_REPRODUCTION.md	1	21	raw_15
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_notes.md	1	4	raw_15
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_notes.md	5	16	raw_16
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/catalogue.py.prose	1	41	raw_16
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/catalogue_extra.jsonl	1	182	raw_16
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/catalogue_extra.jsonl	183	485	raw_17
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/compact.log	1	6	raw_18
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/direct_subject_scope.py	1	25	raw_18
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/exact_files.log	1	7	raw_18
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.tsv	1	121	raw_18
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.tsv	122	285	raw_19
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.tsv	286	465	raw_20
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.tsv	466	647	raw_21
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.tsv	648	655	raw_22
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/selector_subjects.log	1	14	raw_22
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/grouping_counterexample.log	1	8	raw_22
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_a_compact.py	1	85	raw_22
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_a_ranges.tsv	1	105	raw_22
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_a_ranges.tsv	106	137	raw_23
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_b_notes.md	1	37	raw_23
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_b_progress.tsv	1	54	raw_23
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_c_current_crosscheck.log	1	4	raw_23
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/math_edge_cases.log	1	10	raw_23
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/partition.py	1	52	raw_23
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/read_chunks.py	1	41	raw_24
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/root_notes.md	1	3	raw_24
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/verify_coverage.py	1	74	raw_24
+docs/research/integration-review-8ba2b07-second-reviewer-support/evidence_extra.log	1	5	raw_24
+docs/research/integration-review-8ba2b07-second-reviewer-support/first_reviewer_fresh_attacks_v10.log	1	138	raw_24
+docs/research/integration-review-8ba2b07-second-reviewer-support/fresh_catalogue.log	1	7	raw_24
+docs/research/integration-review-8ba2b07-second-reviewer-support/fresh_whole_suite.py	1	26	raw_24
+docs/research/integration-review-8ba2b07-second-reviewer-support/full_read_checks/additional_subjects.log	1	10	raw_24
+docs/research/integration-review-8ba2b07-second-reviewer-support/full_read_checks/relative_refs.tsv	1	64	raw_24
+docs/research/integration-review-8ba2b07-second-reviewer-support/full_read_checks/relative_refs.tsv	65	273	raw_25
+docs/research/integration-review-8ba2b07-second-reviewer-support/full_read_checks/whole_suite_remaining_prefix.log	1	11	raw_25
+docs/research/integration-review-8ba2b07-second-reviewer-support/reviewer_cases_v10.log	1	31	raw_25
+docs/research/integration-review-8ba2b07-second-reviewer-support/schema_replay.py	1	26	raw_25
+docs/research/integration-review-8ba2b07-second-reviewer-support/whole_suite_mutants_v10.log	0	0	raw_26
+docs/research/integration-review-bfb09c9-second-reviewer-support/REPRODUCE.md	1	22	raw_26
+docs/research/integration-review-bfb09c9-second-reviewer-support/catalogue_counts.txt	1	13	raw_26
+docs/research/integration-review-bfb09c9-second-reviewer-support/catalogue_port.py	1	29	raw_26
+docs/research/integration-review-bfb09c9-second-reviewer-support/fresh_attacks.py	1	96	raw_26
+docs/research/integration-review-bfb09c9-second-reviewer-support/fresh_attacks.txt	1	26	raw_26
+docs/research/integration-review-bfb09c9-second-reviewer-support/fresh_full_suite.py	1	24	raw_26
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_arithmetic.txt	1	27	raw_26
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_audit.txt	1	101	raw_26
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_audit_port.py	1	90	raw_27
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_audit_port.txt	1	119	raw_27
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_catalogue.txt	1	5	raw_27
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_full_suite_mutations.txt	1	6	raw_27
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_full_suite_mutations.txt	7	7	raw_28
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_replay_status.txt	1	4	raw_28
+docs/research/integration-review-bfb09c9-second-reviewer-support/prior_0d7387d/arithmetic.py	1	46	raw_28
+docs/research/integration-review-bfb09c9-second-reviewer-support/prior_0d7387d/audit.py	1	20	raw_28
+docs/research/integration-review-bfb09c9-second-reviewer-support/prior_0d7387d/audit.py	21	108	raw_29
+docs/research/integration-review-bfb09c9-second-reviewer-support/prior_0d7387d/catalogue.py	1	29	raw_29
+docs/research/integration-review-bfb09c9-second-reviewer-support/prior_0d7387d/full_suite_mutations.py	1	21	raw_29
+docs/research/integration-review-bfb09c9-second-reviewer-support/supplemental.py	1	42	raw_29
+docs/research/integration-review-bfb09c9-second-reviewer-support/supplemental.txt	1	15	raw_29
+docs/research/integration-review-bfb09c9-second-reviewer.md	1	89	raw_29
+docs/research/integration-review-bfb09c9-second-reviewer.md	90	205	raw_30
+docs/research/integration-review-bfb09c9-second-reviewer.md	206	344	raw_31
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows.txt	1	6	raw_32
+docs/research/integration-review-eb08246-second-reviewer-support/check_local_fix.py	1	23	raw_32
+docs/research/integration-review-eb08246-second-reviewer-support/check_local_fix.txt	1	5	raw_32
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants.txt	1	2	raw_32
+docs/research/integration-review-eb08246-second-reviewer-support/replay/fresh_v7.txt	1	68	raw_32
+docs/research/integration-review-eb08246-second-reviewer-support/replay/whole_suite_mutants_v7.txt	1	10	raw_32
+docs/research/integration-review-eb08246-second-reviewer-support/shipped_replay/ffs_v6_p7.py	1	24	raw_32
+docs/research/integration-review-second-reviewer-support/audit.py	1	72	raw_32
+docs/research/integration-review-second-reviewer-support/audit.txt	1	36	raw_32
+docs/research/integration-review-second-reviewer-support/manifest.json	1	18	raw_32
+docs/research/integration-review-second-reviewer-support/previous_audit_replay.txt	1	70	raw_32
+docs/research/integration-review-second-reviewer-support/workflow_replay.txt	1	31	raw_32
+docs/research/integration-review-second-reviewer.md	1	151	raw_33
+docs/research/integration-review-second-reviewer.md	152	300	raw_34
+docs/research/integration-review-second-reviewer.md	301	323	raw_35
+docs/research/plan-review-comparison-support/checks.py	1	21	raw_35
+docs/research/plan-review-comparison-support/checks.txt	1	12	raw_35
+docs/research/plan-review-comparison.md	1	180	raw_35
+docs/research/revised-plan-review-second-reviewer-support/checks.py	1	67	raw_36
+docs/research/revised-plan-review-second-reviewer-support/checks.txt	1	20	raw_36
+docs/research/revised-plan-review-second-reviewer-support/proposed_dependencies.json	1	197	raw_36
+docs/research/revised-plan-review-second-reviewer-support/source_manifest.json	1	46	raw_36
+docs/research/revised-plan-review-second-reviewer.md	1	122	raw_36
+docs/research/revised-plan-review-second-reviewer.md	123	251	raw_37
+docs/research/revised-plan-review-second-reviewer.md	252	322	raw_38
+docs/research/integration-review-2b435e9-second-reviewer-support/workflow.log	1	423	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-8ba2b07-second-reviewer-support/workflow.log	1	504	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/M01_full_suite.txt	1	201	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/M02_full_suite.txt	1	201	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/M05_full_suite.txt	1	201	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/M06_full_suite.txt	1	201	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/M11_full_suite.txt	1	201	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/M13_full_suite.txt	1	201	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/M14_full_suite.txt	1	201	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/X01_full_suite.txt	1	201	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/X03_full_suite.txt	1	196	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/X05_full_suite.txt	1	196	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-bfb09c9-second-reviewer-support/fresh_full_suite.txt	1	4	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E01.txt	1	306	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E31.txt	1	306	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M02_full_suite.txt	1	311	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-eb08246-second-reviewer-support/replay/X05_full_suite.txt	1	311	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-eb08246-second-reviewer-support/replay/X14_full_suite.txt	1	311	lossless line-dictionary log indices + complete unique dictionary 1-697
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/releases.tsv	1	100	lossless complete ordered TSV rows and field dictionary
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/signatures.tsv	1	656	lossless complete ordered TSV rows and field dictionary
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_b_assignment.json	1	548	lossless manifest ordered records, all fields
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_c_assignment.json	1	764	lossless manifest ordered records, all fields
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_c_eb_dict326_520.txt	1	196	all lines lossless repetitive error phrase replacement
+docs/research/integration-review-bfb09c9-second-reviewer-support/contract_entry_ledger.tsv	1	1422	lossless complete ledger JSON fields and redundant sorted dependency references
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/README.md	1	9	SHA verified exact byte duplicate of fully read docs/research/consensus-14-replay/README.md
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/first_reviewer_fresh_attacks_v9.py	1	310	SHA verified exact byte duplicate of fully read docs/research/consensus-14-replay/first_reviewer_fresh_attacks_v9.py
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/fuzz_schedules_v9.py	1	46	SHA verified exact byte duplicate of fully read docs/research/consensus-14-replay/fuzz_schedules_v9.py
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/recipe_cases_v9.py	1	39	SHA verified exact byte duplicate of fully read docs/research/consensus-14-replay/recipe_cases_v9.py
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/whole_suite_mutants_v9.py	1	63	SHA verified exact byte duplicate of fully read docs/research/consensus-14-replay/whole_suite_mutants_v9.py
+docs/research/integration-review-bfb09c9-second-reviewer-support/X14_full_suite.txt	1	196	SHA verified exact byte duplicate of fully read docs/research/integration-review-bfb09c9-second-reviewer-support/X03_full_suite.txt
+docs/research/integration-review-bfb09c9-second-reviewer-support/baseline.txt	1	196	SHA verified exact byte duplicate of fully read docs/research/integration-review-bfb09c9-second-reviewer-support/X03_full_suite.txt

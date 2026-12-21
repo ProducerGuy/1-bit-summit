@@ -13,36 +13,61 @@
 import itertools
 import numpy as np
 
+EVAL_TOL = 1e-12   # relative tolerance used only to evaluate a returned feasible point, never to accept a request
+MAX_ITERS = 400    # bisection limit; failing to meet EVAL_TOL within it is an explicit error
 
-def project(y, c, r2, iters=200):
+
+def project(y, c, r2):
+    """The nearest point of S(c, r) to y. Inputs are validated first; an infeasible radius is refused exactly, with
+    n c^2 evaluated as float(n) * c * c; both endpoints (zero radius, saturated support) are handled before any
+    bracketing; bisection is bounded and fails explicitly; the result is checked before it is returned."""
+    y = np.asarray(y, dtype=float)
+    if y.ndim != 1 or len(y) == 0 or not np.all(np.isfinite(y)):
+        raise ValueError("y must be a nonempty finite vector")
+    if not (isinstance(c, float) or isinstance(c, int)) or not np.isfinite(c) or c < 0:
+        raise ValueError("the cap must be finite and nonnegative")
+    if not np.isfinite(r2) or r2 < 0:
+        raise ValueError("r^2 must be finite and nonnegative")
     n = len(y)
-    if not 0 <= r2 <= n * c * c * (1 + 1e-12):
-        raise ValueError("infeasible radius: r^2 must lie in [0, n c^2]")
+    cap2 = float(n) * c * c
+    if r2 > cap2:
+        raise ValueError("infeasible radius: r^2 = %r exceeds n c^2 = %r" % (r2, cap2))
     a = np.abs(y)
     sign = np.where(y < 0, -1.0, 1.0)
     nz = a > 0
-    if nz.sum() * c * c >= r2:
-        if r2 == 0:
-            return np.zeros(n)
-        lo, hi = 0.0, 1.0
-        while (np.minimum(c, hi * a) ** 2).sum() < r2:
-            hi *= 2
-        for _ in range(iters):
+    m = int(nz.sum())
+    if r2 == 0:
+        w = np.zeros(n)
+    elif float(m) * c * c <= r2:   # the support cannot exceed the radius: saturate it, fill zeros by the fixed rule
+        v = np.where(nz, float(c), 0.0)
+        rest = r2 - float(m) * c * c
+        for i in np.flatnonzero(~nz):
+            if rest <= 0:
+                break
+            put = min(c * c, rest)
+            v[i] = np.sqrt(put)
+            rest -= put
+        w = sign * v
+    else:   # monotone bounded bracket: at t = c / min nonzero |y| every support coordinate is at the cap
+        a = a / a.max()
+        lo, hi = 0.0, float(c) / a[nz].min()
+        if not np.isfinite(hi) or (np.minimum(c, hi * a) ** 2).sum() < r2 * (1 - EVAL_TOL):
+            raise RuntimeError("no finite bracket reaches the radius")
+        for _ in range(MAX_ITERS):
             t = (lo + hi) / 2
             if (np.minimum(c, t * a) ** 2).sum() < r2:
                 lo = t
             else:
                 hi = t
-        return sign * np.minimum(c, hi * a)
-    v = np.where(nz, c, 0.0)
-    rest = r2 - nz.sum() * c * c
-    for i in np.flatnonzero(~nz):
-        put = min(c * c, rest)
-        v[i] = np.sqrt(put)
-        rest -= put
-        if rest <= 0:
-            break
-    return sign * v
+            if abs((np.minimum(c, hi * a) ** 2).sum() - r2) <= EVAL_TOL * max(1.0, r2):
+                break
+        else:
+            raise RuntimeError("bisection did not meet the tolerance within %d iterations" % MAX_ITERS)
+        w = sign * np.minimum(c, hi * a)
+    norm2 = float((w * w).sum())   # independent check of the returned point
+    if np.any(np.abs(w) > c * (1 + EVAL_TOL)) or abs(norm2 - r2) > EVAL_TOL * max(1.0, r2):
+        raise RuntimeError("the returned point misses the cap or the radius (norm^2 %r, r^2 %r)" % (norm2, r2))
+    return w
 
 
 def brute(y, c, r2, steps=400):
@@ -70,7 +95,7 @@ checks = [
 for name, y, c, r2 in checks:
     w = project(y, c, r2)
     feasible = abs((w * w).sum() - r2) < 1e-9 and np.all(np.abs(w) <= c + 1e-12)
-    signs = np.all(np.sign(w[y != 0]) == np.sign(y[y != 0]))
+    signs = np.all((np.sign(w[y != 0]) == np.sign(y[y != 0])) | (w[y != 0] == 0))
     opt = brute(y, c, r2) if len(y) <= 3 else None
     good = feasible and signs and (opt is None or float(np.abs(y) @ np.abs(w)) >= opt - 1e-3)
     fails += not good
@@ -99,4 +124,28 @@ try:
     print("infeasible radius accepted: FAIL")
 except ValueError:
     print("infeasible radius r^2 = 2.5 > n c^2 = 2 refused")
+# regression cases: an infeasible request just above n c^2 is refused; a full-support closure whose float sum of
+# saturated squares falls one unit below r^2 terminates and returns the cap; zero radius on nonzero y; nonfinite or
+# negative caps; exact support saturation; very small nonzero y
+cases = 0
+try:
+    project(np.ones(128), 1.0, 128 + 1e-11)
+except ValueError:
+    cases += 1
+c = 0.8132702392002724
+w = project(np.ones(128), c, len(np.ones(128)) * c * c)
+cases += bool(np.all(w == c))
+cases += bool(np.all(project(np.array([3.0, -1.0]), 1.0, 0.0) == 0))
+for bad in (float("inf"), float("nan"), -1.0):
+    try:
+        project(np.array([1.0, 2.0]), bad, 1.0)
+    except ValueError:
+        cases += 1
+w = project(np.array([2.0, 0.0, 0.0]), 1.0, 1.0)   # support of one saturated exactly: the zeros stay zero
+cases += bool(np.allclose(w, [1.0, 0.0, 0.0]))
+w = project(np.array([1e-300, 2e-300, 0.0]), 1.0, 1.5)
+cases += bool(abs(float((w * w).sum()) - 1.5) < 1e-12 and np.all(np.abs(w) <= 1.0))
+print(f"regression cases: {cases} of 8 behave as required (infeasible request refused, float closure terminates, "
+      f"zero radius, three invalid caps, exact support saturation, tiny inputs)")
+fails += cases != 8
 print("all checks pass" if not fails else f"{fails} checks FAIL")

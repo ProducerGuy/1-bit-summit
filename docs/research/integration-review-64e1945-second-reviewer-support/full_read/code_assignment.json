@@ -1,0 +1,44 @@
+[
+  {
+    "path": "docs/plans/catalogue.py",
+    "bytes": 150953,
+    "sha256": "f992e9b7f27f467dde885126b7aa95c36534169d7313a9991f239e5b7924af1b",
+    "lines": 2012
+  },
+  {
+    "path": "docs/plans/contract.py",
+    "bytes": 350196,
+    "sha256": "552d191bb63522da70ee1b4af0a0f1958b59d2aa2259138a3f5f62d8636eac32",
+    "lines": 8203
+  },
+  {
+    "path": "docs/plans/contract.sha256",
+    "bytes": 65,
+    "sha256": "c9bf4d0d42620faa734fcc39c3ee36b2284e922da98f1f91492ca1c15f1e03db",
+    "lines": 1
+  },
+  {
+    "path": "docs/plans/crosswalk.md",
+    "bytes": 89933,
+    "sha256": "6c00660a3c18ac02bb1ba0284d7269548f89dc02a84edb9925d076fecdf51eed",
+    "lines": 508
+  },
+  {
+    "path": "docs/plans/workflow.json",
+    "bytes": 342189,
+    "sha256": "11e606dfd2747e085360c48aa15be60d66c1b3e2f68a09668fa1a525d5de603a",
+    "lines": 20979
+  },
+  {
+    "path": "docs/plans/workflow.py",
+    "bytes": 363900,
+    "sha256": "8d443a0e4c170902fc011f9461a9569dfd5dc0e8dba24ad6f15e9bce69122768",
+    "lines": 4946
+  },
+  {
+    "path": "docs/plans/workflow_check.txt",
+    "bytes": 44453,
+    "sha256": "cfb660e21b7f776300c3df4f181a6cec6127d4b4abd5d3341165f37c04ba4728",
+    "lines": 563
+  }
+]

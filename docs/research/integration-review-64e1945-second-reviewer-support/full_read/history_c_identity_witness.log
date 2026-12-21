@@ -1,0 +1,4 @@
+initial ('kl',) ('A4.4arm0', 'current')
+identity unchanged after RECIPE_CONSUMERS edit: True
+prior accepted 2 A4.5train PASS recipe ('raw',) selection binding None candidate recipe ('kl',)
+negative control ValueError A4.5train runs ('raw',), a recipe no candidate of its selection A4.4arm0 can run under these profiles and predecessors

@@ -1,0 +1,9 @@
+zero vector, radius 1, cap 1                         -> [1. 0.]  feasible True  signs kept True  objective 0.000000 vs grid best 0.0  ok
+partial support y = (1, 0), cap 1, r^2 = 2 (closure) -> [1. 1.]  feasible True  signs kept True  objective 1.000000 vs grid best 1.0  ok
+partial support y = (1, 0, 0), cap 1, r^2 = 1.5      -> [1.       0.707107 0.      ]  feasible True  signs kept True  objective 1.000000 vs grid best 1.0  ok
+full support y = (3, 1, 0.5), cap 1, r^2 = 1.2       -> [1.  0.4 0.2]  feasible True  signs kept True  objective 3.500000 vs grid best 3.499994  ok
+signed y = (-2, 0.5), cap 1, r^2 = 1.5               -> [-1.        0.707107]  feasible True  signs kept True  objective 2.353553 vs grid best 2.353553  ok
+abbreviated rule on y = (1, 0): largest reachable squared norm 1.000, required 2
+closure at FP16 cap 0.037109375: every magnitude equals the cap True, zero coordinates given sign + True
+infeasible radius r^2 = 2.5 > n c^2 = 2 refused
+all checks pass

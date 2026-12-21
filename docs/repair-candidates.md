@@ -1,5 +1,7 @@
 # Ranked repair candidates for the next five points
 
+Historical ranked research memo, not an execution plan. Its budget estimates, ordering, metric and proposed training-selection rules predate the owner's unlimited-compute, sealed-ruler, separate-lineage and statistical rulings. Neither R results nor its failure split may choose text, reopen an arm, extend a stage or select a checkpoint. Use the admitted T, D and V design, the registered stage rules, A3 and A4, D3 and D6, and D13; this page authorizes no execution.
+
 Steps 2 and 3 of the order of work. Target: five more points of benchmark retention at fixed 1-bit precision at 1.7B. The damage it must repair is in `damage-table.md`. No run was made for this document.
 
 ## 1. Reading record
@@ -30,11 +32,12 @@ Steps 2 and 3 of the order of work. Target: five more points of benchmark retent
 - The two readings differ in one measurable place. Error feedback runs along the input columns in order, so its inflation rises with a group's position along the input dimension. Training has no reason to produce a trend with position.
 - Consequence: under reading A the released model has never seen an end-to-end loss, and the open pipeline's experience (30 to 69 on GSM8K from distilling on task answers) says the headroom is large. Under reading B the general headroom is smaller, but the task headroom remains: the first generation keeps 46% of MATH-500 at 1 bit and 74% in ternary, where PrismML's second generation keeps over 100% of mathematics at 2B. Its first-generation training evidently did not aim at these tasks.
 
+- **Erratum (consensus 17).** The unit-covariance least-squares identity above is conditional on fixed signs; it is not a global equation for functional fitting. A trend with position ranks ordered-compensation hypotheses but neither establishes nor excludes training. Neither reading is identified by these two observations.
+
 ### 2B. PrismML's own second generation shows the two largest losses are repairable at this size, and how
 
 - At 2B its ternary model beats its own teacher on GSM8K by fifteen points and keeps 95% of tool calling, while losing knowledge (damage table, section 5).
-- A student does not exceed its teacher by copying it. That training used task data, a larger teacher, or both. BitNet Distillation reports the same effect from a larger teacher.
-- So the route to the mathematics and tool-calling points is the content of the distillation data and the choice of teacher, more than the optimizer.
+- The published 2B ternary student exceeds its reference on these scores, which makes the training data, teacher, objective, optimizer, inductive bias, calibration, test settings and exposure plausible hypotheses. The gain identifies none of them: a student trained only on teacher outputs can outperform that teacher on held-out tasks. The aggregate does not establish a larger teacher, independent correct labels, or which aspect of the recipe caused it. It is evidence for that ternary configuration, not for strict 1-bit retention or an identified repair.
 
 ### 2C. A better start matters only at small budgets
 
@@ -75,6 +78,16 @@ Five points of retention is 29 points summed over the ten benchmarks. Probabilit
 - Loading is not a gap: PrismML publishes the weights unpacked, and each group's sign pattern and scale can be read back exactly.
 
 ## 4. The proofs, in order
+
+The proofs now in force are the execution plans' own steps:
+
+1. A1.3: an independent sealed ruler, with only registered releases leaving it.
+2. A3 and A4: candidates are chosen and trained from admitted non-R data under a frozen rule, and confirmed fresh.
+3. A2.1: the fingerprints inform registered hypotheses, never an identity claim and never a bypass of confirmation.
+
+The table this section held is kept below as a dated, historical, nonoperational record.
+
+#### The proofs as listed before the execution plans (historical)
 
 | Order | Proof | What each outcome changes |
 |---|---|---|

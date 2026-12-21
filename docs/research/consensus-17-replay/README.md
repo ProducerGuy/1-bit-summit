@@ -1,0 +1,7 @@
+# Replay scripts for consensus 17
+
+Static and synthetic only; no model is loaded. Run each with the repository path as its argument, from any directory.
+
+- `whole_suite_mutants_v12.py REPO`: each mutant inserted into a temporary copy of the checker with the snapshot regenerated: every mutant of `../consensus-16-replay/whole_suite_mutants_v11.py`, the second reviewer's M1 to M5 of 64e1945, P17a (an unregistered conditional decision) and I17a to I17g (an operand contract entry, a reference-only registration, a screened batch, the screen given the parent, a training stage carrying the unscreened candidates, a checkpoint generation given the parent, a selector reading another panel). The unchanged built-in suite must fail with a summary line and no crash. Then the malformed declarations, his M6 (a key row of None), P17b (a stale derived table) and P17c (an unused key name) among them, must stop the command line with a named Static failure and write no output. Prints the number bad, which must be 0.
+- `first_reviewer_fresh_attacks_v12.py REPO`: K1 to K23 on this round's mechanisms: operands missing, repeated, foreign or mislabelled; a training stage with two initializers; malformed or unused key rows; tampered history records; the policy identity under type changes; F2's handle across three versions. Prints the number of misses, which must be 0.
+- `../../plans/workflow.py` itself, and the earlier replays in `../consensus-15-replay/` and `../consensus-16-replay/`, run unchanged.

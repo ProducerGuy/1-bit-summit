@@ -1,0 +1,4 @@
+accepted infeasible radius 128.00000000001 > 128.0; returned squared norm 128.0
+valid closure radius 84.66028569201515, saturated sum 84.66028569201514; deficit 1.4210854715202004e-14
+original bracketing condition still true after 16 bounded doublings (hi=65536)
+Both defects reproduced; no model and no nonterminating call.

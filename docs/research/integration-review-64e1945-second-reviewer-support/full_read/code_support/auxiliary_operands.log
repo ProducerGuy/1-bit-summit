@@ -1,0 +1,58 @@
+Current baseline full_check: []
+
+delete invoked auxiliary label tool; B6model
+original: | B6model | dev | qwen | fwd, labelModel, readD | RA_map | B3 | A1.1 (subject), LABEL_TOOL (admitted tool) | none | development evidence |
+amended:  | B6model | dev | qwen | fwd, labelModel, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
+catalogue_rules: []
+full_check: []
+
+delete invoked auxiliary label tool; B13.lfm2.discmodel
+original: | B13.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct (subject), LABEL_TOOL (admitted tool) | none | restricted evidence |
+amended:  | B13.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct (subject) | none | restricted evidence |
+catalogue_rules: []
+full_check: []
+
+delete invoked auxiliary label tool; CHILD.qwen.discmodel
+original: | CHILD.qwen.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct (subject), LABEL_TOOL (admitted tool) | none | development evidence |
+amended:  | CHILD.qwen.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct (subject) | none | development evidence |
+catalogue_rules: []
+full_check: []
+
+delete batch being screened; A1.5desc
+original: | A1.5desc | steward_priv | qwen | embed | RA_data | none | A1.5gen (subject), screen embedding model (admitted tool) | none | steward record |
+amended:  | A1.5desc | steward_priv | qwen | embed | RA_data | none | screen embedding model (admitted tool) | none | steward record |
+catalogue_rules: []
+full_check: []
+
+delete batch being screened; ONDESC.conf
+original: | ONDESC.conf | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.conf (subject), screen embedding model (admitted tool) | none | steward record |
+amended:  | ONDESC.conf | steward_priv | qwen, formula | embed | RA_data | none | screen embedding model (admitted tool) | none | steward record |
+catalogue_rules: []
+full_check: []
+
+delete batch being screened; SCREEN
+original: | SCREEN | steward_priv | shared | embed | RA_data | none | candidate source batch (admitted data), screen embedding model (admitted tool) | none | steward record |
+amended:  | SCREEN | steward_priv | shared | embed | RA_data | none | screen embedding model (admitted tool) | none | steward record |
+catalogue_rules: []
+full_check: []
+
+replace current student checkpoint with its ancestor teacher; ONGEN.conf
+original: | ONGEN.conf | dev | qwen, formula | genStudent | RA_race | none | CKPT.conf (subject) | none | development evidence |
+amended:  | ONGEN.conf | dev | qwen, formula | genStudent | RA_race | none | A1.1 (subject) | none | development evidence |
+catalogue_rules: []
+full_check: []
+
+replace embedding tool with ancestor model not admitted as embedding tool; A1.5desc
+original: | A1.5desc | steward_priv | qwen | embed | RA_data | none | A1.5gen (subject), screen embedding model (admitted tool) | none | steward record |
+amended:  | A1.5desc | steward_priv | qwen | embed | RA_data | none | A1.5gen (subject), A1.1 (subject) | none | steward record |
+catalogue_rules: []
+full_check: []
+
+add unadmitted candidate-batch accessory (not an objective component); A4.4armRaw
+original: | A4.4armRaw | dev | qwen, formula | pack, readTD, train | RA_race | none | INIT.race.armRaw (initializer) | kept with the run | development evidence |
+amended:  | A4.4armRaw | dev | qwen, formula | pack, readTD, train | RA_race | none | INIT.race.armRaw (initializer), candidate source batch (admitted data) | kept with the run | development evidence |
+catalogue_rules: []
+full_check: []
+
+Final baseline restored: []
+Accepted invalid amendments: 9 of 9

@@ -143,5 +143,5 @@ Trained against rounded is not decided here; rank, threshold and symmetry hypoth
 ## 9. Gaps
 
 - The thresholds in section 7 are judgments set in advance, not derived.
-- A by-product reading of the scales rests on the normalization dividing growth out. It holds exactly only if every writer into the residual stream grows by the same factor; the per-block table shows whether that is so.
+- A by-product reading of the scales rests on the normalization dividing growth out. Under a verified whole-graph real-algebra symmetry, positive common scaling may cancel in an idealized zero-epsilon normalization. Finite epsilon, other residual contributions, readouts and native arithmetic need parity tests (at x = 0.001 with epsilon 1e-6, RMSNorm gives 0.7071 for x and 0.8944 for 2x); the per-block ratios are descriptive.
 - Weights alone cannot say what text or loss produced them.

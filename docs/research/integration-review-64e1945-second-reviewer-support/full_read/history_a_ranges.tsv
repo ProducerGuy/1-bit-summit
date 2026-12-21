@@ -1,0 +1,195 @@
+path	first_line	last_line	method
+docs/research/adversarial-audit-second-reviewer-support/audit.py	1	106	complete raw lines
+docs/research/adversarial-audit-second-reviewer-support/checks.txt	1	70	complete raw lines
+docs/research/adversarial-audit-second-reviewer.md	1	87	complete raw lines
+docs/research/adversarial-audit-second-reviewer.md	88	217	complete raw lines
+docs/research/adversarial-audit-second-reviewer.md	218	333	complete raw lines
+docs/research/adversarial-audit-second-reviewer.md	334	486	complete raw lines
+docs/research/adversarial-audit-second-reviewer.md	487	514	complete raw lines
+docs/research/consensus-11.md	1	67	complete raw lines
+docs/research/consensus-12-replay/README.md	1	7	complete raw lines
+docs/research/consensus-12-replay/ffs_v6_p7.py	1	24	complete raw lines
+docs/research/consensus-12-replay/first_reviewer_fresh_attacks_v7.py	1	160	complete raw lines
+docs/research/consensus-12-replay/first_reviewer_fresh_attacks_v7.py	161	177	complete raw lines
+docs/research/consensus-12-replay/fsm_v6_p7.py	1	21	complete raw lines
+docs/research/consensus-12-replay/whole_suite_mutants_v7.py	1	30	complete raw lines
+docs/research/consensus-12.md	1	65	complete raw lines
+docs/research/consensus-13-replay/README.md	1	8	complete raw lines
+docs/research/consensus-13-replay/first_reviewer_fresh_attacks_v8.py	1	183	complete raw lines
+docs/research/consensus-13-replay/first_reviewer_fresh_attacks_v8.py	184	239	complete raw lines
+docs/research/consensus-13-replay/old_audit_port_v7.py	1	102	complete raw lines
+docs/research/consensus-13-replay/whole_suite_mutants_v8.py	1	36	complete raw lines
+docs/research/consensus-15-replay/README.md	1	10	complete raw lines
+docs/research/consensus-15-replay/first_reviewer_fresh_attacks_v10.py	1	180	complete raw lines
+docs/research/consensus-15-replay/first_reviewer_fresh_attacks_v10.py	181	356	complete raw lines
+docs/research/consensus-15-replay/fuzz_schedules_v10.py	1	55	complete raw lines
+docs/research/consensus-15-replay/recipe_cases_v10.py	1	39	complete raw lines
+docs/research/consensus-15-replay/reviewer_cases_v10.py	1	90	complete raw lines
+docs/research/consensus-15-replay/reviewer_cases_v10.py	91	94	complete raw lines
+docs/research/consensus-15-replay/whole_suite_mutants_v10.py	1	77	complete raw lines
+docs/research/consensus-3.md	1	48	complete raw lines
+docs/research/consensus-5-review-second-reviewer-support/check_review.py	1	78	complete raw lines
+docs/research/consensus-5-review-second-reviewer-support/checks.txt	1	56	complete raw lines
+docs/research/consensus-5-review-second-reviewer.md	1	61	complete raw lines
+docs/research/consensus-5-review-second-reviewer.md	62	196	complete raw lines
+docs/research/consensus-7.md	1	26	complete raw lines
+docs/research/consensus-7.md	27	60	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/M01_full_suite.txt	1	152	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/M02_full_suite.txt	1	152	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/M05_full_suite.txt	1	152	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/M06_full_suite.txt	1	152	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/M11_full_suite.txt	1	101	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/M11_full_suite.txt	102	152	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/M13_full_suite.txt	1	152	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/M14_full_suite.txt	1	157	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/REPRODUCE.md	1	18	full prose and verified baseline-delta records
+docs/research/integration-review-0d7387d-second-reviewer-support/arithmetic.py	1	46	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/arithmetic.txt	1	27	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/audit.py	1	108	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/audit.txt	1	164	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/baseline.txt	1	57	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/baseline.txt	58	152	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/catalogue.py	1	29	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/catalogue_counts.txt	1	34	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/changed_files.tsv	1	26	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/contract_entry_ledger.tsv	1	64	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/contract_entry_ledger.tsv	65	185	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/contract_entry_ledger.tsv	186	338	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/contract_entry_ledger.tsv	339	545	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/contract_entry_ledger.tsv	546	711	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/conversion-track_changed.txt	1	13	complete raw lines plus reversible per-cell TSV records
+docs/research/integration-review-0d7387d-second-reviewer-support/conversion-track_changed.txt	14	47	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer-support/full_suite_mutations.py	1	21	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer-support/full_suite_summary.txt	1	7	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer-support/map-track_changed.txt	1	15	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer-support/map-track_changed.txt	16	27	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer-support/nodes_compact.txt	1	244	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer-support/nodes_compact.txt	245	449	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer-support/shared-rules_changed.txt	1	17	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer-support/shared-rules_changed.txt	18	28	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer.md	1	106	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer.md	107	272	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer.md	273	442	complete raw lines
+docs/research/integration-review-0d7387d-second-reviewer.md	443	495	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer-support/arithmetic.py	1	38	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer-support/arithmetic.txt	1	22	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer-support/audit.py	1	62	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer-support/audit.txt	1	32	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer-support/audit.txt	33	103	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer.md	1	111	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer.md	112	215	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer.md	216	333	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer.md	334	457	complete raw lines
+docs/research/integration-review-74d9b2c-second-reviewer.md	458	552	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/cage_zero_witness.log	1	13	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/cage_zero_witness.py	1	15	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_assignment.json	1	44	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_progress.tsv	1	40	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/compact.py	1	114	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/contract_extra.jsonl	1	124	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/contract_extra.jsonl	125	190	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/crosswalk_check.log	1	7	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/crosswalk_check.py	1	25	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.jsonl	1	47	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.jsonl	48	139	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.jsonl	140	255	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.jsonl	256	394	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.jsonl	395	520	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.jsonl	521	654	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/nodes_compact.jsonl	655	655	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/code_support/selector_subjects.py	1	15	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/grouping_counterexample.py	1	40	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_a_assignment.json	1	536	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_a_fsm_view.txt	1	7	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_a_fsm_view.txt	8	9	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_a_notes.md	1	15	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_a_progress.tsv	1	56	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_b_fsm_view.py	1	27	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_b_ranges.tsv	1	138	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_c_compact.py	1	34	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_c_ledger_display.py	1	24	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_c_notes.md	1	4	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/history_c_notes.md	5	28	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/ordering_witness.log	1	20	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/research_a_notes.md	1	49	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/research_a_notes.md	50	103	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/research_a_notes.md	104	109	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/root_assignment.json	1	164	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/coverage/verify_coverage.log	1	8	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/evidence_extra.py	1	17	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/expected_cases.tsv	1	24	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/fresh_direct.log	1	13	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/fresh_direct.py	1	29	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/full_read_checks/archive_audit.log	1	10	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/full_read_checks/baseline_replay.log	1	384	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/full_read_checks/baseline_replay.log	385	504	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/full_read_checks/structural_issues.tsv	1	1	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/recipe_cases_v10.py	1	39	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer-support/row_register.py	1	74	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer.md	1	54	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer.md	55	207	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer.md	208	365	complete raw lines
+docs/research/integration-review-8ba2b07-second-reviewer.md	366	428	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/catalogue.diff	1	161	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/catalogue.diff	162	497	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/catalogue.diff	498	573	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/catalogue_schema.log	1	5	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/catalogue_schema.py	1	20	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/first_reviewer_fresh_attacks_v8.log	1	96	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/fresh_e463.log	1	83	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/fresh_e463.py	1	30	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/fresh_e463.py	31	72	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/map_route_case.log	1	3	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/map_route_case.py	1	11	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/old_audit_port_v7.log	1	119	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/race_disposition.log	1	5	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/race_disposition.py	1	14	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md	1	8	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/replay/first_reviewer_fresh_attacks_v8.py	1	60	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/replay/first_reviewer_fresh_attacks_v8.py	61	239	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/replay/old_audit_port_v7.py	1	102	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/replay/whole_suite_mutants_v8.py	1	36	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/row_register.log	1	2	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/row_register.py	1	43	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/row_register.py	44	95	complete lines or lossless per-cell dictionary
+docs/research/integration-review-e4632b6-second-reviewer-support/row_register.tsv	1	106	complete lines or lossless per-cell dictionary
+docs/research/integration-review-e4632b6-second-reviewer-support/row_register.tsv	107	189	complete lines or lossless per-cell dictionary
+docs/research/integration-review-e4632b6-second-reviewer-support/row_register.tsv	190	259	complete lines or lossless per-cell dictionary
+docs/research/integration-review-e4632b6-second-reviewer-support/s4_check.log	1	5	complete lines or lossless per-cell dictionary
+docs/research/integration-review-e4632b6-second-reviewer-support/s4_check.py	1	36	complete lines or lossless per-cell dictionary
+docs/research/integration-review-e4632b6-second-reviewer-support/whole_fresh.log	1	32	complete lines or lossless per-cell dictionary
+docs/research/integration-review-e4632b6-second-reviewer-support/whole_fresh.py	1	23	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/whole_suite_mutants_v8.log	1	16	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/workflow.log	1	299	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer-support/workflow.log	300	346	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer.md	1	140	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer.md	141	293	complete raw lines
+docs/research/integration-review-e4632b6-second-reviewer.md	294	355	complete raw lines
+docs/research/integration-review-eb08246-second-reviewer-support/README.md	1	22	complete raw lines
+docs/research/integration-review-eb08246-second-reviewer-support/baseline.txt	1	197	complete raw lines
+docs/research/integration-review-eb08246-second-reviewer-support/baseline.txt	198	306	complete raw lines
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows.py	1	56	complete raw lines
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/output_classes.tsv	1	41	complete raw lines
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/output_classes.tsv	42	129	lossless per-cell dictionary
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/output_classes.tsv	130	194	lossless per-cell dictionary
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/starts.tsv	1	28	lossless per-cell dictionary
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/starts.tsv	29	33	lossless per-cell dictionary
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/task_assets.tsv	1	100	lossless per-cell dictionary
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/task_assets.tsv	101	202	lossless per-cell dictionary
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/task_assets.tsv	203	217	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/fresh_eb.txt	1	36	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E30.txt	1	282	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E30.txt	283	306	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M06_full_suite.txt	1	311	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M11_full_suite.txt	1	33	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M11_full_suite.txt	34	311	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/replay/X01_full_suite.txt	1	121	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/replay/X01_full_suite.txt	122	311	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/replay/fsm_v6_p7.txt	1	6	raw lines or lossless dictionary/equal-baseline and delta lines
+docs/research/integration-review-eb08246-second-reviewer-support/replay/fsm_v6_p7.txt	7	7	lossless 178-record list and repeated error dictionary, source SHA and line round-trip verified
+docs/research/integration-review-eb08246-second-reviewer-support/shipped_replay/README.md	1	7	complete raw lines
+docs/research/integration-review-eb08246-second-reviewer-support/shipped_replay/fsm_v6_p7.py	1	21	complete raw lines
+docs/research/plan-contest-comparison-support/checks.py	1	16	complete raw lines
+docs/research/plan-contest-comparison-support/checks.txt	1	8	complete raw lines
+docs/research/plan-contest-comparison.md	1	73	complete raw lines
+docs/research/plan-review-prompt.md	1	61	complete raw lines

@@ -1,0 +1,6 @@
+12 X cannot confirm X, which comes after it, unless an earlier version's X passed and its own selector X issued i
+12 the X award of version v1 was never issued
+7 the prior fixture was simulated under another graph, contract or semantic policy; a later version continues th
+5 the X award of version v2 was never issued
+4 the prior fixture was altered after it was issued (its statuses differ from the issued record)
+histories 100, accepted 60, refused 40, crashes 0, broken 0, tamper refused 4, policy refused 7, with F2 delayed past FIRST_QUAL 6, with a later candidate 12

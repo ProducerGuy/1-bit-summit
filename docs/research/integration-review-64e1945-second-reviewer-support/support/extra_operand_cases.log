@@ -1,0 +1,6 @@
+A3.score.boole ('A1.2import.prism',) []
+A3.score.boole ('A4.1cov',) []
+B10model.lfm2 ('PARENT_ATLAS.lfm2', 'X5.lfm2') []
+A4.7sel ('A1.1', 'RTN') []
+B2.screen [('candidate source batch', 'admitted data'), ('screen embedding model', 'admitted tool')]
+SCREEN [('candidate source batch', 'admitted data'), ('screen embedding model', 'admitted tool')]

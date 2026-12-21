@@ -83,14 +83,14 @@ PrismML's table 7, relative to the same-size Qwen3.5 baseline.
 | Vision | 89.0% | 91.3% | 92.5% |
 
 - At 2B the converted model beats its own teacher on GSM8K (80.74 against 65.96), HumanEval+ (50.00 against 45.12), MBPP+, IFEval and IFBench (table 6).
-- A student cannot exceed its teacher by fifteen points on a task by copying that teacher's outputs. The second-generation training therefore carried information the same-size teacher does not have: task data with correct answers, a larger teacher, or both. PrismML does not say which.
+- The published 2B ternary student exceeds its reference on these scores, which makes the training data, teacher, objective, optimizer, inductive bias, calibration, test settings and exposure plausible hypotheses. The gain identifies none of them: a student trained only on teacher outputs can outperform that teacher on held-out tasks. The aggregate does not establish a larger teacher, independent correct labels, or which aspect of the recipe caused it. It is evidence for that ternary configuration, not for strict 1-bit retention or an identified repair.
 - What stays lost even there is knowledge: GPQA Diamond 39.60 against 58.48, MMLU-Redux 67.60 against 79.39.
 - In this generation mathematics and tool calling are repaired and knowledge is not. That is the reverse of where the first-generation 1-bit model stands.
 
 ## 6. What this says for our targets
 
 - At 1.7B and 1-bit, the damage is concentrated: exact multi-step computation, structured tool calls, then stored knowledge. Fluency and instruction following survive.
-- The two largest losses are the ones PrismML itself later repaired in ternary at 2B, by training whose data or teacher went beyond same-size distillation. So they are repairable in principle at this size. Whether they are repairable at 1 bit is not shown anywhere in these documents.
+- The two largest losses are the ones PrismML itself later repaired in ternary at 2B, by a recipe these scores do not identify. So they are repairable in principle at this size, in ternary. Whether they are repairable at 1 bit is not shown anywhere in these documents.
 - Knowledge is the loss that no released model has recovered at small size.
 - On the same suite the full-precision LFM2 1.2B averages 41.08, with MATH-500 42.2, BFCL v3 26.4 and IFEval 77.5 (table 9 of the 1-bit whitepaper). Its teacher profile is already weak on tool calling and strong on instruction following, so a converted LFM2 will lose its points in different places than Qwen does.
 

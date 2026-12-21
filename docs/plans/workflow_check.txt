@@ -156,6 +156,7 @@ PASS rejects: F29 native structure rests on the label tool
 PASS rejects: F38 the label record waits for the labelling model again
 PASS rejects: F39 family discovery waits for the labelling model
 PASS rejects: F40 a run authorization loses D1
+PASS rejects: INV a selector reads another selection panel
 PASS rejects: I16g P1 reaches the parent only through its floor
 PASS rejects: I16f P1 loses its RTN floor
 PASS rejects: X01 the a45 receipt rebound to the freeze port
@@ -214,7 +215,7 @@ PASS rejects: E09 a template offered a component no approved profile uses
 PASS rejects: E27 the RTN-floor ladder starts from the covariance floor
 PASS rejects: E28 the engineering check loses its pinned model
 PASS rejects: F3 the proxy pilot loses its pinned proxy model
-  211 of 211 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+  212 of 212 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
 PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, both tables
 PASS rejects the crosswalk change: C01 a wrong class, role and scope on one port
 PASS rejects the crosswalk change: C02 a changed requiredness and operation text
@@ -300,6 +301,22 @@ PASS rejects the catalogue amendment: W6 the stage cut names its ancestor parent
 PASS rejects the catalogue amendment: INV the LFM2 floor names the LFM3 parent, an ancestor through F2
 PASS rejects the catalogue amendment: INV an LFM2 replica bound to the Qwen parent
 PASS rejects the catalogue amendment: INV a shared task mixing families
+PASS rejects the catalogue amendment: M1 the later selector names only the parent
+PASS rejects the catalogue amendment: M2 the recovery scorer names the parent, not its confirmation
+PASS rejects the catalogue amendment: M3 the LFM2 path audit omits the parent's path records
+PASS rejects the catalogue amendment: INV the recovery selector names only the parent
+PASS rejects the catalogue amendment: INV the later selector chooses the RTN floor
+PASS rejects the catalogue amendment: INV the recovery scorer scores a released file
+PASS rejects the catalogue amendment: INV the recovery scorer scores the covariance floor
+PASS rejects the catalogue amendment: 8B B6model without its label tool
+PASS rejects the catalogue amendment: 8B B13.lfm2.discmodel without its label tool
+PASS rejects the catalogue amendment: 8B CHILD.qwen.discmodel without its label tool
+PASS rejects the catalogue amendment: 8B A1.5desc without the batch it screens
+PASS rejects the catalogue amendment: 8B ONDESC.conf without the batch it screens
+PASS rejects the catalogue amendment: 8B SCREEN without the batch it screens
+PASS rejects the catalogue amendment: 8B the teacher screen reads the parent in place of the embedding tool
+PASS rejects the catalogue amendment: 8B student generation reads the parent in place of its checkpoint
+PASS rejects the catalogue amendment: 8B the raw arm reads the unadmitted candidate batch
 PASS rejects the catalogue amendment: INV the cut's KL screen without the parent
 PASS rejects the catalogue amendment: INV the selector A3.ckptsel.boole without the parent
 PASS rejects the catalogue amendment: INV the selector A3.ckptsel.prism without the parent
@@ -316,18 +333,23 @@ PASS rejects the catalogue amendment: INV P1 screened without the RTN floor
 PASS rejects the catalogue amendment: INV P1 fitted without the parent
 PASS rejects the catalogue amendment: INV a registry bound as one model
 PASS rejects the catalogue amendment: an initializer's start record loses a prerequisite
+PASS INV 3D: every one of the 218 model operations binds exactly its reviewed operand contract; removing or repeating any operand of any row, or adding a foreign one (same class, wrong lineage or purpose), is refused by name
 PASS W10: a jointly amended LFM3 claim cohort nesting the LFM2 parent is refused by its family
 PASS INV operand roles: a reviewed role names an identity that is not an operand is refused
 PASS INV operand roles: a floor relabelled as the reference teacher is refused
 PASS INV operand roles: the parent relabelled as a comparison file is refused
 PASS INV operand roles: an unknown role word is refused
 PASS INV A4.2 pair: without valid RTN bytes (failed or blocked) P1 cannot pass; with RTN valid and its T2 score failed or blocked, P1 still runs
+PASS P1-08 3B: the oracle's terminal-first reasons and conditional decisions are exactly those inventory.md registers; an unregistered reason or condition is a plan amendment the text must carry first
 PASS Every registered artifact kind's class and subtype is a row of inventory.md section 1B, and every row is used
 PASS rejects the catalogue amendment: E19 a strict file given a wrong subtype (not in the inventory's vocabulary)
 PASS rejects the catalogue amendment: E35 a strict file given another class (not in the inventory's vocabulary)
 PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
 PASS L15: an earlier schedule issued under another template default is refused as another policy
-PASS The policy identity of an issued schedule covers the key domain, the closures, the subject minima and the operand contract: an edit to any of them is another policy
+PASS P1-08 3B: the identity of an issued schedule covers every policy table by construction: an edit to any of the 140 tables (terminal reasons, conditional decisions, status vocabularies, derived tables and the operand contract included) is another identity, and restoring it restores the identity
+PASS P1-08 3C: every lawful decision state of every decision issues a schedule that continues unaltered as an earlier version, through two further versions with a delayed pin
+PASS P1-08 3E: the catalogue rules, reached from the graph check, name a malformed KEY_DOMAIN row before reading it
+PASS P1-08 3E: a malformed KEY_DOMAIN row (None, empty, one element, an integer, a mixed-type key, an unknown consumer, an unregistered key or handle) is a named schema failure, never an exception
 PASS W1/W2: the simulator's key for A6.replay.T4 edited to T8 is refused even where recipes coincide
 PASS W1/W2: the simulator's key for A6.replay.T5a edited to A5.lfm3.conv is refused even where recipes coincide
 PASS 3F: both key sources edited consistently are still refused by the closed key domain
@@ -523,6 +545,7 @@ PASS F1c: one schedule: the frozen transfer version is this confirmation's own r
 PASS P1-08 3A1: a staged race candidate carries its whole recipe: KL then on-policy
 PASS P1-08 3A3: a later version confirms A4.7 by its earlier selector's issued selection; the transfers keep the inherited first freeze; T4 reproduces this version's award and T8 version 1's
 PASS P1-08 3A L1: the first qualification (KL) is its own record while F2 waits; a later raw candidate qualifies, and F2 then freezes the first qualified KL recipe for both transfers
+PASS P1-08 3A handle: a freeze first issued in v2 is named by v2 itself and by every later version, never by the first qualification's v1; each named record exists and carries the run recipe
 PASS P1-08 3A L1b: a target pin delayed past the first qualification never changes the freeze
 PASS P1-08 3A L16: a later attempt that fails still issues F2 from the inherited first qualification
 PASS P1-08 3C L11: both first stages failed, the cut and the later stage close by their records; the race completes and no stage certificate is issued
@@ -560,4 +583,4 @@ PASS P1-08 template matrix: across 512 first-stage profile and data outcomes and
 PASS P1-08 history matrix: across 576 two-version histories of confirmation, pin and later-candidate outcomes FIRST_QUAL is issued once by the first passed confirmation, F2 once from it in the first version with both pins, and every transfer reproduces it
 PASS Every truth-table, reachability and status-regression schedule runs on the graph as declared
 Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
-557 checks, 557 passed. Static and synthetic only; no model was run.
+580 checks, 580 passed. Static and synthetic only; no model was run.

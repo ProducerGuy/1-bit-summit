@@ -185,7 +185,7 @@ Admission and identity, for every row: an instance enters a reader only under it
 
 ## 2. Requirements outside the graph's ports, per model-executing task
 
-Every task below also needs: the pinned executable stack of its operations (runtime source and build, numerical libraries, dependency lock, kernel and device configuration; inventory class: runtime source), validated before the task's first invocation; the model configuration and tokenizer of every model it loads; the registered device class and its operating system identity; the principal of its role, verified by the gate; and its campaign authorization, resting directly on D1, D2 and the installed gate (GATE_READY). A task with no model operation needs only its script runtime and role principal. "Operands" names every artifact the task loads, with its role (`workflow.py`, OPERAND_ROLE_SET): a verified initializer (version 0 of its context's checkpoint chain) for every training task; the reference teacher, the exact parent that its teacher queries or KL read; a teacher output, stored outputs that authorize reading them and never a query; a comparison file or an atlas or floor it is measured against; an admitted tool or admitted data; and the subject, the file, checkpoint, cohort or batch the operation acts on. An ancestor that is not listed is never an operand. Temporary training state (optimizer, sampler and random state, restart artifacts) is kept with the run and never published.
+Every task below also needs: the pinned executable stack of its operations (runtime source and build, numerical libraries, dependency lock, kernel and device configuration; inventory class: runtime source), validated before the task's first invocation; the model configuration and tokenizer of every model it loads; the registered device class and its operating system identity; the principal of its role, verified by the gate; and its campaign authorization, resting directly on D1, D2 and the installed gate (GATE_READY). A task with no model operation needs only its script runtime and role principal. "Operands" names every artifact the task loads, with its role (`workflow.py`, OPERAND_ROLE_SET): a verified initializer (version 0 of its context's checkpoint chain) for every training task; the reference teacher, the exact parent that its teacher queries or KL read; a teacher output, stored outputs that authorize reading them and never a query; a comparison file or an atlas or floor it is measured against; an admitted tool or admitted data; candidate data, a pre-admission batch only a screen may read; and the subject, the file, checkpoint, cohort or batch the operation acts on. An ancestor that is not listed is never an operand. Temporary training state (optimizer, sampler and random state, restart artifacts) is kept with the run and never published.
 
 | Task | Role | Scope | Operations | Campaign | Floor | Operands (role) | Temporary training state | Retention |
 |---|---|---|---|---|---|---|---|---|
@@ -310,7 +310,7 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | B13.lfm3.roletest | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct (subject) | none | restricted evidence |
 | B13.lfm3.sites | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct (subject) | none | restricted evidence |
 | B13.lfm3.struct | fmap_lfm3 | lfm3 | fwd, readD_lfm3 | RA_map | none | A5.lfm3.pin (subject) | none | restricted evidence |
-| B2.screen | steward_priv | shared | embed | RA_data | none | candidate source batch (admitted data), screen embedding model (admitted tool) | none | steward record |
+| B2.screen | steward_priv | shared | embed | RA_data | none | candidate source batch (candidate data), screen embedding model (admitted tool) | none | steward record |
 | B3 | dev | qwen | fwd, readD, teacherQ | RA_ref | none | A1.1 (reference teacher) | none | development evidence |
 | B3.parity | dev | qwen | fwdFix | RA_ref | none | B1 (subject) | none | development evidence |
 | B4.basis | dev | qwen | dict, fwd, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
@@ -398,7 +398,7 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | ONGEN.repreplay.T5b | replicator | lfm3, formula | genStudent | RA_repl | none | CKPT.repreplay.T5b (subject) | none | restricted replica evidence |
 | ONGEN.repreplay.T8 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repreplay.T8 (subject) | none | restricted replica evidence |
 | PROXY_PIN | dev | shared | fwdFix | RA_ref | none | SmolLM2-135M proxy checkpoint (subject) | none | development evidence |
-| SCREEN | steward_priv | shared | embed | RA_data | none | candidate source batch (admitted data), screen embedding model (admitted tool) | none | steward record |
+| SCREEN | steward_priv | shared | embed | RA_data | none | candidate source batch (candidate data), screen embedding model (admitted tool) | none | steward record |
 | T2score.cov | evaluator | qwen, formula | score | RA_eval | none | A4.1cov (subject) | none | restricted evidence |
 | T2score.rtn | evaluator | qwen, formula | score | RA_eval | none | RTN (subject) | none | restricted evidence |
 | T6_CMP | evaluator | qwen | score | RA_eval | none | T6_REG (subject) | none | restricted evidence |

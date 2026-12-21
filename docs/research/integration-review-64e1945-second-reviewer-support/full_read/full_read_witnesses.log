@@ -1,0 +1,20 @@
+docs/plans/shared-rules.md:66: a currently qualifying confirmation creates it if and only if it has not already been issued
+docs/plans/conversion-track.md:55: FIRST_QUAL is an immutable
+docs/plans/shared-rules.md:134: The full evidence is published at the end of the development period
+docs/plans/shared-rules.md:319: the full scoreboard is kept private
+docs/plans/conversion-track.md:232: No rows, per-item identifiers, hashes of protected membership or reversible ordering are released
+docs/plans/conversion-track.md:233: item IDs, expected counts
+PLAN.md:948: PrismML's released ternary 1.7B
+docs/plans/conversion-track.md:30: Boole-1.7B
+PLAN.md:953: The T4 recipe, unchanged
+docs/plans/conversion-track.md:38: The recipe frozen on Qwen
+docs/repair-candidates.md:81: which task answers rank 1 is trained on
+docs/repair-candidates.md:82: A rising slope short of five points says spend more tokens
+docs/trials.md:45: M1's protected outputs never choose
+docs/damage-table.md:86: A student cannot exceed its teacher by fifteen points
+docs/repair-candidates.md:36: A student does not exceed its teacher by copying it
+Teacher test 85.00%; student test 100.00%; gain 15.0 points; training uses only teacher outputs.
+docs/specs/s2-fingerprint.md:146: It holds exactly only if every writer
+Finite-epsilon norm: 0.7071067811865476 0.894427190999916
+PLAN.md:620: no weight ever crosses it
+Pressure counterexample: U gradient -1.5 task gradient 4.0 update 0.5 -> -0.125

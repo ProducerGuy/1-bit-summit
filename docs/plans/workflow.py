@@ -1006,6 +1006,9 @@ COMPARISON_SUBJECTS = {
 # operands a task must read through its own direct pass edge, not through an ancestor (conversion A4.2: P1 is
 # fitted on the parent's states and logits and screened against both floor files by hash)
 DIRECT_OPERANDS = {"A4.2": ("A1.1", "RTN", "A4.1cov")}
+# the selection-panel instance each selection operation reads by its own direct edge (conversion A1.4, A4.4, A4.7:
+# the first selection panel and its lock; the later candidate's fresh panel and its own lock)
+SELECTION_PANELS = {"selV": ("F1s", "V_READY"), "selVfresh": ("F1s.v2", "ADMIT_VSELECT.2")}
 # the reference model an operation reads (conversion A1.4 item 3: KL against the original parent; A3: the pinned
 # effective teacher for every teacher query; A5: each family's own pinned teacher). A task with one of these
 # operations binds that exact parent as an operand, directly or inside a registered composite; an ancestor alone
@@ -1019,7 +1022,7 @@ REFERENCE_BY_FAMILY = {"qwen": "A1.1", "lfm2": "A5.lfm2.pin", "lfm3": "A5.lfm3.p
 # admitted tool; admitted data. Every other operand is the subject, unless this reviewed contract names it a
 # comparison file or an atlas or floor (conversion A1.4, A2.3, A2.4, A4.1, A4.2; map B4d, B10, B11)
 OPERAND_ROLE_SET = ("initializer", "reference teacher", "teacher output", "comparison file", "atlas or floor",
-                    "admitted tool", "admitted data", "subject")
+                    "admitted tool", "admitted data", "candidate data", "subject")
 OPERAND_ROLES = {
     "A1.4": {"PILOT_PAIR": "comparison file"},
     "A2.3": {"A1.2import.prism": "comparison file", "RTN": "atlas or floor"},
@@ -1057,9 +1060,164 @@ def operand_role(k, x, DL):
         return "teacher output"   # the parent's sealed generations and its own path replays
     if x == "LABEL_TOOL" or ASSET_MODELS.get(x, (None, None))[1] == "embed":
         return "admitted tool"
+    if x in CANDIDATE_DATA:   # quarantined input of a screen, never admitted T, D or V data
+        return "candidate data"
     if x in ASSET_DATA or x == "FIXTURE":
         return "admitted data"
     return OPERAND_ROLES.get(k, {}).get(x, "subject")
+
+
+# The operand contract of every model operation: the exact operands it binds and each one's role, reviewed against
+# the plan separately from the catalogue row it checks (inventory.md 1A). A row must name exactly these operands,
+# no more and none missing, each in its contracted role. Classes the plan defines by rule are derived from the graph
+# and the reviewed oracle tables, never from the row: training (conversion A3, A4, A5, A6: its context's verified
+# initializer, plus the parent its teacher query reads); student generation (shared-rules 2C item 4: the context's
+# own checkpoint); screening (shared-rules 3, map B2: the exact batch screened and the admitted embedding tool);
+# selection (conversion A1.4 item 3, A3, A4: the parent the KL screen reads and the registered candidate set it
+# chooses among); a label-model operation adds the admitted label tool (map B6, B13). Every other operation is in
+# OPERAND_CONTRACT, entry by entry, with the plan section it rests on.
+CANDIDATE_DATA = {"candidate source batch"}   # a pre-admission source: only a screen may read it
+SCREENING_OPS = {"embed"}
+CANDIDATE_OPS = {"train", "trainF", "trainP", "trainE", "pack"}   # operations that produce a selectable candidate
+SCREENED = {"A1.5desc": "A1.5gen", "A5.lfm2.desc": "A5.lfm2.gen", "A5.lfm3.desc": "A5.lfm3.gen",
+            "VA_DESC": "VA_GEN", "VA_DESC.lfm2": "VA_GEN", "VA_DESC.lfm3": "VA_GEN",
+            "SCREEN": "candidate source batch", "B2.screen": "candidate source batch"}   # plus ONDESC.x, H_SCREEN.f
+ON_REFERENCE = {   # operations exclusively on the reference model: the parent is their only operand
+    "B3", "B4p", "B5native",                        # map B3 floor, B4 parent probes, B5 native readout
+    "A4.1cov", "A4.startgen",                       # conversion A4.1 covariance floor, A4.3 start generation
+    "A1.5gen", "A5.lfm2.gen", "A5.lfm3.gen",        # conversion A1.5, A5: teacher generation
+    "A5.lfm2.floor", "A5.lfm3.floor"}               # conversion A5: each family's floor from its own parent
+OPERAND_CONTRACT = {   # explicit entries: operand -> role (references and label tools are added by rule)
+    # conversion A1.3, A3, A4.5, A6, A5, T2, T6; map H, B13: each scorer reads exactly the artifact it scores
+    "A1.3parent": {"F0": "subject"}, "A1.3rel.boole": {"F0rel.boole": "subject"},
+    "A1.3rel.prism": {"F0rel.prism": "subject"}, "A1.3tern": {"A1.2import.tern": "subject"},
+    "A3.anchor.boole": {"A2.4adm": "subject"},
+    "A3.score.boole": {"A3.confirm.boole": "subject"}, "A3.score.prism": {"A3.confirm.prism": "subject"},
+    "A4.5score": {"A4.5train": "subject"},
+    "A6.freshscore.T4": {"A6.fresh.T4": "subject"}, "A6.freshscore.T8": {"A6.fresh.T8": "subject"},
+    "A6.replayscore.T4": {"A6.replay.T4": "subject"}, "A6.replayscore.T8": {"A6.replay.T8": "subject"},
+    "A6.freshscore.T5a": {"A6.fresh.T5a": "subject"}, "A6.replayscore.T5a": {"A6.replay.T5a": "subject"},
+    "A6.freshscore.T5b": {"A6.fresh.T5b": "subject"}, "A6.replayscore.T5b": {"A6.replay.T5b": "subject"},
+    "AUDITSCORE.qwen": {"X2_FILE": "subject"}, "AUDITSCORE.lfm2": {"X2_FILE.lfm2": "subject"},
+    "AUDITSCORE.lfm3": {"X2_FILE.lfm3": "subject"},
+    "T2score.cov": {"A4.1cov": "subject"}, "T2score.rtn": {"RTN": "subject"},
+    "T6_CMP": {"T6_REG": "subject"}, "T6_CMP.lfm2": {"T6_REG": "subject"}, "T6_CMP.lfm3": {"T6_REG": "subject"},
+    "A5.lfm2.floorscore": {"A5.lfm2.floor": "subject"}, "A5.lfm3.floorscore": {"A5.lfm3.floor": "subject"},
+    "A5.lfm2.score": {"A5.lfm2.conv": "subject"}, "A5.lfm3.score": {"A5.lfm3.conv": "subject"},
+    "A5.lfm2.parent": {"FAM_LOCK.lfm2": "subject"}, "A5.lfm3.parent": {"FAM_LOCK.lfm3": "subject"},
+    "H_CONFIRM.qwen": {"CLAIM_CAND.qwen": "subject"}, "H_CONFIRM.lfm2": {"CLAIM_CAND.lfm2": "subject"},
+    "H_CONFIRM.lfm3": {"CLAIM_CAND.lfm3": "subject"},
+    "B13.lfm2.gen": {"B13.lfm2.lock": "subject"}, "B13.lfm3.gen": {"B13.lfm3.lock": "subject"},
+    "A4.4audit": {"SELECTED_SET": "subject"},           # conversion A1.4 item 5: regret on the locked compared set
+    # pins (conversion A1.1, A1.2, A5; map B1, B3): the exact checkpoint or file each one fixes
+    "A1.1": {"B1": "subject"}, "B3.parity": {"B1": "subject"},
+    "A1.2c": {"RTN": "subject", "FIXTURE": "admitted data"},
+    "A5.lfm2.pin": {"LFM2-1.2B parent checkpoint": "subject"}, "A5.lfm3.pin": {"LFM3-1.7B parent checkpoint": "subject"},
+    "ENG_PIN": {"LFM2-350M engineering checkpoint": "subject"}, "PROXY_PIN": {"SmolLM2-135M proxy checkpoint": "subject"},
+    # comparisons (conversion A1.4, A2.3, A2.4, A4.1, A4.2; map B4d): the parent beside every compared file or floor
+    "A1.4": {"PILOT_PAIR": "comparison file"},
+    "A2.3": {"A1.2import.prism": "comparison file", "RTN": "atlas or floor"},
+    "A2.3.boole": {"A1.2import.boole": "comparison file", "RTN": "atlas or floor"},
+    "A2.3pre": {"A1.2import.prism": "comparison file", "FIXTURE": "admitted data"},
+    "A2.3pre.boole": {"A1.2import.boole": "comparison file", "FIXTURE": "admitted data"},
+    "B4d": {"A1.2import.prism": "comparison file", "RTN": "atlas or floor"},
+    "B4d.boole": {"A1.2import.boole": "comparison file", "RTN": "atlas or floor"},
+    "A2.4": {"A1.2import.boole": "comparison file"}, "A2.4swap": {"A1.2import.prism": "comparison file"},
+    "A4.1Lf.rtn": {"RTN": "atlas or floor"}, "A4.1Lf.cov": {"A4.1cov": "atlas or floor"},
+    "A4.2": {"RTN": "atlas or floor", "A4.1cov": "atlas or floor"},
+    # map B4 to B9, B12 on the parent: the parent itself is the mapped subject
+    **{k: {"A1.1": "subject"} for k in ("B4.basis", "B5overlay", "B6native", "B6model", "B7cov", "B7sem",
+                                        "B8.first", "B8.site", "B8.confirm", "B8.roletest", "B9", "B12")},
+    # map B10, B11: the child's or released file's structure beside the same-family parent atlas, and for the paths
+    # audit the parent's own path records and the exact child archive
+    "B10model.qwen": {"X5": "subject", "PARENT_ATLAS": "atlas or floor", "PARENT_PATHS": "teacher output"},
+    "B10model.relboole": {"X5.relboole": "subject", "PARENT_ATLAS": "atlas or floor", "PARENT_PATHS": "teacher output"},
+    "B10model.relprism": {"X5.relprism": "subject", "PARENT_ATLAS": "atlas or floor", "PARENT_PATHS": "teacher output"},
+    "B10model.lfm2": {"X5.lfm2": "subject", "PARENT_ATLAS.lfm2": "atlas or floor",
+                      "PARENT_PATHS.lfm2": "teacher output"},
+    "B10model.lfm3": {"X5.lfm3": "subject", "PARENT_ATLAS.lfm3": "atlas or floor",
+                      "PARENT_PATHS.lfm3": "teacher output"},
+    "B10parent": {"PARENT_ARCHIVE.qwen": "teacher output"},
+    "B13.lfm2.paths": {"B13.lfm2.struct": "subject", "PARENT_ARCHIVE.lfm2": "teacher output"},
+    "B13.lfm3.paths": {"B13.lfm3.struct": "subject", "PARENT_ARCHIVE.lfm3": "teacher output"},
+    "B11.qwen": {"CHILD.qwen.struct": "subject", "X2_FILE": "subject", "PARENT_ATLAS": "atlas or floor"},
+    "B11.relboole": {"CHILD.relboole.struct": "subject", "RELEASED_FILE.boole": "subject",
+                     "PARENT_ATLAS": "atlas or floor"},
+    "B11.relprism": {"CHILD.relprism.struct": "subject", "RELEASED_FILE.prism": "subject",
+                     "PARENT_ATLAS": "atlas or floor"},
+    "B11.lfm2": {"CHILD.lfm2.struct": "subject", "X2_FILE.lfm2": "subject", "PARENT_ATLAS.lfm2": "atlas or floor",
+                 "B13.lfm2.struct": "atlas or floor"},
+    "B11.lfm3": {"CHILD.lfm3.struct": "subject", "X2_FILE.lfm3": "subject", "PARENT_ATLAS.lfm3": "atlas or floor",
+                 "B13.lfm3.struct": "atlas or floor"},
+    # map B10 to B13: each child or family-parent structure is read from its exact file, and every later map step on
+    # it reads that structure
+    "CHILD.qwen.struct": {"X2_FILE": "subject"}, "CHILD.relboole.struct": {"RELEASED_FILE.boole": "subject"},
+    "CHILD.relprism.struct": {"RELEASED_FILE.prism": "subject"}, "CHILD.lfm2.struct": {"X2_FILE.lfm2": "subject"},
+    "CHILD.lfm3.struct": {"X2_FILE.lfm3": "subject"},
+    "B13.lfm2.struct": {"A5.lfm2.pin": "subject"}, "B13.lfm3.struct": {"A5.lfm3.pin": "subject"},
+    **{"%s.%s" % (pre, step): {"%s.struct" % pre: "subject"}
+       for pre in ("CHILD.qwen", "CHILD.relboole", "CHILD.relprism", "CHILD.lfm2", "CHILD.lfm3", "B13.lfm2", "B13.lfm3")
+       for step in ("joint", "roletest", "sites", "disc", "discmodel")},
+}
+
+
+def row_contract_errors(k, operands, DL, G):
+    """A catalogue row's operands against operation k's reviewed contract: every missing operand, every extra one and
+    every role that differs, by name."""
+    want, why = operand_contract(k, DL, G)
+    if want is None:
+        return ["catalogue: %s has no reviewed operand contract (%s)" % (k, why)]
+    bad, got = [], set(operands)
+    for x in sorted({x for x in operands if list(operands).count(x) > 1}, key=str):
+        bad.append("catalogue: %s binds %s more than once; each operand is bound exactly once" % (k, x))
+    for x in sorted(set(want) - got):
+        bad.append("catalogue: %s must bind %s as its %s (its reviewed operand contract)" % (k, x, want[x]))
+    for x in sorted(got - set(want), key=str):
+        bad.append("catalogue: %s binds %s, which its reviewed operand contract does not name" % (k, x))
+    for x in sorted(got & set(want)):
+        if operand_role(k, x, DL) != want[x]:
+            bad.append("catalogue: %s binds %s as its %s, but its contract makes it the %s" % (
+                k, x, operand_role(k, x, DL), want[x]))
+    return bad
+
+
+def operand_contract(k, DL, G):
+    """The exact operands of model operation k, each with its role, or (None, why) when no reviewed contract covers
+    it. Derived from the graph and the oracle for the rule classes; OPERAND_CONTRACT for every other operation."""
+    ops = set(DL[k]["ops"] or ())
+    c = {r: "reference teacher" for r in task_references(k, DL)}
+    if ops & TRAIN_OPS:
+        inits = [d["on"] for d in G[k]["deps"] if d["on"].startswith("INIT.")]
+        if len(inits) != 1:
+            return None, "a training stage reads exactly one verified initializer, and %s declares %s" % (k, inits)
+        c[inits[0]] = "initializer"
+    elif ops == {"genStudent"} and k.startswith("ONGEN."):
+        c["CKPT." + k[len("ONGEN."):]] = "subject"
+    elif ops & SCREENING_OPS:
+        batch = (SCREENED.get(k) or ("ONGEN." + k[len("ONDESC."):] if k.startswith("ONDESC.") else None)
+                 or ("H_AUTHOR." + k[len("H_SCREEN."):] if k.startswith("H_SCREEN.") else None))
+        if batch is None:
+            return None, "no registered batch for the screen %s" % k
+        c[batch] = "candidate data" if batch in CANDIDATE_DATA else "subject"
+        c["screen embedding model"] = "admitted tool"
+    elif ops & {"selV", "selVfresh"}:
+        def produces(x):
+            return x in G and bool(set(DL.get(x, {}).get("ops") or ()) & CANDIDATE_OPS)
+        cand = [d["on"] for d in G[k]["deps"] if d["need"] in (P, D) and (
+            produces(d["on"]) or (G.get(d["on"], {}).get("kind") == "input" and G[d["on"]].get("producers")
+                                  and all(produces(x) for x in G[d["on"]]["producers"])))]
+        if len(cand) != 1:
+            return None, "a selector reads exactly one registered candidate set, and %s reads %s" % (k, cand)
+        c[cand[0]] = "subject"
+    elif k in OPERAND_CONTRACT:
+        c.update(OPERAND_CONTRACT[k])
+    elif k not in ON_REFERENCE:
+        return None, "no reviewed operand contract covers %s" % k
+    if "labelModel" in ops:
+        c["LABEL_TOOL"] = "admitted tool"
+    if k not in ON_REFERENCE and not any(r != "reference teacher" for r in c.values()):
+        return None, "%s names only its reference model, but it does not operate exclusively on it" % k
+    return c, None
 COMPOSITE_FORMS = {   # every registered composite's exact groups, reviewed against its task or claim contract
     # (shared-rules 2C item 11; inventory 1A; map B10 to B13; conversion A2.4, A4.4, A6). Nothing is inferred from the
     # catalogue row under examination: a composite missing here, or differing from it, is a defect.
@@ -1277,12 +1435,54 @@ KEY_DOMAIN = {
 RECIPE_CONSUMERS = set(SELECTORS) | set(RECIPE_KEYS)
 
 
+# tables computed from reviewed policy; a stale copy is a schema failure, never a silent change of meaning
+DERIVED_TABLES = {"RECIPE_CONSUMERS": lambda: set(SELECTORS) | set(RECIPE_KEYS),
+                  "SELECTION_POOLS": lambda: {c: list(m) for c, m in SELECTORS.items()},
+                  "ASSET_SUBJECTS": lambda: set(ASSET_MODELS) | ASSET_DATA}
+KEY_NAMES = {"F2", "T4", "T8", "A5.lfm2.conv", "A5.lfm3.conv"}   # the issued records a reviewed key may name
+
+
 def key_domain_schema():
-    """The simulator's recipe keys lie exactly in the reviewed key domain; anything else is a malformed oracle
-    table, refused before any schedule is simulated or output written."""
+    """The recipe-key domain and the simulator's key table, type first, and every derived table current: anything
+    else is a malformed policy, refused by name before any schedule is simulated or output written."""
+    bad = key_rows_schema()
+    if bad:
+        return bad
     off = sorted(c for c in set(RECIPE_KEYS) | set(KEY_DOMAIN) if RECIPE_KEYS.get(c) != KEY_DOMAIN.get(c, (None,))[0])
-    return (["schema: the simulator's recipe keys leave the reviewed key domain (%s); a consumer reproduces only "
-             "the one issued record its domain names" % ", ".join(off)] if off else [])
+    if off:
+        return ["schema: the simulator's recipe keys leave the reviewed key domain (%s); a consumer reproduces only "
+                "the one issued record its domain names" % ", ".join(off)]
+    stale = sorted(n for n, f in DERIVED_TABLES.items() if globals()[n] != f())
+    if stale:
+        return ["schema: the derived tables %s no longer follow the reviewed policy they are computed from"
+                % ", ".join(stale)]
+    return []
+
+
+def key_rows_schema():
+    """The structure alone: KEY_DOMAIN a mapping of graph consumers to (registered key, graph handle) string pairs,
+    every registered key used, and the simulator's key table a mapping of strings. The catalogue rules read the rows
+    only after this holds, and then name each value that leaves the domain."""
+    if not isinstance(KEY_DOMAIN, dict):
+        return ["schema: KEY_DOMAIN is not a mapping"]
+    for c, row in KEY_DOMAIN.items():
+        if not isinstance(c, str) or c not in N:
+            return ["schema: KEY_DOMAIN names %r, which is not a graph consumer" % (c,)]
+        if not (isinstance(row, tuple) and len(row) == 2 and all(isinstance(x, str) for x in row)):
+            return ["schema: KEY_DOMAIN row %s is %r, not exactly (key, handle) as two strings" % (c, row)]
+        if row[0] not in KEY_NAMES:
+            return ["schema: KEY_DOMAIN row %s names the key %s, which is no registered issued record" % (c, row[0])]
+        if row[1] not in N:
+            return ["schema: KEY_DOMAIN row %s names the handle %s, which is not a graph node" % (c, row[1])]
+    unused = sorted(KEY_NAMES - {row[0] for row in KEY_DOMAIN.values()})
+    if unused:
+        return ["schema: KEY_NAMES registers %s, which no consumer's reviewed key names" % ", ".join(unused)]
+    if not isinstance(RECIPE_KEYS, dict) or not all(isinstance(c, str) and isinstance(k, str)
+                                                    for c, k in RECIPE_KEYS.items()):
+        return ["schema: the simulator's recipe keys are not a mapping of consumer to key name"]
+    return []
+
+
 # registered accounting closures with their own exact predicate (conversion A4.4): the stage cut may close its
 # no-checkpoint obligation only when every first-stage member is terminal without a checkpoint, no checkpoint
 # handle exists or is merely delayed, and every ordinary prerequisite of the cut has passed
@@ -2395,7 +2595,7 @@ def catalogue_rules(G, DL, ct):
     direct run authorizations and floor (its minimum signature); every typed input's kind, producers and
     direct readers (the interface crosswalk); every declassifier's port, sources and recipients. A new node,
     port, alias, reader, producer or recipient is a catalogue amendment, never a regenerated snapshot."""
-    bad = cat_schema(CAT)
+    bad = cat_schema(CAT) or key_rows_schema()   # the key rules below read KEY_DOMAIN rows only once they are valid
     if bad:
         return bad
     sig, itf, rel = CAT["SIGNATURES"], CAT["INTERFACES"], CAT["RELEASES"]
@@ -2536,6 +2736,20 @@ def catalogue_rules(G, DL, ct):
             elif not any(bound(x, ref) for x in row[0]):
                 bad.append("catalogue: %s queries or compares against %s but does not bind it as an operand" % (
                     k, ref))
+    for k, row in sorted(CAT.get("TASK_ASSETS", {}).items()):   # every operation binds exactly its contract
+        if k not in DL or not isinstance(row, tuple) or not row:
+            continue
+        bad += row_contract_errors(k, row[0], DL, G)
+    for k in sorted(set(OPERAND_CONTRACT) | ON_REFERENCE):
+        if k not in CAT.get("TASK_ASSETS", {}):
+            bad.append("catalogue: the operand contract names %s, which is no catalogued model operation" % k)
+    for k in sorted(ON_REFERENCE):   # an operation exclusively on its reference has nothing else, by rule or entry
+        if k in DL and k in G:
+            ops = set(DL[k]["ops"] or ())
+            if k in OPERAND_CONTRACT or ops & (TRAIN_OPS | SCREENING_OPS | {"selV", "selVfresh", "genStudent"}) or \
+                    not task_references(k, DL):
+                bad.append("catalogue: ON_REFERENCE names %s, which is not an operation exclusively on its reference"
+                           % k)
     for k, roles in sorted(OPERAND_ROLES.items()):   # the reviewed roles name actual operands, never a default's
         row = CAT.get("TASK_ASSETS", {}).get(k)
         for x, r in sorted(roles.items()):
@@ -2546,6 +2760,13 @@ def catalogue_rules(G, DL, ct):
                 bad.append("catalogue: %s names %s as its %s, but %s is not among its operands" % (k, x, r, x))
             elif k in DL and operand_role(k, x, DL) != r:
                 bad.append("catalogue: %s's %s is its %s, never also a %s" % (k, x, operand_role(k, x, DL), r))
+    for k in sorted(k for k in G if k in DL and set(DL[k]["ops"] or ()) & set(SELECTION_PANELS)):
+        direct = {d["on"] for d in G[k]["deps"] if d["need"] == P}
+        for op in sorted(set(DL[k]["ops"]) & set(SELECTION_PANELS)):
+            for x in SELECTION_PANELS[op]:
+                if x not in direct:
+                    bad.append("catalogue: the selector %s must read its selection panel %s by its own direct pass "
+                               "edge" % (k, x))
     for k, xs in sorted(DIRECT_OPERANDS.items()):
         direct = {d["on"] for d in G.get(k, {}).get("deps", []) if d["need"] == P}
         for x in xs:
@@ -2702,7 +2923,7 @@ def render_crosswalk(cat):
             "verified initializer (version 0 of its context's checkpoint chain) for every training task; the "
             "reference teacher, the exact parent that its teacher queries or KL read; a teacher output, stored "
             "outputs that authorize reading them and never a query; a comparison file or an atlas or floor it is "
-            "measured against; an admitted tool or admitted data; and the subject, the file, checkpoint, cohort or "
+            "measured against; an admitted tool or admitted data; candidate data, a pre-admission batch only a screen may read; and the subject, the file, checkpoint, cohort or "
             "batch the operation acts on. An ancestor that is not listed is never an operand. Temporary training state (optimizer, sampler and random state, restart artifacts) is "
             "kept with the run and never published.", "",
             "| Task | Role | Scope | Operations | Campaign | Floor | Operands (role) | Temporary training state | Retention |",
@@ -2832,26 +3053,49 @@ def _canon(o):
     return ("atom", type(o).__name__, repr(o))
 
 
+_MAIN_GUARD = "\nif __name__ == " + '"__main__":'   # built, so the guard's text occurs once in this file
+SOURCE_DIGEST = hashlib.sha256(Path(__file__).read_text().split(_MAIN_GUARD)[0].encode()).hexdigest()
+POLICY_EXCLUDED = {"_NS", "_CNS", "_ISSUED", "_IDENTITY_CACHE"}   # loaded namespaces and runtime registries
+_IDENTITY_CACHE = {}
+
+
+def _policy_names():
+    return sorted(k for k, v in globals().items() if (k.isupper() or k in ("_ALL", "_ARM")) and k not in POLICY_EXCLUDED
+                  and not callable(v) and not isinstance(v, type(sys)))
+
+
+def _typed(o):   # a type-tagged canonical form: distinct types or orders of meaning never encode alike
+    t = type(o)
+    if t in (dict, MappingProxyType):
+        return ["d", sorted(([_typed(k), _typed(v)] for k, v in o.items()), key=repr)]
+    if t in (set, frozenset):
+        return ["s", sorted((_typed(x) for x in o), key=repr)]
+    if t is tuple:
+        return ["t", [_typed(x) for x in o]]
+    if t is list:
+        return ["l", [_typed(x) for x in o]]
+    if o is None or t in (str, int, float, bool):
+        return [t.__name__, o]
+    return ["r", t.__name__, repr(o)]
+
+
 def graph_identity(G, ct):
-    """The registered graph, contract and semantic policy a schedule was simulated under: the edges and producers,
-    the contract, every reviewed table that gives them meaning (objectives, profiles, selectors, continuations,
-    recipe keys and their domain, optional rules, teacher rules, exclusive alternatives, evidence inputs,
-    recursive versions, subject and composite contracts) and the catalogue. A later version must share all of it."""
-    def enc(o):   # JSON-ready: string keys kept, other keys by repr, sets sorted, sequences as lists
-        if isinstance(o, (dict, MappingProxyType)):
-            return {k if isinstance(k, str) else "#" + repr(k): enc(v) for k, v in o.items()}
-        if isinstance(o, (set, frozenset)):
-            return sorted((enc(x) for x in o), key=repr)
-        if isinstance(o, (list, tuple)):
-            return [enc(x) for x in o]
-        return o
+    """The registered graph, contract and the whole semantic policy a schedule was simulated under: every module
+    table (oracle, catalogue, contract, derived tables, status vocabularies and terminal reasons included, found
+    by construction rather than listed), and the digest of the checker's code. A later version must share all of
+    it; any change to a table the simulator reads is another identity. The canonical form is cached under a
+    cheap key and recomputed whenever any table's value differs."""
+    names = POLICY_NAMES
+    vals = [globals()[k] for k in names]
     rows = sorted((k, v["kind"], [(d["on"], d["need"]) for d in v["deps"]], sorted(v.get("producers", [])))
                   for k, v in G.items())
-    policy = [OBJECTIVES, TEMPLATE_PROFILES, SELECTORS, CONTINUES, RECIPE_KEYS, KEY_DOMAIN, OPTIONAL,
-              TEACHER_DEPENDENT, TEACHER_OPS, EXCLUSIVE, EVIDENCE_INPUTS, RECURSIVE, SPECIAL_CLOSURES,
-              COMPOSITE_FORMS, COMPARISON_SUBJECTS, DIRECT_OPERANDS, ASSET_MODELS, OPERAND_ROLE_SET, OPERAND_ROLES, REFERENCE_BY_OP,
-              REFERENCE_BY_FAMILY, CAT]
-    return hashlib.sha256(json.dumps([rows, enc(ct), enc(policy)], sort_keys=True, default=repr).encode()).hexdigest()
+    key = hashlib.sha256(repr([vals, None if G is N else rows, None if ct is CT else ct]).encode()).digest()
+    if key not in _IDENTITY_CACHE:
+        if len(_IDENTITY_CACHE) > 512:
+            _IDENTITY_CACHE.clear()
+        _IDENTITY_CACHE[key] = hashlib.sha256(json.dumps(
+            _typed([SOURCE_DIGEST, rows, ct, dict(zip(names, vals))])).encode()).hexdigest()
+    return _IDENTITY_CACHE[key]
 
 
 ISSUED_FIELDS = ("statuses", "recipes", "inherited", "bindings", "planned")
@@ -2861,12 +3105,11 @@ def _issued_shape(sch, G):
     """The issued fields of a schedule, checked against their closed vocabularies before any comparison: node
     names of the graph, the status words the simulator issues, approved stage profiles, the four registered
     binding maps with their exact forms, and version tags. A malformed field is named."""
-    words = VALID | {TECH, UNAVAILABLE, OPERATIONAL, "SCIENTIFIC"}
     version = re.compile(r"^(current|v[1-9][0-9]*)$")
     for name, m in (("statuses", dict(sch)), ("inherited certificates", sch.inherited)):
-        if not isinstance(m, dict) or not all(isinstance(k, str) and k in G and isinstance(v, str) and v in words
-                                              for k, v in m.items()):
-            return None, "its %s are not graph nodes mapped to issued status words" % name
+        if not isinstance(m, dict) or not all(isinstance(k, str) and k in G and isinstance(v, str)
+                                              and issued_status_ok(G, k, v) for k, v in m.items()):
+            return None, "its %s are not graph nodes mapped to the status words their kinds issue" % name
     for name in ("recipes", "planned"):
         r = getattr(sch, name, None)
         if not isinstance(r, dict) or not all(
@@ -2889,7 +3132,29 @@ def _issued_shape(sch, G):
                 "confirmation" if name == "confirmations" else "later-candidate")
     if not all(isinstance(k, str) and k in KEY_DOMAIN and pair(v, (KEY_DOMAIN[k][0],)) for k, v in b["keys"].items()):
         return None, "its key bindings are not each consumer's reviewed key with a version"
+    hist = getattr(sch, "history", None)
+    rec_keys = {"version", "FIRST_QUAL", "F2", "FIRST_QUAL_source", "F2_source", "awards", "candidates", "statuses"}
+    recipe = lambda r: r is None or (isinstance(r, tuple) and r and all(isinstance(x, str) and x in OBJECTIVES
+                                                                         for x in r))
+    if not isinstance(hist, tuple) or not hist or not all(
+            isinstance(h, MappingProxyType) and set(h) == rec_keys and h["version"] == "v%d" % (i + 1)
+            and recipe(h["FIRST_QUAL"]) and recipe(h["F2"]) for i, h in enumerate(hist)):
+        return None, "its history is not one registered record per version, in order"
     return _canon([dict(sch), sch.recipes, sch.inherited, b, sch.planned]), None
+
+
+def issued_status_ok(G, k, v):
+    """The status words each node kind issues (the simulator's own assignments): a decision its ruling values,
+    NOT_APPLICABLE only on a registered conditional; a disposition SCIENTIFIC or OPERATIONAL; an input, request or
+    receipt PASS; any other node a valid record or TECH, and UNAVAILABLE only on a registered optional step."""
+    kind = G[k]["kind"]
+    if kind == "decision":
+        return v in DECISION_VALUES and (v != "NOT_APPLICABLE" or k in CONDITIONAL)
+    if kind == "disposition":
+        return v in ("SCIENTIFIC", OPERATIONAL)
+    if kind in ("input", "request", "receipt"):
+        return v == "PASS"
+    return v in VALID or v == TECH or (v == UNAVAILABLE and k in OPTIONAL)
 
 
 def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, terminal_first=None, registrations=None,
@@ -3102,17 +3367,20 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                 and recipe_ok(G, c, recipe_of(x)))
 
     def key_recipe(key):   # the exact issued record a reviewed key names, or None while it is not issued
-        if key == "F2":   # the freeze carries the first qualification's own recipe, whenever F2 is issued
+        if key == "F2":   # the freeze's own record: its issuance version, never the first qualification's
             if f2_issued is not None:
                 return f2_issued[1], "v%d" % (f2_issued[0] + 1)
-            if fq_issued is not None:
-                return fq_issued[1], "v%d" % (fq_issued[0] + 1)
-            return (variants.get("A4.5train"), "current") if "A4.5train" in variants else None
+            if st.get("F2") != "PASS":
+                return None
+            return f2_recipe(), "current"
         if key in ("T4", "T8"):
             if key in award_from:
                 return award_from[key][1], "v%d" % award_from[key][0]
             return (variants.get("A4.5train"), "current") if "A4.5train" in variants else None
         return (variants[key], "current") if key in variants else None
+
+    def f2_recipe():   # the recipe a freeze issued now is built from: the issued first qualification's
+        return fq_issued[1] if fq_issued is not None else variants.get("A4.5train")
 
     def bind(k):   # True once k's recipe is resolved; never re-resolved
         if k in variants:
@@ -3302,7 +3570,7 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     out.bindings = {"predecessors": dict(preds), "confirmations": dict(bound),
                     "later": {c: (selected[c], "v%d" % n) for c, (n, _) in later.items()}, "keys": dict(keyver)}
     issued_fq = (out.recipes.get("A4.5train") if fq_issued is None and st.get("FIRST_QUAL") == "PASS" else None)
-    issued_f2 = (key_recipe("F2")[0] if f2_issued is None and st.get("F2") == "PASS" else None)
+    issued_f2 = (f2_recipe() if f2_issued is None and st.get("F2") == "PASS" else None)
     this = "v%d" % (len(history) + 1)
     out.history = history + (   # each record names its version, and FIRST_QUAL its exact confirmation
         MappingProxyType({"version": this, "FIRST_QUAL": issued_fq, "F2": issued_f2,
@@ -3315,10 +3583,44 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                                                           if c in ancestry(G, x, {}) and st.get(x) == "PASS"
                                                           and st.get(SELECTORS[c][x]) == "PASS"}),
                           "statuses": MappingProxyType(dict(out))}),)
+    shape, why = _issued_shape(out, G)   # every issued schedule is a lawful prior, or the simulator is wrong
+    if why is not None:
+        raise RuntimeError("the simulator issued a malformed schedule: %s" % why)
+    unresolved = binding_records(out)
+    if unresolved:
+        raise RuntimeError("the simulator issued bindings that name no issued record: %s" % "; ".join(unresolved))
     key = id(out)   # held weakly: a discarded schedule leaves the registry
-    _ISSUED[key] = (weakref.ref(out, lambda _r, key=key: _ISSUED.pop(key, None)), _issued_shape(out, G)[0],
-                    out.history, gid)
+    _ISSUED[key] = (weakref.ref(out, lambda _r, key=key: _ISSUED.pop(key, None)), shape, out.history, gid)
     return out
+
+
+def binding_records(sch):
+    """Every version-bound handle of an issued schedule resolved by its name and issuance version: the record must
+    exist in that version, and the consumer must have run or be bound to exactly that record's recipe. "current"
+    names the version of the schedule that holds the binding. Returns the failures, empty when every handle holds."""
+    bad, h = [], sch.history
+    ver = lambda v: h[-1] if v == "current" else (h[int(v[1:]) - 1] if v[1:].isdigit() and int(v[1:]) <= len(h)
+                                                   else None)
+    for c, (key, v) in sch.bindings["keys"].items():
+        rec, got = ver(v), sch.recipes.get(c, sch.planned.get(c))
+        if rec is None:
+            bad.append("%s names %s in %s, a version that does not exist" % (c, key, v))
+            continue
+        if key == "F2":
+            want = rec["F2"]
+        elif key in ("T4", "T8"):
+            want = rec["awards"].get(key)
+        else:
+            want = (sch.recipes.get(key) if v == "current" else None)
+        if want is None:
+            bad.append("%s names %s in %s, where that record was never issued" % (c, key, v))
+        elif got is not None and got != want:
+            bad.append("%s runs %s, but %s in %s is %s" % (c, got, key, v, want))
+    for c, (x, v) in list(sch.bindings["confirmations"].items()) + list(sch.bindings["later"].items()):
+        rec = ver(v)
+        if rec is None or (v != "current" and x not in rec["candidates"]):
+            bad.append("%s names the candidate %s in %s, where it was never issued" % (c, x, v))
+    return bad
 
 
 def alias_panel(G, DL, C):
@@ -3366,6 +3668,11 @@ def derive(G, DL, ct):
         rec[rid] = dict(old, to=to, source=src[0] if len(src) == 1 else old["source"])
     return {"NODES": nodes, "DEPS": deps, "INPUTS": inputs, "KIND_OWNER": owner, "EDGE_POLICY": pol,
             "DECLASSIFY": dec, "RECEIPTS": rec}
+
+
+# every table defined above is policy: the closed set a schedule's identity covers (fixtures and test variables
+# created after this point are not)
+POLICY_NAMES = _policy_names()
 
 
 if __name__ == "__main__":
@@ -3776,6 +4083,8 @@ if __name__ == "__main__":
          lambda G, DL, C: add(G, "B13.lfm2.disc", "LABEL_TOOL")),
         ("F40 a run authorization loses D1", "oracle: run authorization RA_map does not rest directly on D1",
          lambda G, DL, C: drop(G, "RA_map", "D1")),
+        ("INV a selector reads another selection panel", "the selector A4.7sel must read its selection panel F1s.v2",
+         lambda G, DL, C: rewire(G, "A4.7sel", "F1s.v2", "F1s")),
         ("I16g P1 reaches the parent only through its floor", "catalogue: A4.2 must read A1.1 through its own direct",
          lambda G, DL, C: G["A4.2"].__setitem__("deps", [d for d in G["A4.2"]["deps"] if d["on"] != "A1.1"])),
         ("I16f P1 loses its RTN floor", "catalogue: A4.2 must read RTN through its own direct",
@@ -4042,6 +4351,36 @@ if __name__ == "__main__":
                                                                    "restricted replica evidence"))),
         ("INV a shared task mixing families", "the shared model task A4.3 mixes operands of families",
          lambda c: c["TASK_ASSETS"].__setitem__("A4.3", (("A5.lfm2.pin", "INIT.A4.3"), True, "development evidence"))),
+        ("M1 the later selector names only the parent", "A4.7sel must bind A4.7 as its subject",
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.7sel", (("A1.1",), False, "development evidence"))),
+        ("M2 the recovery scorer names the parent, not its confirmation", "A3.score.boole must bind A3.confirm.boole",
+         lambda c: c["TASK_ASSETS"].__setitem__("A3.score.boole", (("A1.1",), False, "development evidence"))),
+        ("M3 the LFM2 path audit omits the parent's path records", "B10model.lfm2 must bind PARENT_PATHS.lfm2",
+         lambda c: c["TASK_ASSETS"].__setitem__("B10model.lfm2", (("PARENT_ATLAS.lfm2", "X5.lfm2"), False,
+                                                                  "restricted evidence"))),
+        ("INV the recovery selector names only the parent", "A3.sel.boole must bind REC_CAND.boole",
+         lambda c: c["TASK_ASSETS"].__setitem__("A3.sel.boole", (("A1.1",), False, "development evidence"))),
+        ("INV the later selector chooses the RTN floor", "A4.7sel binds RTN, which its reviewed operand contract",
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.7sel", (("A1.1", "RTN"), False, "development evidence"))),
+        ("INV the recovery scorer scores a released file", "A3.score.boole binds A1.2import.prism, which",
+         lambda c: c["TASK_ASSETS"].__setitem__("A3.score.boole", (("A1.2import.prism",), False, "development evidence"))),
+        ("INV the recovery scorer scores the covariance floor", "A3.score.boole binds A4.1cov, which",
+         lambda c: c["TASK_ASSETS"].__setitem__("A3.score.boole", (("A4.1cov",), False, "development evidence"))),
+        *[("8B %s without its label tool" % k, "%s must bind LABEL_TOOL" % k,
+           (lambda k: lambda c: c["TASK_ASSETS"].__setitem__(k, (tuple(x for x in c["TASK_ASSETS"][k][0]
+                                                                         if x != "LABEL_TOOL"),) + c["TASK_ASSETS"][k][1:]))(k))
+          for k in ("B6model", "B13.lfm2.discmodel", "CHILD.qwen.discmodel")],
+        *[("8B %s without the batch it screens" % k, "%s must bind %s" % (k, b),
+           (lambda k, b: lambda c: c["TASK_ASSETS"].__setitem__(k, (tuple(x for x in c["TASK_ASSETS"][k][0]
+                                                                            if x != b),) + c["TASK_ASSETS"][k][1:]))(k, b))
+          for k, b in (("A1.5desc", "A1.5gen"), ("ONDESC.conf", "ONGEN.conf"), ("SCREEN", "candidate source batch"))],
+        ("8B the teacher screen reads the parent in place of the embedding tool", "A1.5desc binds A1.1, which",
+         lambda c: c["TASK_ASSETS"].__setitem__("A1.5desc", (("A1.5gen", "A1.1"), False, "steward record"))),
+        ("8B student generation reads the parent in place of its checkpoint", "ONGEN.conf must bind CKPT.conf",
+         lambda c: c["TASK_ASSETS"].__setitem__("ONGEN.conf", (("A1.1",), False, "development evidence"))),
+        ("8B the raw arm reads the unadmitted candidate batch", "A4.4armRaw binds candidate source batch, which",
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.4armRaw", (("INIT.race.armRaw", "candidate source batch"), True,
+                                                              "development evidence"))),
         ("INV the cut's KL screen without the parent", "A4.4cut queries or compares against A1.1 but does not bind it",
          lambda c: c["TASK_ASSETS"].__setitem__("A4.4cut", (("ARM_CKPT",), False, "development evidence"))),
         *[("INV the selector %s without the parent" % k, "%s queries or compares against A1.1 but does not bind it" % k,
@@ -4066,6 +4405,22 @@ if __name__ == "__main__":
     ]:
         b = cat_amend(fn)
         report("rejects the catalogue amendment: " + name, any(want in x for x in b), b[:2])
+    gaps = []
+    others = sorted({x for r in CAT["TASK_ASSETS"].values() for x in r[0]})
+    for k, row in sorted(CAT["TASK_ASSETS"].items()):   # every row: each operand removed, each foreign one added
+        if row_contract_errors(k, row[0], DECL, N):
+            gaps.append((k, "the declared row is refused"))
+        for x in row[0]:
+            if not any("must bind %s " % x in e for e in row_contract_errors(k, [y for y in row[0] if y != x], DECL, N)):
+                gaps.append((k, "removing %s" % x))
+            if not any("binds %s more than once" % x in e for e in row_contract_errors(k, list(row[0]) + [x], DECL, N)):
+                gaps.append((k, "repeating %s" % x))
+        for x in [y for y in others if y not in row[0]][:: max(1, len(others) // 12)]:
+            if not any("binds %s, which" % x in e for e in row_contract_errors(k, list(row[0]) + [x], DECL, N)):
+                gaps.append((k, "adding %s" % x))
+    report("INV 3D: every one of the %d model operations binds exactly its reviewed operand contract; removing or "
+           "repeating any operand of any row, or adding a foreign one (same class, wrong lineage or purpose), is refused by name"
+           % len(CAT["TASK_ASSETS"]), not gaps, str(gaps[:4]))
     saved_cat, saved_form = copy.deepcopy(CAT["COMPOSITES"]), COMPOSITE_FORMS["CLAIM_CAND.lfm3"]
     try:   # W10: both the catalogue row and its reviewed form amended together, nesting another family's parent
         CAT["COMPOSITES"]["CLAIM_CAND.lfm3"] = (("all", ("A5.lfm2.pin", "A5.lfm3.conv")),)
@@ -4105,6 +4460,15 @@ if __name__ == "__main__":
                str([x.get("A4.2") for x in (s1, s2, s3, s4)]))
     except Exception as e:
         report("INV A4.2 pair: P1 needs valid RTN bytes, never RTN's T2 score", False, repr(e))
+    rules_text = Path(__file__).with_name("inventory.md").read_text()
+    m1 = re.search(r"the terminal-first control kinds are exactly ([^,]*, [^,]*,? and `[a-z_]+`)", rules_text)
+    m2 = re.search(r"the registered conditional decisions are exactly ([^.]*)\.", rules_text)
+    text_reasons = set(re.findall(r"`([a-z_]+)`", m1.group(1))) if m1 else None
+    text_cond = set(re.findall(r"`(D\d+)`", m2.group(1))) if m2 else None
+    report("P1-08 3B: the oracle's terminal-first reasons and conditional decisions are exactly those inventory.md "
+           "registers; an unregistered reason or condition is a plan amendment the text must carry first",
+           text_reasons == TERMINAL_REASONS and text_cond == set(CONDITIONAL),
+           "text %s / %s, oracle %s / %s" % (text_reasons, text_cond, sorted(TERMINAL_REASONS), sorted(CONDITIONAL)))
     inv = Path(__file__).with_name("inventory.md")
     heads = []
     if inv.exists():
@@ -4143,25 +4507,71 @@ if __name__ == "__main__":
         TEMPLATE_PROFILES["A4.4arm0"] = old
     report("L15: an earlier schedule issued under another template default is refused as another policy", ok)
     base_id, moved = graph_identity(N, CT), []
-    for name, table, key, val in (("OPERAND_ROLES", OPERAND_ROLES["A2.3"], "RTN", "comparison file"),
-                                  ("REFERENCE_BY_OP", REFERENCE_BY_OP, "teacherQ", "A5.lfm2.pin"),
-                                  ("REFERENCE_BY_FAMILY", REFERENCE_BY_FAMILY, "lfm3", "A5.lfm2.pin"),
-                                  ("KEY_DOMAIN", KEY_DOMAIN, "A5.lfm3.conv", ("F2", "FIRST_QUAL")),
-                                  ("SPECIAL_CLOSURES", SPECIAL_CLOSURES, "A4.4cut", {}),
-                                  ("COMPARISON_SUBJECTS", COMPARISON_SUBJECTS, "A4.2", {"A4.1cov"})):
-        had, old = key in table, table.get(key)
-        table[key] = val
+    sentinel = "__policy_edit__"
+    for name in POLICY_NAMES:   # every table, one at a time: an edit is another identity, and restoring it is not
+        old = globals()[name]
+        if isinstance(old, dict):
+            new = dict(old)
+            new[sentinel] = copy.deepcopy(next(iter(old.values()))) if old else None
+        elif isinstance(old, (set, frozenset)):
+            new = type(old)(old) | {sentinel}
+        elif isinstance(old, (list, tuple)):
+            new = type(old)(list(old) + [sentinel])
+        else:
+            new = (old, sentinel)
+        globals()[name] = new
         try:
             if graph_identity(N, CT) == base_id:
                 moved.append(name)
         finally:
+            globals()[name] = old
+    report("P1-08 3B: the identity of an issued schedule covers every policy table by construction: an edit to any of "
+           "the %d tables (terminal reasons, conditional decisions, status vocabularies, derived tables and the "
+           "operand contract included) is another identity, and restoring it restores the identity" % len(POLICY_NAMES),
+           not moved and graph_identity(N, CT) == base_id and len(POLICY_NAMES) > 100, str(moved))
+    lawful = []
+    for d in sorted(k for k in N if N[k]["kind"] == "decision"):
+        for v in sorted(DECISION_VALUES - ({"NOT_APPLICABLE"} if d not in CONDITIONAL else set())):
+            try:
+                p0 = simulate(decisions={d: v})
+                p1 = simulate(prior=p0, forced={"A5.lfm2.pin": BLOCKED})
+                simulate(prior=p1)
+            except Exception as e:
+                lawful.append("%s=%s: %s" % (d, v, str(e)[:80]))
+    report("P1-08 3C: every lawful decision state of every decision issues a schedule that continues unaltered as an "
+           "earlier version, through two further versions with a delayed pin", not lawful, str(lawful[:3]))
+    bad_rows = []
+    for c, row in (("A6.replay.T4", None), ("A6.replay.T4", ()), ("A6.replay.T4", ("T4",)), ("A6.replay.T4", 1),
+                   ("A6.replay.T4", ("T4", 7)), ("A6.replay.T4", ("Z9", "REPL_TARGET.T4")),
+                   ("A6.replay.T4", ("T4", "NO_SUCH_HANDLE")), (1, ("T4", "REPL_TARGET.T4")),
+                   ("NO_SUCH_CONSUMER", ("T4", "REPL_TARGET.T4"))):
+        had, old = c in KEY_DOMAIN, KEY_DOMAIN.get(c)
+        KEY_DOMAIN[c] = row
+        try:
+            got = key_domain_schema()
+        except Exception as e:
+            got = ["EXCEPTION " + repr(e)]
+        finally:
             if had:
-                table[key] = old
+                KEY_DOMAIN[c] = old
             else:
-                table.pop(key, None)
-    report("The policy identity of an issued schedule covers the key domain, the closures, the subject minima and "
-           "the operand contract: an edit to any of them is another policy", not moved and graph_identity(N, CT) == base_id,
-           str(moved))
+                KEY_DOMAIN.pop(c)
+        if not got or not got[0].startswith("schema: KEY_DOMAIN"):
+            bad_rows.append((c, row, got[:1]))
+    saved_row = KEY_DOMAIN["A6.replay.T4"]
+    try:   # the graph check reaches the catalogue rules; a malformed row is named there too, never an exception
+        for bad_row in (("T4", "REPL_TARGET.T4", "x"), None):
+            KEY_DOMAIN["A6.replay.T4"] = bad_row
+            got = catalogue_rules(N, DECL, CT)
+            if not got or not got[0].startswith("schema: KEY_DOMAIN"):
+                break
+    finally:
+        KEY_DOMAIN["A6.replay.T4"] = saved_row
+    report("P1-08 3E: the catalogue rules, reached from the graph check, name a malformed KEY_DOMAIN row before reading "
+           "it", bool(got) and got[0].startswith("schema: KEY_DOMAIN"), str(got[:2]))
+    report("P1-08 3E: a malformed KEY_DOMAIN row (None, empty, one element, an integer, a mixed-type key, an unknown "
+           "consumer, an unregistered key or handle) is a named schema failure, never an exception",
+           not bad_rows and not key_domain_schema(), str(bad_rows[:3]))
     for k, alt, want in (("A6.replay.T4", "T8", "the recipe binding of A6.replay.T4 is T4 in the reviewed catalogue "
                                                "and T8 in the simulator"),
                          ("A6.replay.T5a", "A5.lfm3.conv", "the recipe binding of A6.replay.T5a is A5.lfm2.conv")):
@@ -4696,10 +5106,16 @@ if __name__ == "__main__":
                   and l1b.inherited.get("FIRST_QUAL") == "PASS" and l1b.get("F2") == "PASS"
                   and l1b.history[1]["FIRST_QUAL"] is None and l1b.history[1]["F2"] == ("kl",)
                   and l1b.recipes["A4.5train"] == ("raw",) and l1b.recipes["A5.lfm2.conv"] == ("kl",)
-                  and l1b.recipes["A5.lfm3.conv"] == ("kl",) and l1b.bindings["keys"]["A5.lfm2.conv"] == ("F2", "v1")
+                  and l1b.recipes["A5.lfm3.conv"] == ("kl",) and l1b.bindings["keys"]["A5.lfm2.conv"] == ("F2", "current")
                   and l1.history[0]["version"] == "v1" and l1b.history[1]["version"] == "v2"
                   and l1.history[0]["FIRST_QUAL_source"] == ("v1", l1.bindings["confirmations"]["A4.5train"])
                   and l1b.history[1]["F2_source"] == "v1" and l1b.history[1]["FIRST_QUAL_source"] is None))
+        l1c = simulate(prior=l1b)
+        S.append(("P1-08 3A handle: a freeze first issued in v2 is named by v2 itself and by every later version, never by "
+                  "the first qualification's v1; each named record exists and carries the run recipe",
+                  l1b.bindings["keys"]["A5.lfm3.conv"] == ("F2", "current") and l1b.history[1]["F2"] == ("kl",)
+                  and l1c.bindings["keys"]["A5.lfm2.conv"] == ("F2", "v2") and l1c.recipes["A5.lfm2.conv"] == ("kl",)
+                  and not binding_records(l1b) and not binding_records(l1c) and l1.history[0]["F2"] is None))
         p1 = simulate(forced={"A5.lfm2.pin": BLOCKED}, variants={"A4.7": "raw"})
         p2 = simulate(prior=p1, selected={"A4.5train": "A4.7"})
         S.append(("P1-08 3A L1b: a target pin delayed past the first qualification never changes the freeze",

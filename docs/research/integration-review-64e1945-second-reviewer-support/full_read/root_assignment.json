@@ -1,0 +1,188 @@
+[
+  {
+    "path": "docs/research/consensus-16.md",
+    "bytes": 14643,
+    "sha256": "8e611180ee322fae7aa4e4e5dc5e57efb324a4fea3e8809ea44248446bd24bc1",
+    "lines": 78
+  },
+  {
+    "path": "docs/plans/closure-ledger.md",
+    "bytes": 23319,
+    "sha256": "fc391e9b5496b75198a6937da6aa09c19293446965d49ad1d3cade94f605cd3e",
+    "lines": 79
+  },
+  {
+    "path": "docs/plans/shared-rules.md",
+    "bytes": 113553,
+    "sha256": "ac2fa0e1aab97ceb4a80fde5122a843d70d5bbc2e72804a75940c963c263cb70",
+    "lines": 335
+  },
+  {
+    "path": "docs/plans/conversion-track.md",
+    "bytes": 146008,
+    "sha256": "90855dcce964d8f0aae85d5696590061db647fbf8aebcba6a22c3989a508eba7",
+    "lines": 680
+  },
+  {
+    "path": "docs/plans/map-track.md",
+    "bytes": 84315,
+    "sha256": "8ceab79d1e989d08867fde9b128610f7ab1a973ce4a009a6e48aff277e1c5627",
+    "lines": 517
+  },
+  {
+    "path": "docs/plans/inventory.md",
+    "bytes": 59067,
+    "sha256": "efd650f9d2cbf39a5628fe3d380cb01bd03a029c8990ab6310797ab03d6c47cf",
+    "lines": 288
+  },
+  {
+    "path": "PLAN.md",
+    "bytes": 317822,
+    "sha256": "27f20b24f829ece944e383a579b30e53a5bd22d316b55d233d82b9ec34de5014",
+    "lines": 1481
+  },
+  {
+    "path": "README.md",
+    "bytes": 4849,
+    "sha256": "a4d789e7984c72359b73e31b22e9eb6e536e77c18f856390952f8b1140594ee7",
+    "lines": 43
+  },
+  {
+    "path": "docs/damage-table.md",
+    "bytes": 6895,
+    "sha256": "2a5ba8943c0b40a63843e574ecd0ca840ba4c97b47586ee9a2247f90104c2ce8",
+    "lines": 101
+  },
+  {
+    "path": "docs/directive-ledger.md",
+    "bytes": 51024,
+    "sha256": "7aba1e85cd9047b6c0c3fe8e371a7154d3400389ccef68a86c4427c095162880",
+    "lines": 80
+  },
+  {
+    "path": "docs/ideas.md",
+    "bytes": 66085,
+    "sha256": "9a4ed632a6e32376b54b9c7ab90d7277ee9ecb1c1be4bfcfd52a844b67d77015",
+    "lines": 112
+  },
+  {
+    "path": "docs/ranked-work.md",
+    "bytes": 9787,
+    "sha256": "60435fccd0d9b202c0efa1f4fec1d0d0ef4db1917ef52338dba5924ce3cd1c3a",
+    "lines": 50
+  },
+  {
+    "path": "docs/repair-candidates.md",
+    "bytes": 16934,
+    "sha256": "45c59747c7b4e01a84d6ee45030f3c017be73fb6ef8245300eadc050b97c2467",
+    "lines": 92
+  },
+  {
+    "path": "docs/research-queue.md",
+    "bytes": 22205,
+    "sha256": "f91a0deaece57cf86c7c08a3772de34553c17f2a5efa847c805ec5295d21fc8b",
+    "lines": 121
+  },
+  {
+    "path": "docs/research/consensus-16-replay/README.md",
+    "bytes": 3001,
+    "sha256": "f391feb2e2a87bdd8cc99e3d25839cae168ceb8e1c66b3eed87468e550e06e76",
+    "lines": 10
+  },
+  {
+    "path": "docs/research/consensus-16-replay/cut_matrix.py",
+    "bytes": 1417,
+    "sha256": "1f809d972447cfddb3aabf6e05ca47e024bf73a40525d485ade58206583c0d78",
+    "lines": 25
+  },
+  {
+    "path": "docs/research/consensus-16-replay/fuzz_histories_v11.py",
+    "bytes": 6504,
+    "sha256": "81bc049d0c195275b5c21124f9c4403dd3bb323a2833114608824a04280a356c",
+    "lines": 136
+  },
+  {
+    "path": "docs/research/consensus-16-replay/history_matrix.py",
+    "bytes": 3215,
+    "sha256": "3766c3f15ace4faed861a2912e744a6fb470ad8d863550048462f4880606dce7",
+    "lines": 51
+  },
+  {
+    "path": "docs/research/consensus-16-replay/pressure_range.py",
+    "bytes": 1001,
+    "sha256": "a726771ccc00cd2b2e644cee501a04c0ae98e417c46e0ba8ff0c32769faa1ecb",
+    "lines": 21
+  },
+  {
+    "path": "docs/research/consensus-16-replay/pressure_range_seed0.log",
+    "bytes": 5262,
+    "sha256": "b84ebea19e26d75aa352a69ec59d8cbdfea31326b13bd1e5cd474056cefe7bbc",
+    "lines": 54
+  },
+  {
+    "path": "docs/research/consensus-16-replay/pressure_range_seed1.log",
+    "bytes": 5263,
+    "sha256": "ba88f2a9ffb457c9f6b38f02e59d928ec9f4670ace505b8f18111c951d4bff96",
+    "lines": 54
+  },
+  {
+    "path": "docs/research/consensus-16-replay/pressure_range_seed2.log",
+    "bytes": 5263,
+    "sha256": "8dcf7c1527d2724b54f12715433f54d91a1fb8b03feb5685804ecb914f0fefc7",
+    "lines": 54
+  },
+  {
+    "path": "docs/research/consensus-16-replay/template_matrix.py",
+    "bytes": 3131,
+    "sha256": "0f812a7f0a313939266c0ccb154e100747d3dcc28f5c909133162777eab20afe",
+    "lines": 51
+  },
+  {
+    "path": "docs/research/consensus-16-replay/whole_suite_mutants_v11.py",
+    "bytes": 7052,
+    "sha256": "f7b57d4bb1d85ba00b679d27bf27bf13092631934d9444f9bbc25e9c7346a722",
+    "lines": 96
+  },
+  {
+    "path": "docs/reviewer-prompt.md",
+    "bytes": 4595,
+    "sha256": "0e1582fb5253a1bd29a2b9b96c0da5af1199ea83a755636b298ee6c16c4db359",
+    "lines": 97
+  },
+  {
+    "path": "docs/ruler-spec.md",
+    "bytes": 17333,
+    "sha256": "0a92fa5bd16e41e9610b2787b52255e967e677354451ded55a9f676847bb9b8e",
+    "lines": 167
+  },
+  {
+    "path": "docs/specs/s1-tool-data-screen.md",
+    "bytes": 18610,
+    "sha256": "32026341e82caf8259e4983e9593318bdf9594460bd1aeb779a61d3778ef44a6",
+    "lines": 149
+  },
+  {
+    "path": "docs/specs/s2-fingerprint.md",
+    "bytes": 18975,
+    "sha256": "066191c3d004fd31e3f18729307a69cea7ee66bf54cd4a5c988c24a76eaa6981",
+    "lines": 147
+  },
+  {
+    "path": "docs/specs/s3-grouping-ceiling.md",
+    "bytes": 11670,
+    "sha256": "8ca351c42c007b256e89e32e6175893bd99f833e449a941324233604a78ca5f4",
+    "lines": 109
+  },
+  {
+    "path": "docs/specs/s4-damage-map.md",
+    "bytes": 32452,
+    "sha256": "2b405cb8fdee7a3bef3849b98facbf473de514931a84094d4619f6c8f5990dd3",
+    "lines": 198
+  },
+  {
+    "path": "docs/trials.md",
+    "bytes": 24217,
+    "sha256": "2feda1ffddb6f18d1c944bab97a85d32d45d47b5fcc9627652db4278cd1e0b6d",
+    "lines": 64
+  }
+]

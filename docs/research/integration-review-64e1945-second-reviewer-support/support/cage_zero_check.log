@@ -1,0 +1,10 @@
+zero                               L1 0.000  inverse [0. 0. 0. 0.]  gradient check True  ok
+interior (0.1, 0.2)                L1 0.300  inverse [0. 0.]  gradient check True  ok
+interior signed (0.25, -0.5)       L1 0.750  inverse [0. 0.]  gradient check True  ok
+boundary (0.25, -0.75)             L1 1.000  inverse [0. 0.]  gradient check True  ok
+exterior (3, 0.1)                  L1 3.100  inverse [40.  2.]  gradient check True  ok
+exterior signed (-0.9, 0.6, 0.2)   L1 1.700  inverse [-5.  5.  4.]  gradient check True  ok
+random round trips across both regions: 2000 of 2000 exact
+grouped map, group 1 inside the ball: corrected first weight 0.00000, historical -2.34375
+grouped map against the per-group inverse: max difference 0.00e+00
+all checks pass

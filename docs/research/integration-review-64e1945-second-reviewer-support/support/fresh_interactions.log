@@ -1,0 +1,19 @@
+v1 [('v1', ('kl',), None, None)] transfer keys {}
+v2 [('v1', ('kl',), None, None), ('v2', None, ('kl',), 'v1')] transfer keys {'A5.lfm2.conv': ('F2', 'v1'), 'A5.lfm3.conv': ('F2', 'v1')}
+v3 [('v1', ('kl',), None, None), ('v2', None, ('kl',), 'v1'), ('v3', None, None, None)] transfer keys {'A5.lfm2.conv': ('F2', 'v2'), 'A5.lfm3.conv': ('F2', 'v2')}
+v2 transfers [('A5.lfm2.conv', 'PASS', ('kl',)), ('A5.lfm3.conv', 'PASS', ('kl',))]
+v2 expected transfer key versions: current or v2; F2 did not exist in v1
+terminal reason edit identity unchanged: True
+changed policy accepted: OPERATIONAL history length 2
+conditional edit identity unchanged: True
+changed conditional accepted: NOT_APPLICABLE
+operand mutant A4.7sel ('A1.1',) new substantive errors: []
+operand mutant A3.sel.boole ('A1.1',) new substantive errors: []
+operand mutant A3.score.boole ('A1.1',) new substantive errors: []
+operand mutant B10model.lfm2 ('X5.lfm2',) new substantive errors: ['catalogue: B10model.lfm2 names PARENT_ATLAS.lfm2 as its atlas or floor, but PARENT_ATLAS.lfm2 is not among its operands']
+issued decision {'D8': 'NOT_APPLICABLE'} status NOT_APPLICABLE shape error its statuses are not graph nodes mapped to issued status words
+lawful decision history rejected: the prior fixture is malformed: its statuses are not graph nodes mapped to issued status words
+issued decision {'D12': 'BLOCKED'} status BLOCKED shape error its statuses are not graph nodes mapped to issued status words
+lawful decision history rejected: the prior fixture is malformed: its statuses are not graph nodes mapped to issued status words
+issued decision {'D1': 'BLOCKED'} status BLOCKED shape error its statuses are not graph nodes mapped to issued status words
+lawful decision history rejected: the prior fixture is malformed: its statuses are not graph nodes mapped to issued status words

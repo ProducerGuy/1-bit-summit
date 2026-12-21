@@ -1,0 +1,6 @@
+worked example: added loss, legal formula 2.2500, unconstrained formula 2.0000, direct refit 2.2500
+padded to 128: added loss, legal 0.0352, direct refit 0.0352, unconstrained 0.0312
+random groups: 25,600 flips, 1659 cross the sign of r; largest error of the legal formula 3.69e-18, of the unconstrained formula 1.11e-03
+null direction: d = 0.0e+00, r = 0.0e+00, error at scales 0, 0.5, 2: [0.07 0.07 0.07]
+FP16 refit: real legal error 0.04953889, best neighbouring FP16 scale 0.04953889
+all checks pass

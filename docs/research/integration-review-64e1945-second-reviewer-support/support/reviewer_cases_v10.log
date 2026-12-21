@@ -1,0 +1,31 @@
+ok  C1 explicit raw then raw, unnamed predecessor ACCEPT {'A4.4armN': 'A4.4armRaw', 'A3.2': 'A3.1', 'A3.4b': 'A3.4', 'A3.3late': 'A3.2'}
+ok  C1 control, named raw predecessor ACCEPT {'A4.4arm0': 'FAIL', 'A4.4armRaw': 'PASS', 'A4.4armN': 'PASS', 'A4.4cut': 'PASS', 'A4.5train': 'PASS', 'F2': 'PASS'}
+ok  C1 J23: explicit kl then onpol with the failed KL stage named REFUSE A4.5train's selection names A4.4armN, which never passed with its whole stage chain and its own selector A4.4
+ok  C1 both predecessors passed, unnamed: the first registered binds ACCEPT {'A4.4armN': 'A4.4arm0', 'A3.2': 'A3.1', 'A3.4b': 'A3.4', 'A3.3late': 'A3.2'}
+ok  C2 a later candidate before any qualification ACCEPT {'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4armN': 'PASS', 'A4.4cut': 'PASS', 'A4.5train': 'PASS', 'F2': 'PASS'}
+ok  C2b a later candidate after the first request's owner stop ACCEPT ('raw',)
+ok  C2b three versions: stopped, qualified, failed; the freeze stays the second's ACCEPT [None, ('raw',), None]
+ok  C3 a blocked later attempt keeps inherited certificates, grants nothing ACCEPT {'FIRST_QUAL': 'PASS', 'F2': 'PASS', 'RECIPE_SEL': 'PASS', 'REPL_TARGET.T4': 'PASS', 'REPL_TARGET.T8': 'PASS'}
+ok  C4 failed alternative start, teacher only delayed REFUSE A4.4arm0 closed UNAVAILABLE while TDATA.race.teacher is only waiting; an infeasibility record needs every unmet prerequisite of its own scope terminal
+ok  C5 control REFUSE A4.4arm0 closed UNAVAILABLE with no terminal evidence (every prerequisite of its own scope is met); an infeasibility record needs every unmet prerequi
+ok  C6 cut while the raw first stage is pending REFUSE A4.4cut closed UNAVAILABLE while A4.4armRaw can still give a checkpoint; its no-checkpoint record needs every first-stage member terminal without a ch
+ok  C6b cut while a passed first stage's checkpoint is delayed REFUSE A4.4cut closed UNAVAILABLE while A4.4armRaw can still give a checkpoint; its no-checkpoint record needs every first-stage member terminal without a ch
+ok  cut, both first stages failed validly ACCEPT {'A4.4arm0': 'FAIL', 'A4.4armRaw': 'FAIL', 'A4.4armN': None, 'A4.4cut': 'UNAVAILABLE', 'A4.5train': 'PASS', 'F2': 'PASS'}
+ok  cut, both first stages closed by evidenced records ACCEPT {'A4.4arm0': 'UNAVAILABLE', 'A4.4armRaw': 'UNAVAILABLE', 'A4.4armN': None, 'A4.4cut': 'UNAVAILABLE', 'A4.5train': None, 'F2': None}
+ok  C7 a hand-made earlier schedule REFUSE the prior fixture is not a schedule this simulator issued; an earlier version is never constructed by hand
+ok  C8 a malformed hand-made earlier schedule REFUSE the prior fixture is not a schedule this simulator issued; an earlier version is never constructed by hand
+ok  an issued earlier schedule altered afterwards REFUSE the prior fixture was altered after it was issued (its statuses differ from the issued record)
+ok  C9 a bare technical failure as terminal evidence REFUSE A4.4pilot closed UNAVAILABLE while TDATA.static.teacher is only waiting; an infeasibility record needs every unmet prerequisite of its own scope termi
+ok  a pending approval behind a failed alternative REFUSE A4.4arm0 closed UNAVAILABLE while RA_race is still pending; a pending approval or ruling is never an infeasibility record
+ok  positive raw unavailability ACCEPT {'A4.4arm0': 'PASS', 'A4.4armRaw': 'UNAVAILABLE', 'A4.4armN': 'PASS', 'A4.4cut': 'PASS', 'A4.5train': 'PASS', 'F2': 'PASS'}
+ok  positive verified-only control without teacher targets ACCEPT ('verified_ce',)
+ok  I1 child structure loses its child REJECTED ["catalogue: the composite subject CHILD.lfm2.struct binds [('all', ['A5.lfm2.pin'])], required [('all', ['A5.lfm2.pin', 'X2_FILE.lfm2'])]"]
+ok  I2 LFM2 H screen loses its panel REJECTED ["catalogue: H_SCREEN.lfm2 must bind every comparison subject ['H_AUTHOR.lfm2', 'screen embedding model']; missing ['H_AUTHOR.lfm2']"]
+ok  I3 LFM2 claim nests the LFM3 parent REJECTED ["catalogue: the composite subject CLAIM_CAND.lfm2 binds [('all', ['A5.lfm2.conv', 'LFM3-1.7B parent checkpoint'])], required [('all', ['A5.lfm2.conv', 'A5.lfm2.pin'])]"]
+ok  I4 released child structure loses its child REJECTED ["catalogue: the composite subject CHILD.relboole.struct binds [('all', ['A1.1'])], required [('all', ['A1.1', 'RELEASED_FILE.boole'])]"]
+ok  I5 membership given as ['all'] REJECTED ["schema: catalogue COMPOSITES row CLAIM_CAND.qwen is not a well-formed COMPOSITES record: ((['all'], ('A1.1',)),)"]
+ok  I5 membership given as {'all': 1} REJECTED ["schema: catalogue COMPOSITES row CLAIM_CAND.qwen is not a well-formed COMPOSITES record: (({'all': 1}, ('A1.1',)),)"]
+ok  I5 membership given as None REJECTED ["schema: catalogue COMPOSITES row CLAIM_CAND.qwen is not a well-formed COMPOSITES record: ((None, ('A1.1',)),)"]
+ok  I5 membership given as 3 REJECTED ["schema: catalogue COMPOSITES row CLAIM_CAND.qwen is not a well-formed COMPOSITES record: ((3, ('A1.1',)),)"]
+ok  I5 membership given as 'some' REJECTED ["schema: catalogue COMPOSITES row CLAIM_CAND.qwen is not a well-formed COMPOSITES record: (('some', ('A1.1',)),)"]
+0 bad

@@ -1,0 +1,28 @@
+# PLAN.md sections 5 and 10 as written on 24 November 2026
+
+A dated historical record, not an execution instruction, acceptance rule or open question. The trophy and rung predicates now live in `../plans/conversion-track.md`, section 2, and `../plans/map-track.md`, section 2; the owner's decisions D1 to D15 and their approval state live in `../plans/shared-rules.md`, section 9; closure of planning is controlled by `../plans/closure-ledger.md`. Where this record and those documents differ, those documents govern.
+
+## Section 5, the trophy table
+
+| Trophy | Definition of success | Evidence |
+|---|---|---|
+| **T0, honest baseline** | Our harness scores Qwen3-1.7B FP16, PrismML's released 1-bit 1.7B and PrismML's released ternary 1.7B. Two identical runs of each give identical per-question outputs. Every benchmark row reports question count and standard error. The ordering FP16 above ternary above binary holds with paired 95% intervals that exclude zero. Differences from PrismML's published scores are tabulated with a stated cause | `results/T0/` manifests and table |
+| **T1, format parity** | Our packer and unpacker round-trip PrismML's released 1.7B 1-bit weights bit for bit. A checkpoint written by our code loads and generates in an unmodified upstream runtime | `results/T1/` hash comparison and load log |
+| **T2, floor** | Untrained conversion of Qwen3-1.7B is measured on the dev metric and the suite in two forms: sign with group mean scale, and sign with group scales solved jointly against input covariance (S33). This is a measurement with no threshold | `results/T2/` |
+| **T3, recipe race** | Each candidate recipe is trained on identical data, identical token budget and identical seeds. The dev metric is reported with seed spread. The winner is chosen by the rule written down before the race. The benchmark suite is not touched during this trophy | `results/T3/` and the pre-registration file |
+| **T4, match the answer key** | Our 1-bit Qwen3-1.7B is non-inferior to PrismML's released 1-bit 1.7B on the primary metric, under section 6, across all seeds, with every seed reported | `results/T4/` |
+| **T5, transfer** | The T4 recipe, unchanged, applied to the chosen LFM2 checkpoint, meets H4 | `results/T5/` |
+| **T6, frontier** | A result PrismML has not published: binary with rotation beating PrismML's released binary 1.7B with a paired 95% interval that excludes zero, or the same on LFM2 against the best public low-bit build of that model | `results/T6/` |
+| **T8, north star** | A strict binary model, at 1.125 bits per weight, retains 99% of its full precision original on the primary metric. For reference, PrismML's published binary models retain 70% at 1.7B and 89.5% at 27B, and their best ternary retains 98.2% | `results/T8/` |
+| **T7, independent replication** | A fresh agent, given only the repository and no conversation history, reruns T4 and lands inside the reported confidence interval | `results/T7/` |
+
+## Section 10, the decisions then open
+
+1. **Primary metric.** The 10-benchmark mean (section 6B rule 1), or the 6-benchmark mean PrismML headlines.
+2. **Judge policy.** Rule-based scoring only (section 6B rule 4), accepting lower absolute numbers than PrismML published.
+3. **Repository.** Name, and private until the write-up or public from the start.
+4. **Machine.** Which Mac carries training.
+5. **Seeds.** Three as the minimum (section 6B rule 6), or higher.
+6. **A ternary rung.** Whether to add a trophy for matching Ternary Bonsai at 1.7B with the rotation, beside the binary one. The published evidence in section 2I puts ternary near 95 to 97% retention at small sizes and binary near 70%, and one independent group has already reproduced most of the ternary result. Binary stays the stretch target either way.
+7. **The LFM target.** The first reviewer recommends LFM3-1.7B as the target with LFM2-1.2B as a second transfer point and LFM2-350M as the engineering check (`docs/research/batch-7-findings.md`, section 2I). The second reviewer recommends LFM2-1.2B as the target with LFM2-350M as the check, LFM2.5-1.2B-Instruct as the first extension and LFM3 afterwards as a third family (`docs/research/batch-7-comparison.md`, section 6). Both run LFM2-1.2B; the choice is which model is the claim's first result. LFM3-1.7B is Liquid AI's current model and matches Qwen3-1.7B in size; LFM2-1.2B is the only LFM with a published score on the project's ten benchmarks. Settled between the reviewers on 26 November 2026 (`docs/research/rulings-1-comparison.md`): LFM2-1.2B is the first confirmatory target, LFM2-350M the engineering check, LFM3-1.7B a separately locked second target, LFM2.5-1.2B-Instruct a control for a model already adapted to 4 bits. The first reviewer gave way on a fact from LFM3's card: it reasons by default and its maker warns that turning reasoning off is unreliable, while the ruler is scored with reasoning off.
+8. **Five items from the rulings of round 2 (26 November 2026).** Settled between the reviewers and proposed to the owner (`docs/research/rulings-2-comparison.md`, section 4B). The layout for tensors with no row of 128: kernels grouped across 128 channels for each tap, a vector that divides by 128 as one row, LFM2's query and key gains of a layer in one group. A loss margin of 3 points per benchmark, against the predecessor and against the lineage anchor. A floor for the first transfer claim: Qwen at 70% retention or above and the target at 65% or above. Run designs at 90% power. A benchmark flagged as near chance when its parent is less than 5 points above chance or not shown to be above it.

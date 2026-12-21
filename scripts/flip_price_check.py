@@ -27,14 +27,36 @@ def flip_cost(w, s, H, i, legal=True):
     return 0.5 * (a - b)
 
 
-def fp16_error(w, s, H):
-    """The codec objective: the better of the two FP16 values around the legal real scale."""
+FP16_MAX = float(np.finfo(np.float16).max)   # 65504, the largest finite FP16 value
+
+
+def legal_scale(w, s, H):
+    """Bounded optimization on the legal finite nonnegative FP16 grid, separate from encoding. The error is convex
+    in the scale, so the best grid point is a neighbour of the continuous optimum clipped into [0, FP16_MAX]. Ties
+    go to the smaller scale (a stand-in for the frozen tie rule). Returns (scale, error, continuous optimum)."""
     r, d = s @ H @ w, s @ H @ s
-    a = max(0.0, r / d) if d > 1e-15 else 0.0
-    lo = float(np.float16(a))
-    cands = {lo, float(np.nextafter(np.float16(lo), np.float16(np.inf))),
-             float(np.nextafter(np.float16(lo), np.float16(-np.inf)))}
-    return min(0.5 * (w - c * s) @ H @ (w - c * s) for c in cands if c >= 0)
+    err = lambda c: 0.5 * (w - c * s) @ H @ (w - c * s)
+    if d <= 1e-15:   # null direction: every scale gives the same error; the tie rule picks zero
+        return 0.0, err(0.0), None
+    star = max(0.0, r / d)
+    x = np.float16(min(star, FP16_MAX))
+    cands = {float(x), float(np.nextafter(x, np.float16(0)))}
+    if float(x) < FP16_MAX:   # the neighbour above exists only below the largest finite value
+        cands.add(float(np.nextafter(x, np.float16(np.inf))))
+    cands = sorted(c for c in cands if np.isfinite(c) and 0 <= c <= FP16_MAX)
+    best = min(cands, key=lambda c: (err(c), c))
+    return best, err(best), star
+
+
+def encode(scale):
+    """The writer: it stores a requested scale only if it is a legal finite nonnegative FP16 value, never clamping."""
+    if not np.isfinite(scale) or scale < 0 or scale > FP16_MAX or float(np.float16(scale)) != scale:
+        raise ValueError("invalid scale %r: the strict format stores only finite nonnegative FP16 values" % scale)
+    return np.float16(scale)
+
+
+def fp16_error(w, s, H):
+    return legal_scale(w, s, H)[1]
 
 
 fails = 0
@@ -83,4 +105,27 @@ fails += not np.allclose(errs, errs[0])
 w, s, H = rng.standard_normal(128) * 0.03, np.sign(rng.standard_normal(128)), np.eye(128)
 print(f"FP16 refit: real legal error {reduced(w, s, H):.8f}, best neighbouring FP16 scale {fp16_error(w, s, H):.8f}")
 fails += fp16_error(w, s, H) < reduced(w, s, H) - 1e-15
+# both endpoints of the legal grid
+w, s, H = np.full(128, 1e6), np.ones(128), np.eye(128)   # continuous optimum 1e6, beyond the finite grid
+c, e, star = legal_scale(w, s, H)
+top = c == FP16_MAX and np.isfinite(e) and star > FP16_MAX and e <= 0.5 * (w - 65472.0 * s) @ (w - 65472.0 * s)
+print(f"upper endpoint: continuous optimum {star:.0f} recorded, legal scale {c:.0f} (largest finite FP16), error finite {np.isfinite(e)}")
+w, s = np.full(128, -0.5), np.ones(128)   # r < 0: the legal optimum is the zero endpoint
+c, e, star = legal_scale(w, s, np.eye(128))
+low = c == 0.0 and np.isclose(e, 0.5 * w @ w) and star == 0.0
+print(f"lower endpoint: r < 0 gives legal scale {c}, error {e} equal to 0.5 w^T H w {np.isclose(e, 0.5 * w @ w)}")
+fails += not (top and low)
+u = np.ones(4) / 2
+c, e, star = legal_scale(np.array([0.3, -0.1, 0.2, 0.4]), np.ones(4), np.eye(4) - np.outer(u, u))
+print(f"null direction: no continuous optimum ({star}), tie rule scale {c}")
+fails += not (star is None and c == 0.0)
+refused = 0
+for bad in (-1.0, float("inf"), float("nan"), 70000.0, 0.1):
+    try:
+        encode(bad)
+    except ValueError:
+        refused += 1
+encode(0.0); encode(FP16_MAX); encode(float(np.float16(0.1)))
+print(f"the writer refuses {refused} of 5 invalid or unrepresentable requested scales and stores legal ones unchanged")
+fails += refused != 5
 print("all checks pass" if not fails else f"{fails} checks FAIL")

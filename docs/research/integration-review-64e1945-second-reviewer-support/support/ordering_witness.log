@@ -1,0 +1,20 @@
+{'A4.2': 'BLOCKED', 'A4.1Lf.rtn': 'BLOCKED', 'A4.1Lf.cov': 'BLOCKED'}
+A4.4pilot PASS
+A4.2 None
+A4.1Lf.rtn None
+A4.1Lf.cov None
+F1s PASS
+A4.4arm0 PASS
+A4.4armRaw PASS
+RACE_COMPLETE None
+A4.4 None
+{'F1s': 'FAIL'}
+A4.4pilot PASS
+A4.2 PASS
+A4.1Lf.rtn PASS
+A4.1Lf.cov PASS
+F1s FAIL
+A4.4arm0 PASS
+A4.4armRaw PASS
+RACE_COMPLETE None
+A4.4 None
