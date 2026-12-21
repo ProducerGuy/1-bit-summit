@@ -1,0 +1,5 @@
+NULL_SUBJECT NAMED ["schema: catalogue TASK_ASSETS row A1.4 is not a well-formed TASK_ASSETS record: (None, False, 'development evidence')"]
+NULL_COMPOSITE NAMED ['schema: catalogue COMPOSITES row F0 is not a well-formed COMPOSITES record: None']
+NULL_START NAMED ['schema: catalogue STARTS row INIT.conf is not a well-formed STARTS record: None']
+NULL_INTERFACE NAMED ['schema: catalogue INTERFACES row PILOT_PAIR is not a well-formed INTERFACES record: None']
+NULL_OUTPUT_CLASS NAMED ['schema: catalogue OUTPUT_CLASSES row strict_file is not a well-formed OUTPUT_CLASSES record: None']

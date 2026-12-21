@@ -1,0 +1,4 @@
+W2_wrong_family_replay_key exit 0 JSON True summary 417 checks, 417 passed. Static and synthetic only; no model was run. first failures [] stderr 
+W1_wrong_T4_replay_key exit 0 JSON True summary 417 checks, 417 passed. Static and synthetic only; no model was run. first failures [] stderr 
+W4_malformed_composite_mode exit 1 JSON False summary 1 checks, 0 passed. Schema failure: no output written. Static and synthetic only; no model was run. first failures ["FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (EXCEPTION TypeError: unhashable type: 'list')"] stderr 
+W3_composite_omits_actual_child exit 0 JSON True summary 417 checks, 417 passed. Static and synthetic only; no model was run. first failures [] stderr 

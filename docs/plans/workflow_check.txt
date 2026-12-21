@@ -236,12 +236,71 @@ PASS rejects the catalogue amendment: INV the plain compared set includes unrun 
 PASS rejects the catalogue amendment: INV a block swap names a configuration check instead of the released file
 PASS rejects the catalogue amendment: INV the Boole projection names a configuration check instead of Boole's file
 PASS rejects the catalogue amendment: INV a released file's structure names its preflight
+PASS rejects the catalogue amendment: I1 a child structure binds only its parent
+PASS rejects the catalogue amendment: I1 a child structure task names only its parent
+PASS rejects the catalogue amendment: I2 an LFM2 H screen loses its candidate panel
+PASS rejects the catalogue amendment: I2 an LFM3 H screen loses its candidate panel
+PASS rejects the catalogue amendment: I3 an LFM2 claim cohort nests another family's parent
+PASS rejects the catalogue amendment: INV an LFM3 H confirmation loses its claim cohort
+PASS rejects the catalogue amendment: INV a composite with no reviewed form
+PASS rejects the catalogue amendment: N13-01 an identity bound in two groups
+PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as a list
+PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as a mapping
+PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as nothing
+PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as a number
+PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as an unknown word
+PASS rejects the catalogue amendment: N13-01 a recipe binding of the wrong type
+PASS rejects the catalogue amendment: 3F the A5.lfm2.conv bound to T4
+PASS rejects the catalogue amendment: 3F the A5.lfm2.conv bound to T8
+PASS rejects the catalogue amendment: 3F the A5.lfm2.conv bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: 3F the A5.lfm2.conv bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: 3F the A5.lfm3.conv bound to T4
+PASS rejects the catalogue amendment: 3F the A5.lfm3.conv bound to T8
+PASS rejects the catalogue amendment: 3F the A5.lfm3.conv bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: 3F the A5.lfm3.conv bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: 3F the A6.fresh.T4 bound to F2
+PASS rejects the catalogue amendment: 3F the A6.fresh.T4 bound to T8
+PASS rejects the catalogue amendment: 3F the A6.fresh.T4 bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: 3F the A6.fresh.T4 bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: 3F the A6.fresh.T5a bound to F2
+PASS rejects the catalogue amendment: 3F the A6.fresh.T5a bound to T4
+PASS rejects the catalogue amendment: 3F the A6.fresh.T5a bound to T8
+PASS rejects the catalogue amendment: 3F the A6.fresh.T5a bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: 3F the A6.fresh.T5b bound to F2
+PASS rejects the catalogue amendment: 3F the A6.fresh.T5b bound to T4
+PASS rejects the catalogue amendment: 3F the A6.fresh.T5b bound to T8
+PASS rejects the catalogue amendment: 3F the A6.fresh.T5b bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: 3F the A6.fresh.T8 bound to F2
+PASS rejects the catalogue amendment: 3F the A6.fresh.T8 bound to T4
+PASS rejects the catalogue amendment: 3F the A6.fresh.T8 bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: 3F the A6.fresh.T8 bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: 3F the A6.replay.T4 bound to F2
+PASS rejects the catalogue amendment: 3F the A6.replay.T4 bound to T8
+PASS rejects the catalogue amendment: 3F the A6.replay.T4 bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: 3F the A6.replay.T4 bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: 3F the A6.replay.T5a bound to F2
+PASS rejects the catalogue amendment: 3F the A6.replay.T5a bound to T4
+PASS rejects the catalogue amendment: 3F the A6.replay.T5a bound to T8
+PASS rejects the catalogue amendment: 3F the A6.replay.T5a bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: 3F the A6.replay.T5b bound to F2
+PASS rejects the catalogue amendment: 3F the A6.replay.T5b bound to T4
+PASS rejects the catalogue amendment: 3F the A6.replay.T5b bound to T8
+PASS rejects the catalogue amendment: 3F the A6.replay.T5b bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to F2
+PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to T4
+PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: 3F a recipe binding dropped
+PASS rejects the catalogue amendment: 3F an extra recipe binding
 PASS rejects the catalogue amendment: INV a registry bound as one model
 PASS rejects the catalogue amendment: an initializer's start record loses a prerequisite
 PASS Every registered artifact kind's class and subtype is a row of inventory.md section 1B, and every row is used
 PASS rejects the catalogue amendment: E19 a strict file given a wrong subtype (not in the inventory's vocabulary)
 PASS rejects the catalogue amendment: E35 a strict file given another class (not in the inventory's vocabulary)
 PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
+PASS W1/W2: the simulator's key for A6.replay.T4 edited to T8 is refused even where recipes coincide
+PASS W1/W2: the simulator's key for A6.replay.T5a edited to A5.lfm3.conv is refused even where recipes coincide
+PASS 3F: both key sources edited consistently are still refused by the graph's handles and families
 PASS A plain node hidden in the reviewed map-guided list is refused as stale
 PASS An independence obligation naming a missing node is an error, never vacuously met
 PASS With every decision ruled, every node reaches a status on a lawful schedule
@@ -266,8 +325,13 @@ PASS Rejected fixture: a confirmation selecting its own successor
 PASS Rejected fixture: a staged confirmation whose first stage was not KL
 PASS Rejected fixture: a staged recipe named as one free objective
 PASS Rejected fixture: a prior version given as a free value, not an earlier schedule
-PASS Rejected fixture: a prior version whose freeze never passed
-PASS Rejected fixture: a prior award with no earlier schedule
+PASS Rejected fixture: C7 an earlier schedule constructed by hand stands for a raw freeze
+PASS Rejected fixture: C8 a malformed hand-made earlier schedule
+PASS Rejected fixture: an earlier schedule whose recipes were altered after it was issued
+PASS Rejected fixture: an earlier schedule simulated under another graph
+PASS Rejected fixture: an earlier award with no earlier version
+PASS Rejected fixture: an award named by no version
+PASS Rejected fixture: an award of a version that does not exist
 PASS Rejected fixture: an award key that names no replicated award
 PASS Rejected fixture: a continuation naming itself as its predecessor
 PASS Rejected fixture: a continuation naming another board's stage
@@ -289,7 +353,13 @@ PASS Rejected fixture: K7 the proxy pilots closed unavailable with everything pr
 PASS Rejected fixture: K10 the cut closed unavailable with first-stage checkpoints present
 PASS Rejected fixture: K9 the raw arm closed infeasible while its raw text is only pending
 PASS Rejected fixture: K9 the proxy pilots closed unavailable while the pin is only pending
-PASS Rejected fixture: K8 a later version rewrites the earlier selection of the candidate it confirms
+PASS Rejected fixture: K8 a later version rewrites the inherited selection of the candidate it confirms
+PASS Rejected fixture: C4 a failed alternative start stands for a teacher admission that is only delayed
+PASS Rejected fixture: C9 a bare technical failure stands for a terminal admission failure
+PASS Rejected fixture: C6 the cut closes while the raw first stage is pending
+PASS Rejected fixture: C6b the cut closes while a passed first stage's checkpoint is only delayed
+PASS Rejected fixture: the cut closes while a first stage ended only technically
+PASS Rejected fixture: an approval pending behind a failed alternative
 PASS Rejected fixture: K8 a later version rewrites the earlier freeze it keeps
 PASS Rejected fixture: K7 a forward ladder closed unavailable with everything present
 PASS Rejected fixture: K7 a forward ladder closed unavailable while its authorization is pending
@@ -401,9 +471,20 @@ PASS F1b: without teacher targets the fixed KL pilot cannot run, and without its
 PASS F1b: the fixed KL pilot runs with no raw text and no verified answers
 PASS F1c: one schedule: the frozen transfer version is this confirmation's own recipe
 PASS P1-08 3A1: a staged race candidate carries its whole recipe: KL then on-policy
-PASS P1-08 3A3: a later instance confirms A4.7 from the earlier schedule; transfers keep the earlier F2-frozen staged recipe; T4 reproduces the later award and T8 the earlier one
-PASS P1-08 3A3: a third version keeps the first qualified F2 recipe and the earlier T8 award through the chain, never the intermediate version
+PASS P1-08 3A3: a later version confirms A4.7 by its earlier selector's issued selection; the transfers keep the inherited first freeze; T4 reproduces this version's award and T8 version 1's
+PASS P1-08 3A3: a third version keeps the first qualified F2 recipe and version 1's T8 award through the chain, never the intermediate version
 PASS P1-08 3A3: both T4 and T8 default to the current award, each keyed on its own
+PASS C2b: the first request is stopped by its owner: no score, no qualification, no F2 issued, and the further campaign's candidate and selector pass
+PASS C2b: a later version confirms that candidate, qualifies first and issues F2 with its own recipe
+PASS C2b: a third version fails; the freeze stays the second version's
+PASS C2: the first confirmation does not qualify; the later candidate is still confirmed and may qualify first
+PASS C3: a blocked later attempt keeps every inherited certificate and grants no new award
+PASS C1: an explicit raw then raw recipe from the unnamed, passed raw predecessor is accepted
+PASS C1: both first stages passed: the unnamed continuation binds the first registered predecessor
+PASS P1-08 3E: the stage cut's no-checkpoint record when both first stages fail validly: accepted
+PASS P1-08 3E: the stage cut's no-checkpoint record when both first stages closed by evidenced records: accepted
+PASS P1-08 3E: the stage cut's no-checkpoint record when one first stage still pending: refused
+PASS P1-08 3E: the stage cut's no-checkpoint record when one first stage passed, its checkpoint only delayed: refused
 PASS P1-08 3A2: the race selector fails; selecting A4.4arm0 is refused or waits
 PASS P1-08 3A2: the race selector fails; selecting A4.6 still confirms
 PASS P1-08 3A2: the guided selector fails; selecting A4.4arm0 still confirms
@@ -420,4 +501,4 @@ PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independ
 PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 209 restricted nodes, no development status changes except downstream of a registered release other than a receipt
 PASS Every truth-table, reachability and status-regression schedule runs on the graph as declared
 Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
-417 checks, 417 passed. Static and synthetic only; no model was run.
+498 checks, 498 passed. Static and synthetic only; no model was run.

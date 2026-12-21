@@ -491,3 +491,18 @@ A complete recipe is the ordered tuple of its stage profiles. A continuation sta
 | A3.confirm.boole | A3.4: A3.sel.boole; A3.4b: A3.sel.boole |
 | A3.confirm.prism | A3.1: A3.sel.prism; A3.2: A3.sel.prism; A3.3early: A3.sel.prism; A3.3late: A3.sel.prism |
 | A4.5train | A4.4arm0: A4.4; A4.4armN: A4.4; A4.4armRaw: A4.4; A4.6: A4.6sel; A4.6einit: A4.6sel; A4.7: A4.7sel |
+
+Each recipe-key consumer runs exactly the recipe of the issued record its reviewed binding names (`catalogue.py`, RECIPE_BINDINGS), whatever the profile tuples hold.
+
+| Consumer | Issued record it reproduces |
+|---|---|
+| A5.lfm2.conv | F2 |
+| A5.lfm3.conv | F2 |
+| A6.fresh.T4 | T4 |
+| A6.fresh.T5a | A5.lfm2.conv |
+| A6.fresh.T5b | A5.lfm3.conv |
+| A6.fresh.T8 | T8 |
+| A6.replay.T4 | T4 |
+| A6.replay.T5a | A5.lfm2.conv |
+| A6.replay.T5b | A5.lfm3.conv |
+| A6.replay.T8 | T8 |

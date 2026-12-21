@@ -1,0 +1,13 @@
+466 X closed X without a recorded negative result behind an unmet prerequisite; an infeasibility record needs its 
+68 X closed X with its kl profile's data admitted; an infeasibility record needs its profile's data not admitted,
+32 X closed X with its raw profile's data admitted; an infeasibility record needs its profile's data not admitted
+20 X closed X with its kl profile's data admitted; an infeasibility record needs its profile's data not admitted 
+18 X cannot confirm X, which comes after it, unless an earlier schedule's X and its selector X passed; a later ca
+13 X ran on a selection naming X, but no such candidate with its whole stage chain and its own selector passed wi
+4 X ran as a continuation of X, which never passed
+3 X closed X with unmet prerequisites X, X, X; an infeasibility record needs its profile's data not admitted, wi
+2 X closed X with its teacher_answer_ce profile's data admitted; an infeasibility record needs its profile's dat
+2 X closed X while X is still pending; a pending approval or ruling is never an infeasibility record
+1 X closed X with unmet prerequisites X, X; an infeasibility record needs its profile's data not admitted, with 
+1 X closed X with unmet prerequisites X; an infeasibility record needs its profile's data not admitted, with eve
+accepted 370 refused 630 crashes 0

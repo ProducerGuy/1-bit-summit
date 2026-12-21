@@ -1,0 +1,19 @@
+Ledger	Case	Required result after repair	Observed on 2b435e9	Source
+P1-08	C1	Accept raw/raw recipe from implicit passing raw predecessor	ValueError against provisional kl/raw	fresh_schedule.log
+P1-08	C1 control	Accept raw/raw recipe from named passing raw predecessor	Accepted	fresh_schedule.log
+P1-08	C2b	Accept later selected candidate after prior terminal stop, without F2 until valid qualification	ValueError prior F2 required	fresh_schedule.log
+P1-08	C3	Preserve previously issued freeze and awards; blocked current attempt creates no new award	Accepted, previous record statuses vanish	fresh_schedule.log
+P1-08	C4	Refuse false unavailability from unrelated optional start failure	Accepted	fresh_schedule.log
+P1-08	C5	Refuse false unavailability (control)	Refused	fresh_schedule.log
+P1-08	C6	Refuse cut's no-checkpoint disposition while raw first stage pending	Accepted	fresh_schedule.log
+P1-08	C6b	Refuse cut's no-checkpoint disposition while raw checkpoint exists but input blocked	Accepted	fresh_schedule.log
+P1-08	C7	Refuse manually fabricated inconsistent prior schedule	Accepted	fresh_schedule.log
+P1-08	C8	Refuse malformed prior with named ValueError	KeyError	fresh_schedule.log
+P1-08	C9	Do not treat bare TECH as definitive unavailability	Accepted	fresh_schedule.log
+P1-08	W1	Reject T4 replay using T8 key even when recipe profiles equal	Whole suite 417/417	fresh_whole_suite.log
+P1-08	W2	Reject LFM2 replication using LFM3 claim key even when recipe profiles equal	Whole suite 417/417	fresh_whole_suite.log
+INV	I1/W3	Reject child structure without exact child	Direct accepted; whole suite 417/417	fresh_catalogue.log; fresh_whole_suite.log
+INV	I2	Reject LFM H-screen subject without exact candidate panel	Accepted	fresh_catalogue.log
+INV	I3	Reject nested other-family reference in H claim composite	Accepted	fresh_catalogue.log
+INV	I4	Reject released child structure without child (control)	Rejected	fresh_catalogue.log
+N13-01	I5/W4	Named row and field refusal, exit 1, no workflow.json	TypeError; CLI exits 1 but generic exception	fresh_catalogue.log; fresh_whole_suite.log

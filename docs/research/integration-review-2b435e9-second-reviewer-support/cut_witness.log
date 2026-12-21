@@ -1,0 +1,2 @@
+C6 {'A4.4arm0': 'FAIL', 'A4.4armRaw': 'NOT_RUN', 'ARM_CKPT': 'NOT_RUN', 'A4.4cut': 'UNAVAILABLE', 'A4.4armN': 'NOT_RUN', 'RACE_COMPLETE': 'NOT_RUN', 'T3': 'NOT_RUN'}
+C6b {'A4.4arm0': 'FAIL', 'A4.4armRaw': 'PASS', 'ARM_CKPT': 'NOT_RUN', 'A4.4cut': 'UNAVAILABLE', 'A4.4armN': 'NOT_RUN', 'RACE_COMPLETE': 'NOT_RUN', 'T3': 'NOT_RUN'}

@@ -1,0 +1,13 @@
+461 X closed X without a recorded negative result behind an unmet prerequisite; an infeasibility record needs its 
+64 X closed X with its kl profile's data admitted; an infeasibility record needs its profile's data not admitted,
+39 X closed X with its raw profile's data admitted; an infeasibility record needs its profile's data not admitted
+27 X closed X with its kl profile's data admitted; an infeasibility record needs its profile's data not admitted 
+24 X cannot confirm X, which comes after it, unless an earlier schedule's X and its selector X passed; a later ca
+13 X ran on a selection naming X, but no such candidate with its whole stage chain and its own selector passed wi
+3 X closed X while X is still pending; a pending approval or ruling is never an infeasibility record
+3 a later version rewrites the earlier record of X that it takes over (X, earlier X)
+2 X ran as a continuation of X, which never passed
+1 X closed X with unmet prerequisites X; an infeasibility record needs its profile's data not admitted, with eve
+1 X closed X with unmet prerequisites X, X, X; an infeasibility record needs its profile's data not admitted, wi
+1 X closed X with unmet prerequisites X; an infeasibility record needs its profile's data not admitted or no cer
+accepted 361 refused 639 crashes 0

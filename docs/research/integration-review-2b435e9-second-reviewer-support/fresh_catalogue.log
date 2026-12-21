@@ -1,0 +1,5 @@
+I1 child structure loses child ACCEPTED []
+I2 LFM H screen loses candidate panel ACCEPTED []
+I3 LFM H cohort substitutes other-family external parent ACCEPTED []
+I4 released child structure composite loses its child REJECTED ["catalogue: CHILD.relboole.struct must bind every comparison subject ['RELEASED_FILE.boole']; missing ['RELEASED_FILE.boole']"]
+I5 malformed membership list EXCEPTION TypeError unhashable type: 'list'

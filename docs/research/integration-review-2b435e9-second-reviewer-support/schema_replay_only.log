@@ -1,0 +1,4 @@
+OK   J19 schema: 1 1 checks, 0 passed. Schema failure: no output written. Static and synthetic only; no model was run. ['FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (schema: B1 kind must be a string, not list)'] no output written 
+OK   J20 schema: 1 1 checks, 0 passed. Schema failure: no output written. Static and synthetic only; no model was run. ['FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (schema: B1 operations, campaign and outputs must be sets of names)'] no output written 
+OK   J19b schema: 1 1 checks, 0 passed. Schema failure: no output written. Static and synthetic only; no model was run. ['FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (schema: B1 dependencies must be a list of {on, need} with string values)'] no output written 
+0 bad

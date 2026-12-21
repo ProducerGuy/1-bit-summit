@@ -1997,3 +1997,16 @@ COMPOSITES = {
     'X5.relboole': (('all', ('A1.1', 'A1.2import.boole')), ),
     'X5.relprism': (('all', ('A1.1', 'A1.2import.prism')), ),
 }
+
+RECIPE_BINDINGS = {   # reviewed: each recipe-key consumer and the exact issued record it reproduces
+    'A5.lfm2.conv': 'F2',   # the LFM2 transfer runs the first qualified, F2-frozen recipe
+    'A5.lfm3.conv': 'F2',   # the LFM3 transfer runs the same F2-frozen recipe
+    'A6.replay.T4': 'T4',   # the T4 replay reproduces the T4 award
+    'A6.fresh.T4': 'T4',   # and its fresh replication
+    'A6.replay.T8': 'T8',   # the T8 replay reproduces the T8 award
+    'A6.fresh.T8': 'T8',   # and its fresh replication
+    'A6.replay.T5a': 'A5.lfm2.conv',   # the T5a replicas reproduce the LFM2 transfer
+    'A6.fresh.T5a': 'A5.lfm2.conv',
+    'A6.replay.T5b': 'A5.lfm3.conv',   # the T5b replicas reproduce the LFM3 transfer
+    'A6.fresh.T5b': 'A5.lfm3.conv',
+}
