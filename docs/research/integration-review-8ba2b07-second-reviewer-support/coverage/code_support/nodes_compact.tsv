@@ -1,0 +1,655 @@
+A1.1	effective parent certificate	task/dev/qwen/none/fwdFix/RA_ref/-/effective_parent	B1,B3.parity,?D8,FIXTURE,RA_ref,PLAN_CLOSED
+A1.2build	generic strict codec and synthetic fixtures	task/dev/shared/none/-/-/-/-	PLAN_CLOSED
+A1.2c	actual generation from a strict file in an unmodified upstream runtime	task/dev/qwen/none/fwdFix/RA_ref/-/-	A1.2layout,RTN,FIXTURE,RA_ref,PLAN_CLOSED
+A1.2import.boole	verified import of Boole's file	task/dev/qwen/none/-/-/-/released_binary_boole	A1.2build,PLAN_CLOSED
+A1.2import.prism	verified import of PrismML's file	task/dev/qwen/prism/-/-/-/legal_fixed_file,released_binary_prism	A1.2build,PLAN_CLOSED
+A1.2import.tern	verified import of the ternary release (C55 diagnostic)	task/dev/qwen/none/-/-/-/ternary_diagnostic	A1.2build,PLAN_CLOSED
+A1.2layout	T1b on X0's actual layouts	task/dev/qwen/none/-/-/-/-	A1.2build,B1,PLAN_CLOSED
+A1.3build	ruler rewrite: parsers, sandbox, scorer fixtures (synthetic only)	task/dev/shared/none/-/-/-/-	D4,PLAN_CLOSED
+A1.3parent	score the pinned parent twice; its archive is the parent's generations	task/evaluator/qwen/none/score/RA_eval/-/parent_archive	F0,EVALUATOR,RA_eval,PLAN_CLOSED
+A1.3rel.boole	score Boole's original file, a baseline, never the projected anchor	task/evaluator/qwen/none/score/RA_eval/-/comparator_score,released_archive_boole	F0rel.boole,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+A1.3rel.prism	score PrismML's released file	task/evaluator/qwen/prism/score/RA_eval/-/anchor_rec_prism,comparator_score,pred_rec_prism,released_archive_prism	F0rel.prism,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+A1.3tern	C55 diagnostic: score the ternary release	task/evaluator/qwen/none/score/RA_eval/-/-	A1.2import.tern,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+A1.4	reserve pilot	task/dev/qwen/none/fwd,kl,pilotV,readD,teacherQ/RA_pilot/-/-	F1p,A1.1,B3,ADMIT_VPILOT,A1.4write,PILOT_PAIR,ADMIT_D,RA_pilot,PLAN_CLOSED
+A1.4design	V_select and V_audit sampling design frozen from the pilot, without candidate outcomes	task/dev/qwen/none/-/-/-/-	A1.4,PLAN_CLOSED
+A1.4write	V_pilot and candidate reserve sources written independently	task/dev/qwen/none/-/-/-/-	PLAN_CLOSED
+A1.5	teacher-target loss and gradient verification	task/dev/qwen/none/readT,teacherQ,train/RA_pilot/-/-	ADMIT_TGEN,A1.1,F1p,INIT.A1.5,RA_pilot,PLAN_CLOSED
+A1.5desc	screen and target-cache admission of each generated batch	task/steward_priv/qwen/none/embed/RA_data/-/target_admission,tdata_teacher_a47,tdata_teacher_conf,tdata_teacher_race,tdata_teacher_recconf.boole,tdata_teacher_recconf.prism,tdata_teacher_repfresh.T4,tdata_teacher_repfresh.T8,tdata_teacher_repreplay.T4,tdata_teacher_repreplay.T8,tdata_teacher_static	!A1.5gen,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+A1.5gen	teacher generation from admitted prompts	task/dev/qwen/none/genTeacher,teacherQ/RA_data/-/generated_batch	A1.1,F1p,ADMIT_PROMPTS,RA_data,PLAN_CLOSED
+A1.7	training memory and throughput of one KL step on synthetic fixture text; no quality conclusion	task/dev/qwen/none/teacherQ,train/RA_pilot/-/-	F1p,A1.1,INIT.A1.7,SYNTH_FIX,RA_pilot,PLAN_CLOSED
+A2.1	S2 forensics on PrismML's packages	task/dev/qwen/prism/-/-/-/-	A2.1cfg.prism,PLAN_CLOSED
+A2.1cfg.boole	boole: coordinate and configuration check per package	task/dev/qwen/none/-/-/-/-	B1,A1.2import.boole,PLAN_CLOSED
+A2.1cfg.prism	prism: coordinate and configuration check per package	task/dev/qwen/prism/-/-/-/-	B1,A1.2import.prism,PLAN_CLOSED
+A2.2	S3 grouping check	task/dev/qwen/none/-/-/-/-	A1.2build,B1,PLAN_CLOSED
+A2.3	S4 on PrismML's file, with its state exchanges and substitutions	task/dev/qwen/prism/fwd,interv,kl,readD,teacherQ/RA_diag/B3/-	A2.3pre,B3,ADMIT_D,RTN,RA_diag,PLAN_CLOSED
+A2.3.boole	S4 on Boole's file, with the exchanges its contract supports	task/dev/qwen/boole/fwd,interv,kl,readD,teacherQ/RA_diag/B3/-	A2.3pre.boole,B3,ADMIT_D,RTN,RA_diag,PLAN_CLOSED
+A2.3pre	PrismML runtime preflight on admitted non-R fixtures	task/dev/qwen/prism/fwdFix,teacherQ/RA_ref/-/-	A2.1cfg.prism,A1.1,FIXTURE,RA_ref,PLAN_CLOSED
+A2.3pre.boole	Boole runtime preflight on admitted non-R fixtures	task/dev/qwen/none/fwdFix,teacherQ/RA_ref/-/-	A2.1cfg.boole,A1.1,FIXTURE,RA_ref,PLAN_CLOSED
+A2.4	Boole tied projection and its loss on V_pilot	task/dev/qwen/boole/fwd,pack,pilotV,teacherQ/RA_diag/-/strict_file	A1.1,A2.1cfg.boole,F1p,A1.4,ADMIT_VPILOT,RA_diag,PLAN_CLOSED
+A2.4adm	Boole projection admitted, or NOT_ADMITTED with reason	predicate/dev/qwen/boole/-/-/-/-	!A2.4
+A2.4core	S5 core: both fingerprints in common coordinates	predicate/dev/qwen/none/-/-/-/-	A2.1,A2.4fp.boole
+A2.4fp.boole	S5 fingerprint of Boole against the parent	task/dev/qwen/none/-/-/-/-	A2.1cfg.boole,B1,PLAN_CLOSED
+A2.4fp.opt	S5 optional tiers, each its own adapter	task/dev/qwen/none/-/-/-/-	B1,PLAN_CLOSED
+A2.4swap	bidirectional block swaps with matched controls	task/dev/qwen/none/fwd,interv,readD,teacherQ/RA_diag/B3/-	A1.1,A2.1cfg.prism,B3,ADMIT_D,RA_diag,PLAN_CLOSED
+A3.1	PrismML stage 1 from its verified import	task/dev/qwen/prism/pack,readTD,teacherQ,train/RA_recovery/-/rec_cand_prism,stage1_prism,strict_file	L_rec,A2.1cfg.prism,A1.1,INIT.A3.1,TDATA.static.teacher,RA_recovery,PLAN_CLOSED
+A3.2	PrismML stage 2 from its selected A3.1 checkpoint	task/dev/qwen/prism/pack,readTD,teacherQ,train/RA_recovery/-/rec_cand_prism,stage2_prism,strict_file	L_rec,INIT.A3.2,TDATA.static.teacher,?TDATA.static.raw,RA_recovery,PLAN_CLOSED
+A3.3early	pure on-policy stage from the registered initializer	task/dev/qwen/prism/pack,readTD,teacherQ,train/RA_recovery/-/rec_cand_prism,strict_file,student_ckpt_early	L_rec,A2.1cfg.prism,A1.1,INIT.early,TDATA.early.onpol,RA_recovery,PLAN_CLOSED
+A3.3late	pure on-policy stage from the selected A3.2 checkpoint	task/dev/qwen/prism/pack,readTD,teacherQ,train/RA_recovery/-/rec_cand_prism,strict_file,student_ckpt_late	L_rec,INIT.late,TDATA.late.onpol,RA_recovery,PLAN_CLOSED
+A3.4	Boole stage 1 from its admitted projection	task/dev/qwen/boole/pack,readTD,teacherQ,train/RA_recovery/-/rec_cand_boole,stage1_boole,strict_file	A2.4adm,L_rec,A1.1,INIT.A3.4,TDATA.static.teacher,RA_recovery,PLAN_CLOSED
+A3.4b	Boole stage 2 from its selected stage-1 checkpoint	task/dev/qwen/boole/pack,readTD,teacherQ,train/RA_recovery/-/rec_cand_boole,strict_file	A2.4adm,L_rec,INIT.A3.4b,TDATA.static.teacher,?TDATA.static.raw,RA_recovery,PLAN_CLOSED
+A3.anchor.boole	score of the admitted Boole projection, the Boole lineage's anchor	task/evaluator/qwen/boole/score/RA_eval/-/anchor_rec_boole,binary_archive,pred_rec_boole	A2.4adm,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+A3.ckptsel.boole	boole: stage-1 checkpoint selected on V_select	task/dev/qwen/boole/fwd,kl,selV,teacherQ/RA_recovery/-/ckpt1_boole	STAGE1.boole,F1s,V_READY,B3,RA_recovery,PLAN_CLOSED
+A3.ckptsel.prism	prism: stage-1 checkpoint selected on V_select	task/dev/qwen/prism/fwd,kl,selV,teacherQ/RA_recovery/-/ckpt1_prism	STAGE1.prism,F1s,V_READY,B3,RA_recovery,PLAN_CLOSED
+A3.ckptsel.prism2	PrismML stage-2 checkpoint selected on V_select	task/dev/qwen/prism/fwd,kl,selV,teacherQ/RA_recovery/-/ckpt2_prism	STAGE2.prism,F1s,V_READY,B3,RA_recovery,PLAN_CLOSED
+A3.confirm.boole	boole: fresh confirmation cohort from the original start	task/dev/qwen/boole/pack,readTD,teacherQ,trainF/RA_recovery/-/claim_candidate_qwen,strict_file	REC_SEL.boole,L_rec,INIT.recconf.boole,TDATA.recconf.boole.teacher,?TDATA.recconf.boole.raw,RA_recovery,PLAN_CLOSED
+A3.confirm.prism	prism: fresh confirmation cohort from the original start	task/dev/qwen/prism/pack,readTD,teacherQ,trainF/RA_recovery/-/claim_candidate_qwen,strict_file,student_ckpt_recconf.prism	REC_SEL.prism,L_rec,INIT.recconf.prism,?TDATA.recconf.prism.raw,?TDATA.recconf.prism.teacher,?TDATA.recconf.prism.onpol,RA_recovery,PLAN_CLOSED
+A3.score.boole	boole: sealed scores of the confirmation cohort	task/evaluator/qwen/boole/score/RA_eval/-/binary_archive,pred_rec_boole,r_score_qwen	A3.confirm.boole,D6,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+A3.score.prism	prism: sealed scores of the confirmation cohort	task/evaluator/qwen/prism/score/RA_eval/-/binary_archive,pred_rec_prism,r_score_qwen	A3.confirm.prism,D6,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+A3.sel.boole	boole: final recovery selection on V_select	task/dev/qwen/boole/fwd,kl,selV,teacherQ/RA_recovery/-/rec_selection_boole	REC_CAND.boole,F1s,V_READY,B3,RA_recovery,PLAN_CLOSED
+A3.sel.prism	prism: final recovery selection on V_select	task/dev/qwen/prism/fwd,kl,selV,teacherQ/RA_recovery/-/rec_selection_prism	REC_CAND.prism,F1s,V_READY,B3,RA_recovery,PLAN_CLOSED
+A4.1Lf.cov	cov floor: forward-only bottleneck ladder on D and V_pilot: instant swaps and restorations, diagnostic only	task/dev/qwen/formula/fwd,interv,kl,pilotV,readD,teacherQ/RA_diag/B3/-	A4.1cov,A1.4,ADMIT_D,ADMIT_VPILOT,B3,RA_diag,PLAN_CLOSED
+A4.1Lf.rtn	rtn floor: forward-only bottleneck ladder on D and V_pilot: instant swaps and restorations, diagnostic only	task/dev/qwen/formula/fwd,interv,kl,pilotV,readD,teacherQ/RA_diag/B3/-	RTN,A1.4,ADMIT_D,ADMIT_VPILOT,B3,RA_diag,PLAN_CLOSED
+A4.1Lr.cov	cov floor: retraining ladder, strict controls, under the common KL baseline	task/dev/qwen/formula/pack,readTD,teacherQ,train/RA_race/-/strict_file	!A4.1Lf.cov,A4.4pilot,INIT.A4.1Lr.cov,TDATA.static.teacher,RA_race,PLAN_CLOSED
+A4.1Lr.rtn	rtn floor: retraining ladder, strict controls, under the common KL baseline	task/dev/qwen/formula/pack,readTD,teacherQ,train/RA_race/-/strict_file	!A4.1Lf.rtn,A4.4pilot,INIT.A4.1Lr.rtn,TDATA.static.teacher,RA_race,PLAN_CLOSED
+A4.1cov	the canonical unfolded covariance-solved strict floor, the formula anchor's artifact	task/dev/qwen/formula/calT,fwd,pack,teacherQ/RA_diag/-/legal_fixed_file,start_candidate,strict_file	F0,A1.2layout,B3,CALIB_T,RA_diag,PLAN_CLOSED
+A4.2	compensating start P1	task/dev/qwen/formula/calT,fwd,pack,teacherQ/RA_race/-/start_candidate,strict_file	A4.1cov,!A4.3,CALIB_T,RA_race,PLAN_CLOSED
+A4.3	small-decoder pilots on the pinned proxy	task/dev/shared/none/trainP/RA_pilot/-/-	F1p,A1.2build,PROXY_ADMIT,INIT.A4.3,RA_pilot,PLAN_CLOSED
+A4.4	final race selection on V_select over the complete design	task/dev/qwen/formula/fwd,kl,selV,teacherQ/RA_race/-/recipe_selection,selected_set	RACE_COMPLETE,ARM_CKPT,F1s,V_READY,B3,RA_race,PLAN_CLOSED
+A4.4arm0	first fixed stage of one arm from one start	task/dev/qwen/formula/pack,readTD,teacherQ,train/RA_race/-/arm_checkpoint,strict_file,student_ckpt_race	START_CAND,A4.4spec,RACE_DESIGN,INIT.race.arm0,?TDATA.race.raw,?TDATA.race.verified,?TDATA.race.teacher,RA_race,PLAN_CLOSED
+A4.4armN	a later fixed stage from a certified checkpoint, its arm's registered objective	task/dev/qwen/formula/pack,readTD,teacherQ,train/RA_race/-/arm_checkpoint,strict_file,student_ckpt_race	STAGE_CERT,A1.2layout,INIT.race.armN,?TDATA.race.raw,?TDATA.race.verified,?TDATA.race.teacher,?TDATA.race.onpol,RA_race,PLAN_CLOSED
+A4.4armRaw	the registered raw-text objective arm	task/dev/qwen/formula/pack,readTD,train/RA_race/-/arm_checkpoint,strict_file,student_ckpt_race	START_CAND,A4.4spec,RACE_DESIGN,TDATA.race.raw,A1.2layout,INIT.race.armRaw,RA_race,PLAN_CLOSED
+A4.4audit	V_audit: selector regret on the locked compared set, read once	task/reserve_audit/qwen/formula/auditV,fwd,teacherQ/RA_race/-/-	SELECTED_SET,RESERVE_AUDITOR_READY,ADMIT_VAUDIT.1,B3,RA_race,PLAN_CLOSED
+A4.4cut	a stage cut or next-stage choice on V_select	task/dev/qwen/formula/fwd,kl,selV,teacherQ/RA_race/-/stage_cert	ARM_CKPT,F1s,V_READY,B3,RACE_DESIGN,RA_race,PLAN_CLOSED
+A4.4pilot	the fixed reference pilot: plain STE, decoded binary forward, forward KL to the parent	task/dev/qwen/formula/pack,readTD,teacherQ,train/RA_race/-/strict_file	A4.4spec,A1.2layout,INIT.A4.4pilot,TDATA.static.teacher,RA_race,PLAN_CLOSED
+A4.4spec	objective-neutral common baseline specification and optimizer fixture	task/dev/qwen/formula/-/-/-/-	!A4.3,A1.7,PLAN_CLOSED
+A4.5score	sealed scores of that cohort	task/evaluator/qwen/formula/score/RA_eval/-/binary_archive,pred_form,r_score_qwen	A4.5train,D6,REQ.a45,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+A4.5train	fresh confirmation cohort of a frozen recipe version, its registered objective, packed	task/dev/qwen/formula/pack,readTD,teacherQ,trainF/RA_race/-/claim_candidate_qwen,strict_file,student_ckpt_conf	RECIPE_SEL,D6,A1.2layout,INIT.conf,?TDATA.conf.raw,?TDATA.conf.verified,?TDATA.conf.teacher,?TDATA.conf.onpol,RA_race,PLAN_CLOSED
+A4.6	map-guided arms from the selected start	task/dev/qwen/formula/pack,readTD,teacherQ,train/RA_race/-/guided_candidate,strict_file,student_ckpt_race	X4_READY,START_SEL,A4.4pilot,INIT.race.a46,TDATA.race.teacher,RA_race,PLAN_CLOSED
+A4.6einit	map-guided E_init arm with its matched initialization control	task/dev/qwen/formula/pack,readTD,teacherQ,train/RA_race/-/guided_candidate,strict_file,student_ckpt_race	X4_READY,A4.4pilot,INIT.race.einit,TDATA.race.teacher,RA_race,PLAN_CLOSED
+A4.6sel	map-guided selection on V_select	task/dev/qwen/formula/fwd,kl,selV,teacherQ/RA_race/-/recipe_selection	GUIDED_CAND,F1s,V_READY,B3,RA_race,PLAN_CLOSED
+A4.7	toward 99%: further candidates after the A4.5 request's receipt	task/dev/qwen/formula/pack,readTD,teacherQ,train/RA_race/-/strict_file,student_ckpt_a47	~RECEIPT.a45,A1.1,A1.2layout,RACE_DESIGN,INIT.a47,?TDATA.a47.raw,?TDATA.a47.verified,?TDATA.a47.teacher,?TDATA.a47.onpol,RA_race,PLAN_CLOSED
+A4.7design	the next selection panel's design, from the reserve pilot only	task/dev/qwen/formula/-/-/-/-	A1.4,~RECEIPT.a45,PLAN_CLOSED
+A4.7sel	selection among further candidates on the fresh panel	task/dev/qwen/formula/fwd,kl,selVfresh,teacherQ/RA_race/-/recipe_selection	!A4.7,F1s.v2,ADMIT_VSELECT.2,B3,RA_race,PLAN_CLOSED
+A4.startP6	P6 progressive compensation: staged training updates, published only as a verified strict file	task/dev/qwen/formula/pack,readTD,teacherQ,train/RA_race/-/start_candidate,strict_file	F0,A1.2layout,B3,A4.4spec,RACE_DESIGN,INIT.A4.startP6,TDATA.static.teacher,RA_race,PLAN_CLOSED
+A4.startgen	registered analytic start generators P2, P4, P5 and alternative sign patterns, no update	task/dev/qwen/formula/calT,fwd,pack,teacherQ/RA_race/-/start_candidate,strict_file	F0,A1.2layout,B3,CALIB_T,RA_race,PLAN_CLOSED
+A4.startsel	registered starts compared on V_select	task/dev/qwen/formula/fwd,kl,selV,teacherQ/RA_race/-/start_selection	START_CAND,F1s,V_READY,B3,RA_race,PLAN_CLOSED
+A5.check350	the frozen implementation's LFM2-350M engineering check	task/dev/lfm2/none/fwdFix,trainE/RA_transfer/-/-	F2,ADMIT_ENG,A1.2build,FIXTURE,INIT.A5.check350,RA_transfer,PLAN_CLOSED
+A5.lfm2.conv	lfm2: frozen conversion with the recipe's registered objective, packed before scoring	task/dev/lfm2/formula/pack,readTD,teacher_lfm2,trainF/RA_transfer/-/claim_candidate_lfm2,strict_file_lfm2,student_ckpt_lfm2	F2,A5.check350,F1p,A1.2build,INIT.lfm2,?TDATA.lfm2.raw,?TDATA.lfm2.verified,?TDATA.lfm2.teacher,?TDATA.lfm2.onpol,RA_transfer,PLAN_CLOSED
+A5.lfm2.desc	lfm2: descendant screen and target cache	task/steward_priv/lfm2/none/embed/RA_data/-/target_admission_lfm2,tdata_teacher_lfm2,tdata_teacher_repfresh.T5a,tdata_teacher_repreplay.T5a	!A5.lfm2.gen,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+A5.lfm2.floor	lfm2: the target's strict floor, a mandatory attempted diagnostic	task/dev/lfm2/none/calT_lfm2,fwd,pack,teacher_lfm2/RA_transfer/-/strict_file_lfm2	F2,A5.lfm2.pin,CALIB_T.lfm2,A1.2build,RA_transfer,PLAN_CLOSED
+A5.lfm2.floorscore	lfm2: floor scored after the primary request	task/evaluator/lfm2/none/score_lfm2/RA_eval/-/binary_archive_lfm2	A5.lfm2.floor,FAM_INTEGRITY.lfm2,FAM_LOCK.lfm2,EVALUATOR,~RECEIPT.lfm2,RA_eval,PLAN_CLOSED
+A5.lfm2.gen	lfm2: target generation from admitted family prompts	task/dev/lfm2/none/genTeacher_lfm2,teacher_lfm2/RA_data/-/generated_batch	F2,ADMIT_PROMPTS.lfm2,A5.lfm2.pin,RA_data,PLAN_CLOSED
+A5.lfm2.parent	lfm2: parent denominator and repeatability	task/evaluator/lfm2/none/scoreParent_lfm2/RA_eval/-/-	F2,FAM_LOCK.lfm2,EVALUATOR,RA_eval,PLAN_CLOSED
+A5.lfm2.pin	lfm2: the single effective-parent registry entry, parity on fixtures	task/dev/lfm2/none/fwdFix/RA_ref/-/effective_parent	FIXTURE,RA_ref,PLAN_CLOSED
+A5.lfm2.score	lfm2: primary transfer scored	task/evaluator/lfm2/formula/score_lfm2/RA_eval/-/binary_archive_lfm2,r_score_lfm2	A5.lfm2.conv,FAM_INTEGRITY.lfm2,FAM_LOCK.lfm2,EVALUATOR,REQ.lfm2,RA_eval,PLAN_CLOSED
+A5.lfm3.conv	lfm3: frozen conversion with the recipe's registered objective, packed before scoring	task/dev/lfm3/formula/pack,readTD,teacher_lfm3,trainF/RA_transfer/-/claim_candidate_lfm3,strict_file_lfm3,student_ckpt_lfm3	F2,A5.check350,F1p,A1.2build,INIT.lfm3,?TDATA.lfm3.raw,?TDATA.lfm3.verified,?TDATA.lfm3.teacher,?TDATA.lfm3.onpol,RA_transfer,PLAN_CLOSED
+A5.lfm3.desc	lfm3: descendant screen and target cache	task/steward_priv/lfm3/none/embed/RA_data/-/target_admission_lfm3,tdata_teacher_lfm3,tdata_teacher_repfresh.T5b,tdata_teacher_repreplay.T5b	!A5.lfm3.gen,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+A5.lfm3.floor	lfm3: the target's strict floor, a mandatory attempted diagnostic	task/dev/lfm3/none/calT_lfm3,fwd,pack,teacher_lfm3/RA_transfer/-/strict_file_lfm3	F2,A5.lfm3.pin,CALIB_T.lfm3,A1.2build,RA_transfer,PLAN_CLOSED
+A5.lfm3.floorscore	lfm3: floor scored after the primary request	task/evaluator/lfm3/none/score_lfm3/RA_eval/-/binary_archive_lfm3	A5.lfm3.floor,FAM_INTEGRITY.lfm3,FAM_LOCK.lfm3,EVALUATOR,~RECEIPT.lfm3,RA_eval,PLAN_CLOSED
+A5.lfm3.gen	lfm3: target generation from admitted family prompts	task/dev/lfm3/none/genTeacher_lfm3,teacher_lfm3/RA_data/-/generated_batch	F2,ADMIT_PROMPTS.lfm3,A5.lfm3.pin,RA_data,PLAN_CLOSED
+A5.lfm3.parent	lfm3: parent denominator and repeatability	task/evaluator/lfm3/none/scoreParent_lfm3/RA_eval/-/-	F2,FAM_LOCK.lfm3,EVALUATOR,RA_eval,PLAN_CLOSED
+A5.lfm3.pin	lfm3: the single effective-parent registry entry, parity on fixtures	task/dev/lfm3/none/fwdFix/RA_ref/-/effective_parent	FIXTURE,RA_ref,PLAN_CLOSED
+A5.lfm3.score	lfm3: primary transfer scored	task/evaluator/lfm3/formula/score_lfm3/RA_eval/-/binary_archive_lfm3,r_score_lfm3	A5.lfm3.conv,FAM_INTEGRITY.lfm3,FAM_LOCK.lfm3,EVALUATOR,REQ.lfm3,~RECEIPT.lfm2,RA_eval,PLAN_CLOSED
+A6.fresh.T4	T4: fresh replication, packed, in the isolated replicator	task/replicator/qwen/formula/pack,readTD,teacherQ,trainF/RA_repl/-/replica_file_qwen,student_ckpt_repfresh.T4	REPL_TARGET.T4,D7,F1p,A1.1,A1.2build,INIT.repfresh.T4,?TDATA.repfresh.T4.raw,?TDATA.repfresh.T4.verified,?TDATA.repfresh.T4.teacher,?TDATA.repfresh.T4.onpol,RA_repl,PLAN_CLOSED
+A6.fresh.T5a	T5a: fresh replication, packed, in the isolated replicator	task/replicator/lfm2/formula/pack,readTD,teacher_lfm2,trainF/RA_repl/-/replica_file_lfm2,student_ckpt_repfresh.T5a	REPL_TARGET.T5a,D7,F1p,A5.lfm2.pin,A1.2build,INIT.repfresh.T5a,?TDATA.repfresh.T5a.raw,?TDATA.repfresh.T5a.verified,?TDATA.repfresh.T5a.teacher,?TDATA.repfresh.T5a.onpol,RA_repl,PLAN_CLOSED
+A6.fresh.T5b	T5b: fresh replication, packed, in the isolated replicator	task/replicator/lfm3/formula/pack,readTD,teacher_lfm3,trainF/RA_repl/-/replica_file_lfm3,student_ckpt_repfresh.T5b	REPL_TARGET.T5b,D7,F1p,A5.lfm3.pin,A1.2build,INIT.repfresh.T5b,?TDATA.repfresh.T5b.raw,?TDATA.repfresh.T5b.verified,?TDATA.repfresh.T5b.teacher,?TDATA.repfresh.T5b.onpol,RA_repl,PLAN_CLOSED
+A6.fresh.T8	T8: fresh replication, packed, in the isolated replicator	task/replicator/qwen/formula/pack,readTD,teacherQ,trainF/RA_repl/-/replica_file_qwen,student_ckpt_repfresh.T8	REPL_TARGET.T8,D7,F1p,A1.1,A1.2build,INIT.repfresh.T8,?TDATA.repfresh.T8.raw,?TDATA.repfresh.T8.verified,?TDATA.repfresh.T8.teacher,?TDATA.repfresh.T8.onpol,RA_repl,PLAN_CLOSED
+A6.freshscore.T4	T4: fresh scored	task/evaluator/qwen/formula/score/RA_eval/-/replica_archive_qwen	A6.fresh.T4,EVALUATOR,RULER_INTEGRITY_CORE,F0,RA_eval,PLAN_CLOSED
+A6.freshscore.T5a	T5a: fresh scored	task/evaluator/lfm2/formula/score_lfm2/RA_eval/-/replica_archive_lfm2	A6.fresh.T5a,EVALUATOR,FAM_INTEGRITY.lfm2,FAM_LOCK.lfm2,RA_eval,PLAN_CLOSED
+A6.freshscore.T5b	T5b: fresh scored	task/evaluator/lfm3/formula/score_lfm3/RA_eval/-/replica_archive_lfm3	A6.fresh.T5b,EVALUATOR,FAM_INTEGRITY.lfm3,FAM_LOCK.lfm3,RA_eval,PLAN_CLOSED
+A6.freshscore.T8	T8: fresh scored	task/evaluator/qwen/formula/score/RA_eval/-/replica_archive_qwen	A6.fresh.T8,EVALUATOR,RULER_INTEGRITY_CORE,F0,RA_eval,PLAN_CLOSED
+A6.replay.T4	T4: exact replay, packed, in the isolated replicator	task/replicator/qwen/formula/pack,readTD,teacherQ,trainF/RA_repl/-/replica_file_qwen,student_ckpt_repreplay.T4	REPL_TARGET.T4,D7,F1p,A1.1,A1.2build,INIT.repreplay.T4,?TDATA.repreplay.T4.raw,?TDATA.repreplay.T4.verified,?TDATA.repreplay.T4.teacher,?TDATA.repreplay.T4.onpol,RA_repl,PLAN_CLOSED
+A6.replay.T5a	T5a: exact replay, packed, in the isolated replicator	task/replicator/lfm2/formula/pack,readTD,teacher_lfm2,trainF/RA_repl/-/replica_file_lfm2,student_ckpt_repreplay.T5a	REPL_TARGET.T5a,D7,F1p,A5.lfm2.pin,A1.2build,INIT.repreplay.T5a,?TDATA.repreplay.T5a.raw,?TDATA.repreplay.T5a.verified,?TDATA.repreplay.T5a.teacher,?TDATA.repreplay.T5a.onpol,RA_repl,PLAN_CLOSED
+A6.replay.T5b	T5b: exact replay, packed, in the isolated replicator	task/replicator/lfm3/formula/pack,readTD,teacher_lfm3,trainF/RA_repl/-/replica_file_lfm3,student_ckpt_repreplay.T5b	REPL_TARGET.T5b,D7,F1p,A5.lfm3.pin,A1.2build,INIT.repreplay.T5b,?TDATA.repreplay.T5b.raw,?TDATA.repreplay.T5b.verified,?TDATA.repreplay.T5b.teacher,?TDATA.repreplay.T5b.onpol,RA_repl,PLAN_CLOSED
+A6.replay.T8	T8: exact replay, packed, in the isolated replicator	task/replicator/qwen/formula/pack,readTD,teacherQ,trainF/RA_repl/-/replica_file_qwen,student_ckpt_repreplay.T8	REPL_TARGET.T8,D7,F1p,A1.1,A1.2build,INIT.repreplay.T8,?TDATA.repreplay.T8.raw,?TDATA.repreplay.T8.verified,?TDATA.repreplay.T8.teacher,?TDATA.repreplay.T8.onpol,RA_repl,PLAN_CLOSED
+A6.replayscore.T4	T4: replay scored	task/evaluator/qwen/formula/score/RA_eval/-/replica_archive_qwen	A6.replay.T4,EVALUATOR,RULER_INTEGRITY_CORE,F0,RA_eval,PLAN_CLOSED
+A6.replayscore.T5a	T5a: replay scored	task/evaluator/lfm2/formula/score_lfm2/RA_eval/-/replica_archive_lfm2	A6.replay.T5a,EVALUATOR,FAM_INTEGRITY.lfm2,FAM_LOCK.lfm2,RA_eval,PLAN_CLOSED
+A6.replayscore.T5b	T5b: replay scored	task/evaluator/lfm3/formula/score_lfm3/RA_eval/-/replica_archive_lfm3	A6.replay.T5b,EVALUATOR,FAM_INTEGRITY.lfm3,FAM_LOCK.lfm3,RA_eval,PLAN_CLOSED
+A6.replayscore.T8	T8: replay scored	task/evaluator/qwen/formula/score/RA_eval/-/replica_archive_qwen	A6.replay.T8,EVALUATOR,RULER_INTEGRITY_CORE,F0,RA_eval,PLAN_CLOSED
+ADMIT_D	admitted d admission qwen	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	d_admission_qwen	SCREEN,SCREEN.static,B2.screen
+ADMIT_D.lfm2	admitted d admission lfm2	input/declass/lfm2/none/-/-/-/-	EXCLUSION.pub	d_admission_lfm2	SCREEN,SCREEN.static
+ADMIT_D.lfm3	admitted d admission lfm3	input/declass/lfm3/none/-/-/-/-	EXCLUSION.pub	d_admission_lfm3	SCREEN,SCREEN.static
+ADMIT_ENG	admitted eng admission lfm2	input/declass/lfm2/none/-/-/-/-	EXCLUSION.pub	eng_admission_lfm2	SCREEN.static
+ADMIT_PROMPTS	admitted prompt admission qwen	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	prompt_admission_qwen	SCREEN,SCREEN.static
+ADMIT_PROMPTS.lfm2	admitted prompt admission lfm2	input/declass/lfm2/none/-/-/-/-	EXCLUSION.pub	prompt_admission_lfm2	SCREEN,SCREEN.static
+ADMIT_PROMPTS.lfm3	admitted prompt admission lfm3	input/declass/lfm3/none/-/-/-/-	EXCLUSION.pub	prompt_admission_lfm3	SCREEN,SCREEN.static
+ADMIT_TGEN	admitted teacher-generated targets and cache	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	target_admission	A1.5desc
+ADMIT_TRAW	admitted raw admission qwen	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	raw_admission_qwen	SCREEN,SCREEN.static
+ADMIT_TRAW.lfm2	admitted raw admission lfm2	input/declass/lfm2/none/-/-/-/-	EXCLUSION.pub	raw_admission_lfm2	SCREEN,SCREEN.static
+ADMIT_TRAW.lfm3	admitted raw admission lfm3	input/declass/lfm3/none/-/-/-/-	EXCLUSION.pub	raw_admission_lfm3	SCREEN,SCREEN.static
+ADMIT_VAUDIT.1	admitted audit panel, to the reserve auditor only	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	vaudit_admission_1	V_ALLOC.1
+ADMIT_VPILOT	admitted vpilot admission qwen	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	vpilot_admission_qwen	SCREEN,SCREEN.static
+ADMIT_VSELECT.1	admitted selection panel, version 1	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	vselect_admission_1	V_ALLOC.1
+ADMIT_VSELECT.2	admitted selection panel, version 2	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	vselect_admission_2	V_ALLOC.2
+ANCHOR_F	the formula board's canonical covariance-floor anchor score	input/evaluator/qwen/formula/-/-/-/-	D15	anchor_form	T2score.cov
+ANCHOR_R.boole	boole: the lineage's fixed scored anchor	input/evaluator/qwen/boole/-/-/-/-	D15	anchor_rec_boole	A3.anchor.boole
+ANCHOR_R.prism	prism: the lineage's fixed scored anchor	input/evaluator/qwen/prism/-/-/-/-	D15	anchor_rec_prism	A1.3rel.prism
+ARM_CKPT	an arm checkpoint with its training record	input/dev/qwen/formula/-/-/-/-	RACE_DESIGN	arm_checkpoint	A4.4arm0,A4.4armRaw,A4.4armN
+ATLAS	a partial Qwen parent atlas with coverage and unresolved roles	predicate/dev/qwen/none/-/-/-/parent_atlas_qwen	B8.role,B5native
+AUDITOR_READY	path-audit context installed, boundary tested	task/dev/shared/none/-/-/-/-	D13,PLAN_CLOSED
+AUDITSCORE.lfm2	lfm2: sealed benchmark audit of an eligible unscored strict file; never counted	task/evaluator/lfm2/none/score_lfm2/RA_eval/-/binary_archive_lfm2	X2_FILE.lfm2,AUDIT_ONLY_AUTH,EVALUATOR,FAM_INTEGRITY.lfm2,FAM_LOCK.lfm2,~RECEIPT.lfm2,RA_eval,PLAN_CLOSED
+AUDITSCORE.lfm3	lfm3: sealed benchmark audit of an eligible unscored strict file; never counted	task/evaluator/lfm3/none/score_lfm3/RA_eval/-/binary_archive_lfm3	X2_FILE.lfm3,AUDIT_ONLY_AUTH,EVALUATOR,FAM_INTEGRITY.lfm3,FAM_LOCK.lfm3,~RECEIPT.lfm3,RA_eval,PLAN_CLOSED
+AUDITSCORE.qwen	qwen: sealed benchmark audit of an eligible unscored strict file; never counted	task/evaluator/qwen/none/score/RA_eval/-/binary_archive	X2_FILE,AUDIT_ONLY_AUTH,EVALUATOR,RULER_INTEGRITY_CORE,F0,RA_eval,PLAN_CLOSED
+AUDIT_AUTH	the Qwen benchmark-path audit context is approved	decision/dev/shared/none/-/-/-/-	-
+AUDIT_AUTH_LFM	the LFM family audit campaign is approved (D14's only early exception)	decision/dev/shared/none/-/-/-/-	-
+AUDIT_ONLY_AUTH	sealed benchmark audits of otherwise unscored eligible artifacts are approved	decision/dev/shared/none/-/-/-/-	-
+B1	byte inventory, hand-off X0	task/dev/qwen/none/-/-/-/byte_inventory	PLAN_CLOSED
+B10model.lfm2	lfm2: the file's per-item paths beside the same family's parent traces	task/auditor/lfm2/none/audit_lfm2,fwd,interv/RA_map/CHILD.lfm2.struct/-	X5.lfm2,PARENT_ATLAS.lfm2,PARENT_PATHS.lfm2,CHILD.lfm2.role,CHILD.lfm2.locks,AUDIT_AUTH_LFM,AUDITOR_READY,RA_map,PLAN_CLOSED
+B10model.lfm3	lfm3: the file's per-item paths beside the same family's parent traces	task/auditor/lfm3/none/audit_lfm3,fwd,interv/RA_map/CHILD.lfm3.struct/-	X5.lfm3,PARENT_ATLAS.lfm3,PARENT_PATHS.lfm3,CHILD.lfm3.role,CHILD.lfm3.locks,AUDIT_AUTH_LFM,AUDITOR_READY,RA_map,PLAN_CLOSED
+B10model.qwen	qwen: the file's per-item paths beside the same family's parent traces	task/auditor/qwen/none/auditQ,fwd,interv/RA_map/CHILD.qwen.struct/-	X5,PARENT_ATLAS,PARENT_PATHS,CHILD.qwen.role,CHILD.qwen.locks,AUDIT_AUTH,AUDITOR_READY,RA_map,PLAN_CLOSED
+B10model.relboole	relboole: the file's per-item paths beside the same family's parent traces	task/auditor/qwen/none/auditQ,fwd,interv/RA_map/CHILD.relboole.struct/-	X5.relboole,PARENT_ATLAS,PARENT_PATHS,CHILD.relboole.role,CHILD.relboole.locks,AUDIT_AUTH,AUDITOR_READY,RA_map,PLAN_CLOSED
+B10model.relprism	relprism: the file's per-item paths beside the same family's parent traces	task/auditor/qwen/prism/auditQ,fwd,interv/RA_map/CHILD.relprism.struct/-	X5.relprism,PARENT_ATLAS,PARENT_PATHS,CHILD.relprism.role,CHILD.relprism.locks,AUDIT_AUTH,AUDITOR_READY,RA_map,PLAN_CLOSED
+B10parent	per-item benchmark paths of the parent	task/auditor/qwen/none/auditQ,fwd,interv/RA_map/B3/parent_item_paths_qwen	PARENT_ARCHIVE.qwen,RULER_INTEGRITY_CORE,B8.role,D12_PATH,AUDIT_AUTH,AUDITOR_READY,RA_map,PLAN_CLOSED
+B11.lfm2	lfm2: full damage gauge on the exact file	task/fmap_lfm2/lfm2/none/dict,fwd,interv,readD_lfm2/RA_map/CHILD.lfm2.struct/-	X2_FILE.lfm2,PARENT_ATLAS.lfm2,A1.2build,ADMIT_D.lfm2,CHILD.lfm2.struct,B13.lfm2.struct,RA_map,PLAN_CLOSED
+B11.lfm3	lfm3: full damage gauge on the exact file	task/fmap_lfm3/lfm3/none/dict,fwd,interv,readD_lfm3/RA_map/CHILD.lfm3.struct/-	X2_FILE.lfm3,PARENT_ATLAS.lfm3,A1.2build,ADMIT_D.lfm3,CHILD.lfm3.struct,B13.lfm3.struct,RA_map,PLAN_CLOSED
+B11.qwen	qwen: full damage gauge on the exact file	task/dev/qwen/none/dict,fwd,interv,readD/RA_map/CHILD.qwen.struct/-	X2_FILE,PARENT_ATLAS,A1.2build,ADMIT_D,CHILD.qwen.struct,B3,RA_map,PLAN_CLOSED
+B11.relboole	relboole: full damage gauge on the exact file	task/dev/qwen/none/dict,fwd,interv,readD/RA_map/CHILD.relboole.struct/-	RELEASED_FILE.boole,PARENT_ATLAS,A1.2build,ADMIT_D,CHILD.relboole.struct,B3,RA_map,PLAN_CLOSED
+B11.relprism	relprism: full damage gauge on the exact file	task/dev/qwen/prism/dict,fwd,interv,readD/RA_map/CHILD.relprism.struct/-	RELEASED_FILE.prism,PARENT_ATLAS,A1.2build,ADMIT_D,CHILD.relprism.struct,B3,RA_map,PLAN_CLOSED
+B12	map weights for the race (X4), one per role	task/dev/qwen/none/fwd,readD/RA_map/-/-	B8.role,ADMIT_D,RA_map,PLAN_CLOSED
+B13.lfm2.allsites	lfm2: a complete-set join of the family's site universe	predicate/fmap_lfm2/lfm2/none/-/-/-/-	B13.lfm2.sites,SITES.lfm2
+B13.lfm2.atlas	lfm2: partial family atlas	predicate/fmap_lfm2/lfm2/none/-/-/-/parent_atlas_lfm2	B13.lfm2.role,B13.lfm2.struct
+B13.lfm2.disc	lfm2: dictionaries, native label hypotheses and discovery	task/fmap_lfm2/lfm2/none/dict,fwd,interv,readD_lfm2/RA_map/B13.lfm2.struct/role_hypothesis_lfm2	B13.lfm2.struct,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+B13.lfm2.discmodel	lfm2: optional model-assisted label hypotheses	task/fmap_lfm2/lfm2/none/fwd,labelModel,readD_lfm2/RA_map/B13.lfm2.struct/role_hypothesis_lfm2	B13.lfm2.struct,LABEL_TOOL,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+B13.lfm2.gen	lfm2: sealed parent generations, family integrity verified	task/evaluator/lfm2/none/audit_gen_lfm2/RA_eval/-/parent_archive_lfm2	B13.lfm2.lock,EVALUATOR,AUDIT_AUTH_LFM,RA_eval,PLAN_CLOSED
+B13.lfm2.inventory	lfm2: the frozen contribution inventory of the family's sites	task/fmap_lfm2/lfm2/none/-/-/-/-	B13.lfm2.struct,SITES.lfm2,PLAN_CLOSED
+B13.lfm2.joint	lfm2: joint closure and widening	task/fmap_lfm2/lfm2/none/fwd,interv,readD_lfm2/RA_map/B13.lfm2.struct/-	B13.lfm2.allsites,B13.lfm2.struct,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+B13.lfm2.lock	lfm2: LFM_AUDIT_LOCK	task/fmap_lfm2/lfm2/none/-/-/-/-	B13.lfm2.struct,RULER_ITEMS.pub,A1.3build,D4,PLAN_CLOSED
+B13.lfm2.pathlock	lfm2: pathlock from the family's own pilot	task/fmap_lfm2/lfm2/none/-/-/-/-	D12,B13.lfm2.struct,PLAN_CLOSED
+B13.lfm2.paths	lfm2: per-item parent paths	task/auditor/lfm2/none/audit_lfm2,fwd,interv/RA_map/B13.lfm2.struct/parent_item_paths_lfm2	PARENT_ARCHIVE.lfm2,B13.lfm2.pathlock,B13.lfm2.role,B13.lfm2.struct,AUDIT_AUTH_LFM,AUDITOR_READY,RA_map,PLAN_CLOSED
+B13.lfm2.role	lfm2: family role certificate	predicate/fmap_lfm2/lfm2/none/-/-/-/-	ROLE_RESULT.lfm2,B13.lfm2.rolelock
+B13.lfm2.rolelock	lfm2: rolelock from the family's own pilot	task/fmap_lfm2/lfm2/none/-/-/-/-	D12,B13.lfm2.struct,PLAN_CLOSED
+B13.lfm2.roleset	lfm2: the complete role set of the family inventory	predicate/fmap_lfm2/lfm2/none/-/-/-/-	B13.lfm2.role,B13.lfm2.inventory
+B13.lfm2.roletest	lfm2: preregistered role test	task/fmap_lfm2/lfm2/none/fwd,interv,readD_lfm2/RA_map/B13.lfm2.struct/role_result_lfm2	ROLE_HYP.lfm2,B13.lfm2.rolelock,B13.lfm2.struct,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+B13.lfm2.sitelock	lfm2: sitelock from the family's own pilot	task/fmap_lfm2/lfm2/none/-/-/-/-	D12,B13.lfm2.struct,PLAN_CLOSED
+B13.lfm2.sites	lfm2: every site closure	task/fmap_lfm2/lfm2/none/fwd,interv,readD_lfm2/RA_map/B13.lfm2.struct/-	B13.lfm2.roleset,B13.lfm2.sitelock,B13.lfm2.struct,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+B13.lfm2.struct	lfm2: parity on the shared pin, native ledger, family floor	task/fmap_lfm2/lfm2/none/fwd,readD_lfm2/RA_map/-/-	B13freeze,A5.lfm2.pin,ADMIT_D.lfm2,SITES.lfm2,RA_map,PLAN_CLOSED
+B13.lfm2.wiring	lfm2: validated wiring over the complete inventory	predicate/fmap_lfm2/lfm2/none/-/-/-/-	B13.lfm2.roleset,B13.lfm2.struct
+B13.lfm3.allsites	lfm3: a complete-set join of the family's site universe	predicate/fmap_lfm3/lfm3/none/-/-/-/-	B13.lfm3.sites,SITES.lfm3
+B13.lfm3.atlas	lfm3: partial family atlas	predicate/fmap_lfm3/lfm3/none/-/-/-/parent_atlas_lfm3	B13.lfm3.role,B13.lfm3.struct
+B13.lfm3.disc	lfm3: dictionaries, native label hypotheses and discovery	task/fmap_lfm3/lfm3/none/dict,fwd,interv,readD_lfm3/RA_map/B13.lfm3.struct/role_hypothesis_lfm3	B13.lfm3.struct,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+B13.lfm3.discmodel	lfm3: optional model-assisted label hypotheses	task/fmap_lfm3/lfm3/none/fwd,labelModel,readD_lfm3/RA_map/B13.lfm3.struct/role_hypothesis_lfm3	B13.lfm3.struct,LABEL_TOOL,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+B13.lfm3.gen	lfm3: sealed parent generations, family integrity verified	task/evaluator/lfm3/none/audit_gen_lfm3/RA_eval/-/parent_archive_lfm3	B13.lfm3.lock,EVALUATOR,AUDIT_AUTH_LFM,RA_eval,PLAN_CLOSED
+B13.lfm3.inventory	lfm3: the frozen contribution inventory of the family's sites	task/fmap_lfm3/lfm3/none/-/-/-/-	B13.lfm3.struct,SITES.lfm3,PLAN_CLOSED
+B13.lfm3.joint	lfm3: joint closure and widening	task/fmap_lfm3/lfm3/none/fwd,interv,readD_lfm3/RA_map/B13.lfm3.struct/-	B13.lfm3.allsites,B13.lfm3.struct,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+B13.lfm3.lock	lfm3: LFM_AUDIT_LOCK	task/fmap_lfm3/lfm3/none/-/-/-/-	B13.lfm3.struct,RULER_ITEMS.pub,A1.3build,D4,PLAN_CLOSED
+B13.lfm3.pathlock	lfm3: pathlock from the family's own pilot	task/fmap_lfm3/lfm3/none/-/-/-/-	D12,B13.lfm3.struct,PLAN_CLOSED
+B13.lfm3.paths	lfm3: per-item parent paths	task/auditor/lfm3/none/audit_lfm3,fwd,interv/RA_map/B13.lfm3.struct/parent_item_paths_lfm3	PARENT_ARCHIVE.lfm3,B13.lfm3.pathlock,B13.lfm3.role,B13.lfm3.struct,AUDIT_AUTH_LFM,AUDITOR_READY,RA_map,PLAN_CLOSED
+B13.lfm3.role	lfm3: family role certificate	predicate/fmap_lfm3/lfm3/none/-/-/-/-	ROLE_RESULT.lfm3,B13.lfm3.rolelock
+B13.lfm3.rolelock	lfm3: rolelock from the family's own pilot	task/fmap_lfm3/lfm3/none/-/-/-/-	D12,B13.lfm3.struct,PLAN_CLOSED
+B13.lfm3.roleset	lfm3: the complete role set of the family inventory	predicate/fmap_lfm3/lfm3/none/-/-/-/-	B13.lfm3.role,B13.lfm3.inventory
+B13.lfm3.roletest	lfm3: preregistered role test	task/fmap_lfm3/lfm3/none/fwd,interv,readD_lfm3/RA_map/B13.lfm3.struct/role_result_lfm3	ROLE_HYP.lfm3,B13.lfm3.rolelock,B13.lfm3.struct,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+B13.lfm3.sitelock	lfm3: sitelock from the family's own pilot	task/fmap_lfm3/lfm3/none/-/-/-/-	D12,B13.lfm3.struct,PLAN_CLOSED
+B13.lfm3.sites	lfm3: every site closure	task/fmap_lfm3/lfm3/none/fwd,interv,readD_lfm3/RA_map/B13.lfm3.struct/-	B13.lfm3.roleset,B13.lfm3.sitelock,B13.lfm3.struct,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+B13.lfm3.struct	lfm3: parity on the shared pin, native ledger, family floor	task/fmap_lfm3/lfm3/none/fwd,readD_lfm3/RA_map/-/-	B13freeze,A5.lfm3.pin,ADMIT_D.lfm3,SITES.lfm3,RA_map,PLAN_CLOSED
+B13.lfm3.wiring	lfm3: validated wiring over the complete inventory	predicate/fmap_lfm3/lfm3/none/-/-/-/-	B13.lfm3.roleset,B13.lfm3.struct
+B13freeze	map method and adapter frozen: a version resting on native interfaces	task/dev/qwen/none/-/-/-/-	B3,B5native,!B4p,PLAN_CLOSED
+B2	map corpus D split and hashed	task/dev/qwen/none/-/-/-/-	B1,ADMIT_D,PLAN_CLOSED
+B2.screen	model-assisted screen of D's strata	task/steward_priv/shared/none/embed/RA_data/-/d_admission_qwen	B1,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+B3	the floor on D, bound to the effective parent	task/dev/qwen/none/fwd,readD,teacherQ/RA_ref/-/-	B3.parity,A1.1,B2,ADMIT_D,RA_ref,PLAN_CLOSED
+B3.parity	parity per candidate graph D8 needs, on admitted fixtures	task/dev/qwen/none/fwdFix/RA_ref/-/-	B1,FIXTURE,RA_ref,PLAN_CLOSED
+B4.basis	per-site dictionary compatibility: a published basis, a local fallback fit, or native-only	task/dev/qwen/none/dict,fwd,readD/RA_map/B3/basis	B3,ADMIT_D,RA_map,PLAN_CLOSED
+B4d	first damage view on PrismML's file	task/dev/qwen/none/fwd,readD,teacherQ/RA_map/-/-	!B4p,BASIS,A2.3pre,RTN,ADMIT_D,RA_map,PLAN_CLOSED
+B4d.boole	first damage view on Boole's file	task/dev/qwen/none/fwd,readD,teacherQ/RA_map/-/-	!B4p,BASIS,A2.3pre.boole,RTN,ADMIT_D,RA_map,PLAN_CLOSED
+B4p	first measurement on the parent	task/dev/qwen/none/fwd,readD,teacherQ/RA_map/-/-	B3,BASIS,ADMIT_D,RA_map,PLAN_CLOSED
+B5native	exact native ledger	task/dev/qwen/none/fwd,readD,teacherQ/RA_map/-/-	B3,B2,ADMIT_D,SITES.qwen,RA_map,PLAN_CLOSED
+B5overlay	semantic overlay on compatible bases	task/dev/qwen/none/dict,fwd,readD/RA_map/B3/-	B5native,BASIS,ADMIT_D,RA_map,PLAN_CLOSED
+B6	the label-hypothesis record: the native route with the model route's record if it ran	predicate/dev/qwen/none/-/-/-/-	B6native,!B6model
+B6model	optional model-assisted label hypotheses	task/dev/qwen/none/fwd,labelModel,readD/RA_map/B3/role_hypothesis	B5overlay,LABEL_TOOL,ADMIT_D,RA_map,PLAN_CLOSED
+B6native	native deterministic label hypotheses or explicit unresolved entries	task/dev/qwen/none/fwd,readD/RA_map/B3/role_hypothesis	B5overlay,ADMIT_D,RA_map,PLAN_CLOSED
+B7cov	measured coverage of conditioned native edges	task/dev/qwen/none/fwd,readD/RA_map/-/-	B7native,ADMIT_D,RA_map,PLAN_CLOSED
+B7native	exact native wiring build, a static structural certificate	task/dev/qwen/none/-/-/-/-	B5native,PLAN_CLOSED
+B7sem	provisional semantic wiring for hypothesis construction	task/dev/qwen/none/fwd,readD/RA_map/-/-	B5overlay,!B6,ADMIT_D,RA_map,PLAN_CLOSED
+B8.all	a complete-set join: every site of the universe closed, distinct and compatible on one version	predicate/dev/qwen/none/-/-/-/-	MAP-L-sites,SITES.qwen
+B8.confirm	a site's closure on a fresh panel	task/dev/qwen/none/fwd,interv,readD/RA_map/B3/-	!B8.site,ROLE_SET,D12_SITE,ADMIT_D,RA_map,PLAN_CLOSED
+B8.first	first-site discovery	task/dev/qwen/none/dict,fwd,interv,readD/RA_map/B3/role_hypothesis	!B6,!B7sem,B3,ADMIT_D,RA_map,PLAN_CLOSED
+B8.role	a role certificate	predicate/dev/qwen/none/-/-/-/-	ROLE_RESULT,D12_ROLE
+B8.roletest	a preregistered confirmatory role test	task/dev/qwen/none/fwd,interv,readD/RA_map/B3/role_result	ROLE_HYP,D12_ROLE,ADMIT_D,RA_map,PLAN_CLOSED
+B8.site	site discovery, one per site	task/dev/qwen/none/dict,fwd,interv,readD/RA_map/B3/role_hypothesis	!B6,!B7sem,B3,ADMIT_D,RA_map,PLAN_CLOSED
+B9	joint closure and widening, non-site operations included	task/dev/qwen/none/fwd,interv,readD/RA_map/B3/-	B8.all,B5native,D12_SITE,ADMIT_D,RA_map,PLAN_CLOSED
+BASIS	a compatible basis certificate per affected site	input/dev/qwen/none/-/-/-/-	B3	basis	B4.basis
+BROAD_CLAIM.lfm2	lfm2: an H_R claim: H joined with exactly the R evidence its registration names	trophy/adjudicator/lfm2/none/-/-/-/-	!H_CONFIRM.lfm2,H_REG_R.lfm2,R_SCORE.lfm2
+BROAD_CLAIM.lfm3	lfm3: an H_R claim: H joined with exactly the R evidence its registration names	trophy/adjudicator/lfm3/none/-/-/-/-	!H_CONFIRM.lfm3,H_REG_R.lfm3,R_SCORE.lfm3
+BROAD_CLAIM.qwen	qwen: an H_R claim: H joined with exactly the R evidence its registration names	trophy/adjudicator/qwen/none/-/-/-/-	!H_CONFIRM.qwen,H_REG_R.qwen,R_SCORE.qwen
+CALIB_T	admitted calib admission qwen	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	calib_admission_qwen	SCREEN,SCREEN.static
+CALIB_T.lfm2	admitted calib admission lfm2	input/declass/lfm2/none/-/-/-/-	EXCLUSION.pub	calib_admission_lfm2	SCREEN,SCREEN.static
+CALIB_T.lfm3	admitted calib admission lfm3	input/declass/lfm3/none/-/-/-/-	EXCLUSION.pub	calib_admission_lfm3	SCREEN,SCREEN.static
+CHILD.lfm2.allsites	lfm2 child: complete-set join	predicate/fmap_lfm2/lfm2/none/-/-/-/-	CHILD.lfm2.sites,CHILD.lfm2.sites_universe
+CHILD.lfm2.disc	lfm2 child: dictionaries, native label hypotheses and discovery	task/fmap_lfm2/lfm2/none/dict,fwd,interv,readD_lfm2/RA_map/CHILD.lfm2.struct/child_role_hypothesis_lfm2	CHILD.lfm2.struct,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+CHILD.lfm2.discmodel	lfm2 child: optional model-assisted label hypotheses	task/fmap_lfm2/lfm2/none/fwd,labelModel,readD_lfm2/RA_map/CHILD.lfm2.struct/child_role_hypothesis_lfm2	CHILD.lfm2.struct,LABEL_TOOL,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+CHILD.lfm2.inventory	lfm2 child: its frozen contribution inventory	task/fmap_lfm2/lfm2/none/-/-/-/-	CHILD.lfm2.struct,CHILD.lfm2.sites_universe,PLAN_CLOSED
+CHILD.lfm2.joint	lfm2 child: joint closure and widening	task/fmap_lfm2/lfm2/none/fwd,interv,readD_lfm2/RA_map/CHILD.lfm2.struct/-	CHILD.lfm2.allsites,CHILD.lfm2.struct,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+CHILD.lfm2.locks	lfm2 child: role, site and path locks from its own pilot	task/fmap_lfm2/lfm2/none/-/-/-/-	D12,CHILD.lfm2.struct,PLAN_CLOSED
+CHILD.lfm2.role	lfm2 child: role certificate	predicate/fmap_lfm2/lfm2/none/-/-/-/-	CHILD_ROLE_RESULT.lfm2,CHILD.lfm2.locks
+CHILD.lfm2.roleset	lfm2 child: complete role set	predicate/fmap_lfm2/lfm2/none/-/-/-/-	CHILD.lfm2.role,CHILD.lfm2.inventory
+CHILD.lfm2.roletest	lfm2 child: preregistered role test	task/fmap_lfm2/lfm2/none/fwd,interv,readD_lfm2/RA_map/CHILD.lfm2.struct/child_role_result_lfm2	CHILD_ROLE_HYP.lfm2,CHILD.lfm2.locks,CHILD.lfm2.struct,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+CHILD.lfm2.sites	lfm2 child: every site closure	task/fmap_lfm2/lfm2/none/fwd,interv,readD_lfm2/RA_map/CHILD.lfm2.struct/-	CHILD.lfm2.roleset,CHILD.lfm2.locks,CHILD.lfm2.struct,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+CHILD.lfm2.sites_universe	lfm2 child: its closed site universe	task/fmap_lfm2/lfm2/none/-/-/-/-	CHILD.lfm2.struct,PLAN_CLOSED
+CHILD.lfm2.struct	lfm2 child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes	task/fmap_lfm2/lfm2/none/fwd,readD_lfm2/RA_map/-/-	X2_FILE.lfm2,ADMIT_D.lfm2,RA_map,PLAN_CLOSED
+CHILD.lfm2.wiring	lfm2 child: validated wiring	predicate/fmap_lfm2/lfm2/none/-/-/-/-	CHILD.lfm2.roleset,CHILD.lfm2.struct
+CHILD.lfm3.allsites	lfm3 child: complete-set join	predicate/fmap_lfm3/lfm3/none/-/-/-/-	CHILD.lfm3.sites,CHILD.lfm3.sites_universe
+CHILD.lfm3.disc	lfm3 child: dictionaries, native label hypotheses and discovery	task/fmap_lfm3/lfm3/none/dict,fwd,interv,readD_lfm3/RA_map/CHILD.lfm3.struct/child_role_hypothesis_lfm3	CHILD.lfm3.struct,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+CHILD.lfm3.discmodel	lfm3 child: optional model-assisted label hypotheses	task/fmap_lfm3/lfm3/none/fwd,labelModel,readD_lfm3/RA_map/CHILD.lfm3.struct/child_role_hypothesis_lfm3	CHILD.lfm3.struct,LABEL_TOOL,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+CHILD.lfm3.inventory	lfm3 child: its frozen contribution inventory	task/fmap_lfm3/lfm3/none/-/-/-/-	CHILD.lfm3.struct,CHILD.lfm3.sites_universe,PLAN_CLOSED
+CHILD.lfm3.joint	lfm3 child: joint closure and widening	task/fmap_lfm3/lfm3/none/fwd,interv,readD_lfm3/RA_map/CHILD.lfm3.struct/-	CHILD.lfm3.allsites,CHILD.lfm3.struct,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+CHILD.lfm3.locks	lfm3 child: role, site and path locks from its own pilot	task/fmap_lfm3/lfm3/none/-/-/-/-	D12,CHILD.lfm3.struct,PLAN_CLOSED
+CHILD.lfm3.role	lfm3 child: role certificate	predicate/fmap_lfm3/lfm3/none/-/-/-/-	CHILD_ROLE_RESULT.lfm3,CHILD.lfm3.locks
+CHILD.lfm3.roleset	lfm3 child: complete role set	predicate/fmap_lfm3/lfm3/none/-/-/-/-	CHILD.lfm3.role,CHILD.lfm3.inventory
+CHILD.lfm3.roletest	lfm3 child: preregistered role test	task/fmap_lfm3/lfm3/none/fwd,interv,readD_lfm3/RA_map/CHILD.lfm3.struct/child_role_result_lfm3	CHILD_ROLE_HYP.lfm3,CHILD.lfm3.locks,CHILD.lfm3.struct,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+CHILD.lfm3.sites	lfm3 child: every site closure	task/fmap_lfm3/lfm3/none/fwd,interv,readD_lfm3/RA_map/CHILD.lfm3.struct/-	CHILD.lfm3.roleset,CHILD.lfm3.locks,CHILD.lfm3.struct,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+CHILD.lfm3.sites_universe	lfm3 child: its closed site universe	task/fmap_lfm3/lfm3/none/-/-/-/-	CHILD.lfm3.struct,PLAN_CLOSED
+CHILD.lfm3.struct	lfm3 child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes	task/fmap_lfm3/lfm3/none/fwd,readD_lfm3/RA_map/-/-	X2_FILE.lfm3,ADMIT_D.lfm3,RA_map,PLAN_CLOSED
+CHILD.lfm3.wiring	lfm3 child: validated wiring	predicate/fmap_lfm3/lfm3/none/-/-/-/-	CHILD.lfm3.roleset,CHILD.lfm3.struct
+CHILD.qwen.allsites	qwen child: complete-set join	predicate/dev/qwen/none/-/-/-/-	CHILD.qwen.sites,CHILD.qwen.sites_universe
+CHILD.qwen.disc	qwen child: dictionaries, native label hypotheses and discovery	task/dev/qwen/none/dict,fwd,interv,readD/RA_map/CHILD.qwen.struct/child_role_hypothesis_qwen	CHILD.qwen.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.qwen.discmodel	qwen child: optional model-assisted label hypotheses	task/dev/qwen/none/fwd,labelModel,readD/RA_map/CHILD.qwen.struct/child_role_hypothesis_qwen	CHILD.qwen.struct,LABEL_TOOL,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.qwen.inventory	qwen child: its frozen contribution inventory	task/dev/qwen/none/-/-/-/-	CHILD.qwen.struct,CHILD.qwen.sites_universe,PLAN_CLOSED
+CHILD.qwen.joint	qwen child: joint closure and widening	task/dev/qwen/none/fwd,interv,readD/RA_map/CHILD.qwen.struct/-	CHILD.qwen.allsites,CHILD.qwen.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.qwen.locks	qwen child: role, site and path locks from its own pilot	task/dev/qwen/none/-/-/-/-	D12,CHILD.qwen.struct,PLAN_CLOSED
+CHILD.qwen.role	qwen child: role certificate	predicate/dev/qwen/none/-/-/-/-	CHILD_ROLE_RESULT.qwen,CHILD.qwen.locks
+CHILD.qwen.roleset	qwen child: complete role set	predicate/dev/qwen/none/-/-/-/-	CHILD.qwen.role,CHILD.qwen.inventory
+CHILD.qwen.roletest	qwen child: preregistered role test	task/dev/qwen/none/fwd,interv,readD/RA_map/CHILD.qwen.struct/child_role_result_qwen	CHILD_ROLE_HYP.qwen,CHILD.qwen.locks,CHILD.qwen.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.qwen.sites	qwen child: every site closure	task/dev/qwen/none/fwd,interv,readD/RA_map/CHILD.qwen.struct/-	CHILD.qwen.roleset,CHILD.qwen.locks,CHILD.qwen.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.qwen.sites_universe	qwen child: its closed site universe	task/dev/qwen/none/-/-/-/-	CHILD.qwen.struct,PLAN_CLOSED
+CHILD.qwen.struct	qwen child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes	task/dev/qwen/none/fwd,readD/RA_map/-/-	X2_FILE,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.qwen.wiring	qwen child: validated wiring	predicate/dev/qwen/none/-/-/-/-	CHILD.qwen.roleset,CHILD.qwen.struct
+CHILD.relboole.allsites	relboole child: complete-set join	predicate/dev/qwen/none/-/-/-/-	CHILD.relboole.sites,CHILD.relboole.sites_universe
+CHILD.relboole.disc	relboole child: dictionaries, native label hypotheses and discovery	task/dev/qwen/none/dict,fwd,interv,readD/RA_map/CHILD.relboole.struct/child_role_hypothesis_relboole	CHILD.relboole.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relboole.discmodel	relboole child: optional model-assisted label hypotheses	task/dev/qwen/none/fwd,labelModel,readD/RA_map/CHILD.relboole.struct/child_role_hypothesis_relboole	CHILD.relboole.struct,LABEL_TOOL,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relboole.inventory	relboole child: its frozen contribution inventory	task/dev/qwen/none/-/-/-/-	CHILD.relboole.struct,CHILD.relboole.sites_universe,PLAN_CLOSED
+CHILD.relboole.joint	relboole child: joint closure and widening	task/dev/qwen/none/fwd,interv,readD/RA_map/CHILD.relboole.struct/-	CHILD.relboole.allsites,CHILD.relboole.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relboole.locks	relboole child: role, site and path locks from its own pilot	task/dev/qwen/none/-/-/-/-	D12,CHILD.relboole.struct,PLAN_CLOSED
+CHILD.relboole.role	relboole child: role certificate	predicate/dev/qwen/none/-/-/-/-	CHILD_ROLE_RESULT.relboole,CHILD.relboole.locks
+CHILD.relboole.roleset	relboole child: complete role set	predicate/dev/qwen/none/-/-/-/-	CHILD.relboole.role,CHILD.relboole.inventory
+CHILD.relboole.roletest	relboole child: preregistered role test	task/dev/qwen/none/fwd,interv,readD/RA_map/CHILD.relboole.struct/child_role_result_relboole	CHILD_ROLE_HYP.relboole,CHILD.relboole.locks,CHILD.relboole.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relboole.sites	relboole child: every site closure	task/dev/qwen/none/fwd,interv,readD/RA_map/CHILD.relboole.struct/-	CHILD.relboole.roleset,CHILD.relboole.locks,CHILD.relboole.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relboole.sites_universe	relboole child: its closed site universe	task/dev/qwen/none/-/-/-/-	CHILD.relboole.struct,PLAN_CLOSED
+CHILD.relboole.struct	relboole child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes	task/dev/qwen/none/fwd,readD/RA_map/-/-	RELEASED_FILE.boole,ADMIT_D,A2.3pre.boole,RA_map,PLAN_CLOSED
+CHILD.relboole.wiring	relboole child: validated wiring	predicate/dev/qwen/none/-/-/-/-	CHILD.relboole.roleset,CHILD.relboole.struct
+CHILD.relprism.allsites	relprism child: complete-set join	predicate/dev/qwen/prism/-/-/-/-	CHILD.relprism.sites,CHILD.relprism.sites_universe
+CHILD.relprism.disc	relprism child: dictionaries, native label hypotheses and discovery	task/dev/qwen/prism/dict,fwd,interv,readD/RA_map/CHILD.relprism.struct/child_role_hypothesis_relprism	CHILD.relprism.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relprism.discmodel	relprism child: optional model-assisted label hypotheses	task/dev/qwen/prism/fwd,labelModel,readD/RA_map/CHILD.relprism.struct/child_role_hypothesis_relprism	CHILD.relprism.struct,LABEL_TOOL,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relprism.inventory	relprism child: its frozen contribution inventory	task/dev/qwen/prism/-/-/-/-	CHILD.relprism.struct,CHILD.relprism.sites_universe,PLAN_CLOSED
+CHILD.relprism.joint	relprism child: joint closure and widening	task/dev/qwen/prism/fwd,interv,readD/RA_map/CHILD.relprism.struct/-	CHILD.relprism.allsites,CHILD.relprism.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relprism.locks	relprism child: role, site and path locks from its own pilot	task/dev/qwen/prism/-/-/-/-	D12,CHILD.relprism.struct,PLAN_CLOSED
+CHILD.relprism.role	relprism child: role certificate	predicate/dev/qwen/prism/-/-/-/-	CHILD_ROLE_RESULT.relprism,CHILD.relprism.locks
+CHILD.relprism.roleset	relprism child: complete role set	predicate/dev/qwen/prism/-/-/-/-	CHILD.relprism.role,CHILD.relprism.inventory
+CHILD.relprism.roletest	relprism child: preregistered role test	task/dev/qwen/prism/fwd,interv,readD/RA_map/CHILD.relprism.struct/child_role_result_relprism	CHILD_ROLE_HYP.relprism,CHILD.relprism.locks,CHILD.relprism.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relprism.sites	relprism child: every site closure	task/dev/qwen/prism/fwd,interv,readD/RA_map/CHILD.relprism.struct/-	CHILD.relprism.roleset,CHILD.relprism.locks,CHILD.relprism.struct,ADMIT_D,RA_map,PLAN_CLOSED
+CHILD.relprism.sites_universe	relprism child: its closed site universe	task/dev/qwen/prism/-/-/-/-	CHILD.relprism.struct,PLAN_CLOSED
+CHILD.relprism.struct	relprism child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes	task/dev/qwen/prism/fwd,readD/RA_map/-/-	RELEASED_FILE.prism,ADMIT_D,A2.3pre,RA_map,PLAN_CLOSED
+CHILD.relprism.wiring	relprism child: validated wiring	predicate/dev/qwen/prism/-/-/-/-	CHILD.relprism.roleset,CHILD.relprism.struct
+CHILD_ROLE_HYP.lfm2	lfm2 child: a registered role hypothesis	input/fmap_lfm2/lfm2/none/-/-/-/-	CHILD.lfm2.locks	child_role_hypothesis_lfm2	CHILD.lfm2.disc,CHILD.lfm2.discmodel
+CHILD_ROLE_HYP.lfm3	lfm3 child: a registered role hypothesis	input/fmap_lfm3/lfm3/none/-/-/-/-	CHILD.lfm3.locks	child_role_hypothesis_lfm3	CHILD.lfm3.disc,CHILD.lfm3.discmodel
+CHILD_ROLE_HYP.qwen	qwen child: a registered role hypothesis	input/dev/qwen/none/-/-/-/-	CHILD.qwen.locks	child_role_hypothesis_qwen	CHILD.qwen.disc,CHILD.qwen.discmodel
+CHILD_ROLE_HYP.relboole	relboole child: a registered role hypothesis	input/dev/qwen/none/-/-/-/-	CHILD.relboole.locks	child_role_hypothesis_relboole	CHILD.relboole.disc,CHILD.relboole.discmodel
+CHILD_ROLE_HYP.relprism	relprism child: a registered role hypothesis	input/dev/qwen/prism/-/-/-/-	CHILD.relprism.locks	child_role_hypothesis_relprism	CHILD.relprism.disc,CHILD.relprism.discmodel
+CHILD_ROLE_RESULT.lfm2	lfm2 child: a valid role-test result	input/fmap_lfm2/lfm2/none/-/-/-/-	CHILD.lfm2.locks	child_role_result_lfm2	CHILD.lfm2.roletest
+CHILD_ROLE_RESULT.lfm3	lfm3 child: a valid role-test result	input/fmap_lfm3/lfm3/none/-/-/-/-	CHILD.lfm3.locks	child_role_result_lfm3	CHILD.lfm3.roletest
+CHILD_ROLE_RESULT.qwen	qwen child: a valid role-test result	input/dev/qwen/none/-/-/-/-	CHILD.qwen.locks	child_role_result_qwen	CHILD.qwen.roletest
+CHILD_ROLE_RESULT.relboole	relboole child: a valid role-test result	input/dev/qwen/none/-/-/-/-	CHILD.relboole.locks	child_role_result_relboole	CHILD.relboole.roletest
+CHILD_ROLE_RESULT.relprism	relprism child: a valid role-test result	input/dev/qwen/prism/-/-/-/-	CHILD.relprism.locks	child_role_result_relprism	CHILD.relprism.roletest
+CKPT.a47	a47: the context's current student checkpoint, by version	input/dev/qwen/formula/-/-/-/-	-	student_ckpt_a47	INIT.a47,A4.7
+CKPT.conf	conf: the context's current student checkpoint, by version	input/dev/qwen/formula/-/-/-/-	-	student_ckpt_conf	INIT.conf,A4.5train
+CKPT.early	early: the context's current student checkpoint, by version	input/dev/qwen/prism/-/-/-/-	-	student_ckpt_early	INIT.early,A3.3early
+CKPT.late	late: the context's current student checkpoint, by version	input/dev/qwen/prism/-/-/-/-	-	student_ckpt_late	INIT.late,A3.3late
+CKPT.lfm2	lfm2: the context's current student checkpoint, by version	input/dev/lfm2/formula/-/-/-/-	-	student_ckpt_lfm2	INIT.lfm2,A5.lfm2.conv
+CKPT.lfm3	lfm3: the context's current student checkpoint, by version	input/dev/lfm3/formula/-/-/-/-	-	student_ckpt_lfm3	INIT.lfm3,A5.lfm3.conv
+CKPT.race	race: the context's current student checkpoint, by version	input/dev/qwen/formula/-/-/-/-	-	student_ckpt_race	INIT.race.arm0,INIT.race.armRaw,INIT.race.armN,INIT.race.a46,INIT.race.einit,A4.4arm0,A4.4armRaw,A4.4armN,A4.6,A4.6einit
+CKPT.recconf.prism	recconf.prism: the context's current student checkpoint, by version	input/dev/qwen/prism/-/-/-/-	-	student_ckpt_recconf.prism	INIT.recconf.prism,A3.confirm.prism
+CKPT.repfresh.T4	repfresh.T4: the context's current student checkpoint, by version	input/replicator/qwen/formula/-/-/-/-	-	student_ckpt_repfresh.T4	INIT.repfresh.T4,A6.fresh.T4
+CKPT.repfresh.T5a	repfresh.T5a: the context's current student checkpoint, by version	input/replicator/lfm2/formula/-/-/-/-	-	student_ckpt_repfresh.T5a	INIT.repfresh.T5a,A6.fresh.T5a
+CKPT.repfresh.T5b	repfresh.T5b: the context's current student checkpoint, by version	input/replicator/lfm3/formula/-/-/-/-	-	student_ckpt_repfresh.T5b	INIT.repfresh.T5b,A6.fresh.T5b
+CKPT.repfresh.T8	repfresh.T8: the context's current student checkpoint, by version	input/replicator/qwen/formula/-/-/-/-	-	student_ckpt_repfresh.T8	INIT.repfresh.T8,A6.fresh.T8
+CKPT.repreplay.T4	repreplay.T4: the context's current student checkpoint, by version	input/replicator/qwen/formula/-/-/-/-	-	student_ckpt_repreplay.T4	INIT.repreplay.T4,A6.replay.T4
+CKPT.repreplay.T5a	repreplay.T5a: the context's current student checkpoint, by version	input/replicator/lfm2/formula/-/-/-/-	-	student_ckpt_repreplay.T5a	INIT.repreplay.T5a,A6.replay.T5a
+CKPT.repreplay.T5b	repreplay.T5b: the context's current student checkpoint, by version	input/replicator/lfm3/formula/-/-/-/-	-	student_ckpt_repreplay.T5b	INIT.repreplay.T5b,A6.replay.T5b
+CKPT.repreplay.T8	repreplay.T8: the context's current student checkpoint, by version	input/replicator/qwen/formula/-/-/-/-	-	student_ckpt_repreplay.T8	INIT.repreplay.T8,A6.replay.T8
+CLAIM_CAND.lfm2	lfm2: a frozen cohort whose claim needs H	input/dev/lfm2/none/-/-/-/-	D3	claim_candidate_lfm2	A5.lfm2.conv
+CLAIM_CAND.lfm3	lfm3: a frozen cohort whose claim needs H	input/dev/lfm3/none/-/-/-/-	D3	claim_candidate_lfm3	A5.lfm3.conv
+CLAIM_CAND.qwen	qwen: a frozen cohort whose claim needs H	input/dev/qwen/none/-/-/-/-	D3	claim_candidate_qwen	A4.5train,A3.confirm.prism,A3.confirm.boole
+D1	decision D1	decision/dev/shared/none/-/-/-/-	-
+D10	decision D10	decision/dev/shared/none/-/-/-/-	-
+D11	decision D11	decision/dev/shared/none/-/-/-/-	-
+D12	decision D12	decision/dev/shared/none/-/-/-/-	-
+D12_PATH	D12_PATH_LOCK	task/dev/qwen/none/-/-/-/-	D12,B3,PLAN_CLOSED
+D12_ROLE	D12_ROLE_LOCK	task/dev/qwen/none/-/-/-/-	D12,B3,PLAN_CLOSED
+D12_SITE	D12_SITE_LOCK	task/dev/qwen/none/-/-/-/-	D12,B3,PLAN_CLOSED
+D13	decision D13	decision/dev/shared/none/-/-/-/-	-
+D14	decision D14	decision/dev/shared/none/-/-/-/-	-
+D15	decision D15	decision/dev/shared/none/-/-/-/-	-
+D2	decision D2	decision/dev/shared/none/-/-/-/-	-
+D3	decision D3	decision/dev/shared/none/-/-/-/-	-
+D4	decision D4	decision/dev/shared/none/-/-/-/-	-
+D5	decision D5	decision/dev/shared/none/-/-/-/-	-
+D6	decision D6	decision/dev/shared/none/-/-/-/-	-
+D7	decision D7	decision/dev/shared/none/-/-/-/-	-
+D8	decision D8	decision/dev/shared/none/-/-/-/-	-
+D9	decision D9	decision/dev/shared/none/-/-/-/-	-
+DISP.a45	disposition of a45: scientific record or authorized operational disposition	disposition/control/qwen/none/-/-/-/-	REQ.a45,^A4.5score
+DISP.lfm2	disposition of lfm2: scientific record or authorized operational disposition	disposition/control/lfm2/none/-/-/-/-	REQ.lfm2,^A5.lfm2.score
+DISP.lfm3	disposition of lfm3: scientific record or authorized operational disposition	disposition/control/lfm3/none/-/-/-/-	REQ.lfm3,^A5.lfm3.score
+ENG_PIN	the engineering model (LFM2-350M) pinned: revision, hash, configuration, tokenizer, parity on fixtures; never a confirmatory parent	task/dev/lfm2/none/fwdFix/RA_ref/-/engineering_model	FIXTURE,RA_ref,PLAN_CLOSED
+EVALUATOR	isolated evaluator installed, boundary tested with planted forbidden records	task/dev/shared/none/-/-/-/-	D13,A1.3build,PLAN_CLOSED
+EXCLUSION.pub	opaque identity receipt of the exclusion lock	task/declass/shared/none/-/-/-/-	EXCLUSION_LOCK,PLAN_CLOSED
+EXCLUSION_LOCK	protected reference, detectors and controls pinned	task/steward_priv/shared/none/-/-/-/-	RULER_ITEMS,PLAN_CLOSED
+F-rungs	F75 to F95 per version	trophy/adjudicator/qwen/formula/-/-/-/-	!A4.5score,ANCHOR_F,PRED_F,D6,D15
+F0	lock F0, core	task/dev/qwen/none/-/-/-/-	A1.1,A1.2layout,A1.3build,RULER_ITEMS.pub,D3,D4,D5,D15,PLAN_CLOSED
+F0rel.boole	lock F0rel for boole	task/dev/qwen/none/-/-/-/-	F0,A1.2import.boole,A2.1cfg.boole,A2.3pre.boole,PLAN_CLOSED
+F0rel.prism	lock F0rel for prism	task/dev/qwen/prism/-/-/-/-	F0,A1.2import.prism,A2.1cfg.prism,A2.3pre,PLAN_CLOSED
+F1p	lock F1, pilot part	task/dev/shared/none/-/-/-/-	D2,D3,PLAN_CLOSED
+F1s	lock F1, selection part	task/dev/qwen/none/-/-/-/-	V_READY,F1p,PLAN_CLOSED
+F1s.v2	selection lock for the fresh panel's selector version	task/dev/qwen/formula/-/-/-/-	ADMIT_VSELECT.2,F1p,PLAN_CLOSED
+F2	lock F2: the first qualified recipe and both target specifications; releases only the frozen recipe identity	task/declass/shared/none/-/-/-/-	FIRST_QUAL,D3,A5.lfm2.pin,A5.lfm3.pin,FAM_LOCK.lfm2,FAM_LOCK.lfm3,PLAN_CLOSED
+FAM_INTEGRITY.lfm2	lfm2: valid parent denominator, repeatability, coverage	predicate/evaluator/lfm2/none/-/-/-/-	!A5.lfm2.parent
+FAM_INTEGRITY.lfm3	lfm3: valid parent denominator, repeatability, coverage	predicate/evaluator/lfm3/none/-/-/-/-	!A5.lfm3.parent
+FAM_LOCK.lfm2	lfm2: family scoring protocol lock	task/dev/lfm2/none/-/-/-/-	A5.lfm2.pin,RULER_ITEMS.pub,A1.3build,D4,PLAN_CLOSED
+FAM_LOCK.lfm3	lfm3: family scoring protocol lock	task/dev/lfm3/none/-/-/-/-	A5.lfm3.pin,RULER_ITEMS.pub,A1.3build,D4,PLAN_CLOSED
+FIRST_QUAL	the first qualifying submission by the private ordered request ledger	input/adjudicator/qwen/formula/-/-/-/-	D14	first_qualified	QUAL
+FIXTURE	admitted fixture admission shared	input/declass/shared/none/-/-/-/-	-	fixture_admission_shared	SYNTH_FIX,SCREEN.static
+GATE_READY	the production gate installed for the closed plan, its acceptance tests passed (section 2E)	task/dev/shared/none/-/-/-/-	D13,PLAN_CLOSED
+GUIDED_CAND	a map-guided candidate	input/dev/qwen/formula/-/-/-/-	A4.4pilot	guided_candidate	A4.6,A4.6einit
+HONLY_CLAIM.lfm2	lfm2: H_ONLY endpoint evidence for its stated endpoint only; never a trophy, rung or transfer	predicate/adjudicator/lfm2/none/-/-/-/-	!H_CONFIRM.lfm2,H_REG_ONLY.lfm2
+HONLY_CLAIM.lfm3	lfm3: H_ONLY endpoint evidence for its stated endpoint only; never a trophy, rung or transfer	predicate/adjudicator/lfm3/none/-/-/-/-	!H_CONFIRM.lfm3,H_REG_ONLY.lfm3
+HONLY_CLAIM.qwen	qwen: H_ONLY endpoint evidence for its stated endpoint only; never a trophy, rung or transfer	predicate/adjudicator/qwen/none/-/-/-/-	!H_CONFIRM.qwen,H_REG_ONLY.qwen
+H_ADMIT.lfm2	lfm2: the admitted H panel, released to the H evaluator only	task/declass/lfm2/none/-/-/-/-	H_SCREEN.lfm2,PLAN_CLOSED
+H_ADMIT.lfm3	lfm3: the admitted H panel, released to the H evaluator only	task/declass/lfm3/none/-/-/-/-	H_SCREEN.lfm3,PLAN_CLOSED
+H_ADMIT.qwen	qwen: the admitted H panel, released to the H evaluator only	task/declass/qwen/none/-/-/-/-	H_SCREEN.qwen,PLAN_CLOSED
+H_AUTHOR.lfm2	lfm2: independent authoring of a candidate panel, with no protected item universe	task/h_author/lfm2/none/-/-/-/h_items_lfm2	H_SPEC.lfm2,PLAN_CLOSED
+H_AUTHOR.lfm3	lfm3: independent authoring of a candidate panel, with no protected item universe	task/h_author/lfm3/none/-/-/-/h_items_lfm3	H_SPEC.lfm3,PLAN_CLOSED
+H_AUTHOR.qwen	qwen: independent authoring of a candidate panel, with no protected item universe	task/h_author/qwen/none/-/-/-/h_items_qwen	H_SPEC.qwen,PLAN_CLOSED
+H_CLAIM.lfm2	lfm2: restricted claim registration: kind, cohort, reference, protocol, endpoint, power, alpha, required R evidence or no-R certificate	task/adjudicator/lfm2/none/-/-/-/h_registration_only_lfm2,h_registration_r_lfm2	D3,PLAN_CLOSED
+H_CLAIM.lfm3	lfm3: restricted claim registration: kind, cohort, reference, protocol, endpoint, power, alpha, required R evidence or no-R certificate	task/adjudicator/lfm3/none/-/-/-/h_registration_only_lfm3,h_registration_r_lfm3	D3,PLAN_CLOSED
+H_CLAIM.qwen	qwen: restricted claim registration: kind, cohort, reference, protocol, endpoint, power, alpha, required R evidence or no-R certificate	task/adjudicator/qwen/none/-/-/-/h_registration_only_qwen,h_registration_r_qwen	D3,PLAN_CLOSED
+H_CONFIRM.lfm2	lfm2: isolated H confirmation, to the adjudicator only	task/H/lfm2/none/scoreH_lfm2/RA_eval/-/-	H_ADMIT.lfm2,H_CLAIM.lfm2,CLAIM_CAND.lfm2,EVALUATOR,FAM_INTEGRITY.lfm2,FAM_LOCK.lfm2,RA_eval,PLAN_CLOSED
+H_CONFIRM.lfm3	lfm3: isolated H confirmation, to the adjudicator only	task/H/lfm3/none/scoreH_lfm3/RA_eval/-/-	H_ADMIT.lfm3,H_CLAIM.lfm3,CLAIM_CAND.lfm3,EVALUATOR,FAM_INTEGRITY.lfm3,FAM_LOCK.lfm3,RA_eval,PLAN_CLOSED
+H_CONFIRM.qwen	qwen: isolated H confirmation, to the adjudicator only	task/H/qwen/none/scoreH_qwen/RA_eval/-/-	H_ADMIT.qwen,H_CLAIM.qwen,CLAIM_CAND.qwen,EVALUATOR,RULER_INTEGRITY_CORE,RA_eval,PLAN_CLOSED
+H_REG_ONLY.lfm2	lfm2: a registration of kind H_ONLY with its explicit pre-data no-R certificate	input/adjudicator/lfm2/none/-/-/-/-	D3	h_registration_only_lfm2	H_CLAIM.lfm2
+H_REG_ONLY.lfm3	lfm3: a registration of kind H_ONLY with its explicit pre-data no-R certificate	input/adjudicator/lfm3/none/-/-/-/-	D3	h_registration_only_lfm3	H_CLAIM.lfm3
+H_REG_ONLY.qwen	qwen: a registration of kind H_ONLY with its explicit pre-data no-R certificate	input/adjudicator/qwen/none/-/-/-/-	D3	h_registration_only_qwen	H_CLAIM.qwen
+H_REG_R.lfm2	lfm2: a registration of kind H_R, naming its exact nonempty R evidence	input/adjudicator/lfm2/none/-/-/-/-	D3	h_registration_r_lfm2	H_CLAIM.lfm2
+H_REG_R.lfm3	lfm3: a registration of kind H_R, naming its exact nonempty R evidence	input/adjudicator/lfm3/none/-/-/-/-	D3	h_registration_r_lfm3	H_CLAIM.lfm3
+H_REG_R.qwen	qwen: a registration of kind H_R, naming its exact nonempty R evidence	input/adjudicator/qwen/none/-/-/-/-	D3	h_registration_r_qwen	H_CLAIM.qwen
+H_SCREEN.lfm2	lfm2: the steward's overlap screen against R, T, V, D and other H; sealed membership	task/steward_priv/lfm2/none/embed/RA_data/-/-	H_AUTHOR.lfm2,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+H_SCREEN.lfm3	lfm3: the steward's overlap screen against R, T, V, D and other H; sealed membership	task/steward_priv/lfm3/none/embed/RA_data/-/-	H_AUTHOR.lfm3,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+H_SCREEN.qwen	qwen: the steward's overlap screen against R, T, V, D and other H; sealed membership	task/steward_priv/qwen/none/embed/RA_data/-/-	H_AUTHOR.qwen,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+H_SPEC.lfm2	lfm2: the safe endpoint specification released to the independent author	task/declass/lfm2/none/-/-/-/-	H_CLAIM.lfm2,PLAN_CLOSED
+H_SPEC.lfm3	lfm3: the safe endpoint specification released to the independent author	task/declass/lfm3/none/-/-/-/-	H_CLAIM.lfm3,PLAN_CLOSED
+H_SPEC.qwen	qwen: the safe endpoint specification released to the independent author	task/declass/qwen/none/-/-/-/-	H_CLAIM.qwen,PLAN_CLOSED
+INIT.A1.5	A1.5: verified start, the strict rounding file of the pinned parent	task/dev/qwen/none/-/-/-/init_cert	RTN,A1.1,PLAN_CLOSED
+INIT.A1.7	A1.7: verified start, the strict rounding file of the pinned parent	task/dev/qwen/none/-/-/-/init_cert	RTN,A1.1,PLAN_CLOSED
+INIT.A3.1	A3.1: verified start, PrismML's imported file	task/dev/qwen/prism/-/-/-/init_cert	A2.1cfg.prism,PLAN_CLOSED
+INIT.A3.2	A3.2: verified start, the selected stage-1 checkpoint	task/dev/qwen/prism/-/-/-/init_cert	REC_CKPT1.prism,PLAN_CLOSED
+INIT.A3.4	A3.4: verified start, Boole's admitted projection	task/dev/qwen/boole/-/-/-/init_cert	A2.4adm,PLAN_CLOSED
+INIT.A3.4b	A3.4b: verified start, the selected stage-1 checkpoint	task/dev/qwen/boole/-/-/-/init_cert	REC_CKPT1.boole,PLAN_CLOSED
+INIT.A4.1Lr.cov	A4.1Lr.cov: verified start, the cov legal floor file	task/dev/qwen/formula/-/-/-/init_cert	A4.1cov,PLAN_CLOSED
+INIT.A4.1Lr.rtn	A4.1Lr.rtn: verified start, the rtn legal floor file	task/dev/qwen/formula/-/-/-/init_cert	RTN,PLAN_CLOSED
+INIT.A4.3	A4.3: verified start, the pinned proxy model under the pilot lock	task/dev/qwen/none/-/-/-/init_cert	F1p,PROXY_PIN,PLAN_CLOSED
+INIT.A4.4pilot	A4.4pilot: verified start, a registered legal start	task/dev/qwen/formula/-/-/-/init_cert	START_CAND,A4.4spec,PLAN_CLOSED
+INIT.A4.startP6	A4.startP6: verified start, the pinned effective parent	task/dev/qwen/formula/-/-/-/init_cert	A1.1,B3,PLAN_CLOSED
+INIT.A5.check350	A5.check350: verified start, the pinned engineering model under F2	task/dev/lfm2/none/-/-/-/init_cert	F2,ENG_PIN,PLAN_CLOSED
+INIT.a47	a47: the verified initializer certificate, checkpoint version 0	task/dev/qwen/formula/-/-/-/init_cert,student_ckpt_a47	START_SEL,RACE_DESIGN,~RECEIPT.a45,PLAN_CLOSED
+INIT.conf	conf: the verified initializer certificate, checkpoint version 0	task/dev/qwen/formula/-/-/-/init_cert,student_ckpt_conf	RECIPE_SEL,D6,PLAN_CLOSED
+INIT.early	early: the verified initializer certificate, checkpoint version 0	task/dev/qwen/prism/-/-/-/init_cert,student_ckpt_early	L_rec,A2.1cfg.prism,PLAN_CLOSED
+INIT.late	late: the verified initializer certificate, checkpoint version 0	task/dev/qwen/prism/-/-/-/init_cert,student_ckpt_late	REC_CKPT2.prism,L_rec,PLAN_CLOSED
+INIT.lfm2	lfm2: the verified initializer certificate, checkpoint version 0	task/dev/lfm2/formula/-/-/-/init_cert,student_ckpt_lfm2	F2,A5.lfm2.pin,PLAN_CLOSED
+INIT.lfm3	lfm3: the verified initializer certificate, checkpoint version 0	task/dev/lfm3/formula/-/-/-/init_cert,student_ckpt_lfm3	F2,A5.lfm3.pin,PLAN_CLOSED
+INIT.race.a46	race: the verified initializer certificate, checkpoint version 0	task/dev/qwen/formula/-/-/-/init_cert,student_ckpt_race	START_SEL,RACE_DESIGN,PLAN_CLOSED
+INIT.race.arm0	race: the verified initializer certificate, checkpoint version 0	task/dev/qwen/formula/-/-/-/init_cert,student_ckpt_race	START_CAND,RACE_DESIGN,PLAN_CLOSED
+INIT.race.armN	race: the verified initializer certificate, checkpoint version 0	task/dev/qwen/formula/-/-/-/init_cert,student_ckpt_race	STAGE_CERT,ARM_CKPT,PLAN_CLOSED
+INIT.race.armRaw	race: the verified initializer certificate, checkpoint version 0	task/dev/qwen/formula/-/-/-/init_cert,student_ckpt_race	START_CAND,RACE_DESIGN,PLAN_CLOSED
+INIT.race.einit	race: the verified initializer certificate, checkpoint version 0	task/dev/qwen/formula/-/-/-/init_cert,student_ckpt_race	X4_READY,START_CAND,RACE_DESIGN,PLAN_CLOSED
+INIT.recconf.boole	recconf.boole: the verified initializer certificate, checkpoint version 0	task/dev/qwen/boole/-/-/-/init_cert	REC_SEL.boole,L_rec,PLAN_CLOSED
+INIT.recconf.prism	recconf.prism: the verified initializer certificate, checkpoint version 0	task/dev/qwen/prism/-/-/-/init_cert,student_ckpt_recconf.prism	REC_SEL.prism,L_rec,PLAN_CLOSED
+INIT.repfresh.T4	repfresh.T4: the verified initializer certificate, checkpoint version 0	task/replicator/qwen/formula/-/-/-/init_cert,student_ckpt_repfresh.T4	REPL_TARGET.T4,A1.1,PLAN_CLOSED
+INIT.repfresh.T5a	repfresh.T5a: the verified initializer certificate, checkpoint version 0	task/replicator/lfm2/formula/-/-/-/init_cert,student_ckpt_repfresh.T5a	REPL_TARGET.T5a,A5.lfm2.pin,PLAN_CLOSED
+INIT.repfresh.T5b	repfresh.T5b: the verified initializer certificate, checkpoint version 0	task/replicator/lfm3/formula/-/-/-/init_cert,student_ckpt_repfresh.T5b	REPL_TARGET.T5b,A5.lfm3.pin,PLAN_CLOSED
+INIT.repfresh.T8	repfresh.T8: the verified initializer certificate, checkpoint version 0	task/replicator/qwen/formula/-/-/-/init_cert,student_ckpt_repfresh.T8	REPL_TARGET.T8,A1.1,PLAN_CLOSED
+INIT.repreplay.T4	repreplay.T4: the verified initializer certificate, checkpoint version 0	task/replicator/qwen/formula/-/-/-/init_cert,student_ckpt_repreplay.T4	REPL_TARGET.T4,A1.1,PLAN_CLOSED
+INIT.repreplay.T5a	repreplay.T5a: the verified initializer certificate, checkpoint version 0	task/replicator/lfm2/formula/-/-/-/init_cert,student_ckpt_repreplay.T5a	REPL_TARGET.T5a,A5.lfm2.pin,PLAN_CLOSED
+INIT.repreplay.T5b	repreplay.T5b: the verified initializer certificate, checkpoint version 0	task/replicator/lfm3/formula/-/-/-/init_cert,student_ckpt_repreplay.T5b	REPL_TARGET.T5b,A5.lfm3.pin,PLAN_CLOSED
+INIT.repreplay.T8	repreplay.T8: the verified initializer certificate, checkpoint version 0	task/replicator/qwen/formula/-/-/-/init_cert,student_ckpt_repreplay.T8	REPL_TARGET.T8,A1.1,PLAN_CLOSED
+LABEL_TOOL	local labelling model pinned and admitted for map labels	task/dev/shared/none/-/-/-/label_tool	D10,PLAN_CLOSED
+L_rec	recovery pre-data lock	task/dev/qwen/none/-/-/-/-	A1.2layout,F1p,PLAN_CLOSED
+MAP-1BIT.lfm2	lfm2: MAP-1BIT per content hash	trophy/fmap_lfm2/lfm2/none/-/-/-/-	B11.lfm2,D11
+MAP-1BIT.lfm3	lfm3: MAP-1BIT per content hash	trophy/fmap_lfm3/lfm3/none/-/-/-/-	B11.lfm3,D11
+MAP-1BIT.qwen	qwen: MAP-1BIT per content hash	trophy/dev/qwen/none/-/-/-/-	B11.qwen,D11
+MAP-1BIT.relboole	relboole: MAP-1BIT per content hash	trophy/dev/qwen/none/-/-/-/-	B11.relboole,D11
+MAP-1BIT.relprism	relprism: MAP-1BIT per content hash	trophy/dev/qwen/prism/-/-/-/-	B11.relprism,D11
+MAP-CHILD.lfm2	lfm2: the file's own six-level map	trophy/adjudicator/lfm2/none/-/-/-/-	CHILD.lfm2.struct,CHILD.lfm2.wiring,CHILD.lfm2.allsites,CHILD.lfm2.joint,B10model.lfm2,B11.lfm2
+MAP-CHILD.lfm3	lfm3: the file's own six-level map	trophy/adjudicator/lfm3/none/-/-/-/-	CHILD.lfm3.struct,CHILD.lfm3.wiring,CHILD.lfm3.allsites,CHILD.lfm3.joint,B10model.lfm3,B11.lfm3
+MAP-CHILD.qwen	qwen: the file's own six-level map	trophy/adjudicator/qwen/none/-/-/-/-	CHILD.qwen.struct,CHILD.qwen.wiring,CHILD.qwen.allsites,CHILD.qwen.joint,B10model.qwen,B11.qwen
+MAP-CHILD.relboole	relboole: the file's own six-level map	trophy/adjudicator/qwen/none/-/-/-/-	CHILD.relboole.struct,CHILD.relboole.wiring,CHILD.relboole.allsites,CHILD.relboole.joint,B10model.relboole,B11.relboole
+MAP-CHILD.relprism	relprism: the file's own six-level map	trophy/adjudicator/qwen/prism/-/-/-/-	CHILD.relprism.struct,CHILD.relprism.wiring,CHILD.relprism.allsites,CHILD.relprism.joint,B10model.relprism,B11.relprism
+MAP-CLOSED	the finish: all six levels on one map version, no unresolved role in the declared domain	trophy/adjudicator/qwen/none/-/-/-/-	MAP-M0,MAP-M1,MAP-M2,MAP-WIRING,B8.all,B9,MAP-M4
+MAP-FIRST	all 56 sites measured	trophy/dev/qwen/none/-/-/-/-	B4p,D10,SITES.qwen
+MAP-GAUGE	three-view audit of both released files	trophy/dev/qwen/none/-/-/-/-	B11.relprism,B11.relboole
+MAP-L-sites	MAP-L{n}-{site}, each its own predicate	trophy/dev/qwen/none/-/-/-/-	B8.confirm
+MAP-LFM2	lfm2: the same six-level finish	trophy/adjudicator/lfm2/none/-/-/-/-	B13.lfm2.wiring,B13.lfm2.allsites,B13.lfm2.joint,B13.lfm2.paths
+MAP-LFM3	lfm3: the same six-level finish	trophy/adjudicator/lfm3/none/-/-/-/-	B13.lfm3.wiring,B13.lfm3.allsites,B13.lfm3.joint,B13.lfm3.paths
+MAP-M0	byte inventory complete	trophy/dev/qwen/none/-/-/-/-	B1
+MAP-M1	exact rebuild and floor	trophy/dev/qwen/none/-/-/-/-	B3
+MAP-M2	exact native ledger	trophy/dev/qwen/none/-/-/-/-	B5native
+MAP-M4	every benchmark path of the parent (an all-items join)	trophy/adjudicator/qwen/none/-/-/-/-	B10parent
+MAP-WIRING	native and validated semantic wiring	trophy/dev/qwen/none/-/-/-/-	B7native,VALID_WIRING,D12
+ONDESC.a47	a47: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/formula/embed/RA_data/-/tdata_onpol_a47	!ONGEN.a47,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.conf	conf: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/formula/embed/RA_data/-/tdata_onpol_conf	!ONGEN.conf,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.early	early: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/prism/embed/RA_data/-/tdata_onpol_early	!ONGEN.early,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.late	late: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/prism/embed/RA_data/-/tdata_onpol_late	!ONGEN.late,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.lfm2	lfm2: descendant screen and admission of each on-policy batch	task/steward_priv/lfm2/formula/embed/RA_data/-/tdata_onpol_lfm2	!ONGEN.lfm2,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.lfm3	lfm3: descendant screen and admission of each on-policy batch	task/steward_priv/lfm3/formula/embed/RA_data/-/tdata_onpol_lfm3	!ONGEN.lfm3,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.race	race: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/formula/embed/RA_data/-/tdata_onpol_race	!ONGEN.race,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.recconf.prism	recconf.prism: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/prism/embed/RA_data/-/tdata_onpol_recconf.prism	!ONGEN.recconf.prism,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.repfresh.T4	repfresh.T4: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/formula/embed/RA_data/-/tdata_onpol_repfresh.T4	!ONGEN.repfresh.T4,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.repfresh.T5a	repfresh.T5a: descendant screen and admission of each on-policy batch	task/steward_priv/lfm2/formula/embed/RA_data/-/tdata_onpol_repfresh.T5a	!ONGEN.repfresh.T5a,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.repfresh.T5b	repfresh.T5b: descendant screen and admission of each on-policy batch	task/steward_priv/lfm3/formula/embed/RA_data/-/tdata_onpol_repfresh.T5b	!ONGEN.repfresh.T5b,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.repfresh.T8	repfresh.T8: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/formula/embed/RA_data/-/tdata_onpol_repfresh.T8	!ONGEN.repfresh.T8,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.repreplay.T4	repreplay.T4: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/formula/embed/RA_data/-/tdata_onpol_repreplay.T4	!ONGEN.repreplay.T4,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.repreplay.T5a	repreplay.T5a: descendant screen and admission of each on-policy batch	task/steward_priv/lfm2/formula/embed/RA_data/-/tdata_onpol_repreplay.T5a	!ONGEN.repreplay.T5a,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.repreplay.T5b	repreplay.T5b: descendant screen and admission of each on-policy batch	task/steward_priv/lfm3/formula/embed/RA_data/-/tdata_onpol_repreplay.T5b	!ONGEN.repreplay.T5b,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONDESC.repreplay.T8	repreplay.T8: descendant screen and admission of each on-policy batch	task/steward_priv/qwen/formula/embed/RA_data/-/tdata_onpol_repreplay.T8	!ONGEN.repreplay.T8,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+ONGEN.a47	a47: on-policy batch from the current student on admitted prompts	task/dev/qwen/formula/genStudent/RA_race/-/onpolicy_batch	CKPT.a47,ADMIT_PROMPTS,RA_race,PLAN_CLOSED
+ONGEN.conf	conf: on-policy batch from the current student on admitted prompts	task/dev/qwen/formula/genStudent/RA_race/-/onpolicy_batch	CKPT.conf,ADMIT_PROMPTS,RA_race,PLAN_CLOSED
+ONGEN.early	early: on-policy batch from the current student on admitted prompts	task/dev/qwen/prism/genStudent/RA_recovery/-/onpolicy_batch	CKPT.early,ADMIT_PROMPTS,RA_recovery,PLAN_CLOSED
+ONGEN.late	late: on-policy batch from the current student on admitted prompts	task/dev/qwen/prism/genStudent/RA_recovery/-/onpolicy_batch	CKPT.late,ADMIT_PROMPTS,RA_recovery,PLAN_CLOSED
+ONGEN.lfm2	lfm2: on-policy batch from the current student on admitted prompts	task/dev/lfm2/formula/genStudent/RA_transfer/-/onpolicy_batch	CKPT.lfm2,ADMIT_PROMPTS.lfm2,RA_transfer,PLAN_CLOSED
+ONGEN.lfm3	lfm3: on-policy batch from the current student on admitted prompts	task/dev/lfm3/formula/genStudent/RA_transfer/-/onpolicy_batch	CKPT.lfm3,ADMIT_PROMPTS.lfm3,RA_transfer,PLAN_CLOSED
+ONGEN.race	race: on-policy batch from the current student on admitted prompts	task/dev/qwen/formula/genStudent/RA_race/-/onpolicy_batch	CKPT.race,ADMIT_PROMPTS,RA_race,PLAN_CLOSED
+ONGEN.recconf.prism	recconf.prism: on-policy batch from the current student on admitted prompts	task/dev/qwen/prism/genStudent/RA_recovery/-/onpolicy_batch	CKPT.recconf.prism,ADMIT_PROMPTS,RA_recovery,PLAN_CLOSED
+ONGEN.repfresh.T4	repfresh.T4: on-policy batch from the current student on admitted prompts	task/replicator/qwen/formula/genStudent/RA_repl/-/onpolicy_batch	CKPT.repfresh.T4,ADMIT_PROMPTS,RA_repl,PLAN_CLOSED
+ONGEN.repfresh.T5a	repfresh.T5a: on-policy batch from the current student on admitted prompts	task/replicator/lfm2/formula/genStudent/RA_repl/-/onpolicy_batch	CKPT.repfresh.T5a,ADMIT_PROMPTS.lfm2,RA_repl,PLAN_CLOSED
+ONGEN.repfresh.T5b	repfresh.T5b: on-policy batch from the current student on admitted prompts	task/replicator/lfm3/formula/genStudent/RA_repl/-/onpolicy_batch	CKPT.repfresh.T5b,ADMIT_PROMPTS.lfm3,RA_repl,PLAN_CLOSED
+ONGEN.repfresh.T8	repfresh.T8: on-policy batch from the current student on admitted prompts	task/replicator/qwen/formula/genStudent/RA_repl/-/onpolicy_batch	CKPT.repfresh.T8,ADMIT_PROMPTS,RA_repl,PLAN_CLOSED
+ONGEN.repreplay.T4	repreplay.T4: on-policy batch from the current student on admitted prompts	task/replicator/qwen/formula/genStudent/RA_repl/-/onpolicy_batch	CKPT.repreplay.T4,ADMIT_PROMPTS,RA_repl,PLAN_CLOSED
+ONGEN.repreplay.T5a	repreplay.T5a: on-policy batch from the current student on admitted prompts	task/replicator/lfm2/formula/genStudent/RA_repl/-/onpolicy_batch	CKPT.repreplay.T5a,ADMIT_PROMPTS.lfm2,RA_repl,PLAN_CLOSED
+ONGEN.repreplay.T5b	repreplay.T5b: on-policy batch from the current student on admitted prompts	task/replicator/lfm3/formula/genStudent/RA_repl/-/onpolicy_batch	CKPT.repreplay.T5b,ADMIT_PROMPTS.lfm3,RA_repl,PLAN_CLOSED
+ONGEN.repreplay.T8	repreplay.T8: on-policy batch from the current student on admitted prompts	task/replicator/qwen/formula/genStudent/RA_repl/-/onpolicy_batch	CKPT.repreplay.T8,ADMIT_PROMPTS,RA_repl,PLAN_CLOSED
+PARENT_ARCHIVE.lfm2	lfm2: the family parent's sealed generations	input/evaluator/lfm2/none/-/-/-/-	EVALUATOR	parent_archive_lfm2	B13.lfm2.gen
+PARENT_ARCHIVE.lfm3	lfm3: the family parent's sealed generations	input/evaluator/lfm3/none/-/-/-/-	EVALUATOR	parent_archive_lfm3	B13.lfm3.gen
+PARENT_ARCHIVE.qwen	the Qwen parent's sealed scored generations	input/evaluator/qwen/none/-/-/-/-	EVALUATOR	parent_archive	A1.3parent
+PARENT_ATLAS	qwen: a partial parent atlas of this family	input/dev/qwen/none/-/-/-/-	D12	parent_atlas_qwen	ATLAS
+PARENT_ATLAS.lfm2	lfm2: a partial parent atlas of this family	input/fmap_lfm2/lfm2/none/-/-/-/-	D12	parent_atlas_lfm2	B13.lfm2.atlas
+PARENT_ATLAS.lfm3	lfm3: a partial parent atlas of this family	input/fmap_lfm3/lfm3/none/-/-/-/-	D12	parent_atlas_lfm3	B13.lfm3.atlas
+PARENT_PATHS	qwen: per-item parent traces of this family	input/auditor/qwen/none/-/-/-/-	D12	parent_item_paths_qwen	B10parent
+PARENT_PATHS.lfm2	lfm2: per-item parent traces of this family	input/auditor/lfm2/none/-/-/-/-	D12	parent_item_paths_lfm2	B13.lfm2.paths
+PARENT_PATHS.lfm3	lfm3: per-item parent traces of this family	input/auditor/lfm3/none/-/-/-/-	D12	parent_item_paths_lfm3	B13.lfm3.paths
+PILOT_PAIR	a fixed legal comparator bound to the effective parent	input/dev/qwen/none/-/-/-/-	A1.1	legal_fixed_file	RTN,A1.2import.prism,A4.1cov
+PLAN_CLOSED	planning closed: both reviewers report no defect on one commit; the owner acknowledges	decision/dev/shared/none/-/-/-/-	-
+PRED_F	the formula lineage's sealed predecessor score	input/evaluator/qwen/formula/-/-/-/-	D15	pred_form	T2score.cov,A4.5score
+PRED_R.boole	boole: the lineage's sealed predecessor score	input/evaluator/qwen/boole/-/-/-/-	D15	pred_rec_boole	A3.anchor.boole,A3.score.boole
+PRED_R.prism	prism: the lineage's sealed predecessor score	input/evaluator/qwen/prism/-/-/-/-	D15	pred_rec_prism	A1.3rel.prism,A3.score.prism
+PROXY_ADMIT	admitted proxy admission shared	input/declass/shared/none/-/-/-/-	EXCLUSION.pub	proxy_admission_shared	SCREEN.static
+PROXY_PIN	the proxy model (SmolLM2-135M) pinned: revision, hash, configuration, tokenizer, parity on fixtures	task/dev/shared/none/fwdFix/RA_ref/-/proxy_model	FIXTURE,RA_ref,PLAN_CLOSED
+QUAL	a qualifying Qwen recipe: retention bound at least 70%, guardrails against anchor and predecessor	predicate/adjudicator/qwen/formula/-/-/-/first_qualified	!A4.5score,ANCHOR_F,PRED_F,RULER_INTEGRITY_CORE,D3,D5,D14
+R-rungs.boole	boole: R75 to R95 per version	trophy/adjudicator/qwen/boole/-/-/-/-	!A3.score.boole,ANCHOR_R.boole,PRED_R.boole,D6,D15
+R-rungs.prism	prism: R75 to R95 per version	trophy/adjudicator/qwen/prism/-/-/-/-	!A3.score.prism,ANCHOR_R.prism,PRED_R.prism,D6,D15
+RACE_COMPLETE	every required arm, control and cut of the frozen design has its record	predicate/dev/qwen/formula/-/-/-/-	RACE_DESIGN,!A4.4arm0,!A4.4armRaw,!A4.4armN,!A4.4cut,!A4.2,!A4.1Lf.rtn,!A4.1Lf.cov,!A4.4pilot
+RACE_DESIGN	frozen design inventory: starts, mechanisms, objectives, controls, seeds, stages, budgets, cuts	task/dev/qwen/formula/-/-/-/-	F1p,D3,PLAN_CLOSED
+RAW_ASM	admitted raw text assembled into a training set, file-only	task/dev/qwen/none/-/-/-/tdata_raw_a47,tdata_raw_conf,tdata_raw_race,tdata_raw_recconf.boole,tdata_raw_recconf.prism,tdata_raw_repfresh.T4,tdata_raw_repfresh.T8,tdata_raw_repreplay.T4,tdata_raw_repreplay.T8,tdata_raw_static	ADMIT_TRAW,F1p,PLAN_CLOSED
+RAW_ASM.lfm2	lfm2: admitted raw text assembled into a training set, file-only	task/dev/lfm2/none/-/-/-/tdata_raw_lfm2,tdata_raw_repfresh.T5a,tdata_raw_repreplay.T5a	ADMIT_TRAW.lfm2,F2,PLAN_CLOSED
+RAW_ASM.lfm3	lfm3: admitted raw text assembled into a training set, file-only	task/dev/lfm3/none/-/-/-/tdata_raw_lfm3,tdata_raw_repfresh.T5b,tdata_raw_repreplay.T5b	ADMIT_TRAW.lfm3,F2,PLAN_CLOSED
+RA_data	run authorization template RA_data	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RA_diag	run authorization template RA_diag	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RA_eval	run authorization template RA_eval	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RA_map	run authorization template RA_map	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RA_pilot	run authorization template RA_pilot	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RA_race	run authorization template RA_race	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RA_recovery	run authorization template RA_recovery	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RA_ref	run authorization template RA_ref	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RA_repl	run authorization template RA_repl	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RA_transfer	run authorization template RA_transfer	authorization/dev/shared/none/-/-/-/-	D1,D2,GATE_READY,PLAN_CLOSED
+RECEIPT.a45	fixed-schema status-free receipt of a45 (to A4.7 only)	receipt/declass/qwen/none/-/-/-/-	%DISP.a45
+RECEIPT.lfm2	fixed-schema status-free receipt of lfm2 (to the next family's primary score and this family's comparator, floor and audit scores)	receipt/declass/lfm2/none/-/-/-/-	%DISP.lfm2
+RECEIPT.lfm3	fixed-schema status-free receipt of lfm3 (to the next family's primary score and this family's comparator, floor and audit scores)	receipt/declass/lfm3/none/-/-/-/-	%DISP.lfm3
+RECIPE_SEL	a selected recipe certificate	input/dev/qwen/formula/-/-/-/-	F1p	recipe_selection	A4.4,A4.6sel,A4.7sel
+REC_CAND.boole	a Boole-lineage candidate	input/dev/qwen/boole/-/-/-/-	L_rec	rec_cand_boole	A3.4,A3.4b
+REC_CAND.prism	a PrismML-lineage candidate	input/dev/qwen/prism/-/-/-/-	L_rec	rec_cand_prism	A3.1,A3.2,A3.3early,A3.3late
+REC_CKPT1.boole	boole: selected stage-1 checkpoint certificate	input/dev/qwen/boole/-/-/-/-	F1s	ckpt1_boole	A3.ckptsel.boole
+REC_CKPT1.prism	prism: selected stage-1 checkpoint certificate	input/dev/qwen/prism/-/-/-/-	F1s	ckpt1_prism	A3.ckptsel.prism
+REC_CKPT2.prism	selected PrismML stage-2 checkpoint certificate	input/dev/qwen/prism/-/-/-/-	F1s	ckpt2_prism	A3.ckptsel.prism2
+REC_SEL.boole	boole: the selected recovery recipe	input/dev/qwen/boole/-/-/-/-	F1s	rec_selection_boole	A3.sel.boole
+REC_SEL.prism	prism: the selected recovery recipe	input/dev/qwen/prism/-/-/-/-	F1s	rec_selection_prism	A3.sel.prism
+RELEASED_FILE.boole	the verified released boole binary file, outside the strict format	input/dev/qwen/none/-/-/-/-	A1.2build	released_binary_boole	A1.2import.boole
+RELEASED_FILE.prism	the verified released prism binary file, outside the strict format	input/dev/qwen/prism/-/-/-/-	A1.2build	released_binary_prism	A1.2import.prism
+REPL_TARGET.T4	T4: the award's private replication package	input/declass/qwen/formula/-/-/-/-	D7	awarded_T4	T4
+REPL_TARGET.T5a	T5a: the award's private replication package	input/declass/lfm2/formula/-/-/-/-	D7	awarded_T5a	T5a
+REPL_TARGET.T5b	T5b: the award's private replication package	input/declass/lfm3/formula/-/-/-/-	D7	awarded_T5b	T5b
+REPL_TARGET.T8	T8: the award's private replication package	input/declass/qwen/formula/-/-/-/-	D7	awarded_T8	T8
+REQ.a45	registered request: an A4.5 confirmation cohort	request/control/qwen/none/-/-/-/-	RECIPE_SEL,PLAN_CLOSED
+REQ.lfm2	registered request: lfm2's primary transfer	request/control/lfm2/none/-/-/-/-	F2,PLAN_CLOSED
+REQ.lfm3	registered request: lfm3's primary transfer	request/control/lfm3/none/-/-/-/-	F2,PLAN_CLOSED
+RESERVE_AUDITOR_READY	reserve-audit context installed, boundary tested	task/dev/shared/none/-/-/-/-	D13,PLAN_CLOSED
+ROLE_HYP	an immutable registered role hypothesis	input/dev/qwen/none/-/-/-/-	D12_ROLE	role_hypothesis	B6native,B6model,B8.first,B8.site
+ROLE_HYP.lfm2	lfm2: a registered role hypothesis	input/fmap_lfm2/lfm2/none/-/-/-/-	B13.lfm2.rolelock	role_hypothesis_lfm2	B13.lfm2.disc,B13.lfm2.discmodel
+ROLE_HYP.lfm3	lfm3: a registered role hypothesis	input/fmap_lfm3/lfm3/none/-/-/-/-	B13.lfm3.rolelock	role_hypothesis_lfm3	B13.lfm3.disc,B13.lfm3.discmodel
+ROLE_INVENTORY	the frozen contribution inventory of each site	task/dev/qwen/none/-/-/-/-	B5native,SITES.qwen,PLAN_CLOSED
+ROLE_RESULT	a valid role-test result	input/dev/qwen/none/-/-/-/-	D12_ROLE	role_result	B8.roletest
+ROLE_RESULT.lfm2	lfm2: a valid role-test result	input/fmap_lfm2/lfm2/none/-/-/-/-	B13.lfm2.rolelock	role_result_lfm2	B13.lfm2.roletest
+ROLE_RESULT.lfm3	lfm3: a valid role-test result	input/fmap_lfm3/lfm3/none/-/-/-/-	B13.lfm3.rolelock	role_result_lfm3	B13.lfm3.roletest
+ROLE_SET	the exact role set a site's frozen inventory requires (a complete-set join)	predicate/dev/qwen/none/-/-/-/-	B8.role,ROLE_INVENTORY
+RTN	strict round-to-nearest file of the effective parent, the rounding floor	task/dev/qwen/formula/pack/-/-/legal_fixed_file,start_candidate,strict_file	A1.2layout,A1.1,PLAN_CLOSED
+RULER_INTEGRITY	the core plus both comparators' valid records	predicate/evaluator/qwen/none/-/-/-/-	RULER_INTEGRITY_CORE,!A1.3rel.prism,!A1.3rel.boole
+RULER_INTEGRITY_CORE	ten-task coverage, fixtures, parity and stored-form checks on the parent	predicate/evaluator/qwen/none/-/-/-/-	!A1.3parent
+RULER_ITEMS	protected item manifest inside the steward environment	task/steward_priv/shared/none/-/-/-/-	D4,STEWARD_READY,PLAN_CLOSED
+RULER_ITEMS.pub	opaque random identity receipt of the protected item manifest	task/declass/shared/none/-/-/-/-	RULER_ITEMS,PLAN_CLOSED
+R_SCORE.lfm2	lfm2: the claim's required R score record, keyed by claim, cohort and lineage	input/evaluator/lfm2/none/-/-/-/-	D3	r_score_lfm2	A5.lfm2.score
+R_SCORE.lfm3	lfm3: the claim's required R score record, keyed by claim, cohort and lineage	input/evaluator/lfm3/none/-/-/-/-	D3	r_score_lfm3	A5.lfm3.score
+R_SCORE.qwen	qwen: the claim's required R score record, keyed by claim, cohort and lineage	input/evaluator/qwen/none/-/-/-/-	D3	r_score_qwen	A4.5score,A3.score.prism,A3.score.boole
+S4.boole	S4 evidence for Boole's file	predicate/dev/qwen/none/-/-/-/-	!A2.3.boole,!B4d.boole
+S4.prism	S4 evidence for PrismML's file	predicate/dev/qwen/none/-/-/-/-	!A2.3,!B4d
+SCREEN	model-assisted screening subjob over registered source batches	task/steward_priv/shared/none/embed/RA_data/-/calib_admission_lfm2,calib_admission_lfm3,calib_admission_qwen,d_admission_lfm2,d_admission_lfm3,d_admission_qwen,prompt_admission_lfm2,prompt_admission_lfm3,prompt_admission_qwen,raw_admission_lfm2,raw_admission_lfm3,raw_admission_qwen,vpilot_admission_qwen	EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+SCREEN.static	file-only screening subjob over registered source batches	task/steward_priv/shared/none/-/-/-/calib_admission_lfm2,calib_admission_lfm3,calib_admission_qwen,d_admission_lfm2,d_admission_lfm3,d_admission_qwen,eng_admission_lfm2,fixture_admission_shared,prompt_admission_lfm2,prompt_admission_lfm3,prompt_admission_qwen,proxy_admission_shared,raw_admission_lfm2,raw_admission_lfm3,raw_admission_qwen,vpilot_admission_qwen	EXCLUSION_LOCK,STEWARD_READY,PLAN_CLOSED
+SELECTED_SET	the locked compared candidate set of a selection version	input/declass/qwen/formula/-/-/-/-	F1s	selected_set	A4.4
+SITES.lfm2	lfm2: the closed structural site and operation universe	task/dev/lfm2/none/-/-/-/-	A5.lfm2.pin,PLAN_CLOSED
+SITES.lfm3	lfm3: the closed structural site and operation universe	task/dev/lfm3/none/-/-/-/-	A5.lfm3.pin,PLAN_CLOSED
+SITES.qwen	the closed structural site and operation universe of the Qwen parent	task/dev/qwen/none/-/-/-/-	B1,PLAN_CLOSED
+STAGE1.boole	a Boole stage-1 checkpoint	input/dev/qwen/boole/-/-/-/-	L_rec	stage1_boole	A3.4
+STAGE1.prism	a PrismML stage-1 checkpoint	input/dev/qwen/prism/-/-/-/-	L_rec	stage1_prism	A3.1
+STAGE2.prism	a PrismML stage-2 checkpoint	input/dev/qwen/prism/-/-/-/-	L_rec	stage2_prism	A3.2
+STAGE_CERT	a versioned stage certificate	input/dev/qwen/formula/-/-/-/-	F1s	stage_cert	A4.4cut
+START_CAND	an immutable legal start candidate	input/dev/qwen/formula/-/-/-/-	F0	start_candidate	RTN,A4.1cov,A4.2,A4.startgen,A4.startP6
+START_SEL	a V-selected legal start certificate	input/dev/qwen/formula/-/-/-/-	F1s	start_selection	A4.startsel
+STEWARD_READY	steward environment installed, boundary tested synthetically	task/dev/shared/none/-/-/-/-	D13,PLAN_CLOSED
+SYNTH_FIX	synthetic parity and engineering fixtures, no real text	task/dev/shared/none/-/-/-/fixture_admission_shared	PLAN_CLOSED
+T0	integrity with all named baselines	trophy/adjudicator/qwen/none/-/-/-/-	RULER_INTEGRITY,D9
+T1	T1a, T1b and T1c	trophy/dev/qwen/none/-/-/-/-	A1.2import.prism,A1.2layout,A1.2c
+T2	both canonical floors scored	trophy/adjudicator/qwen/formula/-/-/-/-	!T2score.rtn,!T2score.cov
+T2score.cov	the covariance floor scored	task/evaluator/qwen/formula/score/RA_eval/-/anchor_form,binary_archive,pred_form	A4.1cov,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+T2score.rtn	the rounding floor scored	task/evaluator/qwen/formula/score/RA_eval/-/binary_archive	RTN,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+T3	the complete design run	trophy/adjudicator/qwen/formula/-/-/-/-	A4.4,!A4.4audit,A4.4pilot,A4.4arm0,A4.4armRaw,!A4.4cut
+T4	non-inferior to the released file	trophy/adjudicator/qwen/none/-/-/-/awarded_T4	!A4.5score,!A1.3rel.prism
+T5a	transfer test on LFM2	trophy/adjudicator/lfm2/formula/-/-/-/awarded_T5a	!A5.lfm2.score,FAM_INTEGRITY.lfm2
+T5b	transfer test on LFM3	trophy/adjudicator/lfm3/formula/-/-/-/awarded_T5b	!A5.lfm3.score,FAM_INTEGRITY.lfm3
+T6	Qwen against its registered comparator	trophy/adjudicator/qwen/formula/-/-/-/-	!A4.5score,!T6_CMP,T6_REG
+T6-LFM2	LFM2 against its registered comparator	trophy/adjudicator/lfm2/none/-/-/-/-	!A5.lfm2.score,!T6_CMP.lfm2
+T6-LFM3	LFM3 against its registered comparator	trophy/adjudicator/lfm3/none/-/-/-/-	!A5.lfm3.score,!T6_CMP.lfm3
+T6_CMP	registered Qwen comparators scored	task/evaluator/qwen/none/score/RA_eval/-/comparator_score	T6_REG,RULER_INTEGRITY_CORE,EVALUATOR,F0,RA_eval,PLAN_CLOSED
+T6_CMP.lfm2	lfm2: registered comparators scored after the primary request	task/evaluator/lfm2/none/score_lfm2/RA_eval/-/comparator_score	T6_REG,F2,FAM_INTEGRITY.lfm2,FAM_LOCK.lfm2,EVALUATOR,~RECEIPT.lfm2,RA_eval,PLAN_CLOSED
+T6_CMP.lfm3	lfm3: registered comparators scored after the primary request	task/evaluator/lfm3/none/score_lfm3/RA_eval/-/comparator_score	T6_REG,F2,FAM_INTEGRITY.lfm3,FAM_LOCK.lfm3,EVALUATOR,~RECEIPT.lfm3,RA_eval,PLAN_CLOSED
+T6_REG	dated comparator registry and eligibility rule, frozen before any challenger score	task/dev/shared/none/-/-/-/-	D3,PLAN_CLOSED
+T7a.T4	T4: exact replay matches	trophy/adjudicator/qwen/formula/-/-/-/-	!A6.replayscore.T4
+T7a.T5a	T5a: exact replay matches	trophy/adjudicator/lfm2/formula/-/-/-/-	!A6.replayscore.T5a
+T7a.T5b	T5b: exact replay matches	trophy/adjudicator/lfm3/formula/-/-/-/-	!A6.replayscore.T5b
+T7a.T8	T8: exact replay matches	trophy/adjudicator/qwen/formula/-/-/-/-	!A6.replayscore.T8
+T7b.T4	T4: fresh replication equivalent	trophy/adjudicator/qwen/formula/-/-/-/-	!A6.freshscore.T4
+T7b.T5a	T5a: fresh replication equivalent	trophy/adjudicator/lfm2/formula/-/-/-/-	!A6.freshscore.T5a
+T7b.T5b	T5b: fresh replication equivalent	trophy/adjudicator/lfm3/formula/-/-/-/-	!A6.freshscore.T5b
+T7b.T8	T8: fresh replication equivalent	trophy/adjudicator/qwen/formula/-/-/-/-	!A6.freshscore.T8
+T8	99% by the direct contrast, with the D3 guardrail against anchor and predecessor	trophy/adjudicator/qwen/formula/-/-/-/awarded_T8	!A4.5score,RULER_INTEGRITY_CORE,ANCHOR_F,PRED_F,D5
+TDATA.a47.onpol	a47: admitted on-policy batches of this context	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub,A4.4pilot	tdata_onpol_a47	ONDESC.a47
+TDATA.a47.raw	a47: admitted raw text	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_a47	RAW_ASM
+TDATA.a47.teacher	a47: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub,A1.5,A4.4pilot	tdata_teacher_a47	A1.5desc
+TDATA.a47.verified	a47: admitted independently verified answers with the oracle's proof	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_a47	VA_DESC
+TDATA.conf.onpol	conf: admitted on-policy batches of this context	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_conf	ONDESC.conf
+TDATA.conf.raw	conf: admitted raw text	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_conf	RAW_ASM
+TDATA.conf.teacher	conf: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub,A1.5	tdata_teacher_conf	A1.5desc
+TDATA.conf.verified	conf: admitted independently verified answers with the oracle's proof	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_conf	VA_DESC
+TDATA.early.onpol	early: admitted on-policy batches of this context	input/declass/qwen/prism/-/-/-/-	EXCLUSION.pub	tdata_onpol_early	ONDESC.early
+TDATA.late.onpol	late: admitted on-policy batches of this context	input/declass/qwen/prism/-/-/-/-	EXCLUSION.pub	tdata_onpol_late	ONDESC.late
+TDATA.lfm2.onpol	lfm2: admitted on-policy batches of this context	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_lfm2	ONDESC.lfm2
+TDATA.lfm2.raw	lfm2: admitted raw text	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_lfm2	RAW_ASM.lfm2
+TDATA.lfm2.teacher	lfm2: admitted teacher targets, usable once the target loss is verified	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_teacher_lfm2	A5.lfm2.desc
+TDATA.lfm2.verified	lfm2: admitted independently verified answers with the oracle's proof	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_lfm2	VA_DESC.lfm2
+TDATA.lfm3.onpol	lfm3: admitted on-policy batches of this context	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_lfm3	ONDESC.lfm3
+TDATA.lfm3.raw	lfm3: admitted raw text	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_lfm3	RAW_ASM.lfm3
+TDATA.lfm3.teacher	lfm3: admitted teacher targets, usable once the target loss is verified	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_teacher_lfm3	A5.lfm3.desc
+TDATA.lfm3.verified	lfm3: admitted independently verified answers with the oracle's proof	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_lfm3	VA_DESC.lfm3
+TDATA.race.onpol	race: admitted on-policy batches of this context	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub,A4.4pilot	tdata_onpol_race	ONDESC.race
+TDATA.race.raw	race: admitted raw text	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_race	RAW_ASM
+TDATA.race.teacher	race: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub,A1.5,A4.4pilot	tdata_teacher_race	A1.5desc
+TDATA.race.verified	race: admitted independently verified answers with the oracle's proof	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_race	VA_DESC
+TDATA.recconf.boole.raw	recconf.boole: admitted raw text	input/declass/qwen/boole/-/-/-/-	EXCLUSION.pub	tdata_raw_recconf.boole	RAW_ASM
+TDATA.recconf.boole.teacher	recconf.boole: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/boole/-/-/-/-	EXCLUSION.pub,A1.5	tdata_teacher_recconf.boole	A1.5desc
+TDATA.recconf.prism.onpol	recconf.prism: admitted on-policy batches of this context	input/declass/qwen/prism/-/-/-/-	EXCLUSION.pub	tdata_onpol_recconf.prism	ONDESC.recconf.prism
+TDATA.recconf.prism.raw	recconf.prism: admitted raw text	input/declass/qwen/prism/-/-/-/-	EXCLUSION.pub	tdata_raw_recconf.prism	RAW_ASM
+TDATA.recconf.prism.teacher	recconf.prism: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/prism/-/-/-/-	EXCLUSION.pub,A1.5	tdata_teacher_recconf.prism	A1.5desc
+TDATA.repfresh.T4.onpol	repfresh.T4: admitted on-policy batches of this context	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_repfresh.T4	ONDESC.repfresh.T4
+TDATA.repfresh.T4.raw	repfresh.T4: admitted raw text	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_repfresh.T4	RAW_ASM
+TDATA.repfresh.T4.teacher	repfresh.T4: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub,A1.5	tdata_teacher_repfresh.T4	A1.5desc
+TDATA.repfresh.T4.verified	repfresh.T4: admitted independently verified answers with the oracle's proof	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_repfresh.T4	VA_DESC
+TDATA.repfresh.T5a.onpol	repfresh.T5a: admitted on-policy batches of this context	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_repfresh.T5a	ONDESC.repfresh.T5a
+TDATA.repfresh.T5a.raw	repfresh.T5a: admitted raw text	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_repfresh.T5a	RAW_ASM.lfm2
+TDATA.repfresh.T5a.teacher	repfresh.T5a: admitted teacher targets, usable once the target loss is verified	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_teacher_repfresh.T5a	A5.lfm2.desc
+TDATA.repfresh.T5a.verified	repfresh.T5a: admitted independently verified answers with the oracle's proof	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_repfresh.T5a	VA_DESC.lfm2
+TDATA.repfresh.T5b.onpol	repfresh.T5b: admitted on-policy batches of this context	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_repfresh.T5b	ONDESC.repfresh.T5b
+TDATA.repfresh.T5b.raw	repfresh.T5b: admitted raw text	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_repfresh.T5b	RAW_ASM.lfm3
+TDATA.repfresh.T5b.teacher	repfresh.T5b: admitted teacher targets, usable once the target loss is verified	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_teacher_repfresh.T5b	A5.lfm3.desc
+TDATA.repfresh.T5b.verified	repfresh.T5b: admitted independently verified answers with the oracle's proof	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_repfresh.T5b	VA_DESC.lfm3
+TDATA.repfresh.T8.onpol	repfresh.T8: admitted on-policy batches of this context	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_repfresh.T8	ONDESC.repfresh.T8
+TDATA.repfresh.T8.raw	repfresh.T8: admitted raw text	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_repfresh.T8	RAW_ASM
+TDATA.repfresh.T8.teacher	repfresh.T8: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub,A1.5	tdata_teacher_repfresh.T8	A1.5desc
+TDATA.repfresh.T8.verified	repfresh.T8: admitted independently verified answers with the oracle's proof	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_repfresh.T8	VA_DESC
+TDATA.repreplay.T4.onpol	repreplay.T4: admitted on-policy batches of this context	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_repreplay.T4	ONDESC.repreplay.T4
+TDATA.repreplay.T4.raw	repreplay.T4: admitted raw text	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_repreplay.T4	RAW_ASM
+TDATA.repreplay.T4.teacher	repreplay.T4: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub,A1.5	tdata_teacher_repreplay.T4	A1.5desc
+TDATA.repreplay.T4.verified	repreplay.T4: admitted independently verified answers with the oracle's proof	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_repreplay.T4	VA_DESC
+TDATA.repreplay.T5a.onpol	repreplay.T5a: admitted on-policy batches of this context	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_repreplay.T5a	ONDESC.repreplay.T5a
+TDATA.repreplay.T5a.raw	repreplay.T5a: admitted raw text	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_repreplay.T5a	RAW_ASM.lfm2
+TDATA.repreplay.T5a.teacher	repreplay.T5a: admitted teacher targets, usable once the target loss is verified	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_teacher_repreplay.T5a	A5.lfm2.desc
+TDATA.repreplay.T5a.verified	repreplay.T5a: admitted independently verified answers with the oracle's proof	input/declass/lfm2/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_repreplay.T5a	VA_DESC.lfm2
+TDATA.repreplay.T5b.onpol	repreplay.T5b: admitted on-policy batches of this context	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_repreplay.T5b	ONDESC.repreplay.T5b
+TDATA.repreplay.T5b.raw	repreplay.T5b: admitted raw text	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_repreplay.T5b	RAW_ASM.lfm3
+TDATA.repreplay.T5b.teacher	repreplay.T5b: admitted teacher targets, usable once the target loss is verified	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_teacher_repreplay.T5b	A5.lfm3.desc
+TDATA.repreplay.T5b.verified	repreplay.T5b: admitted independently verified answers with the oracle's proof	input/declass/lfm3/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_repreplay.T5b	VA_DESC.lfm3
+TDATA.repreplay.T8.onpol	repreplay.T8: admitted on-policy batches of this context	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_onpol_repreplay.T8	ONDESC.repreplay.T8
+TDATA.repreplay.T8.raw	repreplay.T8: admitted raw text	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_raw_repreplay.T8	RAW_ASM
+TDATA.repreplay.T8.teacher	repreplay.T8: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub,A1.5	tdata_teacher_repreplay.T8	A1.5desc
+TDATA.repreplay.T8.verified	repreplay.T8: admitted independently verified answers with the oracle's proof	input/declass/qwen/formula/-/-/-/-	EXCLUSION.pub	tdata_verified_repreplay.T8	VA_DESC
+TDATA.static.raw	static: admitted raw text	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub	tdata_raw_static	RAW_ASM
+TDATA.static.teacher	static: admitted teacher targets, usable once the target loss is verified	input/declass/qwen/none/-/-/-/-	EXCLUSION.pub,A1.5	tdata_teacher_static	A1.5desc
+VALID_WIRING	validated semantic wiring over the complete inventory, unresolved coverage named	predicate/dev/qwen/none/-/-/-/-	!B7sem,B7cov,ROLE_SET,B7native
+VA_DESC	descendant screen and admission of the verified answers	task/steward_priv/shared/none/embed/RA_data/-/tdata_verified_a47,tdata_verified_conf,tdata_verified_race,tdata_verified_repfresh.T4,tdata_verified_repfresh.T8,tdata_verified_repreplay.T4,tdata_verified_repreplay.T8	!VA_GEN,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+VA_DESC.lfm2	lfm2: descendant screen and admission of the verified answers for this family	task/steward_priv/lfm2/none/embed/RA_data/-/tdata_verified_lfm2,tdata_verified_repfresh.T5a,tdata_verified_repreplay.T5a	!VA_GEN,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+VA_DESC.lfm3	lfm3: descendant screen and admission of the verified answers for this family	task/steward_priv/lfm3/none/embed/RA_data/-/tdata_verified_lfm3,tdata_verified_repfresh.T5b,tdata_verified_repreplay.T5b	!VA_GEN,EXCLUSION_LOCK,STEWARD_READY,RA_data,PLAN_CLOSED
+VA_GEN	own generators' prompts with independently verified answers and the oracle's proof (exact mathematics, executable code tests, schema checks); no model and no teacher	task/dev/shared/none/-/-/-/va_batch	F1p,PLAN_CLOSED
+V_ALLOC.1	panel version 1: independent draws, screens and allocation of the selection panel and the audit panel	task/steward_priv/qwen/none/-/-/-/vaudit_admission_1,vselect_admission_1	A1.4design,EXCLUSION_LOCK,STEWARD_READY,PLAN_CLOSED
+V_ALLOC.2	panel version 2: independent draws, screens and allocation of the selection panel, disjoint from every earlier panel	task/steward_priv/qwen/none/-/-/-/vselect_admission_2	A4.7design,EXCLUSION_LOCK,STEWARD_READY,PLAN_CLOSED
+V_READY	V_select admitted and its query ledger opened	task/dev/qwen/none/-/-/-/-	A1.4design,ADMIT_VSELECT.1,PLAN_CLOSED
+X2_FILE	qwen: an exact packed strict file with lineage and version	input/dev/qwen/none/-/-/-/-	A1.2build	strict_file	A2.4,A3.1,A3.2,A3.3early,A3.3late,A3.4,A3.4b,A3.confirm.boole,A3.confirm.prism,A4.1Lr.cov,A4.1Lr.rtn,A4.1cov,A4.2,A4.4arm0,A4.4armN,A4.4armRaw,A4.4pilot,A4.5train,A4.6,A4.6einit,A4.7,A4.startP6,A4.startgen,RTN
+X2_FILE.lfm2	lfm2: an exact packed strict file with lineage and version	input/dev/lfm2/none/-/-/-/-	A1.2build	strict_file_lfm2	A5.lfm2.conv,A5.lfm2.floor
+X2_FILE.lfm3	lfm3: an exact packed strict file with lineage and version	input/dev/lfm3/none/-/-/-/-	A1.2build	strict_file_lfm3	A5.lfm3.conv,A5.lfm3.floor
+X4_READY	a delivered X4 certificate	predicate/dev/qwen/none/-/-/-/-	B12
+X5	qwen: one evaluated 1-bit artifact's archive and audit permission	input/evaluator/qwen/none/-/-/-/-	EVALUATOR	binary_archive	A3.anchor.boole,A3.score.boole,A3.score.prism,A4.5score,AUDITSCORE.qwen,T2score.cov,T2score.rtn
+X5.lfm2	lfm2: one evaluated 1-bit artifact's archive and audit permission	input/evaluator/lfm2/none/-/-/-/-	EVALUATOR	binary_archive_lfm2	A5.lfm2.floorscore,A5.lfm2.score,AUDITSCORE.lfm2
+X5.lfm3	lfm3: one evaluated 1-bit artifact's archive and audit permission	input/evaluator/lfm3/none/-/-/-/-	EVALUATOR	binary_archive_lfm3	A5.lfm3.floorscore,A5.lfm3.score,AUDITSCORE.lfm3
+X5.relboole	the released boole file's evaluated archive	input/evaluator/qwen/none/-/-/-/-	EVALUATOR	released_archive_boole	A1.3rel.boole
+X5.relprism	the released prism file's evaluated archive	input/evaluator/qwen/prism/-/-/-/-	EVALUATOR	released_archive_prism	A1.3rel.prism

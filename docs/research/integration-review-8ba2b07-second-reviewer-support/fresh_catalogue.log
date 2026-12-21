@@ -1,0 +1,7 @@
+W5 B11.lfm2 catalogue errors: []
+W6 A4.4cut catalogue errors: []
+W7 key catalogue errors: []
+28 forms, 26 comparisons, 10 keys match literal tables
+W7 correct {'A4.5train': ('PASS', ('raw',)), 'A5.lfm2.conv': ('PASS', ('kl',)), 'A6.replay.T5a': ('PASS', ('kl',))} ('A5.lfm2.conv', 'current')
+W7 wrong {'A4.5train': ('PASS', ('raw',)), 'A5.lfm2.conv': ('PASS', ('kl',)), 'A6.replay.T5a': ('PASS', ('raw',))} ('A4.5train', 'current')
+W10 wrong family graph node nested in jointly amended composite: []

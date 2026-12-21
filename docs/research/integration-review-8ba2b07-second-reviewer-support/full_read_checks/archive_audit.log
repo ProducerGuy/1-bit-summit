@@ -1,0 +1,10 @@
+commit 8ba2b07825bf227a88a3de0f16f065f862d8178d archive sha256 e60c22d8491ef705b8ca40ebf0828efb14410525ddf6a893e3d4d7f180bfb458
+files 566 bytes 10332144 lines 104142 revision classes {'changed': 9, 'unchanged': 509, 'new': 48}
+suffix counts {'.md': 164, '.py': 176, '.sha256': 2, '.json': 18, '.txt': 155, '.csv': 9, '.tsv': 12, '.log': 29, '.diff': 1}
+S definition count 252 range 1 252 missing []
+C definition count 165 range 1 165 missing []
+code docs/plans/contract.py AST nodes 31024 functions 0
+code docs/plans/catalogue.py AST nodes 18134 functions 0
+code docs/plans/workflow.py AST nodes 53374 functions 69
+relative refs 272 unresolved current authority 0
+issues []

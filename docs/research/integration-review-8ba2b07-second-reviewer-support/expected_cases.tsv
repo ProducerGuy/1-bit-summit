@@ -1,0 +1,24 @@
+test	ledger	expected after repair	observation on 8ba2b07
+L1	P1-08	FIRST_QUAL's KL retained when F2 later issues despite newer raw candidate	F2 raw
+L1b	P1-08	same with actual LFM pin delayed	F2 raw
+L2	P1-08	named refusal of amended earlier binding	accepted
+L3	P1-08	named refusal of cleared earlier inherited certificates	accepted
+L4	P1-08	named malformed-prior refusal	generic TypeError sorting mixed status keys
+L5	P1-08	named malformed-prior refusal	generic TypeError sorting mixed recipe keys
+L6	P1-08	refuse no-checkpoint cut when first-stage checkpoints exist and V failed	accepted
+L7	P1-08	wait/refuse cut while F1s pending	accepted
+L8	P1-08	allow terminal accounting of named failed predecessor without switching to alternative; never allow training	named refusal no own-scope evidence despite exact predecessor failure
+L9	P1-08	recipe bound but not executed while confirmation data pending; explicitly label	recipe listed while execution absent; ambiguity only
+L10	P1-08	wait/refuse cut while V_READY pending	accepted
+L11	P1-08	positive: both first stages terminal fail, cut and continuation accounted for, RACE_COMPLETE passes	PASS
+L12	P1-08	wait/refuse infeasibility while second applicable required component only delayed	accepted
+L13	P1-08	refuse infeasibility with run authority pending	REFUSED
+L14	P1-08	wait/refuse cut with floor pending	accepted
+L15	P1-08	changed registered objective profile policy makes old prior stale	same digest and accepts
+L16	P1-08	pin now ready, prior FIRST_QUAL retained even when current candidate fails	FIRST_QUAL and F2 absent
+W5	INV	reject B11 parent substituted for required exact child	accepted catalogue_rules; see fresh_whole_suite.log
+W6	INV	reject cut bound only to parent instead of arm checkpoints	accepted catalogue_rules; see fresh_whole_suite.log
+W7	P1-08	reject T5a replica bound to current Qwen recipe even on coordinated table amendment	accepted catalogue_rules and wrong raw recipe replica PASS
+W8	N13-01	reject identity in two composite groups named Static failure, no output	correct
+W9	N13-01	reject mapping-valued composite mode named Static failure, no output	correct
+W10	INV	reject LFM2 graph-node parent nested under LFM3 claim even on coordinated table amendment	accepted catalogue_rules

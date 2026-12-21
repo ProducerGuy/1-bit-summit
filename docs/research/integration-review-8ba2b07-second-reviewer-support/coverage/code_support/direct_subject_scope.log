@@ -1,0 +1,11 @@
+unmodified full_check: []
+task declaration: {'role': 'dev', 'fam': 'lfm2', 'lin': 'none', 'ops': {'teacher_lfm2', 'fwd', 'calT_lfm2', 'pack'}, 'ra': {'RA_transfer'}, 'out': {'strict_file_lfm2'}, 'floor': None}
+task deps: [{'on': 'F2', 'need': 'pass'}, {'on': 'A5.lfm2.pin', 'need': 'pass'}, {'on': 'CALIB_T.lfm2', 'need': 'pass'}, {'on': 'A1.2build', 'need': 'pass'}, {'on': 'RA_transfer', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}]
+original task asset: (('A5.lfm2.pin',), False, 'development evidence')
+wrong graph-node subject family: lfm3
+wrong subject is ancestor: True
+wrong subject meets generic model_subject: True
+altered direct subject: (('A5.lfm3.pin',), False, 'development evidence')
+catalogue_rules: []
+full_check: []
+canonical render line: | A5.lfm2.floor | dev | lfm2 | calT_lfm2, fwd, pack, teacher_lfm2 | RA_transfer | none | A5.lfm3.pin | none | development evidence |

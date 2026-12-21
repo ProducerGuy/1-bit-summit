@@ -1,0 +1,477 @@
+=== docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E01.txt 306 lines via docs/research/integration-review-2f69277-second-reviewer-support/baseline.txt ===
+L1-2 replace
+Graph: 654 nodes (10 authorization, 19 decision, 3 disposition, 176 input, 50 predicate, 3 receipt, 3 request, 344 task, 46 trophy), 2143 dependencies.
+Contract: b76b1b5fc8b9c494 (recorded b76b1b5fc8b9c494).
+L3-3 == base L3-3
+L4-5 replace
+  463 requirements, 209 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 463 required components without a valid record, all others present, leaves its consumer unreached
+L6-169 == base L6-169
+L170-203 replace
+PASS rejects: Y01 the confirmation's lineage erased
+PASS rejects: Y02 a family transfer given shared scope
+PASS rejects: Y03 an input's lineage erased
+PASS rejects: Y04 an objective component made mandatory
+PASS rejects: Y05 a fixed arm's mandatory component made conditional
+PASS rejects: Y06 the confirmation initializer loses D6
+PASS rejects: Y07 a race initializer loses the design
+PASS rejects: Y08 the early initializer loses the recovery lock
+PASS rejects: Y09 a description of the wrong type
+PASS rejects: Y10 a node kind of the wrong type
+PASS rejects: Y11 an edge type of the wrong type
+PASS rejects: Y12 a contract table of the wrong type
+PASS rejects: Y13 a malformed dependency row
+PASS rejects: Y14 an empty contract
+PASS rejects: Y15 an unknown contract table
+PASS rejects: Y16 an output kind with no registered class
+PASS rejects: Y17 a description of another type
+PASS rejects: Y18 a released file given shared scope
+PASS rejects: Y19 the confirmation's student generator waits for the map
+PASS rejects: Y06b the guided arm starts from a legal candidate, not the selected start
+PASS rejects: Y06c the E_init treatment loses its map certificate
+PASS rejects: Y06d a later stage starts again from a start candidate
+PASS rejects: N11-02 a count added to the opaque manifest handle
+PASS rejects: F41 a trainer without its direct initializer
+PASS rejects: F42 a raw-only arm declares a teacher operation
+PASS rejects: F43 the verified-answer screen waits for the map
+PASS rejects: F44 a second producer of one registration kind
+  191 of 191 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, both tables
+PASS rejects the crosswalk change: C01 a wrong class, role and scope on one port
+PASS rejects the crosswalk change: C02 a changed requiredness and operation text
+PASS rejects the crosswalk change: C03 section 2 deleted
+PASS rejects the crosswalk change: C04 a duplicate conflicting row
+PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
+L204-214 == base L172-182
+L215-218 replace
+PASS Rejected fixture: an objective outside a fixed-objective arm's ports
+PASS Rejected fixture: an objective given as a free component list
+PASS Rejected fixture: S10 the frozen recipe's objective differs between confirmation and a family transfer
+PASS Rejected fixture: S10 a replication runs another objective than the frozen recipe
+L219-219 == base L185-185
+L220-230 insert
+PASS Rejected fixture: a terminal-first control with no registered reason
+PASS Rejected fixture: a terminal-first control with no reason at all
+PASS Rejected fixture: S07 conflicting events: a terminal-first control and a score of the same request
+PASS Rejected fixture: S08 conflicting events: a terminal-first control and an exhaustion event on one disposition
+PASS Rejected fixture: S06 an exhaustion event on a request whose source has a valid record
+PASS Rejected fixture: S09 NOT_APPLICABLE on an unconditional decision
+PASS Rejected fixture: S11 a typed input forced to a task outcome
+PASS Rejected fixture: S11 a typed input forced present
+PASS Rejected fixture: S12 a disposition forced to a score outcome
+PASS Rejected fixture: a registration of another family's kind
+PASS Rejected fixture: a registration on a node with no exclusive kinds
+L231-280 == base L186-235
+L281-285 replace
+PASS N10-01: an H_R registration with no valid R score emits neither claim
+PASS N10-01: a preregistered H_ONLY claim with no R emits only its endpoint evidence
+PASS N10-01 S08: one registration never awards both kinds; the H_R claim joins its R score
+PASS N10-01: an H_ONLY registration that never issues gives no claim of either kind
+PASS N10-01: independent claims of different kinds stand independently, each its own kind
+L286-287 == base L237-238
+L288-304 replace
+PASS P1-08: a raw or verified-only instance invokes no teacher operation; a teacher-dependent one may
+PASS N11-01: the plain confirmation under kl, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_then_onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_verified, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under raw, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under teacher_answer_ce, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under verified_ce, with every map site failed, is trained and scored
+PASS P1-08: pure early on-policy recovery runs with no admitted static teacher target
+PASS P1-08: a verified-answer recipe is confirmed with the teacher cache failed
+PASS P1-08: a teacher-only recipe is confirmed with no admitted verified answers
+PASS P1-08: a recipe needing verified answers waits without them
+PASS N10-03 S04: a pending approval is never exhaustion: the request stays open
+PASS N10-03 S05: blocked training is never exhaustion
+PASS N10-03: attempts made and ended technically, with an exhaustion certificate: OPERATIONAL, the receipt is emitted
+PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independent of LFM2's wait
+PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 210 restricted nodes, no development status changes except downstream of a registered release other than a receipt
+L305-305 == base L240-240
+L306-306 replace
+300 checks, 300 passed. Static and synthetic only; no model was run.
+=== VERIFIED exact reconstruction e02395a7897031c4d95863bcb5954512fbc09729c353d43c4158a90e6dea75ca ===
+=== docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E31.txt 306 lines via docs/research/integration-review-2f69277-second-reviewer-support/baseline.txt ===
+L1-2 replace
+Graph: 654 nodes (10 authorization, 19 decision, 3 disposition, 176 input, 50 predicate, 3 receipt, 3 request, 344 task, 46 trophy), 2142 dependencies.
+Contract: b76b1b5fc8b9c494 (recorded b76b1b5fc8b9c494).
+L3-3 == base L3-3
+L4-5 replace
+  463 requirements, 209 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 463 required components without a valid record, all others present, leaves its consumer unreached
+L6-169 == base L6-169
+L170-203 replace
+PASS rejects: Y01 the confirmation's lineage erased
+PASS rejects: Y02 a family transfer given shared scope
+PASS rejects: Y03 an input's lineage erased
+PASS rejects: Y04 an objective component made mandatory
+PASS rejects: Y05 a fixed arm's mandatory component made conditional
+PASS rejects: Y06 the confirmation initializer loses D6
+PASS rejects: Y07 a race initializer loses the design
+PASS rejects: Y08 the early initializer loses the recovery lock
+PASS rejects: Y09 a description of the wrong type
+PASS rejects: Y10 a node kind of the wrong type
+PASS rejects: Y11 an edge type of the wrong type
+PASS rejects: Y12 a contract table of the wrong type
+PASS rejects: Y13 a malformed dependency row
+PASS rejects: Y14 an empty contract
+PASS rejects: Y15 an unknown contract table
+PASS rejects: Y16 an output kind with no registered class
+PASS rejects: Y17 a description of another type
+PASS rejects: Y18 a released file given shared scope
+PASS rejects: Y19 the confirmation's student generator waits for the map
+PASS rejects: Y06b the guided arm starts from a legal candidate, not the selected start
+PASS rejects: Y06c the E_init treatment loses its map certificate
+PASS rejects: Y06d a later stage starts again from a start candidate
+PASS rejects: N11-02 a count added to the opaque manifest handle
+PASS rejects: F41 a trainer without its direct initializer
+PASS rejects: F42 a raw-only arm declares a teacher operation
+PASS rejects: F43 the verified-answer screen waits for the map
+PASS rejects: F44 a second producer of one registration kind
+  191 of 191 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, both tables
+PASS rejects the crosswalk change: C01 a wrong class, role and scope on one port
+PASS rejects the crosswalk change: C02 a changed requiredness and operation text
+PASS rejects the crosswalk change: C03 section 2 deleted
+PASS rejects the crosswalk change: C04 a duplicate conflicting row
+PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
+L204-214 == base L172-182
+L215-218 replace
+PASS Rejected fixture: an objective outside a fixed-objective arm's ports
+PASS Rejected fixture: an objective given as a free component list
+PASS Rejected fixture: S10 the frozen recipe's objective differs between confirmation and a family transfer
+PASS Rejected fixture: S10 a replication runs another objective than the frozen recipe
+L219-219 == base L185-185
+L220-230 insert
+PASS Rejected fixture: a terminal-first control with no registered reason
+PASS Rejected fixture: a terminal-first control with no reason at all
+PASS Rejected fixture: S07 conflicting events: a terminal-first control and a score of the same request
+PASS Rejected fixture: S08 conflicting events: a terminal-first control and an exhaustion event on one disposition
+PASS Rejected fixture: S06 an exhaustion event on a request whose source has a valid record
+PASS Rejected fixture: S09 NOT_APPLICABLE on an unconditional decision
+PASS Rejected fixture: S11 a typed input forced to a task outcome
+PASS Rejected fixture: S11 a typed input forced present
+PASS Rejected fixture: S12 a disposition forced to a score outcome
+PASS Rejected fixture: a registration of another family's kind
+PASS Rejected fixture: a registration on a node with no exclusive kinds
+L231-280 == base L186-235
+L281-285 replace
+PASS N10-01: an H_R registration with no valid R score emits neither claim
+PASS N10-01: a preregistered H_ONLY claim with no R emits only its endpoint evidence
+PASS N10-01 S08: one registration never awards both kinds; the H_R claim joins its R score
+PASS N10-01: an H_ONLY registration that never issues gives no claim of either kind
+PASS N10-01: independent claims of different kinds stand independently, each its own kind
+L286-287 == base L237-238
+L288-304 replace
+PASS P1-08: a raw or verified-only instance invokes no teacher operation; a teacher-dependent one may
+PASS N11-01: the plain confirmation under kl, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_then_onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_verified, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under raw, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under teacher_answer_ce, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under verified_ce, with every map site failed, is trained and scored
+PASS P1-08: pure early on-policy recovery runs with no admitted static teacher target
+PASS P1-08: a verified-answer recipe is confirmed with the teacher cache failed
+PASS P1-08: a teacher-only recipe is confirmed with no admitted verified answers
+PASS P1-08: a recipe needing verified answers waits without them
+PASS N10-03 S04: a pending approval is never exhaustion: the request stays open
+PASS N10-03 S05: blocked training is never exhaustion
+PASS N10-03: attempts made and ended technically, with an exhaustion certificate: OPERATIONAL, the receipt is emitted
+PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independent of LFM2's wait
+PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 210 restricted nodes, no development status changes except downstream of a registered release other than a receipt
+L305-305 == base L240-240
+L306-306 replace
+300 checks, 300 passed. Static and synthetic only; no model was run.
+=== VERIFIED exact reconstruction 8fbe341882a32f5b8a77850f969c5e53b63af9e72f7e70907e16ec9e82eb6e50 ===
+=== docs/research/integration-review-eb08246-second-reviewer-support/replay/M02_full_suite.txt 311 lines via docs/research/integration-review-2f69277-second-reviewer-support/baseline.txt ===
+L1-5 replace
+Graph: 654 nodes (10 authorization, 19 decision, 3 disposition, 176 input, 50 predicate, 3 receipt, 3 request, 344 task, 46 trophy), 2141 dependencies.
+Contract: b76b1b5fc8b9c494 (recorded b76b1b5fc8b9c494).
+FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (conformance: dependencies of A1.2layout differ from the contract; oracle G2: A1.2layout must rest on B1)
+  463 requirements, 209 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
+FAIL Truth tables: each of 463 required components without a valid record, all others present, leaves its consumer unreached (['G2 A1.2layout without B1'])
+L6-169 == base L6-169
+L170-203 replace
+PASS rejects: Y01 the confirmation's lineage erased
+PASS rejects: Y02 a family transfer given shared scope
+PASS rejects: Y03 an input's lineage erased
+PASS rejects: Y04 an objective component made mandatory
+PASS rejects: Y05 a fixed arm's mandatory component made conditional
+PASS rejects: Y06 the confirmation initializer loses D6
+PASS rejects: Y07 a race initializer loses the design
+PASS rejects: Y08 the early initializer loses the recovery lock
+PASS rejects: Y09 a description of the wrong type
+PASS rejects: Y10 a node kind of the wrong type
+PASS rejects: Y11 an edge type of the wrong type
+PASS rejects: Y12 a contract table of the wrong type
+PASS rejects: Y13 a malformed dependency row
+PASS rejects: Y14 an empty contract
+PASS rejects: Y15 an unknown contract table
+PASS rejects: Y16 an output kind with no registered class
+PASS rejects: Y17 a description of another type
+PASS rejects: Y18 a released file given shared scope
+PASS rejects: Y19 the confirmation's student generator waits for the map
+PASS rejects: Y06b the guided arm starts from a legal candidate, not the selected start
+PASS rejects: Y06c the E_init treatment loses its map certificate
+PASS rejects: Y06d a later stage starts again from a start candidate
+PASS rejects: N11-02 a count added to the opaque manifest handle
+PASS rejects: F41 a trainer without its direct initializer
+PASS rejects: F42 a raw-only arm declares a teacher operation
+PASS rejects: F43 the verified-answer screen waits for the map
+PASS rejects: F44 a second producer of one registration kind
+  191 of 191 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, both tables
+PASS rejects the crosswalk change: C01 a wrong class, role and scope on one port
+PASS rejects the crosswalk change: C02 a changed requiredness and operation text
+PASS rejects the crosswalk change: C03 section 2 deleted
+PASS rejects the crosswalk change: C04 a duplicate conflicting row
+PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
+L204-214 == base L172-182
+L215-218 replace
+PASS Rejected fixture: an objective outside a fixed-objective arm's ports
+PASS Rejected fixture: an objective given as a free component list
+PASS Rejected fixture: S10 the frozen recipe's objective differs between confirmation and a family transfer
+PASS Rejected fixture: S10 a replication runs another objective than the frozen recipe
+L219-219 == base L185-185
+L220-230 insert
+PASS Rejected fixture: a terminal-first control with no registered reason
+PASS Rejected fixture: a terminal-first control with no reason at all
+PASS Rejected fixture: S07 conflicting events: a terminal-first control and a score of the same request
+PASS Rejected fixture: S08 conflicting events: a terminal-first control and an exhaustion event on one disposition
+PASS Rejected fixture: S06 an exhaustion event on a request whose source has a valid record
+PASS Rejected fixture: S09 NOT_APPLICABLE on an unconditional decision
+PASS Rejected fixture: S11 a typed input forced to a task outcome
+PASS Rejected fixture: S11 a typed input forced present
+PASS Rejected fixture: S12 a disposition forced to a score outcome
+PASS Rejected fixture: a registration of another family's kind
+PASS Rejected fixture: a registration on a node with no exclusive kinds
+L231-280 == base L186-235
+L281-285 replace
+PASS N10-01: an H_R registration with no valid R score emits neither claim
+PASS N10-01: a preregistered H_ONLY claim with no R emits only its endpoint evidence
+PASS N10-01 S08: one registration never awards both kinds; the H_R claim joins its R score
+PASS N10-01: an H_ONLY registration that never issues gives no claim of either kind
+PASS N10-01: independent claims of different kinds stand independently, each its own kind
+L286-287 == base L237-238
+L288-304 replace
+PASS P1-08: a raw or verified-only instance invokes no teacher operation; a teacher-dependent one may
+PASS N11-01: the plain confirmation under kl, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_then_onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_verified, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under raw, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under teacher_answer_ce, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under verified_ce, with every map site failed, is trained and scored
+PASS P1-08: pure early on-policy recovery runs with no admitted static teacher target
+PASS P1-08: a verified-answer recipe is confirmed with the teacher cache failed
+PASS P1-08: a teacher-only recipe is confirmed with no admitted verified answers
+PASS P1-08: a recipe needing verified answers waits without them
+PASS N10-03 S04: a pending approval is never exhaustion: the request stays open
+PASS N10-03 S05: blocked training is never exhaustion
+PASS N10-03: attempts made and ended technically, with an exhaustion certificate: OPERATIONAL, the receipt is emitted
+PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independent of LFM2's wait
+PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 210 restricted nodes, no development status changes except downstream of a registered release other than a receipt
+L305-305 == base L240-240
+L306-311 replace
+300 checks, 298 passed. Static and synthetic only; no model was run.
+Traceback (most recent call last):
+  File "/tmp/tmpeg0a6y64/workflow.py", line 3330, in <module>
+    assert all(results)
+           ^^^^^^^^^^^^
+AssertionError
+=== VERIFIED exact reconstruction 5cee20fb94126fd775471cf7eac6987320058fd8bdfcba91422cb78107240144 ===
+=== docs/research/integration-review-eb08246-second-reviewer-support/replay/X05_full_suite.txt 311 lines via docs/research/integration-review-2f69277-second-reviewer-support/baseline.txt ===
+L1-5 replace
+Graph: 654 nodes (10 authorization, 19 decision, 3 disposition, 176 input, 50 predicate, 3 receipt, 3 request, 344 task, 46 trophy), 2141 dependencies.
+Contract: b76b1b5fc8b9c494 (recorded b76b1b5fc8b9c494).
+FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (catalogue: the signature of A4.5score differs in operations, run authorizations: graph ('task', 'evaluator', 'qwen', 'formula', (), (), None, ('binary_archive', 'pred_form', 'r_score_qwen')), catalogued ('task', 'evaluator', 'qwen', 'formula', ('score',), ('RA_eval',), None, ('binary_archive', 'pred_form', 'r_score_qwen')); catalogue: the model task A4.5score has no asset record, or a record and no model operation)
+  463 requirements, 209 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 463 required components without a valid record, all others present, leaves its consumer unreached
+L6-169 == base L6-169
+L170-203 replace
+PASS rejects: Y01 the confirmation's lineage erased
+PASS rejects: Y02 a family transfer given shared scope
+PASS rejects: Y03 an input's lineage erased
+PASS rejects: Y04 an objective component made mandatory
+PASS rejects: Y05 a fixed arm's mandatory component made conditional
+PASS rejects: Y06 the confirmation initializer loses D6
+PASS rejects: Y07 a race initializer loses the design
+PASS rejects: Y08 the early initializer loses the recovery lock
+PASS rejects: Y09 a description of the wrong type
+PASS rejects: Y10 a node kind of the wrong type
+PASS rejects: Y11 an edge type of the wrong type
+PASS rejects: Y12 a contract table of the wrong type
+PASS rejects: Y13 a malformed dependency row
+PASS rejects: Y14 an empty contract
+PASS rejects: Y15 an unknown contract table
+PASS rejects: Y16 an output kind with no registered class
+PASS rejects: Y17 a description of another type
+PASS rejects: Y18 a released file given shared scope
+PASS rejects: Y19 the confirmation's student generator waits for the map
+PASS rejects: Y06b the guided arm starts from a legal candidate, not the selected start
+PASS rejects: Y06c the E_init treatment loses its map certificate
+PASS rejects: Y06d a later stage starts again from a start candidate
+PASS rejects: N11-02 a count added to the opaque manifest handle
+PASS rejects: F41 a trainer without its direct initializer
+PASS rejects: F42 a raw-only arm declares a teacher operation
+PASS rejects: F43 the verified-answer screen waits for the map
+PASS rejects: F44 a second producer of one registration kind
+  191 of 191 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, both tables
+PASS rejects the crosswalk change: C01 a wrong class, role and scope on one port
+PASS rejects the crosswalk change: C02 a changed requiredness and operation text
+PASS rejects the crosswalk change: C03 section 2 deleted
+PASS rejects the crosswalk change: C04 a duplicate conflicting row
+PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
+L204-214 == base L172-182
+L215-218 replace
+PASS Rejected fixture: an objective outside a fixed-objective arm's ports
+PASS Rejected fixture: an objective given as a free component list
+PASS Rejected fixture: S10 the frozen recipe's objective differs between confirmation and a family transfer
+PASS Rejected fixture: S10 a replication runs another objective than the frozen recipe
+L219-219 == base L185-185
+L220-230 insert
+PASS Rejected fixture: a terminal-first control with no registered reason
+PASS Rejected fixture: a terminal-first control with no reason at all
+PASS Rejected fixture: S07 conflicting events: a terminal-first control and a score of the same request
+PASS Rejected fixture: S08 conflicting events: a terminal-first control and an exhaustion event on one disposition
+PASS Rejected fixture: S06 an exhaustion event on a request whose source has a valid record
+PASS Rejected fixture: S09 NOT_APPLICABLE on an unconditional decision
+PASS Rejected fixture: S11 a typed input forced to a task outcome
+PASS Rejected fixture: S11 a typed input forced present
+PASS Rejected fixture: S12 a disposition forced to a score outcome
+PASS Rejected fixture: a registration of another family's kind
+PASS Rejected fixture: a registration on a node with no exclusive kinds
+L231-280 == base L186-235
+L281-285 replace
+PASS N10-01: an H_R registration with no valid R score emits neither claim
+PASS N10-01: a preregistered H_ONLY claim with no R emits only its endpoint evidence
+PASS N10-01 S08: one registration never awards both kinds; the H_R claim joins its R score
+PASS N10-01: an H_ONLY registration that never issues gives no claim of either kind
+PASS N10-01: independent claims of different kinds stand independently, each its own kind
+L286-287 == base L237-238
+L288-304 replace
+PASS P1-08: a raw or verified-only instance invokes no teacher operation; a teacher-dependent one may
+PASS N11-01: the plain confirmation under kl, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_then_onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_verified, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under raw, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under teacher_answer_ce, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under verified_ce, with every map site failed, is trained and scored
+PASS P1-08: pure early on-policy recovery runs with no admitted static teacher target
+PASS P1-08: a verified-answer recipe is confirmed with the teacher cache failed
+PASS P1-08: a teacher-only recipe is confirmed with no admitted verified answers
+PASS P1-08: a recipe needing verified answers waits without them
+PASS N10-03 S04: a pending approval is never exhaustion: the request stays open
+PASS N10-03 S05: blocked training is never exhaustion
+PASS N10-03: attempts made and ended technically, with an exhaustion certificate: OPERATIONAL, the receipt is emitted
+PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independent of LFM2's wait
+PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 210 restricted nodes, no development status changes except downstream of a registered release other than a receipt
+L305-305 == base L240-240
+L306-311 replace
+300 checks, 299 passed. Static and synthetic only; no model was run.
+Traceback (most recent call last):
+  File "/tmp/tmp11xh2wce/workflow.py", line 3331, in <module>
+    assert all(results)
+           ^^^^^^^^^^^^
+AssertionError
+=== VERIFIED exact reconstruction 9d32c1030f8dfb5834ced47c6cd62f4cbe1c2eec37d5d2c91e069e2d46710160 ===
+=== docs/research/integration-review-eb08246-second-reviewer-support/replay/X14_full_suite.txt 311 lines via docs/research/integration-review-2f69277-second-reviewer-support/baseline.txt ===
+L1-5 replace
+Graph: 654 nodes (10 authorization, 19 decision, 3 disposition, 176 input, 50 predicate, 3 receipt, 3 request, 344 task, 46 trophy), 2142 dependencies.
+Contract: b76b1b5fc8b9c494 (recorded b76b1b5fc8b9c494).
+FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (conformance: contract DEPS has an orphan row ghost; conformance: contract INPUTS has an orphan row ghost; conformance: contract KIND_OWNER orphan or missing kind ghost; conformance: contract KIND_OWNER ghost names ['ghost'])
+  463 requirements, 209 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 463 required components without a valid record, all others present, leaves its consumer unreached
+L6-169 == base L6-169
+L170-203 replace
+PASS rejects: Y01 the confirmation's lineage erased
+PASS rejects: Y02 a family transfer given shared scope
+PASS rejects: Y03 an input's lineage erased
+PASS rejects: Y04 an objective component made mandatory
+PASS rejects: Y05 a fixed arm's mandatory component made conditional
+PASS rejects: Y06 the confirmation initializer loses D6
+PASS rejects: Y07 a race initializer loses the design
+PASS rejects: Y08 the early initializer loses the recovery lock
+PASS rejects: Y09 a description of the wrong type
+PASS rejects: Y10 a node kind of the wrong type
+PASS rejects: Y11 an edge type of the wrong type
+PASS rejects: Y12 a contract table of the wrong type
+PASS rejects: Y13 a malformed dependency row
+PASS rejects: Y14 an empty contract
+PASS rejects: Y15 an unknown contract table
+PASS rejects: Y16 an output kind with no registered class
+PASS rejects: Y17 a description of another type
+PASS rejects: Y18 a released file given shared scope
+PASS rejects: Y19 the confirmation's student generator waits for the map
+PASS rejects: Y06b the guided arm starts from a legal candidate, not the selected start
+PASS rejects: Y06c the E_init treatment loses its map certificate
+PASS rejects: Y06d a later stage starts again from a start candidate
+PASS rejects: N11-02 a count added to the opaque manifest handle
+PASS rejects: F41 a trainer without its direct initializer
+PASS rejects: F42 a raw-only arm declares a teacher operation
+PASS rejects: F43 the verified-answer screen waits for the map
+PASS rejects: F44 a second producer of one registration kind
+  191 of 191 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, both tables
+PASS rejects the crosswalk change: C01 a wrong class, role and scope on one port
+PASS rejects the crosswalk change: C02 a changed requiredness and operation text
+PASS rejects the crosswalk change: C03 section 2 deleted
+PASS rejects the crosswalk change: C04 a duplicate conflicting row
+PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
+L204-214 == base L172-182
+L215-218 replace
+PASS Rejected fixture: an objective outside a fixed-objective arm's ports
+PASS Rejected fixture: an objective given as a free component list
+PASS Rejected fixture: S10 the frozen recipe's objective differs between confirmation and a family transfer
+PASS Rejected fixture: S10 a replication runs another objective than the frozen recipe
+L219-219 == base L185-185
+L220-230 insert
+PASS Rejected fixture: a terminal-first control with no registered reason
+PASS Rejected fixture: a terminal-first control with no reason at all
+PASS Rejected fixture: S07 conflicting events: a terminal-first control and a score of the same request
+PASS Rejected fixture: S08 conflicting events: a terminal-first control and an exhaustion event on one disposition
+PASS Rejected fixture: S06 an exhaustion event on a request whose source has a valid record
+PASS Rejected fixture: S09 NOT_APPLICABLE on an unconditional decision
+PASS Rejected fixture: S11 a typed input forced to a task outcome
+PASS Rejected fixture: S11 a typed input forced present
+PASS Rejected fixture: S12 a disposition forced to a score outcome
+PASS Rejected fixture: a registration of another family's kind
+PASS Rejected fixture: a registration on a node with no exclusive kinds
+L231-280 == base L186-235
+L281-285 replace
+PASS N10-01: an H_R registration with no valid R score emits neither claim
+PASS N10-01: a preregistered H_ONLY claim with no R emits only its endpoint evidence
+PASS N10-01 S08: one registration never awards both kinds; the H_R claim joins its R score
+PASS N10-01: an H_ONLY registration that never issues gives no claim of either kind
+PASS N10-01: independent claims of different kinds stand independently, each its own kind
+L286-287 == base L237-238
+L288-304 replace
+PASS P1-08: a raw or verified-only instance invokes no teacher operation; a teacher-dependent one may
+PASS N11-01: the plain confirmation under kl, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_then_onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under kl_verified, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under onpol, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under raw, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under teacher_answer_ce, with every map site failed, is trained and scored
+PASS N11-01: the plain confirmation under verified_ce, with every map site failed, is trained and scored
+PASS P1-08: pure early on-policy recovery runs with no admitted static teacher target
+PASS P1-08: a verified-answer recipe is confirmed with the teacher cache failed
+PASS P1-08: a teacher-only recipe is confirmed with no admitted verified answers
+PASS P1-08: a recipe needing verified answers waits without them
+PASS N10-03 S04: a pending approval is never exhaustion: the request stays open
+PASS N10-03 S05: blocked training is never exhaustion
+PASS N10-03: attempts made and ended technically, with an exhaustion certificate: OPERATIONAL, the receipt is emitted
+PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independent of LFM2's wait
+PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 210 restricted nodes, no development status changes except downstream of a registered release other than a receipt
+L305-305 == base L240-240
+L306-311 replace
+300 checks, 299 passed. Static and synthetic only; no model was run.
+Traceback (most recent call last):
+  File "/tmp/tmpteou31tg/workflow.py", line 3330, in <module>
+    assert all(results)
+           ^^^^^^^^^^^^
+AssertionError
+=== VERIFIED exact reconstruction 22acbb2d984520387053b03ce89c5f29c9f744d67b2b17770e011efff1805a06 ===

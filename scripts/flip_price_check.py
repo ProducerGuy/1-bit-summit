@@ -1,0 +1,86 @@
+# Pricing one sign flip with the group scale refitted, under the strict format's nonnegative scale.
+# Synthetic numbers only; no model.
+#
+# For signs s, weights w and a PSD matrix H, the error of scale a is 0.5 (w - a s)^T H (w - a s). With
+# r = s^T H w and d = s^T H s > 0 the best legal scale is max(0, r / d), and the reduced error is
+# 0.5 (w^T H w - max(0, r)^2 / d). Flipping sign i gives r' = r - 2 s_i (H w)_i and d' = d - 4 s_i (H s)_i + 4 H_ii,
+# so the loss the flip adds is 0.5 (max(0, r)^2 / d - max(0, r')^2 / d'). The unconstrained ratio r / d is the
+# continuous relaxation and can be negative. When d = 0 (H s = 0 for PSD H, so r = 0), every scale gives the same
+# error and the frozen tie rule picks it. The legal FP16 cost compares the neighbouring representable scales.
+import numpy as np
+
+
+def reduced(w, s, H):
+    r, d = s @ H @ w, s @ H @ s
+    if d <= 1e-15:
+        return 0.5 * w @ H @ w   # null direction: the scale has no effect
+    return 0.5 * (w @ H @ w - max(0.0, r) ** 2 / d)
+
+
+def flip_cost(w, s, H, i, legal=True):
+    r, d = s @ H @ w, s @ H @ s
+    r2 = r - 2 * s[i] * (H @ w)[i]
+    d2 = d - 4 * s[i] * (H @ s)[i] + 4 * H[i, i]
+    f = (lambda x: max(0.0, x)) if legal else (lambda x: x)
+    a = f(r) ** 2 / d if d > 1e-15 else 0.0
+    b = f(r2) ** 2 / d2 if d2 > 1e-15 else 0.0
+    return 0.5 * (a - b)
+
+
+def fp16_error(w, s, H):
+    """The codec objective: the better of the two FP16 values around the legal real scale."""
+    r, d = s @ H @ w, s @ H @ s
+    a = max(0.0, r / d) if d > 1e-15 else 0.0
+    lo = float(np.float16(a))
+    cands = {lo, float(np.nextafter(np.float16(lo), np.float16(np.inf))),
+             float(np.nextafter(np.float16(lo), np.float16(-np.inf)))}
+    return min(0.5 * (w - c * s) @ H @ (w - c * s) for c in cands if c >= 0)
+
+
+fails = 0
+# the worked example: H = I, w = (1, 2), s = (+, +), flip the second sign
+H, w, s = np.eye(2), np.array([1.0, 2.0]), np.array([1.0, 1.0])
+legal, relaxed = flip_cost(w, s, H, 1), flip_cost(w, s, H, 1, legal=False)
+s2 = s.copy(); s2[1] = -1
+true = reduced(w, s2, H) - reduced(w, s, H)
+print(f"worked example: added loss, legal formula {legal:.4f}, unconstrained formula {relaxed:.4f}, "
+      f"direct refit {true:.4f}")
+fails += not (np.isclose(legal, true) and np.isclose(legal, 2.25) and np.isclose(relaxed, 2.0))
+# the same, zero-padded to a group of 128
+Hp, wp, sp = np.eye(128), np.zeros(128), np.ones(128)
+wp[:2] = w
+sp2 = sp.copy(); sp2[1] = -1
+true = reduced(wp, sp2, Hp) - reduced(wp, sp, Hp)
+lp, up = flip_cost(wp, sp, Hp, 1), flip_cost(wp, sp, Hp, 1, legal=False)
+print(f"padded to 128: added loss, legal {lp:.4f}, direct refit {true:.4f}, unconstrained {up:.4f}")
+fails += not (np.isclose(lp, true) and lp > up)
+# random PSD groups: every single flip, with the refit crossing from positive to zero or negative included
+rng = np.random.default_rng(7)
+worst, worst_relaxed, crossings = 0.0, 0.0, 0
+for trial in range(200):
+    n = 128
+    A = rng.standard_normal((n, n // 2))
+    H = A @ A.T / n + 1e-3 * np.eye(n)
+    w = rng.standard_normal(n) * 0.02
+    s = np.sign(rng.standard_normal(n))   # random signs, so r can be small or negative
+    base = reduced(w, s, H)
+    for i in range(n):
+        t = s.copy(); t[i] = -t[i]
+        worst = max(worst, abs(flip_cost(w, s, H, i) - (reduced(w, t, H) - base)))
+        worst_relaxed = max(worst_relaxed, abs(flip_cost(w, s, H, i, legal=False) - (reduced(w, t, H) - base)))
+        crossings += (s @ H @ w > 0) != (t @ H @ w > 0)
+print(f"random groups: 25,600 flips, {crossings} cross the sign of r; largest error of the legal formula {worst:.2e}, "
+      f"of the unconstrained formula {worst_relaxed:.2e}")
+fails += worst > 1e-10 or crossings == 0 or worst_relaxed < 1e-6
+# a PSD null direction: H s = 0 gives d = 0, and every scale has the same error
+u = np.ones(4) / 2
+H = np.eye(4) - np.outer(u, u)   # PSD, with null vector (1, 1, 1, 1)
+w, s = np.array([0.3, -0.1, 0.2, 0.4]), np.ones(4)
+errs = [0.5 * (w - a * s) @ H @ (w - a * s) for a in (0.0, 0.5, 2.0)]
+print(f"null direction: d = {s @ H @ s:.1e}, r = {s @ H @ w:.1e}, error at scales 0, 0.5, 2: {np.round(errs, 12)}")
+fails += not np.allclose(errs, errs[0])
+# the legal FP16 codec objective never undercuts the real-valued legal optimum
+w, s, H = rng.standard_normal(128) * 0.03, np.sign(rng.standard_normal(128)), np.eye(128)
+print(f"FP16 refit: real legal error {reduced(w, s, H):.8f}, best neighbouring FP16 scale {fp16_error(w, s, H):.8f}")
+fails += fp16_error(w, s, H) < reduced(w, s, H) - 1e-15
+print("all checks pass" if not fails else f"{fails} checks FAIL")

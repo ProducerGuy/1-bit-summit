@@ -19,7 +19,7 @@ Admission and identity, for every row: an instance enters a reader only under it
 | ADMIT_TRAW | Source corpus and admitted raw text: admitted raw text, per family | SCREEN, SCREEN.static | RAW_ASM (always) | steward_priv to dev | qwen | required by every reader |
 | ADMIT_TRAW.lfm2 | Source corpus and admitted raw text: admitted raw text, per family | SCREEN, SCREEN.static | RAW_ASM.lfm2 (always) | steward_priv to dev | lfm2 | required by every reader |
 | ADMIT_TRAW.lfm3 | Source corpus and admitted raw text: admitted raw text, per family | SCREEN, SCREEN.static | RAW_ASM.lfm3 (always) | steward_priv to dev | lfm3 | required by every reader |
-| ADMIT_VAUDIT.1 | Calibration T: reserve audit panel | V_ALLOC.1 | A4.4audit (auditV, fwd, teacherQ; always) | steward_priv to reserve_audit | qwen | required by every reader |
+| ADMIT_VAUDIT.1 | Calibration T: reserve audit panel | V_ALLOC.1 | A4.4audit (auditV, fwd; always) | steward_priv to reserve_audit | qwen | required by every reader |
 | ADMIT_VPILOT | Calibration T: reserve pilot V_pilot | SCREEN, SCREEN.static | A1.4 (fwd, kl, pilotV, readD, teacherQ; always); A2.4 (fwd, pack, pilotV, teacherQ; always); A4.1Lf.cov (fwd, interv, kl, pilotV, readD, teacherQ; always); A4.1Lf.rtn (fwd, interv, kl, pilotV, readD, teacherQ; always) | steward_priv to dev | qwen | required by every reader |
 | ADMIT_VSELECT.1 | Calibration T: selection panel | V_ALLOC.1 | V_READY (always) | steward_priv to dev | qwen | required by every reader |
 | ADMIT_VSELECT.2 | Calibration T: selection panel | V_ALLOC.2 | A4.7sel (fwd, kl, selVfresh, teacherQ; always); F1s.v2 (always) | steward_priv to dev | qwen | required by every reader |
@@ -106,7 +106,7 @@ Admission and identity, for every row: an instance enters a reader only under it
 | R_SCORE.lfm2 | Score artifacts: R score record keyed by claim, cohort and lineage | A5.lfm2.score | BROAD_CLAIM.lfm2 (always) | evaluator to adjudicator | lfm2 | required by every reader |
 | R_SCORE.lfm3 | Score artifacts: R score record keyed by claim, cohort and lineage | A5.lfm3.score | BROAD_CLAIM.lfm3 (always) | evaluator to adjudicator | lfm3 | required by every reader |
 | R_SCORE.qwen | Score artifacts: R score record keyed by claim, cohort and lineage | A3.score.boole, A3.score.prism, A4.5score | BROAD_CLAIM.qwen (always) | evaluator to adjudicator | qwen | required by every reader |
-| SELECTED_SET | Experiment and recipe registry: locked compared set, to the reserve auditor | A4.4 | A4.4audit (auditV, fwd, teacherQ; always) | dev to reserve_audit | qwen, formula | required by every reader |
+| SELECTED_SET | Experiment and recipe registry: locked compared set, to the reserve auditor | A4.4 | A4.4audit (auditV, fwd; always) | dev to reserve_audit | qwen, formula | required by every reader |
 | STAGE1.boole | Packed file or checkpoint: recovery stage-1 checkpoint | A3.4 | A3.ckptsel.boole (fwd, kl, selV, teacherQ; always) | dev to dev | qwen, boole | required by every reader |
 | STAGE1.prism | Packed file or checkpoint: recovery stage-1 checkpoint | A3.1 | A3.ckptsel.prism (fwd, kl, selV, teacherQ; always) | dev to dev | qwen, prism | required by every reader |
 | STAGE2.prism | Packed file or checkpoint: recovery stage-2 checkpoint | A3.2 | A3.ckptsel.prism2 (fwd, kl, selV, teacherQ; always) | dev to dev | qwen, prism | required by every reader |
@@ -185,228 +185,228 @@ Admission and identity, for every row: an instance enters a reader only under it
 
 ## 2. Requirements outside the graph's ports, per model-executing task
 
-Every task below also needs: the pinned executable stack of its operations (runtime source and build, numerical libraries, dependency lock, kernel and device configuration; inventory class: runtime source), validated before the task's first invocation; the model configuration and tokenizer of every model it loads; the registered device class and its operating system identity; the principal of its role, verified by the gate; and its campaign authorization, resting directly on D1, D2 and the installed gate (GATE_READY). A task with no model operation needs only its script runtime and role principal. "Executes on" names the artifact the task loads or starts from: a verified initializer (version 0 of its context's checkpoint chain) for every training task, otherwise the file, checkpoint, cohort or batch it reads. Temporary training state (optimizer, sampler and random state, restart artifacts) is kept with the run and never published.
+Every task below also needs: the pinned executable stack of its operations (runtime source and build, numerical libraries, dependency lock, kernel and device configuration; inventory class: runtime source), validated before the task's first invocation; the model configuration and tokenizer of every model it loads; the registered device class and its operating system identity; the principal of its role, verified by the gate; and its campaign authorization, resting directly on D1, D2 and the installed gate (GATE_READY). A task with no model operation needs only its script runtime and role principal. "Operands" names every artifact the task loads, with its role (`workflow.py`, OPERAND_ROLE_SET): a verified initializer (version 0 of its context's checkpoint chain) for every training task; the reference teacher, the exact parent that its teacher queries or KL read; a teacher output, stored outputs that authorize reading them and never a query; a comparison file or an atlas or floor it is measured against; an admitted tool or admitted data; and the subject, the file, checkpoint, cohort or batch the operation acts on. An ancestor that is not listed is never an operand. Temporary training state (optimizer, sampler and random state, restart artifacts) is kept with the run and never published.
 
-| Task | Role | Scope | Operations | Campaign | Floor | Executes on | Temporary training state | Retention |
+| Task | Role | Scope | Operations | Campaign | Floor | Operands (role) | Temporary training state | Retention |
 |---|---|---|---|---|---|---|---|---|
-| A1.1 | dev | qwen | fwdFix | RA_ref | none | B1 | none | development evidence |
-| A1.2c | dev | qwen | fwdFix | RA_ref | none | FIXTURE, RTN | none | development evidence |
-| A1.3parent | evaluator | qwen | score | RA_eval | none | F0 | none | restricted evidence |
-| A1.3rel.boole | evaluator | qwen | score | RA_eval | none | F0rel.boole | none | restricted evidence |
-| A1.3rel.prism | evaluator | qwen, prism | score | RA_eval | none | F0rel.prism | none | restricted evidence |
-| A1.3tern | evaluator | qwen | score | RA_eval | none | A1.2import.tern | none | restricted evidence |
-| A1.4 | dev | qwen | fwd, kl, pilotV, readD, teacherQ | RA_pilot | none | A1.1, PILOT_PAIR | none | development evidence |
-| A1.5 | dev | qwen | readT, teacherQ, train | RA_pilot | none | INIT.A1.5 | kept with the run | development evidence |
-| A1.5desc | steward_priv | qwen | embed | RA_data | none | A1.5gen, screen embedding model | none | steward record |
-| A1.5gen | dev | qwen | genTeacher, teacherQ | RA_data | none | A1.1 | none | development evidence |
-| A1.7 | dev | qwen | teacherQ, train | RA_pilot | none | INIT.A1.7 | kept with the run | development evidence |
-| A2.3 | dev | qwen, prism | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A1.1, A1.2import.prism, RTN | none | development evidence |
-| A2.3.boole | dev | qwen, boole | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A1.1, A1.2import.boole, RTN | none | development evidence |
-| A2.3pre | dev | qwen, prism | fwdFix, teacherQ | RA_ref | none | A1.1, A1.2import.prism, FIXTURE | none | development evidence |
-| A2.3pre.boole | dev | qwen | fwdFix, teacherQ | RA_ref | none | A1.1, A1.2import.boole, FIXTURE | none | development evidence |
-| A2.4 | dev | qwen, boole | fwd, pack, pilotV, teacherQ | RA_diag | none | A1.1, A1.2import.boole | none | development evidence |
-| A2.4swap | dev | qwen | fwd, interv, readD, teacherQ | RA_diag | B3 | A1.1, A1.2import.prism | none | development evidence |
-| A3.1 | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | INIT.A3.1 | kept with the run | development evidence |
-| A3.2 | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | INIT.A3.2 | kept with the run | development evidence |
-| A3.3early | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | INIT.early | kept with the run | development evidence |
-| A3.3late | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | INIT.late | kept with the run | development evidence |
-| A3.4 | dev | qwen, boole | pack, readTD, teacherQ, train | RA_recovery | none | INIT.A3.4 | kept with the run | development evidence |
-| A3.4b | dev | qwen, boole | pack, readTD, teacherQ, train | RA_recovery | none | INIT.A3.4b | kept with the run | development evidence |
-| A3.anchor.boole | evaluator | qwen, boole | score | RA_eval | none | A2.4adm | none | restricted evidence |
-| A3.ckptsel.boole | dev | qwen, boole | fwd, kl, selV, teacherQ | RA_recovery | none | STAGE1.boole | none | development evidence |
-| A3.ckptsel.prism | dev | qwen, prism | fwd, kl, selV, teacherQ | RA_recovery | none | STAGE1.prism | none | development evidence |
-| A3.ckptsel.prism2 | dev | qwen, prism | fwd, kl, selV, teacherQ | RA_recovery | none | STAGE2.prism | none | development evidence |
-| A3.confirm.boole | dev | qwen, boole | pack, readTD, teacherQ, trainF | RA_recovery | none | INIT.recconf.boole | kept with the run | development evidence |
-| A3.confirm.prism | dev | qwen, prism | pack, readTD, teacherQ, trainF | RA_recovery | none | INIT.recconf.prism | kept with the run | development evidence |
-| A3.score.boole | evaluator | qwen, boole | score | RA_eval | none | A3.confirm.boole | none | restricted evidence |
-| A3.score.prism | evaluator | qwen, prism | score | RA_eval | none | A3.confirm.prism | none | restricted evidence |
-| A3.sel.boole | dev | qwen, boole | fwd, kl, selV, teacherQ | RA_recovery | none | REC_CAND.boole | none | development evidence |
-| A3.sel.prism | dev | qwen, prism | fwd, kl, selV, teacherQ | RA_recovery | none | REC_CAND.prism | none | development evidence |
-| A4.1Lf.cov | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | A1.1, A4.1cov | none | development evidence |
-| A4.1Lf.rtn | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | A1.1, RTN | none | development evidence |
-| A4.1Lr.cov | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.A4.1Lr.cov | kept with the run | development evidence |
-| A4.1Lr.rtn | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.A4.1Lr.rtn | kept with the run | development evidence |
-| A4.1cov | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_diag | none | A1.1 | none | development evidence |
-| A4.2 | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_race | none | A4.1cov | none | development evidence |
-| A4.3 | dev | shared | trainP | RA_pilot | none | INIT.A4.3 | kept with the run | development evidence |
-| A4.4 | dev | qwen, formula | fwd, kl, selV, teacherQ | RA_race | none | ARM_CKPT | none | development evidence |
-| A4.4arm0 | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.race.arm0 | kept with the run | development evidence |
-| A4.4armN | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.race.armN | kept with the run | development evidence |
-| A4.4armRaw | dev | qwen, formula | pack, readTD, train | RA_race | none | INIT.race.armRaw | kept with the run | development evidence |
-| A4.4audit | reserve_audit | qwen, formula | auditV, fwd, teacherQ | RA_race | none | SELECTED_SET | none | restricted evidence |
-| A4.4cut | dev | qwen, formula | fwd, kl, selV, teacherQ | RA_race | none | ARM_CKPT | none | development evidence |
-| A4.4pilot | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.A4.4pilot | kept with the run | development evidence |
-| A4.5score | evaluator | qwen, formula | score | RA_eval | none | A4.5train | none | restricted evidence |
-| A4.5train | dev | qwen, formula | pack, readTD, teacherQ, trainF | RA_race | none | INIT.conf | kept with the run | development evidence |
-| A4.6 | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.race.a46 | kept with the run | development evidence |
-| A4.6einit | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.race.einit | kept with the run | development evidence |
-| A4.6sel | dev | qwen, formula | fwd, kl, selV, teacherQ | RA_race | none | GUIDED_CAND | none | development evidence |
-| A4.7 | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.a47 | kept with the run | development evidence |
-| A4.7sel | dev | qwen, formula | fwd, kl, selVfresh, teacherQ | RA_race | none | A4.7 | none | development evidence |
-| A4.startP6 | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | INIT.A4.startP6 | kept with the run | development evidence |
-| A4.startgen | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_race | none | A1.1 | none | development evidence |
-| A4.startsel | dev | qwen, formula | fwd, kl, selV, teacherQ | RA_race | none | START_CAND | none | development evidence |
-| A5.check350 | dev | lfm2 | fwdFix, trainE | RA_transfer | none | INIT.A5.check350 | kept with the run | development evidence |
-| A5.lfm2.conv | dev | lfm2, formula | pack, readTD, teacher_lfm2, trainF | RA_transfer | none | INIT.lfm2 | kept with the run | development evidence |
-| A5.lfm2.desc | steward_priv | lfm2 | embed | RA_data | none | A5.lfm2.gen, screen embedding model | none | steward record |
-| A5.lfm2.floor | dev | lfm2 | calT_lfm2, fwd, pack, teacher_lfm2 | RA_transfer | none | A5.lfm2.pin | none | development evidence |
-| A5.lfm2.floorscore | evaluator | lfm2 | score_lfm2 | RA_eval | none | A5.lfm2.floor | none | restricted evidence |
-| A5.lfm2.gen | dev | lfm2 | genTeacher_lfm2, teacher_lfm2 | RA_data | none | A5.lfm2.pin | none | development evidence |
-| A5.lfm2.parent | evaluator | lfm2 | scoreParent_lfm2 | RA_eval | none | FAM_LOCK.lfm2 | none | restricted evidence |
-| A5.lfm2.pin | dev | lfm2 | fwdFix | RA_ref | none | LFM2-1.2B parent checkpoint | none | development evidence |
-| A5.lfm2.score | evaluator | lfm2, formula | score_lfm2 | RA_eval | none | A5.lfm2.conv | none | restricted evidence |
-| A5.lfm3.conv | dev | lfm3, formula | pack, readTD, teacher_lfm3, trainF | RA_transfer | none | INIT.lfm3 | kept with the run | development evidence |
-| A5.lfm3.desc | steward_priv | lfm3 | embed | RA_data | none | A5.lfm3.gen, screen embedding model | none | steward record |
-| A5.lfm3.floor | dev | lfm3 | calT_lfm3, fwd, pack, teacher_lfm3 | RA_transfer | none | A5.lfm3.pin | none | development evidence |
-| A5.lfm3.floorscore | evaluator | lfm3 | score_lfm3 | RA_eval | none | A5.lfm3.floor | none | restricted evidence |
-| A5.lfm3.gen | dev | lfm3 | genTeacher_lfm3, teacher_lfm3 | RA_data | none | A5.lfm3.pin | none | development evidence |
-| A5.lfm3.parent | evaluator | lfm3 | scoreParent_lfm3 | RA_eval | none | FAM_LOCK.lfm3 | none | restricted evidence |
-| A5.lfm3.pin | dev | lfm3 | fwdFix | RA_ref | none | LFM3-1.7B parent checkpoint | none | development evidence |
-| A5.lfm3.score | evaluator | lfm3, formula | score_lfm3 | RA_eval | none | A5.lfm3.conv | none | restricted evidence |
-| A6.fresh.T4 | replicator | qwen, formula | pack, readTD, teacherQ, trainF | RA_repl | none | INIT.repfresh.T4 | kept with the run | restricted replica evidence |
-| A6.fresh.T5a | replicator | lfm2, formula | pack, readTD, teacher_lfm2, trainF | RA_repl | none | INIT.repfresh.T5a | kept with the run | restricted replica evidence |
-| A6.fresh.T5b | replicator | lfm3, formula | pack, readTD, teacher_lfm3, trainF | RA_repl | none | INIT.repfresh.T5b | kept with the run | restricted replica evidence |
-| A6.fresh.T8 | replicator | qwen, formula | pack, readTD, teacherQ, trainF | RA_repl | none | INIT.repfresh.T8 | kept with the run | restricted replica evidence |
-| A6.freshscore.T4 | evaluator | qwen, formula | score | RA_eval | none | A6.fresh.T4 | none | restricted evidence |
-| A6.freshscore.T5a | evaluator | lfm2, formula | score_lfm2 | RA_eval | none | A6.fresh.T5a | none | restricted evidence |
-| A6.freshscore.T5b | evaluator | lfm3, formula | score_lfm3 | RA_eval | none | A6.fresh.T5b | none | restricted evidence |
-| A6.freshscore.T8 | evaluator | qwen, formula | score | RA_eval | none | A6.fresh.T8 | none | restricted evidence |
-| A6.replay.T4 | replicator | qwen, formula | pack, readTD, teacherQ, trainF | RA_repl | none | INIT.repreplay.T4 | kept with the run | restricted replica evidence |
-| A6.replay.T5a | replicator | lfm2, formula | pack, readTD, teacher_lfm2, trainF | RA_repl | none | INIT.repreplay.T5a | kept with the run | restricted replica evidence |
-| A6.replay.T5b | replicator | lfm3, formula | pack, readTD, teacher_lfm3, trainF | RA_repl | none | INIT.repreplay.T5b | kept with the run | restricted replica evidence |
-| A6.replay.T8 | replicator | qwen, formula | pack, readTD, teacherQ, trainF | RA_repl | none | INIT.repreplay.T8 | kept with the run | restricted replica evidence |
-| A6.replayscore.T4 | evaluator | qwen, formula | score | RA_eval | none | A6.replay.T4 | none | restricted evidence |
-| A6.replayscore.T5a | evaluator | lfm2, formula | score_lfm2 | RA_eval | none | A6.replay.T5a | none | restricted evidence |
-| A6.replayscore.T5b | evaluator | lfm3, formula | score_lfm3 | RA_eval | none | A6.replay.T5b | none | restricted evidence |
-| A6.replayscore.T8 | evaluator | qwen, formula | score | RA_eval | none | A6.replay.T8 | none | restricted evidence |
-| AUDITSCORE.lfm2 | evaluator | lfm2 | score_lfm2 | RA_eval | none | X2_FILE.lfm2 | none | restricted evidence |
-| AUDITSCORE.lfm3 | evaluator | lfm3 | score_lfm3 | RA_eval | none | X2_FILE.lfm3 | none | restricted evidence |
-| AUDITSCORE.qwen | evaluator | qwen | score | RA_eval | none | X2_FILE | none | restricted evidence |
-| B10model.lfm2 | auditor | lfm2 | audit_lfm2, fwd, interv | RA_map | CHILD.lfm2.struct | PARENT_ATLAS.lfm2, PARENT_PATHS.lfm2, X5.lfm2 | none | restricted evidence |
-| B10model.lfm3 | auditor | lfm3 | audit_lfm3, fwd, interv | RA_map | CHILD.lfm3.struct | PARENT_ATLAS.lfm3, PARENT_PATHS.lfm3, X5.lfm3 | none | restricted evidence |
-| B10model.qwen | auditor | qwen | auditQ, fwd, interv | RA_map | CHILD.qwen.struct | PARENT_ATLAS, PARENT_PATHS, X5 | none | restricted evidence |
-| B10model.relboole | auditor | qwen | auditQ, fwd, interv | RA_map | CHILD.relboole.struct | PARENT_ATLAS, PARENT_PATHS, X5.relboole | none | restricted evidence |
-| B10model.relprism | auditor | qwen, prism | auditQ, fwd, interv | RA_map | CHILD.relprism.struct | PARENT_ATLAS, PARENT_PATHS, X5.relprism | none | restricted evidence |
-| B10parent | auditor | qwen | auditQ, fwd, interv | RA_map | B3 | PARENT_ARCHIVE.qwen | none | restricted evidence |
-| B11.lfm2 | fmap_lfm2 | lfm2 | dict, fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | B13.lfm2.struct, CHILD.lfm2.struct, PARENT_ATLAS.lfm2, X2_FILE.lfm2 | none | restricted evidence |
-| B11.lfm3 | fmap_lfm3 | lfm3 | dict, fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | B13.lfm3.struct, CHILD.lfm3.struct, PARENT_ATLAS.lfm3, X2_FILE.lfm3 | none | restricted evidence |
-| B11.qwen | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct, PARENT_ATLAS, X2_FILE | none | development evidence |
-| B11.relboole | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct, PARENT_ATLAS, RELEASED_FILE.boole | none | development evidence |
-| B11.relprism | dev | qwen, prism | dict, fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct, PARENT_ATLAS, RELEASED_FILE.prism | none | development evidence |
-| B12 | dev | qwen | fwd, readD | RA_map | none | A1.1 | none | development evidence |
-| B13.lfm2.disc | fmap_lfm2 | lfm2 | dict, fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct | none | restricted evidence |
-| B13.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct, LABEL_TOOL | none | restricted evidence |
-| B13.lfm2.gen | evaluator | lfm2 | audit_gen_lfm2 | RA_eval | none | B13.lfm2.lock | none | restricted evidence |
-| B13.lfm2.joint | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct | none | restricted evidence |
-| B13.lfm2.paths | auditor | lfm2 | audit_lfm2, fwd, interv | RA_map | B13.lfm2.struct | B13.lfm2.struct, PARENT_ARCHIVE.lfm2 | none | restricted evidence |
-| B13.lfm2.roletest | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct | none | restricted evidence |
-| B13.lfm2.sites | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct | none | restricted evidence |
-| B13.lfm2.struct | fmap_lfm2 | lfm2 | fwd, readD_lfm2 | RA_map | none | A5.lfm2.pin | none | restricted evidence |
-| B13.lfm3.disc | fmap_lfm3 | lfm3 | dict, fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct | none | restricted evidence |
-| B13.lfm3.discmodel | fmap_lfm3 | lfm3 | fwd, labelModel, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct, LABEL_TOOL | none | restricted evidence |
-| B13.lfm3.gen | evaluator | lfm3 | audit_gen_lfm3 | RA_eval | none | B13.lfm3.lock | none | restricted evidence |
-| B13.lfm3.joint | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct | none | restricted evidence |
-| B13.lfm3.paths | auditor | lfm3 | audit_lfm3, fwd, interv | RA_map | B13.lfm3.struct | B13.lfm3.struct, PARENT_ARCHIVE.lfm3 | none | restricted evidence |
-| B13.lfm3.roletest | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct | none | restricted evidence |
-| B13.lfm3.sites | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct | none | restricted evidence |
-| B13.lfm3.struct | fmap_lfm3 | lfm3 | fwd, readD_lfm3 | RA_map | none | A5.lfm3.pin | none | restricted evidence |
-| B2.screen | steward_priv | shared | embed | RA_data | none | candidate source batch, screen embedding model | none | steward record |
-| B3 | dev | qwen | fwd, readD, teacherQ | RA_ref | none | A1.1 | none | development evidence |
-| B3.parity | dev | qwen | fwdFix | RA_ref | none | B1 | none | development evidence |
-| B4.basis | dev | qwen | dict, fwd, readD | RA_map | B3 | A1.1 | none | development evidence |
-| B4d | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1, A1.2import.prism, RTN | none | development evidence |
-| B4d.boole | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1, A1.2import.boole, RTN | none | development evidence |
-| B4p | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 | none | development evidence |
-| B5native | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 | none | development evidence |
-| B5overlay | dev | qwen | dict, fwd, readD | RA_map | B3 | A1.1 | none | development evidence |
-| B6model | dev | qwen | fwd, labelModel, readD | RA_map | B3 | A1.1, LABEL_TOOL | none | development evidence |
-| B6native | dev | qwen | fwd, readD | RA_map | B3 | A1.1 | none | development evidence |
-| B7cov | dev | qwen | fwd, readD | RA_map | none | A1.1 | none | development evidence |
-| B7sem | dev | qwen | fwd, readD | RA_map | none | A1.1 | none | development evidence |
-| B8.confirm | dev | qwen | fwd, interv, readD | RA_map | B3 | A1.1 | none | development evidence |
-| B8.first | dev | qwen | dict, fwd, interv, readD | RA_map | B3 | A1.1 | none | development evidence |
-| B8.roletest | dev | qwen | fwd, interv, readD | RA_map | B3 | A1.1 | none | development evidence |
-| B8.site | dev | qwen | dict, fwd, interv, readD | RA_map | B3 | A1.1 | none | development evidence |
-| B9 | dev | qwen | fwd, interv, readD | RA_map | B3 | A1.1 | none | development evidence |
-| CHILD.lfm2.disc | fmap_lfm2 | lfm2 | dict, fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct | none | restricted evidence |
-| CHILD.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct, LABEL_TOOL | none | restricted evidence |
-| CHILD.lfm2.joint | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct | none | restricted evidence |
-| CHILD.lfm2.roletest | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct | none | restricted evidence |
-| CHILD.lfm2.sites | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct | none | restricted evidence |
-| CHILD.lfm2.struct | fmap_lfm2 | lfm2 | fwd, readD_lfm2 | RA_map | none | X2_FILE.lfm2 | none | restricted evidence |
-| CHILD.lfm3.disc | fmap_lfm3 | lfm3 | dict, fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct | none | restricted evidence |
-| CHILD.lfm3.discmodel | fmap_lfm3 | lfm3 | fwd, labelModel, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct, LABEL_TOOL | none | restricted evidence |
-| CHILD.lfm3.joint | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct | none | restricted evidence |
-| CHILD.lfm3.roletest | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct | none | restricted evidence |
-| CHILD.lfm3.sites | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct | none | restricted evidence |
-| CHILD.lfm3.struct | fmap_lfm3 | lfm3 | fwd, readD_lfm3 | RA_map | none | X2_FILE.lfm3 | none | restricted evidence |
-| CHILD.qwen.disc | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct | none | development evidence |
-| CHILD.qwen.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct, LABEL_TOOL | none | development evidence |
-| CHILD.qwen.joint | dev | qwen | fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct | none | development evidence |
-| CHILD.qwen.roletest | dev | qwen | fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct | none | development evidence |
-| CHILD.qwen.sites | dev | qwen | fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct | none | development evidence |
-| CHILD.qwen.struct | dev | qwen | fwd, readD | RA_map | none | X2_FILE | none | development evidence |
-| CHILD.relboole.disc | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
-| CHILD.relboole.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct, LABEL_TOOL | none | development evidence |
-| CHILD.relboole.joint | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
-| CHILD.relboole.roletest | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
-| CHILD.relboole.sites | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct | none | development evidence |
-| CHILD.relboole.struct | dev | qwen | fwd, readD | RA_map | none | RELEASED_FILE.boole | none | development evidence |
-| CHILD.relprism.disc | dev | qwen, prism | dict, fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
-| CHILD.relprism.discmodel | dev | qwen, prism | fwd, labelModel, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct, LABEL_TOOL | none | development evidence |
-| CHILD.relprism.joint | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
-| CHILD.relprism.roletest | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
-| CHILD.relprism.sites | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct | none | development evidence |
-| CHILD.relprism.struct | dev | qwen, prism | fwd, readD | RA_map | none | RELEASED_FILE.prism | none | development evidence |
-| ENG_PIN | dev | lfm2 | fwdFix | RA_ref | none | LFM2-350M engineering checkpoint | none | development evidence |
-| H_CONFIRM.lfm2 | H | lfm2 | scoreH_lfm2 | RA_eval | none | CLAIM_CAND.lfm2 | none | restricted evidence |
-| H_CONFIRM.lfm3 | H | lfm3 | scoreH_lfm3 | RA_eval | none | CLAIM_CAND.lfm3 | none | restricted evidence |
-| H_CONFIRM.qwen | H | qwen | scoreH_qwen | RA_eval | none | CLAIM_CAND.qwen | none | restricted evidence |
-| H_SCREEN.lfm2 | steward_priv | lfm2 | embed | RA_data | none | H_AUTHOR.lfm2, screen embedding model | none | steward record |
-| H_SCREEN.lfm3 | steward_priv | lfm3 | embed | RA_data | none | H_AUTHOR.lfm3, screen embedding model | none | steward record |
-| H_SCREEN.qwen | steward_priv | qwen | embed | RA_data | none | H_AUTHOR.qwen, screen embedding model | none | steward record |
-| ONDESC.a47 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.a47, screen embedding model | none | steward record |
-| ONDESC.conf | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.conf, screen embedding model | none | steward record |
-| ONDESC.early | steward_priv | qwen, prism | embed | RA_data | none | ONGEN.early, screen embedding model | none | steward record |
-| ONDESC.late | steward_priv | qwen, prism | embed | RA_data | none | ONGEN.late, screen embedding model | none | steward record |
-| ONDESC.lfm2 | steward_priv | lfm2, formula | embed | RA_data | none | ONGEN.lfm2, screen embedding model | none | steward record |
-| ONDESC.lfm3 | steward_priv | lfm3, formula | embed | RA_data | none | ONGEN.lfm3, screen embedding model | none | steward record |
-| ONDESC.race | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.race, screen embedding model | none | steward record |
-| ONDESC.recconf.prism | steward_priv | qwen, prism | embed | RA_data | none | ONGEN.recconf.prism, screen embedding model | none | steward record |
-| ONDESC.repfresh.T4 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.repfresh.T4, screen embedding model | none | steward record |
-| ONDESC.repfresh.T5a | steward_priv | lfm2, formula | embed | RA_data | none | ONGEN.repfresh.T5a, screen embedding model | none | steward record |
-| ONDESC.repfresh.T5b | steward_priv | lfm3, formula | embed | RA_data | none | ONGEN.repfresh.T5b, screen embedding model | none | steward record |
-| ONDESC.repfresh.T8 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.repfresh.T8, screen embedding model | none | steward record |
-| ONDESC.repreplay.T4 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.repreplay.T4, screen embedding model | none | steward record |
-| ONDESC.repreplay.T5a | steward_priv | lfm2, formula | embed | RA_data | none | ONGEN.repreplay.T5a, screen embedding model | none | steward record |
-| ONDESC.repreplay.T5b | steward_priv | lfm3, formula | embed | RA_data | none | ONGEN.repreplay.T5b, screen embedding model | none | steward record |
-| ONDESC.repreplay.T8 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.repreplay.T8, screen embedding model | none | steward record |
-| ONGEN.a47 | dev | qwen, formula | genStudent | RA_race | none | CKPT.a47 | none | development evidence |
-| ONGEN.conf | dev | qwen, formula | genStudent | RA_race | none | CKPT.conf | none | development evidence |
-| ONGEN.early | dev | qwen, prism | genStudent | RA_recovery | none | CKPT.early | none | development evidence |
-| ONGEN.late | dev | qwen, prism | genStudent | RA_recovery | none | CKPT.late | none | development evidence |
-| ONGEN.lfm2 | dev | lfm2, formula | genStudent | RA_transfer | none | CKPT.lfm2 | none | development evidence |
-| ONGEN.lfm3 | dev | lfm3, formula | genStudent | RA_transfer | none | CKPT.lfm3 | none | development evidence |
-| ONGEN.race | dev | qwen, formula | genStudent | RA_race | none | CKPT.race | none | development evidence |
-| ONGEN.recconf.prism | dev | qwen, prism | genStudent | RA_recovery | none | CKPT.recconf.prism | none | development evidence |
-| ONGEN.repfresh.T4 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repfresh.T4 | none | restricted replica evidence |
-| ONGEN.repfresh.T5a | replicator | lfm2, formula | genStudent | RA_repl | none | CKPT.repfresh.T5a | none | restricted replica evidence |
-| ONGEN.repfresh.T5b | replicator | lfm3, formula | genStudent | RA_repl | none | CKPT.repfresh.T5b | none | restricted replica evidence |
-| ONGEN.repfresh.T8 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repfresh.T8 | none | restricted replica evidence |
-| ONGEN.repreplay.T4 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repreplay.T4 | none | restricted replica evidence |
-| ONGEN.repreplay.T5a | replicator | lfm2, formula | genStudent | RA_repl | none | CKPT.repreplay.T5a | none | restricted replica evidence |
-| ONGEN.repreplay.T5b | replicator | lfm3, formula | genStudent | RA_repl | none | CKPT.repreplay.T5b | none | restricted replica evidence |
-| ONGEN.repreplay.T8 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repreplay.T8 | none | restricted replica evidence |
-| PROXY_PIN | dev | shared | fwdFix | RA_ref | none | SmolLM2-135M proxy checkpoint | none | development evidence |
-| SCREEN | steward_priv | shared | embed | RA_data | none | candidate source batch, screen embedding model | none | steward record |
-| T2score.cov | evaluator | qwen, formula | score | RA_eval | none | A4.1cov | none | restricted evidence |
-| T2score.rtn | evaluator | qwen, formula | score | RA_eval | none | RTN | none | restricted evidence |
-| T6_CMP | evaluator | qwen | score | RA_eval | none | T6_REG | none | restricted evidence |
-| T6_CMP.lfm2 | evaluator | lfm2 | score_lfm2 | RA_eval | none | T6_REG | none | restricted evidence |
-| T6_CMP.lfm3 | evaluator | lfm3 | score_lfm3 | RA_eval | none | T6_REG | none | restricted evidence |
-| VA_DESC | steward_priv | shared | embed | RA_data | none | VA_GEN, screen embedding model | none | steward record |
-| VA_DESC.lfm2 | steward_priv | lfm2 | embed | RA_data | none | VA_GEN, screen embedding model | none | steward record |
-| VA_DESC.lfm3 | steward_priv | lfm3 | embed | RA_data | none | VA_GEN, screen embedding model | none | steward record |
+| A1.1 | dev | qwen | fwdFix | RA_ref | none | B1 (subject) | none | development evidence |
+| A1.2c | dev | qwen | fwdFix | RA_ref | none | FIXTURE (admitted data), RTN (subject) | none | development evidence |
+| A1.3parent | evaluator | qwen | score | RA_eval | none | F0 (subject) | none | restricted evidence |
+| A1.3rel.boole | evaluator | qwen | score | RA_eval | none | F0rel.boole (subject) | none | restricted evidence |
+| A1.3rel.prism | evaluator | qwen, prism | score | RA_eval | none | F0rel.prism (subject) | none | restricted evidence |
+| A1.3tern | evaluator | qwen | score | RA_eval | none | A1.2import.tern (subject) | none | restricted evidence |
+| A1.4 | dev | qwen | fwd, kl, pilotV, readD, teacherQ | RA_pilot | none | A1.1 (reference teacher), PILOT_PAIR (comparison file) | none | development evidence |
+| A1.5 | dev | qwen | readT, teacherQ, train | RA_pilot | none | A1.1 (reference teacher), INIT.A1.5 (initializer) | kept with the run | development evidence |
+| A1.5desc | steward_priv | qwen | embed | RA_data | none | A1.5gen (subject), screen embedding model (admitted tool) | none | steward record |
+| A1.5gen | dev | qwen | genTeacher, teacherQ | RA_data | none | A1.1 (reference teacher) | none | development evidence |
+| A1.7 | dev | qwen | teacherQ, train | RA_pilot | none | A1.1 (reference teacher), INIT.A1.7 (initializer) | kept with the run | development evidence |
+| A2.3 | dev | qwen, prism | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A1.1 (reference teacher), A1.2import.prism (comparison file), RTN (atlas or floor) | none | development evidence |
+| A2.3.boole | dev | qwen, boole | fwd, interv, kl, readD, teacherQ | RA_diag | B3 | A1.1 (reference teacher), A1.2import.boole (comparison file), RTN (atlas or floor) | none | development evidence |
+| A2.3pre | dev | qwen, prism | fwdFix, teacherQ | RA_ref | none | A1.1 (reference teacher), A1.2import.prism (comparison file), FIXTURE (admitted data) | none | development evidence |
+| A2.3pre.boole | dev | qwen | fwdFix, teacherQ | RA_ref | none | A1.1 (reference teacher), A1.2import.boole (comparison file), FIXTURE (admitted data) | none | development evidence |
+| A2.4 | dev | qwen, boole | fwd, pack, pilotV, teacherQ | RA_diag | none | A1.1 (reference teacher), A1.2import.boole (comparison file) | none | development evidence |
+| A2.4swap | dev | qwen | fwd, interv, readD, teacherQ | RA_diag | B3 | A1.1 (reference teacher), A1.2import.prism (comparison file) | none | development evidence |
+| A3.1 | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | A1.1 (reference teacher), INIT.A3.1 (initializer) | kept with the run | development evidence |
+| A3.2 | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | A1.1 (reference teacher), INIT.A3.2 (initializer) | kept with the run | development evidence |
+| A3.3early | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | A1.1 (reference teacher), INIT.early (initializer) | kept with the run | development evidence |
+| A3.3late | dev | qwen, prism | pack, readTD, teacherQ, train | RA_recovery | none | A1.1 (reference teacher), INIT.late (initializer) | kept with the run | development evidence |
+| A3.4 | dev | qwen, boole | pack, readTD, teacherQ, train | RA_recovery | none | A1.1 (reference teacher), INIT.A3.4 (initializer) | kept with the run | development evidence |
+| A3.4b | dev | qwen, boole | pack, readTD, teacherQ, train | RA_recovery | none | A1.1 (reference teacher), INIT.A3.4b (initializer) | kept with the run | development evidence |
+| A3.anchor.boole | evaluator | qwen, boole | score | RA_eval | none | A2.4adm (subject) | none | restricted evidence |
+| A3.ckptsel.boole | dev | qwen, boole | fwd, kl, selV, teacherQ | RA_recovery | none | A1.1 (reference teacher), STAGE1.boole (subject) | none | development evidence |
+| A3.ckptsel.prism | dev | qwen, prism | fwd, kl, selV, teacherQ | RA_recovery | none | A1.1 (reference teacher), STAGE1.prism (subject) | none | development evidence |
+| A3.ckptsel.prism2 | dev | qwen, prism | fwd, kl, selV, teacherQ | RA_recovery | none | A1.1 (reference teacher), STAGE2.prism (subject) | none | development evidence |
+| A3.confirm.boole | dev | qwen, boole | pack, readTD, teacherQ, trainF | RA_recovery | none | A1.1 (reference teacher), INIT.recconf.boole (initializer) | kept with the run | development evidence |
+| A3.confirm.prism | dev | qwen, prism | pack, readTD, teacherQ, trainF | RA_recovery | none | A1.1 (reference teacher), INIT.recconf.prism (initializer) | kept with the run | development evidence |
+| A3.score.boole | evaluator | qwen, boole | score | RA_eval | none | A3.confirm.boole (subject) | none | restricted evidence |
+| A3.score.prism | evaluator | qwen, prism | score | RA_eval | none | A3.confirm.prism (subject) | none | restricted evidence |
+| A3.sel.boole | dev | qwen, boole | fwd, kl, selV, teacherQ | RA_recovery | none | A1.1 (reference teacher), REC_CAND.boole (subject) | none | development evidence |
+| A3.sel.prism | dev | qwen, prism | fwd, kl, selV, teacherQ | RA_recovery | none | A1.1 (reference teacher), REC_CAND.prism (subject) | none | development evidence |
+| A4.1Lf.cov | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | A1.1 (reference teacher), A4.1cov (atlas or floor) | none | development evidence |
+| A4.1Lf.rtn | dev | qwen, formula | fwd, interv, kl, pilotV, readD, teacherQ | RA_diag | B3 | A1.1 (reference teacher), RTN (atlas or floor) | none | development evidence |
+| A4.1Lr.cov | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.A4.1Lr.cov (initializer) | kept with the run | development evidence |
+| A4.1Lr.rtn | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.A4.1Lr.rtn (initializer) | kept with the run | development evidence |
+| A4.1cov | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_diag | none | A1.1 (reference teacher) | none | development evidence |
+| A4.2 | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_race | none | A1.1 (reference teacher), A4.1cov (atlas or floor), RTN (atlas or floor) | none | development evidence |
+| A4.3 | dev | shared | trainP | RA_pilot | none | INIT.A4.3 (initializer) | kept with the run | development evidence |
+| A4.4 | dev | qwen, formula | fwd, kl, selV, teacherQ | RA_race | none | A1.1 (reference teacher), ARM_CKPT (subject) | none | development evidence |
+| A4.4arm0 | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.race.arm0 (initializer) | kept with the run | development evidence |
+| A4.4armN | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.race.armN (initializer) | kept with the run | development evidence |
+| A4.4armRaw | dev | qwen, formula | pack, readTD, train | RA_race | none | INIT.race.armRaw (initializer) | kept with the run | development evidence |
+| A4.4audit | reserve_audit | qwen, formula | auditV, fwd | RA_race | none | SELECTED_SET (subject) | none | restricted evidence |
+| A4.4cut | dev | qwen, formula | fwd, kl, selV, teacherQ | RA_race | none | A1.1 (reference teacher), ARM_CKPT (subject) | none | development evidence |
+| A4.4pilot | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.A4.4pilot (initializer) | kept with the run | development evidence |
+| A4.5score | evaluator | qwen, formula | score | RA_eval | none | A4.5train (subject) | none | restricted evidence |
+| A4.5train | dev | qwen, formula | pack, readTD, teacherQ, trainF | RA_race | none | A1.1 (reference teacher), INIT.conf (initializer) | kept with the run | development evidence |
+| A4.6 | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.race.a46 (initializer) | kept with the run | development evidence |
+| A4.6einit | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.race.einit (initializer) | kept with the run | development evidence |
+| A4.6sel | dev | qwen, formula | fwd, kl, selV, teacherQ | RA_race | none | A1.1 (reference teacher), GUIDED_CAND (subject) | none | development evidence |
+| A4.7 | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.a47 (initializer) | kept with the run | development evidence |
+| A4.7sel | dev | qwen, formula | fwd, kl, selVfresh, teacherQ | RA_race | none | A1.1 (reference teacher), A4.7 (subject) | none | development evidence |
+| A4.startP6 | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.A4.startP6 (initializer) | kept with the run | development evidence |
+| A4.startgen | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_race | none | A1.1 (reference teacher) | none | development evidence |
+| A4.startsel | dev | qwen, formula | fwd, kl, selV, teacherQ | RA_race | none | A1.1 (reference teacher), START_CAND (subject) | none | development evidence |
+| A5.check350 | dev | lfm2 | fwdFix, trainE | RA_transfer | none | INIT.A5.check350 (initializer) | kept with the run | development evidence |
+| A5.lfm2.conv | dev | lfm2, formula | pack, readTD, teacher_lfm2, trainF | RA_transfer | none | A5.lfm2.pin (reference teacher), INIT.lfm2 (initializer) | kept with the run | development evidence |
+| A5.lfm2.desc | steward_priv | lfm2 | embed | RA_data | none | A5.lfm2.gen (subject), screen embedding model (admitted tool) | none | steward record |
+| A5.lfm2.floor | dev | lfm2 | calT_lfm2, fwd, pack, teacher_lfm2 | RA_transfer | none | A5.lfm2.pin (reference teacher) | none | development evidence |
+| A5.lfm2.floorscore | evaluator | lfm2 | score_lfm2 | RA_eval | none | A5.lfm2.floor (subject) | none | restricted evidence |
+| A5.lfm2.gen | dev | lfm2 | genTeacher_lfm2, teacher_lfm2 | RA_data | none | A5.lfm2.pin (reference teacher) | none | development evidence |
+| A5.lfm2.parent | evaluator | lfm2 | scoreParent_lfm2 | RA_eval | none | FAM_LOCK.lfm2 (subject) | none | restricted evidence |
+| A5.lfm2.pin | dev | lfm2 | fwdFix | RA_ref | none | LFM2-1.2B parent checkpoint (subject) | none | development evidence |
+| A5.lfm2.score | evaluator | lfm2, formula | score_lfm2 | RA_eval | none | A5.lfm2.conv (subject) | none | restricted evidence |
+| A5.lfm3.conv | dev | lfm3, formula | pack, readTD, teacher_lfm3, trainF | RA_transfer | none | A5.lfm3.pin (reference teacher), INIT.lfm3 (initializer) | kept with the run | development evidence |
+| A5.lfm3.desc | steward_priv | lfm3 | embed | RA_data | none | A5.lfm3.gen (subject), screen embedding model (admitted tool) | none | steward record |
+| A5.lfm3.floor | dev | lfm3 | calT_lfm3, fwd, pack, teacher_lfm3 | RA_transfer | none | A5.lfm3.pin (reference teacher) | none | development evidence |
+| A5.lfm3.floorscore | evaluator | lfm3 | score_lfm3 | RA_eval | none | A5.lfm3.floor (subject) | none | restricted evidence |
+| A5.lfm3.gen | dev | lfm3 | genTeacher_lfm3, teacher_lfm3 | RA_data | none | A5.lfm3.pin (reference teacher) | none | development evidence |
+| A5.lfm3.parent | evaluator | lfm3 | scoreParent_lfm3 | RA_eval | none | FAM_LOCK.lfm3 (subject) | none | restricted evidence |
+| A5.lfm3.pin | dev | lfm3 | fwdFix | RA_ref | none | LFM3-1.7B parent checkpoint (subject) | none | development evidence |
+| A5.lfm3.score | evaluator | lfm3, formula | score_lfm3 | RA_eval | none | A5.lfm3.conv (subject) | none | restricted evidence |
+| A6.fresh.T4 | replicator | qwen, formula | pack, readTD, teacherQ, trainF | RA_repl | none | A1.1 (reference teacher), INIT.repfresh.T4 (initializer) | kept with the run | restricted replica evidence |
+| A6.fresh.T5a | replicator | lfm2, formula | pack, readTD, teacher_lfm2, trainF | RA_repl | none | A5.lfm2.pin (reference teacher), INIT.repfresh.T5a (initializer) | kept with the run | restricted replica evidence |
+| A6.fresh.T5b | replicator | lfm3, formula | pack, readTD, teacher_lfm3, trainF | RA_repl | none | A5.lfm3.pin (reference teacher), INIT.repfresh.T5b (initializer) | kept with the run | restricted replica evidence |
+| A6.fresh.T8 | replicator | qwen, formula | pack, readTD, teacherQ, trainF | RA_repl | none | A1.1 (reference teacher), INIT.repfresh.T8 (initializer) | kept with the run | restricted replica evidence |
+| A6.freshscore.T4 | evaluator | qwen, formula | score | RA_eval | none | A6.fresh.T4 (subject) | none | restricted evidence |
+| A6.freshscore.T5a | evaluator | lfm2, formula | score_lfm2 | RA_eval | none | A6.fresh.T5a (subject) | none | restricted evidence |
+| A6.freshscore.T5b | evaluator | lfm3, formula | score_lfm3 | RA_eval | none | A6.fresh.T5b (subject) | none | restricted evidence |
+| A6.freshscore.T8 | evaluator | qwen, formula | score | RA_eval | none | A6.fresh.T8 (subject) | none | restricted evidence |
+| A6.replay.T4 | replicator | qwen, formula | pack, readTD, teacherQ, trainF | RA_repl | none | A1.1 (reference teacher), INIT.repreplay.T4 (initializer) | kept with the run | restricted replica evidence |
+| A6.replay.T5a | replicator | lfm2, formula | pack, readTD, teacher_lfm2, trainF | RA_repl | none | A5.lfm2.pin (reference teacher), INIT.repreplay.T5a (initializer) | kept with the run | restricted replica evidence |
+| A6.replay.T5b | replicator | lfm3, formula | pack, readTD, teacher_lfm3, trainF | RA_repl | none | A5.lfm3.pin (reference teacher), INIT.repreplay.T5b (initializer) | kept with the run | restricted replica evidence |
+| A6.replay.T8 | replicator | qwen, formula | pack, readTD, teacherQ, trainF | RA_repl | none | A1.1 (reference teacher), INIT.repreplay.T8 (initializer) | kept with the run | restricted replica evidence |
+| A6.replayscore.T4 | evaluator | qwen, formula | score | RA_eval | none | A6.replay.T4 (subject) | none | restricted evidence |
+| A6.replayscore.T5a | evaluator | lfm2, formula | score_lfm2 | RA_eval | none | A6.replay.T5a (subject) | none | restricted evidence |
+| A6.replayscore.T5b | evaluator | lfm3, formula | score_lfm3 | RA_eval | none | A6.replay.T5b (subject) | none | restricted evidence |
+| A6.replayscore.T8 | evaluator | qwen, formula | score | RA_eval | none | A6.replay.T8 (subject) | none | restricted evidence |
+| AUDITSCORE.lfm2 | evaluator | lfm2 | score_lfm2 | RA_eval | none | X2_FILE.lfm2 (subject) | none | restricted evidence |
+| AUDITSCORE.lfm3 | evaluator | lfm3 | score_lfm3 | RA_eval | none | X2_FILE.lfm3 (subject) | none | restricted evidence |
+| AUDITSCORE.qwen | evaluator | qwen | score | RA_eval | none | X2_FILE (subject) | none | restricted evidence |
+| B10model.lfm2 | auditor | lfm2 | audit_lfm2, fwd, interv | RA_map | CHILD.lfm2.struct | PARENT_ATLAS.lfm2 (atlas or floor), PARENT_PATHS.lfm2 (teacher output), X5.lfm2 (subject) | none | restricted evidence |
+| B10model.lfm3 | auditor | lfm3 | audit_lfm3, fwd, interv | RA_map | CHILD.lfm3.struct | PARENT_ATLAS.lfm3 (atlas or floor), PARENT_PATHS.lfm3 (teacher output), X5.lfm3 (subject) | none | restricted evidence |
+| B10model.qwen | auditor | qwen | auditQ, fwd, interv | RA_map | CHILD.qwen.struct | PARENT_ATLAS (atlas or floor), PARENT_PATHS (teacher output), X5 (subject) | none | restricted evidence |
+| B10model.relboole | auditor | qwen | auditQ, fwd, interv | RA_map | CHILD.relboole.struct | PARENT_ATLAS (atlas or floor), PARENT_PATHS (teacher output), X5.relboole (subject) | none | restricted evidence |
+| B10model.relprism | auditor | qwen, prism | auditQ, fwd, interv | RA_map | CHILD.relprism.struct | PARENT_ATLAS (atlas or floor), PARENT_PATHS (teacher output), X5.relprism (subject) | none | restricted evidence |
+| B10parent | auditor | qwen | auditQ, fwd, interv | RA_map | B3 | PARENT_ARCHIVE.qwen (teacher output) | none | restricted evidence |
+| B11.lfm2 | fmap_lfm2 | lfm2 | dict, fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | B13.lfm2.struct (atlas or floor), CHILD.lfm2.struct (subject), PARENT_ATLAS.lfm2 (atlas or floor), X2_FILE.lfm2 (subject) | none | restricted evidence |
+| B11.lfm3 | fmap_lfm3 | lfm3 | dict, fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | B13.lfm3.struct (atlas or floor), CHILD.lfm3.struct (subject), PARENT_ATLAS.lfm3 (atlas or floor), X2_FILE.lfm3 (subject) | none | restricted evidence |
+| B11.qwen | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct (subject), PARENT_ATLAS (atlas or floor), X2_FILE (subject) | none | development evidence |
+| B11.relboole | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct (subject), PARENT_ATLAS (atlas or floor), RELEASED_FILE.boole (subject) | none | development evidence |
+| B11.relprism | dev | qwen, prism | dict, fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct (subject), PARENT_ATLAS (atlas or floor), RELEASED_FILE.prism (subject) | none | development evidence |
+| B12 | dev | qwen | fwd, readD | RA_map | none | A1.1 (subject) | none | development evidence |
+| B13.lfm2.disc | fmap_lfm2 | lfm2 | dict, fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct (subject) | none | restricted evidence |
+| B13.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct (subject), LABEL_TOOL (admitted tool) | none | restricted evidence |
+| B13.lfm2.gen | evaluator | lfm2 | audit_gen_lfm2 | RA_eval | none | B13.lfm2.lock (subject) | none | restricted evidence |
+| B13.lfm2.joint | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct (subject) | none | restricted evidence |
+| B13.lfm2.paths | auditor | lfm2 | audit_lfm2, fwd, interv | RA_map | B13.lfm2.struct | B13.lfm2.struct (subject), PARENT_ARCHIVE.lfm2 (teacher output) | none | restricted evidence |
+| B13.lfm2.roletest | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct (subject) | none | restricted evidence |
+| B13.lfm2.sites | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | B13.lfm2.struct | B13.lfm2.struct (subject) | none | restricted evidence |
+| B13.lfm2.struct | fmap_lfm2 | lfm2 | fwd, readD_lfm2 | RA_map | none | A5.lfm2.pin (subject) | none | restricted evidence |
+| B13.lfm3.disc | fmap_lfm3 | lfm3 | dict, fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct (subject) | none | restricted evidence |
+| B13.lfm3.discmodel | fmap_lfm3 | lfm3 | fwd, labelModel, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct (subject), LABEL_TOOL (admitted tool) | none | restricted evidence |
+| B13.lfm3.gen | evaluator | lfm3 | audit_gen_lfm3 | RA_eval | none | B13.lfm3.lock (subject) | none | restricted evidence |
+| B13.lfm3.joint | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct (subject) | none | restricted evidence |
+| B13.lfm3.paths | auditor | lfm3 | audit_lfm3, fwd, interv | RA_map | B13.lfm3.struct | B13.lfm3.struct (subject), PARENT_ARCHIVE.lfm3 (teacher output) | none | restricted evidence |
+| B13.lfm3.roletest | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct (subject) | none | restricted evidence |
+| B13.lfm3.sites | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | B13.lfm3.struct | B13.lfm3.struct (subject) | none | restricted evidence |
+| B13.lfm3.struct | fmap_lfm3 | lfm3 | fwd, readD_lfm3 | RA_map | none | A5.lfm3.pin (subject) | none | restricted evidence |
+| B2.screen | steward_priv | shared | embed | RA_data | none | candidate source batch (admitted data), screen embedding model (admitted tool) | none | steward record |
+| B3 | dev | qwen | fwd, readD, teacherQ | RA_ref | none | A1.1 (reference teacher) | none | development evidence |
+| B3.parity | dev | qwen | fwdFix | RA_ref | none | B1 (subject) | none | development evidence |
+| B4.basis | dev | qwen | dict, fwd, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
+| B4d | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 (reference teacher), A1.2import.prism (comparison file), RTN (atlas or floor) | none | development evidence |
+| B4d.boole | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 (reference teacher), A1.2import.boole (comparison file), RTN (atlas or floor) | none | development evidence |
+| B4p | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 (reference teacher) | none | development evidence |
+| B5native | dev | qwen | fwd, readD, teacherQ | RA_map | none | A1.1 (reference teacher) | none | development evidence |
+| B5overlay | dev | qwen | dict, fwd, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
+| B6model | dev | qwen | fwd, labelModel, readD | RA_map | B3 | A1.1 (subject), LABEL_TOOL (admitted tool) | none | development evidence |
+| B6native | dev | qwen | fwd, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
+| B7cov | dev | qwen | fwd, readD | RA_map | none | A1.1 (subject) | none | development evidence |
+| B7sem | dev | qwen | fwd, readD | RA_map | none | A1.1 (subject) | none | development evidence |
+| B8.confirm | dev | qwen | fwd, interv, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
+| B8.first | dev | qwen | dict, fwd, interv, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
+| B8.roletest | dev | qwen | fwd, interv, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
+| B8.site | dev | qwen | dict, fwd, interv, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
+| B9 | dev | qwen | fwd, interv, readD | RA_map | B3 | A1.1 (subject) | none | development evidence |
+| CHILD.lfm2.disc | fmap_lfm2 | lfm2 | dict, fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct (subject) | none | restricted evidence |
+| CHILD.lfm2.discmodel | fmap_lfm2 | lfm2 | fwd, labelModel, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct (subject), LABEL_TOOL (admitted tool) | none | restricted evidence |
+| CHILD.lfm2.joint | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct (subject) | none | restricted evidence |
+| CHILD.lfm2.roletest | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct (subject) | none | restricted evidence |
+| CHILD.lfm2.sites | fmap_lfm2 | lfm2 | fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | CHILD.lfm2.struct (subject) | none | restricted evidence |
+| CHILD.lfm2.struct | fmap_lfm2 | lfm2 | fwd, readD_lfm2 | RA_map | none | X2_FILE.lfm2 (subject) | none | restricted evidence |
+| CHILD.lfm3.disc | fmap_lfm3 | lfm3 | dict, fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct (subject) | none | restricted evidence |
+| CHILD.lfm3.discmodel | fmap_lfm3 | lfm3 | fwd, labelModel, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct (subject), LABEL_TOOL (admitted tool) | none | restricted evidence |
+| CHILD.lfm3.joint | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct (subject) | none | restricted evidence |
+| CHILD.lfm3.roletest | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct (subject) | none | restricted evidence |
+| CHILD.lfm3.sites | fmap_lfm3 | lfm3 | fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | CHILD.lfm3.struct (subject) | none | restricted evidence |
+| CHILD.lfm3.struct | fmap_lfm3 | lfm3 | fwd, readD_lfm3 | RA_map | none | X2_FILE.lfm3 (subject) | none | restricted evidence |
+| CHILD.qwen.disc | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct (subject) | none | development evidence |
+| CHILD.qwen.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct (subject), LABEL_TOOL (admitted tool) | none | development evidence |
+| CHILD.qwen.joint | dev | qwen | fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct (subject) | none | development evidence |
+| CHILD.qwen.roletest | dev | qwen | fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct (subject) | none | development evidence |
+| CHILD.qwen.sites | dev | qwen | fwd, interv, readD | RA_map | CHILD.qwen.struct | CHILD.qwen.struct (subject) | none | development evidence |
+| CHILD.qwen.struct | dev | qwen | fwd, readD | RA_map | none | X2_FILE (subject) | none | development evidence |
+| CHILD.relboole.disc | dev | qwen | dict, fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct (subject) | none | development evidence |
+| CHILD.relboole.discmodel | dev | qwen | fwd, labelModel, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct (subject), LABEL_TOOL (admitted tool) | none | development evidence |
+| CHILD.relboole.joint | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct (subject) | none | development evidence |
+| CHILD.relboole.roletest | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct (subject) | none | development evidence |
+| CHILD.relboole.sites | dev | qwen | fwd, interv, readD | RA_map | CHILD.relboole.struct | CHILD.relboole.struct (subject) | none | development evidence |
+| CHILD.relboole.struct | dev | qwen | fwd, readD | RA_map | none | RELEASED_FILE.boole (subject) | none | development evidence |
+| CHILD.relprism.disc | dev | qwen, prism | dict, fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct (subject) | none | development evidence |
+| CHILD.relprism.discmodel | dev | qwen, prism | fwd, labelModel, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct (subject), LABEL_TOOL (admitted tool) | none | development evidence |
+| CHILD.relprism.joint | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct (subject) | none | development evidence |
+| CHILD.relprism.roletest | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct (subject) | none | development evidence |
+| CHILD.relprism.sites | dev | qwen, prism | fwd, interv, readD | RA_map | CHILD.relprism.struct | CHILD.relprism.struct (subject) | none | development evidence |
+| CHILD.relprism.struct | dev | qwen, prism | fwd, readD | RA_map | none | RELEASED_FILE.prism (subject) | none | development evidence |
+| ENG_PIN | dev | lfm2 | fwdFix | RA_ref | none | LFM2-350M engineering checkpoint (subject) | none | development evidence |
+| H_CONFIRM.lfm2 | H | lfm2 | scoreH_lfm2 | RA_eval | none | CLAIM_CAND.lfm2 (subject) | none | restricted evidence |
+| H_CONFIRM.lfm3 | H | lfm3 | scoreH_lfm3 | RA_eval | none | CLAIM_CAND.lfm3 (subject) | none | restricted evidence |
+| H_CONFIRM.qwen | H | qwen | scoreH_qwen | RA_eval | none | CLAIM_CAND.qwen (subject) | none | restricted evidence |
+| H_SCREEN.lfm2 | steward_priv | lfm2 | embed | RA_data | none | H_AUTHOR.lfm2 (subject), screen embedding model (admitted tool) | none | steward record |
+| H_SCREEN.lfm3 | steward_priv | lfm3 | embed | RA_data | none | H_AUTHOR.lfm3 (subject), screen embedding model (admitted tool) | none | steward record |
+| H_SCREEN.qwen | steward_priv | qwen | embed | RA_data | none | H_AUTHOR.qwen (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.a47 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.a47 (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.conf | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.conf (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.early | steward_priv | qwen, prism | embed | RA_data | none | ONGEN.early (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.late | steward_priv | qwen, prism | embed | RA_data | none | ONGEN.late (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.lfm2 | steward_priv | lfm2, formula | embed | RA_data | none | ONGEN.lfm2 (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.lfm3 | steward_priv | lfm3, formula | embed | RA_data | none | ONGEN.lfm3 (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.race | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.race (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.recconf.prism | steward_priv | qwen, prism | embed | RA_data | none | ONGEN.recconf.prism (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.repfresh.T4 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.repfresh.T4 (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.repfresh.T5a | steward_priv | lfm2, formula | embed | RA_data | none | ONGEN.repfresh.T5a (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.repfresh.T5b | steward_priv | lfm3, formula | embed | RA_data | none | ONGEN.repfresh.T5b (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.repfresh.T8 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.repfresh.T8 (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.repreplay.T4 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.repreplay.T4 (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.repreplay.T5a | steward_priv | lfm2, formula | embed | RA_data | none | ONGEN.repreplay.T5a (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.repreplay.T5b | steward_priv | lfm3, formula | embed | RA_data | none | ONGEN.repreplay.T5b (subject), screen embedding model (admitted tool) | none | steward record |
+| ONDESC.repreplay.T8 | steward_priv | qwen, formula | embed | RA_data | none | ONGEN.repreplay.T8 (subject), screen embedding model (admitted tool) | none | steward record |
+| ONGEN.a47 | dev | qwen, formula | genStudent | RA_race | none | CKPT.a47 (subject) | none | development evidence |
+| ONGEN.conf | dev | qwen, formula | genStudent | RA_race | none | CKPT.conf (subject) | none | development evidence |
+| ONGEN.early | dev | qwen, prism | genStudent | RA_recovery | none | CKPT.early (subject) | none | development evidence |
+| ONGEN.late | dev | qwen, prism | genStudent | RA_recovery | none | CKPT.late (subject) | none | development evidence |
+| ONGEN.lfm2 | dev | lfm2, formula | genStudent | RA_transfer | none | CKPT.lfm2 (subject) | none | development evidence |
+| ONGEN.lfm3 | dev | lfm3, formula | genStudent | RA_transfer | none | CKPT.lfm3 (subject) | none | development evidence |
+| ONGEN.race | dev | qwen, formula | genStudent | RA_race | none | CKPT.race (subject) | none | development evidence |
+| ONGEN.recconf.prism | dev | qwen, prism | genStudent | RA_recovery | none | CKPT.recconf.prism (subject) | none | development evidence |
+| ONGEN.repfresh.T4 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repfresh.T4 (subject) | none | restricted replica evidence |
+| ONGEN.repfresh.T5a | replicator | lfm2, formula | genStudent | RA_repl | none | CKPT.repfresh.T5a (subject) | none | restricted replica evidence |
+| ONGEN.repfresh.T5b | replicator | lfm3, formula | genStudent | RA_repl | none | CKPT.repfresh.T5b (subject) | none | restricted replica evidence |
+| ONGEN.repfresh.T8 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repfresh.T8 (subject) | none | restricted replica evidence |
+| ONGEN.repreplay.T4 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repreplay.T4 (subject) | none | restricted replica evidence |
+| ONGEN.repreplay.T5a | replicator | lfm2, formula | genStudent | RA_repl | none | CKPT.repreplay.T5a (subject) | none | restricted replica evidence |
+| ONGEN.repreplay.T5b | replicator | lfm3, formula | genStudent | RA_repl | none | CKPT.repreplay.T5b (subject) | none | restricted replica evidence |
+| ONGEN.repreplay.T8 | replicator | qwen, formula | genStudent | RA_repl | none | CKPT.repreplay.T8 (subject) | none | restricted replica evidence |
+| PROXY_PIN | dev | shared | fwdFix | RA_ref | none | SmolLM2-135M proxy checkpoint (subject) | none | development evidence |
+| SCREEN | steward_priv | shared | embed | RA_data | none | candidate source batch (admitted data), screen embedding model (admitted tool) | none | steward record |
+| T2score.cov | evaluator | qwen, formula | score | RA_eval | none | A4.1cov (subject) | none | restricted evidence |
+| T2score.rtn | evaluator | qwen, formula | score | RA_eval | none | RTN (subject) | none | restricted evidence |
+| T6_CMP | evaluator | qwen | score | RA_eval | none | T6_REG (subject) | none | restricted evidence |
+| T6_CMP.lfm2 | evaluator | lfm2 | score_lfm2 | RA_eval | none | T6_REG (subject) | none | restricted evidence |
+| T6_CMP.lfm3 | evaluator | lfm3 | score_lfm3 | RA_eval | none | T6_REG (subject) | none | restricted evidence |
+| VA_DESC | steward_priv | shared | embed | RA_data | none | VA_GEN (subject), screen embedding model (admitted tool) | none | steward record |
+| VA_DESC.lfm2 | steward_priv | lfm2 | embed | RA_data | none | VA_GEN (subject), screen embedding model (admitted tool) | none | steward record |
+| VA_DESC.lfm3 | steward_priv | lfm3 | embed | RA_data | none | VA_GEN (subject), screen embedding model (admitted tool) | none | steward record |
 
 ## 3. Composite subjects and objective profiles
 

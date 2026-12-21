@@ -217,7 +217,9 @@ There are three ways to compare. Each has a known failure mode.
 - one with KL to the parent (the plan's distillation);
 - one with KL plus a feature-preservation term on 4 to 6 middle layers, using the frozen Llama Scope 2 transcoders (sum over features of influence weight × (parent activation − student activation)²).
 
-The test is whether the second run raises retention on the reserve items by more than the project's noise floor of 0.37 points (pooled SD). Importance-weighted survival is reported for both. Running this needs only public dictionaries and existing training code.
+The test is whether the second run raises retention on the reserve items by more than the project's noise floor of 0.37 points (pooled SD).
+
+**Erratum (consensus 16).** The 0.37 points is a between-packing spread on Pipette's separate configuration, not a measured noise floor of the project's ruler; the threshold for this test comes from paired repeated runs on the project's preregistered development panel. The same applies to the floor named in item 2 above. Importance-weighted survival is reported for both. Running this needs only public dictionaries and existing training code.
 
 ## 3. Item 3: mapping the LFM models, and new work since 8 December 2026
 

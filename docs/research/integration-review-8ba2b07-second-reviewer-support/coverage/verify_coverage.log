@@ -1,0 +1,8 @@
+code 7 36620 1290589 complete assigned coverage
+history_a 89 11863 1508725 complete assigned coverage
+history_b 91 10904 1509928 complete assigned coverage
+history_c 127 13107 1509942 complete assigned coverage
+research_a 146 14179 1736600 complete assigned coverage
+research_b 79 11865 1684441 complete assigned coverage
+root 27 5604 1091919 complete assigned coverage
+TOTAL 566 104142 10332144 distinct files / lines / bytes, zero uncovered files or lines

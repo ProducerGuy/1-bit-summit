@@ -1,8 +1,8 @@
-Graph: 655 nodes (10 authorization, 19 decision, 3 disposition, 174 input, 50 predicate, 3 receipt, 3 request, 347 task, 46 trophy), 2151 dependencies.
-Contract: 1e8e355cc60d339a (recorded 1e8e355cc60d339a).
+Graph: 655 nodes (10 authorization, 19 decision, 3 disposition, 174 input, 50 predicate, 3 receipt, 3 request, 347 task, 46 trophy), 2153 dependencies.
+Contract: 552d191bb63522da (recorded 552d191bb63522da).
 PASS Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement
-  477 requirements, 217 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
-PASS Truth tables: each of 477 required components without a valid record, all others present, leaves its consumer unreached
+  480 requirements, 218 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 480 required components without a valid record, all others present, leaves its consumer unreached
 PASS rejects: G01 T1 without actual generation
 PASS rejects: G02 layout without the byte inventory
 PASS rejects: G03 the stock-runtime check under the data campaign
@@ -156,6 +156,8 @@ PASS rejects: F29 native structure rests on the label tool
 PASS rejects: F38 the label record waits for the labelling model again
 PASS rejects: F39 family discovery waits for the labelling model
 PASS rejects: F40 a run authorization loses D1
+PASS rejects: I16g P1 reaches the parent only through its floor
+PASS rejects: I16f P1 loses its RTN floor
 PASS rejects: X01 the a45 receipt rebound to the freeze port
 PASS rejects: X02 an alias of the audit panel under a general admission port
 PASS rejects: X03 the confirmation reads the race's training data
@@ -212,7 +214,7 @@ PASS rejects: E09 a template offered a component no approved profile uses
 PASS rejects: E27 the RTN-floor ladder starts from the covariance floor
 PASS rejects: E28 the engineering check loses its pinned model
 PASS rejects: F3 the proxy pilot loses its pinned proxy model
-  209 of 209 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
+  211 of 211 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
 PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, both tables
 PASS rejects the crosswalk change: C01 a wrong class, role and scope on one port
 PASS rejects the crosswalk change: C02 a changed requiredness and operation text
@@ -291,16 +293,44 @@ PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to T4
 PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to A5.lfm2.conv
 PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to A5.lfm3.conv
 PASS rejects the catalogue amendment: 3F a recipe binding dropped
+PASS rejects the catalogue amendment: W7 a family replica bound to the confirmation instead of its transfer
 PASS rejects the catalogue amendment: 3F an extra recipe binding
+PASS rejects the catalogue amendment: W5 B11.lfm2 names only the family parent, not the child, its structure or the parent atlas
+PASS rejects the catalogue amendment: W6 the stage cut names its ancestor parent instead of the arm checkpoints
+PASS rejects the catalogue amendment: INV the LFM2 floor names the LFM3 parent, an ancestor through F2
+PASS rejects the catalogue amendment: INV an LFM2 replica bound to the Qwen parent
+PASS rejects the catalogue amendment: INV a shared task mixing families
+PASS rejects the catalogue amendment: INV the cut's KL screen without the parent
+PASS rejects the catalogue amendment: INV the selector A3.ckptsel.boole without the parent
+PASS rejects the catalogue amendment: INV the selector A3.ckptsel.prism without the parent
+PASS rejects the catalogue amendment: INV the selector A3.ckptsel.prism2 without the parent
+PASS rejects the catalogue amendment: INV the selector A3.sel.boole without the parent
+PASS rejects the catalogue amendment: INV the selector A3.sel.prism without the parent
+PASS rejects the catalogue amendment: INV the selector A4.4 without the parent
+PASS rejects the catalogue amendment: INV the selector A4.6sel without the parent
+PASS rejects the catalogue amendment: INV the selector A4.7sel without the parent
+PASS rejects the catalogue amendment: INV the selector A4.startsel without the parent
+PASS rejects the catalogue amendment: INV a teacher-distillation stage names only its initializer
+PASS rejects the catalogue amendment: INV a family transfer queries its teacher without binding the family pin
+PASS rejects the catalogue amendment: INV P1 screened without the RTN floor
+PASS rejects the catalogue amendment: INV P1 fitted without the parent
 PASS rejects the catalogue amendment: INV a registry bound as one model
 PASS rejects the catalogue amendment: an initializer's start record loses a prerequisite
+PASS W10: a jointly amended LFM3 claim cohort nesting the LFM2 parent is refused by its family
+PASS INV operand roles: a reviewed role names an identity that is not an operand is refused
+PASS INV operand roles: a floor relabelled as the reference teacher is refused
+PASS INV operand roles: the parent relabelled as a comparison file is refused
+PASS INV operand roles: an unknown role word is refused
+PASS INV A4.2 pair: without valid RTN bytes (failed or blocked) P1 cannot pass; with RTN valid and its T2 score failed or blocked, P1 still runs
 PASS Every registered artifact kind's class and subtype is a row of inventory.md section 1B, and every row is used
 PASS rejects the catalogue amendment: E19 a strict file given a wrong subtype (not in the inventory's vocabulary)
 PASS rejects the catalogue amendment: E35 a strict file given another class (not in the inventory's vocabulary)
 PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
+PASS L15: an earlier schedule issued under another template default is refused as another policy
+PASS The policy identity of an issued schedule covers the key domain, the closures, the subject minima and the operand contract: an edit to any of them is another policy
 PASS W1/W2: the simulator's key for A6.replay.T4 edited to T8 is refused even where recipes coincide
 PASS W1/W2: the simulator's key for A6.replay.T5a edited to A5.lfm3.conv is refused even where recipes coincide
-PASS 3F: both key sources edited consistently are still refused by the graph's handles and families
+PASS 3F: both key sources edited consistently are still refused by the closed key domain
 PASS A plain node hidden in the reviewed map-guided list is refused as stale
 PASS An independence obligation naming a missing node is an error, never vacuously met
 PASS With every decision ruled, every node reaches a status on a lawful schedule
@@ -356,6 +386,26 @@ PASS Rejected fixture: K9 the proxy pilots closed unavailable while the pin is o
 PASS Rejected fixture: K8 a later version rewrites the inherited selection of the candidate it confirms
 PASS Rejected fixture: C4 a failed alternative start stands for a teacher admission that is only delayed
 PASS Rejected fixture: C9 a bare technical failure stands for a terminal admission failure
+PASS Rejected fixture: L2 an issued earlier schedule whose binding was altered
+PASS Rejected fixture: L3 an issued earlier schedule whose inherited certificates were cleared
+PASS Rejected fixture: L4 an issued earlier schedule given a status keyed by a number
+PASS Rejected fixture: L5 an issued earlier schedule given a recipe keyed by a number
+PASS Rejected fixture: an issued earlier schedule whose planned binding was altered
+PASS Rejected fixture: an issued earlier schedule given an unregistered binding map
+PASS Rejected fixture: an issued earlier schedule given a status word the simulator never issues
+PASS Rejected fixture: an issued earlier schedule given a recipe stage that is no approved profile
+PASS Rejected fixture: an issued earlier schedule whose confirmation names no version
+PASS Rejected fixture: an issued earlier schedule whose replica key is not its reviewed key
+PASS Rejected fixture: an issued earlier schedule whose continuation names an unregistered predecessor
+PASS Rejected fixture: L6 the cut closes while both first stages passed with checkpoints
+PASS Rejected fixture: L7 the cut closes while its selection lock is pending
+PASS Rejected fixture: L10 the cut closes while its V check is pending
+PASS Rejected fixture: L14 the cut closes while its floor is pending
+PASS Rejected fixture: the cut closes while an ordinary prerequisite failed rather than passed
+PASS Rejected fixture: L12 one component terminal while another required component only waits
+PASS Rejected fixture: L13 a component terminal while the approval is pending
+PASS Rejected fixture: a named predecessor only pending never closes its continuation
+PASS Rejected fixture: an unnamed continuation closes while a registered predecessor is only pending
 PASS Rejected fixture: C6 the cut closes while the raw first stage is pending
 PASS Rejected fixture: C6b the cut closes while a passed first stage's checkpoint is only delayed
 PASS Rejected fixture: the cut closes while a first stage ended only technically
@@ -472,6 +522,12 @@ PASS F1b: the fixed KL pilot runs with no raw text and no verified answers
 PASS F1c: one schedule: the frozen transfer version is this confirmation's own recipe
 PASS P1-08 3A1: a staged race candidate carries its whole recipe: KL then on-policy
 PASS P1-08 3A3: a later version confirms A4.7 by its earlier selector's issued selection; the transfers keep the inherited first freeze; T4 reproduces this version's award and T8 version 1's
+PASS P1-08 3A L1: the first qualification (KL) is its own record while F2 waits; a later raw candidate qualifies, and F2 then freezes the first qualified KL recipe for both transfers
+PASS P1-08 3A L1b: a target pin delayed past the first qualification never changes the freeze
+PASS P1-08 3A L16: a later attempt that fails still issues F2 from the inherited first qualification
+PASS P1-08 3C L11: both first stages failed, the cut and the later stage close by their records; the race completes and no stage certificate is issued
+PASS P1-08 3D L8: a later stage frozen on a failed named predecessor closes by its record even though the raw arm passed
+PASS P1-08 L9: a bound confirmation that has not run is planned, never reported as run
 PASS P1-08 3A3: a third version keeps the first qualified F2 recipe and version 1's T8 award through the chain, never the intermediate version
 PASS P1-08 3A3: both T4 and T8 default to the current award, each keyed on its own
 PASS C2b: the first request is stopped by its owner: no score, no qualification, no F2 issued, and the further campaign's candidate and selector pass
@@ -499,6 +555,9 @@ PASS N10-03 S05: blocked training is never exhaustion
 PASS N10-03: attempts made and ended technically, with an exhaustion certificate: OPERATIONAL, the receipt is emitted
 PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independent of LFM2's wait
 PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 209 restricted nodes, no development status changes except downstream of a registered release other than a receipt
+PASS P1-08 cut matrix: across 450 arm, V, floor and approval outcomes the stage cut closes exactly when both first stages failed terminally and every ordinary prerequisite passed
+PASS P1-08 template matrix: across 512 first-stage profile and data outcomes and 96 continuation outcomes, a stage closes exactly when a needed component or its applicable predecessor is terminal, nothing in its scope only waits, and every other prerequisite holds
+PASS P1-08 history matrix: across 576 two-version histories of confirmation, pin and later-candidate outcomes FIRST_QUAL is issued once by the first passed confirmation, F2 once from it in the first version with both pins, and every transfer reproduces it
 PASS Every truth-table, reachability and status-regression schedule runs on the graph as declared
 Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
-498 checks, 498 passed. Static and synthetic only; no model was run.
+557 checks, 557 passed. Static and synthetic only; no model was run.

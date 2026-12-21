@@ -1,0 +1,40 @@
+representation	range	status
+raw catalogue.py	L1-256	read exact
+compact nodes TSV	rows 1-90	read fields, graph descriptions, declaration signatures and all ordered deps/producers
+compact nodes TSV	rows 91-180	read
+compact nodes TSV	rows 181-280	read
+compact nodes TSV	rows 281-380	read
+compact nodes TSV	rows 381-480	read
+compact nodes TSV	rows 481-580	read
+compact nodes TSV	rows 581-655	read; entire 655x record projection
+compact contract extra	rows 1-110	read
+compact contract extra	rows 111-190	read; all 89 edge policies, 3 receipts, 98 releases
+compact catalogue extra	rows 1-145	read
+compact catalogue extra	rows 146-290	read
+compact catalogue extra	rows 291-485	read; all 33 starts, 196 classes, 218 assets, 28 composites, 10 recipe bindings
+raw contract SHA	L1 read
+raw data prose/catalogue+contract	all docstrings and comments extracted, read complete
+raw workflow.py	L1-236	read; batch 34 partial with rest JSON covered compact
+raw workflow.py	L237-561	read batch 35
+raw workflow.py	L562-894	read batch 36
+raw workflow.py	L895-1258	read batch 37
+raw workflow.py	L1259-1581	read batch 38
+raw workflow.py	L1582-2089	read exact batch 39
+raw workflow.py	L2090-2541	read exact batch 40
+raw workflow.py	L2542-2976	read exact batch 41
+raw workflow.py	L2977-3353	read exact batch 42
+raw workflow.py	L3354-3659	read exact batch 43
+raw workflow.py	L3660-4018	read exact batch 44
+raw workflow.py	L4019-4357	read exact batch 45
+raw workflow.py	L4358-4426	read exact batch 46; entire 4426 lines
+raw workflow_check.txt	L1-339	read exact batch 46
+raw workflow_check.txt	L340-504	read exact batch 47; entire 504 lines
+raw crosswalk.md	L1-10,185-191,410-508	read prose, headings, and every section 3 row
+crosswalk.md generated sections 1 and 2	L11-184,192-409	all 174 interfaces and 218 model task rows; exact canonical byte reconstruction from compact records (raw renderer read)
+catalogue.py	L1-2012	COMPLETE semantic; compact exact table reconstruction and all prose/comments
+contract.py	L1-8197	COMPLETE semantic; compact exact table reconstruction and all prose/comments
+contract.sha256	L1	COMPLETE raw and SHA verification
+crosswalk.md	L1-508	COMPLETE semantic; exact full byte reconstruction and unique prose/section 3 raw read
+workflow.json	L1-20972	COMPLETE semantic; all 655 nodes with fields/dependency order and declarations read in reversible TSV; exact JSON byte reconstruction
+workflow.py	L1-4426	COMPLETE raw all lines
+workflow_check.txt	L1-504	COMPLETE raw all lines

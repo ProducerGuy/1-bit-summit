@@ -1,0 +1,2 @@
+L15 semantic registry changed: ('kl', 'verified_ce', 'kl_verified', 'teacher_answer_ce', 'kl_raw') -> ('verified_ce', 'kl', 'kl_verified', 'teacher_answer_ce', 'kl_raw') identity same True
+L15 ACCEPT ('verified_ce',) {'FIRST_QUAL': 'PASS', 'F2': 'PASS'}

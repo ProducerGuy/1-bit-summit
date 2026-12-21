@@ -1,0 +1,10 @@
+A4.2 deps [{'on': 'A4.1cov', 'need': 'pass'}, {'on': 'A4.3', 'need': 'done'}, {'on': 'CALIB_T', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}] subjects (('A4.1cov',), False, 'development evidence')
+A4.startgen deps [{'on': 'F0', 'need': 'pass'}, {'on': 'A1.2layout', 'need': 'pass'}, {'on': 'B3', 'need': 'pass'}, {'on': 'CALIB_T', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}] subjects (('A1.1',), False, 'development evidence')
+A4.4cut deps [{'on': 'ARM_CKPT', 'need': 'pass'}, {'on': 'F1s', 'need': 'pass'}, {'on': 'V_READY', 'need': 'pass'}, {'on': 'B3', 'need': 'pass'}, {'on': 'RACE_DESIGN', 'need': 'pass'}, {'on': 'RA_race', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}] subjects (('ARM_CKPT',), False, 'development evidence')
+B11.lfm2 deps [{'on': 'X2_FILE.lfm2', 'need': 'pass'}, {'on': 'PARENT_ATLAS.lfm2', 'need': 'pass'}, {'on': 'A1.2build', 'need': 'pass'}, {'on': 'ADMIT_D.lfm2', 'need': 'pass'}, {'on': 'CHILD.lfm2.struct', 'need': 'pass'}, {'on': 'B13.lfm2.struct', 'need': 'pass'}, {'on': 'RA_map', 'need': 'pass'}, {'on': 'PLAN_CLOSED', 'need': 'pass'}] subjects (('B13.lfm2.struct', 'CHILD.lfm2.struct', 'PARENT_ATLAS.lfm2', 'X2_FILE.lfm2'), False, 'restricted evidence')
+RTN FAIL
+A4.1cov PASS
+A4.3 PASS
+CALIB_T PASS
+A4.2 PASS
+A4.startgen PASS

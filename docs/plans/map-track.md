@@ -199,7 +199,7 @@ Each step lists the following:
 | What the result changes | What each outcome decides |
 | Depends on | Steps, hand-offs or owner decisions that must come first |
 
-Steps run in the order given unless marked independent.
+Phase and step numbers organize the document. Execution is governed only by the registered dependencies in `workflow.json` and the instance's approvals and exact evidence (`shared-rules.md`, section 7, item 1). Steps may run earlier or concurrently wherever those conditions hold. A contradiction between the graph and this text is reported and resolved before an affected step is dispatched.
 
 ### Phase 1. The parent, exactly
 

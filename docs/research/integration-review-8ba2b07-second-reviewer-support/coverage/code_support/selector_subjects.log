@@ -1,0 +1,14 @@
+generic teacherQ prerequisite: ['A1.1']
+A3.ckptsel.boole ops=fwd,kl,selV,teacherQ subjects=STAGE1.boole A1.1_ancestor=True A1.1_direct=False
+A3.ckptsel.prism ops=fwd,kl,selV,teacherQ subjects=STAGE1.prism A1.1_ancestor=True A1.1_direct=False
+A3.ckptsel.prism2 ops=fwd,kl,selV,teacherQ subjects=STAGE2.prism A1.1_ancestor=True A1.1_direct=False
+A3.sel.boole ops=fwd,kl,selV,teacherQ subjects=REC_CAND.boole A1.1_ancestor=True A1.1_direct=False
+A3.sel.prism ops=fwd,kl,selV,teacherQ subjects=REC_CAND.prism A1.1_ancestor=True A1.1_direct=False
+A4.4 ops=fwd,kl,selV,teacherQ subjects=ARM_CKPT A1.1_ancestor=True A1.1_direct=False
+A4.4audit ops=auditV,fwd,teacherQ subjects=SELECTED_SET A1.1_ancestor=True A1.1_direct=False
+A4.4cut ops=fwd,kl,selV,teacherQ subjects=ARM_CKPT A1.1_ancestor=True A1.1_direct=False
+A4.6sel ops=fwd,kl,selV,teacherQ subjects=GUIDED_CAND A1.1_ancestor=True A1.1_direct=False
+A4.7sel ops=fwd,kl,selVfresh,teacherQ subjects=A4.7 A1.1_ancestor=True A1.1_direct=False
+A4.startsel ops=fwd,kl,selV,teacherQ subjects=START_CAND A1.1_ancestor=True A1.1_direct=False
+SELECTED_SET form: (('selected_set', ('A4.4arm0', 'A4.4armN', 'A4.4armRaw')),)
+static checker: []

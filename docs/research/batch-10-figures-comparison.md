@@ -91,6 +91,8 @@ Read from the typeset pages 18 and 19.
 | Equation 30 | the kurtosis term is weighted by `δ`, "a small constant" | the sentence after equation 31 calls the weighting `β` |
 | Equation 31 | eight times (fourth power less the mean's fourth power) times (cube less a term in the mean) times the sign | not the gradient of equation 29: it leaves out the sum over the other weights that the shared mean brings in. On 50 made-up weights it is off by 0.07% of the largest entry (`scripts/kurtosis_grad_check.py`); the error shrinks as one over the layer's size, so on a real layer it does not matter |
 
+**Erratum (consensus 16).** The equation 31 row's last clause is wrong. The printed gradient's error need not shrink with layer size: replicating a fixed pattern keeps the mean magnitude and the mean of `a^4 - m^4` unchanged, so the printed term vanishes while the true shared-mean term stays `8 m^3 mean(a^4 - m^4)`; for the pattern (1, 2) the largest per-coordinate discrepancy settles near 92.8 at every size (`scripts/kurtosis_replicate_check.py`). The 0.07% on 50 made-up weights is evidence on that vector only. No practical size of the effect on a real checkpoint has been measured.
+
 The first, second and fourth were found in website renderings before; they are now confirmed in the original. The third and fifth are the second reviewer's finds, confirmed here.
 
 ## 6. The two searches

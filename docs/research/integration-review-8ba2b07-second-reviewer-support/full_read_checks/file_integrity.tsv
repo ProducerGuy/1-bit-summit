@@ -1,0 +1,567 @@
+path	bytes	lines	sha256	vs_2b435e9	mechanical_checks
+PLAN.md	314478	1481	8e9693d9d9a6a287686c17d3433284a5bd050513df15545a71357d78ca5be4ca	changed	UTF8; CRC; extracted byte equality
+README.md	4849	43	a4d789e7984c72359b73e31b22e9eb6e536e77c18f856390952f8b1140594ee7	unchanged	UTF8; CRC; extracted byte equality
+docs/damage-table.md	6895	101	2a5ba8943c0b40a63843e574ecd0ca840ba4c97b47586ee9a2247f90104c2ce8	unchanged	UTF8; CRC; extracted byte equality
+docs/directive-ledger.md	51024	80	7aba1e85cd9047b6c0c3fe8e371a7154d3400389ccef68a86c4427c095162880	unchanged	UTF8; CRC; extracted byte equality
+docs/ideas.md	65661	112	b4eab833ffb9c66f4f778b1ef691a146c277efb2c4ac7719f12f5be9c002630e	unchanged	UTF8; CRC; extracted byte equality
+docs/plans/catalogue.py	150629	2012	773057705a0efb6da6f8d8f97033a8c8eb8fde81c90121ec72e227eb98a617a6	changed	UTF8; CRC; extracted byte equality; AST parses
+docs/plans/closure-ledger.md	19306	70	7a6192c6ad3e31029df79f8d02eb5837523b27b3cc9c5b89392b1dda86e25d72	changed	UTF8; CRC; extracted byte equality
+docs/plans/contract.py	350113	8197	1e8e355cc60d339acce6e0f3d22093a2bee3f4d44fe686b68bc82b2d0cdb0138	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/plans/contract.sha256	65	1	cfd0b9349890cd1a9af02ed1959c9aef8c7eb6e3aa2a95f6b23e0d0909f5bd2f	unchanged	UTF8; CRC; extracted byte equality
+docs/plans/conversion-track.md	144227	680	a178005d34606d0af8bf1f40839d8e54391950854e8eca7ee02e8b13057004a8	changed	UTF8; CRC; extracted byte equality
+docs/plans/crosswalk.md	84676	508	d58fd3c25402ef34f56aac7cd76cf246d348b82404c5bf38cc84ecbe4318a921	changed	UTF8; CRC; extracted byte equality
+docs/plans/inventory.md	57603	288	d7d1aa1b1a52730f972418b770b8ccb0fa37544ac11270059bfa623fc14c2e47	changed	UTF8; CRC; extracted byte equality
+docs/plans/map-track.md	83978	517	c95210910ad9d00b3e5804da6fb9ed06773e72d9e95f9657bf00de136ca7c220	unchanged	UTF8; CRC; extracted byte equality
+docs/plans/shared-rules.md	113553	335	ac2fa0e1aab97ceb4a80fde5122a843d70d5bbc2e72804a75940c963c263cb70	changed	UTF8; CRC; extracted byte equality
+docs/plans/workflow.json	342102	20972	7d277cd1e5a4053b2b677204c26e3006c66c2b126f4838adebbd765ddabbcae5	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+docs/plans/workflow.py	324467	4426	7044672e49ca7e2f3249292bb1264a5703e4bd57acf813ac828c087f25402dd4	changed	UTF8; CRC; extracted byte equality; AST parses
+docs/plans/workflow_check.txt	38537	504	9963d9a592cf1e21301359f75c6109355336ec52df29038a8c236215f685f8ba	changed	UTF8; CRC; extracted byte equality
+docs/ranked-work.md	9787	50	60435fccd0d9b202c0efa1f4fec1d0d0ef4db1917ef52338dba5924ce3cd1c3a	unchanged	UTF8; CRC; extracted byte equality
+docs/repair-candidates.md	16934	92	45c59747c7b4e01a84d6ee45030f3c017be73fb6ef8245300eadc050b97c2467	unchanged	UTF8; CRC; extracted byte equality
+docs/research-queue.md	22205	121	f91a0deaece57cf86c7c08a3772de34553c17f2a5efa847c805ec5295d21fc8b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/adversarial-audit-second-reviewer-support/audit.py	7131	106	723f1d4427a7d53f08963fc2fcf018c06cf95a15a6ac05f2a28b8421a7370c82	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/adversarial-audit-second-reviewer-support/checks.txt	4490	70	44fa0471a88b25e9993d1db959649771aee254d646c828ae449446da46371b67	unchanged	UTF8; CRC; extracted byte equality
+docs/research/adversarial-audit-second-reviewer.md	101878	514	a8362d350a1272c769726ad84fc6c86de2af5111f4c35daa122354d09ac49663	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-1-comparison.md	6091	64	e0a2116021ba369072064500354a4654ec774b85a11edda8798f71a38d4c14d5	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-1-findings.md	29687	259	e009ed4b175ea6e08b2bd4e57bffe8fc8c7561382bc83342a7926dad4b7ddd13	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-1-prompt.md	5220	68	c9ac1880f514b513f61071d8730d9193219d9056f5a7cba587bb2890f8feed7e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-1-second-reviewer-idea.md	5833	66	f05ac2947db2bcd5a57e23fc33c64bd32259c4b8c45acffd7d8d0092ad2e21c4	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-1-second-reviewer.md	50185	282	afff828a3aad487fad0890eed3d3ed90c7d2197e71aebaabf29767154974d6cd	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-comparison.md	23759	224	16e8e3044210b2e74c610710575688a544e3bbbf61e1f7cd8bcfac3777adf4a1	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-figures-comparison.md	13328	144	466cb6e16222833959d48be020556124ccb25af4979fec22903c13f89bd74550	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-figures-first-reviewer.md	3528	40	d0a2771e95f59f50500f5b1b2a3d6febc9bd55b18a5e9e1a7f91bdec2128f061	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-figures-prompt.md	4306	57	1269d83aff193b966cd57f0387e05a47d25ae11c3d11703b4962807054ee5c09	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-figures-second-reviewer.md	32607	234	c998982aff95ab60e81fc885c83d9b0e7e756e3ab01cca7b887bedce7d0de21c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-findings.md	78007	560	1292a239af29f343c9be0aab90b706eb778807cb949ced5f6111b075480c665c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-followup-comparison.md	11087	85	8fc066ebb6b0f837368fdb77e906b1d7d30cb926e67b47656554506352dec9a3	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-followup-second-reviewer.md	18878	162	eda78d4c041109858a852f210de314203b50d6bca8d3229e8b598bf2be36016c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-prompt.md	16799	118	289e95ebbae5627d7c272577e124a0334731d0a698611520cc24b8182b74661c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-10-second-reviewer.md	141254	619	61829e523fd5e38ddc6984610189d783e0cd417d1632dadc688aff6dedcee223	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-11-comparison.md	17772	171	cf365de89699cb415eee0d713737e4759eeb432a0a05bed210a9dc6bec137316	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-11-findings.md	35428	226	7248933e7303cb64d705c33b9b6be4762c27de4b732fa4471086d937f3ce6a89	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-11-prompt.md	14145	114	9943f1f57e5d60fd4b31cf3e92dab242c0ae5d162a25b86037e86f72fa5db633	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-11-recovery-comparison.md	9846	83	7c252a65983c8556daf5719ac9f6d3403af13912e09cc328f7b084da36710d98	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-11-recovery-second-reviewer-support/arithmetic.txt	338	7	4920efb9a6e8e648e8828897978b400d3e119f66154f3145c6a016268a17c130	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-11-recovery-second-reviewer-support/check_arithmetic.py	542	11	0bd3c90acebb0287c7f866898c2cbbb18314af10029429b522627f24d69583c3	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-11-recovery-second-reviewer.md	33539	207	dc256d73a5bb83f1024d28c88067750d5d6a981b228159b333ebf9798c100958	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-11-second-reviewer-support/calculations.txt	1063	17	26c87cde2281e8cb8d1351d3bcd12050f806fc4971ae146feb2eb1c3f92181cf	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-11-second-reviewer-support/check_numbers.py	2780	34	b1bcb6d24dc7c4aeaf1f16316d5add98bdb2b34572adb921f59882301ef26f96	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-11-second-reviewer-support/lfm2_listing_2026-12-06.csv	6784	45	d460b7d02dc34c114ea5259f04c5916fb1b62e754ee56a598e2ca81b763a8d74	unchanged	UTF8; CRC; extracted byte equality; parsed 45 delimited records
+docs/research/batch-11-second-reviewer-support/plan_2L_transcribed.csv	577	15	44f2e443a132e8b9a8c48ce4834ca85adc1125df98b1e2ce9f60fefbf4d6b323	unchanged	UTF8; CRC; extracted byte equality; parsed 15 delimited records
+docs/research/batch-11-second-reviewer-support/qad_task_differences.csv	1080	22	19673136e64a57306f3fd566ed0c63ccc6581d1560b519f24343b27b8cb8967b	unchanged	UTF8; CRC; extracted byte equality; parsed 22 delimited records
+docs/research/batch-11-second-reviewer-support/read_safetensors_header.py	4953	114	ec1b4e15f773b256740662b2fe2a17feb5880545aceb832000f6735b26f0dfaa	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-11-second-reviewer.md	124816	572	457cc01039f2174c11d08e5eb6ea1068b9c54662aa6783ac7757eaa364df0683	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-12-comparison.md	16608	217	35f00a992d0bf2bcc076c62d7501ffdb1fe1754888af196a6cacd12baf72fdb7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-12-findings.md	22378	196	30d5afdda8495bcb81a2977fb7cfd196e3ce1c871920872b2894139efbc77025	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-12-prompt.md	12625	108	6ab6cdb0a8ce106065d33d578c711708c1252facec4049c99d804d93c73e7fca	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-12-recovery-comparison.md	9052	112	47a223f5ceab4b2f1370ff46c348cf2c6845fec2e225a10284c8c00bc62bc170	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-12-recovery-second-reviewer-support/checks.py	4295	38	4c94c3873ca721c8ec06ad64743cec79ec9bd4dbbde71b9d5fbf344a923d5435	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-12-recovery-second-reviewer-support/checks.txt	1022	21	0eef04ad1bbb862999ecb27928ead1e09a71acec8967f1acf2a8ca766c5399e9	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-12-recovery-second-reviewer-support/s191_table11_12_transcribed.csv	2476	70	d803f3321601c3f5c9a1aa344ef76f549fa247d4acb0721251f006163ef85299	unchanged	UTF8; CRC; extracted byte equality; parsed 70 delimited records
+docs/research/batch-12-recovery-second-reviewer.md	56788	330	d074c8f2dc78c28592fd3200849c756c0fa215c2f7eda5766aab6f095e7a11b6	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-12-second-reviewer.md	82087	418	0bbaf02c63e668271f410eaac67d6eccb987ad18f46a11b7c0c356121a5ffaff	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-13-comparison.md	17895	202	eb75edcc2226f5975db8ce9b026a3756a26948a510cfc839f6c010fb8d30422e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-13-findings.md	37536	315	5df263cfed7419bf23bda3d06a3ac7d0954aff92cdb076e5a24a8c059d34cdd7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-13-prompt.md	14061	117	5e5801cd0b05c7f2aa6b44553bdca219cf1c4eacc605e038b4a930c9735d9e2c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-13-second-reviewer-support/audit_checks.py	1964	37	786b3848fe7a4dbdbe783a84f4125a2aa76839435b78150e4871b2d2b52349e9	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-13-second-reviewer-support/checks.txt	690	10	0c5aaff067bf49e6efe61121c806ea20428d27cb7fc766c14a2989fb6ca14a72	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-13-second-reviewer-support/overlap_audit.py	2921	43	3293313ee6454de4065bfa20ed91da10719b101d2c1c3c4599ae6ebec46f7193	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-13-second-reviewer-support/read_header.py	3171	53	e1c9808191d9701235c52cd98c15d3ea75044e9b0204a21166c8cd038a77e2fc	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-13-second-reviewer-support/s191_prior_transcription.csv	2476	70	d803f3321601c3f5c9a1aa344ef76f549fa247d4acb0721251f006163ef85299	unchanged	UTF8; CRC; extracted byte equality; parsed 70 delimited records
+docs/research/batch-13-second-reviewer.md	68359	318	bb58719f3fe001177a6ab80359de1bbbd282174ab1d1536f795d6a26e9afbcd1	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-14-comparison.md	12846	155	69e935ae054c0f013d9d6a18ba68c84cd89e1c62790793bfcfa19d0aab247ee7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-14-findings-support/output.txt	1763	41	e4fde1a16258acdfaf16a4daa43b510ed064a481da01a69bc589e8e14fcc1a55	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-14-findings-support/packings_noise.py	876	13	53345f39fb2448bbdaa2fcb69c9387fadaac4e95e9f1df83b04d960150cdebd8	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-14-findings-support/s191_lossy.py	781	15	6e94fc6278fc48a0f89de0ff127f7de95272cf553fbead0b92bfe7db9aebc232	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-14-findings-support/s191_noise.py	1906	34	72ecf5b4be60c850fd9827c080d53639ff278dd05b525c9a0dd7bcc14a204675	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-14-findings.md	22160	249	9bf092c15457f2ef3fa0b705196d72052f8d93bbf0c4396aa90531cf2765fddb	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-14-prompt.md	14503	112	eb564e58580adb5214827b4083f325d0165db4622d97f541b9762533b8914a35	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-14-second-reviewer-support/close_pairs.py	4199	58	686de98d4b7588fb1c7e268d490d1a5b71dad2fb2c5b6a0f7df1533389917b65	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-14-second-reviewer-support/file_acquisition_status.json	2210	76	ca27df01294af45cd29049b21c709a2f51d30afd1d673aaaf2d811e110dc597d	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+docs/research/batch-14-second-reviewer-support/k2p_B11_transcription.csv	2926	97	2916d6f9750358bf5b9cf786ea13c8dc59a67c5f487f69c4f7194babe64819d6	unchanged	UTF8; CRC; extracted byte equality; parsed 97 delimited records
+docs/research/batch-14-second-reviewer-support/k2p_pairs.py	3201	53	bec82d9fa035c962e53ab41f0ca2d6f027d104bddaf2334a5cd45e6c0465f959	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-14-second-reviewer-support/k2p_results.txt	415	4	66e32e79d1c9e43a0cfc942dfd58198f8177cf2e68dc9a5221ce1dc8cc4644e7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-14-second-reviewer-support/math_checks.py	1126	20	bccc6bcd6d2cd933483e5d1ad4e0f5504e8f760b405b12c7425f9261a48ace2e	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-14-second-reviewer-support/math_checks.txt	1157	16	41389e492b065c71b9e0fb05d9c4e2fa70ccaaa78c9899a3bec6ab580658b7d0	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-14-second-reviewer-support/model_bytes_audit.py	4775	67	d8a1103079d4516432963679a9649cd2cb8497d7fb05f60dfd6c6347d1ca0f03	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-14-second-reviewer-support/overlap_screen.py	4446	61	223a81638d3a24fbc65220477ef7208aae49f17019148e13c6a89e6107c10ba3	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-14-second-reviewer-support/pairwise_results.csv	2693	35	5c05053539b08188ab3524ea871be0dfe8119f33baa2167b98eafb5b637f1244	unchanged	UTF8; CRC; extracted byte equality; parsed 35 delimited records
+docs/research/batch-14-second-reviewer-support/pairwise_results.txt	3181	34	d55c8df23e631ca97e9298d4be191db2062a088b26a0e339dfee93985b98aae3	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-14-second-reviewer-support/qad_snk_transcription.csv	1092	21	f482ccd313701d20c356ff93efb616e944b118e49800a2aa267be74202c3325b	unchanged	UTF8; CRC; extracted byte equality; parsed 21 delimited records
+docs/research/batch-14-second-reviewer-support/s191_transcription.csv	2476	70	d803f3321601c3f5c9a1aa344ef76f549fa247d4acb0721251f006163ef85299	unchanged	UTF8; CRC; extracted byte equality; parsed 70 delimited records
+docs/research/batch-14-second-reviewer.md	77992	362	272a7fea3e1372a299dd714e154b63f811c3e9bf7513a5cf99ef0abcd0ce4345	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-15-comparison.md	14607	114	6a022dba87692dd19af05db86f10855698cfe56386b3ba867a0cb7513e872533	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-15-findings-support/b15_counts.py	4688	95	ae46d0a4649daa17d096a1af5fed25c76ad0b2516394bab1f50b301eab55dba7	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-15-findings-support/b15_counts_output.txt	1223	26	f626ca8ca459cf77f91cdae8e5121495d7e9e47e6be1cf401fdc5ea996170c3e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-15-findings.md	39920	310	829ff8c9c21dadb81bebb654b5abbb0b5bee3f71de9873c94a3a221d8fdabbb8	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-15-prompt.md	12389	107	70be886391db81048b36aa4bdd0b462f5736f1ff5969aa7ddd02c27d75182074	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-15-second-reviewer-support/map_math_results.json	2146	72	f0039680f7d933a01357c0c8f599a889f0dd43f636f8a85255718a79dedbf32c	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+docs/research/batch-15-second-reviewer-support/verify_map_math.py	4065	49	f28cb25fcd3d162ae626ab1ff3b29d4b41d63fa1d7b23cdd43ab2ec004e10a70	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/batch-15-second-reviewer.md	96274	461	d500a289c9d73ec25cc85e7c2137e1f1cf86697de7da510992257f9a126e2b5d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-2-comparison.md	8168	67	b511b01316223a382c05dd811f1a6142d1ea48780d5f19181e4ff464ac656036	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-2-findings.md	31437	247	4523a0326165a2cad6dbecc763a7e68cf54f105bb967b2e97dc74b2a613c028a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-2-prompt.md	5227	69	50a8aee0653292f772ed8f14f904809d24b2ff8ef0aa95813ab44ae3253b3754	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-2-second-reviewer.md	52738	261	b336725c949143c3e8dd2ebfbdd750447e4e5b5959761cda9c3d8663a9cc724a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-3-comparison.md	10620	76	0900628e1ab3a7c2588a940adb5a97968d9a70eb0b7a303969590819e0f2320e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-3-findings.md	34848	275	96680603d4c61995d11bed2bc41cc546794575a7dc3c91a072da4f58542a27ef	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-3-prompt.md	5891	68	6c487241123890f048e755419c3e92322841288934cda53fab51dea9166d4e1d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-3-second-reviewer.md	47984	239	23b39ea58271040976af7b3a8f3aca1fe22100059e1b5efbc00bbfa89025add8	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-4-comparison.md	15521	102	2677cc2e7d6d3e82ab27531f2f182e523b63702288afd8c203cb8e816b70aef6	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-4-findings.md	50568	447	480b731a12adee9f34ff22db40f3a847e454c0924e8b405d6df852ef2fcd7cb1	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-4-pair-search-comparison.md	9863	85	9d53068c436319cde3fdaa9475879200be5258dbef9884ba653d2b2c7cda7d70	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-4-pair-search-prompt.md	5189	67	6973847c550e8897013112482106c81965c3351d0cdec46443727d56e3a4c454	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-4-pair-search-second-reviewer.md	33334	272	8277f715176372d06c695ef4e25bfc6c5d618f37da593167d1a3d4d93792e2f3	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-4-prompt.md	6630	68	c62eef12828f3d4a7d02538b41b206aab85505be952978dcfc3206da8a797c7b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-4-second-reviewer.md	53920	284	4769f50003bb74f2d98b2cb1a48971481e269f34a2ce4512cf4341cf46ba4eb9	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-5-comparison.md	16058	132	8fba0a6d45bcb8e984c451c91f94371d9a63b363888860fdab8207086b612191	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-5-findings.md	54876	458	c71fe4cf195ccb708ce6971b32bfb639f6ae0069269df2eae7e1534dead117c7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-5-prism-comparison.md	29912	337	2aaf31ec9d52681a9911c61a0a6f88becceb0f05c536be0e42ed4d8132110ee2	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-5-prism-prompt.md	3522	44	6b89870ed70e952f0fb68911a557d92f023241846c013ef32771b575ace9a457	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-5-prism-second-reviewer.md	34456	258	60a11bc501cc98a240ce3d53019fa717c2792d8e85b6de13b946b368ec42290a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-5-prompt.md	9025	93	86f0c54797652fa9943d8e7818a9529da1599c040d7c9b39b518797312bbedff	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-5-second-reviewer.md	82077	373	10273448e31267a8cc8f3118fd0dd39e6715a2f4032722b4ee0f0d4933246656	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-6-comparison.md	19572	172	fe3a7ea0bec755b0fba2002234ce964ff94bdd54aa0ea282a222d29c26ee75cd	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-6-findings.md	46741	437	ce9cf29539cf464583102f8ea0f3b87a97c66dbfc07bfd295055ec5133f8ed2b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-6-prompt.md	12625	106	c04cfb88e4179230d507951036631d2e628357b4778570bb62d27cbdb7a6fee4	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-6-second-reviewer.md	95737	616	53fb0e010b685e84e83f27879070402fd57477f487cae0e03fa836fbdd646e60	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-7-comparison.md	16254	137	3cfe2f5c0147c90cf91ad5aaea8b9056d1efb42428f540a295da646df7810749	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-7-findings.md	47302	393	ad825c2db1a09c3d3b7bab2ad8e119ca0eb578ae817703d5b7bd72be67209588	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-7-prompt.md	13864	109	a62fac21a26431bc579d3ff3be36eabe2181859f5d6b9a6ca8aea4c1aa55c133	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-7-second-reviewer.md	123061	764	186721846ab345daf33f4ca129ddf6b079dc803e6ef8a593056d40295ed6632f	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-8-comparison.md	15684	145	0e441c42415711080bf3b2017a537dfc3fda3a690ae52a17661ec67b15d861c4	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-8-findings.md	28704	308	6a1dcb15ae48be845a6c9eedb6f7456d03278183342fb472cc47f100d9cd618d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-8-prompt.md	13033	109	c1e8d7152245442779090680a5a0eca6efe5715883ee2dd4525dc2b8d4b6d93c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-8-second-reviewer.md	107298	606	0bd175a7a2d7e7eb20e15849239f3faa3f63b26eb96edf20f7c69edbddd13b98	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-9-comparison.md	18959	174	5e690dc5f3c7218945ed0e48bf0f5099463a616e805ecc28bb7eba6610012060	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-9-findings.md	53954	373	a3b30402214bd9dac40fce7520b606357eda87de14a5fa5fadad9c8706f46ffb	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-9-prompt.md	15151	122	7da9f5677fadbeae05ccc2f575bec9497dd8b41d78db0003161eb9addf548382	unchanged	UTF8; CRC; extracted byte equality
+docs/research/batch-9-second-reviewer.md	136002	645	22c72caaaa308e38db500a4b1a0006e9d422b095804bdc2f21b68ee626da89ba	unchanged	UTF8; CRC; extracted byte equality
+docs/research/bonsai-2-5-whitepaper-notes.md	9715	129	2381e348a58fc4507b9172a231813975e666a8a9e70599f961cb85da9cdf119c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-1.md	7647	70	88f25f5245bd529fd0a9b76444cea5a8f007795c9f604999de13ef8e6b5adc27	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-10.md	9203	67	aa23a901099c24133cdcf0b3a8c70784842aa0397fc1461a2fda4c222ddb71e3	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-11-replay/README.md	657	7	cae672e0bfb845e02738d1b2077c84df40bc41ed916c983896812af4ecd6c421	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-11-replay/ffs_v6.py	1683	24	f32943dff663c32f0cb81d5336bf6104baa7a517bbc5b927357a002bbb746f3f	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-11-replay/first_reviewer_fresh_attacks.py	4202	50	a555af71bb3fc003b531429bf41f2a10e3760f229d057705ce07d08c4fe78adc	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-11-replay/fsm_v6.py	1329	21	19e32567d3e9556a34624d791734c6e34631c1022089fbc643e5af23468b5fdc	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-11-replay/old_audit_port_v6.py	6944	102	b93baf65798a2038ef563a72187bfd4adec943c3debad29776a6c62494063de8	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-11.md	9096	67	5f6794410cbc06e9f8bae9c7aae739c0a1b2e412f3a2bab723f38f726ab109b2	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-12-replay/README.md	934	7	2e2b4ab1b9fca7f6a5ecf1c994ef157a54bb645f06b25f19750dcba559f6b2a7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-12-replay/ffs_v6_p7.py	1698	24	276f95e440b9efd396173c0a9eea46db9552c4604645ecb675a1bbb48e3b6762	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-12-replay/first_reviewer_fresh_attacks_v7.py	10798	177	0a81cda242cc77518f30e51ba670822b03e6b788b151e9f294f7c1341d63516a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-12-replay/fsm_v6_p7.py	1344	21	591166413fb2b649e0144c39eed769cdac9ef1549a0d601960d756065e6475ae	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-12-replay/whole_suite_mutants_v7.py	1934	30	cd52da9df9c398a5a5614e46f97f9b404fffa544e2a41c7946c55b50058306d7	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-12.md	9935	65	68fa3f2cc314acb58427afd4191b8fb64081a33dbdefd87dff07ecf14a0ee7f7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-13-replay/README.md	1190	8	1dba293d0823a71b11517d615c29a5b9c4870120cdcda13c7db58002aaf39cbb	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-13-replay/first_reviewer_fresh_attacks_v8.py	15472	239	254968ffc8fd67519f47f5b1e05d9dac23717656b365f677706e85f9513e7caf	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-13-replay/old_audit_port_v7.py	6950	102	d81121add9087bbe76ebbef1ffcbaf6f3173f0713ab8dfa37ce72abe3b8d0d0e	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-13-replay/whole_suite_mutants_v8.py	2468	36	09769b49705ace86a3c9219392f7d73f95799ec651c2b4442c6ab6633e684587	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-13.md	10326	73	aad118641a14bc2071b6e461f8c7a62294517bde829d9227d432d3113bb5af69	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-14-replay/README.md	1945	9	9d5a3c4a4edc57afbc7ce79df535fa5328ee91110004d224078732f51b009309	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-14-replay/first_reviewer_fresh_attacks_v9.py	20729	310	37a243f981ee62008e303b860867bea7079f7b9bc69d05052387654c1b039fd5	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-14-replay/fuzz_schedules_v9.py	2384	46	f9c5345dfb0b9ba8f9f0e60cfb368c5cd4b72b0d81f1170205ce664710a4c788	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-14-replay/recipe_cases_v9.py	4050	39	e87180beb74afc6ac188acc62b00e50b559ebb2c2843bf27765adbe1fd3e99ab	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-14-replay/whole_suite_mutants_v9.py	4325	63	acb875f1b389a7302fec6e2ad6821f77e1a5654fc97ef949dddff6a6948ba9d2	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-14.md	15041	85	cfd4349989465db454117b13fa1bf97409992b8d10c10d9e7c530e9d6eea6252	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-15-replay/README.md	2195	10	e6e3f94a4e2e7e0e94485ad39ffbb25d3c685c9cb748f0a49658b1f3085b6d30	new	UTF8; CRC; extracted byte equality
+docs/research/consensus-15-replay/first_reviewer_fresh_attacks_v10.py	24314	356	a53227435e4bff626f9404865d08087c74c7439a838f21123566c99b9b6d607b	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-15-replay/fuzz_schedules_v10.py	2960	55	b0493a7c7ab7339e3aa8b8a26244cbad467585d8d21e39d029729ce29c27e42b	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-15-replay/recipe_cases_v10.py	4042	39	31493c919a747d77ec6b1081c7a4bca46a1aed09c5bca2ef62b32dde302c95ce	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-15-replay/reviewer_cases_v10.py	6486	94	276ed56625b2914ca5dc105627963c84170fdfdbecc51112bf8af5ec067cc8a9	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-15-replay/whole_suite_mutants_v10.py	5398	77	f4aeb677e798ed705b2c1e0e7bcfe6220bef52523b79efd32c34b823efb5bae8	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-15.md	9898	73	724341c52d1e047a14871b56b5881a034afe6efcb37afa1f84f342ebc284ed92	new	UTF8; CRC; extracted byte equality
+docs/research/consensus-2.md	6384	56	b57a2710b4a327ce317b281e37cda119888507b2b5366118585566fb75d8f299	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-3.md	5417	48	d3851e240fd734f53b3bc7af17ce8131dd2f2a3c06a2ae3d10d9c58c0c62a3bd	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-4.md	9531	64	09069efe7b7fca2ee888c754c2b0bdf979ca51324b486ee437658f9e8491e07d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-5-review-second-reviewer-support/check_review.py	5151	78	d004b25cad77bb141452364647882b31b1eed3fa21d762f89b328576fcfd574b	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/consensus-5-review-second-reviewer-support/checks.txt	4427	56	50616fa15a008e8f1407180c640456213f08831748158b7627985a8b85595330	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-5-review-second-reviewer.md	29479	196	7c10fadff0922fb3fc3756613c014c202a9f77fd7b556f8ee26872bbc720762f	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-5.md	6578	52	b5018fd5547621403297c6d190a6d494616f11dfdbab29fe720e63beeea93cc7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-6.md	4732	39	eef4512032a7feba08e73fa00b97b650a1a4902ba3603288e643d01274e8070d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-7.md	9484	60	a0c526e3bcdd099e5e77d20053fb2ae0ea1cace5846c6f5ef4cfee3473128d92	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-8.md	9360	55	170dcb38423e4283d2ffde9e77b453dd640f0fc7f6f5229344b26ca900f1ff9c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/consensus-9.md	11053	66	51f0d469ce3e64e4ad47b6de1b4df50299bddd8a9270b8d57b0733e5e73ba9cc	unchanged	UTF8; CRC; extracted byte equality
+docs/research/contest-response-second-reviewer-support/checks.py	1153	19	9f55a538bc3f73bf4aa2cc16ebc1f47c042aadb29cb07f39282d7a0851543412	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/contest-response-second-reviewer-support/checks.txt	1161	15	83a783dd9522553c4cf5594957c8cbcaf041c9e0022b6c43009518fc7d0154b5	unchanged	UTF8; CRC; extracted byte equality
+docs/research/contest-response-second-reviewer.md	37379	171	d6886204875ed7795af4acac0447ca688cd678490c1b87386749617e8816da27	unchanged	UTF8; CRC; extracted byte equality
+docs/research/decision-review-second-reviewer-support/check_review.py	4103	79	8f429e4bca9347373296af6da1437fc0a63833651467289b30e6763b16bf078a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/decision-review-second-reviewer-support/checks.txt	3265	70	9b431987d075128239cad4410b41b6c4b9bf9839e7ab32d013a45c6d35f6d085	unchanged	UTF8; CRC; extracted byte equality
+docs/research/decision-review-second-reviewer.md	89078	496	bd9065d2f30985b42ed745c887850defeb1e2c7bc087e4e790eaf900c51e379c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/fingerprint-displacement-reading.md	8612	82	28abf21d839d8b2993b6748dcbb86fa16d5682b91ab01fdf2581a4912eaae7a0	unchanged	UTF8; CRC; extracted byte equality
+docs/research/first-reviewer-audit-be01108.md	5542	30	bacf2e283d964f948bddb4e9703c515d4314d3b36ce3ea2939a15e0ad30d912e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/independent-plans-second-reviewer/00_START_HERE.md	5011	28	10ddca3ce29c730199b236994bd704007b73aaca386a9b346e22411705698102	unchanged	UTF8; CRC; extracted byte equality
+docs/research/independent-plans-second-reviewer/01_SHARED_EXECUTION.md	20408	84	5e0d4d336290e8826839c8bc1bf5b96cad6195a7ffa25d083112293265ae8e4b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/independent-plans-second-reviewer/02_CONVERSION.md	36252	128	2d4bdced6ee7e176208b1d5dd52ba2a8776b286959ecc4aa08ac1fff6914a3ad	unchanged	UTF8; CRC; extracted byte equality
+docs/research/independent-plans-second-reviewer/03_FULL_MAP.md	40277	120	313de9b6d14d8c74785b4ff2e087ffb52279e8b9b2760c33d978c14a680809e1	unchanged	UTF8; CRC; extracted byte equality
+docs/research/independent-plans-second-reviewer/support/build_workflow.py	6781	48	647c5b7fbc3640337e620f873c35c00e7c5325f19a632e9b3cd99ace7873420a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/independent-plans-second-reviewer/support/source_manifest.sha256	926	10	4c2a026a8af3b95e37d4ebae08351fd3dfca06fa519acce786770a2e08d3d5ca	unchanged	UTF8; CRC; extracted byte equality
+docs/research/independent-plans-second-reviewer/support/verification.txt	1434	11	b205a42eea5576408616d2f1682b256918075470f656d59f14ed198b2b7ba958	unchanged	UTF8; CRC; extracted byte equality
+docs/research/independent-plans-second-reviewer/support/verify_design.py	4518	69	66137a9224148d8da8c44d05702c5280438baff4ed5ce8fe942ab6a466b557d3	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/independent-plans-second-reviewer/support/workflow.json	14231	634	66d2040bb36ba1d302f3272a888c752183d4842541e9d28a77970bb8126953e6	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+docs/research/integration-review-0d7387d-second-reviewer-support/M01_full_suite.txt	10257	152	137abdab6c5769127427d3dca7825f3657c9c754373842d1f59c2d39d49ee808	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/M02_full_suite.txt	10257	152	137abdab6c5769127427d3dca7825f3657c9c754373842d1f59c2d39d49ee808	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/M05_full_suite.txt	10257	152	cf8080560817ff4b8a5a93bfb61bacb944d1c9ce65dc25a019cf58b111cb21a6	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/M06_full_suite.txt	10257	152	861738303a4ba484fcc0e10484b4a3a51fdeae6c8887b8e7bd9e1fb12e27ef21	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/M11_full_suite.txt	10257	152	cf8080560817ff4b8a5a93bfb61bacb944d1c9ce65dc25a019cf58b111cb21a6	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/M13_full_suite.txt	10257	152	861738303a4ba484fcc0e10484b4a3a51fdeae6c8887b8e7bd9e1fb12e27ef21	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/M14_full_suite.txt	10465	157	5d6327a3d42f07d02d0f216622b2ec50edbc1f2dd5158d54ee97020bc80bd9cd	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/REPRODUCE.md	1495	18	e22f9e27ec725ce4bae4d188b9bc7a1b3112484e0f893d5beb9e8e09fdc1a35c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/arithmetic.py	3291	46	b223dd9ee6af1ad308dcb5d140b620d2d88991a5d2f3bb1f5c651d6e0654475a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-0d7387d-second-reviewer-support/arithmetic.txt	1564	27	0abec1645fd1fb74b69072f2f02ef16f8acd33e9ad4e45ebceca9dc61bb1266a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/audit.py	7991	108	7d25524fb2eaf3d0a62fce21af795903d4d3275e81a7066c731f4e8da227eac5	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-0d7387d-second-reviewer-support/audit.txt	10264	164	86d2d49a1b3e1dd9030a202957ff6fc6650d0c2a507a882e4a9e3b0e250f3504	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/baseline.txt	10257	152	cf8080560817ff4b8a5a93bfb61bacb944d1c9ce65dc25a019cf58b111cb21a6	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/catalogue.py	1768	29	6d6df457350c95731b0db496e21984b3b4f095342f01d068b4e0ccef990009e6	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-0d7387d-second-reviewer-support/catalogue_counts.txt	618	34	61167dc5aea1b65f25ffbc701020a18d350260028b7a1cc9a658a8eed573e850	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/changed_files.tsv	3117	26	b763e7ac68e52217e193add678c37cc7b6ed03d84d63070418ab5ad48a555b8b	unchanged	UTF8; CRC; extracted byte equality; parsed 26 delimited records
+docs/research/integration-review-0d7387d-second-reviewer-support/contract_entry_ledger.tsv	115825	711	9177ef0ef838edb020e779da9b860bd9cb2f398cc8e7326d3607fe26ea519b71	unchanged	UTF8; CRC; extracted byte equality; parsed 711 delimited records
+docs/research/integration-review-0d7387d-second-reviewer-support/conversion-track_changed.txt	27758	47	f15173882e097d1fa6b21855dae0ef1bdc9ed707c4c9166cde2e84226efb5a7c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/full_suite_mutations.py	1299	21	ec90caf9ad764011e3d0e2a0eb935d9e487204d01d6efc58ff935cb33243122b	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-0d7387d-second-reviewer-support/full_suite_summary.txt	701	7	2f7302b23ef197e5ac2b44dc2f51e8b70ad0c116017b8877d8eb932dd45040de	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/map-track_changed.txt	15882	27	fd13fe22c073628a0ddcc14f874b642091ca98e0c82705ea246cb8f803153761	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/nodes_compact.txt	26604	449	b302ae4adeae575c3d7a695d55850b5c2eac0026c3af9bee620b8048e8d048aa	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer-support/shared-rules_changed.txt	27804	28	ba687b3fc57da86bedabea85bce0b10df91d082848620f48e737945c49507464	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-0d7387d-second-reviewer.md	86144	495	ad5cb1d7dcfd0bd499bd97ee81fc0578d82b86d47f82b5f8db6dc5ad8a1d1585	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/README.md	2491	27	92c7c6aff826b6db1948e885b299398a67cb34e676ba32bd2929b8de3ba608ae	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/baseline_status.log	7	1	7df7b820e9487c6a6c67c39242fcd71a7ef2231a870fdec0f8a2535777ab7d4f	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/cut_witness.log	330	2	138d0dce32443051042e381a5facd6ba698eb6366e7a849ce1db37d27d48077a	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/cut_witness.py	433	6	1339bf232c7ba321a76fdf8328f29027760ff6fc47d8bab027bdda3974830c8e	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/expected_cases.tsv	2089	19	6163c245ca6b4529b6a617302cf6f66da89beebdf9262e901396565450a464f7	new	UTF8; CRC; extracted byte equality; parsed 19 delimited records
+docs/research/integration-review-2b435e9-second-reviewer-support/first_reviewer_fresh_attacks_v9.log	6996	121	39cd3c76416a70d3a092f8c6ab85de15e2b789b755e7bdca6905aafc63207bd5	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_catalogue.log	427	5	77bfe4abff8c2d8c2ea1bf781cc22972cf853968d267aeff21a4dcc2a4a827fd	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_catalogue.py	1139	20	4545fb52824554aca0cc641080245cfbb075928e27614b28a2699de25c03a095	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_schedule.log	5904	17	b1fe64ce37a8f9a8d1f2511eecd8a83458fd5aab2847bfe39fc5c1f0c6fd21bb	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_schedule.py	2774	33	2b603f7cd18d405517f3f6a015fbbb38fa9462ff1dfe24c31b993eea6b48025d	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_whole_suite.log	786	4	668d6638c9921411317ebad3b1a498cfae12a1a4c6565bc783563d44c90caf42	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/fresh_whole_suite.py	1536	22	e826e3a94bf35f5bd11930782663791925360cf7d4f96e702905468ee1d8a6d5	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/fuzz_23.log	1324	13	eda8bb2901be0992e3c522041071fabe5f1c59e470069af1816407eb2c89f4bb	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/fuzz_7.log	1296	13	ee66629350333ebf86c09fd7449178e78f548b49e7eeb2cb6fa333f57eade615	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/package_replay_status.py	3094	26	f6e433cb6ec5621fc8b2408482444cb4d6600705a632a224c3c1ad1616f71cdd	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/recipe_cases_v9.log	4877	23	f1c2e5265171730b0f828e3a81e9aac5add7721fc09e6c6b01fd727115428cee	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/README.md	1945	9	9d5a3c4a4edc57afbc7ce79df535fa5328ee91110004d224078732f51b009309	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/first_reviewer_fresh_attacks_v9.py	20729	310	37a243f981ee62008e303b860867bea7079f7b9bc69d05052387654c1b039fd5	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/fuzz_schedules_v9.py	2384	46	f9c5345dfb0b9ba8f9f0e60cfb368c5cd4b72b0d81f1170205ce664710a4c788	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/recipe_cases_v9.py	4050	39	e87180beb74afc6ac188acc62b00e50b559ebb2c2843bf27765adbe1fd3e99ab	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/replay/whole_suite_mutants_v9.py	4325	63	acb875f1b389a7302fec6e2ad6821f77e1a5654fc97ef949dddff6a6948ba9d2	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_catalogue_schema.log	588	5	561dc8198c231c862f6a80edbe52cb7e0e781ac8a34dd087cc72f9487ce0c2b4	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_catalogue_schema.py	813	20	53b5bf200980486e6c223548f77ce0e9c1ec27b4505221f8dcf6c66b9a5d9b42	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_fresh_e463.log	15117	62	46247cd046fb8988a76535a31eceb955bce53db6993628da2f33ea20e9f7f6aa	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_fresh_e463.py	6411	72	23ba6de9ed1b39fa67a21413579a67ada1fe8c2306e757f586ac5f6a28d567bc	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_map_route_case.log	1069	3	122c6f68106a9b41ed0474011df74e3cb8b76b4f91216392b267d4a60f7e188e	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_map_route_case.py	616	11	02bc4c3f11e5df3f7daa2b9573b4dc4075e8d855bc1a7add3168a1aad9cf8c91	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_race_disposition.log	1624	5	8e8323c2b510cca5ad39834cca57b0b744b1ae7255e7031d53f9582079f36445	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_race_disposition.py	1100	14	b08908d5aecc57570fcaa0ae94e87d6b6bc4803ff9f16bbc2f3c382adfe2f632	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_s4_check.log	518	5	1f0ae6aad66616fab5e4dc57a22a6485c01b1aa8cbf33732f4a3dbe1011f3327	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_s4_check.py	1743	36	6f0a54d5230f359cca223a4c0ab5a2fd721c9d5be521082f878796315280de21	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/replay_status.md	3384	46	7a40329e034bcd6100d99ad3f94d85bede6fb01711009cbf72082ef6986c42f5	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/row_register.py	6416	92	26da0f2643eab24bf8776c80c728a38a7278004218a08579d5adfb2036a2ceaf	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/row_register.tsv	31684	150	3c0d956515e0c40976f538165a6082479f11eb20d6f3bf2e213ae350ec250774	new	UTF8; CRC; extracted byte equality; parsed 150 delimited records
+docs/research/integration-review-2b435e9-second-reviewer-support/schema_replay_only.log	968	4	683a7b46caaeb47fe995a798f1635ca8dd1bcaf68ac400dc8466add243abb5b3	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/schema_replay_only.py	4338	64	55e502eefb3d2b4aa8f288f8aa892bca251c95f4c42c21816e81953e7315b2f8	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/whole_suite_completion.log	4377	13	9dbf1c10f0b3d241c8ec26b8c9704dcac44c839c52b037a9a2270decc86f7fed	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/whole_suite_completion.py	4647	66	e8e41e79e534620a8ca13276f15e71a28c595743ee16948b479f8dd350545d60	new	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2b435e9-second-reviewer-support/whole_suite_mutants_v9.log	7429	20	cbdd018b60d997dad60221bd89eb9af1847d94c0421caeb7db20f1a9c52fd733	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer-support/workflow.log	31883	423	3225a93ccfffb47505ceee56c89a679e6049bf7e20a3c3c8c5798a67e3077d98	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2b435e9-second-reviewer.md	35533	245	85a239d27c992435c9398fe589dd22b44f5eea5c93c572f1dcab55e72446d516	new	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/README.md	1777	21	fcefccf9c1606a37a69702171f86c7b57616a6d72960dde94abedc3293b953bb	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/Y01_full_suite.txt	16780	241	626bdd8033168fa075f8942a06fce2d72b367b335242403dd84a3c9b80c5545d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/Y02_full_suite.txt	16780	241	626bdd8033168fa075f8942a06fce2d72b367b335242403dd84a3c9b80c5545d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/Y04_full_suite.txt	12446	195	e2b37b0e1bcbaeda7a98d8684a21a41759e7b696a110c0ddfce5fcc231dcc0d0	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/Y06_full_suite.txt	16780	241	c4a5ba47a7764fa7961c9a79227f32a4f6365b4158dde12c5b5f8359a60fcd3b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/Y08_full_suite.txt	16780	241	c4a5ba47a7764fa7961c9a79227f32a4f6365b4158dde12c5b5f8359a60fcd3b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/Y16_full_suite.txt	16780	241	626bdd8033168fa075f8942a06fce2d72b367b335242403dd84a3c9b80c5545d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/Y19_full_suite.txt	16780	241	9ae819fa419493a2e13c82162a3f37bf4c46b7288f39585606f3cb8047291b28	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/arithmetic.txt	1564	27	0abec1645fd1fb74b69072f2f02ef16f8acd33e9ad4e45ebceca9dc61bb1266a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/baseline.txt	16780	241	626bdd8033168fa075f8942a06fce2d72b367b335242403dd84a3c9b80c5545d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/baseline_status.txt	31	2	056272abfebcbfba49734bb84bd85b4427fdcbc0d81185c519845d3d33bcd00e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/catalogue_audit.py	4704	76	d8e221ade0615cfbd0e0108f823597d3341422f9549c386493b4eb98a31f2ac8	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/catalogue_audit.txt	1110	18	2e2677c1063f41f9edb0601ea8cb7987840aa2da28e4f34e41d1dfd506ad92a0	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/ffs_v6.txt	1844	4	7309accabf8458ed003698270135d1a2dd66ef35eb8ae2b5b402929c9a279d7f	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/first_reviewer_fresh_attacks.txt	5974	29	15cdec96f0a1ccd3c0e6b3bbaf7c43cc85082c33696d178dd83922d711f21b8e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/fresh_attacks.py	4672	55	544ff91d8e3133ad9b8221ebf49f355a4de09b2c95f8ce4f8c2250e18e2c21ab	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/fresh_attacks.txt	3077	34	9051eeac3abc58fe3af4c54d5560312f4823bd6dec31338ecdf072dbfa8ccbd5	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/fresh_full_suite.py	1471	23	0d88c16b255b806471b058c76ce37fd3361604e378e4b38d23f349665e389857	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/fresh_full_suite.txt	410	6	b61ea9baf3510bfdf45141ff9739faa05d8b35c38428467b352f5d2a070c9496	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/fsm_v6.txt	94911	7	a23d8ad8a9e88cdbb00b810a8d535ac331ac7af957bf59807394d1c162d381c2	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/old_audit_port_v6.txt	14388	119	c82d7520aee90aab25acf1e6a0cbcec66cd76ca4fca4e7e5be000ac73092a546	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/ported_replay/README.md	657	7	cae672e0bfb845e02738d1b2077c84df40bc41ed916c983896812af4ecd6c421	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/ported_replay/arithmetic.py	3291	46	b223dd9ee6af1ad308dcb5d140b620d2d88991a5d2f3bb1f5c651d6e0654475a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/ported_replay/ffs_v6.py	1683	24	f32943dff663c32f0cb81d5336bf6104baa7a517bbc5b927357a002bbb746f3f	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/ported_replay/first_reviewer_fresh_attacks.py	4202	50	a555af71bb3fc003b531429bf41f2a10e3760f229d057705ce07d08c4fe78adc	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/ported_replay/fsm_v6.py	1329	21	19e32567d3e9556a34624d791734c6e34631c1022089fbc643e5af23468b5fdc	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/ported_replay/old_audit_port_v6.py	6944	102	b93baf65798a2038ef563a72187bfd4adec943c3debad29776a6c62494063de8	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/replay/M01_full_suite.txt	17157	246	57a58a6fc4f437476b95ea7712267f89d8c46c64f1fc763c063781983afebdd4	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/M02_full_suite.txt	17077	246	7d3a76c03e42c749c47b3f7c606715cddfe88c8f4bbe6320ced5a8d26721d179	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/M05_full_suite.txt	17339	246	fc0fff8c0780ea4e1427c85499af51c5db3c259918a7745df16f32ad10f883f0	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/M06_full_suite.txt	17141	246	f08790797ec35554de3602065ca7e7480548e8e8fc2085db5a9b9d17f05365a4	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/M11_full_suite.txt	17327	246	1a75d2bab1edcc3784629d3d39a8e50e202ae3823bcb7dff3f073ebec44aa0f8	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/M13_full_suite.txt	17074	246	d77a5e5ecb7cb8aa6a7ec4297acf372f51c9cfcc8fa91a205dc337089e1aff5c	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/M14_full_suite.txt	89707	246	3b9946ebef8f233ae15fcf4eb0d61f00de14e193db9549f38cfc7d2c889636bd	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/X01_full_suite.txt	17588	246	20d83b3fc4c0155cc7f7fe25b9971725573906c70851bce4bfac9935cc0fd469	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/X03_full_suite.txt	17761	246	cde00985d88fb202697e524ce15e36b7165af59e2f8547c2f6641e9e49a5f0d1	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/X05_full_suite.txt	17085	246	c3eccda702fe377e83ed68128987d929d5a79fbb488f42235449070f11ad253d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/replay/X14_full_suite.txt	17166	246	887c4bac66bf01532d347bf4cf53a6c359f7ea3d7d91e7f7249064aa7bfb2f34	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/variant_wait.py	750	11	2f68d2556e42584decf9e81138f25f5ef91d83d37842cb3bb01acb6fb3d8972e	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/variant_wait.txt	313	3	197657e858eb241851e5bc458d6e06a6032fc73181e6495259cd7df1c732ad5b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer-support/variant_wait_full.py	1568	24	8570bf471d5b157ff8169e7c0412a4c3aa445703f6c13db0780807cfd06c5cae	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-2f69277-second-reviewer-support/variant_wait_full.txt	78	1	94f1164ffd3808a18bf26aa38cd7cdfa829eea14282c44dac7fa3a3515f6bf10	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-2f69277-second-reviewer.md	50636	264	f0ec04f35ab7b22463f5c6c4c027029f1cba29fa01c0cb06cd9bed50cf066925	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-74d9b2c-second-reviewer-support/arithmetic.py	2715	38	ddd75d7cc16252b88f88235e2d158be6e7b16089aae13287e08c7486d84cbb2e	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-74d9b2c-second-reviewer-support/arithmetic.txt	1204	22	ae8589e6acc1b03b891e5ec72208a5365db89efb931309b26d681a01cbf7d85e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-74d9b2c-second-reviewer-support/audit.py	4376	62	6ca59417480fbddcf7b7ac6ec8b8ee2aa3948dbbabd62f7343b9c27f58c5830d	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-74d9b2c-second-reviewer-support/audit.txt	9125	103	5d10e8cc6b7c3ba9875f19feb24304597f22eacf153270e95d87eee364b3bc2a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-74d9b2c-second-reviewer.md	123638	552	c60dcca995db8db8e6fb0f162d82c85195e3078e9eb23f1349efebe17ea3811d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/M01_full_suite.txt	13755	201	52cbfb3eec453c7670138262096f78e6bfccb7bda2220922a1f19ca8e7ae60ac	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/M02_full_suite.txt	13675	201	db517c08b32824cf5a0e46f9902480428374ea51a52c5e7ff9d453e78aaf48cc	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/M05_full_suite.txt	13670	201	98784e83c517f7a373536657f68c00e282972046e54e800430928fbf56733368	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/M06_full_suite.txt	13739	201	d7c3c4b6c7c7f2fe5c7e464eb2dad0c06c5af6371394e486f45c76961999a21b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/M11_full_suite.txt	13683	201	2f549217b873d187ed47ebd0e37b6bcdfe50154b5ccf8335834f4eb925787f9a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/M13_full_suite.txt	13672	201	05444197599885c07aa19c759cc086273a2efc6cc2c038f526674ba698dd083e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/M14_full_suite.txt	29299	201	7127587846b52f6163bb834952ca62f2dc7919dffee051231eb119436ea87c00	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/REPRODUCE.md	2124	22	777cfe9f78b0e37242c32cbe4bfc60ed285a8471b6f596d8318e49abca433901	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/X01_full_suite.txt	13787	201	35ffeea4ce9e015e400665db7f2f97fc7899596c9ac3288b3b21401aa3189ac6	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/X03_full_suite.txt	13378	196	9511923a8fb546453c0e63a4de760312985f2fecb2aa9c4569e428f4b8b138b2	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/X05_full_suite.txt	13378	196	c8a0e2819dbfd8f9f4f14f95f618aa2264a2bc91ff524760992bcbddcdb58dd7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/X14_full_suite.txt	13378	196	9511923a8fb546453c0e63a4de760312985f2fecb2aa9c4569e428f4b8b138b2	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/baseline.txt	13378	196	9511923a8fb546453c0e63a4de760312985f2fecb2aa9c4569e428f4b8b138b2	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/catalogue_counts.txt	313	13	f02a161938ad94ccc470c7e42821adfdc955187e1e0509ed5b7d4f02c4301d58	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/catalogue_port.py	1763	29	855141bcc6b8e1358a84ec529dc486efc3475c216da476cb4dfe1e39d5c2fca1	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-bfb09c9-second-reviewer-support/contract_entry_ledger.tsv	196656	1422	2b26b2504fcc418d5ef0e1fa903dac166ff5eb7f036a7ff8064b00ed90cabe9b	unchanged	UTF8; CRC; extracted byte equality; parsed 1422 delimited records
+docs/research/integration-review-bfb09c9-second-reviewer-support/fresh_attacks.py	4861	96	ef2d0c25e21bdff2dfecdd71e44e38516d5d6142e9cc5f8bf6e9ca4ec2ab983f	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-bfb09c9-second-reviewer-support/fresh_attacks.txt	2265	26	b5cab6c0ddd4ade5a0f1d801a9356f18eb211afcf89e3fd4f24c8ded8a3b9dee	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/fresh_full_suite.py	1600	24	c4d0e03a2fc5822a209cfae7973dd7a13f011e51113bfcfd32a85040e083805d	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-bfb09c9-second-reviewer-support/fresh_full_suite.txt	544	4	0ba3e2aad1ea5114561a1f5311ac82da0c22ed19657bf4fb166573890db971fe	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_arithmetic.txt	1564	27	0abec1645fd1fb74b69072f2f02ef16f8acd33e9ad4e45ebceca9dc61bb1266a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_audit.txt	9775	101	e713f57ed1af1152117cec60e23ab254a5c9e794547ab14efea383d4aecbfcda	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_audit_port.py	6317	90	0b5849bec654b8608aa95a3999f4372e7a1c81f97736ef8674694f703ea6327b	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_audit_port.txt	12763	119	b329cfa4ba5bdd8bd278f90c3f045eb81a408008b43056120c49df284cd6a345	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_catalogue.txt	297	5	5a1277cdd29f8ece4d0bae861aeadadf30d2b02970bce979a811d71224a9422d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_full_suite_mutations.txt	24855	7	be3feb8b4eaed1b3002b0afc48b4fd91b683b95471663f677b80c00d3a0b9a91	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/old_replay_status.txt	76	4	f6113ddcb411027c8b1901c9045be8da2e1c5a346967f7e2ba75ed4e32987b16	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer-support/prior_0d7387d/arithmetic.py	3291	46	b223dd9ee6af1ad308dcb5d140b620d2d88991a5d2f3bb1f5c651d6e0654475a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-bfb09c9-second-reviewer-support/prior_0d7387d/audit.py	7991	108	7d25524fb2eaf3d0a62fce21af795903d4d3275e81a7066c731f4e8da227eac5	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-bfb09c9-second-reviewer-support/prior_0d7387d/catalogue.py	1768	29	6d6df457350c95731b0db496e21984b3b4f095342f01d068b4e0ccef990009e6	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-bfb09c9-second-reviewer-support/prior_0d7387d/full_suite_mutations.py	1299	21	ec90caf9ad764011e3d0e2a0eb935d9e487204d01d6efc58ff935cb33243122b	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-bfb09c9-second-reviewer-support/supplemental.py	2569	42	37161b75dce77eee6e9189409814e646f00fd730475d636bf9fd2150a5089c57	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-bfb09c9-second-reviewer-support/supplemental.txt	1617	15	59d05226cdb96825d5dd7adedf23ac85f615bc161b12a095f5aab4a1c3381c6b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-bfb09c9-second-reviewer.md	65690	344	6a857af7b4a9c173e71588aa5f493d653c63e5262058ec3e760565796961f8e1	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-d47cbc8-second-reviewer-support/arithmetic.py	3291	46	b223dd9ee6af1ad308dcb5d140b620d2d88991a5d2f3bb1f5c651d6e0654475a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-d47cbc8-second-reviewer-support/arithmetic.txt	1564	27	0abec1645fd1fb74b69072f2f02ef16f8acd33e9ad4e45ebceca9dc61bb1266a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-d47cbc8-second-reviewer-support/audit.py	7989	97	a9616b7f311963eb82f530ce91d80ee6092a67e6500accacb41dedd913e08e14	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-d47cbc8-second-reviewer-support/audit.txt	18979	149	471b2b5c353c9126795066b519a1ae849c0382afe86584b0ccaa0ad04a8e0d60	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-d47cbc8-second-reviewer-support/prior_api_replay.txt	10585	101	8d4a4bd7c7d68e3ac65f0aac543309df68126a082cdc2250cd2c0b2325ef2a9f	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-d47cbc8-second-reviewer-support/prior_audit_74d9b2c.py	4376	62	6ca59417480fbddcf7b7ac6ec8b8ee2aa3948dbbabd62f7343b9c27f58c5830d	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-d47cbc8-second-reviewer.md	83975	418	215a07e2c71a431b4d89ea399b60b218d25523759f9cbf857bb1410b417ecc34	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/catalogue.diff	49128	573	1ffa959889b9a4af82508eff0343d94c09c36f73fe6ea9cbc60dfd2bbb57ff59	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/catalogue_schema.log	615	5	2a232c3740c9a98ce4503b072ae0b80c37843f569b3075f5ec6a919be0e5098e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/catalogue_schema.py	813	20	53b5bf200980486e6c223548f77ce0e9c1ec27b4505221f8dcf6c66b9a5d9b42	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/first_reviewer_fresh_attacks_v8.log	5176	96	69a4f395d3514c63b7f09c49b3e09ad80962359068227f50b31883d8b883d10d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/fresh_e463.log	12630	83	e1ddfd4b39176e248bdc446f2fca3321ea9f1d708dc4195fe355491b3df5b359	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/fresh_e463.py	6411	72	23ba6de9ed1b39fa67a21413579a67ada1fe8c2306e757f586ac5f6a28d567bc	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/map_route_case.log	247	3	5e1600ff0149dc7948df617449aa649f99adff9f1423b21e78f542dcac8add3e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/map_route_case.py	616	11	02bc4c3f11e5df3f7daa2b9573b4dc4075e8d855bc1a7add3168a1aad9cf8c91	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/old_audit_port_v7.log	14793	119	946e68442878d62c54a0753f050dc7997fe9449af5ce48ed6247850bbb29a4f3	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/race_disposition.log	1537	5	073b00dc369582ecf00eb809f39366710b6f5cc585a821b6d6d5d63752367ae0	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/race_disposition.py	1100	14	b08908d5aecc57570fcaa0ae94e87d6b6bc4803ff9f16bbc2f3c382adfe2f632	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md	1190	8	1dba293d0823a71b11517d615c29a5b9c4870120cdcda13c7db58002aaf39cbb	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/replay/first_reviewer_fresh_attacks_v8.py	15472	239	254968ffc8fd67519f47f5b1e05d9dac23717656b365f677706e85f9513e7caf	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/replay/old_audit_port_v7.py	6950	102	d81121add9087bbe76ebbef1ffcbaf6f3173f0713ab8dfa37ce72abe3b8d0d0e	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/replay/whole_suite_mutants_v8.py	2468	36	09769b49705ace86a3c9219392f7d73f95799ec651c2b4442c6ab6633e684587	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/row_register.log	234	2	15727521b40348e425ed5e1572cd7f416fb99e807ceb45566ec009f931eb39c4	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/row_register.py	7245	95	ad3c070b80ed1d644f04020d26a4d572c0f0f0cf19dbc543fd056418eea88c22	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/row_register.tsv	71988	259	037ebf5ae31ab221d3bbedf79ba7c9fb59e1e5607173b19ac7a45bd782dff969	unchanged	UTF8; CRC; extracted byte equality; parsed 259 delimited records
+docs/research/integration-review-e4632b6-second-reviewer-support/s4_check.log	518	5	1f0ae6aad66616fab5e4dc57a22a6485c01b1aa8cbf33732f4a3dbe1011f3327	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/s4_check.py	1743	36	6f0a54d5230f359cca223a4c0ab5a2fd721c9d5be521082f878796315280de21	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/whole_fresh.log	1873	32	569a85f44ce602f11de37b5c146189b5680559d439d4ae3c71c9a18f8ea182d7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/whole_fresh.py	1302	23	a27ab5a10485ec2a5b1e754f794abe66ad99002db45cfac8735d35711e656c4d	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-e4632b6-second-reviewer-support/whole_suite_mutants_v8.log	5441	16	73869e269a4c3eaa63eab6dd940f8ab2dff8f1d69f96035f80bdf26811c00f1f	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer-support/workflow.log	25002	346	5c1dc440c935ae4b4b46034db32604c88fa2bd61d8b089241e770f0bb8b13cf8	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-e4632b6-second-reviewer.md	63306	355	43ee7ddbc12a7932c0a91e47d130cd444316ca33630debd06bf59dedfc03a398	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/README.md	1504	22	4ac6b65c42200483dcf88020eda92ab8ba1c1108a5bd06c28fd7328b0045fbf6	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/baseline.txt	21601	306	8fbe341882a32f5b8a77850f969c5e53b63af9e72f7e70907e16ec9e82eb6e50	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/baseline_status.txt	27	2	ca00e50fab1fcd29aaf438c730a33d5d9b0c8f2a7032a3332c3cb0ba53a62ed3	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows.py	5512	56	39a893f11f47d430be060c80637aeb95ccb97cfde34ddf7b38031d76c5023772	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows.txt	182	6	94625f2cc5300c576526d3cf3ca85cec813ba9d99aa356c6bb321a2aee4f7100	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/interfaces.tsv	70546	177	a1562bdaac65d95728eacb81d393532435efc736dcd3bab038e6d3f8ed387807	unchanged	UTF8; CRC; extracted byte equality; parsed 177 delimited records
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/output_classes.tsv	60715	194	76ffe36f6783ee2414bf1c8a7da518549783a72c63b0181cea1b5a62f5565f51	unchanged	UTF8; CRC; extracted byte equality; parsed 194 delimited records
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/releases.tsv	43731	100	927a2a2bbc77e223ccd143a1da34249578f3687c92effa30bf83e3deeed8e922	unchanged	UTF8; CRC; extracted byte equality; parsed 100 delimited records
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/signatures.tsv	222395	656	576fc416105a36ea7248d0200d9bd327521901d61b2440cd749d00ff3f33bf1e	unchanged	UTF8; CRC; extracted byte equality; parsed 656 delimited records
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/starts.tsv	7419	33	4d0ebe9ad5c4ec6c72d8c03c9cc427d12e2f60d26cd32ec2b5005a28c67751d4	unchanged	UTF8; CRC; extracted byte equality; parsed 33 delimited records
+docs/research/integration-review-eb08246-second-reviewer-support/catalogue_rows/task_assets.tsv	58066	217	ab2bf0eba54dc790d905dd0be00bd02df4cf6d7965df40bfe5dd9cef57778f65	unchanged	UTF8; CRC; extracted byte equality; parsed 217 delimited records
+docs/research/integration-review-eb08246-second-reviewer-support/check_local_fix.py	1340	23	67ffc33b70045f765c4ed2579de4b49137136a7335f17d41d320f6b5e281ff0a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-eb08246-second-reviewer-support/check_local_fix.txt	349	5	6e97d3777d940a2cb5b75a2695984bc1b353041b400aed900e24b3ccfeca2072	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/fresh_eb.py	6681	88	19b84e45e1036afba8cc2256fc772a4e12fb4c2ac8963a0f29bf1340a6acf7dd	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-eb08246-second-reviewer-support/fresh_eb.txt	3697	36	17d856d8a22c8957c33b01eaf26daf506484d5695d2dfb62f0bf64c87379dc43	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/full_init_mutants.txt	156	2	a2baa03aa55bcdbae221302d24d8b2a40498e94aaffdb73890cba51c71a63aa7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/full_init_mutants_eb.py	1450	18	dee9e9fdfe4220765df4654936dff6c9994cd6b9bcb498af1ca89e98afc36eb0	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants.txt	156	2	6c8ee9115cf154e42a73100d7a343214e9a263c53306c69f2ab550403b79a4a5	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E01.txt	21601	306	e02395a7897031c4d95863bcb5954512fbc09729c353d43c4158a90e6dea75ca	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E02.txt	21601	306	e02395a7897031c4d95863bcb5954512fbc09729c353d43c4158a90e6dea75ca	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E30.txt	21601	306	8fbe341882a32f5b8a77850f969c5e53b63af9e72f7e70907e16ec9e82eb6e50	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants/E31.txt	21601	306	8fbe341882a32f5b8a77850f969c5e53b63af9e72f7e70907e16ec9e82eb6e50	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/full_mutants_eb.py	1271	18	398d82b5cc6141aa70e2b3f309f1e26fcfbf87be5b2f295d1c37ef184b87b1ea	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M01_full_suite.txt	21978	311	ef02a39ccc4fe8ff65781b9d7a20c18acfdddcde8ca6fe57b51b3dfc06d29984	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M02_full_suite.txt	21898	311	5cee20fb94126fd775471cf7eac6987320058fd8bdfcba91422cb78107240144	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M05_full_suite.txt	22160	311	7cb0e0847af24be2c4bb1f8912ed215133412d549a217a308f846d6f7cbb164e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M06_full_suite.txt	21962	311	3f25398a6f83ca0df7f58fcf721e67c6d2903d6b9b32b8a78ae2b77953b8b472	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M11_full_suite.txt	22148	311	7e0531f97a86221b1b7d285af09403b947e6bf57a53a1eda05f98622c51a30f8	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M13_full_suite.txt	21895	311	62415b211453ac6379ca611624bc49659cec81fefdc82211d408fe06c6afde68	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/M14_full_suite.txt	122562	311	c39599bd046aab092bcc3f2fc0726dc2dc2bd7397d592b918c561757974f325e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/X01_full_suite.txt	22409	311	85fffef16ec2f12ef9c27a0e647e708e48f47c5df2de0239ffa6034c04c1ee96	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/X03_full_suite.txt	22714	311	00536d681c13280645e7ea3e0f0a4df4b1002a0689454782f46984af317d25f5	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/X05_full_suite.txt	22181	311	9d32c1030f8dfb5834ced47c6cd62f4cbe1c2eec37d5d2c91e069e2d46710160	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/X14_full_suite.txt	21987	311	22acbb2d984520387053b03ce89c5f29c9f744d67b2b17770e011efff1805a06	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/ffs_v6_p7.txt	1857	4	dc50467220bd4e49680385285914bb99c326b07b8508c9a342586bc991445d71	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/fresh_v7.txt	3740	68	b48c980a77e61b575c9059fe973ea8f70766f25cd3f7e7b9c9d3f083a8af1cdc	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/fsm_v6_p7.txt	137254	7	17c89cd171ff4f3a8a1f79b102ab9bea0e7bf10011c2377af402a9d61bf889ef	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/replay/whole_suite_mutants_v7.txt	3171	10	ef09a20c9356da2b7fa71c875be0ba9474642f2d619b247b55739766e66977e0	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/shipped_replay/README.md	934	7	2e2b4ab1b9fca7f6a5ecf1c994ef157a54bb645f06b25f19750dcba559f6b2a7	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-eb08246-second-reviewer-support/shipped_replay/ffs_v6_p7.py	1698	24	276f95e440b9efd396173c0a9eea46db9552c4604645ecb675a1bbb48e3b6762	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-eb08246-second-reviewer-support/shipped_replay/first_reviewer_fresh_attacks_v7.py	10798	177	0a81cda242cc77518f30e51ba670822b03e6b788b151e9f294f7c1341d63516a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-eb08246-second-reviewer-support/shipped_replay/fsm_v6_p7.py	1344	21	591166413fb2b649e0144c39eed769cdac9ef1549a0d601960d756065e6475ae	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-eb08246-second-reviewer-support/shipped_replay/whole_suite_mutants_v7.py	1934	30	cd52da9df9c398a5a5614e46f97f9b404fffa544e2a41c7946c55b50058306d7	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-eb08246-second-reviewer.md	58165	356	a49f7740eb4373a10344df20a0d9fa8b26e00ac73c3d1bc0c92b012bba2be4c8	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-second-reviewer-support/audit.py	3939	72	1cae3b83d604fcb602de98fcdf014123593b42366f6c70f5ecef2ede7769000b	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/integration-review-second-reviewer-support/audit.txt	1914	36	4429fc917f4ab52971a20ff06cd25be207aa59048a03fb14cc92657b1b287aa3	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-second-reviewer-support/manifest.json	1383	18	c491c29c6cbfd6fa2dfb2c074555770dcc49969230c5a910db53975b44cf4c2a	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+docs/research/integration-review-second-reviewer-support/previous_audit_replay.txt	3265	70	9b431987d075128239cad4410b41b6c4b9bf9839e7ab32d013a45c6d35f6d085	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-second-reviewer-support/workflow_replay.txt	2356	31	eef9014cb7c254fe318607a6096a00d22b9b6167934b8ee340729cffb71e737f	unchanged	UTF8; CRC; extracted byte equality
+docs/research/integration-review-second-reviewer.md	58634	323	1cbb30310a2ab036943a5eec613a5c4c6dcef1b0a4be3b1f61ef34c380628328	unchanged	UTF8; CRC; extracted byte equality
+docs/research/pipette-quality-rows.md	8836	78	79a813a84a33e8d5d38d4ae82ba51696b654d0db5c580247f490d40273f556fe	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-contest-comparison-support/checks.py	923	16	2520f60cd069616645a843f706765520ccc703c5368d81332ff59e7a810b2702	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/plan-contest-comparison-support/checks.txt	314	8	3bd363f2759bfc8f410f2183704ee2fc34eacb0c2243c51c354e6fb7d8b04eb8	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-contest-comparison.md	9850	73	79e00355266b8acadf6f7e7ed70653b0d2e49bbe9f892eef9d5c42f45870e6f4	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-review-comparison-support/checks.py	1231	21	63bf488f8997edc3567da6f298e27b9afbe5c365b1c5aebac4470d8901a3e2db	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/plan-review-comparison-support/checks.txt	523	12	3308603af6bad6ac43fc58c69ecca096405acd0d92d9821aa9034d12c96228b5	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-review-comparison.md	19925	180	82650c321b904ff498de3349c0b8e79d7595ff9b0354421368c3e539b82ae329	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-review-prompt.md	3431	61	1535c88bebf0103eb3577ea4d284dea9d4d654431a6b0db44d5fd7b743ff284a	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-review-second-look-support/checks.py	1958	37	309f4127176ad16aaa5e6fdc7210fed7b0b8cb2b78c978eec4ad6430b19ab95f	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/plan-review-second-look-support/checks.txt	1450	18	6f4f28e1a0b67e2385bbfc87f93a5b7ada8e523372220c1398d9416644f78e1f	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-review-second-look.md	33157	159	0ea8d04fb3389a8883b7009385648f23df0fd6df6cc5cb718ac388af2bd7b87e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-review-second-reviewer-support/checks.py	5478	81	7aa8053585600005f41bc46d3709175dcafcb0c0248266d79244188c731c708d	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/plan-review-second-reviewer-support/checks.txt	2637	29	da22fe57a0775b32cad6c493697e8f3aa64ac1aa18756053d7d97ceee325271e	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-review-second-reviewer-support/prior_odds.md	3093	97	b24512bc351ade405e01682e773e2bd9976e41c04a78f5f925e1fdbd167de1d3	unchanged	UTF8; CRC; extracted byte equality
+docs/research/plan-review-second-reviewer-support/source_manifest.json	2272	67	95bc49df0d1c907d4f14a22e69abe4ea945df4f9cb9ffd4078bebb94a00abab5	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+docs/research/plan-review-second-reviewer.md	133467	630	2decaef059f50e79e16d6a1fca12b3c3a4ec3b43905b6c66cb091dc716549087	unchanged	UTF8; CRC; extracted byte equality
+docs/research/readiness-review-second-reviewer-support/check_workflow.py	3229	43	4d46b002b8fa3edc2cefe2f4b31c803f893810a35dfc4cfa8234f8dc2d00d62e	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/readiness-review-second-reviewer-support/checks.txt	2220	43	49c291c1fdfcb873e7daa6a67b56d9f283d0dfdf301c4a446d547e377c23ad9b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/readiness-review-second-reviewer.md	27307	160	a7d017dbc01fa989babb66e823aaa88044f926cedcb73aacd25cf12316e038e2	unchanged	UTF8; CRC; extracted byte equality
+docs/research/revised-plan-review-second-reviewer-support/checks.py	3630	67	4ce12280ca1c9f6f9e0bcb27031691bc2064ae91ae90ad10610c08346910cb7b	unchanged	UTF8; CRC; extracted byte equality; AST parses
+docs/research/revised-plan-review-second-reviewer-support/checks.txt	1487	20	cea17fdf6f0fbd4d56d3acb121319efa2807849a22fa0f20a8fa6534caf61e3b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/revised-plan-review-second-reviewer-support/proposed_dependencies.json	3107	197	1ba22e11d8bc52295286636976af6f7854cfd548197d326970583909c8eed499	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+docs/research/revised-plan-review-second-reviewer-support/source_manifest.json	1629	46	4cf0b81551da775cbf9dcae5fd07f73bd2469ce068812d50bff06446c38e691e	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+docs/research/revised-plan-review-second-reviewer.md	56197	322	6e21406ee7deaa6a3d3f922ce3ccab040272342624955504ca2ef54ec53ac744	unchanged	UTF8; CRC; extracted byte equality
+docs/research/rulings-1-comparison.md	20160	150	cefc1266b16a67a0c9d98d314be22251e9920f3870e3ca88303bc030fae7e1fd	unchanged	UTF8; CRC; extracted byte equality
+docs/research/rulings-1-second-reviewer.md	80786	547	f314b950300778b32435d59f0ca6809a2bf60d8a56e447b3dddcd0f0bafe3cdf	unchanged	UTF8; CRC; extracted byte equality
+docs/research/rulings-2-comparison.md	35437	223	9029bb63ad4512e7d3e6409e9771b3ab1fed38ee2584f4c67f8e183e0ca3acf5	unchanged	UTF8; CRC; extracted byte equality
+docs/research/rulings-2-first-reviewer.md	25872	266	72a07ce3d4b0311c26aff69f251752303062418a131f19b29344b94f96e7b48d	unchanged	UTF8; CRC; extracted byte equality
+docs/research/rulings-2-second-reviewer.md	109896	625	19c49039a6a2794c584237e73b905bd6dd80358eb0db2f66b892fff91f36788b	unchanged	UTF8; CRC; extracted byte equality
+docs/research/rulings-prompt-1.md	10696	92	b850db33662e4dbcfad4d826dbf32af4a68345e1a178912ec8d2ed965dd01946	unchanged	UTF8; CRC; extracted byte equality
+docs/research/rulings-prompt-2.md	13651	114	1c49b293a1432645d7ff5471c10293b1790b16bf0c2302eb65d776f07784ee39	unchanged	UTF8; CRC; extracted byte equality
+docs/reviewer-prompt.md	4595	97	0e1582fb5253a1bd29a2b9b96c0da5af1199ea83a755636b298ee6c16c4db359	unchanged	UTF8; CRC; extracted byte equality
+docs/ruler-spec.md	17202	167	d25e64c03ce3efc4ab8b8905420e7bba2984af6faff2fcb4741466f594ae132a	unchanged	UTF8; CRC; extracted byte equality
+docs/specs/s1-tool-data-screen.md	18610	149	32026341e82caf8259e4983e9593318bdf9594460bd1aeb779a61d3778ef44a6	unchanged	UTF8; CRC; extracted byte equality
+docs/specs/s2-fingerprint.md	18975	147	066191c3d004fd31e3f18729307a69cea7ee66bf54cd4a5c988c24a76eaa6981	unchanged	UTF8; CRC; extracted byte equality
+docs/specs/s3-grouping-ceiling.md	10100	108	4e41877cdbc7641e79c80dde9c94cb513f34b8c0c9d329374133ea5d5a690672	unchanged	UTF8; CRC; extracted byte equality
+docs/specs/s4-damage-map.md	32452	198	2b405cb8fdee7a3bef3849b98facbf473de514931a84094d4619f6c8f5990dd3	unchanged	UTF8; CRC; extracted byte equality
+docs/trials.md	24192	64	0d4d4d4a92a7fb9feba9348abf05ac8d3ad238306f3fe777ebeb37ebd56d85ea	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/arm_const.json	1214	1	53526c6201f1068da0e91d615bffb7246f78e66bd8493cd4752e5f7d7b9a3129	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/arm_const.txt	1674	19	c573b907a53732c8864906884772cdc73d73e5576b76b5172ef5e8491127b0a8	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/arm_dsigns.json	1285	1	43fe15d41976a39eec7745bd3217b0cf34ca3233397cd740933413c0bc4b2ed8	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/arm_dsigns.txt	1745	19	931b9bc0b96cb9ec7d067a0b1c358a2121f902b773c63b7dec4742208074feae	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/arm_fastsign.json	1249	1	30096e79d82d911303db39ea13fcd73a9a2dd19b619c4b9d02deccd91f8ca0f1	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/arm_fastsign.txt	1709	19	e5f056f1a00b1cd1c4de774c7b906ca704deb93ddf70935f255e44810f59e5fb	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/c84_body_ms.txt	1118	13	ac0c983aab9709e958e972bd611451c3087d892573354950ddf0273243a1f8e1	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/c84_fitq.txt	841	7	501d3ff366d85d7af9bc63e9e7404d716c8a2746e112e798f64c69adff7f3913	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/c84_gain_plain.txt	748	7	38ad1af0f88df81ccf35b30f7e01682677e2247452cebf60bcbbbd3a88cf38c4	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/c85.txt	792	10	894e142610fe293cf6bdf4f40fa8882076da17fea7b8fafa28d212b8311d463a	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/c85b.txt	850	11	ad2134314e309efc995cb74b894296141cefa67b1fc16ab63e672aea5bbfac7b	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/c96_all.json	3993	1	f3739946ddda50f3fee815375ca913e54912b03cc76dea35f75879f976c484f1	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/c96_all.txt	6846	97	726d13a8afac8d733d0abe19cf033920ee434d7de17335efbc8001bdfab95016	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/calsize.txt	543	4	ad23c769b4465f8ad0ab745ad34fd85b5d9ad367943558aeb3d338ab0e068291	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/diag_bin.txt	1449	13	5675455d1b33c6fdc5a381823b689c74721a69b98030d3fb31f47cdbc6f115f2	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/diag_fp.txt	1428	13	5521a76bd4c78a638be18ad90590ce84217967aca7fee6435b64cb21fee529bf	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/embcol.txt	954	11	9c39f9e4c9c42857a3dd21e18f0addd8ea1b111156b9dbded0475307abf481d3	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/forensic.txt	1157	11	e69a7ca74a1859594a7e95dfc4b219b0400f1d86e7b72ab3256d6e149957fbbe	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/freesigns.txt	1954	17	80b59a1a0ed554f64e7421d505102022588c5742395c620898c506b1bd60b482	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/main_comp.json	2234	1	c7f6b1455537a3af19ec250049cf90b944d365f6dca3c174176d2cc32cb6c204	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/main_comp.txt	5087	97	8c6442ea5457894ca3b27c35bb0152bd45bb43ac39274a451453268fdbe4b53c	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/main_round.json	1562	1	e7a4bf3a798ad91ce226c592ca6f1f5f9e90eaefc662a21da18c0a43d2b4628b	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/main_round.txt	2498	35	4b5266366fe3bff8b1b095d904b4b8bfe53e466ee086ff772e39a1d60b0d30c5	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/pilot_comp_0.0003.txt	1076	8	4848a0edd494ead38ec13b630bd9aa194196496d863b09fced68802e31860d68	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/pilot_comp_0.001.txt	1074	8	7a3f2427c7bc2d06b1ec3bb243659b24b9f14f13d92c5557988facad256c2383	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/pilot_comp_0.003.txt	1064	8	ebe27c8d832899f249285f90e6b7874b8aab661adead7679322498dd3b18ad69	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/pilot_round_0.001.txt	1059	8	a882cd6c36ff60f8fbaa96b463806b28431cdd9068a316da05aa1699cb1854f2	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/pilot_round_0.003.txt	1054	8	14df99dcdbc0cda7c3cd58e666790f3f7fb17453b571714f6288acfb99471a12	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/pilot_round_0.01.txt	1044	8	28bfb221592d70ed932dce6a0103997f4718c0862432718a02efe9d2113df6b8	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/signs.txt	2954	27	d2bc1637f3d20e46c41d0ba6befb5613156fcae761304762a017469de6a658c2	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/signs2.txt	1058	10	5bde3cade771f508ff6a841f58d220f768de931dccb88a1de3b7004ce6771b64	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/swap_comp_trained.json	10231	1	159a59c3069893a22f3c410b42d5836a2c50f69f13b310bcda75c40ebdab365c	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/swap_comp_trained.txt	6282	78	8ea5ec02cb0cd9591527698c29ef314c376eef0d2487a54740c8ab6b4060e875	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/swap_feedback.json	10178	1	a85d952aa45bb69490604a5fa05717d1e710625b3a9942f83781c844e8e4ff66	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/swap_feedback.txt	6282	78	1ba8c2ebc9ba644a79e9eda6071fe69432414f16d34c53683ce74680f2f841a2	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/swap_round.json	10006	1	dce8a02e874462fea0a36bf4096482eab50e280685bfac33c53e0d960a5c0698	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/swap_round.txt	6283	78	81d7c0bd73e7d596a82a3e3f8926bc10347c33912642a515c59886544b2790ea	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/swap_round_trained.json	10148	1	1190e95524cd60e158f8556af340d691bdf6a4261bb25e153996879ecb29bcc5	unchanged	UTF8; CRC; extracted byte equality; JSON parses
+results/smollm2/swap_round_trained.txt	6283	78	b7fb9fe8398848ec6915cdb33f8cc3f5a8c58b4ec7e00d2c6ae6af30840a88d7	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/tied_bin.txt	2482	24	128efa99e1bc5315f4333309a4c85d17df196bce387b21906d211d152ccb187e	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/u1.txt	1752	29	b2218bd32d0061f065139be0135f5ca4cb4e03678c660c955608c92e40f1cc72	unchanged	UTF8; CRC; extracted byte equality
+results/smollm2/u3.txt	1748	19	00693e742d2c7abdb78a55c3f17ce7f13c0d802343f93bd883c9978c2cd8293f	unchanged	UTF8; CRC; extracted byte equality
+scripts/b10_bits.py	3100	42	f5bb91a2fd1169bffb2799894d3984111f3e081c70dd6cabd90d913fd67c9b1d	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/b11_grid.py	593	16	2736ae596d5b5af4194281b820639163e781baeb63bf486a40d2a935d05177e0	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/b11_markers.py	733	19	246c088772cf542e7c1b57ad270741aafb052170df31701607e75a0fc61cc17f	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/b11_series.py	748	23	3332b60fb36bbaa09eb5fdeae9d940bce5ed855d05c6b64b437dd4b35a420f59	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/b11_sizes.py	1080	19	3e75ad6cf9482649b44cb847282119957e1ba82551e57719e8fb0c977be9ad8d	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/b11_ticks.py	494	13	c74e2c32780e2578b5ec88a88b6a3d346a12e10218f150c4f89dbde099eb2c87	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/cage_inverse_check.py	1539	30	a46ef5e974be21b2398a17112314972efa69873d868807c6d8595c8315c17987	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/fig_hist.py	3347	55	287c7187ab43dcfb64b01276561258c68128d370881244cc6096a9dcde8a3f62	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/fig_measure.py	2639	46	2ca775dabc0b0ea83295744e708952a7c2ca778edea0fed09bc978887ad9b451	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/kurtosis_grad_check.py	840	12	adb5866f402c0a35375a4a9f7270cebb48a8db2375716aaadfe45369df454bd8	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/lfm_counts.py	2338	35	a90cb78bbfaf2fb8d582154ddc74f1d0dacb50b37086b2cffa2b0ce1ebb8d27a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/plateau_check.py	1555	29	26a3a80a1a3574ceed9ebc636d369bd21613a0eb17edfa5597771836102a0891	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/qk_scale_check.py	930	20	150bf2cefab5f5cde958b8cec246223686139d7cfddaf444e875eea02f4d98c7	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/r2_check.py	941	14	1fe275210b757e60ba176ad1d6ea9ca69e3bc48e176f33ce0d17bd90c588a1e1	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/extract.py	1978	33	cf91f3a9678da17642145901f371f14d9cc0bfbc0a37fe335af0a0bfc281006c	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/real_acts.py	5627	78	7ace3167c0b547dd71a21066d94813bd26926db421e03d0ea9ce986904b529f9	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/real_fn.py	2855	41	be812353d5fbc398c770ab70b5f3c19d5472b7db79163bb5bae22191bf423092	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/real_ordered.py	2986	48	4a62f70e9249abedc5f9f3cd45aff26914218d8c5fae668d4951245f8ed0f4b7	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/real_stats.py	2451	33	42fbc1c5024b1fb4de3e0d5684564b5804570b65273fbd340cf2048d0dee3937	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/real_whole.py	7941	113	cb83f815eea7ac8c8f02b5ce41cd7cb17ddbb5317d71a6f17a283c696b1b7cad	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol.py	4785	72	1728f5bf48f68c8a85e2394621c333276d7fc1c3d201bd6e9cfca59be95069b2	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_c84.py	12842	178	4217b5a0af4ca470a4caf047f4ed63f01d17a45d4e55aede37a1fe88c284bf30	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_c85.py	5302	71	7716568c0ae1054f8cd45895cc0dbbb8bef1e1f42f828b9893e306f99c4fd045	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_c85b.py	7108	96	c9350ed6b353fefc63ca1cc11b2ff3c1d5832a8ec712a2f8c681dda306f84c02	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_calsize.py	1619	22	cd41389f823eadd33f22697d23e2d9cb8047505b97582446d9e3a047f04b46e2	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_embcol.py	3185	37	21ecb58490454adbaee451956b5660255eb71118fa865af56998e0253e798f55	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_exp.py	7195	99	eba0b7e2e798be4ed64d7de1343168da805fe1a76d38ab4338dbb96284fc5228	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_forensic.py	3791	46	8a71cad6e4cb0389052aff3fd50dcb55f3293b46af4d0c908b3e5b98da67c625	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_freesigns.py	4669	49	04537ee6d773538f78734f975672680b944100857244a46bfeb5d7252dbe73e1	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_signs.py	5220	59	13b8d45d6fd1e6d47fe111b25663931f6f1e6449ba6d4fdd9257f66ab9ebe86b	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_signs2.py	3646	38	c819100c2458dfd3148e044f6382485ab0e931384f12d8f643e1fa605926ebd0	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_swap.py	3197	47	ebb584df88475dbb5069992a1270c8c1bdb67edb5069cb0ba4f56bc003c0ef08	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_tied.py	7133	100	be0386c13328b0cbe232afcca89f4a24dd600fcac3af8ee0516328331fe51deb	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_tied_diag.py	5813	82	a9cbc3fb09c227a2735ec8c325dbea9747855ce40076460580b6031420c5ef86	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_train.py	11871	143	97e43c7942a37cf047418f5ce5822e5b9ad852b918fc66f3cf962d1cea9ccf7e	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_train_tied.py	11954	144	9d1b34688fd24343432bdcaf2b9bd5abd5f1df2015c7bf5278f16ec4da263284	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_u1.py	3539	44	c93b471265deaf6a2bd8f505a67a826f3a1d87fa10dffb1eb4e57c3de52ac73c	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_u3.py	1759	24	eac85df17c6e84ba26781c6429ae158dca2359a61fed2668ad301d88e18eebe6	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/real/smol_zero.py	1336	16	6561e5c54b4435a2d2aaafded5c32b6e54d49edbdd616320a726ffb31fa5b691	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/tools/paired_evidence.py	2879	33	39bbbb6d96a83317ae5f93c5bc58089b20ecb6362f42bd325d128d9a5a0b0dbb	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/check_radix_package.py	3340	42	bbae7dd45fed9e5ed238fe30250859014faa24a901b22b26ffbd20eb3d306c40	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_cage.py	4378	110	36ae39d1e9021b012f1087e0a89ac39485a68e387a82e497009c62c9ea398ea1	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_colscale.py	1973	30	f9ecbf63993b099693321ea1fd989b4aadaacaacfe6d1a3a6a1d9348bcce7544	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_exact.py	2132	42	63ab91e13e91b5bb422c3ff359817b618d7d402afe1688cb66b237f15d23e1c8	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_gain.py	2181	42	f2da3c596ea3e2c1517edcfb8435483489dbc5686b790612faab0b606c5412fc	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_equivalence_note.py	3425	56	512a4cfca07dd6f7203623c83060aa085bf016fb0bdc62c528ba46fd6c35f957	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_maskrank.py	2375	42	f6cacaf2d9f70c7da97ec804686c259305a550ec215869a655db6832b9c8a317	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_multilayer.py	4894	82	387ba19e64d2f8b8745532bf47c62ffd1d8bd8f87f7c542c5ed322f0577bda80	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_nullspace.py	2374	39	42294a442ab512dd91a5bb640da3abcfe28659d61a7f3dd981f47c800af2f4e3	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_offset.py	2846	39	6b5d9b584fa32cbe3a78f7ff4682b9539c4f727a1a8894fe0861d91f49e26ebc	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_penalty.py	2482	43	861eacd604b95dcdcb894ace76a54fba76bffc71f55aecc8b0f6eeed653ed888	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_pressure.py	6755	161	e37cf380ca7fd2fb6d27a6c9840517352017bc2e6918d7af00341933571a1762	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_realistic.py	2114	36	ac552b72ecddfef53ac90b1561a5bf70891828e93526376068b6c7cf4d1b09bb	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_scalesplit.py	2364	42	f67a5a96874e7ead874164376cae947e599742dfc8c9e5a0e2de25d13c965caa	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_twosided.py	2307	34	657744a8297a3e410b8b2df8a0239f4b648dbbe48f174c45b0b353cf7cefa3be	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_varpro.py	5823	105	3be64e104979be9d6f941eb8c9471a87af3d55fde2e033fdd42a2d55534580c5	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/exp_vertex_ml.py	5349	89	b00f0b5a4d1f53da840d6c757a0df18e05b8da1daa5b9612eb21fc8af324de8a	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/margin.py	2317	31	2d34dc3d24592360ee4457eb639323e0d8b33331425b613cd47bd6b92a0acb5e	unchanged	UTF8; CRC; extracted byte equality; AST parses
+scripts/toy/se.py	928	12	aa266a37119b6efee5dd8e34d1c219d75c3586462e88901f56b1337f8595e580	unchanged	UTF8; CRC; extracted byte equality; AST parses

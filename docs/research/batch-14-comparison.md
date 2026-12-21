@@ -32,6 +32,8 @@ The first reviewer's pass is `batch-14-findings.md`, with scripts in `batch-14-f
   - KL separates files 2 or more points apart once they are past the near-lossless zone.
   - It does not separate the files competing for best, and it fails below 1 point everywhere.
 - **The noise ceiling (first reviewer).** Identical weights in three packings score 0.37 points apart (pooled standard deviation) on Pipette. At S191's silent-zone spread, even a perfect quality measure would agree with the observed scores only 66% to 88% of the time. KL's 52% and 54% is below that, so its failure there is real.
+
+  **Erratum (consensus 16).** The 0.37-point pooled standard deviation is between packings of several ternary models on Pipette's different configuration, not repeated measurement of the same S191 artifact and evaluation. The 66% to 88% agreement is a sensitivity simulation that assumes independent Gaussian noise of that size; it is not a calibrated noise expectation, floor or ceiling for S191 or for the project's ruler, and it does not show that KL's failure in the silent zone is caused by noise. S191's observed near-zone rankings stand. Noise and any selector threshold are calibrated by paired repeated runs on the project's preregistered development panel.
 - **The reference matters (second reviewer, from S177's table already in the repository).**
   - In Liquid AI's four 350M arms, KL to the original teacher orders all 6 pairs correctly. KL to each arm's own pre-quantization source orders 3 of 6 and would pick an arm 7.8 points worse.
   - Change in weight error orders 1 of 6.

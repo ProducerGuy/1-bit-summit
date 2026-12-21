@@ -28,6 +28,7 @@ Brief: `batch-14-prompt.md`. Scripts and their output: `batch-14-findings-suppor
   - Identical weights packed three ways score up to 1 point apart on Pipette's average; the pooled per-file standard deviation is 0.37 points.
   - At S191's silent-zone spreads (standard deviation 0.57 and 0.46), a perfect measure of true quality would agree with the observed scores only 66% to 88% of the time.
   - KL's 52% and 54% is below that ceiling. Every one of S191's 14 variants (mean, median, 90th and 99th percentile KL, three perplexities, top-1 agreement, long context, response KL) is flat there too, with absolute correlation at most 0.25.
+  - **Erratum (consensus 16).** The 0.37-point pooled standard deviation is between packings of several ternary models on Pipette's different configuration, not repeated measurement of the same S191 artifact and evaluation. The 66% to 88% agreement is a sensitivity simulation that assumes independent Gaussian noise of that size; it is not a calibrated noise expectation, floor or ceiling for S191 or for the project's ruler, and it does not show that KL's failure in the silent zone is caused by noise. S191's observed near-zone rankings stand. Noise and any selector threshold are calibrated by paired repeated runs on the project's preregistered development panel.
   - Section 3C.
 - **Displacement is not direction, now measured from a second side.**
   - A study of 802 compressed configurations finds total variation predicts flip rate almost one to one: the flip-to-TV ratio has median 1.05, and KL's conversion varies 4-fold.

@@ -60,6 +60,8 @@ Each was checked before it was taken.
 - For a group with signs `s`, target `w` and a positive-definite `H`, with `r = s^T H w` and `d = s^T H s`, the best scale is `r / d` and the cost is `0.5 w^T H w - 0.5 r^2 / d`. Flipping sign `i` gives `r' = r - 2 s_i (H w)_i` and `d' = d - 4 s_i (H s)_i + 4 H_ii`, and the change in cost is `0.5 (r^2 / d - r'^2 / d')`.
 - Check: recomputed for all 128 flips of a random group; largest difference 5e-15.
 - It is exact for the stated quadratic and a ranking rule for the real loss. It is the closed form of idea I13.
+
+**Erratum (consensus 16).** The strict format's group scale is nonnegative, so for positive `d` the best legal scale is `max(0, r / d)`, the cost is `0.5 w^T H w - 0.5 max(0, r)^2 / d`, and a flip adds `0.5 (max(0, r)^2 / d - max(0, r')^2 / d')`. At `d = 0` (for PSD `H`, `H s = 0` and `r = 0`) every scale gives the same error and the frozen tie rule chooses it. The formula above is the unconstrained relaxation: on `H = I`, `w = (1, 2)`, `s = (+, +)`, flipping the second sign adds 2 under it and 2.25 under the legal scale. The random-group check above (5e-15) did not reach the clipped boundary; `scripts/flip_price_check.py` covers negative, zero and positive crossings and a PSD null direction. The measured numbers above stand.
 - Also from it: a flip is favourable to first order only when the gradient points against the sign, and helps for certain only when `s_i g_i` exceeds the scale times the curvature. Flips that each help can hurt together through cross terms.
 
 ### 4C. The projection onto the closing cage, and a certificate

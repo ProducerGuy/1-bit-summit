@@ -1,0 +1,13 @@
+as printed: largest k, rest left as x: 0 of 2000 round trips exact
+largest k, rest divided by eps: 0 of 2000 round trips exact
+smallest k, rest left as x: 0 of 2000 round trips exact
+derived: smallest k, rest divided by eps: 2000 of 2000 round trips exact
+cage: binary start reproduced, max error 1.5265566588595902e-16
+cage: counterexample (3, 0.1), eps 0.2 -> [10.   0.5]
+delta 0.5: m 0.300, plateau 0.822..5.477; weight/m at 0.5L,0.9L,0.99L,L,3L,U,1.05U: [0.25   0.81   0.9801 1.     1.     1.046  1.0518]
+delta 0.1: m 0.300, plateau 0.975..8.866; weight/m at 0.5L,0.9L,0.99L,L,3L,U,1.05U: [1.0000e-03 3.4870e-01 9.0440e-01 1.0000e+00 1.0000e+00 1.0105e+00
+ 1.0161e+00]
+delta 0.01: m 0.300, plateau 0.998..9.880; weight/m at 0.5L,0.9L,0.99L,L,3L,U,1.05U: [0.     0.     0.366  1.     1.     1.001  1.0065]
+x [0. 0.] L1 0.0 old [0. 0.] correct [0. 0.] old grad_ok(correct) False
+x [0.1 0.2] L1 0.30000000000000004 old [2. 4.] correct [0. 0.] old grad_ok(correct) False
+x [ 0.25 -0.75] L1 1.0 old [  5. -15.] correct [0. 0.] old grad_ok(correct) True

@@ -1,0 +1,65 @@
+table	row	declared membership or binding	governing plan source	review verdict	explanation
+COMPOSITE_FORMS	A2.4adm	[('all', ['A2.4'])]	conversion-track.md:382-384	accept actual row	Exact admitted Boole projected file, not original comparator.
+COMPOSITE_FORMS	B13.lfm2.lock	[('all', ['A5.lfm2.pin'])]	map-track.md:486-487	accept actual row	Pinned lfm2 parent is subject of sealed family audit lock.
+COMPOSITE_FORMS	B13.lfm3.lock	[('all', ['A5.lfm3.pin'])]	map-track.md:486-487	accept actual row	Pinned lfm3 parent is subject of sealed family audit lock.
+COMPOSITE_FORMS	B13.lfm2.struct	[('all', ['A5.lfm2.pin'])]	map-track.md:486	accept actual row	Pinned lfm2 parent is subject of exact family reconstruction and floor.
+COMPOSITE_FORMS	B13.lfm3.struct	[('all', ['A5.lfm3.pin'])]	map-track.md:486	accept actual row	Pinned lfm3 parent is subject of exact family reconstruction and floor.
+COMPOSITE_FORMS	FAM_LOCK.lfm2	[('all', ['A5.lfm2.pin'])]	conversion-track.md:617-633	accept actual row	Same pinned family parent; protocol and governance assets separate.
+COMPOSITE_FORMS	FAM_LOCK.lfm3	[('all', ['A5.lfm3.pin'])]	conversion-track.md:617-633	accept actual row	Same pinned family parent; protocol and governance assets separate.
+COMPOSITE_FORMS	PARENT_ARCHIVE.qwen	[('all', ['A1.1'])]	map-track.md:411-412	accept actual row	Canonical parent, not any converted file.
+COMPOSITE_FORMS	PARENT_ARCHIVE.lfm2	[('all', ['A5.lfm2.pin'])]	map-track.md:411-412,487	accept actual row	Own family parent archive, not Qwen or other LFM.
+COMPOSITE_FORMS	PARENT_ARCHIVE.lfm3	[('all', ['A5.lfm3.pin'])]	map-track.md:411-412,487	accept actual row	Own family parent archive, not Qwen or other LFM.
+COMPOSITE_FORMS	F0	[('all', ['A1.1'])]	conversion-track.md:312-317	accept actual row	Parent checkpoint is sole model subject; protocol/codec are separate assets.
+COMPOSITE_FORMS	F0rel.prism	[('all', ['A1.1', 'A1.2import.prism'])]	conversion-track.md:312,317	accept actual row	Parent plus exact imported PrismML baseline.
+COMPOSITE_FORMS	F0rel.boole	[('all', ['A1.1', 'A1.2import.boole'])]	conversion-track.md:312,317	accept actual row	Parent plus exact imported Boole baseline.
+COMPOSITE_FORMS	CHILD.qwen.struct	[('all', ['A1.1', 'X2_FILE'])]	map-track.md:441-444	accept actual row	Exact parent and strict Qwen child.
+COMPOSITE_FORMS	CHILD.lfm2.struct	[('all', ['A5.lfm2.pin', 'X2_FILE.lfm2'])]	map-track.md:441-444	accept actual row	Own family parent plus own exact child file.
+COMPOSITE_FORMS	CHILD.lfm3.struct	[('all', ['A5.lfm3.pin', 'X2_FILE.lfm3'])]	map-track.md:441-444	accept actual row	Own family parent plus own exact child file.
+COMPOSITE_FORMS	CHILD.relprism.struct	[('all', ['A1.1', 'RELEASED_FILE.prism'])]	map-track.md:441-444	accept actual row	Exact parent and released PrismML child.
+COMPOSITE_FORMS	CHILD.relboole.struct	[('all', ['A1.1', 'RELEASED_FILE.boole'])]	map-track.md:441-444	accept actual row	Exact parent and released Boole child.
+COMPOSITE_FORMS	X5	[('all', ['A1.1', 'X2_FILE'])]	map-track.md:411-412; shared-rules.md:160	accept actual row	Qwen parent and one exact strict artifact carried by X2_FILE; not all producer candidates.
+COMPOSITE_FORMS	X5.lfm2	[('all', ['A5.lfm2.pin', 'X2_FILE.lfm2'])]	map-track.md:411; shared-rules.md:160	accept actual row	Own family pinned parent plus one scored exact child.
+COMPOSITE_FORMS	X5.lfm3	[('all', ['A5.lfm3.pin', 'X2_FILE.lfm3'])]	map-track.md:411; shared-rules.md:160	accept actual row	Own family pinned parent plus one scored exact child.
+COMPOSITE_FORMS	X5.relprism	[('all', ['A1.1', 'A1.2import.prism'])]	map-track.md:411; shared-rules.md:160	accept actual row	Parent and precise imported PrismML file, not a strict claim.
+COMPOSITE_FORMS	X5.relboole	[('all', ['A1.1', 'A1.2import.boole'])]	map-track.md:411; shared-rules.md:160	accept actual row	Parent and precise imported Boole file, not a strict claim.
+COMPOSITE_FORMS	CLAIM_CAND.qwen	[('all', ['A1.1']), ('one_of', ['A3.confirm.boole', 'A3.confirm.prism', 'A4.5train'])]	shared-rules.md:136; conversion-track.md:55	accept actual row	Exact reference and exactly one registered formula or recovery confirmation.
+COMPOSITE_FORMS	CLAIM_CAND.lfm2	[('all', ['A5.lfm2.conv', 'A5.lfm2.pin'])]	shared-rules.md:136; conversion-track.md:633	accept actual row	Own family reference plus its transfer candidate.
+COMPOSITE_FORMS	CLAIM_CAND.lfm3	[('all', ['A5.lfm3.conv', 'A5.lfm3.pin'])]	shared-rules.md:136; conversion-track.md:633	accept actual row	Own family reference plus its transfer candidate.
+COMPOSITE_FORMS	SELECTED_SET	[('selected_set', ['A4.4arm0', 'A4.4armN', 'A4.4armRaw'])]	conversion-track.md:550,561	accept actual row	Frozen actual compared set selected from race stages, not unconditional union; per-instance coverage required.
+COMPOSITE_FORMS	T6_REG	[('registry', ['registered T6 comparator checkpoints'])]	conversion-track.md:43	accept actual row	Finite preregistered public comparator registry, not arbitrary singleton.
+COMPARISON_SUBJECTS	A1.4	['A1.1', 'PILOT_PAIR']	conversion-track.md:254,269	accept actual row	Parent plus exact pilot pair.
+COMPARISON_SUBJECTS	A2.3	['A1.1', 'A1.2import.prism', 'RTN']	conversion-track.md:370	accept actual row	PrismML, parent and RTN control.
+COMPARISON_SUBJECTS	A2.3.boole	['A1.1', 'A1.2import.boole', 'RTN']	conversion-track.md:370	accept actual row	Boole, parent and RTN control.
+COMPARISON_SUBJECTS	A2.3pre	['A1.1', 'A1.2import.prism', 'FIXTURE']	conversion-track.md:370	accept actual row	PrismML, parent and non-R fixture.
+COMPARISON_SUBJECTS	A2.3pre.boole	['A1.1', 'A1.2import.boole', 'FIXTURE']	conversion-track.md:370	accept actual row	Boole, parent and non-R fixture.
+COMPARISON_SUBJECTS	B4d	['A1.1', 'A1.2import.prism', 'RTN']	map-track.md:284-291; conversion-track.md:370	accept actual row	PrismML, parent and RTN control.
+COMPARISON_SUBJECTS	B4d.boole	['A1.1', 'A1.2import.boole', 'RTN']	map-track.md:284-291; conversion-track.md:370	accept actual row	Boole, parent and RTN control.
+COMPARISON_SUBJECTS	A4.1Lf.rtn	['A1.1', 'RTN']	conversion-track.md:448,455	accept actual row	RTN and matching parent for forward repair probes.
+COMPARISON_SUBJECTS	A4.1Lf.cov	['A1.1', 'A4.1cov']	conversion-track.md:448,455	accept actual row	Covariance floor and matching parent.
+COMPARISON_SUBJECTS	A2.4	['A1.1', 'A1.2import.boole']	conversion-track.md:378-384	accept actual row	Boole and its parent for tied projection.
+COMPARISON_SUBJECTS	A2.4swap	['A1.1', 'A1.2import.prism']	conversion-track.md:380-384	accept actual row	PrismML and parent for bidirectional swaps.
+COMPARISON_SUBJECTS	CHILD.relprism.struct	['RELEASED_FILE.prism']	map-track.md:441-444	accept actual row	Direct actual released prism file, preflight is not a subject.
+COMPARISON_SUBJECTS	CHILD.relboole.struct	['RELEASED_FILE.boole']	map-track.md:441-444	accept actual row	Direct actual released boole file, preflight is not a subject.
+COMPARISON_SUBJECTS	H_SCREEN.qwen	['H_AUTHOR.qwen', 'screen embedding model']	shared-rules.md:136	accept actual row	Independent qwen author panel and embedding screen, not only screening model.
+COMPARISON_SUBJECTS	H_SCREEN.lfm2	['H_AUTHOR.lfm2', 'screen embedding model']	shared-rules.md:136	accept actual row	Independent lfm2 author panel and embedding screen, not only screening model.
+COMPARISON_SUBJECTS	H_SCREEN.lfm3	['H_AUTHOR.lfm3', 'screen embedding model']	shared-rules.md:136	accept actual row	Independent lfm3 author panel and embedding screen, not only screening model.
+COMPARISON_SUBJECTS	H_CONFIRM.lfm2	['CLAIM_CAND.lfm2']	shared-rules.md:136	accept actual row	Exact lfm2 frozen candidate/reference comparison bound by claim.
+COMPARISON_SUBJECTS	H_CONFIRM.lfm3	['CLAIM_CAND.lfm3']	shared-rules.md:136	accept actual row	Exact lfm3 frozen candidate/reference comparison bound by claim.
+COMPARISON_SUBJECTS	CHILD.qwen.struct	['X2_FILE']	map-track.md:441-444	accept actual row	Direct actual child file; parent relation is in independently checked composite.
+COMPARISON_SUBJECTS	CHILD.lfm2.struct	['X2_FILE.lfm2']	map-track.md:441-444	accept actual row	Direct actual child file; parent relation is in independently checked composite.
+COMPARISON_SUBJECTS	CHILD.lfm3.struct	['X2_FILE.lfm3']	map-track.md:441-444	accept actual row	Direct actual child file; parent relation is in independently checked composite.
+COMPARISON_SUBJECTS	B2.screen	['candidate source batch', 'screen embedding model']	map-track.md:245	accept actual row	Embedding screening model plus actual candidate documents.
+COMPARISON_SUBJECTS	F0rel.prism	['A1.1', 'A1.2import.prism']	conversion-track.md:312,317	accept actual row	Parent plus exact imported PrismML baseline.
+COMPARISON_SUBJECTS	F0rel.boole	['A1.1', 'A1.2import.boole']	conversion-track.md:312,317	accept actual row	Parent plus exact imported Boole baseline.
+COMPARISON_SUBJECTS	A4.4audit	['SELECTED_SET']	conversion-track.md:550,561	accept actual row	Exact compared set as released to reserve auditor.
+COMPARISON_SUBJECTS	H_CONFIRM.qwen	['CLAIM_CAND.qwen']	shared-rules.md:136	accept actual row	Exact qwen frozen candidate/reference comparison bound by claim.
+RECIPE_BINDINGS	A5.lfm2.conv	F2	conversion-track.md:55,633; shared-rules.md:329	accept actual row	First qualifying freeze, same once for both target families.
+RECIPE_BINDINGS	A5.lfm3.conv	F2	conversion-track.md:55,633; shared-rules.md:329	accept actual row	First qualifying freeze, same once for both target families.
+RECIPE_BINDINGS	A6.replay.T5a	A5.lfm2.conv	conversion-track.md:637; shared-rules.md:66-67	accept actual row	Replay or fresh replication of its own claim and family; actual immutable award identity at production gate.
+RECIPE_BINDINGS	A6.fresh.T5a	A5.lfm2.conv	conversion-track.md:637; shared-rules.md:66-67	accept actual row	Replay or fresh replication of its own claim and family; actual immutable award identity at production gate.
+RECIPE_BINDINGS	A6.replay.T5b	A5.lfm3.conv	conversion-track.md:637; shared-rules.md:66-67	accept actual row	Replay or fresh replication of its own claim and family; actual immutable award identity at production gate.
+RECIPE_BINDINGS	A6.fresh.T5b	A5.lfm3.conv	conversion-track.md:637; shared-rules.md:66-67	accept actual row	Replay or fresh replication of its own claim and family; actual immutable award identity at production gate.
+RECIPE_BINDINGS	A6.replay.T4	T4	conversion-track.md:637; shared-rules.md:66-67	accept actual row	Replay or fresh replication of its own claim and family; actual immutable award identity at production gate.
+RECIPE_BINDINGS	A6.fresh.T4	T4	conversion-track.md:637; shared-rules.md:66-67	accept actual row	Replay or fresh replication of its own claim and family; actual immutable award identity at production gate.
+RECIPE_BINDINGS	A6.replay.T8	T8	conversion-track.md:637; shared-rules.md:66-67	accept actual row	Replay or fresh replication of its own claim and family; actual immutable award identity at production gate.
+RECIPE_BINDINGS	A6.fresh.T8	T8	conversion-track.md:637; shared-rules.md:66-67	accept actual row	Replay or fresh replication of its own claim and family; actual immutable award identity at production gate.

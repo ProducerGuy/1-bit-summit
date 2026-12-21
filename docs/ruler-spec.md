@@ -121,7 +121,7 @@ What the split is for: it is descriptive, restricted evidence. Calculation, answ
 
 - Same teacher, same suite, same settings, same scoring, candidate in its final stored form.
 - The current typed tests and their evidence joins award the rung: D3 and D6 (a threshold with both guardrails against the lineage anchor and the predecessor, `plans/conversion-track.md`, section 2B), not necessarily five points over the last observed score. No other acceptance margin is imported from this draft.
-- The gained and lost lists and the failure split are published with the score.
+- The gained and lost item lists and the failure split remain in the restricted score record. No item-level or protected aggregate release occurs except under the owner's registered release and exposure policy.
 - Any change at inference (a decoding penalty, a bias, a transform) is declared with the score and is not counted as a conversion result.
 - A decoding change is scored on the teacher and the student alike, and retention is the ratio under the same decoding.
 - The suite's allowances (answer budget, retries a harness permits) are written down before the first run. A tolerant allowance can hide damage: in one agent benchmark a gap of 1.3 points at ten allowed failures was 16.7 at two.

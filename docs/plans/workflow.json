@@ -931,8 +931,7 @@
    "lin": "formula",
    "ops": [
     "auditV",
-    "fwd",
-    "teacherQ"
+    "fwd"
    ],
    "out": [],
    "ra": [
@@ -9244,6 +9243,14 @@
   },
   "A4.2": {
    "deps": [
+    {
+     "need": "pass",
+     "on": "A1.1"
+    },
+    {
+     "need": "pass",
+     "on": "RTN"
+    },
     {
      "need": "pass",
      "on": "A4.1cov"

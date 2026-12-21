@@ -1,0 +1,10 @@
+rigid cage vectorized zero-zone x L1 0.1 output first -2.34375 nonzero 1
+projection t 0 candidate (Fraction(0, 1), Fraction(0, 1)) norm² 0
+projection t 1 candidate (Fraction(1, 1), Fraction(0, 1)) norm² 1
+projection t 1000 candidate (Fraction(1, 1), Fraction(0, 1)) norm² 1
+flip n 2 initial scale/loss 3/2 1/4 legal 0 5/2 unconstrained -1/2 9/4 legal delta 9/4 unconstrained delta 2
+flip n 128 initial scale/loss 3/128 631/256 legal 0 5/2 unconstrained -1/128 639/256 legal delta 9/256 unconstrained delta 1/32
+gradient p 2 true -2005/16 printed 715/32 abs error 4725/32 147.65625
+gradient p 4 true -2005/16 printed -325/64 abs error 7695/64 120.234375
+gradient p 50 true -2005/16 printed -4849/160 abs error 15201/160 95.00625
+gradient p 10000 true -2005/16 printed -1039649/32000 abs error 2970351/32000 92.82346875

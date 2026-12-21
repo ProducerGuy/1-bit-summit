@@ -1,0 +1,12 @@
+564 X closed X with no terminal evidence (every prerequisite of its own scope is met); an infeasibility record nee
+18 X cannot confirm X, which comes after it, unless an earlier version's X passed and its own selector X issued i
+18 X closed X with no terminal evidence (X only waiting); an infeasibility record needs an unmet prerequisite of 
+16 X's selection names X, which never passed with its whole stage chain and its own selector X
+9 X closed X with no terminal evidence (X, X only waiting); an infeasibility record needs an unmet prerequisite 
+5 X closed X while X, X is unmet; an infeasibility record needs an unmet prerequisite of its own scope that can 
+5 X closed X while X, X, X is unmet; an infeasibility record needs an unmet prerequisite of its own scope that c
+4 X closed X while X is unmet; an infeasibility record needs an unmet prerequisite of its own scope that can no 
+2 X closed X while X is still pending; a pending approval or ruling is never an infeasibility record
+2 X closed X with no terminal evidence (X, X, X only waiting); an infeasibility record needs an unmet prerequisi
+1 X closed X with no terminal evidence (X, X, X, X only waiting); an infeasibility record needs an unmet prerequ
+accepted 356 refused 644 crashes 0

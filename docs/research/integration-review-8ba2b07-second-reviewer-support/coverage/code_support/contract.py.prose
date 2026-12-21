@@ -1,0 +1,17 @@
+The generated snapshot that workflow.py checks the declared graph against.
+
+This file is data, generated once from the graph's declarations and then reviewed: the complete dependency
+set of every node (DEPS), every node's declared role, scope, operations, campaign, outputs and floor (NODES),
+every typed input's kind and producers (INPUTS, KIND_OWNER), the policy pair of every non-pass edge with its
+exact statuses and reason ID (EDGE_POLICY), each declassifier's sources, recipients, port and fields
+(DECLASSIFY), and each receipt's source, recipients and fields (RECEIPTS). A difference between the graph and
+this snapshot is reported by name.
+
+Policy is not here. The roles and flow matrix, operation rules, model operations, data-consumption rules, role
+pins, floors, optional dispositions, evidence inputs, version chains, reasons and their exact statuses, and the
+ruling-level requirements live in workflow.py's ORACLE; the reviewed interface pins (each node's signature,
+each typed input's producers and readers, each release's port, sources and recipients) live in catalogue.py.
+Neither can be weakened by an edit here. The file's SHA-256 is recorded in contract.sha256; a contract change is
+a plan amendment reviewed like any other.
+
+18 # ================================================================ snapshot, generated once and reviewed

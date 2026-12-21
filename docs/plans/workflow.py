@@ -37,6 +37,7 @@ point.
 """
 import copy
 import hashlib
+import itertools
 import json
 import re
 import sys
@@ -462,7 +463,8 @@ for fl, src in FLOORS:
     task("A4.1Lr." + fl, fl + " floor: retraining ladder, strict controls, under the common KL baseline",
          [("A4.1Lf." + fl, D), ("A4.4pilot", P), ("INIT.A4.1Lr." + fl, P), ("TDATA.static.teacher", P)],
          fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file"})
-task("A4.2", "compensating start P1", [("A4.1cov", P), ("A4.3", D), ("CALIB_T", P)], fam="qwen", lin="formula",
+task("A4.2", "compensating start P1", [("A1.1", P), ("RTN", P), ("A4.1cov", P), ("A4.3", D), ("CALIB_T", P)],
+     fam="qwen", lin="formula",
      ops={"fwd", "calT", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "start_candidate"})
 task("A4.startgen", "registered analytic start generators P2, P4, P5 and alternative sign patterns, no update",
      [("F0", P), ("A1.2layout", P), ("B3", P), ("CALIB_T", P)], fam="qwen", lin="formula",
@@ -503,7 +505,7 @@ inp("SELECTED_SET", "the locked compared candidate set of a selection version", 
     ik="selected_set", fam="qwen", lin="formula", role="declass")
 task("A4.4audit", "V_audit: selector regret on the locked compared set, read once", [("SELECTED_SET", P),
      ("RESERVE_AUDITOR_READY", P), ("ADMIT_VAUDIT.1", P), ("B3", P)], role="reserve_audit", fam="qwen",
-     lin="formula", ops={"fwd", "auditV", "teacherQ"}, ra=["RA_race"])
+     lin="formula", ops={"fwd", "auditV"}, ra=["RA_race"])   # regret by outcome on V_audit: no teacher query
 claim("T3", "the complete design run", [("A4.4", P), ("A4.4audit", D), ("A4.4pilot", P), ("A4.4arm0", P),
                                          ("A4.4armRaw", P), ("A4.4cut", D)], fam="qwen", lin="formula")
 task("A4.startsel", "registered starts compared on V_select", [("START_CAND", P), ("F1s", P), ("V_READY", P),
@@ -991,7 +993,73 @@ COMPARISON_SUBJECTS = {
     "B2.screen": {"screen embedding model", "candidate source batch"},
     "F0rel.prism": {"A1.1", "A1.2import.prism"}, "F0rel.boole": {"A1.1", "A1.2import.boole"},
     "A4.4audit": {"SELECTED_SET"}, "H_CONFIRM.qwen": {"CLAIM_CAND.qwen"},
+    # map B11: the exact child or released file, its own structure and the same-family parent atlas (B13 for a
+    # family); conversion A4.4: the cut selects among the actual arm checkpoints; A4.2: fitted on the parent's
+    # states and logits and screened against both floor files by hash
+    "B11.lfm2": {"B13.lfm2.struct", "CHILD.lfm2.struct", "PARENT_ATLAS.lfm2", "X2_FILE.lfm2"},
+    "B11.lfm3": {"B13.lfm3.struct", "CHILD.lfm3.struct", "PARENT_ATLAS.lfm3", "X2_FILE.lfm3"},
+    "B11.qwen": {"CHILD.qwen.struct", "PARENT_ATLAS", "X2_FILE"},
+    "B11.relboole": {"CHILD.relboole.struct", "PARENT_ATLAS", "RELEASED_FILE.boole"},
+    "B11.relprism": {"CHILD.relprism.struct", "PARENT_ATLAS", "RELEASED_FILE.prism"},
+    "A4.4cut": {"ARM_CKPT"}, "A4.2": {"A1.1", "RTN", "A4.1cov"},
 }
+# operands a task must read through its own direct pass edge, not through an ancestor (conversion A4.2: P1 is
+# fitted on the parent's states and logits and screened against both floor files by hash)
+DIRECT_OPERANDS = {"A4.2": ("A1.1", "RTN", "A4.1cov")}
+# the reference model an operation reads (conversion A1.4 item 3: KL against the original parent; A3: the pinned
+# effective teacher for every teacher query; A5: each family's own pinned teacher). A task with one of these
+# operations binds that exact parent as an operand, directly or inside a registered composite; an ancestor alone
+# never stands in for it, and a stored teacher-output artifact authorizes reading those outputs, never a query
+REFERENCE_BY_OP = {"teacherQ": "A1.1", "genTeacher": "A1.1", "teacher_lfm2": "A5.lfm2.pin",
+                   "genTeacher_lfm2": "A5.lfm2.pin", "teacher_lfm3": "A5.lfm3.pin", "genTeacher_lfm3": "A5.lfm3.pin"}
+REFERENCE_BY_FAMILY = {"qwen": "A1.1", "lfm2": "A5.lfm2.pin", "lfm3": "A5.lfm3.pin"}   # for "kl"
+# each model operation's operands carry exactly one role from a closed set (inventory.md, 1A). The defaults follow
+# from the operand itself: a verified initializer; the parent the task's own teacher query or KL reads; a stored
+# parent output (its sealed archive or its own path replays), which authorizes reading them and never a query; an
+# admitted tool; admitted data. Every other operand is the subject, unless this reviewed contract names it a
+# comparison file or an atlas or floor (conversion A1.4, A2.3, A2.4, A4.1, A4.2; map B4d, B10, B11)
+OPERAND_ROLE_SET = ("initializer", "reference teacher", "teacher output", "comparison file", "atlas or floor",
+                    "admitted tool", "admitted data", "subject")
+OPERAND_ROLES = {
+    "A1.4": {"PILOT_PAIR": "comparison file"},
+    "A2.3": {"A1.2import.prism": "comparison file", "RTN": "atlas or floor"},
+    "A2.3.boole": {"A1.2import.boole": "comparison file", "RTN": "atlas or floor"},
+    "A2.3pre": {"A1.2import.prism": "comparison file"}, "A2.3pre.boole": {"A1.2import.boole": "comparison file"},
+    "B4d": {"A1.2import.prism": "comparison file", "RTN": "atlas or floor"},
+    "B4d.boole": {"A1.2import.boole": "comparison file", "RTN": "atlas or floor"},
+    "A4.1Lf.rtn": {"RTN": "atlas or floor"}, "A4.1Lf.cov": {"A4.1cov": "atlas or floor"},
+    "A2.4": {"A1.2import.boole": "comparison file"}, "A2.4swap": {"A1.2import.prism": "comparison file"},
+    "A4.2": {"RTN": "atlas or floor", "A4.1cov": "atlas or floor"},
+    "B11.qwen": {"PARENT_ATLAS": "atlas or floor"}, "B11.relprism": {"PARENT_ATLAS": "atlas or floor"},
+    "B11.relboole": {"PARENT_ATLAS": "atlas or floor"},
+    "B11.lfm2": {"PARENT_ATLAS.lfm2": "atlas or floor", "B13.lfm2.struct": "atlas or floor"},
+    "B11.lfm3": {"PARENT_ATLAS.lfm3": "atlas or floor", "B13.lfm3.struct": "atlas or floor"},
+    "B10model.qwen": {"PARENT_ATLAS": "atlas or floor"}, "B10model.relprism": {"PARENT_ATLAS": "atlas or floor"},
+    "B10model.relboole": {"PARENT_ATLAS": "atlas or floor"},
+    "B10model.lfm2": {"PARENT_ATLAS.lfm2": "atlas or floor"}, "B10model.lfm3": {"PARENT_ATLAS.lfm3": "atlas or floor"},
+}
+
+
+def task_references(k, DL):
+    ops = set(DL[k]["ops"] or ())
+    refs = {REFERENCE_BY_OP[o] for o in ops if o in REFERENCE_BY_OP}
+    if "kl" in ops:
+        refs.add(REFERENCE_BY_FAMILY.get(DL[k]["fam"]))
+    return refs
+
+
+def operand_role(k, x, DL):
+    if x.startswith("INIT."):
+        return "initializer"
+    if x in task_references(k, DL):
+        return "reference teacher"
+    if x.startswith("PARENT_ARCHIVE.") or x == "PARENT_PATHS" or x.startswith("PARENT_PATHS."):
+        return "teacher output"   # the parent's sealed generations and its own path replays
+    if x == "LABEL_TOOL" or ASSET_MODELS.get(x, (None, None))[1] == "embed":
+        return "admitted tool"
+    if x in ASSET_DATA or x == "FIXTURE":
+        return "admitted data"
+    return OPERAND_ROLES.get(k, {}).get(x, "subject")
 COMPOSITE_FORMS = {   # every registered composite's exact groups, reviewed against its task or claim contract
     # (shared-rules 2C item 11; inventory 1A; map B10 to B13; conversion A2.4, A4.4, A6). Nothing is inferred from the
     # catalogue row under examination: a composite missing here, or differing from it, is a defect.
@@ -1196,7 +1264,29 @@ RECIPE_KEYS = {
     "A6.replay.T5b": "A5.lfm3.conv", "A6.fresh.T5b": "A5.lfm3.conv",
     "A6.replay.T4": "T4", "A6.fresh.T4": "T4", "A6.replay.T8": "T8", "A6.fresh.T8": "T8",
 }
+# the closed domain of recipe keys: each consumer, the one issued record it may reproduce, and the handle it must
+# read directly to reach it (conversion A5 and A6; shared-rules 2C item 9, Recipe identity). Any other key, a
+# missing or extra consumer, or a consumer without that direct read is a defect, whatever the recipes contain.
+KEY_DOMAIN = {
+    "A5.lfm2.conv": ("F2", "F2"), "A5.lfm3.conv": ("F2", "F2"),
+    "A6.replay.T4": ("T4", "REPL_TARGET.T4"), "A6.fresh.T4": ("T4", "REPL_TARGET.T4"),
+    "A6.replay.T8": ("T8", "REPL_TARGET.T8"), "A6.fresh.T8": ("T8", "REPL_TARGET.T8"),
+    "A6.replay.T5a": ("A5.lfm2.conv", "REPL_TARGET.T5a"), "A6.fresh.T5a": ("A5.lfm2.conv", "REPL_TARGET.T5a"),
+    "A6.replay.T5b": ("A5.lfm3.conv", "REPL_TARGET.T5b"), "A6.fresh.T5b": ("A5.lfm3.conv", "REPL_TARGET.T5b"),
+}
 RECIPE_CONSUMERS = set(SELECTORS) | set(RECIPE_KEYS)
+
+
+def key_domain_schema():
+    """The simulator's recipe keys lie exactly in the reviewed key domain; anything else is a malformed oracle
+    table, refused before any schedule is simulated or output written."""
+    off = sorted(c for c in set(RECIPE_KEYS) | set(KEY_DOMAIN) if RECIPE_KEYS.get(c) != KEY_DOMAIN.get(c, (None,))[0])
+    return (["schema: the simulator's recipe keys leave the reviewed key domain (%s); a consumer reproduces only "
+             "the one issued record its domain names" % ", ".join(off)] if off else [])
+# registered accounting closures with their own exact predicate (conversion A4.4): the stage cut may close its
+# no-checkpoint obligation only when every first-stage member is terminal without a checkpoint, no checkpoint
+# handle exists or is merely delayed, and every ordinary prerequisite of the cut has passed
+SPECIAL_CLOSURES = {"A4.4cut": {"members": ("A4.4arm0", "A4.4armRaw"), "absent": "ARM_CKPT"}}
 TEACHER_DEPENDENT = {"teacher", "onpol"}   # components whose objective may query the pinned teacher
 TEACHER_OPS = {"teacherQ", "teacher_lfm2", "teacher_lfm3"}
 TRAIN_OPS = {"train", "trainF", "trainP", "trainE"}
@@ -1407,6 +1497,7 @@ EARLIER_INDEPENDENT = [
     ("A4.5train", "D12"), ("A4.1cov", "A1.2c"), ("A4.5train", "A1.2c"), ("MAP-CLOSED", "A4.5score"),
     ("B10parent", "A4.5score"), ("B13freeze", "B9"), ("B13freeze", "B8.first"), ("B12", "B8.all"),
     ("B5native", "B4p"), ("A3.1", "A1.3parent"), ("A3.1", "A2.3"), ("A3.1", "F0"), ("A4.2", "T2score.cov"),
+    ("A4.2", "T2score.rtn"),
     ("A4.4", "B12"), ("MAP-M4", "B9"), ("MAP-LFM3", "MAP-LFM2"), ("A4.3", "F0"), ("A3.3early", "A3.2"),
     ("A3.1", "A2.4"), ("B8.site", "B8.first"), ("B11.qwen", "B4d"), ("B12", "B8.first"), ("A4.4", "A4.1Lr.rtn"), ("A4.4", "A4.1Lr.cov"), ("A4.1Lr.rtn", "A4.1cov"), ("A4.1Lf.rtn", "A4.1cov"),
     ("A1.2build", "D1"), ("B1", "D1"), ("A1.3build", "D1"), ("MAP-LFM2", "F2"), ("MAP-LFM3", "B13.lfm2.joint"),
@@ -1441,6 +1532,8 @@ REQUIREMENTS = (   # (id, node, component, mode, source); rests: a pass-chain ca
     + R("T3e", "T3", "A4.4audit", "A4.4cut", mode="evidence", src="conversion A4.4")
     + R("RACEe", "RACE_COMPLETE", "A4.4pilot", "A4.4arm0", "A4.4armRaw", "A4.4armN", "A4.4cut", "A4.2",
         "A4.1Lf.rtn", "A4.1Lf.cov", mode="evidence", src="conversion A4.4: every arm's record closes the race")
+    + R("P1", "A4.2", "A1.1", "RTN", "A4.1cov", src="conversion A4.2 items 1 to 3, Passes when and Depends on: "
+        "the parent's states and logits, and both packed floor files by hash, never T2's scores")
     + R("T4", "T4", "A4.5score", "A1.3rel.prism", mode="evidence", src="conversion 2A, T4")
     + R("FR", "F-rungs", "ANCHOR_F", "PRED_F", "D6", "D15", src="conversion 2B; D15")
     + R("FRe", "F-rungs", "A4.5score", "T2score.cov", mode="evidence", src="conversion 2B")
@@ -2402,19 +2495,62 @@ def catalogue_rules(G, DL, ct):
         if rb.get(c) != RECIPE_KEYS.get(c):
             bad.append("catalogue: the recipe binding of %s is %s in the reviewed catalogue and %s in the simulator" % (
                 c, rb.get(c), RECIPE_KEYS.get(c)))
-    for c, key in sorted(rb.items()):   # and each agrees with the graph: a replica reads its own award's handle, a
-        # transfer reads the freeze, a family replica its own family's transfer
-        reads = {d["on"] for d in G.get(c, {}).get("deps", [])}
-        if key in ("T4", "T8") and "REPL_TARGET." + key not in reads:
-            bad.append("catalogue: %s is bound to the %s award but does not read REPL_TARGET.%s" % (c, key, key))
-        if key == "F2" and "F2" not in reads:
-            bad.append("catalogue: %s is bound to the F2 freeze but does not read it" % c)
-        if key.startswith("A5.") and key in DL and DL[key]["fam"] != DL.get(c, {}).get("fam"):
-            bad.append("catalogue: the %s replica %s is bound to %s, the %s family's transfer" % (
-                DL.get(c, {}).get("fam"), c, key, DL[key]["fam"]))
+    for c in sorted(set(rb) | set(RECIPE_KEYS) | set(KEY_DOMAIN)):   # and both lie in the closed key domain
+        if c not in KEY_DOMAIN:
+            bad.append("catalogue: %s binds a recipe key outside the reviewed key domain" % c)
+            continue
+        key, read = KEY_DOMAIN[c]
+        for src, val in (("reviewed catalogue", rb.get(c)), ("simulator", RECIPE_KEYS.get(c))):
+            if val != key:
+                bad.append("catalogue: %s's key in the %s is %s; its domain allows exactly %s" % (c, src, val, key))
+        if not any(d["on"] == read and d["need"] == P for d in G.get(c, {}).get("deps", [])):
+            bad.append("catalogue: %s does not read %s directly, the handle of the record its key names" % (c, read))
     for c in sorted(COMPOSITE_FORMS):
         if c not in CAT.get("COMPOSITES", {}):
             bad.append("catalogue: the typed composite %s is not registered" % c)
+    def bound(x, ref, seen=frozenset()):   # through the reviewed composite forms, never the row under examination
+        return x == ref or (x not in seen and any(bound(y, ref, seen | {x})
+                                                  for _, ys in COMPOSITE_FORMS.get(x, ()) for y in ys))
+
+    def scope(k, xs, what):   # each graph-node operand keeps its family: the consumer's own, or, for a shared
+        # consumer, one family throughout; an inventory identity keeps its registered scope (checked above)
+        own = DL[k]["fam"]
+        fams = {DL[x]["fam"] for x in xs if x in DL} - NEUTRAL
+        for x in sorted(y for y in xs if y in DL):
+            f = DL[x]["fam"]
+            if f not in NEUTRAL and own not in NEUTRAL and f != own:
+                bad.append("catalogue: the %s %s %s names %s, an operand of family %s" % (own, what, k, x, f))
+        if own in NEUTRAL and len(fams) > 1:
+            bad.append("catalogue: the shared %s %s mixes operands of families %s" % (what, k, sorted(fams)))
+    for c, groups in sorted(CAT.get("COMPOSITES", {}).items()):
+        if c in DL:
+            scope(c, {y for _, ys in groups for y in ys}, "composite")
+    for k, row in sorted(CAT.get("TASK_ASSETS", {}).items()):
+        if k not in DL or not isinstance(row, tuple) or not row:
+            continue
+        scope(k, set(row[0]), "model task")
+        for ref in sorted(task_references(k, DL), key=str):
+            if ref is None:
+                bad.append("catalogue: the %s task %s measures KL with no registered family parent" % (
+                    DL[k]["fam"], k))
+            elif not any(bound(x, ref) for x in row[0]):
+                bad.append("catalogue: %s queries or compares against %s but does not bind it as an operand" % (
+                    k, ref))
+    for k, roles in sorted(OPERAND_ROLES.items()):   # the reviewed roles name actual operands, never a default's
+        row = CAT.get("TASK_ASSETS", {}).get(k)
+        for x, r in sorted(roles.items()):
+            if r not in OPERAND_ROLE_SET or r in ("initializer", "reference teacher", "teacher output",
+                                                  "admitted tool", "admitted data", "subject"):
+                bad.append("catalogue: the operand role of %s in %s is %r, not a reviewed comparison role" % (x, k, r))
+            elif not isinstance(row, tuple) or not row or x not in row[0]:
+                bad.append("catalogue: %s names %s as its %s, but %s is not among its operands" % (k, x, r, x))
+            elif k in DL and operand_role(k, x, DL) != r:
+                bad.append("catalogue: %s's %s is its %s, never also a %s" % (k, x, operand_role(k, x, DL), r))
+    for k, xs in sorted(DIRECT_OPERANDS.items()):
+        direct = {d["on"] for d in G.get(k, {}).get("deps", []) if d["need"] == P}
+        for x in xs:
+            if x not in direct:
+                bad.append("catalogue: %s must read %s through its own direct pass edge" % (k, x))
     for x, need in sorted(COMPARISON_SUBJECTS.items()):   # a task's own subjects, checked on its direct row;
         # a composite's membership is checked separately, against its exact form above
         row = CAT.get("TASK_ASSETS", {}).get(x)
@@ -2523,6 +2659,7 @@ def render_crosswalk(cat):
     """The canonical crosswalk, rendered from the reviewed catalogue and the oracle alone; crosswalk.md must
     equal it byte for byte, so a changed class, requiredness, scope, operation or row is caught."""
     sig, oc = cat["SIGNATURES"], cat["OUTPUT_CLASSES"]
+    rdl = {k: {"ops": set(v[4]), "fam": v[2]} for k, v in sig.items()}   # roles from the catalogued signatures
     word = {P: "always", C: "under its objective", D: "after it ends", RC: "receipt", OBS: "observes"}
     out = ["# Asset and port crosswalk", "",
            "One row per typed interface of the execution graph, with its asset class (`inventory.md`, section 1A), "
@@ -2561,17 +2698,21 @@ def render_crosswalk(cat):
             "loads; the registered device class and its operating system identity; the principal of its role, "
             "verified by the gate; and its campaign authorization, resting directly on D1, D2 and the installed gate "
             "(GATE_READY). A task with no model operation needs only its script runtime and role principal. "
-            "\"Executes on\" names the artifact the task loads or starts from: a verified initializer (version 0 "
-            "of its context's checkpoint chain) for every training task, otherwise the file, checkpoint, cohort or "
-            "batch it reads. Temporary training state (optimizer, sampler and random state, restart artifacts) is "
+            "\"Operands\" names every artifact the task loads, with its role (`workflow.py`, OPERAND_ROLE_SET): a "
+            "verified initializer (version 0 of its context's checkpoint chain) for every training task; the "
+            "reference teacher, the exact parent that its teacher queries or KL read; a teacher output, stored "
+            "outputs that authorize reading them and never a query; a comparison file or an atlas or floor it is "
+            "measured against; an admitted tool or admitted data; and the subject, the file, checkpoint, cohort or "
+            "batch the operation acts on. An ancestor that is not listed is never an operand. Temporary training state (optimizer, sampler and random state, restart artifacts) is "
             "kept with the run and never published.", "",
-            "| Task | Role | Scope | Operations | Campaign | Floor | Executes on | Temporary training state | Retention |",
+            "| Task | Role | Scope | Operations | Campaign | Floor | Operands (role) | Temporary training state | Retention |",
             "|---|---|---|---|---|---|---|---|---|"]
     for k, (subj, state, ret) in sorted(cat["TASK_ASSETS"].items()):
         kind, role, fam, lin, ops, ra, fl, _ = sig[k]
         out.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
             k, role, fam + ("" if lin == "none" else ", " + lin), ", ".join(ops), ", ".join(ra), fl or "none",
-            ", ".join(subj), "kept with the run" if state else "none", ret))
+            ", ".join("%s (%s)" % (x, operand_role(k, x, rdl)) for x in subj), "kept with the run" if state
+            else "none", ret))
     out += ["", "## 3. Composite subjects and objective profiles", "",
             "A composite subject is a frozen, admitted or locked artifact that resolves to exact model identities. "
             "Each constituent group states how it binds: all (every member), one of (exactly one member of the "
@@ -2670,6 +2811,7 @@ class Schedule(dict):
     template and recipe consumer ran, and .bindings the resolved witness: each continuation's predecessor, each
     confirmation's candidate and version, and each recipe-key consumer's issued key and version."""
     recipes = None
+    planned = None
     inherited = None
     history = None
     bindings = None
@@ -2678,23 +2820,76 @@ class Schedule(dict):
 _ISSUED = {}   # id of each Schedule the simulator issued -> (its frozen statuses, recipes, history, graph identity)
 
 
+def _canon(o):
+    """A deterministic, type-tagged encoding that never compares unlike keys: mappings and sets are sorted by
+    the repr of their members, so a malformed or mixed-type value is a different value, never a crash."""
+    if isinstance(o, (dict, MappingProxyType)):
+        return ("map", tuple(sorted((repr(k), _canon(v)) for k, v in o.items())))
+    if isinstance(o, (set, frozenset)):
+        return ("set", tuple(sorted(repr(_canon(x)) for x in o)))
+    if isinstance(o, (list, tuple)):
+        return (type(o).__name__, tuple(_canon(x) for x in o))
+    return ("atom", type(o).__name__, repr(o))
+
+
 def graph_identity(G, ct):
-    """The registered graph and contract a schedule was simulated under; a later version must share it."""
-    def canon(o):   # a deterministic encoding: mappings and sets sorted, tuple keys kept by their repr
-        if isinstance(o, dict):
-            return sorted((repr(k), canon(v)) for k, v in o.items())
+    """The registered graph, contract and semantic policy a schedule was simulated under: the edges and producers,
+    the contract, every reviewed table that gives them meaning (objectives, profiles, selectors, continuations,
+    recipe keys and their domain, optional rules, teacher rules, exclusive alternatives, evidence inputs,
+    recursive versions, subject and composite contracts) and the catalogue. A later version must share all of it."""
+    def enc(o):   # JSON-ready: string keys kept, other keys by repr, sets sorted, sequences as lists
+        if isinstance(o, (dict, MappingProxyType)):
+            return {k if isinstance(k, str) else "#" + repr(k): enc(v) for k, v in o.items()}
         if isinstance(o, (set, frozenset)):
-            return sorted(repr(canon(x)) for x in o)
+            return sorted((enc(x) for x in o), key=repr)
         if isinstance(o, (list, tuple)):
-            return [canon(x) for x in o]
+            return [enc(x) for x in o]
         return o
     rows = sorted((k, v["kind"], [(d["on"], d["need"]) for d in v["deps"]], sorted(v.get("producers", [])))
                   for k, v in G.items())
-    return hashlib.sha256(json.dumps([rows, canon(ct)], default=repr).encode()).hexdigest()
+    policy = [OBJECTIVES, TEMPLATE_PROFILES, SELECTORS, CONTINUES, RECIPE_KEYS, KEY_DOMAIN, OPTIONAL,
+              TEACHER_DEPENDENT, TEACHER_OPS, EXCLUSIVE, EVIDENCE_INPUTS, RECURSIVE, SPECIAL_CLOSURES,
+              COMPOSITE_FORMS, COMPARISON_SUBJECTS, DIRECT_OPERANDS, ASSET_MODELS, OPERAND_ROLE_SET, OPERAND_ROLES, REFERENCE_BY_OP,
+              REFERENCE_BY_FAMILY, CAT]
+    return hashlib.sha256(json.dumps([rows, enc(ct), enc(policy)], sort_keys=True, default=repr).encode()).hexdigest()
 
 
-def _freeze(x):
-    return tuple(sorted((k, v) for k, v in x.items()))
+ISSUED_FIELDS = ("statuses", "recipes", "inherited", "bindings", "planned")
+
+
+def _issued_shape(sch, G):
+    """The issued fields of a schedule, checked against their closed vocabularies before any comparison: node
+    names of the graph, the status words the simulator issues, approved stage profiles, the four registered
+    binding maps with their exact forms, and version tags. A malformed field is named."""
+    words = VALID | {TECH, UNAVAILABLE, OPERATIONAL, "SCIENTIFIC"}
+    version = re.compile(r"^(current|v[1-9][0-9]*)$")
+    for name, m in (("statuses", dict(sch)), ("inherited certificates", sch.inherited)):
+        if not isinstance(m, dict) or not all(isinstance(k, str) and k in G and isinstance(v, str) and v in words
+                                              for k, v in m.items()):
+            return None, "its %s are not graph nodes mapped to issued status words" % name
+    for name in ("recipes", "planned"):
+        r = getattr(sch, name, None)
+        if not isinstance(r, dict) or not all(
+                isinstance(k, str) and k in G and isinstance(v, tuple) and v
+                and all(isinstance(x, str) and x in OBJECTIVES for x in v) for k, v in r.items()):
+            return None, "its %s are not graph nodes mapped to recipes of approved stage profiles" % name
+    b = sch.bindings
+    if not isinstance(b, dict) or set(b) != {"predecessors", "confirmations", "later", "keys"} or not all(
+            isinstance(m, dict) for m in b.values()):
+        return None, "its bindings are not the four registered binding maps"
+
+    def pair(v, firsts):
+        return (isinstance(v, tuple) and len(v) == 2 and isinstance(v[0], str) and v[0] in firsts
+                and isinstance(v[1], str) and bool(version.match(v[1])))
+    if not all(isinstance(k, str) and k in CONTINUES and v in CONTINUES[k] for k, v in b["predecessors"].items()):
+        return None, "its predecessor bindings name a continuation or predecessor that is not registered"
+    for name in ("confirmations", "later"):
+        if not all(isinstance(k, str) and k in SELECTORS and pair(v, SELECTORS[k]) for k, v in b[name].items()):
+            return None, "its %s bindings are not a registered candidate with a version" % (
+                "confirmation" if name == "confirmations" else "later-candidate")
+    if not all(isinstance(k, str) and k in KEY_DOMAIN and pair(v, (KEY_DOMAIN[k][0],)) for k, v in b["keys"].items()):
+        return None, "its key bindings are not each consumer's reviewed key with a version"
+    return _canon([dict(sch), sch.recipes, sch.inherited, b, sch.planned]), None
 
 
 def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, terminal_first=None, registrations=None,
@@ -2716,9 +2911,11 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     candidate's whole stage chain and its own selector passed) or, for "*" (the default), the first such
     complete eligible route; a recipe-key consumer binds the exact issued record its reviewed key names. prior
     is an earlier Schedule this simulator issued under the same graph: the current attempt inherits, never
-    recomputes, its issued F2 freeze (the first qualification's, carried unchanged), a later candidate (A4.7)
+    recomputes, its issued first-qualification record (FIRST_QUAL, kept apart from F2 so a delayed target pin
+    or lock never changes it), its issued F2 freeze (built from that record), a later candidate (A4.7)
     and its own selector's issued selection, and any award a replication reproduces; awards map T4 and T8 to
-    "current" or an earlier version ("v1", "v2", ...). A version issues F2 only on the first qualification; a
+    "current" or an earlier version ("v1", "v2", ...). A version issues FIRST_QUAL only on the first qualification and
+    F2 only once that record and both target pins hold, whichever version that is; a
     stopped, failed or unqualified version issues none and never prevents a later candidate's confirmation. An
     UNAVAILABLE event needs its exact terminal evidence: an unmet prerequisite of its profile (for a training
     template its own data, or for a continuation its certificate chain) that can no longer be fulfilled by its
@@ -2736,6 +2933,9 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     never a silent status."""
     G = N if G is None else G
     ct = CT if ct is None else ct
+    bad_keys = key_domain_schema()
+    if bad_keys:
+        raise ValueError(bad_keys[0])
     for name, val in (("forced", forced), ("decisions", decisions), ("variants", variants),
                       ("terminal_first", terminal_first), ("registrations", registrations), ("selected", selected),
                       ("predecessors", predecessors), ("awards", awards)):
@@ -2758,13 +2958,18 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
         if rec is None or rec[0]() is not prior:
             raise ValueError("the prior fixture is not a schedule this simulator issued; an earlier version is never "
                              "constructed by hand")
-        _, statuses, recipes, hist, pgid = rec
-        if _freeze(dict(prior)) != statuses or not isinstance(prior.recipes, dict) or _freeze(prior.recipes) != recipes \
-                or prior.history is not hist:
-            raise ValueError("the prior fixture was altered after it was issued")
+        _, snapshot, hist, pgid = rec
+        shape, why = _issued_shape(prior, G)
+        if why is not None:
+            raise ValueError("the prior fixture is malformed: %s" % why)
+        if shape != snapshot or prior.history is not hist:
+            changed = [n for n, a, b in zip(ISSUED_FIELDS + ("history",), shape[1] + (prior.history,),
+                                            snapshot[1] + (hist,)) if (a != b if n != "history" else a is not b)]
+            raise ValueError("the prior fixture was altered after it was issued (its %s %s from the issued record)"
+                             % (", ".join(changed), "differs" if changed == ["history"] else "differ"))
         if pgid != gid:
-            raise ValueError("the prior fixture was simulated under another graph or contract; a later version "
-                             "continues the same registered graph")
+            raise ValueError("the prior fixture was simulated under another graph, contract or semantic policy; a "
+                             "later version continues the same registered graph and policy")
         history = hist
     forced, decisions = dict(forced or {}), dict(decisions or {})
     variants, terminal_first = dict(variants or {}), dict(terminal_first or {})
@@ -2826,6 +3031,9 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                 raise ValueError("%s runs %s, a recipe no candidate of its selection %s can run under these "
                                  "profiles and predecessors" % (c, stages(rec), selected[c]))
     # the certificates earlier versions issued
+    # FIRST_QUAL is the first qualification's own immutable record; F2 consumes exactly that record later, once
+    # both target pins and locks hold, and never replaces it
+    fq_issued = next(((i, v["FIRST_QUAL"]) for i, v in enumerate(history) if v["FIRST_QUAL"] is not None), None)
     f2_issued = next(((i, v["F2"]) for i, v in enumerate(history) if v["F2"] is not None), None)
     awards = dict(awards or {})
     award_from = {}
@@ -2846,8 +3054,10 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                                  "and its own selector %s issued its selection" % (c, sel, sel, SELECTORS[c][sel]))
             later[c] = (n, history[n - 1]["candidates"][sel])
     inherited = {}
-    if f2_issued is not None:   # F2 is issued once; a later version carries it and issues no new first one
-        inherited.update({"FIRST_QUAL": "PASS", "F2": "PASS"})
+    if fq_issued is not None:   # the first qualification is issued once; a later version carries it
+        inherited["FIRST_QUAL"] = "PASS"
+    if f2_issued is not None:   # F2 is issued once; a later version carries it and issues no new one
+        inherited["F2"] = "PASS"
     for c in later:
         inherited["RECIPE_SEL"] = "PASS"   # the earlier selector's issued selection handle
     for t in award_from:
@@ -2892,9 +3102,11 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                 and recipe_ok(G, c, recipe_of(x)))
 
     def key_recipe(key):   # the exact issued record a reviewed key names, or None while it is not issued
-        if key == "F2":
+        if key == "F2":   # the freeze carries the first qualification's own recipe, whenever F2 is issued
             if f2_issued is not None:
                 return f2_issued[1], "v%d" % (f2_issued[0] + 1)
+            if fq_issued is not None:
+                return fq_issued[1], "v%d" % (fq_issued[0] + 1)
             return (variants.get("A4.5train"), "current") if "A4.5train" in variants else None
         if key in ("T4", "T8"):
             if key in award_from:
@@ -3043,38 +3255,69 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
         if pending:
             raise ValueError("%s closed UNAVAILABLE while %s is still pending; a pending approval or ruling is "
                              "never an infeasibility record" % (k, ", ".join(pending)))
-        if k in TEMPLATE_PROFILES:   # its own data, or a continuation's certificate chain
+        if k in SPECIAL_CLOSURES:   # a registered accounting record with its own exact predicate
+            rule = SPECIAL_CLOSURES[k]
+            ordinary = [d["on"] for d in unmet if d["on"] != rule["absent"]]
+            live = [x for x in rule["members"] if not negative(x)]
+            if ordinary or live or st.get(rule["absent"]) == "PASS" or forced.get(rule["absent"]) == BLOCKED:
+                raise ValueError("%s closed UNAVAILABLE %s; its no-checkpoint record needs every first-stage member "
+                                 "terminal without a checkpoint and every ordinary prerequisite passed" % (
+                                     k, "while %s %s not passed" % (", ".join(ordinary),
+                                                                   "has" if len(ordinary) == 1 else "have")
+                                     if ordinary else
+                                     "while %s can still give a checkpoint" % ", ".join(live) if live else
+                                     "while a checkpoint handle exists or is only delayed"))
+            continue
+        if k in TEMPLATE_PROFILES:   # its own data, or a continuation's certificate chain and named predecessor
             scope = [d for d in unmet if is_component(d["on"]) or (k in CONTINUES and (
                 d["on"] in CONTINUES[k] or any(p in ancestry(G, d["on"], {}) for p in CONTINUES[k])))]
+            named = named_preds.get(k)
+            if named is not None and negative(named):   # the frozen predecessor itself is terminal: another
+                # candidate's checkpoint never stands in for it
+                scope = [d for d in scope if is_component(d["on"])]
+                evidence = ["the named predecessor %s (%s)" % (named, st.get(named))]
+            else:
+                evidence = []
         else:
-            scope = unmet
-        evidence = [d["on"] for d in scope if edge_dead(k, d)]
-        other = [d["on"] for d in unmet if d not in scope]
-        if not evidence or other:
-            raise ValueError("%s closed UNAVAILABLE %s; an infeasibility record needs an unmet prerequisite of its "
-                             "own scope that can no longer be fulfilled, with every other prerequisite met" % (
+            scope, evidence = unmet, []
+        evidence += [d["on"] for d in scope if edge_dead(k, d)]
+        waiting = [d["on"] for d in scope if not edge_dead(k, d)]
+        other = [d["on"] for d in unmet if d not in scope and not (
+            k in TEMPLATE_PROFILES and named_preds.get(k) is not None and negative(named_preds[k])
+            and k in CONTINUES and (d["on"] in CONTINUES[k] or any(p in ancestry(G, d["on"], {})
+                                                                  for p in CONTINUES[k])))]
+        if not evidence or waiting or other:
+            raise ValueError("%s closed UNAVAILABLE %s; an infeasibility record needs every unmet prerequisite of "
+                             "its own scope terminally unsatisfiable, with every other prerequisite met" % (
                                  k, "while %s is unmet" % ", ".join(other) if other else
-                                 "with no terminal evidence (%s)" % (
-                                     "%s only waiting" % ", ".join(d["on"] for d in scope) if scope else
-                                     "every prerequisite of its own scope is met")))
+                                 "while %s is only waiting" % ", ".join(waiting) if waiting else
+                                 "with no terminal evidence (every prerequisite of its own scope is met)"))
     out = Schedule({k: v for k, v in st.items() if k not in inherited})
     out.inherited = dict(inherited)
-    out.recipes = {k: (variants[k] if k in RECIPE_CONSUMERS else recipe_of(k)) for k in variants
-                   if k in RECIPE_CONSUMERS or k not in CONTINUES or k in preds}
+    ran = {k for k, x in st.items() if k not in inherited and x not in (UNAVAILABLE,)}
+    resolved = {k: (variants[k] if k in RECIPE_CONSUMERS else recipe_of(k)) for k in variants
+                if k in RECIPE_CONSUMERS or k not in CONTINUES or k in preds}
+    out.recipes = {k: r for k, r in resolved.items() if k in ran}   # what actually ran
+    out.planned = {k: r for k, r in resolved.items() if k not in ran and k in RECIPE_CONSUMERS}   # bound, not run
     out.bindings = {"predecessors": dict(preds), "confirmations": dict(bound),
                     "later": {c: (selected[c], "v%d" % n) for c, (n, _) in later.items()}, "keys": dict(keyver)}
-    issued_f2 = (variants.get("A4.5train") if f2_issued is None and st.get("F2") == "PASS" else None)
-    out.history = history + (
-        MappingProxyType({"F2": issued_f2,
-                          "awards": MappingProxyType({t: variants.get("A4.5train") for t in ("T4", "T8")
-                                                      if st.get(t) == "PASS" and "A4.5train" in variants}),
+    issued_fq = (out.recipes.get("A4.5train") if fq_issued is None and st.get("FIRST_QUAL") == "PASS" else None)
+    issued_f2 = (key_recipe("F2")[0] if f2_issued is None and st.get("F2") == "PASS" else None)
+    this = "v%d" % (len(history) + 1)
+    out.history = history + (   # each record names its version, and FIRST_QUAL its exact confirmation
+        MappingProxyType({"version": this, "FIRST_QUAL": issued_fq, "F2": issued_f2,
+                          "FIRST_QUAL_source": (this, bound.get("A4.5train")) if issued_fq is not None else None,
+                          "F2_source": (("v%d" % (fq_issued[0] + 1)) if fq_issued is not None else this)
+                          if issued_f2 is not None else None,
+                          "awards": MappingProxyType({t: out.recipes["A4.5train"] for t in ("T4", "T8")
+                                                      if st.get(t) == "PASS" and "A4.5train" in out.recipes}),
                           "candidates": MappingProxyType({x: recipe_of(x) for c in SELECTORS for x in SELECTORS[c]
                                                           if c in ancestry(G, x, {}) and st.get(x) == "PASS"
                                                           and st.get(SELECTORS[c][x]) == "PASS"}),
                           "statuses": MappingProxyType(dict(out))}),)
     key = id(out)   # held weakly: a discarded schedule leaves the registry
-    _ISSUED[key] = (weakref.ref(out, lambda _r, key=key: _ISSUED.pop(key, None)), _freeze(dict(out)),
-                    _freeze(out.recipes), out.history, gid)
+    _ISSUED[key] = (weakref.ref(out, lambda _r, key=key: _ISSUED.pop(key, None)), _issued_shape(out, G)[0],
+                    out.history, gid)
     return out
 
 
@@ -3127,7 +3370,7 @@ def derive(G, DL, ct):
 
 if __name__ == "__main__":
     try:   # the closed schema first: nothing is written or counted from malformed declarations
-        pre = schema(N, DECL, CT) or cat_schema(CAT)
+        pre = schema(N, DECL, CT) or cat_schema(CAT) or key_domain_schema()
     except Exception as e:
         pre = ["EXCEPTION " + type(e).__name__ + ": " + str(e)]
     if pre:
@@ -3142,7 +3385,7 @@ if __name__ == "__main__":
 
     def report(name, ok, detail=""):
         results.append(ok)
-        print(("PASS " if ok else "FAIL ") + name + (" (" + detail + ")" if detail and not ok else ""))
+        print(("PASS " if ok else "FAIL ") + name + (" (" + str(detail) + ")" if detail and not ok else ""))
 
     # ------------------------------------------------ static
     kinds = {}
@@ -3533,6 +3776,10 @@ if __name__ == "__main__":
          lambda G, DL, C: add(G, "B13.lfm2.disc", "LABEL_TOOL")),
         ("F40 a run authorization loses D1", "oracle: run authorization RA_map does not rest directly on D1",
          lambda G, DL, C: drop(G, "RA_map", "D1")),
+        ("I16g P1 reaches the parent only through its floor", "catalogue: A4.2 must read A1.1 through its own direct",
+         lambda G, DL, C: G["A4.2"].__setitem__("deps", [d for d in G["A4.2"]["deps"] if d["on"] != "A1.1"])),
+        ("I16f P1 loses its RTN floor", "catalogue: A4.2 must read RTN through its own direct",
+         lambda G, DL, C: G["A4.2"].__setitem__("deps", [d for d in G["A4.2"]["deps"] if d["on"] != "RTN"])),
         # the second reviewer's attacks on bfb09c9 (X01 to X17), ported to the current names
         ("X01 the a45 receipt rebound to the freeze port", "catalogue: release RECEIPT.a45 declares port freeze",
          lambda G, DL, C: C["DECLASSIFY"]["RECEIPT.a45"].update(port="freeze", fields=PORT_SCHEMA["freeze"][:])),
@@ -3776,8 +4023,42 @@ if __name__ == "__main__":
           for alt in ("F2", "T4", "T8", "A5.lfm2.conv", "A5.lfm3.conv") if alt != key],
         ("3F a recipe binding dropped", "the recipe binding of A6.fresh.T5b is None in the reviewed catalogue",
          lambda c: c["RECIPE_BINDINGS"].pop("A6.fresh.T5b")),
+        ("W7 a family replica bound to the confirmation instead of its transfer",
+         "A6.replay.T5a's key in the reviewed catalogue is A4.5train; its domain allows exactly A5.lfm2.conv",
+         lambda c: c["RECIPE_BINDINGS"].__setitem__("A6.replay.T5a", "A4.5train")),
         ("3F an extra recipe binding", "the recipe binding of A4.7 is F2 in the reviewed catalogue",
          lambda c: c["RECIPE_BINDINGS"].__setitem__("A4.7", "F2")),
+        ("W5 B11.lfm2 names only the family parent, not the child, its structure or the parent atlas",
+         "B11.lfm2 must bind every comparison subject",
+         lambda c: c["TASK_ASSETS"].__setitem__("B11.lfm2", (("A5.lfm2.pin",), False, "restricted evidence"))),
+        ("W6 the stage cut names its ancestor parent instead of the arm checkpoints",
+         "A4.4cut must bind every comparison subject",
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.4cut", (("A1.1",), False, "development evidence"))),
+        ("INV the LFM2 floor names the LFM3 parent, an ancestor through F2",
+         "the lfm2 model task A5.lfm2.floor names A5.lfm3.pin, an operand of family lfm3",
+         lambda c: c["TASK_ASSETS"].__setitem__("A5.lfm2.floor", (("A5.lfm3.pin",), False, "development evidence"))),
+        ("INV an LFM2 replica bound to the Qwen parent", "the lfm2 model task A6.replay.T5a names A1.1",
+         lambda c: c["TASK_ASSETS"].__setitem__("A6.replay.T5a", (("A1.1", "INIT.repreplay.T5a"), True,
+                                                                   "restricted replica evidence"))),
+        ("INV a shared task mixing families", "the shared model task A4.3 mixes operands of families",
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.3", (("A5.lfm2.pin", "INIT.A4.3"), True, "development evidence"))),
+        ("INV the cut's KL screen without the parent", "A4.4cut queries or compares against A1.1 but does not bind it",
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.4cut", (("ARM_CKPT",), False, "development evidence"))),
+        *[("INV the selector %s without the parent" % k, "%s queries or compares against A1.1 but does not bind it" % k,
+           (lambda k: lambda c: c["TASK_ASSETS"].__setitem__(k, (tuple(x for x in c["TASK_ASSETS"][k][0] if x != "A1.1"),
+                                                                  False, "development evidence")))(k))
+          for k in ("A3.ckptsel.boole", "A3.ckptsel.prism", "A3.ckptsel.prism2", "A3.sel.boole", "A3.sel.prism",
+                    "A4.4", "A4.6sel", "A4.7sel", "A4.startsel")],
+        ("INV a teacher-distillation stage names only its initializer",
+         "A3.1 queries or compares against A1.1 but does not bind it",
+         lambda c: c["TASK_ASSETS"].__setitem__("A3.1", (("INIT.A3.1",), True, "development evidence"))),
+        ("INV a family transfer queries its teacher without binding the family pin",
+         "A5.lfm2.conv queries or compares against A5.lfm2.pin but does not bind it",
+         lambda c: c["TASK_ASSETS"].__setitem__("A5.lfm2.conv", (("INIT.lfm2",), True, "development evidence"))),
+        ("INV P1 screened without the RTN floor", "A4.2 must bind every comparison subject",
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.2", (("A1.1", "A4.1cov"), False, "development evidence"))),
+        ("INV P1 fitted without the parent", "A4.2 queries or compares against A1.1 but does not bind it",
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.2", (("A4.1cov", "RTN"), False, "development evidence"))),
         ("INV a registry bound as one model", "binds a registry as if it were one model",
          lambda c: c["COMPOSITES"].__setitem__("T6_REG", (("all", ("registered T6 comparator checkpoints",)),))),
         ("an initializer's start record loses a prerequisite", "the initializer INIT.A4.3 rests on",
@@ -3785,6 +4066,45 @@ if __name__ == "__main__":
     ]:
         b = cat_amend(fn)
         report("rejects the catalogue amendment: " + name, any(want in x for x in b), b[:2])
+    saved_cat, saved_form = copy.deepcopy(CAT["COMPOSITES"]), COMPOSITE_FORMS["CLAIM_CAND.lfm3"]
+    try:   # W10: both the catalogue row and its reviewed form amended together, nesting another family's parent
+        CAT["COMPOSITES"]["CLAIM_CAND.lfm3"] = (("all", ("A5.lfm2.pin", "A5.lfm3.conv")),)
+        COMPOSITE_FORMS["CLAIM_CAND.lfm3"] = (("all", {"A5.lfm2.pin", "A5.lfm3.conv"}),)
+        got = catalogue_rules(N, DECL, CT)
+    finally:
+        CAT["COMPOSITES"].clear()
+        CAT["COMPOSITES"].update(saved_cat)
+        COMPOSITE_FORMS["CLAIM_CAND.lfm3"] = saved_form
+    report("W10: a jointly amended LFM3 claim cohort nesting the LFM2 parent is refused by its family",
+           any("the lfm3 composite CLAIM_CAND.lfm3 names A5.lfm2.pin, an operand of family lfm2" in x for x in got),
+           str(got[:2]))
+    for name, k, roles, want in (
+            ("a reviewed role names an identity that is not an operand", "A4.2", {"A1.2import.prism": "comparison file"},
+             "A4.2 names A1.2import.prism as its comparison file, but A1.2import.prism is not among its operands"),
+            ("a floor relabelled as the reference teacher", "A4.2", {"RTN": "reference teacher"},
+             "the operand role of RTN in A4.2 is 'reference teacher', not a reviewed comparison role"),
+            ("the parent relabelled as a comparison file", "A2.3", {"A1.1": "comparison file"},
+             "A2.3's A1.1 is its reference teacher, never also a comparison file"),
+            ("an unknown role word", "B11.qwen", {"PARENT_ATLAS": "map"},
+             "the operand role of PARENT_ATLAS in B11.qwen is 'map', not a reviewed comparison role")):
+        old = OPERAND_ROLES[k]
+        OPERAND_ROLES[k] = dict(old, **roles)
+        try:
+            got = catalogue_rules(N, DECL, CT)
+        finally:
+            OPERAND_ROLES[k] = old
+        report("INV operand roles: " + name + " is refused", any(want in x for x in got), str(got[:2]))
+    try:   # a schedule the mutated graph refuses is a failed check, never a crash
+        s1 = simulate(forced={"RTN": "FAIL"})
+        s2 = simulate(forced={"RTN": BLOCKED})
+        s3 = simulate(forced={"T2score.rtn": "FAIL"})
+        s4 = simulate(forced={"T2score.rtn": BLOCKED})
+        report("INV A4.2 pair: without valid RTN bytes (failed or blocked) P1 cannot pass; with RTN valid and its T2 "
+               "score failed or blocked, P1 still runs", s1.get("A4.2") is None and s2.get("A4.2") is None
+               and s3.get("A4.2") == "PASS" and s4.get("A4.2") == "PASS" and s3.get("RTN") == "PASS",
+               str([x.get("A4.2") for x in (s1, s2, s3, s4)]))
+    except Exception as e:
+        report("INV A4.2 pair: P1 needs valid RTN bytes, never RTN's T2 score", False, repr(e))
     inv = Path(__file__).with_name("inventory.md")
     heads = []
     if inv.exists():
@@ -3810,6 +4130,38 @@ if __name__ == "__main__":
            "%d rows, %d classes, unmatched %s" % (len(heads), len(ASSET_CLASSES),
                                                    sorted(set(ASSET_CLASSES) - set(lead))))
 
+    pol = sim()
+    old = TEMPLATE_PROFILES["A4.4arm0"]
+    TEMPLATE_PROFILES["A4.4arm0"] = ("verified_ce",) + tuple(x for x in old if x != "verified_ce")
+    try:
+        try:
+            simulate(prior=pol)
+            ok = False
+        except ValueError as e:
+            ok = "another graph, contract or semantic policy" in str(e)
+    finally:
+        TEMPLATE_PROFILES["A4.4arm0"] = old
+    report("L15: an earlier schedule issued under another template default is refused as another policy", ok)
+    base_id, moved = graph_identity(N, CT), []
+    for name, table, key, val in (("OPERAND_ROLES", OPERAND_ROLES["A2.3"], "RTN", "comparison file"),
+                                  ("REFERENCE_BY_OP", REFERENCE_BY_OP, "teacherQ", "A5.lfm2.pin"),
+                                  ("REFERENCE_BY_FAMILY", REFERENCE_BY_FAMILY, "lfm3", "A5.lfm2.pin"),
+                                  ("KEY_DOMAIN", KEY_DOMAIN, "A5.lfm3.conv", ("F2", "FIRST_QUAL")),
+                                  ("SPECIAL_CLOSURES", SPECIAL_CLOSURES, "A4.4cut", {}),
+                                  ("COMPARISON_SUBJECTS", COMPARISON_SUBJECTS, "A4.2", {"A4.1cov"})):
+        had, old = key in table, table.get(key)
+        table[key] = val
+        try:
+            if graph_identity(N, CT) == base_id:
+                moved.append(name)
+        finally:
+            if had:
+                table[key] = old
+            else:
+                table.pop(key, None)
+    report("The policy identity of an issued schedule covers the key domain, the closures, the subject minima and "
+           "the operand contract: an edit to any of them is another policy", not moved and graph_identity(N, CT) == base_id,
+           str(moved))
     for k, alt, want in (("A6.replay.T4", "T8", "the recipe binding of A6.replay.T4 is T4 in the reviewed catalogue "
                                                "and T8 in the simulator"),
                          ("A6.replay.T5a", "A5.lfm3.conv", "the recipe binding of A6.replay.T5a is A5.lfm2.conv")):
@@ -3830,9 +4182,10 @@ if __name__ == "__main__":
         RECIPE_KEYS.update({k: saved[k] for k in ("A6.replay.T4", "A6.replay.T5a")})
         CAT["RECIPE_BINDINGS"].clear()
         CAT["RECIPE_BINDINGS"].update(saved)
-    report("3F: both key sources edited consistently are still refused by the graph's handles and families",
-           any("A6.replay.T4 is bound to the T8 award but does not read REPL_TARGET.T8" in x for x in got)
-           and any("the lfm2 replica A6.replay.T5a is bound to A5.lfm3.conv" in x for x in got), str(got[:2]))
+    report("3F: both key sources edited consistently are still refused by the closed key domain",
+           any("A6.replay.T4's key in the reviewed catalogue is T8; its domain allows exactly T4" in x for x in got)
+           and any("A6.replay.T5a's key in the simulator is A5.lfm3.conv; its domain allows exactly A5.lfm2.conv"
+                   in x for x in got), str(got[:2]))
 
     MAP_GUIDED.add("A4.5train")
     try:
@@ -3867,6 +4220,24 @@ if __name__ == "__main__":
     ALTERED = sim()
     if isinstance(ALTERED, Schedule):
         ALTERED.recipes = dict(ALTERED.recipes, **{"A4.5train": ("raw",)})
+    def tampered(fn):   # an issued schedule altered afterwards, in one field
+        x = sim()
+        if isinstance(x, Schedule):
+            fn(x)
+        return x
+    L2 = tampered(lambda x: x.bindings["confirmations"].__setitem__("A4.5train", ("A4.7", "v999")))
+    L3 = sim(prior=PRIOR_DEFAULT) if isinstance(PRIOR_DEFAULT, Schedule) else PRIOR_DEFAULT
+    if isinstance(L3, Schedule):
+        L3.inherited.clear()
+    L4 = tampered(lambda x: x.__setitem__(1, "PASS"))
+    L5 = tampered(lambda x: x.recipes.__setitem__(1, ("kl",)))
+    L5b = tampered(lambda x: x.planned.__setitem__("A6.replay.T4", ("raw",)))
+    L5c = tampered(lambda x: x.bindings.__setitem__("extra", {}))
+    L5d = tampered(lambda x: x.__setitem__("QUAL", "MAYBE"))
+    L5e = tampered(lambda x: x.recipes.__setitem__("A4.5train", ("kl", "distilled")))
+    L5f = tampered(lambda x: x.bindings["confirmations"].__setitem__("A4.5train", ("A4.7", "latest")))
+    L5g = tampered(lambda x: x.bindings["keys"].__setitem__("A6.replay.T4", ("T8", "current")))
+    L5h = tampered(lambda x: x.bindings["predecessors"].__setitem__("A4.4armN", "A4.6"))
     STALE_G = copy.deepcopy(N)
     STALE_G["A4.3"]["deps"] = [d for d in STALE_G["A4.3"]["deps"] if d["on"] != "PLAN_CLOSED"]
     STALE = sim(G=STALE_G)
@@ -3942,6 +4313,36 @@ if __name__ == "__main__":
              "C4 a failed alternative start stands for a teacher admission that is only delayed"),
             (dict(forced={"A1.5desc": TECH, "A4.4pilot": UNAVAILABLE}),
              "C9 a bare technical failure stands for a terminal admission failure"),
+            (dict(prior=L2), "L2 an issued earlier schedule whose binding was altered"),
+            (dict(prior=L3), "L3 an issued earlier schedule whose inherited certificates were cleared"),
+            (dict(prior=L4), "L4 an issued earlier schedule given a status keyed by a number"),
+            (dict(prior=L5), "L5 an issued earlier schedule given a recipe keyed by a number"),
+            (dict(prior=L5b), "an issued earlier schedule whose planned binding was altered"),
+            (dict(prior=L5c), "an issued earlier schedule given an unregistered binding map"),
+            (dict(prior=L5d), "an issued earlier schedule given a status word the simulator never issues"),
+            (dict(prior=L5e), "an issued earlier schedule given a recipe stage that is no approved profile"),
+            (dict(prior=L5f), "an issued earlier schedule whose confirmation names no version"),
+            (dict(prior=L5g), "an issued earlier schedule whose replica key is not its reviewed key"),
+            (dict(prior=L5h), "an issued earlier schedule whose continuation names an unregistered predecessor"),
+            (dict(forced={"V_READY": "FAIL", "A4.4cut": UNAVAILABLE}),
+             "L6 the cut closes while both first stages passed with checkpoints"),
+            (dict(forced={"A4.4arm0": "FAIL", "A4.4armRaw": "FAIL", "F1s": BLOCKED, "A4.4cut": UNAVAILABLE}),
+             "L7 the cut closes while its selection lock is pending"),
+            (dict(forced={"A4.4arm0": "FAIL", "A4.4armRaw": "FAIL", "V_READY": BLOCKED, "A4.4cut": UNAVAILABLE}),
+             "L10 the cut closes while its V check is pending"),
+            (dict(forced={"A4.4arm0": "FAIL", "A4.4armRaw": "FAIL", "B3": BLOCKED, "A4.4cut": UNAVAILABLE}),
+             "L14 the cut closes while its floor is pending"),
+            (dict(forced={"A4.4arm0": "FAIL", "A4.4armRaw": "FAIL", "V_READY": "FAIL", "A4.4cut": UNAVAILABLE}),
+             "the cut closes while an ordinary prerequisite failed rather than passed"),
+            (dict(forced={"RAW_ASM": "FAIL", "TDATA.race.teacher": BLOCKED, "A4.4arm0": UNAVAILABLE},
+                  variants={"A4.4arm0": "kl_raw"}),
+             "L12 one component terminal while another required component only waits"),
+            (dict(forced={"RAW_ASM": "FAIL", "RA_race": BLOCKED, "A4.4arm0": UNAVAILABLE},
+                  variants={"A4.4arm0": "kl_raw"}), "L13 a component terminal while the approval is pending"),
+            (dict(forced={"A4.4arm0": BLOCKED, "A4.4armN": UNAVAILABLE}, predecessors={"A4.4armN": "A4.4arm0"}),
+             "a named predecessor only pending never closes its continuation"),
+            (dict(forced={"A4.4arm0": "FAIL", "A4.4armRaw": "BLOCKED", "A4.4armN": UNAVAILABLE}),
+             "an unnamed continuation closes while a registered predecessor is only pending"),
             (dict(forced={"A4.4arm0": "FAIL", "A4.4armRaw": BLOCKED, "A4.4cut": UNAVAILABLE}),
              "C6 the cut closes while the raw first stage is pending"),
             (dict(forced={"A4.4arm0": "FAIL", "ARM_CKPT": BLOCKED, "A4.4cut": UNAVAILABLE}),
@@ -4287,6 +4688,39 @@ if __name__ == "__main__":
                   and v2.history[1]["F2"] is None and v2.inherited.get("F2") == "PASS"
                   and v2.bindings["keys"]["A6.fresh.T8"] == ("T8", "v1")
                   and v2.bindings["keys"]["A5.lfm2.conv"] == ("F2", "v1")))
+        l1 = simulate(forced={"F2": BLOCKED}, variants={"A4.7": "raw"})
+        l1b = simulate(prior=l1, selected={"A4.5train": "A4.7"})
+        S.append(("P1-08 3A L1: the first qualification (KL) is its own record while F2 waits; a later raw "
+                  "candidate qualifies, and F2 then freezes the first qualified KL recipe for both transfers",
+                  l1.history[0]["FIRST_QUAL"] == ("kl",) and l1.history[0]["F2"] is None
+                  and l1b.inherited.get("FIRST_QUAL") == "PASS" and l1b.get("F2") == "PASS"
+                  and l1b.history[1]["FIRST_QUAL"] is None and l1b.history[1]["F2"] == ("kl",)
+                  and l1b.recipes["A4.5train"] == ("raw",) and l1b.recipes["A5.lfm2.conv"] == ("kl",)
+                  and l1b.recipes["A5.lfm3.conv"] == ("kl",) and l1b.bindings["keys"]["A5.lfm2.conv"] == ("F2", "v1")
+                  and l1.history[0]["version"] == "v1" and l1b.history[1]["version"] == "v2"
+                  and l1.history[0]["FIRST_QUAL_source"] == ("v1", l1.bindings["confirmations"]["A4.5train"])
+                  and l1b.history[1]["F2_source"] == "v1" and l1b.history[1]["FIRST_QUAL_source"] is None))
+        p1 = simulate(forced={"A5.lfm2.pin": BLOCKED}, variants={"A4.7": "raw"})
+        p2 = simulate(prior=p1, selected={"A4.5train": "A4.7"})
+        S.append(("P1-08 3A L1b: a target pin delayed past the first qualification never changes the freeze",
+                  p1.get("FIRST_QUAL") == "PASS" and p1.get("F2") is None and p2.history[1]["F2"] == ("kl",)
+                  and p2.recipes["A5.lfm2.conv"] == ("kl",)))
+        p3 = simulate(prior=simulate(forced={"A5.lfm2.pin": BLOCKED}), forced={"A4.5train": "FAIL"})
+        S.append(("P1-08 3A L16: a later attempt that fails still issues F2 from the inherited first qualification",
+                  p3.get("F2") == "PASS" and p3.history[1]["F2"] == ("kl",) and ran("A5.lfm2.conv", p3)
+                  and p3.get("A4.5train") == "FAIL" and p3.get("FIRST_QUAL") is None))
+        s = simulate(forced={"A4.4arm0": "FAIL", "A4.4armRaw": "FAIL", "A4.4cut": UNAVAILABLE,
+                             "A4.4armN": UNAVAILABLE})
+        S.append(("P1-08 3C L11: both first stages failed, the cut and the later stage close by their records; the "
+                  "race completes and no stage certificate is issued", ran("RACE_COMPLETE", s)
+                  and s.get("STAGE_CERT") is None))
+        s = simulate(forced={"A4.4arm0": "FAIL", "A4.4armN": UNAVAILABLE}, predecessors={"A4.4armN": "A4.4arm0"})
+        S.append(("P1-08 3D L8: a later stage frozen on a failed named predecessor closes by its record even though "
+                  "the raw arm passed", s.get("A4.4armN") == UNAVAILABLE and s.get("A4.4armRaw") == "PASS"))
+        s = simulate(forced={"TDATA.conf.teacher": BLOCKED}, selected={"A4.5train": "A4.4arm0"})
+        S.append(("P1-08 L9: a bound confirmation that has not run is planned, never reported as run",
+                  "A4.5train" not in s.recipes and s.planned.get("A4.5train") == ("kl",)
+                  and s.get("A4.5train") is None))
         v4 = simulate(selected={"A4.5train": "A4.7"}, prior=v2, awards={"T8": "v1"})
         S.append(("P1-08 3A3: a third version keeps the first qualified F2 recipe and version 1's T8 award through "
                   "the chain, never the intermediate version", v4.recipes["A5.lfm2.conv"] == ("kl", "onpol")
@@ -4416,6 +4850,92 @@ if __name__ == "__main__":
     report("Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority "
            "where it is a request's source) of each of %d restricted nodes, no development status changes except "
            "downstream of a registered release other than a receipt" % len(restricted), not leaks, str(leaks[:4]))
+
+    def closure_matrices():
+        # P1-08 closure matrices, each judged by an oracle written from the plan text (conversion A4.4, A4.5, A5),
+        # never by the simulator's own predicate
+        def tries(**kw):
+            try:
+                simulate(**kw)
+                return True
+            except ValueError:
+                return False
+        NEGS = ("FAIL", "INCONCLUSIVE")
+        miss = []
+        for a0, ar, vr, b3, ra in itertools.product(*[("PASS", "FAIL", "INCONCLUSIVE", BLOCKED, TECH)] * 2,
+                                                    *[("PASS", "FAIL", BLOCKED)] * 2, ("PASS", BLOCKED)):
+            f = {k: x for k, x in (("A4.4arm0", a0), ("A4.4armRaw", ar), ("V_READY", vr), ("B3", b3), ("RA_race", ra))
+                 if x != "PASS"}
+            base = simulate(forced=dict(f))
+            want = (all(base.get(x) in NEGS for x in ("A4.4arm0", "A4.4armRaw"))
+                    and all(base.get(d["on"]) == "PASS" for d in N["A4.4cut"]["deps"] if d["on"] != "ARM_CKPT"))
+            if tries(forced=dict(f, **{"A4.4cut": UNAVAILABLE})) != want:
+                miss.append(f)
+        report("P1-08 cut matrix: across 450 arm, V, floor and approval outcomes the stage cut closes exactly when both "
+               "first stages failed terminally and every ordinary prerequisite passed", not miss, str(miss[:3]))
+        miss = []
+        PRODS = {"raw": "RAW_ASM", "teacher": "A1.5desc", "verified": "VA_DESC"}
+        for prof, r, t, v, ra in itertools.product(("kl", "verified_ce", "kl_raw", "kl_verified"),
+                                                   *[("PASS", "FAIL", BLOCKED, TECH)] * 3, ("PASS", BLOCKED)):
+            f = {k: x for k, x in (("RAW_ASM", r), ("A1.5desc", t), ("VA_DESC", v), ("RA_race", ra)) if x != "PASS"}
+            base = simulate(forced=dict(f), variants={"A4.4arm0": prof})
+            comp = {("met" if base.get("TDATA.race." + c) == "PASS" else "dead" if base.get(PRODS[c]) in NEGS
+                     else "wait") for c in OBJECTIVES[prof]}
+            want = ("dead" in comp and "wait" not in comp and all(
+                base.get(d["on"]) == "PASS" for d in N["A4.4arm0"]["deps"] if not d["on"].startswith("TDATA.race.")))
+            if tries(forced=dict(f, **{"A4.4arm0": UNAVAILABLE}), variants={"A4.4arm0": prof}) != want:
+                miss.append((prof, f))
+        for a0, ar, named, cut in itertools.product(*[("PASS", "FAIL", BLOCKED, TECH)] * 2,
+                                                    (None, "A4.4arm0", "A4.4armRaw"), (False, True)):
+            f = {k: x for k, x in (("A4.4arm0", a0), ("A4.4armRaw", ar)) if x != "PASS"}
+            pr = {"A4.4armN": named} if named else None
+            base = simulate(forced=dict(f), predecessors=pr)
+            both = all(base.get(x) in NEGS for x in ("A4.4arm0", "A4.4armRaw"))
+            want = (all(base.get(x) in NEGS for x in ((named,) if named else ("A4.4arm0", "A4.4armRaw")))
+                    and all(base.get(x) == "PASS" for x in ("A1.2layout", "RA_race", "PLAN_CLOSED")) and (both or not cut))
+            ff = dict(f, **{"A4.4armN": UNAVAILABLE})
+            if cut:
+                ff["A4.4cut"] = UNAVAILABLE
+            if tries(forced=ff, predecessors=pr) != want:
+                miss.append((f, named, cut))
+        report("P1-08 template matrix: across 512 first-stage profile and data outcomes and 96 continuation outcomes, a "
+               "stage closes exactly when a needed component or its applicable predecessor is terminal, nothing in its "
+               "scope only waits, and every other prerequisite holds", not miss, str(miss[:3]))
+        miss = []
+        DIMS = (("PASS", "FAIL", BLOCKED), ("PASS", BLOCKED), ("PASS", BLOCKED), ("kl", "raw"))
+        for v1, v2 in itertools.product(itertools.product(*DIMS), repeat=2):
+            prior, later = None, False
+            try:
+                for conf, p2, p3, a7 in (v1, v2):
+                    kw = dict(forced={k: x for k, x in (("A4.5train", conf), ("A5.lfm2.pin", p2), ("A5.lfm3.pin", p3))
+                                      if x != "PASS"}, variants={"A4.7": a7})
+                    if prior is not None:
+                        kw["prior"] = prior
+                        if prior.get("A4.7") == "PASS" and prior.get("A4.7sel") == "PASS":
+                            kw["selected"] = {"A4.5train": "A4.7"}
+                            later = True
+                    prior = simulate(**kw)
+            except ValueError as e:
+                miss.append((v1, v2, str(e)[:80]))
+                continue
+            h = prior.history
+            fq = [(i, x["FIRST_QUAL"]) for i, x in enumerate(h) if x["FIRST_QUAL"] is not None]
+            f2 = [(i, x["F2"]) for i, x in enumerate(h) if x["F2"] is not None]
+            firsts = [i for i, v in enumerate((v1, v2)) if v[0] == "PASS"]
+            want_fq = [(firsts[0], (v2[3],) if firsts[0] == 1 and later else ("kl",))] if firsts else []
+            ready = [i for i, v in enumerate((v1, v2)) if v[1] == v[2] == "PASS" and firsts and i >= firsts[0]]
+            want_f2 = [(ready[0], want_fq[0][1])] if ready else []
+            runs = {prior.recipes.get(c) for c in ("A5.lfm2.conv", "A5.lfm3.conv") if c in prior.recipes}
+            if fq != want_fq or f2 != want_f2 or runs - {want_fq[0][1] if want_fq else None}:
+                miss.append((v1, v2, fq, f2, runs))
+        report("P1-08 history matrix: across 576 two-version histories of confirmation, pin and later-candidate outcomes "
+               "FIRST_QUAL is issued once by the first passed confirmation, F2 once from it in the first version with both "
+               "pins, and every transfer reproduces it", not miss, str(miss[:3]))
+
+    try:   # a schedule the mutated graph refuses is a failed check, never a crash
+        closure_matrices()
+    except Exception as e:
+        report("P1-08 closure matrices run on the graph as declared", False, repr(e))
 
     report("Every truth-table, reachability and status-regression schedule runs on the graph as declared",
            not sim_errors, str(sim_errors[:2]))

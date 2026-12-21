@@ -1,0 +1,164 @@
+[
+  {
+    "path": "docs/research/consensus-15.md",
+    "bytes": 9898,
+    "sha256": "724341c52d1e047a14871b56b5881a034afe6efcb37afa1f84f342ebc284ed92",
+    "lines": 73
+  },
+  {
+    "path": "docs/plans/closure-ledger.md",
+    "bytes": 19306,
+    "sha256": "7a6192c6ad3e31029df79f8d02eb5837523b27b3cc9c5b89392b1dda86e25d72",
+    "lines": 70
+  },
+  {
+    "path": "docs/plans/shared-rules.md",
+    "bytes": 113553,
+    "sha256": "ac2fa0e1aab97ceb4a80fde5122a843d70d5bbc2e72804a75940c963c263cb70",
+    "lines": 335
+  },
+  {
+    "path": "docs/plans/conversion-track.md",
+    "bytes": 144227,
+    "sha256": "a178005d34606d0af8bf1f40839d8e54391950854e8eca7ee02e8b13057004a8",
+    "lines": 680
+  },
+  {
+    "path": "docs/plans/map-track.md",
+    "bytes": 83978,
+    "sha256": "c95210910ad9d00b3e5804da6fb9ed06773e72d9e95f9657bf00de136ca7c220",
+    "lines": 517
+  },
+  {
+    "path": "docs/plans/inventory.md",
+    "bytes": 57603,
+    "sha256": "d7d1aa1b1a52730f972418b770b8ccb0fa37544ac11270059bfa623fc14c2e47",
+    "lines": 288
+  },
+  {
+    "path": "PLAN.md",
+    "bytes": 314478,
+    "sha256": "8e9693d9d9a6a287686c17d3433284a5bd050513df15545a71357d78ca5be4ca",
+    "lines": 1481
+  },
+  {
+    "path": "README.md",
+    "bytes": 4849,
+    "sha256": "a4d789e7984c72359b73e31b22e9eb6e536e77c18f856390952f8b1140594ee7",
+    "lines": 43
+  },
+  {
+    "path": "docs/damage-table.md",
+    "bytes": 6895,
+    "sha256": "2a5ba8943c0b40a63843e574ecd0ca840ba4c97b47586ee9a2247f90104c2ce8",
+    "lines": 101
+  },
+  {
+    "path": "docs/directive-ledger.md",
+    "bytes": 51024,
+    "sha256": "7aba1e85cd9047b6c0c3fe8e371a7154d3400389ccef68a86c4427c095162880",
+    "lines": 80
+  },
+  {
+    "path": "docs/ideas.md",
+    "bytes": 65661,
+    "sha256": "b4eab833ffb9c66f4f778b1ef691a146c277efb2c4ac7719f12f5be9c002630e",
+    "lines": 112
+  },
+  {
+    "path": "docs/ranked-work.md",
+    "bytes": 9787,
+    "sha256": "60435fccd0d9b202c0efa1f4fec1d0d0ef4db1917ef52338dba5924ce3cd1c3a",
+    "lines": 50
+  },
+  {
+    "path": "docs/repair-candidates.md",
+    "bytes": 16934,
+    "sha256": "45c59747c7b4e01a84d6ee45030f3c017be73fb6ef8245300eadc050b97c2467",
+    "lines": 92
+  },
+  {
+    "path": "docs/research-queue.md",
+    "bytes": 22205,
+    "sha256": "f91a0deaece57cf86c7c08a3772de34553c17f2a5efa847c805ec5295d21fc8b",
+    "lines": 121
+  },
+  {
+    "path": "docs/research/consensus-15-replay/README.md",
+    "bytes": 2195,
+    "sha256": "e6e3f94a4e2e7e0e94485ad39ffbb25d3c685c9cb748f0a49658b1f3085b6d30",
+    "lines": 10
+  },
+  {
+    "path": "docs/research/consensus-15-replay/first_reviewer_fresh_attacks_v10.py",
+    "bytes": 24314,
+    "sha256": "a53227435e4bff626f9404865d08087c74c7439a838f21123566c99b9b6d607b",
+    "lines": 356
+  },
+  {
+    "path": "docs/research/consensus-15-replay/fuzz_schedules_v10.py",
+    "bytes": 2960,
+    "sha256": "b0493a7c7ab7339e3aa8b8a26244cbad467585d8d21e39d029729ce29c27e42b",
+    "lines": 55
+  },
+  {
+    "path": "docs/research/consensus-15-replay/recipe_cases_v10.py",
+    "bytes": 4042,
+    "sha256": "31493c919a747d77ec6b1081c7a4bca46a1aed09c5bca2ef62b32dde302c95ce",
+    "lines": 39
+  },
+  {
+    "path": "docs/research/consensus-15-replay/reviewer_cases_v10.py",
+    "bytes": 6486,
+    "sha256": "276ed56625b2914ca5dc105627963c84170fdfdbecc51112bf8af5ec067cc8a9",
+    "lines": 94
+  },
+  {
+    "path": "docs/research/consensus-15-replay/whole_suite_mutants_v10.py",
+    "bytes": 5398,
+    "sha256": "f4aeb677e798ed705b2c1e0e7bcfe6220bef52523b79efd32c34b823efb5bae8",
+    "lines": 77
+  },
+  {
+    "path": "docs/reviewer-prompt.md",
+    "bytes": 4595,
+    "sha256": "0e1582fb5253a1bd29a2b9b96c0da5af1199ea83a755636b298ee6c16c4db359",
+    "lines": 97
+  },
+  {
+    "path": "docs/ruler-spec.md",
+    "bytes": 17202,
+    "sha256": "d25e64c03ce3efc4ab8b8905420e7bba2984af6faff2fcb4741466f594ae132a",
+    "lines": 167
+  },
+  {
+    "path": "docs/specs/s1-tool-data-screen.md",
+    "bytes": 18610,
+    "sha256": "32026341e82caf8259e4983e9593318bdf9594460bd1aeb779a61d3778ef44a6",
+    "lines": 149
+  },
+  {
+    "path": "docs/specs/s2-fingerprint.md",
+    "bytes": 18975,
+    "sha256": "066191c3d004fd31e3f18729307a69cea7ee66bf54cd4a5c988c24a76eaa6981",
+    "lines": 147
+  },
+  {
+    "path": "docs/specs/s3-grouping-ceiling.md",
+    "bytes": 10100,
+    "sha256": "4e41877cdbc7641e79c80dde9c94cb513f34b8c0c9d329374133ea5d5a690672",
+    "lines": 108
+  },
+  {
+    "path": "docs/specs/s4-damage-map.md",
+    "bytes": 32452,
+    "sha256": "2b405cb8fdee7a3bef3849b98facbf473de514931a84094d4619f6c8f5990dd3",
+    "lines": 198
+  },
+  {
+    "path": "docs/trials.md",
+    "bytes": 24192,
+    "sha256": "0d4d4d4a92a7fb9feba9348abf05ac8d3ad238306f3fe777ebeb37ebd56d85ea",
+    "lines": 64
+  }
+]
