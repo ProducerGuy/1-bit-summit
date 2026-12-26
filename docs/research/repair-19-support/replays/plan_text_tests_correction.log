@@ -1,0 +1,12 @@
+PASS R1 no 1.51 for the 29% matrix
+PASS R4 no ternary registration clause beyond D4
+PASS R4 no S20 ternary reproduction
+PASS R4 D4 wording used
+PASS R5 H5 head
+PASS R6
+PASS R7
+PASS R8
+PASS R9
+PASS r5 F14
+PASS r2 F9 CH5
+FAILS 0

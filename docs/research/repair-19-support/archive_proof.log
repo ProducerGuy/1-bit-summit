@@ -1,0 +1,8 @@
+PASS S-21: 49 original lines, including headings and blank lines, in four ordered exact blocks; source 911ad9d97e38990a08fbee04c941dded2b5ed34e SHA-256 e7e90a05c6da5e406fddb33f005902dfcb0a18d98534b3add8735ea8160679bc
+PASS reject changed byte: S21_MOVED_BLOCK source 17-30 archive 7-20
+PASS reject swapped rows: S21_MOVED_BLOCK source 17-30 archive 7-20
+PASS reject duplicate moved row: S21_MOVED_BLOCK source 17-30 archive 7-20
+PASS reject removed row: S21_MOVED_BLOCK source 17-30 archive 7-20
+PASS reject changed contextual header: S21_NEW_CONTEXT_DIGEST
+PASS reject added claim: S21_ARCHIVE_LAYOUT [68, 69]
+PASS reject altered source: S21_SOURCE_DIGEST

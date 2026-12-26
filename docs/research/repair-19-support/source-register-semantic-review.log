@@ -1,0 +1,4 @@
+dependency rows by grounding {'reviewed step group': 898, 'class': 1029, 'redundant scheduling': 218, 'reviewed shared group': 488, 'explicit claim': 20}
+unsupported non-redundant rows
+Important: reviewed step groups are semantic clause review of the listed templates, not a claim that source text proves every actual asset/operation classification or production behavior.
+Exact operand/scope semantic re-review is separately documented by operand_scope_semantic_review.py and its row annotations; no automatic source heading match establishes that layer.

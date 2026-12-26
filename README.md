@@ -21,7 +21,7 @@ This is research, not a product. No trophy has been claimed yet.
 - `docs/research/`: the two reviewers' findings for each research batch, the prompt they worked from, and the comparison of the two.
 - `docs/reviewer-prompt.md`, `docs/directive-ledger.md`: the task given to the second reviewer and its verification status.
 - `scripts/real/smol_c85.py`, `smol_c85b.py`, `smol_c84.py`: the tied embedding conversion order of `PLAN.md` section 2L.
-- `scripts/real/smol_train_tied.py`: training of the fully binary model, tied matrix in both roles.
+- `scripts/real/smol_train_tied.py`: training of the matrix-binary proxy with the tied matrix in both roles; normalization gains remain outside strict format.
 - `scripts/real/smol_signs.py`, `smol_signs2.py`, `smol_zero.py`, `smol_freesigns.py`: the sign-change study of section 2M.
 - `scripts/real/smol_train.py`: straight-through training of a binary body in plain numpy with hand-derived gradients, checked against finite differences. It exists because the planning workspace cannot install a training library.
 - `scripts/tools/`: the paired-evidence calculator used by the statistical protocol.
@@ -33,9 +33,9 @@ This is research, not a product. No trophy has been claimed yet.
 - Running the same search front to back, so each matrix is fitted on the converted model's own inputs, gives a working model with no training: 48% of the original's next-token accuracy on SmolLM2-135M with a binary body.
 - Short training from that start reaches 65% at 230 thousand tokens and is still rising. Training from plain rounding reaches 33% at 77 thousand.
 - On the proxy, in the converted models that worked, the parts were fitted to each other's errors: putting an original matrix or block back made it worse in the cases tested (`PLAN.md`, section 2M).
-- The tied embedding matrix, rounded on its own, is as damaging as rounding every transformer block. An ordering fixes most of that without training: fit the tied matrix for its output role on the original model's final states, convert the body from that binary lookup, then refit the final normalization gain. The fully binary model, embedding included, then reaches 42% of the original's accuracy against 48% with the embedding left in full precision. Rounding gave 13%. Trained on 230 thousand tokens with the tied matrix trained in both roles, it reaches 61% against 65%.
+- On the tested SmolLM2-135M decoder, the tied embedding rounded on its own caused a loss of similar size to rounding the transformer body. In the measured comparison, fitting the tied matrix for its output role on the original final states, converting the body from that binary lookup and refitting the final normalization gain recovered much of the loss. The matrix-binary proxy with the tied embedding included (normalization gains not strict binary) reaches 42% of the original's held-out next-token accuracy against 48% with the embedding left in full precision. Rounding gave 13%. At 230 thousand training tokens with the tied matrix trained in both roles, it reaches 61% against 65%. These are not strict-format trophies or ten-benchmark results.
 - The signs that short training changes are few (0.06%) and all sit on weights at or near zero, and they matter. Picking signs to flip in one pass from the loss gradient made every one of 20 distinct choices worse than no change.
-- Top-token agreement with the original ranks converted models the way accuracy does. KL divergence does not always.
+- In the tested small-decoder checkpoint families, top-token agreement with the original ranks next-token accuracy on held-out text closely; KL divergence does not always. These are related proxy quantities, not validation of close recipe rankings on the ten-benchmark ruler.
 
 Details, tables and limits are in `PLAN.md` sections 2J to 2M. One seed per run so far.
 

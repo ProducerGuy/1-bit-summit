@@ -2,7 +2,7 @@
  (1) does the choice of group scale (error-minimizing vs gain-preserving) matter once
      layers are stacked with multiplicative gates and a residual stream?
  (2) is a gated product (a*b) of two noisy projections worse than an ungated path?
-Random weights are the worst case: no structure for noise to hide behind."""
+Random weights give one unstructured synthetic case; this is not a proved worst case for trained models."""
 import numpy as np, sys
 rng = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
 d, h, L, g, N = 256, 768, 8, 128, 512

@@ -1,0 +1,1 @@
+PASS all 2362 M1 single-edge drops with mirror regenerated, exact reviewed registers unchanged; 0 accepted, 0 exceptions, 8 disjoint modulo shards and each clean baseline + exit 0. Workflow SHA256 8a631e02b30d847bb9e970fa0e3ad85a20a017c9ae9b8c8a213905ed0970583f. Subsequent 8d3b6d differs only award tag parsing and two fixtures, which this sweep never exercises.

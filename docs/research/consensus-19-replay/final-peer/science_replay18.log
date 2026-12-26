@@ -1,0 +1,31 @@
+==== seed_counts
+allowance 0.5824, power 80%: [(0.2, 4), (0.5, 8), (1.0, 26)]
+allowance 0.5824, power 90%: [(0.2, 4), (0.5, 10), (1.0, 33)]
+exit=0
+==== flip_sets
+scored settings: 25 (from the start model: 24 )
+distinct flip sets: 21 (chosen at the start model: 20 )
+KL range, all scored: 2.917 to 117.567
+  signs start-model KL 31.652 to 99.656 over 6 scored
+  signs2 start-model KL 30.953 to 117.567 over 6 scored
+  freesigns start-model KL 2.917 to 32.759 over 12 scored
+exit=0
+==== u3_table
+PASS smol_u3.py exits 0 and its output equals results/smollm2/u3.txt byte for byte
+PASS PLAN row 'All trained': (20, 0.96, 1.0, 0.96); smol_u3.py 'all': (20, 0.96, 1.0, 0.96)
+PASS PLAN row 'From the compensating start': (11, 0.99, 0.99, 0.99); smol_u3.py 'compensating start': (11, 0.99, 0.99, 0.99)
+PASS PLAN row 'From plain rounding': (9, 0.65, 0.98, 0.65); smol_u3.py 'rounding start': (9, 0.65, 0.98, 0.65)
+PASS PLAN row 'Accuracy of 16% and above': (8, 0.99, 0.97, 0.99); smol_u3.py 'accuracy at least 16%': (8, 0.99, 0.97, 0.99)
+FAILS 0
+exit=0
+==== verifier_exit_status
+PASS cage_projection_check.py unchanged: exit 0, 'all checks pass'; planted: exit 1, '1 checks FAIL'
+PASS cage_zero_check.py unchanged: exit 0, 'all checks pass'; planted: exit 1, '1 checks FAIL'
+PASS kurtosis_replicate_check.py unchanged: exit 0, 'all checks pass'; planted: exit 1, '1 checks FAIL'
+PASS flip_price_check.py unchanged: exit 0, 'all checks pass'; planted: exit 1, '1 checks FAIL'
+FAILS 0
+exit=0
+==== seed_counts_explicit_delta
+allowance 0.58, power 80%: [(0.2, 4), (0.5, 8), (1.0, 26)]
+allowance 0.58, power 90%: [(0.2, 4), (0.5, 10), (1.0, 34)]
+exit=0

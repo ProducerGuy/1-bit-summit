@@ -1,0 +1,61 @@
+PASS cage_projection_check.py unchanged passes
+PASS cage_projection_check.py with overflow not caught fails
+PASS cage_projection_check.py with type rule of the old version fails
+PASS cage_projection_check.py with certificate not called fails
+PASS cage_projection_check.py with largest k instead of smallest fails
+PASS flip_price_check.py unchanged passes
+PASS flip_price_check.py with null direction absolute (old rule) fails
+PASS flip_price_check.py with negative zero accepted fails
+PASS cage_projection_check.py with the certificate's shape and finiteness check removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's shape clause removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's finiteness clause removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's zero radius check removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's cap check removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's radius check removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's radius tolerance made absolute prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's sign check removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's short support saturation removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's tie rule sign removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's fill order removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's zero coordinates check removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's all-saturated support branch removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's all-saturated support refused again prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's subnormal precision term removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's proportionality removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's saturated below the top removed prints a failed check and exits 1
+PASS cage_projection_check.py with the certificate's water level removed prints a failed check and exits 1
+PASS cage_inverse_check.py unchanged: the derived rule is exact on both sides
+PASS cage_inverse_check.py with no zero map inside the ball fails its derived line
+PASS cage_inverse_check.py with the zero point's subgradient ball removed fails its derived line
+PASS FR-191 smol_freesigns apply(smallest, 8000) flips exactly 8000 favoured signs
+PASS FR-191 smol_freesigns apply(smallest, 16000) flips exactly 16000 favoured signs
+PASS FR-191 smol_freesigns apply(gain, 8000) flips exactly 8000 favoured signs
+PASS FR-191 smol_freesigns apply(gain, 16000) flips exactly 16000 favoured signs
+PASS FR-193 real/smol_exp.py counts flips element-weighted, zeros as positive
+PASS FR-193 real/real_whole.py counts flips element-weighted, zeros as positive
+PASS FR-155 smol_c85b.py counts sign changes with zeros as positive
+PASS FR-194 smol_train.py records every training argument
+PASS FR-194 smol_train_tied.py records every training argument
+PASS FR-194 the training record is strict JSON (NaN and infinity written as null)
+PASS FR-196 every results JSON file parses strictly (10 files)
+PASS FR-197 paired_evidence.py refuses a student sum above n by name
+PASS FR-197 paired_evidence.py refuses a student sum above n by name under -O
+PASS FR-197 paired_evidence.py refuses a zero reference by name
+PASS FR-197 paired_evidence.py refuses a zero reference by name under -O
+PASS FR-197 paired_evidence.py refuses an empty file by name
+PASS FR-197 paired_evidence.py refuses an empty file by name under -O
+PASS FR-197 paired_evidence.py refuses a missing cell by name
+PASS FR-197 paired_evidence.py refuses a missing cell by name under -O
+PASS FR-197 paired_evidence.py refuses a duplicate row by name
+PASS FR-197 paired_evidence.py refuses a duplicate row by name under -O
+PASS FR-197 paired_evidence.py refuses a fractional n by name
+PASS FR-197 paired_evidence.py refuses a fractional n by name under -O
+PASS FR-197 paired_evidence.py refuses a negative sum by name
+PASS FR-197 paired_evidence.py refuses a negative sum by name under -O
+PASS FR-197 paired_evidence.py refuses a NaN sum by name
+PASS FR-197 paired_evidence.py refuses a NaN sum by name under -O
+PASS FR-197 paired_evidence.py refuses a reference that differs between seeds by name
+PASS FR-197 paired_evidence.py refuses a reference that differs between seeds by name under -O
+PASS FR-197 paired_evidence.py accepts a valid file and prints strict JSON
+PASS FR-190 plateau_check.py evaluates at U and 1.05 U (1.0054)
+FAILS 0

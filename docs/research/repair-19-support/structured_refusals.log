@@ -1,0 +1,8 @@
+{"positive_control": "static and T1 reachable", "result": "PASS"}
+{"case": "S12-recur-shape", "stage": "SCHEMA", "reason": "schema: the oracle table RECURSIVE must be a dict, not NoneType", "target": "RECURSIVE", "cli_exit": 1, "named_static_failure": true, "no_output": true, "no_traceback": true}
+{"case": "FR318-recipe-rule-shape", "stage": "SCHEMA", "reason": "schema: the OP_RULES row ('pack', None) is not a well-formed typed policy row", "target": "OP_RULES", "cli_exit": 1, "named_static_failure": true, "no_output": true, "no_traceback": true}
+{"case": "S31-unknown-contract-node", "stage": "SCHEMA", "reason": "schema: contract DEPS row names the unknown node ghost", "target": "ghost", "cli_exit": 1, "named_static_failure": true, "no_output": true, "no_traceback": true}
+{"case": "FR306-real-generation", "stage": "DECLARATION", "reason": "oracle T1: T1 must rest on A1.2c", "target": "T1", "cli_exit": 1, "named_static_failure": true, "no_output": true, "no_traceback": true}
+{"case": "FR314-family-layout", "stage": "DECLARATION", "reason": "oracle: A5.lfm2.conv strict writer must rest on family layout A5.lfm2.layout", "target": "A5.lfm2.layout", "cli_exit": 1, "named_static_failure": true, "no_output": true, "no_traceback": true}
+{"case": "FR317-parent-floor", "stage": "DECLARATION", "reason": "catalogue: B11.qwen must read B3 through its own direct pass edge", "target": "B3", "cli_exit": 1, "named_static_failure": true, "no_output": true, "no_traceback": true}
+{"case": "copy-local operand floor", "result": "PASS"}

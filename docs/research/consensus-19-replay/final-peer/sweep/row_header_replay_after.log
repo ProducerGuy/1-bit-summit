@@ -1,0 +1,4 @@
+/tmp/science_final_v19 7364 header jobs 23
+/tmp/science_header_final 7364 header jobs 23
+PASS all 7364 original ordered job identities identical; affected header jobs 23
+23 edits of 23 (worker 0 of 1); 0 crashes; tables put back: no crash after; the same objects, holding the same objects

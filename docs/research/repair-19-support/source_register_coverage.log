@@ -1,0 +1,31 @@
+archive-producer 15 shared-rules.md#5:15
+campaign-roots 30 shared-rules.md#2C:30
+campaign-use 239 shared-rules.md#2C:239
+checkpoint-producer 40 shared-rules.md#3:40
+closure 396 shared-rules.md#2C:396
+cond 68 conversion-track.md#A6:36;conversion-track.md#A5:10;conversion-track.md#A4.4:7
+data-admission 148 map-track.md#B11:40;shared-rules.md#3:19;map-track.md#B13:14
+declared-own-floor 59 map-track.md#B11:35;map-track.md#B13:14;conversion-track.md#A2.3:2
+direct-own-codec-layout 37 conversion-track.md#A6:16;conversion-track.md#A4.4:8;conversion-track.md#A5:8
+disp 3 shared-rules.md#2C:3
+done 88 shared-rules.md#3:25;conversion-track.md#A4.4:15;conversion-track.md#A5:10
+exclusion 142 shared-rules.md#3:129;conversion-track.md#A5:4;conversion-track.md#A1.4:4
+objective-component-producer 61 shared-rules.md#3:61
+other-floor-parity 32 conversion-track.md#A4.4:9;shared-rules.md#2C:6;map-track.md#B11:3
+other-pass 941 map-track.md#B11:176;map-track.md#B13:89;shared-rules.md#3:66
+other-producer 142 shared-rules.md#3:50;conversion-track.md#A3.1:16;map-track.md#B11:15
+other-ruler-lock 30 conversion-track.md#A1.3:6;shared-rules.md#5:5;conversion-track.md#A4.4:4
+outcome 3 shared-rules.md#2C:3
+receipt 10 shared-rules.md#2C:10
+scorer-lock 100 conversion-track.md#A6:24;shared-rules.md#2C:18;conversion-track.md#A5:16
+strict-file-producer 33 shared-rules.md#5:33
+task-initializer 36 conversion-track.md#A6:8;conversion-track.md#A4.4:6;conversion-track.md#A3.3:4
+TOTAL 2653
+closure kinds {'task': 383, 'authorization': 10, 'request': 3}
+task without direct closure []
+direct campaign edge not declared []
+condition classes {'decision': 1, 'objective': 61, 'calibration': 6}
+done policy counts {'SCREEN_BATCH:FAIL,INCONCLUSIVE,PASS': 22, 'ADMIT_OUTCOME:FAIL,INCONCLUSIVE,PASS': 1, 'OPTIONAL_RESULT:FAIL,INCONCLUSIVE,PASS,UNAVAILABLE': 17, 'VALID_RECORD:FAIL,INCONCLUSIVE,PASS': 45, 'PARENT_RECORD:FAIL,INCONCLUSIVE,PASS': 3}
+reviewed-operands 677 {'subject': 182, 'admitted data': 225, 'reference teacher': 68, 'atlas or floor': 112, 'comparison file': 9, 'initializer': 36, 'admitted tool': 35, 'teacher output': 8, 'candidate data': 2}
+reviewed-scopes 693 {'dev': 300, 'evaluator': 54, 'steward_priv': 32, 'reserve_audit': 1, 'replicator': 32, 'declass': 98, 'owner': 30, 'auditor': 11, 'fmap_lfm2': 38, 'fmap_lfm3': 38, 'adjudicator': 47, 'control': 6, 'h_author': 3, 'H': 3}
+Coverage is class anchoring and explicit residual, not an independent proof of every exact row.

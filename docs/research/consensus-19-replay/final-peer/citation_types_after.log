@@ -1,0 +1,5 @@
+SHA256 98fa25a7e81308e52e17c63f886051be2b4c7407a4cec0cf0d9e4f83e80455a4
+baseline (396, 66, 1025)
+PASS reject citation bool occurrence FR330_CITATION_DRIFT: review candidate index, do not auto-approve
+PASS reject ledger reuse bool occurrence FR330_LEDGER_REUSE_MISSING
+PASS reject malformed notice FR330_CITATION_SCHEMA

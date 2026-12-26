@@ -2,59 +2,162 @@
 # Synthetic numbers only; no model.
 #
 # For signs s, weights w and a PSD matrix H, the error of scale a is 0.5 (w - a s)^T H (w - a s). With
-# r = s^T H w and d = s^T H s > 0 the best legal scale is max(0, r / d), and the reduced error is
+# r = s^T H w and d = s^T H s > 0 the best nonnegative continuous scale is max(0, r / d), and the reduced error is
 # 0.5 (w^T H w - max(0, r)^2 / d). Flipping sign i gives r' = r - 2 s_i (H w)_i and d' = d - 4 s_i (H s)_i + 4 H_ii,
 # so the loss the flip adds is 0.5 (max(0, r)^2 / d - max(0, r')^2 / d'). The unconstrained ratio r / d is the
 # continuous relaxation and can be negative. When d = 0 (H s = 0 for PSD H, so r = 0), every scale gives the same
 # error and the frozen tie rule picks it. The legal FP16 cost compares the neighbouring representable scales.
-# A direction counts as null when d <= 8 eps (s.s) trace(H), a bound relative to the largest value d can take, so
-# the test does not depend on the scale of H.
+# A numerically small eigenvalue does not establish an exact null direction. Work with
+# exact dyadic values of the finite float64 operands throughout this small reference
+# verifier. This is a certificate for those represented values under the stated PSD
+# hypothesis, not a PSD proof for an upstream covariance estimator. Do not use the
+# rounded continuous optimum, an approximate quadratic loss, or a tolerance to
+# select the legal scale.
+from fractions import Fraction
+from functools import lru_cache
+import math
 import numpy as np
 
-EPS = float(np.finfo(float).eps)
+FP16_MAX = float(np.finfo(np.float16).max)
+
+
+def _array(x, shape=None):
+    try:
+        raw = np.asarray(x)
+        if raw.dtype.kind not in "iuf":
+            raise ValueError("operand is not real numeric")
+        x = np.asarray(raw, dtype=np.float64)
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError("invalid real numeric operand") from None
+    if (shape is not None and x.shape != shape) or not np.isfinite(x).all():
+        raise ValueError("invalid operand shape or nonfinite operand")
+    return x
+
+
+def _dyadic(flat):
+    # Every such denominator is a power of two. A common denominator converts the
+    # quadratic coefficients into exact big-integer dot products.
+    vals = [float(x).as_integer_ratio() for x in flat]
+    den = max((d for _, d in vals), default=1)
+    return np.array([n * (den // d) for n, d in vals], dtype=object), den
+
+
+@lru_cache(maxsize=4)
+def _base(wb, hb, n):
+    w, wd = _dyadic(np.frombuffer(wb, dtype=np.float64))
+    h, hd = _dyadic(np.frombuffer(hb, dtype=np.float64))
+    h = h.reshape(n, n)
+    hw = h @ w
+    return h, hd, hw, wd, int(w @ hw)
+
+
+@lru_cache(maxsize=8)
+def _direction(wb, sb, hb, n):
+    h, hd, hw, wd, c = _base(wb, hb, n)
+    ss = np.frombuffer(sb, dtype=np.int8).astype(object)
+    hs = h @ ss
+    r = Fraction(int(ss @ hw), hd * wd)
+    d = Fraction(int(ss @ hs), hd)
+    cc = Fraction(c, hd * wd * wd)
+    # For PSD H, zero curvature implies Hs=0, hence r=0. A contradictory
+    # direction or negative curvature inputs have no certificate here.
+    if d < 0 or (d == 0 and (r or any(hs))):
+        raise ValueError("no PSD quadratic certificate for this direction")
+    return cc, r, d, h, hd, hw, wd, hs, ss
+
+
+def _terms(w, s, H):
+    w = _array(w)
+    if w.ndim != 1 or not w.size:
+        raise ValueError("weights must be a nonempty vector")
+    s = _array(s, w.shape)
+    h = _array(H, (w.size, w.size))
+    if np.any((s != 1) & (s != -1)) or not np.array_equal(h, h.T):
+        raise ValueError("requires binary signs and a symmetric H")
+    # Each cache key holds immutable raw operand bytes; never reuse by object identity.
+    return _direction(w.tobytes(), s.astype(np.int8).tobytes(), h.tobytes(), w.size)
 
 
 def null(d, s, H):
-    """Is d = s^T H s zero to working precision? Scale-free: d is at most (s.s) trace(H) for PSD H."""
-    return d <= 8 * EPS * float(s @ s) * float(np.trace(H))
+    """Prove exact Hs=0 for the represented matrix; a rounded d is not evidence."""
+    ss = _array(s)
+    return _terms(np.zeros_like(ss), ss, H)[2] == 0
+
+
+def _benefit(r, d, legal):
+    if d < 0 or (d == 0 and r):
+        raise ValueError("no PSD quadratic certificate for this direction")
+    v = max(0, r) if legal else r
+    return v * v / d if d else Fraction(0)
+
+
+def _finite_float(v):
+    try:
+        f = float(v)
+    except OverflowError:
+        raise ValueError("numerical result outside float64 range; no reported certificate") from None
+    if not math.isfinite(f):
+        raise ValueError("numerical result outside float64 range; no reported certificate")
+    # The displayed result can round to zero. The exact rational candidate
+    # comparison above must never use this lossy reporting value.
+    return f
 
 
 def reduced(w, s, H):
-    r, d = s @ H @ w, s @ H @ s
-    if null(d, s, H):
-        return 0.5 * w @ H @ w   # null direction: the scale has no effect
-    return 0.5 * (w @ H @ w - max(0.0, r) ** 2 / d)
+    cc, r, d, *_ = _terms(w, s, H)
+    return _finite_float((cc - _benefit(r, d, True)) / 2)
 
 
 def flip_cost(w, s, H, i, legal=True):
-    r, d = s @ H @ w, s @ H @ s
-    r2 = r - 2 * s[i] * (H @ w)[i]
-    d2 = d - 4 * s[i] * (H @ s)[i] + 4 * H[i, i]
-    f = (lambda x: max(0.0, x)) if legal else (lambda x: x)
-    a = f(r) ** 2 / d if not null(d, s, H) else 0.0
-    b = f(r2) ** 2 / d2 if not null(d2, s, H) else 0.0
-    return 0.5 * (a - b)
+    """Continuous relaxation flip cost; legal=True means nonnegative, not FP16-bounded."""
+    cc, r, d, h, hd, hw, wd, hs, ss = _terms(w, s, H)
+    if i < 0 or i >= len(ss):
+        raise ValueError("flip index out of range")
+    r2 = r - Fraction(2 * ss[i] * hw[i], hd * wd)
+    d2 = d - Fraction(4 * ss[i] * hs[i] - 4 * h[i, i], hd)
+    if d2 == 0 and any(hs - 2 * ss[i] * h[:, i]):
+        raise ValueError("no PSD quadratic certificate for the flipped direction")
+    return _finite_float((_benefit(r, d, legal) - _benefit(r2, d2, legal)) / 2)
 
 
-FP16_MAX = float(np.finfo(np.float16).max)   # 65504, the largest finite FP16 value
+def _grid(bits):
+    """Strict nonnegative finite binary16, in increasing raw bit order."""
+    return Fraction.from_float(float(np.uint16(bits).view(np.float16)))
 
+
+def legal_scale_exact(w, s, H):
+    """Best scale on the exact finite nonnegative binary16 grid. Search the two
+    neighbours of the rational continuous optimum and both endpoints. Compare
+    exact rational costs; break exact ties towards the smaller scale. The
+    returned values are exact Fractions; legal_scale converts them for display."""
+    cc, r, d, *_ = _terms(w, s, H)
+    def err(a):
+        return (cc - 2 * r * a + d * a * a) / 2
+    if d == 0:
+        return Fraction(0), err(0), None
+    star = max(Fraction(0), r / d)
+    lo, hi = 0, 0x7bff
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if _grid(mid) < star:
+            lo = mid + 1
+        else:
+            hi = mid
+    candidates = {_grid(0), _grid(0x7bff), _grid(lo), _grid(max(0, lo - 1))}
+    best = min(candidates, key=lambda a: (err(a), a))
+    return best, err(best), star
 
 def legal_scale(w, s, H):
-    """Bounded optimization on the legal finite nonnegative FP16 grid, separate from encoding. The error is convex
-    in the scale, so the best grid point is a neighbour of the continuous optimum clipped into [0, FP16_MAX]. Ties
-    go to the smaller scale (a stand-in for the frozen tie rule). Returns (scale, error, continuous optimum)."""
-    r, d = s @ H @ w, s @ H @ s
-    err = lambda c: 0.5 * (w - c * s) @ H @ (w - c * s)
-    if null(d, s, H):   # null direction: every scale gives the same error; the tie rule picks zero
-        return 0.0, err(0.0), None
-    star = max(0.0, r / d)
-    x = np.float16(min(star, FP16_MAX))
-    cands = {float(x), float(np.nextafter(x, np.float16(0)))}
-    if float(x) < FP16_MAX:   # the neighbour above exists only below the largest finite value
-        cands.add(float(np.nextafter(x, np.float16(np.inf))))
-    cands = sorted(c for c in cands if np.isfinite(c) and 0 <= c <= FP16_MAX)
-    best = min(cands, key=lambda c: (err(c), c))
-    return best, err(best), star
+    best, loss, optimum = legal_scale_exact(w, s, H)
+    return float(best), _finite_float(loss), None if optimum is None else _finite_float(optimum)
+
+def legal_flip_cost(w, s, H, i):
+    """Exact difference of bounded-grid minima, never subtraction of display values."""
+    t = _array(s).copy()
+    if type(i) is not int or t.ndim != 1 or not 0 <= i < t.size:
+        raise ValueError("invalid flip index")
+    t[i] *= -1
+    return legal_scale_exact(w, t, H)[1] - legal_scale_exact(w, s, H)[1]
 
 
 def encode(scale):
@@ -149,5 +252,22 @@ s = np.where(w >= 0, 1.0, -1.0)
 ratios = [reduced(w, s, k * H) / (0.5 * w @ (k * H) @ w) for k in (1.0, 1e-17)]
 print(f"scale of H: reduced-error ratio {ratios[0]:.3f} at H and {ratios[1]:.3f} at H * 1e-17")
 fails += not np.isclose(ratios[0], ratios[1], rtol=1e-12, atol=0) or ratios[0] >= 1
+# Adversarial cancellation: d>0 can be much smaller than trace(H), yet a
+# legal nonzero scale attains exactly zero loss. Neither witness is an exact null.
+for M, optimum in ((1.0, 1.0), (1e12, 32768.0)):
+    ulp = np.spacing(M)
+    H = np.array([[M + ulp, -M], [-M, M + ulp]])
+    s = np.ones(2)
+    w = optimum * s
+    scale, loss, star = legal_scale(w, s, H)
+    ok = not null(s @ H @ s, s, H) and scale == star == optimum and loss == 0
+    print(f"nonzero curvature at {M}: scale={scale}, optimum={star}, loss={loss}, legal minimum {ok}")
+    fails += not ok
+# Exact midpoint between binary16 neighbours must select the smaller.
+left = float(np.float16(1))
+right = float(np.nextafter(np.float16(1), np.float16(np.inf)))
+scale, _, _ = legal_scale(np.array([(left + right) / 2]), np.ones(1), np.eye(1))
+print(f"exact midpoint tie chooses smaller scale {scale == left}")
+fails += scale != left
 print("all checks pass" if not fails else f"{fails} checks FAIL")
 raise SystemExit(1 if fails else 0)

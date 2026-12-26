@@ -1,8 +1,8 @@
-Graph: 655 nodes (10 authorization, 19 decision, 3 disposition, 174 input, 50 predicate, 3 receipt, 3 request, 347 task, 46 trophy), 2156 dependencies.
-Contract: 2240f7b1c9d485e0 (recorded 2240f7b1c9d485e0).
+Graph: 693 nodes (10 authorization, 19 decision, 3 disposition, 175 input, 51 predicate, 3 receipt, 3 request, 383 task, 46 trophy), 2362 dependencies.
+Contract: 8cd983e0479817e9 (recorded 8cd983e0479817e9).
 PASS Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement
-  425 requirements, 144 independence, 12 no-wait and 45 absence obligations (each listed once; an absence is checked as both), 44 operation rules, 44 campaign rules, 10 release ports.
-PASS Truth tables: each of 425 required components without a valid record, all others present, leaves its consumer unreached, and every consumer is reached on its control schedule without the cause (an H_ONLY consumer under its H_ONLY registration)
+  429 requirements, 143 independence, 10 no-wait and 45 absence obligations (each listed once; an absence is checked as both), 44 operation rules, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 429 required components without a valid record, all others present, leaves its consumer unreached, and every consumer is reached on its control schedule without the cause (an H_ONLY consumer under its H_ONLY registration)
 PASS rejects: G01 T1 without actual generation
 PASS rejects: G02 layout without the byte inventory
 PASS rejects: G03 the stock-runtime check under the data campaign
@@ -342,7 +342,7 @@ PASS rejects the catalogue amendment: CA-INV-20 P1 screened without the RTN floo
 PASS rejects the catalogue amendment: CA-INV-21 P1 fitted without the parent
 PASS rejects the catalogue amendment: CA-INV-22 a registry bound as one model
 PASS rejects the catalogue amendment: CA-03 an initializer's start record loses a prerequisite
-PASS INV 3D: every one of the 218 model operations binds exactly its reviewed operand contract; removing or repeating any operand of any row, or adding any foreign one (33017 additions, every operand another row binds), is refused by name
+PASS INV 3D: every one of the 238 model operations binds exactly its reviewed operand contract; removing or repeating any operand of any row, or adding any foreign one (64297 additions, every operand another row binds), is refused by name
 PASS W10: a jointly amended LFM3 claim cohort nesting the LFM2 parent is refused by its family
 PASS INV operand roles: a reviewed role names an identity that is not an operand is refused
 PASS INV operand roles: a floor relabelled as the reference teacher is refused
@@ -356,7 +356,7 @@ PASS rejects the catalogue amendment: CA-E19 a strict file given a wrong subtype
 PASS rejects the catalogue amendment: CA-E35 a strict file given another class (not in the inventory's vocabulary)
 PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
 PASS L15: an earlier schedule issued under another template default is refused as another policy
-PASS P1-08 3B: the identity of an issued schedule covers every policy table by construction: an edit to any of the 143 tables (terminal reasons, conditional decisions, status vocabularies, derived tables and the operand contract included) is another identity, and restoring it restores the identity
+PASS P1-08 3B: the identity of an issued schedule covers every policy table by construction: an edit to any of the 159 tables (terminal reasons, conditional decisions, status vocabularies, derived tables and the operand contract included) is another identity, and restoring it restores the identity
 PASS P1-08 3C: every lawful decision state of every decision issues a schedule that continues unaltered as an earlier version, through two further versions with a delayed pin
 PASS P1-08 3E: the catalogue rules, reached from the graph check, name a malformed KEY_DOMAIN row before reading it
 PASS P1-08 3E: a malformed KEY_DOMAIN row (None, empty, one element, an integer, a mixed-type key, an unknown consumer, an unregistered key or handle) is a named schema failure, never an exception
@@ -491,9 +491,15 @@ PASS A malformed oracle or contract row is exactly one named schema error, never
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the training-data ports' default read given as None
 PASS A malformed oracle or contract row is exactly one named schema error, never read: an input read by no operation
 PASS A malformed oracle or contract row is exactly one named schema error, never read: an input read by an operation given as a number
+PASS A missing reviewed-register header row is a named schema refusal: reviewed-dependencies.tsv
+PASS A missing reviewed-register header row is a named schema refusal: reviewed-scopes.tsv
+PASS A missing reviewed-register header row is a named schema refusal: reviewed-operands.tsv
+PASS A changed reviewed-register column sequence is a named schema refusal
+PASS An undeclared reviewed-register file is a named schema refusal
 PASS A malformed oracle or contract row is exactly one named schema error, never read: a declaration field given as a number
 PASS A malformed oracle or contract row is exactly one named schema error, never read: a training-data component given as None
 PASS A malformed oracle or contract row is exactly one named schema error, never read: a valid record's status given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a reviewed-register header table rebound to None
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CONDITIONAL given as a list
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the table LATER_INITS given as a list
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CONTEXT_STUDENTS given as a list
@@ -525,6 +531,7 @@ PASS A malformed oracle or contract row is exactly one named schema error, never
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the table DECISION_VALUES given as a list
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the table TEMPLATE_PROFILES given as a list
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the table SELECTORS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table RECURSIVE given as a list
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CONTINUES given as a list
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the table EXCLUSIVE given as a list
 PASS A malformed oracle or contract row is exactly one named schema error, never read: the table ASSET_MODELS given as a list
@@ -541,7 +548,7 @@ PASS A malformed oracle or contract row is exactly one named schema error, never
 PASS P16a: with the cut's closure rule removed (SPECIAL_CLOSURES.pop('A4.4cut')), each of the 8 schema cases that edit it fails by name, never with a traceback
 PASS An emptied table: with INDEPENDENT, ABSENCE and REQUIREMENTS emptied in turn, each of the 4 schema cases that read the table's first row fails by name, never with a traceback
 PASS A test that edits a reviewed table and then reaches for a row that is not there fails by name, never with a traceback, and the table is put back as it was
-PASS Every guarded case puts the reviewed tables back as the same objects: each policy table, catalogue and contract table (and its loaded namespace's binding), row and shared container (14530 containers, 685 of them held in more than one place, VALID inside REASON_STATUSES among them) holds exactly the objects it held before the cases
+PASS Every guarded case puts the reviewed tables back as the same objects: each policy table, catalogue and contract table (and its loaded namespace's binding), row and shared container (15496 containers, 723 of them held in more than one place, VALID inside REASON_STATUSES among them) holds exactly the objects it held before the cases
 PASS With every decision ruled, every node reaches a status on a lawful schedule
 PASS Before planning closes, no task runs
 PASS Rejected fixture: FX-01 UNAVAILABLE on a node with no optional disposition
@@ -655,6 +662,8 @@ PASS Rejected fixture: FX-KEY2 the same contradicting transfer recipe while the 
 PASS Rejected fixture: FX-AW1 an award version with a non-ASCII digit
 PASS Rejected fixture: FX-AW2 an award version with a leading zero
 PASS Rejected fixture: FX-AW3 an award version zero
+PASS Rejected fixture: FX-AW4 a T4 award version too long to convert to an integer
+PASS Rejected fixture: FX-AW5 a T8 award version too long to convert to an integer
 PASS P0-01: LFM2's scorer gives no valid record and no terminal-control event exists: its disposition stays open, nothing downstream of its receipt runs, LFM3's request is not closed
 PASS P0-01: with LFM2's authorized operational disposition, the fixed receipt is emitted, LFM3 is scored and gets its own SCIENTIFIC disposition, LFM2's comparators, floor and audit scoring run, no T5a
 PASS A scientific LFM2 failure: a SCIENTIFIC disposition and the same receipt; LFM3 scored
@@ -779,10 +788,10 @@ PASS N10-03 S05: blocked training is never exhaustion
 PASS N10-03: attempts made and ended technically, with an exhaustion certificate: OPERATIONAL, the receipt is emitted
 PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independent of LFM2's wait
 PASS Every negative scenario's consumer is reached on its control schedule without the cause, so no refusal passes vacuously (77 consumers)
-PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 209 restricted nodes, none of the 297 development nodes changes status except downstream of a registered release other than a receipt
+PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 214 restricted nodes, none of the 300 development nodes changes status except downstream of a registered release other than a receipt
 PASS P1-08 cut matrix: across 450 arm, V, floor and approval outcomes the stage cut closes exactly when both first stages failed terminally and every ordinary prerequisite passed
 PASS P1-08 template matrix: across 512 first-stage profile and data outcomes and 96 continuation outcomes, a stage closes exactly when a needed component or its applicable predecessor is terminal, nothing in its scope only waits, and every other prerequisite holds
 PASS P1-08 history matrix: across 768 two-version histories of confirmation (failed, blocked or stopped by its owner), pin and later-candidate outcomes FIRST_QUAL is issued once by the first passed confirmation, F2 once from it in the first version with both pins, and every transfer reproduces it; 64 of them confirm an earlier version's later candidate first
 PASS Every truth-table, reachability and status-regression schedule runs on the graph as declared
 Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
-782 checks, 782 passed. Static and synthetic only; no model was run.
+791 checks, 791 passed. Static and synthetic only; no model was run.

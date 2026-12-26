@@ -1,0 +1,17 @@
+== FR-165
+P(B)=0.85: overall 51.3%
+P(B)=0.90: overall 50.2%
+== FR-167
+3/0.7 (avg, printed) = 4.29
+3/0.714 (avg, 1-bit) = 4.20
+3/0.725 (avg, teacher) = 4.14
+3.5/1.2 (retention, printed) = 2.92
+3.5/1.226 (retention) = 2.85
+== FR-168
+[3.275e+04 3.277e+04] [6.55e+04      inf] [ True False] 3.277e+04
+== FR-172
+spread/mean 14.9%  p5 -19.3%  p95 +27.4%
+== FR-157
+averages teacher 58.240 1-bit 40.880 ternary 49.580
+ratio of averages: 1-bit 70.19% ternary 85.13%
+mean of per-benchmark retentions: 1-bit 70.97% ternary 85.90%

@@ -74,7 +74,20 @@ for l in (R / "pipette-quality-rows.md").read_text().splitlines():
 sp = {k: round(max(v) - min(v), 1) for k, v in avgs.items()}
 p("FR-286 average spread per model", sp); p("FR-286 range", (min(sp.values()), max(sp.values())))
 # FR-256 strict and non-strict close-pair agreement (the rerun of the archived gap script)
-p("FR-256 le2 (%)", (69.74, 67.22)); p("FR-256 lt2 rounded (%)", (round(68.55), round(66.51)))
+# Consensus 19 correction: compute from archived rows, not constants.
+import csv, itertools
+from decimal import Decimal
+with (R / "batch-14-second-reviewer-support/s191_transcription.csv").open() as f:
+    transcription = list(csv.DictReader(f))
+for cohort in ("Qwen", "Devstral"):
+    rows = [(Decimal(x["composite"]), Decimal(x["KLD"])) for x in transcription if x["cohort"] == cohort]
+    for inclusive in (True, False):
+        pairs = [(a,b) for a,b in itertools.combinations(rows,2) if a[0] != b[0]
+                 and (abs(a[0]-b[0]) <= Decimal(".02") if inclusive else abs(a[0]-b[0]) < Decimal(".02"))]
+        wins = sum((a[0]-b[0])*(a[1]-b[1]) < 0 for a,b in pairs)
+        ties = sum(a[1] == b[1] for a,b in pairs)
+        p(f"FR-256 {cohort}, {'<=' if inclusive else '<'}2 (%), wins+half ties, n",
+          (100*(wins + .5*ties)/len(pairs), wins+.5*ties, len(pairs)))
 # FR-237 column-factor ranges (PLAN 2J RoBERTa, 2M SmolLM2 body)
 rob = (1.1, 1.5, 3.1, 1.5, 1.4, 4.1); smol = (2.1, 2.1, 2.9, 1.8, 0.2, 0.5, 0.9)
 p("FR-237 SmolLM2", (min(smol), max(smol))); p("FR-237 RoBERTa", (min(rob), max(rob))); p("FR-237 both", (min(smol + rob), max(smol + rob)))

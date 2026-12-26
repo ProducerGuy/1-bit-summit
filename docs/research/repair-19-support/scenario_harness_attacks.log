@@ -1,0 +1,4 @@
+PASS positive exit 0
+PASS negative exit 1
+PASS truncated exit 1
+PASS exception exit 1

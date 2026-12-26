@@ -1,0 +1,17 @@
+path	sha256	file_lines	read_scope
+docs/research/repair-19-support/coverage_manifest.py	378de265984d125db65e1961376151cde24b9463eb7ffe3ca5fd676f0da87e41	50	full
+docs/research/repair-19-support/archive_proof.py	3fa2a2224c256f32d161db479f839bb33b66c1089cc145c527e3ea2766367d9c	63	full
+docs/research/repair-19-support/citation_attacks.py	80c9b3558477843622619d85f887b7eb695f3e481fbe1d75e96a0db8e166eb15	83	full plus final delta
+docs/plans/research_citations.py	98fa25a7e81308e52e17c63f886051be2b4c7407a4cec0cf0d9e4f83e80455a4	208	full plus final delta
+docs/research/repair-19-support/integration_attacks.py	2179c7ce21a6cb105c79b2a62bc374372d7c2c33c02b8ae991a7f95979e6fd12	126	full
+docs/research/repair-19-support/plan_text_attacks.py	7090572ffd8928466ec9b20a27d10739375b64ddedb174dfdeb60157e7f0ac14	26	full
+docs/research/consensus-19-replay/schema_targeted_replay.py	eedfdce32e45c33eb43009f84fdbeb0c47b4bb72615177fd5517db4387faebd6	64	full
+README.md	7d0850c762aefe88cf01cd7e01cf7b645fd23814f4698581ad2fe1e1fc75d4e5	44	full final
+docs/plans/shared-rules.md	defbce53a5863d869eeb897bd11214f15e99a2bb0d63b92ac0bb92df8c23d2be	336	line 64 final F0 clause
+docs/research/second-reviewer-repair-19.md	fa921b4215bc02ab5c9866a59fd704b556ccf6e65dd9557cceef8b7427c54a38	54	full 54-line report draft, report later edited
+docs/research/repair-19-support/historical/PLAN-911ad9d.md	e7e90a05c6da5e406fddb33f005902dfcb0a18d98534b3add8735ea8160679bc	1466	full all lines 1–1466
+docs/research/repair-19-support/source-register-coverage.md	f64d6ceaa67eebef14a58fea616765f6bd6b23fbf1e55347dd6e733af96cd8ca	48	full final; prior snapshot also fully read
+docs/research/repair-19-support/wiring_notes.md	740a7af2b293e563b0eeb05bae98a0abe0520631c5dd67babe774bbe2961f550	41	full
+docs/research/repair-19-support/prior-review/README.md	b6317b3f383480ec139d95ed3338af77b267fd913f169e115a70b5bde2e0e0e2	3	full
+docs/research/repair-19-support/independent_science_attacks.py	1df125dcc80a36f804c2080816d9f79dc4865b76a5c484f39f4b86e0c571cfe7	73	full
+docs/research/repair-19-support/independent_science_attacks.log	aee821106ea9ec21fdc5d060faeba7a75445eaebfc6529c811e5c8ee2f37389b	22	full

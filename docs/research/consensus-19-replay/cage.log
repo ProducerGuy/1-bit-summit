@@ -1,0 +1,16 @@
+zero vector, radius 1, cap 1                         -> [1. 0.]  feasible True  signs kept True  objective 0.000000 vs grid best 0.0  ok
+partial support y = (1, 0), cap 1, r^2 = 2 (closure) -> [1. 1.]  feasible True  signs kept True  objective 1.000000 vs grid best 1.0  ok
+partial support y = (1, 0, 0), cap 1, r^2 = 1.5      -> [1.       0.707107 0.      ]  feasible True  signs kept True  objective 1.000000 vs grid best 1.0  ok
+full support y = (3, 1, 0.5), cap 1, r^2 = 1.2       -> [1.  0.4 0.2]  feasible True  signs kept True  objective 3.500000 vs grid best 3.499994  ok
+signed y = (-2, 0.5), cap 1, r^2 = 1.5               -> [-1.        0.707107]  feasible True  signs kept True  objective 2.353553 vs grid best 2.353553  ok
+abbreviated rule on y = (1, 0): largest reachable squared norm 1.000, required 2
+closure at FP16 cap 0.037109375: every magnitude equals the cap True, zero coordinates given sign + True
+infeasible radius r^2 = 2.5 > n c^2 = 2 refused
+regression cases: 13 of 13 behave as required (infeasible request refused, float closure terminates, zero radius, three invalid caps, exact support saturation, tiny inputs, magnitudes beyond the float range, two supports whose ratio underflows, two integers beyond the float range)
+rounding regression cases: 6 of 6 behave as required (rho a few ulps below the support size: all-equal |y|, a dominant head, an FP16 cap; unsaturated values below the normal float range: one, one at a ratio 1e308, two); the certificate refuses 3 of 3 wrong points beside them (mass on a zero coordinate of y with rho just below the support size, two unsaturated values below the normal range swapped, a representable unsaturated value below the normal range set to zero)
+tiny radii and FP16 caps (subnormal 6e-8, smallest normal, 0.0371): largest relative radius error 3.0e-16
+scale invariance over caps 1e-6 to 1e6: largest |w / lam - w(lam = 1)| in cap units 1.3e-14
+types: 3 of 3 numpy caps accepted; 6 of 6 bool, string or missing caps and radii refused by name
+certificate: refuses 24 of 24 wrong points (nonzero wrong-sign negative subnormal input, nonzero wrong-sign positive subnormal input, zero vector at r^2 = 5e-13, zero vector at the FP16 subnormal cap, one sign flipped, two unsaturated magnitudes swapped, unsaturated part scaled off the radius, one coordinate too many saturated, mass on a zero coordinate of y, a coordinate above the cap, zero coordinates filled out of order, a representable unsaturated coordinate set to zero, a coordinate saturated below the water level, a coordinate that is not a number, a point of the wrong length, a nonzero point at zero radius, a short support left unsaturated, one ULP below exact short-support saturation, forbidden tiny negative zero-coordinate fill, forbidden tiny positive zero-coordinate fill, forbidden tiny fill outside the index order, forbidden tiny mass inside larger support, sign - on a zero coordinate of y, the smaller of two nearly equal |y| saturated); accepts the closed form True
+project() certifies its result before returning it: True
+all checks pass

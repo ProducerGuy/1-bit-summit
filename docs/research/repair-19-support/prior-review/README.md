@@ -1,0 +1,3 @@
+# Earlier independent witnesses, preserved for regression
+
+These scripts accompanied the review of 5a4a999. They are historical witnesses, not new passing tests; some intentionally assert that the earlier broken behavior occurs. An assertion for the old defect must be inverted in a repair test, not deleted silently. Run them on the original pinned archive using a repository path as their positional argument. New tests in the parent directory and consensus-19-replay use the repaired semantics. The original review's full-coverage reconciliation is preserved as historical coverage, not as a fresh read of this amended tree.

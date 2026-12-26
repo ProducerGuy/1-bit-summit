@@ -1,0 +1,4 @@
+nodes 693; reached by the default schedule 687; left unreached by the failed lock 544
+by kind: {'disposition': 3, 'input': 154, 'predicate': 46, 'receipt': 3, 'request': 3, 'task': 292, 'trophy': 43}
+typed inputs left unreached: 154 of 174
+admission nodes left unreached: 19 of 19: ['ADMIT_D', 'ADMIT_D.lfm2', 'ADMIT_D.lfm3', 'ADMIT_ENG', 'ADMIT_PROMPTS', 'ADMIT_PROMPTS.lfm2', 'ADMIT_PROMPTS.lfm3', 'ADMIT_TGEN', 'ADMIT_TRAW', 'ADMIT_TRAW.lfm2', 'ADMIT_TRAW.lfm3', 'ADMIT_VAUDIT.1', 'ADMIT_VPILOT', 'ADMIT_VSELECT.1', 'ADMIT_VSELECT.2', 'H_ADMIT.lfm2', 'H_ADMIT.lfm3', 'H_ADMIT.qwen', 'PROXY_ADMIT']

@@ -1,0 +1,15 @@
+Pre-header 785 PASS labels; final 791 PASS labels.
+--- pre-header 785 checks
+
++++ final 791 checks
+
+@@ -489,0 +490,5 @@
+
++PASS A missing reviewed-register header row is a named schema refusal: reviewed-dependencies.tsv
++PASS A missing reviewed-register header row is a named schema refusal: reviewed-scopes.tsv
++PASS A missing reviewed-register header row is a named schema refusal: reviewed-operands.tsv
++PASS A changed reviewed-register column sequence is a named schema refusal
++PASS An undeclared reviewed-register file is a named schema refusal
+@@ -492,0 +498 @@
+
++PASS A malformed oracle or contract row is exactly one named schema error, never read: a reviewed-register header table rebound to None

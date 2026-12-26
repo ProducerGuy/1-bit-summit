@@ -1,0 +1,96 @@
+workflow SHA256 5eb665ddcb24c22c58bc75e03c2bc9fcb20d032f5e7fc4bab1558e183701bcd2
+PASS direct missing reviewed-dependencies.tsv SCHEMA
+PASS CLI missing reviewed-dependencies.tsv exit 1 unchanged output True
+PASS direct empty header reviewed-dependencies.tsv SCHEMA
+PASS CLI empty header reviewed-dependencies.tsv exit 1 unchanged output True
+PASS direct remove reviewed-dependencies.tsv column 0 consumer SCHEMA
+PASS CLI remove reviewed-dependencies.tsv column 0 consumer exit 1 unchanged output True
+PASS direct change reviewed-dependencies.tsv column 0 consumer SCHEMA
+PASS direct remove reviewed-dependencies.tsv column 1 prerequisite SCHEMA
+PASS CLI remove reviewed-dependencies.tsv column 1 prerequisite exit 1 unchanged output True
+PASS direct change reviewed-dependencies.tsv column 1 prerequisite SCHEMA
+PASS direct remove reviewed-dependencies.tsv column 2 relation SCHEMA
+PASS CLI remove reviewed-dependencies.tsv column 2 relation exit 1 unchanged output True
+PASS direct change reviewed-dependencies.tsv column 2 relation SCHEMA
+PASS direct remove reviewed-dependencies.tsv column 3 source SCHEMA
+PASS CLI remove reviewed-dependencies.tsv column 3 source exit 1 unchanged output True
+PASS direct change reviewed-dependencies.tsv column 3 source SCHEMA
+PASS direct remove reviewed-dependencies.tsv column 4 meaning SCHEMA
+PASS CLI remove reviewed-dependencies.tsv column 4 meaning exit 1 unchanged output True
+PASS direct change reviewed-dependencies.tsv column 4 meaning SCHEMA
+PASS direct remove reviewed-dependencies.tsv column 5 scope SCHEMA
+PASS CLI remove reviewed-dependencies.tsv column 5 scope exit 1 unchanged output True
+PASS direct change reviewed-dependencies.tsv column 5 scope SCHEMA
+PASS direct duplicate reviewed-dependencies.tsv SCHEMA
+PASS CLI duplicate reviewed-dependencies.tsv exit 1 unchanged output True
+PASS direct reordered reviewed-dependencies.tsv SCHEMA
+PASS direct list reviewed-dependencies.tsv SCHEMA
+PASS CLI list reviewed-dependencies.tsv exit 1 unchanged output True
+PASS direct malformed column reviewed-dependencies.tsv SCHEMA
+PASS direct not header reviewed-dependencies.tsv SCHEMA
+PASS direct missing reviewed-scopes.tsv SCHEMA
+PASS CLI missing reviewed-scopes.tsv exit 1 unchanged output True
+PASS direct empty header reviewed-scopes.tsv SCHEMA
+PASS CLI empty header reviewed-scopes.tsv exit 1 unchanged output True
+PASS direct remove reviewed-scopes.tsv column 0 node SCHEMA
+PASS CLI remove reviewed-scopes.tsv column 0 node exit 1 unchanged output True
+PASS direct change reviewed-scopes.tsv column 0 node SCHEMA
+PASS direct remove reviewed-scopes.tsv column 1 family SCHEMA
+PASS CLI remove reviewed-scopes.tsv column 1 family exit 1 unchanged output True
+PASS direct change reviewed-scopes.tsv column 1 family SCHEMA
+PASS direct remove reviewed-scopes.tsv column 2 lineage SCHEMA
+PASS CLI remove reviewed-scopes.tsv column 2 lineage exit 1 unchanged output True
+PASS direct change reviewed-scopes.tsv column 2 lineage SCHEMA
+PASS direct remove reviewed-scopes.tsv column 3 role SCHEMA
+PASS CLI remove reviewed-scopes.tsv column 3 role exit 1 unchanged output True
+PASS direct change reviewed-scopes.tsv column 3 role SCHEMA
+PASS direct remove reviewed-scopes.tsv column 4 source SCHEMA
+PASS CLI remove reviewed-scopes.tsv column 4 source exit 1 unchanged output True
+PASS direct change reviewed-scopes.tsv column 4 source SCHEMA
+PASS direct remove reviewed-scopes.tsv column 5 purpose SCHEMA
+PASS CLI remove reviewed-scopes.tsv column 5 purpose exit 1 unchanged output True
+PASS direct change reviewed-scopes.tsv column 5 purpose SCHEMA
+PASS direct duplicate reviewed-scopes.tsv SCHEMA
+PASS CLI duplicate reviewed-scopes.tsv exit 1 unchanged output True
+PASS direct reordered reviewed-scopes.tsv SCHEMA
+PASS direct list reviewed-scopes.tsv SCHEMA
+PASS CLI list reviewed-scopes.tsv exit 1 unchanged output True
+PASS direct malformed column reviewed-scopes.tsv SCHEMA
+PASS direct not header reviewed-scopes.tsv SCHEMA
+PASS direct missing reviewed-operands.tsv SCHEMA
+PASS CLI missing reviewed-operands.tsv exit 1 unchanged output True
+PASS direct empty header reviewed-operands.tsv SCHEMA
+PASS CLI empty header reviewed-operands.tsv exit 1 unchanged output True
+PASS direct remove reviewed-operands.tsv column 0 consumer SCHEMA
+PASS CLI remove reviewed-operands.tsv column 0 consumer exit 1 unchanged output True
+PASS direct change reviewed-operands.tsv column 0 consumer SCHEMA
+PASS direct remove reviewed-operands.tsv column 1 operand SCHEMA
+PASS CLI remove reviewed-operands.tsv column 1 operand exit 1 unchanged output True
+PASS direct change reviewed-operands.tsv column 1 operand SCHEMA
+PASS direct remove reviewed-operands.tsv column 2 role SCHEMA
+PASS CLI remove reviewed-operands.tsv column 2 role exit 1 unchanged output True
+PASS direct change reviewed-operands.tsv column 2 role SCHEMA
+PASS direct remove reviewed-operands.tsv column 3 scope SCHEMA
+PASS CLI remove reviewed-operands.tsv column 3 scope exit 1 unchanged output True
+PASS direct change reviewed-operands.tsv column 3 scope SCHEMA
+PASS direct remove reviewed-operands.tsv column 4 source SCHEMA
+PASS CLI remove reviewed-operands.tsv column 4 source exit 1 unchanged output True
+PASS direct change reviewed-operands.tsv column 4 source SCHEMA
+PASS direct duplicate reviewed-operands.tsv SCHEMA
+PASS CLI duplicate reviewed-operands.tsv exit 1 unchanged output True
+PASS direct reordered reviewed-operands.tsv SCHEMA
+PASS direct list reviewed-operands.tsv SCHEMA
+PASS CLI list reviewed-operands.tsv exit 1 unchanged output True
+PASS direct malformed column reviewed-operands.tsv SCHEMA
+PASS direct not header reviewed-operands.tsv SCHEMA
+PASS direct extra filename SCHEMA
+PASS CLI extra filename exit 1 unchanged output True
+PASS direct integer filename SCHEMA
+PASS CLI integer filename exit 1 unchanged output True
+PASS direct outer list SCHEMA
+PASS CLI outer list exit 1 unchanged output True
+PASS direct outer None SCHEMA
+PASS CLI outer None exit 1 unchanged output True
+PASS direct outer proxy SCHEMA
+PASS CLI outer proxy exit 1 unchanged output True
+Direct cases 60 including all 23 original header row jobs; CLI cases 34 failures 0

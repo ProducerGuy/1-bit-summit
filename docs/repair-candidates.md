@@ -22,19 +22,19 @@ Steps 2 and 3 of the earlier order of work (`research/plan-sections-1a-1b-2026-1
 
 ## 2. Two facts the ranking rests on
 
-### 2A. Nobody has shown which way the first-generation 1-bit model was made, and it decides the headroom
+### 2A. The first-generation 1-bit training procedure is not identified by the cited fingerprints; its effect on headroom is a hypothesis
 
 - Reading A: sequential error-compensated rounding with no end-to-end training. This is the reproduction study's reading of the fingerprint.
 - Reading B: end-to-end training, by the patent's mirror descent or otherwise.
-- The weight of evidence is on reading B, about 85 to 15. Every public attempt at error-compensated 1-bit rounding collapses on text it was not fitted on: the reproduction study's own run ends at perplexity 184,896, and its best rotated variant holds only on its fitting passage. Error feedback moves codes no closer to PrismML's first-generation ternary 1.7B than plain rounding does. The released 1-bit model sits at its teacher's perplexity on ordinary text, which no rounding method has reached.
+- The weight of evidence is on reading B, about 85 to 15. The error-compensated 1-bit attempts cited here collapse on text they were not fitted on: the reproduction study's own run ends at perplexity 184,896, and its best rotated variant holds only on its fitting passage. Error feedback moves codes no closer to PrismML's first-generation ternary 1.7B than plain rounding does. The released 1-bit model sits at its teacher's perplexity on the cited short passage; the cited rounding implementations did not match it on their reported held-out text.
 - Both readings produce many sign changes and inflated scales. Under error feedback at 1 bit, weights not yet rounded absorb large errors and grow, so scales chosen from them come out well above the naive mean. Under training, scales are simply learned.
-- A least-squares scale cannot explain the fingerprint. With unit input covariance the least-squares scale of a group is its mean magnitude times one minus twice the flipped share of magnitude, so sign changes lower it. A scale 2.26 times naive is therefore either error accumulation or training.
-- The two readings differ in one measurable place. Error feedback runs along the input columns in order, so its inflation rises with a group's position along the input dimension. Training has no reason to produce a trend with position.
-- Consequence: under reading A the released model has never seen an end-to-end loss, and the open pipeline's experience (30 to 69 on GSM8K from distilling on task answers) says the headroom is large. Under reading B the general headroom is smaller, but the task headroom remains: the first generation keeps 46% of MATH-500 at 1 bit and 74% in ternary, where PrismML's second generation keeps over 100% of mathematics at 2B. Its first-generation training evidently did not aim at these tasks.
+- A least-squares scale under unit input covariance cannot explain the fingerprint on original fixed signs: the unconstrained signed coefficient is the mean magnitude times one minus twice the magnitude-weighted flipped share, clipped at zero for nonnegative scales. Functional fitting, cross-tensor rescaling and other mechanisms are not excluded by that restricted result.
+- For a specified ordered-compensation implementation the inflation-versus-position trend is a testable prediction; trained or other compensation mechanisms can also produce such trends. A controlled alternative and its output evidence, not a fingerprint alone, establishes a route for our model.
+- Consequence: under reading A the released model has never seen an end-to-end loss, and the open pipeline's experience (30 to 69 on GSM8K from distilling on task answers) says the headroom is large. Under reading B the general headroom is smaller, but the task headroom remains: the first generation keeps 46% of MATH-500 at 1 bit and 74% in ternary, where PrismML's second generation keeps over 100% of mathematics at 2B. The scores alone do not identify the first-generation checkpoint's training targets or even its training trajectory.
 
 - **Erratum (consensus 17).** The unit-covariance least-squares identity above is conditional on fixed signs; it is not a global equation for functional fitting. A trend with position ranks ordered-compensation hypotheses but neither establishes nor excludes training. Neither reading is identified by these two observations.
 
-### 2B. PrismML's own second generation shows the two largest losses are repairable at this size, and how
+### 2B. PrismML's separate second generation has stronger scores on the two task categories; its recipe is not identified
 
 - At 2B its ternary model beats its own teacher on GSM8K by fifteen points and keeps 95% of tool calling, while losing knowledge (damage table, section 5).
 - The published 2B ternary student exceeds its reference on these scores, which makes the training data, teacher, objective, optimizer, inductive bias, calibration, test settings and exposure plausible hypotheses. The gain identifies none of them: a student trained only on teacher outputs can outperform that teacher on held-out tasks. The aggregate does not establish a larger teacher, independent correct labels, or which aspect of the recipe caused it. It is evidence for that ternary configuration, not for strict 1-bit retention or an identified repair.
@@ -72,8 +72,8 @@ Five points of retention is 29 points summed over the ten benchmarks. Probabilit
 ### 3B. Its gaps
 
 - Whether the released model was already trained end to end (section 2A).
-- No scale-only result exists at 1 bit on a released model. All of the evidence is ternary or on a small proxy. The nearest is RoleQ on ternary Qwen3-1.7B (batch 12): scales and norm gains alone, distilled from rounded codes for 400 steps of 8 sequences of 512 tokens, took WikiText-2 perplexity from 119.8 to 23.7 with a random Hadamard and from 73.7 to 20.3 with its full rotation recipe (fp16 9.39). Perplexity only, in a rotated basis.
-- Benchmark retention after scale-only distillation has not been published by anyone. OpenBonsai's 9B run from released weights measured text loss only.
+- No scale-only result at 1 bit on a released model is established by the cited material. All of the evidence is ternary or on a small proxy. The nearest is RoleQ on ternary Qwen3-1.7B (batch 12): scales and norm gains alone, distilled from rounded codes for 400 steps of 8 sequences of 512 tokens, took WikiText-2 perplexity from 119.8 to 23.7 with a random Hadamard and from 73.7 to 20.3 with its full rotation recipe (fp16 9.39). Perplexity only, in a rotated basis.
+- No benchmark retention after scale-only distillation of a released 1-bit model is established by the cited material. OpenBonsai's 9B run from released weights measured text loss only.
 - Scale changes can raise one ability and lower another. The step rule requires recording what newly broke.
 - Loading is not a gap: PrismML publishes the weights unpacked, and each group's sign pattern and scale can be read back exactly.
 

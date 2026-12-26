@@ -27,7 +27,7 @@
   "A1.2c": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "formula",
    "ops": [
     "fwdFix"
    ],
@@ -40,7 +40,7 @@
   "A1.2import.boole": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [
     "released_binary_boole"
@@ -107,7 +107,7 @@
   "A1.3rel.boole": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "score"
    ],
@@ -145,7 +145,9 @@
    "ops": [
     "score"
    ],
-   "out": [],
+   "out": [
+    "ternary_archive"
+   ],
    "ra": [
     "RA_eval"
    ],
@@ -268,7 +270,7 @@
   "A2.1cfg.boole": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -278,6 +280,15 @@
    "fam": "qwen",
    "floor": null,
    "lin": "prism",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "A2.1cfg.tern": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "none",
    "ops": [],
    "out": [],
    "ra": [],
@@ -343,10 +354,23 @@
   "A2.3pre.boole": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "fwdFix",
     "teacherQ"
+   ],
+   "out": [],
+   "ra": [
+    "RA_ref"
+   ],
+   "role": "dev"
+  },
+  "A2.3pre.tern": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "none",
+   "ops": [
+    "fwdFix"
    ],
    "out": [],
    "ra": [
@@ -393,7 +417,7 @@
   "A2.4fp.boole": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -411,7 +435,7 @@
   "A2.4swap": {
    "fam": "qwen",
    "floor": "B3",
-   "lin": "none",
+   "lin": "prism",
    "ops": [
     "fwd",
     "interv",
@@ -484,6 +508,25 @@
    ],
    "role": "dev"
   },
+  "A3.3early.fixed": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [
+    "pack",
+    "readTD",
+    "teacherQ",
+    "train"
+   ],
+   "out": [
+    "rec_cand_prism",
+    "strict_file"
+   ],
+   "ra": [
+    "RA_recovery"
+   ],
+   "role": "dev"
+  },
   "A3.3late": {
    "fam": "qwen",
    "floor": null,
@@ -502,6 +545,43 @@
    "ra": [
     "RA_recovery"
    ],
+   "role": "dev"
+  },
+  "A3.3late.fixed": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [
+    "pack",
+    "readTD",
+    "teacherQ",
+    "train"
+   ],
+   "out": [
+    "rec_cand_prism",
+    "strict_file"
+   ],
+   "ra": [
+    "RA_recovery"
+   ],
+   "role": "dev"
+  },
+  "A3.3match.early": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "A3.3match.late": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [],
+   "out": [],
+   "ra": [],
    "role": "dev"
   },
   "A3.4": {
@@ -823,6 +903,7 @@
     "calT",
     "fwd",
     "pack",
+    "readD",
     "teacherQ"
    ],
    "out": [
@@ -830,7 +911,7 @@
     "strict_file"
    ],
    "ra": [
-    "RA_race"
+    "RA_diag"
    ],
    "role": "dev"
   },
@@ -925,6 +1006,24 @@
    ],
    "role": "dev"
   },
+  "A4.4armReduced": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "pack",
+    "readTD",
+    "train"
+   ],
+   "out": [
+    "reduced_checkpoint",
+    "strict_file"
+   ],
+   "ra": [
+    "RA_race"
+   ],
+   "role": "dev"
+  },
   "A4.4audit": {
    "fam": "qwen",
    "floor": null,
@@ -969,6 +1068,24 @@
    ],
    "out": [
     "strict_file"
+   ],
+   "ra": [
+    "RA_race"
+   ],
+   "role": "dev"
+  },
+  "A4.4rawsel": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "fwd",
+    "kl",
+    "selV",
+    "teacherQ"
+   ],
+   "out": [
+    "recipe_selection"
    ],
    "ra": [
     "RA_race"
@@ -1079,6 +1196,23 @@
    ],
    "role": "dev"
   },
+  "A4.6signscreen": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "fwd",
+    "readD",
+    "teacherQ"
+   ],
+   "out": [
+    "diagnostic_gsign_ticket"
+   ],
+   "ra": [
+    "RA_diag"
+   ],
+   "role": "dev"
+  },
   "A4.7": {
    "fam": "qwen",
    "floor": null,
@@ -1125,6 +1259,51 @@
    ],
    "role": "dev"
   },
+  "A4.Qscreen": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "fwd",
+    "readD",
+    "teacherQ"
+   ],
+   "out": [
+    "diagnostic_q_ticket"
+   ],
+   "ra": [
+    "RA_diag"
+   ],
+   "role": "dev"
+  },
+  "A4.rawspec": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "A4.startP2": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "calT",
+    "fwd",
+    "pack",
+    "teacherQ"
+   ],
+   "out": [
+    "start_candidate",
+    "strict_file"
+   ],
+   "ra": [
+    "RA_race"
+   ],
+   "role": "dev"
+  },
   "A4.startP6": {
    "fam": "qwen",
    "floor": null,
@@ -1160,6 +1339,24 @@
    ],
    "ra": [
     "RA_race"
+   ],
+   "role": "dev"
+  },
+  "A4.startgen.weight": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [
+    "fwdFix",
+    "pack"
+   ],
+   "out": [
+    "start_candidate",
+    "strict_file"
+   ],
+   "ra": [
+    "RA_race",
+    "RA_ref"
    ],
    "role": "dev"
   },
@@ -1200,6 +1397,7 @@
    "floor": null,
    "lin": "formula",
    "ops": [
+    "calT_lfm2",
     "pack",
     "readTD",
     "teacher_lfm2",
@@ -1282,6 +1480,15 @@
    ],
    "role": "dev"
   },
+  "A5.lfm2.layout": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
   "A5.lfm2.parent": {
    "fam": "lfm2",
    "floor": null,
@@ -1331,6 +1538,7 @@
    "floor": null,
    "lin": "formula",
    "ops": [
+    "calT_lfm3",
     "pack",
     "readTD",
     "teacher_lfm3",
@@ -1413,6 +1621,15 @@
    ],
    "role": "dev"
   },
+  "A5.lfm3.layout": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
   "A5.lfm3.parent": {
    "fam": "lfm3",
    "floor": null,
@@ -1481,6 +1698,7 @@
    "floor": null,
    "lin": "formula",
    "ops": [
+    "calT_lfm2",
     "pack",
     "readTD",
     "teacher_lfm2",
@@ -1500,6 +1718,7 @@
    "floor": null,
    "lin": "formula",
    "ops": [
+    "calT_lfm3",
     "pack",
     "readTD",
     "teacher_lfm3",
@@ -1617,6 +1836,7 @@
    "floor": null,
    "lin": "formula",
    "ops": [
+    "calT_lfm2",
     "pack",
     "readTD",
     "teacher_lfm2",
@@ -1636,6 +1856,7 @@
    "floor": null,
    "lin": "formula",
    "ops": [
+    "calT_lfm3",
     "pack",
     "readTD",
     "teacher_lfm3",
@@ -1991,7 +2212,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "AUDIT_AUTH_LFM": {
    "fam": "shared",
@@ -2000,7 +2221,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "AUDIT_ONLY_AUTH": {
    "fam": "shared",
@@ -2009,7 +2230,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "B1": {
    "fam": "qwen",
@@ -2070,7 +2291,7 @@
   "B10model.relboole": {
    "fam": "qwen",
    "floor": "CHILD.relboole.struct",
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "auditQ",
     "fwd",
@@ -2165,7 +2386,7 @@
   "B11.relboole": {
    "fam": "qwen",
    "floor": "CHILD.relboole.struct",
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "dict",
     "fwd",
@@ -2202,7 +2423,9 @@
     "fwd",
     "readD"
    ],
-   "out": [],
+   "out": [
+    "x4_role_weights_qwen"
+   ],
    "ra": [
     "RA_map"
    ],
@@ -2342,7 +2565,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "role_certificate_lfm2"
+   ],
    "ra": [],
    "role": "fmap_lfm2"
   },
@@ -2360,7 +2585,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "validated_role_set_lfm2"
+   ],
    "ra": [],
    "role": "fmap_lfm2"
   },
@@ -2411,6 +2638,23 @@
    "lin": "none",
    "ops": [
     "fwd",
+    "readD_lfm2"
+   ],
+   "out": [
+    "native_ledger_lfm2"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "fmap_lfm2"
+  },
+  "B13.lfm2.wirecheck": {
+   "fam": "lfm2",
+   "floor": "B13.lfm2.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
+    "interv",
     "readD_lfm2"
    ],
    "out": [],
@@ -2562,7 +2806,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "role_certificate_lfm3"
+   ],
    "ra": [],
    "role": "fmap_lfm3"
   },
@@ -2580,7 +2826,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "validated_role_set_lfm3"
+   ],
    "ra": [],
    "role": "fmap_lfm3"
   },
@@ -2631,6 +2879,23 @@
    "lin": "none",
    "ops": [
     "fwd",
+    "readD_lfm3"
+   ],
+   "out": [
+    "native_ledger_lfm3"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "fmap_lfm3"
+  },
+  "B13.lfm3.wirecheck": {
+   "fam": "lfm3",
+   "floor": "B13.lfm3.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
+    "interv",
     "readD_lfm3"
    ],
    "out": [],
@@ -2690,7 +2955,9 @@
     "readD",
     "teacherQ"
    ],
-   "out": [],
+   "out": [
+    "numerical_floor_qwen"
+   ],
    "ra": [
     "RA_ref"
    ],
@@ -2729,7 +2996,7 @@
   "B4d": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "prism",
    "ops": [
     "fwd",
     "readD",
@@ -2744,7 +3011,7 @@
   "B4d.boole": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "fwd",
     "readD",
@@ -2758,9 +3025,10 @@
   },
   "B4p": {
    "fam": "qwen",
-   "floor": null,
+   "floor": "B3",
    "lin": "none",
    "ops": [
+    "dict",
     "fwd",
     "readD",
     "teacherQ"
@@ -2780,7 +3048,9 @@
     "readD",
     "teacherQ"
    ],
-   "out": [],
+   "out": [
+    "native_ledger_qwen"
+   ],
    "ra": [
     "RA_map"
    ],
@@ -2795,7 +3065,9 @@
     "fwd",
     "readD"
    ],
-   "out": [],
+   "out": [
+    "semantic_overlay_qwen"
+   ],
    "ra": [
     "RA_map"
    ],
@@ -2851,7 +3123,9 @@
     "fwd",
     "readD"
    ],
-   "out": [],
+   "out": [
+    "wiring_coverage_qwen"
+   ],
    "ra": [
     "RA_map"
    ],
@@ -2862,7 +3136,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "native_wiring_qwen"
+   ],
    "ra": [],
    "role": "dev"
   },
@@ -2872,6 +3148,23 @@
    "lin": "none",
    "ops": [
     "fwd",
+    "readD"
+   ],
+   "out": [
+    "semantic_wiring_qwen"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "dev"
+  },
+  "B7validate": {
+   "fam": "qwen",
+   "floor": "B3",
+   "lin": "none",
+   "ops": [
+    "fwd",
+    "interv",
     "readD"
    ],
    "out": [],
@@ -2909,7 +3202,6 @@
    "floor": "B3",
    "lin": "none",
    "ops": [
-    "dict",
     "fwd",
     "interv",
     "readD"
@@ -2927,7 +3219,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "role_certificate_qwen"
+   ],
    "ra": [],
    "role": "dev"
   },
@@ -2953,7 +3247,6 @@
    "floor": "B3",
    "lin": "none",
    "ops": [
-    "dict",
     "fwd",
     "interv",
     "readD"
@@ -3017,6 +3310,17 @@
    "out": [],
    "ra": [],
    "role": "adjudicator"
+  },
+  "C55_CORR": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [
+    "ternary_correlation"
+   ],
+   "ra": [],
+   "role": "evaluator"
   },
   "CALIB_T": {
    "fam": "qwen",
@@ -3130,7 +3434,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_role_certificate_lfm2"
+   ],
    "ra": [],
    "role": "fmap_lfm2"
   },
@@ -3139,7 +3445,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_validated_role_set_lfm2"
+   ],
    "ra": [],
    "role": "fmap_lfm2"
   },
@@ -3190,6 +3498,23 @@
    "lin": "none",
    "ops": [
     "fwd",
+    "readD_lfm2"
+   ],
+   "out": [
+    "child_native_ledger_lfm2"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "fmap_lfm2"
+  },
+  "CHILD.lfm2.wirecheck": {
+   "fam": "lfm2",
+   "floor": "CHILD.lfm2.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
+    "interv",
     "readD_lfm2"
    ],
    "out": [],
@@ -3289,7 +3614,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_role_certificate_lfm3"
+   ],
    "ra": [],
    "role": "fmap_lfm3"
   },
@@ -3298,7 +3625,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_validated_role_set_lfm3"
+   ],
    "ra": [],
    "role": "fmap_lfm3"
   },
@@ -3349,6 +3678,23 @@
    "lin": "none",
    "ops": [
     "fwd",
+    "readD_lfm3"
+   ],
+   "out": [
+    "child_native_ledger_lfm3"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "fmap_lfm3"
+  },
+  "CHILD.lfm3.wirecheck": {
+   "fam": "lfm3",
+   "floor": "CHILD.lfm3.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
+    "interv",
     "readD_lfm3"
    ],
    "out": [],
@@ -3448,7 +3794,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_role_certificate_qwen"
+   ],
    "ra": [],
    "role": "dev"
   },
@@ -3457,7 +3805,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_validated_role_set_qwen"
+   ],
    "ra": [],
    "role": "dev"
   },
@@ -3510,6 +3860,23 @@
     "fwd",
     "readD"
    ],
+   "out": [
+    "child_native_ledger_qwen"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "dev"
+  },
+  "CHILD.qwen.wirecheck": {
+   "fam": "qwen",
+   "floor": "CHILD.qwen.struct",
+   "lin": "none",
+   "ops": [
+    "fwd",
+    "interv",
+    "readD"
+   ],
    "out": [],
    "ra": [
     "RA_map"
@@ -3528,7 +3895,7 @@
   "CHILD.relboole.allsites": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -3537,7 +3904,7 @@
   "CHILD.relboole.disc": {
    "fam": "qwen",
    "floor": "CHILD.relboole.struct",
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "dict",
     "fwd",
@@ -3555,7 +3922,7 @@
   "CHILD.relboole.discmodel": {
    "fam": "qwen",
    "floor": "CHILD.relboole.struct",
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "fwd",
     "labelModel",
@@ -3572,7 +3939,7 @@
   "CHILD.relboole.inventory": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -3581,7 +3948,7 @@
   "CHILD.relboole.joint": {
    "fam": "qwen",
    "floor": "CHILD.relboole.struct",
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "fwd",
     "interv",
@@ -3596,7 +3963,7 @@
   "CHILD.relboole.locks": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -3605,25 +3972,29 @@
   "CHILD.relboole.role": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_role_certificate_relboole"
+   ],
    "ra": [],
    "role": "dev"
   },
   "CHILD.relboole.roleset": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_validated_role_set_relboole"
+   ],
    "ra": [],
    "role": "dev"
   },
   "CHILD.relboole.roletest": {
    "fam": "qwen",
    "floor": "CHILD.relboole.struct",
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "fwd",
     "interv",
@@ -3640,7 +4011,7 @@
   "CHILD.relboole.sites": {
    "fam": "qwen",
    "floor": "CHILD.relboole.struct",
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "fwd",
     "interv",
@@ -3655,7 +4026,7 @@
   "CHILD.relboole.sites_universe": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -3664,9 +4035,26 @@
   "CHILD.relboole.struct": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [
     "fwd",
+    "readD"
+   ],
+   "out": [
+    "child_native_ledger_relboole"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "dev"
+  },
+  "CHILD.relboole.wirecheck": {
+   "fam": "qwen",
+   "floor": "CHILD.relboole.struct",
+   "lin": "boole",
+   "ops": [
+    "fwd",
+    "interv",
     "readD"
    ],
    "out": [],
@@ -3678,7 +4066,7 @@
   "CHILD.relboole.wiring": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -3766,7 +4154,9 @@
    "floor": null,
    "lin": "prism",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_role_certificate_relprism"
+   ],
    "ra": [],
    "role": "dev"
   },
@@ -3775,7 +4165,9 @@
    "floor": null,
    "lin": "prism",
    "ops": [],
-   "out": [],
+   "out": [
+    "child_validated_role_set_relprism"
+   ],
    "ra": [],
    "role": "dev"
   },
@@ -3828,6 +4220,23 @@
     "fwd",
     "readD"
    ],
+   "out": [
+    "child_native_ledger_relprism"
+   ],
+   "ra": [
+    "RA_map"
+   ],
+   "role": "dev"
+  },
+  "CHILD.relprism.wirecheck": {
+   "fam": "qwen",
+   "floor": "CHILD.relprism.struct",
+   "lin": "prism",
+   "ops": [
+    "fwd",
+    "interv",
+    "readD"
+   ],
    "out": [],
    "ra": [
     "RA_map"
@@ -3877,7 +4286,7 @@
    "fam": "qwen",
    "floor": null,
    "ikind": "child_role_hypothesis_relboole",
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -3927,7 +4336,7 @@
    "fam": "qwen",
    "floor": null,
    "ikind": "child_role_result_relboole",
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -4140,7 +4549,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D10": {
    "fam": "shared",
@@ -4149,7 +4558,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D11": {
    "fam": "shared",
@@ -4158,7 +4567,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D12": {
    "fam": "shared",
@@ -4167,7 +4576,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D12_PATH": {
    "fam": "qwen",
@@ -4203,7 +4612,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D14": {
    "fam": "shared",
@@ -4212,7 +4621,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D15": {
    "fam": "shared",
@@ -4221,7 +4630,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D2": {
    "fam": "shared",
@@ -4230,7 +4639,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D3": {
    "fam": "shared",
@@ -4239,7 +4648,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D4": {
    "fam": "shared",
@@ -4248,7 +4657,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D5": {
    "fam": "shared",
@@ -4257,7 +4666,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D6": {
    "fam": "shared",
@@ -4266,7 +4675,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D7": {
    "fam": "shared",
@@ -4275,7 +4684,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D8": {
    "fam": "shared",
@@ -4284,7 +4693,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "D9": {
    "fam": "shared",
@@ -4293,7 +4702,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "DISP.a45": {
    "fam": "qwen",
@@ -4382,10 +4791,19 @@
    "ra": [],
    "role": "dev"
   },
-  "F0rel.boole": {
+  "F0parent": {
    "fam": "qwen",
    "floor": null,
    "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "F0rel.boole": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -4395,6 +4813,15 @@
    "fam": "qwen",
    "floor": null,
    "lin": "prism",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "F0tern": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "none",
    "ops": [],
    "out": [],
    "ra": [],
@@ -4499,7 +4926,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "GUIDED_CAND": {
    "fam": "qwen",
@@ -4967,6 +5394,17 @@
    "ra": [],
    "role": "dev"
   },
+  "INIT.early.fixed": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [],
+   "out": [
+    "init_cert"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
   "INIT.late": {
    "fam": "qwen",
    "floor": null,
@@ -4975,6 +5413,17 @@
    "out": [
     "init_cert",
     "student_ckpt_late"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.late.fixed": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "prism",
+   "ops": [],
+   "out": [
+    "init_cert"
    ],
    "ra": [],
    "role": "dev"
@@ -5059,6 +5508,17 @@
    "out": [
     "init_cert",
     "student_ckpt_race"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "INIT.rawReduced": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "formula",
+   "ops": [],
+   "out": [
+    "init_cert"
    ],
    "ra": [],
    "role": "dev"
@@ -5232,7 +5692,7 @@
   "MAP-1BIT.relboole": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -5277,7 +5737,7 @@
   "MAP-CHILD.relboole": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -5978,7 +6438,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "PRED_F": {
    "fam": "qwen",
@@ -6135,7 +6595,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RA_diag": {
    "fam": "shared",
@@ -6144,7 +6604,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RA_eval": {
    "fam": "shared",
@@ -6153,7 +6613,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RA_map": {
    "fam": "shared",
@@ -6162,7 +6622,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RA_pilot": {
    "fam": "shared",
@@ -6171,7 +6631,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RA_race": {
    "fam": "shared",
@@ -6180,7 +6640,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RA_recovery": {
    "fam": "shared",
@@ -6189,7 +6649,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RA_ref": {
    "fam": "shared",
@@ -6198,7 +6658,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RA_repl": {
    "fam": "shared",
@@ -6207,7 +6667,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RA_transfer": {
    "fam": "shared",
@@ -6216,7 +6676,7 @@
    "ops": [],
    "out": [],
    "ra": [],
-   "role": "dev"
+   "role": "owner"
   },
   "RECEIPT.a45": {
    "fam": "qwen",
@@ -6329,7 +6789,7 @@
    "fam": "qwen",
    "floor": null,
    "ikind": "released_binary_boole",
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -6456,7 +6916,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "role_inventory_qwen"
+   ],
    "ra": [],
    "role": "dev"
   },
@@ -6495,7 +6957,9 @@
    "floor": null,
    "lin": "none",
    "ops": [],
-   "out": [],
+   "out": [
+    "validated_role_set_qwen"
+   ],
    "ra": [],
    "role": "dev"
   },
@@ -6583,7 +7047,7 @@
   "S4.boole": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -6592,7 +7056,7 @@
   "S4.prism": {
    "fam": "qwen",
    "floor": null,
-   "lin": "none",
+   "lin": "prism",
    "ops": [],
    "out": [],
    "ra": [],
@@ -6940,6 +7404,105 @@
     "RA_eval"
    ],
    "role": "evaluator"
+  },
+  "T6_LOCK.lfm2": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "T6_LOCK.lfm3": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "T6_LOCK.qwen": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [],
+   "ra": [],
+   "role": "dev"
+  },
+  "T6_PREFLIGHT.lfm2": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "none",
+   "ops": [
+    "fwdFix"
+   ],
+   "out": [],
+   "ra": [
+    "RA_ref"
+   ],
+   "role": "dev"
+  },
+  "T6_PREFLIGHT.lfm3": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "none",
+   "ops": [
+    "fwdFix"
+   ],
+   "out": [],
+   "ra": [
+    "RA_ref"
+   ],
+   "role": "dev"
+  },
+  "T6_PREFLIGHT.qwen": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "none",
+   "ops": [
+    "fwdFix"
+   ],
+   "out": [],
+   "ra": [
+    "RA_ref"
+   ],
+   "role": "dev"
+  },
+  "T6_PREP.lfm2": {
+   "fam": "lfm2",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [
+    "comparator_bundle_lfm2"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "T6_PREP.lfm3": {
+   "fam": "lfm3",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [
+    "comparator_bundle_lfm3"
+   ],
+   "ra": [],
+   "role": "dev"
+  },
+  "T6_PREP.qwen": {
+   "fam": "qwen",
+   "floor": null,
+   "lin": "none",
+   "ops": [],
+   "out": [
+    "comparator_bundle_qwen"
+   ],
+   "ra": [],
+   "role": "dev"
   },
   "T6_REG": {
    "fam": "shared",
@@ -7783,6 +8346,7 @@
   "X4_READY": {
    "fam": "qwen",
    "floor": null,
+   "ikind": "x4_role_weights_qwen",
    "lin": "none",
    "ops": [],
    "out": [],
@@ -7823,7 +8387,7 @@
    "fam": "qwen",
    "floor": null,
    "ikind": "released_archive_boole",
-   "lin": "none",
+   "lin": "boole",
    "ops": [],
    "out": [],
    "ra": [],
@@ -7985,7 +8549,7 @@
    "deps": [
     {
      "need": "pass",
-     "on": "F0"
+     "on": "F0parent"
     },
     {
      "need": "pass",
@@ -8067,7 +8631,7 @@
    "deps": [
     {
      "need": "pass",
-     "on": "A1.2import.tern"
+     "on": "F0tern"
     },
     {
      "need": "pass",
@@ -8076,10 +8640,6 @@
     {
      "need": "pass",
      "on": "EVALUATOR"
-    },
-    {
-     "need": "pass",
-     "on": "F0"
     },
     {
      "need": "pass",
@@ -8321,6 +8881,24 @@
    "kind": "task",
    "what": "prism: coordinate and configuration check per package"
   },
+  "A2.1cfg.tern": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A1.2import.tern"
+    },
+    {
+     "need": "pass",
+     "on": "B1"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "C55: ternary package configuration, exact coordinates and runtime identity"
+  },
   "A2.2": {
    "deps": [
     {
@@ -8450,6 +9028,28 @@
    ],
    "kind": "task",
    "what": "Boole runtime preflight on admitted non-R fixtures"
+  },
+  "A2.3pre.tern": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A2.1cfg.tern"
+    },
+    {
+     "need": "pass",
+     "on": "FIXTURE"
+    },
+    {
+     "need": "pass",
+     "on": "RA_ref"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "C55: exact imported ternary file runtime preflight on admitted fixtures"
   },
   "A2.4": {
    "deps": [
@@ -8673,6 +9273,32 @@
    "kind": "task",
    "what": "pure on-policy stage from the registered initializer"
   },
+  "A3.3early.fixed": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "INIT.early.fixed"
+    },
+    {
+     "need": "pass",
+     "on": "L_rec"
+    },
+    {
+     "need": "pass",
+     "on": "TDATA.static.teacher"
+    },
+    {
+     "need": "pass",
+     "on": "RA_recovery"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "early: frozen fixed-prefix teacher KL control with matched settings"
+  },
   "A3.3late": {
    "deps": [
     {
@@ -8698,6 +9324,60 @@
    ],
    "kind": "task",
    "what": "pure on-policy stage from the selected A3.2 checkpoint"
+  },
+  "A3.3late.fixed": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "INIT.late.fixed"
+    },
+    {
+     "need": "pass",
+     "on": "L_rec"
+    },
+    {
+     "need": "pass",
+     "on": "TDATA.static.teacher"
+    },
+    {
+     "need": "pass",
+     "on": "RA_recovery"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "late: frozen fixed-prefix teacher KL control with matched settings"
+  },
+  "A3.3match.early": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A3.3early.fixed"
+    },
+    {
+     "need": "pass",
+     "on": "A3.3early"
+    }
+   ],
+   "kind": "predicate",
+   "what": "early: scientific record of matched prefix control and on-policy arm"
+  },
+  "A3.3match.late": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A3.3late.fixed"
+    },
+    {
+     "need": "pass",
+     "on": "A3.3late"
+    }
+   ],
+   "kind": "predicate",
+   "what": "late: scientific record of matched prefix control and on-policy arm"
   },
   "A3.4": {
    "deps": [
@@ -8822,6 +9502,10 @@
     {
      "need": "pass",
      "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
     }
    ],
    "kind": "task",
@@ -8852,6 +9536,10 @@
     {
      "need": "pass",
      "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
     }
    ],
    "kind": "task",
@@ -8882,6 +9570,10 @@
     {
      "need": "pass",
      "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
     }
    ],
    "kind": "task",
@@ -9052,6 +9744,10 @@
     {
      "need": "pass",
      "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
     }
    ],
    "kind": "task",
@@ -9082,6 +9778,10 @@
     {
      "need": "pass",
      "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
     }
    ],
    "kind": "task",
@@ -9269,7 +9969,11 @@
     },
     {
      "need": "pass",
-     "on": "RA_race"
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_diag"
     },
     {
      "need": "pass",
@@ -9338,6 +10042,10 @@
     {
      "need": "pass",
      "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
     }
    ],
    "kind": "task",
@@ -9465,6 +10173,36 @@
    "kind": "task",
    "what": "the registered raw-text objective arm"
   },
+  "A4.4armReduced": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A4.rawspec"
+    },
+    {
+     "need": "pass",
+     "on": "INIT.rawReduced"
+    },
+    {
+     "need": "pass",
+     "on": "TDATA.race.raw"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2layout"
+    },
+    {
+     "need": "pass",
+     "on": "RA_race"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "one fixed reduced raw-only campaign, separate accounting, not T3"
+  },
   "A4.4audit": {
    "deps": [
     {
@@ -9524,6 +10262,10 @@
     {
      "need": "pass",
      "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
     }
    ],
    "kind": "task",
@@ -9558,6 +10300,44 @@
    ],
    "kind": "task",
    "what": "the fixed reference pilot: plain STE, decoded binary forward, forward KL to the parent"
+  },
+  "A4.4rawsel": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A4.4armReduced"
+    },
+    {
+     "need": "pass",
+     "on": "A4.rawspec"
+    },
+    {
+     "need": "pass",
+     "on": "F1s"
+    },
+    {
+     "need": "pass",
+     "on": "V_READY"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
+     "on": "RA_race"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
+    }
+   ],
+   "kind": "task",
+   "what": "independent reduced raw-only selection on V_select; own frozen allocation, never T3"
   },
   "A4.4spec": {
    "deps": [
@@ -9750,10 +10530,40 @@
     {
      "need": "pass",
      "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
     }
    ],
    "kind": "task",
    "what": "map-guided selection on V_select"
+  },
+  "A4.6signscreen": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "GUIDED_CAND"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_diag"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "G_sign: fixed-checkpoint D screen of a registered map-guided candidate only"
   },
   "A4.7": {
    "deps": [
@@ -9853,6 +10663,84 @@
    "kind": "task",
    "what": "selection among further candidates on the fresh panel"
   },
+  "A4.Qscreen": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "ARM_CKPT"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_diag"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "Q: fixed-checkpoint D screen of a registered arm only"
+  },
+  "A4.rawspec": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "RACE_DESIGN"
+    },
+    {
+     "need": "pass",
+     "on": "D3"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2layout"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "independent preregistered reduced raw-only design; fixed RTN start, no proxy or KL pilot"
+  },
+  "A4.startP2": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A4.2"
+    },
+    {
+     "need": "pass",
+     "on": "A1.1"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2layout"
+    },
+    {
+     "need": "pass",
+     "on": "CALIB_T"
+    },
+    {
+     "need": "pass",
+     "on": "RA_race"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "cyclic scale/sign repair from the exact P1 start, no gradient update"
+  },
   "A4.startP6": {
    "deps": [
     {
@@ -9923,7 +10811,45 @@
     }
    ],
    "kind": "task",
-   "what": "registered analytic start generators P2, P4, P5 and alternative sign patterns, no update"
+   "what": "registered P5 activation-aware start generators: one accounting record per design member, no gradient update"
+  },
+  "A4.startgen.weight": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "F0"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2layout"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
+     "on": "FIXTURE"
+    },
+    {
+     "need": "pass",
+     "on": "A1.1"
+    },
+    {
+     "need": "pass",
+     "on": "RA_race"
+    },
+    {
+     "need": "pass",
+     "on": "RA_ref"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "P4 and weight/shape-only sign patterns: one verified exact offline start per design member, no calibration"
   },
   "A4.startsel": {
    "deps": [
@@ -9950,6 +10876,10 @@
     {
      "need": "pass",
      "on": "PLAN_CLOSED"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_VSELECT.1"
     }
    ],
    "kind": "task",
@@ -10009,7 +10939,15 @@
     },
     {
      "need": "pass",
+     "on": "A5.lfm2.layout"
+    },
+    {
+     "need": "pass",
      "on": "INIT.lfm2"
+    },
+    {
+     "need": "cond",
+     "on": "CALIB_T.lfm2"
     },
     {
      "need": "cond",
@@ -10078,6 +11016,10 @@
     {
      "need": "pass",
      "on": "CALIB_T.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "A5.lfm2.layout"
     },
     {
      "need": "pass",
@@ -10154,6 +11096,24 @@
    ],
    "kind": "task",
    "what": "lfm2: target generation from admitted family prompts"
+  },
+  "A5.lfm2.layout": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A5.lfm2.pin"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2build"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm2: strict codec acceptance on actual pinned family tensor layouts"
   },
   "A5.lfm2.parent": {
    "deps": [
@@ -10253,7 +11213,15 @@
     },
     {
      "need": "pass",
+     "on": "A5.lfm3.layout"
+    },
+    {
+     "need": "pass",
      "on": "INIT.lfm3"
+    },
+    {
+     "need": "cond",
+     "on": "CALIB_T.lfm3"
     },
     {
      "need": "cond",
@@ -10322,6 +11290,10 @@
     {
      "need": "pass",
      "on": "CALIB_T.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "A5.lfm3.layout"
     },
     {
      "need": "pass",
@@ -10398,6 +11370,24 @@
    ],
    "kind": "task",
    "what": "lfm3: target generation from admitted family prompts"
+  },
+  "A5.lfm3.layout": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A5.lfm3.pin"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2build"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm3: strict codec acceptance on actual pinned family tensor layouts"
   },
   "A5.lfm3.parent": {
    "deps": [
@@ -10566,6 +11556,14 @@
      "on": "INIT.repfresh.T5a"
     },
     {
+     "need": "pass",
+     "on": "A5.lfm2.layout"
+    },
+    {
+     "need": "cond",
+     "on": "CALIB_T.lfm2"
+    },
+    {
      "need": "cond",
      "on": "TDATA.repfresh.T5a.raw"
     },
@@ -10620,6 +11618,14 @@
      "on": "INIT.repfresh.T5b"
     },
     {
+     "need": "pass",
+     "on": "A5.lfm3.layout"
+    },
+    {
+     "need": "cond",
+     "on": "CALIB_T.lfm3"
+    },
+    {
      "need": "cond",
      "on": "TDATA.repfresh.T5b.raw"
     },
@@ -10672,6 +11678,10 @@
     {
      "need": "pass",
      "on": "INIT.repfresh.T8"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2layout"
     },
     {
      "need": "cond",
@@ -10906,6 +11916,14 @@
      "on": "INIT.repreplay.T5a"
     },
     {
+     "need": "pass",
+     "on": "A5.lfm2.layout"
+    },
+    {
+     "need": "cond",
+     "on": "CALIB_T.lfm2"
+    },
+    {
      "need": "cond",
      "on": "TDATA.repreplay.T5a.raw"
     },
@@ -10960,6 +11978,14 @@
      "on": "INIT.repreplay.T5b"
     },
     {
+     "need": "pass",
+     "on": "A5.lfm3.layout"
+    },
+    {
+     "need": "cond",
+     "on": "CALIB_T.lfm3"
+    },
+    {
      "need": "cond",
      "on": "TDATA.repreplay.T5b.raw"
     },
@@ -11012,6 +12038,10 @@
     {
      "need": "pass",
      "on": "INIT.repreplay.T8"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2layout"
     },
     {
      "need": "cond",
@@ -12426,7 +13456,7 @@
    "kind": "task",
    "what": "lfm2: parity on the shared pin, native ledger, family floor"
   },
-  "B13.lfm2.wiring": {
+  "B13.lfm2.wirecheck": {
    "deps": [
     {
      "need": "pass",
@@ -12435,6 +13465,40 @@
     {
      "need": "pass",
      "on": "B13.lfm2.struct"
+    },
+    {
+     "need": "pass",
+     "on": "SITES.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm2: post-role semantic wiring and conditioned edge validation over the complete family universe"
+  },
+  "B13.lfm2.wiring": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "B13.lfm2.wirecheck"
+    },
+    {
+     "need": "pass",
+     "on": "B13.lfm2.roleset"
+    },
+    {
+     "need": "pass",
+     "on": "SITES.lfm2"
     }
    ],
    "kind": "predicate",
@@ -12822,7 +13886,7 @@
    "kind": "task",
    "what": "lfm3: parity on the shared pin, native ledger, family floor"
   },
-  "B13.lfm3.wiring": {
+  "B13.lfm3.wirecheck": {
    "deps": [
     {
      "need": "pass",
@@ -12831,6 +13895,40 @@
     {
      "need": "pass",
      "on": "B13.lfm3.struct"
+    },
+    {
+     "need": "pass",
+     "on": "SITES.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm3: post-role semantic wiring and conditioned edge validation over the complete family universe"
+  },
+  "B13.lfm3.wiring": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "B13.lfm3.wirecheck"
+    },
+    {
+     "need": "pass",
+     "on": "B13.lfm3.roleset"
+    },
+    {
+     "need": "pass",
+     "on": "SITES.lfm3"
     }
    ],
    "kind": "predicate",
@@ -12845,10 +13943,6 @@
     {
      "need": "pass",
      "on": "B5native"
-    },
-    {
-     "need": "done",
-     "on": "B4p"
     },
     {
      "need": "pass",
@@ -12979,10 +14073,6 @@
   "B4d": {
    "deps": [
     {
-     "need": "done",
-     "on": "B4p"
-    },
-    {
      "need": "pass",
      "on": "BASIS"
     },
@@ -13012,10 +14102,6 @@
   },
   "B4d.boole": {
    "deps": [
-    {
-     "need": "done",
-     "on": "B4p"
-    },
     {
      "need": "pass",
      "on": "BASIS"
@@ -13131,10 +14217,6 @@
     {
      "need": "pass",
      "on": "B6native"
-    },
-    {
-     "need": "done",
-     "on": "B6model"
     }
    ],
    "kind": "predicate",
@@ -13170,7 +14252,7 @@
    "deps": [
     {
      "need": "pass",
-     "on": "B5overlay"
+     "on": "B5native"
     },
     {
      "need": "pass",
@@ -13250,6 +14332,44 @@
    "kind": "task",
    "what": "provisional semantic wiring for hypothesis construction"
   },
+  "B7validate": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "ROLE_SET"
+    },
+    {
+     "need": "pass",
+     "on": "B7cov"
+    },
+    {
+     "need": "pass",
+     "on": "B7native"
+    },
+    {
+     "need": "pass",
+     "on": "SITES.qwen"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "post-role semantic wiring validation, exact coverage of all registered sites and conditioned operations"
+  },
   "B8.all": {
    "deps": [
     {
@@ -13301,8 +14421,8 @@
      "on": "B6"
     },
     {
-     "need": "done",
-     "on": "B7sem"
+     "need": "pass",
+     "on": "B7native"
     },
     {
      "need": "pass",
@@ -13371,8 +14491,8 @@
      "on": "B6"
     },
     {
-     "need": "done",
-     "on": "B7sem"
+     "need": "pass",
+     "on": "B7native"
     },
     {
      "need": "pass",
@@ -13490,6 +14610,32 @@
    ],
    "kind": "trophy",
    "what": "qwen: an H_R claim: H joined with exactly the R evidence its registration names"
+  },
+  "C55_CORR": {
+   "deps": [
+    {
+     "need": "done",
+     "on": "A1.3tern"
+    },
+    {
+     "need": "done",
+     "on": "A1.3rel.prism"
+    },
+    {
+     "need": "pass",
+     "on": "F0tern"
+    },
+    {
+     "need": "pass",
+     "on": "F0rel.prism"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "C55 exact paired binary/ternary item correlation under identical frozen protocol"
   },
   "CALIB_T": {
    "deps": [
@@ -13781,7 +14927,7 @@
    "kind": "task",
    "what": "lfm2 child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes"
   },
-  "CHILD.lfm2.wiring": {
+  "CHILD.lfm2.wirecheck": {
    "deps": [
     {
      "need": "pass",
@@ -13790,6 +14936,40 @@
     {
      "need": "pass",
      "on": "CHILD.lfm2.struct"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.lfm2.sites_universe"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm2 child: post-role semantic wiring and conditioned edge validation"
+  },
+  "CHILD.lfm2.wiring": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.lfm2.wirecheck"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.lfm2.roleset"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.lfm2.sites_universe"
     }
    ],
    "kind": "predicate",
@@ -14043,7 +15223,7 @@
    "kind": "task",
    "what": "lfm3 child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes"
   },
-  "CHILD.lfm3.wiring": {
+  "CHILD.lfm3.wirecheck": {
    "deps": [
     {
      "need": "pass",
@@ -14052,6 +15232,40 @@
     {
      "need": "pass",
      "on": "CHILD.lfm3.struct"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.lfm3.sites_universe"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm3 child: post-role semantic wiring and conditioned edge validation"
+  },
+  "CHILD.lfm3.wiring": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.lfm3.wirecheck"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.lfm3.roleset"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.lfm3.sites_universe"
     }
    ],
    "kind": "predicate",
@@ -14305,7 +15519,7 @@
    "kind": "task",
    "what": "qwen child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes"
   },
-  "CHILD.qwen.wiring": {
+  "CHILD.qwen.wirecheck": {
    "deps": [
     {
      "need": "pass",
@@ -14314,6 +15528,40 @@
     {
      "need": "pass",
      "on": "CHILD.qwen.struct"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.qwen.sites_universe"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "qwen child: post-role semantic wiring and conditioned edge validation"
+  },
+  "CHILD.qwen.wiring": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.qwen.wirecheck"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.qwen.roleset"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.qwen.sites_universe"
     }
    ],
    "kind": "predicate",
@@ -14571,7 +15819,7 @@
    "kind": "task",
    "what": "relboole child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes"
   },
-  "CHILD.relboole.wiring": {
+  "CHILD.relboole.wirecheck": {
    "deps": [
     {
      "need": "pass",
@@ -14580,6 +15828,40 @@
     {
      "need": "pass",
      "on": "CHILD.relboole.struct"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.relboole.sites_universe"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "relboole child: post-role semantic wiring and conditioned edge validation"
+  },
+  "CHILD.relboole.wiring": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.relboole.wirecheck"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.relboole.roleset"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.relboole.sites_universe"
     }
    ],
    "kind": "predicate",
@@ -14837,7 +16119,7 @@
    "kind": "task",
    "what": "relprism child: inventory, rebuild, parity, native ledger and its own floor on its exact bytes"
   },
-  "CHILD.relprism.wiring": {
+  "CHILD.relprism.wirecheck": {
    "deps": [
     {
      "need": "pass",
@@ -14846,6 +16128,40 @@
     {
      "need": "pass",
      "on": "CHILD.relprism.struct"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.relprism.sites_universe"
+    },
+    {
+     "need": "pass",
+     "on": "ADMIT_D"
+    },
+    {
+     "need": "pass",
+     "on": "RA_map"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "relprism child: post-role semantic wiring and conditioned edge validation"
+  },
+  "CHILD.relprism.wiring": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "CHILD.relprism.wirecheck"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.relprism.roleset"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.relprism.sites_universe"
     }
    ],
    "kind": "predicate",
@@ -15444,7 +16760,7 @@
    "deps": [
     {
      "need": "pass",
-     "on": "A1.1"
+     "on": "F0parent"
     },
     {
      "need": "pass",
@@ -15452,19 +16768,7 @@
     },
     {
      "need": "pass",
-     "on": "A1.3build"
-    },
-    {
-     "need": "pass",
-     "on": "RULER_ITEMS.pub"
-    },
-    {
-     "need": "pass",
      "on": "D3"
-    },
-    {
-     "need": "pass",
-     "on": "D4"
     },
     {
      "need": "pass",
@@ -15480,7 +16784,33 @@
     }
    ],
    "kind": "task",
-   "what": "lock F0, core"
+   "what": "lock F0, conversion core"
+  },
+  "F0parent": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A1.1"
+    },
+    {
+     "need": "pass",
+     "on": "A1.3build"
+    },
+    {
+     "need": "pass",
+     "on": "RULER_ITEMS.pub"
+    },
+    {
+     "need": "pass",
+     "on": "D4"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "Qwen parent-only protocol lock, independent of conversion readiness"
   },
   "F0rel.boole": {
    "deps": [
@@ -15533,6 +16863,28 @@
    ],
    "kind": "task",
    "what": "lock F0rel for prism"
+  },
+  "F0tern": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "F0parent"
+    },
+    {
+     "need": "pass",
+     "on": "A2.1cfg.tern"
+    },
+    {
+     "need": "pass",
+     "on": "A2.3pre.tern"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "C55: frozen ternary comparator configuration and protocol"
   },
   "F1p": {
    "deps": [
@@ -16474,6 +17826,24 @@
    "kind": "task",
    "what": "early: the verified initializer certificate, checkpoint version 0"
   },
+  "INIT.early.fixed": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "A2.1cfg.prism"
+    },
+    {
+     "need": "pass",
+     "on": "L_rec"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "early: matched fixed-prefix control, same start as on-policy arm"
+  },
   "INIT.late": {
    "deps": [
     {
@@ -16491,6 +17861,24 @@
    ],
    "kind": "task",
    "what": "late: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.late.fixed": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "REC_CKPT2.prism"
+    },
+    {
+     "need": "pass",
+     "on": "L_rec"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "late: matched fixed-prefix control, same start as on-policy arm"
   },
   "INIT.lfm2": {
    "deps": [
@@ -16621,6 +18009,24 @@
    ],
    "kind": "task",
    "what": "race: the verified initializer certificate, checkpoint version 0"
+  },
+  "INIT.rawReduced": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "RTN"
+    },
+    {
+     "need": "pass",
+     "on": "A4.rawspec"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "predeclared reduced raw-only start from exact RTN file"
   },
   "INIT.recconf.boole": {
    "deps": [
@@ -18329,6 +19735,22 @@
     {
      "need": "done",
      "on": "A4.4pilot"
+    },
+    {
+     "need": "done",
+     "on": "A4.startP2"
+    },
+    {
+     "need": "done",
+     "on": "A4.startgen.weight"
+    },
+    {
+     "need": "done",
+     "on": "A4.startgen"
+    },
+    {
+     "need": "done",
+     "on": "A4.startP6"
     }
    ],
    "kind": "predicate",
@@ -18666,6 +20088,7 @@
    "kind": "input",
    "producers": [
     "A4.4",
+    "A4.4rawsel",
     "A4.6sel",
     "A4.7sel"
    ],
@@ -18697,7 +20120,9 @@
     "A3.1",
     "A3.2",
     "A3.3early",
-    "A3.3late"
+    "A3.3late",
+    "A3.3early.fixed",
+    "A3.3late.fixed"
    ],
    "what": "a PrismML-lineage candidate"
   },
@@ -19321,6 +20746,8 @@
     "RTN",
     "A4.1cov",
     "A4.2",
+    "A4.startP2",
+    "A4.startgen.weight",
     "A4.startgen",
     "A4.startP6"
    ],
@@ -19591,7 +21018,7 @@
    "deps": [
     {
      "need": "pass",
-     "on": "T6_REG"
+     "on": "T6_LOCK.qwen"
     },
     {
      "need": "pass",
@@ -19621,7 +21048,7 @@
    "deps": [
     {
      "need": "pass",
-     "on": "T6_REG"
+     "on": "T6_LOCK.lfm2"
     },
     {
      "need": "pass",
@@ -19659,7 +21086,7 @@
    "deps": [
     {
      "need": "pass",
-     "on": "T6_REG"
+     "on": "T6_LOCK.lfm3"
     },
     {
      "need": "pass",
@@ -19692,6 +21119,204 @@
    ],
    "kind": "task",
    "what": "lfm3: registered comparators scored after the primary request"
+  },
+  "T6_LOCK.lfm2": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "T6_PREP.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "T6_PREFLIGHT.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "T6_REG"
+    },
+    {
+     "need": "pass",
+     "on": "FAM_LOCK.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm2: lock verified comparator set, per-member hash and scoring configuration before results"
+  },
+  "T6_LOCK.lfm3": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "T6_PREP.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "T6_PREFLIGHT.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "T6_REG"
+    },
+    {
+     "need": "pass",
+     "on": "FAM_LOCK.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm3: lock verified comparator set, per-member hash and scoring configuration before results"
+  },
+  "T6_LOCK.qwen": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "T6_PREP.qwen"
+    },
+    {
+     "need": "pass",
+     "on": "T6_PREFLIGHT.qwen"
+    },
+    {
+     "need": "pass",
+     "on": "T6_REG"
+    },
+    {
+     "need": "pass",
+     "on": "F0parent"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "qwen: lock verified comparator set, per-member hash and scoring configuration before results"
+  },
+  "T6_PREFLIGHT.lfm2": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "T6_PREP.lfm2"
+    },
+    {
+     "need": "pass",
+     "on": "FIXTURE"
+    },
+    {
+     "need": "pass",
+     "on": "RA_ref"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm2: runtime preflight of each exact eligible imported comparator on admitted non-R fixtures"
+  },
+  "T6_PREFLIGHT.lfm3": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "T6_PREP.lfm3"
+    },
+    {
+     "need": "pass",
+     "on": "FIXTURE"
+    },
+    {
+     "need": "pass",
+     "on": "RA_ref"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm3: runtime preflight of each exact eligible imported comparator on admitted non-R fixtures"
+  },
+  "T6_PREFLIGHT.qwen": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "T6_PREP.qwen"
+    },
+    {
+     "need": "pass",
+     "on": "FIXTURE"
+    },
+    {
+     "need": "pass",
+     "on": "RA_ref"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "qwen: runtime preflight of each exact eligible imported comparator on admitted non-R fixtures"
+  },
+  "T6_PREP.lfm2": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "T6_REG"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2build"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm2: verified registered comparator imports and architecture configuration checks, exact package set"
+  },
+  "T6_PREP.lfm3": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "T6_REG"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2build"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "lfm3: verified registered comparator imports and architecture configuration checks, exact package set"
+  },
+  "T6_PREP.qwen": {
+   "deps": [
+    {
+     "need": "pass",
+     "on": "T6_REG"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2build"
+    },
+    {
+     "need": "pass",
+     "on": "PLAN_CLOSED"
+    }
+   ],
+   "kind": "task",
+   "what": "qwen: verified registered comparator imports and architecture configuration checks, exact package set"
   },
   "T6_REG": {
    "deps": [
@@ -20665,12 +22290,8 @@
   "VALID_WIRING": {
    "deps": [
     {
-     "need": "done",
-     "on": "B7sem"
-    },
-    {
      "need": "pass",
-     "on": "B7cov"
+     "on": "B7validate"
     },
     {
      "need": "pass",
@@ -20678,11 +22299,15 @@
     },
     {
      "need": "pass",
+     "on": "SITES.qwen"
+    },
+    {
+     "need": "pass",
      "on": "B7native"
     }
    ],
    "kind": "predicate",
-   "what": "validated semantic wiring over the complete inventory, unresolved coverage named"
+   "what": "actual validated semantic wiring evidence over the complete inventory"
   },
   "VA_DESC": {
    "deps": [
@@ -20851,7 +22476,9 @@
     "A3.1",
     "A3.2",
     "A3.3early",
+    "A3.3early.fixed",
     "A3.3late",
+    "A3.3late.fixed",
     "A3.4",
     "A3.4b",
     "A3.confirm.boole",
@@ -20863,13 +22490,16 @@
     "A4.4arm0",
     "A4.4armN",
     "A4.4armRaw",
+    "A4.4armReduced",
     "A4.4pilot",
     "A4.5train",
     "A4.6",
     "A4.6einit",
     "A4.7",
+    "A4.startP2",
     "A4.startP6",
     "A4.startgen",
+    "A4.startgen.weight",
     "RTN"
    ],
    "what": "qwen: an exact packed strict file with lineage and version"
@@ -20903,13 +22533,11 @@
    "what": "lfm3: an exact packed strict file with lineage and version"
   },
   "X4_READY": {
-   "deps": [
-    {
-     "need": "pass",
-     "on": "B12"
-    }
+   "deps": [],
+   "kind": "input",
+   "producers": [
+    "B12"
    ],
-   "kind": "predicate",
    "what": "a delivered X4 certificate"
   },
   "X5": {

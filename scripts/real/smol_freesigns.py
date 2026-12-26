@@ -1,8 +1,7 @@
 """Setting the free signs without an optimizer. Free signs: body weights whose teacher magnitude is at most tau times
-their group's mean magnitude, so their sign carries no information from the teacher. Rule: accumulate the loss gradient
+their group's mean magnitude; whether changing those signs preserves information is an experimental hypothesis. Rule: accumulate the loss gradient
 over 24 batches (12,288 tokens) at the current binary model, no update, then flip every free sign whose flip the
-gradient favors. Scales stay at their starting values. Rounds repeat with fresh batches. Control: the same number of
-free signs flipped at random. Start: the training-free compensated body. Scored on 32 held-out sequences."""
+gradient favors. Scales stay at their starting values. Rounds repeat with fresh batches. Control: the same actual number of eligible signs flipped at random, without replacement. The held-out comparisons here are exploratory; they must not become protected ruler evidence or an independent confirmation. Start: the training-free compensated body. Scored on 32 held-out sequences."""
 import numpy as np, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import smol, smol_train as st
@@ -41,18 +40,48 @@ def apply(sg, gn, kk, by):
     pick = np.zeros(len(g), bool); pick[fav[rank[:kk]]] = True; out = {}; o = 0
     for k in st.BODY: out[k] = np.where(pick[o:o + sg[k].size].reshape(sg[k].shape), -sg[k], sg[k]); o += sg[k].size
     return out
+def matched_control(s0, eligible, actual_count, rng, body):
+    """Uniformly sample the actual number of flipped eligible indices, without
+    replacement. Demand the same count before evaluating the control. The first arm
+    is exploratory and its actual count is retained independently of any later pass."""
+    body = tuple(body)
+    if not body or len(set(body)) != len(body) or any(k not in s0 or k not in eligible for k in body):
+        raise ValueError("matched control needs a unique nonempty registered body")
+    for k in body:
+        if (s0[k].shape != eligible[k].shape or eligible[k].dtype != np.dtype(bool)
+                or np.any((s0[k] != 1) & (s0[k] != -1))):
+            raise ValueError(f"matched control invalid binary signs or eligibility: {k}")
+    indices = np.flatnonzero(np.concatenate([eligible[k].ravel() for k in body]))
+    if type(actual_count) is not int or not 0 <= actual_count <= len(indices):
+        raise ValueError("matched control count exceeds eligible indices or is not an integer")
+    picks = rng.choice(indices, size=actual_count, replace=False)
+    masks = np.zeros(sum(s0[k].size for k in body), dtype=bool)
+    masks[picks] = True
+    out, off = {}, 0
+    for k in body:
+        size = s0[k].size
+        out[k] = np.where(masks[off:off + size].reshape(s0[k].shape), -s0[k], s0[k])
+        off += size
+    changed = sum(int(np.count_nonzero(out[k] != s0[k])) for k in body)
+    if changed != actual_count or any(np.any((out[k] != s0[k]) & ~eligible[k]) for k in body):
+        raise RuntimeError("matched control did not change exactly the actual eligible count")
+    return out
+
 gn = gains(s0, 0); fav = sum(int((gn[k] > 0).sum()) for k in st.BODY); print(f"favored by the gradient: {fav}", flush=True)
 best = None
 for by in ('gain', 'smallest'):
     for kk in (8000, 16000, 33000, 66000, 132000, 264000):
         sg = apply(s0, gn, kk, by); ch = sum(int((sg[k] != s0[k]).sum()) for k in st.BODY); hit = sum(int(((sg[k] != s0[k]) & FD[k]).sum()) for k in st.BODY); e = ev(sg)
-        print(f"   one pass, flip {kk:>6} (flipped {ch:>6}) favored free signs, ranked by {by:>8}: {e}; overlap with training's changes {hit / nfD:.1%}", flush=True)
+        print(f"   one pass, flip {kk:>6} (flipped {ch:>6}) favored free signs, ranked by {by:>8}: {e}; overlap with training's changes {hit / nfD if nfD else float('nan'):.1%}", flush=True)
         kl = float(e.split()[1])
         if best is None or kl < best[0]: best = (kl, by, kk, sg, ch)
-kl, by, kk, sg, ch = best; print(f"best single pass: {by}, {kk} (flipped {ch}); second pass with fresh batches from there:", flush=True)
+kl, by, kk, sg, first_actual = best; ch = first_actual; print(f"best single pass: {by}, {kk} (flipped {ch}); second pass with fresh batches from there:", flush=True)
 gn2 = gains(sg, 24)
 for k2 in (kk // 2, kk):
     sg2 = apply(sg, gn2, k2, by); f2 = sum(int((sg2[k] != sg[k]).sum()) for k in st.BODY); ch = sum(int((sg2[k] != s0[k]).sum()) for k in st.BODY)
     print(f"   second pass flip {k2} (flipped {f2}): changed from start {ch}; {ev(sg2)}", flush=True)
-ctl = {k: np.where(cand[k] & (rng.random(s0[k].shape) < kk / nc), -s0[k], s0[k]) for k in st.BODY}; fc = sum(int((ctl[k] != s0[k]).sum()) for k in st.BODY)
-print(f"   control, {kk} (flipped {fc}) random free signs flipped: {ev(ctl)}", flush=True)
+ctl = matched_control(s0, cand, first_actual, rng, st.BODY)
+fc = sum(int((ctl[k] != s0[k]).sum()) for k in st.BODY)
+if fc != first_actual:
+    raise RuntimeError("control must match first pass's actual count")
+print(f"   control: first-pass requested {kk}, actual {first_actual}, random actual {fc}: {ev(ctl)}", flush=True)

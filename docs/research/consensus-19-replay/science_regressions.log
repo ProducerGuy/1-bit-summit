@@ -1,0 +1,163 @@
+PASS cage original-valued wrong sign or forbidden mass: [-5e-324], [0.25]
+PASS cage original-valued wrong sign or forbidden mass: [5e-324], [-1e-10]
+PASS cage original-valued wrong sign or forbidden mass: [1, 0], [1e+150, -5e-324]
+PASS cage original-valued wrong sign or forbidden mass: [1, 0], [1e+150, 5e-324]
+PASS cage true opposite subnormal control
+PASS cage exact zero support control
+PASS cage tiny out-of-order raw fill hidden by normalization
+PASS cage tiny mass inside full support zero coordinate
+PASS cage exceeds cap by one ULP
+PASS cage complex input cannot drop imaginary part
+PASS cage complex point cannot drop imaginary part
+LP vertex [1.0, -1.0, -0.0, -0.0, 1.0, 0.0] objective 1.0 original bound 5, corrected bound 4
+PASS LP zero-cap witness
+PASS rank-two no perfect common-scale classifier
+best binary sign classification agreement 0.8975836176504333
+PASS flip complex operand cannot drop imaginary part
+PASS flip string operand cannot become numeric by parsing
+PASS FP16 exhaustive grid fixture 0, scale 1.5, loss 0.25
+PASS exact grid flip cost
+PASS FP16 exhaustive grid fixture 1, scale 0.0, loss 7.0
+PASS exact grid flip cost
+PASS FP16 exhaustive grid fixture 2, scale 32768.0, loss 0.0
+PASS exact grid flip cost
+PASS FP16 exhaustive grid fixture 3, scale 1.0, loss 0.0
+PASS exact grid flip cost
+PASS FP16 exhaustive grid fixture 4, scale 65504.0, loss 436641387008.0
+PASS FP16 exhaustive grid fixture 5, scale 0.0, loss 0.5
+PASS FP16 exhaustive grid fixture 6, scale 1.0, loss 1.1920928955078125e-07
+PASS FP16 exhaustive grid fixture 7, scale 0.0, loss 2.0
+PASS FP16 exhaustive grid fixture 8, scale 0.0, loss 4.440892098500626e-16
+PASS FP16 exhaustive grid fixture 9, scale 0.0, loss 0.0
+PASS fixed-sign scales reverse the margin
+PASS header accepts valid scalar, empty tensor, metadata; exactly header read
+PASS header SHA matches exact bytes
+PASS header tensor duplicate
+PASS header tensor field duplicate
+PASS header metadata duplicate
+PASS header nonstring metadata
+PASS header metadata object absent
+PASS header unknown dtype
+PASS header bool dim
+PASS header float dim
+PASS header negative dim
+PASS header bool offset
+PASS header float offset
+PASS header bad byte size
+PASS header gap
+PASS header overlap
+PASS header out of range
+PASS header trailing payload
+PASS header unknown field
+PASS header invalid UTF8
+PASS header nonstandard JSON constant
+PASS header non-object top level
+PASS header empty input
+PASS header non-space padding
+PASS header boolean payload length
+PASS header unpaired surrogate
+PASS header text-stream prefix
+PASS header short prefix
+PASS header short body
+PASS single training seed no inference
+PASS single seed labelled descriptive only
+PASS missing actual alpha
+PASS missing preregistered seed minimum
+PASS too small confirmatory minimum
+PASS fewer than preregistered seeds
+PASS confirmatory plus descriptive
+PASS invalid alpha False
+PASS invalid alpha np.True_
+PASS invalid alpha 0
+PASS invalid alpha 1
+PASS invalid alpha nan
+PASS invalid alpha inf
+PASS invalid alpha '0.05'
+PASS invalid alpha []
+PASS invalid alpha 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+PASS invalid row scalar
+PASS invalid seed identity
+PASS boolean student score
+PASS invalid diagnostic ratio
+PASS invalid mode flag
+PASS total count hidden by rounding
+PASS overflow count
+PASS nonintegral count hidden by rounding
+/workspace/scratch/e6822e6016f3/repair_5a4a999/1-bit-summit-5a4a999/scripts/tools/paired_evidence.py:84: RuntimeWarning: overflow encountered in scalar multiply
+  nn[i,j]=float(r['n']);ref[i,j]=float(r['reference_sum']);stu[i,j]=float(r['student_sum']);x[i,j]=stu[i,j]-ratio*ref[i,j]+margin*nn[i,j]
+PASS overflow contrast
+PASS explicit one-sided 0.05 independent t formula
+PASS actual-alpha noncentral t count alpha=0.05, SD=0.2, delta=0.5824, n=5
+PASS actual-alpha noncentral t count alpha=0.05, SD=0.2, delta=0.2912, n=6
+PASS actual-alpha noncentral t count alpha=0.05, SD=0.5, delta=0.5824, n=8
+PASS actual-alpha noncentral t count alpha=0.05, SD=0.5, delta=0.2912, n=27
+PASS actual-alpha noncentral t count alpha=0.05, SD=1.0, delta=0.5824, n=27
+PASS actual-alpha noncentral t count alpha=0.05, SD=1.0, delta=0.2912, n=103
+PASS explicit one-sided 0.025 independent t formula
+PASS actual-alpha noncentral t count alpha=0.025, SD=0.2, delta=0.5824, n=5
+PASS actual-alpha noncentral t count alpha=0.025, SD=0.2, delta=0.2912, n=8
+PASS actual-alpha noncentral t count alpha=0.025, SD=0.5, delta=0.5824, n=10
+PASS actual-alpha noncentral t count alpha=0.025, SD=0.5, delta=0.2912, n=33
+PASS actual-alpha noncentral t count alpha=0.025, SD=1.0, delta=0.5824, n=33
+PASS actual-alpha noncentral t count alpha=0.025, SD=1.0, delta=0.2912, n=126
+PASS explicit one-sided 0.0125 independent t formula
+PASS actual-alpha noncentral t count alpha=0.0125, SD=0.2, delta=0.5824, n=5
+PASS actual-alpha noncentral t count alpha=0.0125, SD=0.2, delta=0.2912, n=9
+PASS actual-alpha noncentral t count alpha=0.0125, SD=0.5, delta=0.5824, n=12
+PASS actual-alpha noncentral t count alpha=0.0125, SD=0.5, delta=0.2912, n=40
+PASS actual-alpha noncentral t count alpha=0.0125, SD=1.0, delta=0.5824, n=40
+PASS actual-alpha noncentral t count alpha=0.0125, SD=1.0, delta=0.2912, n=149
+PASS null-boundary seed power target has no count
+PASS null-boundary rejection rate is alpha
+PASS CLI one-seed refused []
+PASS CLI one-seed descriptive strict null []
+PASS CLI one-seed refused ['-O']
+PASS CLI one-seed descriptive strict null ['-O']
+PASS exact matched eligible count seed=0, count=0
+PASS exact matched eligible count seed=0, count=3
+PASS exact matched eligible count seed=0, count=7
+PASS exact matched eligible count seed=1, count=0
+PASS exact matched eligible count seed=1, count=3
+PASS exact matched eligible count seed=1, count=7
+PASS exact matched eligible count seed=2, count=0
+PASS exact matched eligible count seed=2, count=3
+PASS exact matched eligible count seed=2, count=7
+PASS exact matched eligible count seed=3, count=0
+PASS exact matched eligible count seed=3, count=3
+PASS exact matched eligible count seed=3, count=7
+PASS exact matched eligible count seed=4, count=0
+PASS exact matched eligible count seed=4, count=3
+PASS exact matched eligible count seed=4, count=7
+PASS exact matched eligible count seed=5, count=0
+PASS exact matched eligible count seed=5, count=3
+PASS exact matched eligible count seed=5, count=7
+PASS exact matched eligible count seed=6, count=0
+PASS exact matched eligible count seed=6, count=3
+PASS exact matched eligible count seed=6, count=7
+PASS exact matched eligible count seed=7, count=0
+PASS exact matched eligible count seed=7, count=3
+PASS exact matched eligible count seed=7, count=7
+PASS exact matched eligible count seed=8, count=0
+PASS exact matched eligible count seed=8, count=3
+PASS exact matched eligible count seed=8, count=7
+PASS exact matched eligible count seed=9, count=0
+PASS exact matched eligible count seed=9, count=3
+PASS exact matched eligible count seed=9, count=7
+PASS exact matched eligible count seed=10, count=0
+PASS exact matched eligible count seed=10, count=3
+PASS exact matched eligible count seed=10, count=7
+PASS exact matched eligible count seed=11, count=0
+PASS exact matched eligible count seed=11, count=3
+PASS exact matched eligible count seed=11, count=7
+PASS matched control cannot oversubscribe
+PASS matched control repeated body tensor
+PASS matched control non-boolean mask
+PASS matched control nonbinary values
+sample n conservative/alternative-specific 0.05 841 831
+sample n conservative/alternative-specific 0.02912 2479 2468
+PASS conservative 841/2479
+PASS alternative 831/2468
+PASS near five not full step
+PASS below chance valid answers possible
+PASS FP32 addition differs by order
+156 PASS, 0 FAIL

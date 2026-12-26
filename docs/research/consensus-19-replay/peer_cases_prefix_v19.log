@@ -1,0 +1,22 @@
+baseline static []
+baseline simulation 687 ('kl',)
+map shared P6 {'A4.6': 'PASS', 'A4.5train': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS'} starts {'A4.6': 'P6', 'A4.5train': 'P6', 'A5.lfm2.conv': 'P6'}
+map shared P1 {'A4.6': 'PASS', 'A4.5train': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS'} starts {'A4.6': 'P1', 'A4.5train': 'P1', 'A5.lfm2.conv': 'P1'}
+calibration P0rtn {'A4.6': 'PASS', 'A4.5train': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': 'PASS'} starts {'A4.6': 'P0rtn', 'A4.5train': 'P0rtn', 'A5.lfm2.conv': 'P0rtn'}
+calibration P0cov {'A4.6': 'PASS', 'A4.5train': 'PASS', 'F2': 'PASS', 'A5.lfm2.conv': None} starts {'A4.6': 'P0rtn', 'A4.5train': 'P0cov', 'A5.lfm2.conv': None}
+primary retry A5.lfm2.conv TECH PASS award PASS v1 record ('kl',) replica ('A5.lfm2.conv', 'v1') fresh ('A5.lfm2.conv', 'v1')
+primary retry A5.lfm3.conv TECH PASS award PASS v1 record ('kl',) replica ('A5.lfm3.conv', 'v1') fresh ('A5.lfm3.conv', 'v1')
+START_PRODUCERS P6 full_check []
+simulate 687
+START_PRODUCERS P0cov full_check []
+simulate 687
+PRIMARY_RECORDS lfm2 full_check []
+simulate 687
+PRIMARY_RECORDS lfm2 full_check []
+simulate 687
+REFERENCE_BY_FAMILY unknown full_check []
+simulate 687
+START_CALIB_PORTS NO_NODE full_check []
+simulate 687
+OP_ROLE BOGUS full_check []
+simulate 687

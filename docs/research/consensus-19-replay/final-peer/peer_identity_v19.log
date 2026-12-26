@@ -1,0 +1,4 @@
+workflow SHA256 8a631e02b30d847bb9e970fa0e3ad85a20a017c9ae9b8c8a213905ed0970583f
+PASS START_KINDS same identity False schema ['schema: the oracle table START_KINDS must be a set, not frozenset'] cached simulation schema: the oracle table START_KINDS must be a set, not frozenset
+PASS START_PRODUCERS same identity False schema ['schema: the oracle table START_PRODUCERS must be a dict, not mappingproxy'] cached simulation schema: the oracle table START_PRODUCERS must be a dict, not mappingproxy
+Failures: 0

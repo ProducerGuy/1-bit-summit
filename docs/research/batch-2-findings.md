@@ -247,3 +247,8 @@ Three accounts exist. None was measured on a pretrained model at 1 bit.
 - Code for ΣΔ-Sampler, on-policy distillation, BinaryLLM and BitDistill: not released or not found.
 
 **Erratum (consensus 18).** Line 119: the 1.88-bit model's MBPP share is 76% (41.3 of 54.0), not 77%, and the released model's MBPP+ at 73% is below it, so "level with or above" does not hold for MBPP.
+
+
+## Erratum (consensus 19): chance and fixed-sign interventions
+
+The claims at original lines 40 and 67 are superseded, not measurements removed. Below-chance GPQA accuracy does not establish malformed or invalid responses: 41 valid correct, 157 valid incorrect responses of 198 gives 20.707% even with every letter valid. For fixed signs, scale-only interventions can reverse a decision: two positive signed groups with activations (1,-1), scales (2,1) produce margin +1, whereas scales (1,2) produce margin -1. This simple counterexample extends to 128-wide groups by zero activation in other coordinates. Thus a margin statistic cannot identify the uniquely required repair. Current operative decisions are in S4 and A4.2; preserve the published and historical measured rows.

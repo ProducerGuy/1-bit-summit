@@ -1,0 +1,1104 @@
+{
+  "schema": 1,
+  "amendments": [
+    {
+      "research": "docs/research/batch-1-comparison.md",
+      "line": 66,
+      "end": 69,
+      "sha256": "0579559482799459a0d0e2ee98c30929961888a314e97af7305dfb883b87e955",
+      "text": "**Erratum (consensus 18).**\n\n- The second reviewer's return (`batch-1-second-reviewer.md`, line 232) gives 2.09 times as the perplexity ratio of a clean QuIP-style holdout; 2.09 is S20's clean straight-through baseline, and the error-compensation pipeline on held-out text is 1,178 times (`batch-1-findings.md`, line 207).\n- Filing: the companion file `01_function_preserving_binary_group_assignment.md`, cited at line 255 of his return, is filed as `batch-1-second-reviewer-idea.md`. In the filed return, names were replaced by roles (line 282); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-10-comparison.md",
+      "line": 226,
+      "end": 226,
+      "sha256": "38252179f1e95c626839e42f799904d53207d2e4ac913b69fdf55138404acbc9",
+      "text": "**Erratum (consensus 18).** Filing: in the filed return, a name was replaced by a role (line 556); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-10-figures-comparison.md",
+      "line": 94,
+      "end": 96,
+      "sha256": "48c595d1689f4dc94d4e947000a31b1ea69244931b3a6545dc1786c8fb524e56",
+      "text": "**Erratum (consensus 16).** The equation 31 row's last clause is wrong. The printed gradient's error need not shrink with layer size: replicating a fixed pattern keeps the mean magnitude and the mean of `a^4 - m^4` unchanged, so the printed term vanishes while the true shared-mean term stays `8 m^3 mean(a^4 - m^4)`; for the pattern (1, 2) the largest per-coordinate discrepancy tends to 92.8 as the size grows (202.5 at size 2, 98.3 at 20, 93.4 at 200, 92.9 at 2000) (`scripts/kurtosis_replicate_check.py`). The 0.07% on 50 made-up weights is evidence on that vector only. No practical size of the effect on a real checkpoint has been measured.\n\nThe first, second and fourth were found in website renderings before; they are now confirmed in the original. The third and fifth are the second reviewer's finds, confirmed here."
+    },
+    {
+      "research": "docs/research/batch-10-figures-comparison.md",
+      "line": 148,
+      "end": 148,
+      "sha256": "40f3a9c2e49a31a246a56f0cacae8d99f5ee0c571dbb4c748e27c47659ecde46",
+      "text": "**Erratum (consensus 18).** Line 136's \"within 15%\" is a spread, not a bound: the table (lines 30 and 31) gives a spread of 15% of the mean, and the magnitudes at 5% and 95% of weights are 19% below and 27% above the mean (0.0239 and 0.0377 against 0.0296)."
+    },
+    {
+      "research": "docs/research/batch-10-findings.md",
+      "line": 562,
+      "end": 565,
+      "sha256": "093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6",
+      "text": "**Erratum (consensus 18).**\n\n- Line 389's 74.5% is PrismML's 1-bit 1.7B model's retention on six benchmarks; on the ten it is 70.2% (40.88 against 58.24). Lines 398 and 475 compare it with a five-benchmark Qwen3-0.6B ratio, so they compare different benchmark sets.\n- Lines 121 and 285 mix two sources. Liquid AI's post gives four sizes (230M to 2.6B) kept at 96.5% to 97.4% after distillation, with 70.6%, 73.4%, 65.5% and 48.4% of the gap closed. The workshop paper's three sizes (230M, 350M and 1.2B, line 135) give 96.5% to 97.7% distilled, 86.7% to 92.6% plain, and 64.7%, 73.4% and 68.7% of the gap closed. `rulings-prompt-2.md`, line 67, repeats the mixed range for four sizes."
+    },
+    {
+      "research": "docs/research/batch-10-followup-comparison.md",
+      "line": 87,
+      "end": 90,
+      "sha256": "b882d96bef611795a1a7684901e0332e23becd647cd192324759005d746d58d9",
+      "text": "**Erratum (consensus 18).**\n\n- Line 44's 0.6% was read from the column of `../../scripts/plateau_check.py` labelled 1.05U, which the script then evaluated at 10.5L (1.06U at an excess of 0.01; corrected since, it now prints 1.0054); a dual value 5% past the top gives a weight larger by 1.05^(1/9) - 1 = 0.54%.\n- Filing: in the filed return, a name was replaced by a role (line 162); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-11-comparison.md",
+      "line": 173,
+      "end": 176,
+      "sha256": "dd8fb2b919ba995083591a3317fe55e31dcabad5c2cc073caaa3b872486b356b",
+      "text": "**Erratum (consensus 18).**\n\n- Line 128: S9's figures were not inspected by either reviewer in batch 11; the second reviewer read S9 in part (`batch-11-second-reviewer.md`, lines 164 and 208).\n- Filing: in the filed return, names were replaced by roles (line 536), repository links were rewritten as repository paths (lines 13, 170 and 262) and support paths were rewritten to `batch-11-second-reviewer-support/` (lines 58, 262, 494 and 498); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-11-findings.md",
+      "line": 228,
+      "end": 231,
+      "sha256": "269ae11f52b9c60a43233b4bfbfad1d4b884c43308c9847e8557cc5989fcaa22",
+      "text": "**Erratum (consensus 18).**\n\n- Line 159: LFM3-1.7B shares LFM2's token strings for bos, eos and pad, not their ids; LFM3's ids are 124894, 124900 and 124893 (`batch-10-second-reviewer.md`, line 93).\n- Lines 170 and 171: the event is \"within five points of the Qwen result\", as briefed (`batch-11-prompt.md`, lines 96 and 97), not \"at 70%\"; the figures are unchanged."
+    },
+    {
+      "research": "docs/research/batch-11-recovery-comparison.md",
+      "line": 85,
+      "end": 88,
+      "sha256": "dc34729ad32d8e23aa0301b1a2cc197b64ae0351b38f2ddd7f1a78c9b0ae2916",
+      "text": "**Erratum (consensus 18).**\n\n- Line 3: `batch-10-findings.md` should read `batch-12-findings.md` (lines 151 to 154).\n- Filing: in the filed addendum, the file name of the Batch 11 return was rewritten as `batch-11-second-reviewer.md` (line 3); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-11-second-reviewer.md",
+      "line": 575,
+      "end": 577,
+      "sha256": "0dd0fc3e6de920ffd3ef2404d4a0bbb67591eda004356f2cf6bc73d7a6fa89d7",
+      "text": "## Erratum (consensus 19): two planning variance calculations\n\nOriginal lines 361 and 406 use alternative-specific `d-delta^2`, not the conservative upper bound `d`, to obtain 831 and 2468. With d=.20, the conservative independent-item two-sided normal approximation using exact quantiles and 90% power gives ceilings 841 and 2479 for delta=.05 and .02912 respectively. The alternative-specific calculation gives 831 and 2468. The half-width .02 gives 1921 from the conservative variance. Those are separate planning assumptions, not a sufficient count for the current clustered item/seed design. At original line 412 the 831-item example is the alternative-specific one, not the conservative bound. D3 and the frozen allocated alpha, actual task weights and seed design govern current inference."
+    },
+    {
+      "research": "docs/research/batch-12-recovery-comparison.md",
+      "line": 114,
+      "end": 117,
+      "sha256": "ce2f2dd525b2c33b55758cae380c36c89717ef9708fca0f6a0d147fd13f6b481",
+      "text": "**Erratum (consensus 18).**\n\n- Line 85: every number checked was right except the file length and line numbers listed in section 5 (line 70) and the table of section 2 (line 34).\n- Filing: in the filed addendum, `Batch12.md` (lines 3 and 7) is the Batch 12 return, `batch-12-second-reviewer.md`, and `batch12_addendum_support/` (lines 132 and 330) is `batch-12-recovery-second-reviewer-support/`. At filing, line 295's two links were rewritten as repository paths. They named two different routes to the project queue (the raw file and the contents API); both now read as one path. The text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-13-comparison.md",
+      "line": 204,
+      "end": 209,
+      "sha256": "ba0c79a83b83b8acdbc0cb7660ed02665f0011a174a9e8eee27ab93b4cd2696a",
+      "text": "**Erratum (consensus 18).**\n\n- Line 83: table S5 is a 0.13B run of 100 steps (`batch-2-findings.md`, line 101), not 370M; the guide's pilot is 370M and 20 steps. The two do not rank caps on the same model, so they do not contradict each other (also `batch-13-findings.md`, lines 31, 32, 76 to 78 and 279).\n- Line 155: this is the second time (S34, then QDA); both reviewers found QAOPD (line 8).\n- Line 145 is too broad: the second reviewer's return did read cheap-measure work the plan did not hold (ACBench and \"Saying, Not Knowing\", lines 113 to 116 and 199). What it missed are the four papers named there: the proxy-metrics paper, GRACE, K2P and the KL-tail study.\n- Filing: in the filed return, links were rewritten as repository paths (lines 11 and 284) and support paths were rewritten to `batch-13-second-reviewer-support/` (lines 101, 147, 161, 219 and 318); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-13-findings.md",
+      "line": 317,
+      "end": 321,
+      "sha256": "bd9907cbedf05c8bf30c15ddf36c5da53727ab0159b0ed384d0afb9cd64de887",
+      "text": "**Erratum (consensus 18).**\n\n- Line 19: the list after \"The other four\" names six items, not four.\n- Line 100: the 0.5% clipped and the errors of 0.113 against 0.153 have no recorded setup and do not reproduce on Gaussian rows of 1,024 to 4,096 values; only the direction holds (signed-maximum scaling lowers the error on Gaussian rows).\n- See also the erratum in `batch-13-comparison.md` (consensus 18) for lines 31, 32, 76 to 78 and 279."
+    },
+    {
+      "research": "docs/research/batch-13-second-reviewer.md",
+      "line": 321,
+      "end": 323,
+      "sha256": "e2443d3604df0105807c8c0d414d8e9f6f897cfac65ca10b55c7b25c8a6508a8",
+      "text": "## Erratum (consensus 19): archived header reader\n\nThe historical read_header.py is unsafe for adoption without repair. The archived reader did not reject all of duplicate tensor/field/metadata members, boolean or float dimensions/offsets, unsupported dtypes and non-string metadata. These omissions do not establish a discrepancy in any particular recorded public header; they establish missing validation. Preserve the original historical file and logs. The independent current synthetic reference is `../../scripts/tools/strict_safetensors_header.py`, whose malformed/valid cases are in `consensus-19-replay/science_regressions.py`. B1 must reject invalid headers before reading or hashing tensor payloads; this parser is not a complete production file-identity gate."
+    },
+    {
+      "research": "docs/research/batch-14-comparison.md",
+      "line": 36,
+      "end": 44,
+      "sha256": "87b6bbaa3e994161d5c23b2fdcf45f8be12023ba31b56a286c021f04d791e71a",
+      "text": "  **Erratum (consensus 16).** The 0.37-point pooled standard deviation is between packings of several ternary models on Pipette's different configuration, not repeated measurement of the same S191 artifact and evaluation. The 66% to 88% agreement is a sensitivity simulation that assumes independent Gaussian noise of that size; it is not a calibrated noise expectation, floor or ceiling for S191 or for the project's ruler, and it does not show that KL's failure in the silent zone is caused by noise. S191's observed near-zone rankings stand. Noise and any selector threshold are calibrated by paired repeated runs on the project's preregistered development panel.\n- **The reference matters (second reviewer, from S177's table already in the repository).**\n  - In Liquid AI's four 350M arms, KL to the original teacher orders all 6 pairs correctly. KL to each arm's own pre-quantization source orders 3 of 6 and would pick an arm 7.8 points worse.\n  - Change in weight error orders 1 of 6.\n  - Every cheap measure the project uses must be computed against the original parent.\n- **Reserved-set size: the second reviewer's formula is the right one.** At 80% power it needs N ≈ 7.85 d/δ². The first reviewer's 4f/d² amounts to 50% power and understates the size about two-fold. Choosing the best of 20 candidates with a distribution-free guarantee needs far more items (see 2C).\n- **Odds unchanged in both returns:**\n  - first reviewer: 30%, 33%, 37%, 3%;\n  - second reviewer: 40%, 35%, 40%, 5%."
+    },
+    {
+      "research": "docs/research/batch-14-comparison.md",
+      "line": 159,
+      "end": 165,
+      "sha256": "5ca25e9718dc91bab8752808d4d611d049435114d12cbfed10a2dcda1041da6e",
+      "text": "**Erratum (consensus 18).**\n\n- Line 115: BitState (arXiv 2612.01664) is in no operative file and is dated 1 December, inside the batch 14 window; the listing was correct.\n- Line 125: the first reviewer called S191's 99%-of-BF16 band untestable, which is right, since the transcription has no BF16 row; the fault is that another definition of close was available.\n- Line 57: 1,963 is from the simplified 7.849 d/δ²; with (d - δ²) it is 1,955.\n- Line 25: \"under 2 points\" was computed as at most 2 points (`batch-14-second-reviewer-support/close_pairs.py`, line 44); strictly under 2 points the agreement is 69% and 67%.\n- Filing: in the filed return, a link was rewritten as a repository path (line 13) and support paths were rewritten to `batch-14-second-reviewer-support/` (lines 49, 108 and 124); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-14-findings.md",
+      "line": 31,
+      "end": 49,
+      "sha256": "4642586f5558baedf63d79b89a95fb056620e3f65de50953e9c8468792c78537",
+      "text": "  - **Erratum (consensus 16).** The 0.37-point pooled standard deviation is between packings of several ternary models on Pipette's different configuration, not repeated measurement of the same S191 artifact and evaluation. The 66% to 88% agreement is a sensitivity simulation that assumes independent Gaussian noise of that size; it is not a calibrated noise expectation, floor or ceiling for S191 or for the project's ruler, and it does not show that KL's failure in the silent zone is caused by noise. S191's observed near-zone rankings stand. Noise and any selector threshold are calibrated by paired repeated runs on the project's preregistered development panel.\n  - Section 3C.\n- **Displacement is not direction, now measured from a second side.**\n  - A study of 802 compressed configurations finds total variation predicts flip rate almost one to one: the flip-to-TV ratio has median 1.05, and KL's conversion varies 4-fold.\n  - Neither predicts accuracy. At the same divergence and flip rate, one pruning method lost 33.3 GSM8K points and another gained 4.8.\n  - A cheap divergence can say how much moved, not whether it moved the right way.\n  - Section 3D.\n- **KL computed the ordinary way can be badly wrong in half precision.**\n  - With PyTorch's `F.kl_div` in FP16, KL to an 8-bit Qwen2.5-1.5B is off by -19% (GPTQ) and -4.4% (RTN), with 30% and 12% of tokens negative. 19 of 378 layer pairs are ranked in the wrong order, and up to 158 in BF16.\n  - Computing from logits in FP32 is exact.\n  - This bears on the project's ruler and on any KL used as a training loss.\n  - Section 4D.\n- **The answer for the project.**\n  - Use KL computed from logits as a screen, to drop candidates more than about 2 points worse.\n  - Choose among the survivors by paired final-answer correctness on a reserved development set, sized from the candidates' disagreement rate: about 1,000 items to resolve 2 points at a 10% disagreement rate, and 4,000 for 1 point.\n  - Run a loop and cut-off check, as QDA's released code does.\n  - Section 3E.\n- **QDA's released code** computes KL over the parent's top 128 tokens plus one bucket for the rest, in FP32, a lower bound of the full KL. It flags looping answers by a periodic-suffix test and counts answers stopped at the token cap. Section 4B.\n- **Odds unchanged:** LFM2 30%, LFM3 33%, Qwen 90% 37%, Qwen 99% 3%."
+    },
+    {
+      "research": "docs/research/batch-14-second-reviewer.md",
+      "line": 365,
+      "end": 367,
+      "sha256": "fdb3e6e80377e1c63b54b8ef83873c0d32f98686071c31b1aa218e639e438b71",
+      "text": "## Erratum (consensus 19): archived header reader\n\nThe historical model_bytes_audit.py is unsafe for adoption without repair. The archived reader did not reject all of duplicate tensor/field/metadata members, boolean or float dimensions/offsets, unsupported dtypes and non-string metadata. These omissions do not establish a discrepancy in any particular recorded public header; they establish missing validation. Preserve the original historical file and logs. The independent current synthetic reference is `../../scripts/tools/strict_safetensors_header.py`, whose malformed/valid cases are in `consensus-19-replay/science_regressions.py`. B1 must reject invalid headers before reading or hashing tensor payloads; this parser is not a complete production file-identity gate."
+    },
+    {
+      "research": "docs/research/batch-15-comparison.md",
+      "line": 116,
+      "end": 120,
+      "sha256": "bf258c7079179d415bd56e03b2ddb2207ea30dd1b84ef59deb2e7ce6afd4e060",
+      "text": "**Erratum (consensus 18).**\n\n- Line 46 and `batch-15-findings.md`, line 255: the convolution layers span windows of 21 and 79 positions, that is 20 and 78 tokens back (the receptive field is 1 plus the sum of the kernel lengths minus 1, `batch-15-second-reviewer.md`, line 408).\n- Line 3: on a rerun, `verify_map_math.py` differs from the filed `map_math_results.json` in four values, not one, all at rounding level: three differ by at most 1.6e-16 relative, and the fourth, the gauge identity's residual (zero in exact arithmetic), is 1.55e-15 against 2.0e-15; the last digits depend on the platform's arithmetic.\n- Filing: in the filed return, names were replaced by descriptions (lines 25, 82, 86 and 112), a link was rewritten as a repository path (line 13) and a support path was rewritten to `batch-15-second-reviewer-support/` (line 461); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-15-findings.md",
+      "line": 222,
+      "end": 222,
+      "sha256": "9a35217fc603d0209168eaba3f59df91c353ca1feaee8fb64a0935f4b0e6174b",
+      "text": "**Erratum (consensus 16).** The 0.37 points is a between-packing spread on Pipette's separate configuration, not a measured noise floor of the project's ruler; the threshold for this test comes from paired repeated runs on the project's preregistered development panel. The same applies to the floor named in section 1D, item 2."
+    },
+    {
+      "research": "docs/research/batch-15-findings.md",
+      "line": 314,
+      "end": 319,
+      "sha256": "62c5da9853c5f8755d10257000cd6e1e9eacc7c148b4072b91618b419c01df3f",
+      "text": "**Erratum (consensus 18).**\n\n- Sections 1D (line 122) and 1G (lines 159 and 164) put the ten benchmarks' items into corpus D and into the first measurement. That is superseded: the ruler never enters D, labelling or selection (`../plans/shared-rules.md`, section 3, rule 1), and the first measurement's graphs and KL run on the project's own items (`batch-15-comparison.md`, section 8, item 2; `../plans/map-track.md`, step B4). Section 1E's L6 (line 134, every benchmark item's path) is map level 5: it runs only in step B10's separate audit context and never feeds D, labelling or selection (`../plans/shared-rules.md`, section 3, row R and rule 3; `../plans/map-track.md`, step B10).\n- Line 106 is not an example of a zero remainder: with every part active the decomposition recovers 82.4% (line 81), so it does not belong in that list.\n- Line 260: the vocabularies are Qwen3 151,936, LFM2 65,536 and LFM3 128,000 (LFM3's configuration). LFM3's `tokenizer.json` was not read in batch 14 (`batch-14-findings.md`, line 61), so it was not checked.\n- See also the erratum in `batch-15-comparison.md` (consensus 18) for line 255."
+    },
+    {
+      "research": "docs/research/batch-15-findings.md",
+      "line": 322,
+      "end": 324,
+      "sha256": "9f8cff6087b17e427794b4a2db388934aff06ce17217600fe6a3ab135edab1b3",
+      "text": "## Erratum (consensus 19): section 2D reserve evidence\n\nSection 2D is historical exploratory evidence only. Its reserve-derived importance weighting, tuning and selection instructions are superseded. Fit map-derived effects only on permitted D splits; train conversion on admitted T and its authorized teacher streams only; select on approved V_select and authorized D diagnostics only under the frozen task-specific rule. V_audit, R and H, and derivative feature labels, rankings, teacher outputs or per-item decisions from those contexts, never enter training or selection. H is opened only under its confirmation contract. Only the approved release ports described in shared-rules can leave an audit. This erratum does not prohibit map-guided training on independent admitted development/training material under A4.7. Together with the earlier 1D and 1G erratum, it identifies the correction for the affected historical citations, subject to independent reviewer acceptance."
+    },
+    {
+      "research": "docs/research/batch-2-comparison.md",
+      "line": 69,
+      "end": 72,
+      "sha256": "dbd36e500cee8fc1f73459e93060263551bfb39d4262afbe7ada6884e3ae15fb",
+      "text": "**Erratum (consensus 18).**\n\n- Line 9: only the Qwen3-8B figures match (57.55 and 57.6); 49.27 is Llama-2-7B, which the first reviewer did not report (it reported Llama-3-8B at 48.7).\n- Filing: in the filed return, a name was replaced by a role (line 10); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-2-findings.md",
+      "line": 249,
+      "end": 249,
+      "sha256": "80d07073b70399451caaa7910c0b3d9bd2abe11abcbf0b4b5aaa6b8563eb9f02",
+      "text": "**Erratum (consensus 18).** Line 119: the 1.88-bit model's MBPP share is 76% (41.3 of 54.0), not 77%, and the released model's MBPP+ at 73% is below it, so \"level with or above\" does not hold for MBPP."
+    },
+    {
+      "research": "docs/research/batch-2-findings.md",
+      "line": 252,
+      "end": 254,
+      "sha256": "c5a628fe1e045311f542331c4953fe500c201cad2bdd3e08e67cf3345771a60c",
+      "text": "## Erratum (consensus 19): chance and fixed-sign interventions\n\nThe claims at original lines 40 and 67 are superseded, not measurements removed. Below-chance GPQA accuracy does not establish malformed or invalid responses: 41 valid correct, 157 valid incorrect responses of 198 gives 20.707% even with every letter valid. For fixed signs, scale-only interventions can reverse a decision: two positive signed groups with activations (1,-1), scales (2,1) produce margin +1, whereas scales (1,2) produce margin -1. This simple counterexample extends to 128-wide groups by zero activation in other coordinates. Thus a margin statistic cannot identify the uniquely required repair. Current operative decisions are in S4 and A4.2; preserve the published and historical measured rows."
+    },
+    {
+      "research": "docs/research/batch-3-findings.md",
+      "line": 277,
+      "end": 281,
+      "sha256": "5a597b8bc42249e2e132f07948ac25764e5ac56fc4512b739f99e13034370092",
+      "text": "**Erratum (consensus 18).**\n\n- Line 70: with 5% to 15% of weight mass flipped the ratio is 1.75 to 2.24 for bell-shaped weights and 2.22 to 2.86 for Laplace weights (the ratio of the mean square to the squared mean magnitude, divided by 1 minus twice the flipped share). The conclusion on line 72 stands.\n- Line 75: the norm rule gives about 1.25 (line 69), so the statement should read that no single rule gives both about 1.2 and above 3.\n- Lines 166, 235 and 256: the items give 65% for sign and scale training; the 67% in the table is not derived in the items."
+    },
+    {
+      "research": "docs/research/batch-4-comparison.md",
+      "line": 104,
+      "end": 104,
+      "sha256": "db6b752c1d9effcfd83eb899935e9b99970759f331a303b9de5d495dc62161a2",
+      "text": "**Erratum (consensus 18).** Line 12: the methods tied to a scale sit within 1.2% of each other at 30M and 1.9% at 50M, not within about 1% (also `batch-4-findings.md`, lines 219 and 236)."
+    },
+    {
+      "research": "docs/research/batch-4-findings.md",
+      "line": 449,
+      "end": 450,
+      "sha256": "50d81f9fd93fc821ed3411ccee5a2521f450b6bc61283fd07159981dc6757e7f",
+      "text": "**Erratum (consensus 18).** Line 229: BinaryLLM's figures show the opposite (87.17% kept from SmolLM-135M and 88.22% from LLaMA3-1.3B, `batch-2-second-reviewer.md`, lines 199 and 200), and ParetoQ's table is not monotonic in teacher strength. The claim rests on one cross-recipe comparison and is withdrawn.\n- See also the erratum in `batch-4-comparison.md` (consensus 18) for lines 219 and 236."
+    },
+    {
+      "research": "docs/research/batch-4-findings.md",
+      "line": 453,
+      "end": 457,
+      "sha256": "cb67df62db9dbe6ff5a93815bc5fe627264ce9b1947506a86f7c3d3ca16a931e",
+      "text": "## Erratum (consensus 19): algebraic equality is not finite-precision identity\n\nThe original line 341's algebraic symmetry does not prove bit-identical implementation behavior. In FP32, sequential addition of (2^24, 1, -2^24) gives 0, whereas (2^24, -2^24, 1) gives 1 because the first ordering rounds the intermediate sum. Even power-of-two scaling across an arbitrary implementation requires representability, operation order, overflow/underflow, epsilon, accumulation and rounding checks. Exact real-arithmetic identity motivates a separately certified folded graph; it cannot replace the B3 parity or packed-file checks. The repair changes no previously measured value.\n\nThe interpretations at lines 368, 385, 393 and 407 are hypotheses, not identified training histories or unique causal explanations. Compatibility of sampled tied rows with an untrained rounding pattern cannot establish that the released matrix was never trained; the blockwise tool-call intervention localizes sensitivity in that tested setting but does not uniquely identify the mechanism of all failed calls. No frozen training or selection step is chosen from this historical interpretation. See current PLAN U4, S4, D8 and ranked-work for the corrected scope."
+    },
+    {
+      "research": "docs/research/batch-5-comparison.md",
+      "line": 134,
+      "end": 137,
+      "sha256": "aea03acfc11db957cc899a82add80c18209a0026cae8e9c050d8966d9890e995",
+      "text": "**Erratum (consensus 18).**\n\n- `lowbit-formula-plan-v21.md`, the second reviewer's secondary source (line 12 here), was an earlier copy of the plan supplied by the owner and is not filed; figures that rest only on it are unverified.\n- Filing: in the filed return, dashes in number ranges were replaced by \"to\" (lines 22, 23, 25, 52, 54, 74, 100, 114, 120, 126, 168, 180, 182, 191, 211 and 318); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-5-prism-comparison.md",
+      "line": 339,
+      "end": 339,
+      "sha256": "31df8223b6c5823cfeed65807eed0ab923c9e7cfc6a2c44f76c6c460310c2519",
+      "text": "**Erratum (consensus 18).** Line 14 records one slip; there is a second. The second reviewer gives the 7B third-outcome rate as <0.08 over the sweep (`batch-5-prism-second-reviewer.md`, lines 86 to 89); Table 7 gives 0.08 (8 of 100) at Q3, as section 5C here records."
+    },
+    {
+      "research": "docs/research/batch-6-comparison.md",
+      "line": 174,
+      "end": 177,
+      "sha256": "c4eef7b9f8f11996b042d01db68207f191fce649849bfa57c61b676fe3319bb4",
+      "text": "**Erratum (consensus 18).**\n\n- Lines 87 and 131: three levels at an oversampling ratio of 2 store 2 log2 3 = 3.17 bits per original weight, not 3.16.\n- Filing: in the filed return, names were replaced by roles (lines 592 and 616) and model-family labels were written out in full (lines 449, 457 and 458); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-6-findings.md",
+      "line": 439,
+      "end": 442,
+      "sha256": "072689ece1704c00ed20fcba079de9ddd78af5c70f234d90822b41a53f7bdc6a",
+      "text": "**Erratum (consensus 18).**\n\n- Line 188: layer-by-layer fitting (about 1,400 times) is about 150 times worse than the final-state loss and 99 times worse than logit distillation, two orders of magnitude, not three.\n- Line 192: with 16-bit vectors and a middle width of half the size, the three vectors add 0.0098 bits per weight on a 4,096-square matrix, not 0.012."
+    },
+    {
+      "research": "docs/research/batch-7-comparison.md",
+      "line": 139,
+      "end": 145,
+      "sha256": "ff5f04aa317506325e7f30ba6bd4319c874084a995e738af2181ada78d9cdd1e",
+      "text": "**Erratum (consensus 18).**\n\n- Two papers in table 3D land at 85% to 87% (four models), not three; DF-SSM keeps 69% on one task with an 8-bit embedding (line 79; also `batch-7-findings.md`, lines 15, 216 and 219).\n- The two records pin different LFM2 revisions: the findings 6dae451d and 3dbef329, the second reviewer 40f3da0d and f37d3f5c (the 350M pair differs by a chat-template change). Lines 7, 68 and 120 do not name the conflict; the pin is fixed at staging (`../plans/inventory.md`, ENG_PIN).\n- The column-factor range in `batch-7-findings.md`, section 4E (line 294), 0.2% to 2.9%, is SmolLM2's; with RoBERTa-base (1.1% to 4.1%) it is 0.2% to 4.1%.\n- Lines 82 and 111: the second reviewer lists four of the ten benchmarks as unverified for LFM2 (five with BFCL v3 for 1.2B), not six.\n- Filing: in the filed return, names were replaced by roles (lines 58, 177, 629, 748, 750 and 762); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-7-findings.md",
+      "line": 395,
+      "end": 399,
+      "sha256": "7cb04fe83359d0b29b786a44e93b876c1bc7e71539b4404fec3aa49e28910f22",
+      "text": "**Erratum (consensus 18).**\n\n- Line 190: the listed mix (39% of weights at 2 bits, 61% at 3 and 0.022% at 16) gives 2.61 bits per weight before per-group overhead; the record does not say what the publisher's 3.0 includes.\n- Line 109: a converted model can score below chance (PrismML's 1-bit Qwen3-1.7B scores 20.7 on GPQA Diamond, `batch-7-prompt.md`, line 20), so it can lose points there; retention on those two tasks is still uninformative.\n- See also the erratum in `batch-7-comparison.md` for lines 15, 162, 163, 216 and 219 and section 4E."
+    },
+    {
+      "research": "docs/research/batch-8-comparison.md",
+      "line": 147,
+      "end": 152,
+      "sha256": "5d0c732af3b717260ca935695ccd2bc59db7f00a37b6adc5f48740cd68735d49",
+      "text": "**Erratum (consensus 18).**\n\n- Line 84: five benchmarks agree within 1.5 points (MATH-500, MBPP+, MMLU-Redux, MuSR and GSM8K), not six (also `batch-8-findings.md`, line 108).\n- Line 87: the magnitude growth from such a displacement is 13.4% to 29.4% (also `batch-8-findings.md`, line 201).\n- Line 60: only the 1.7B run (S108) gives a sign-change figure (0.034%); the 0.8B study's 14% counts ternary code changes (`batch-8-findings.md`, line 173), not sign reversals.\n- Filing: in the filed return, names were replaced by roles (lines 3, 189, 581, 583 and 600); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-8-findings.md",
+      "line": 310,
+      "end": 310,
+      "sha256": "e480e3c98291bc6b3a98f3d7bb43fa1fba3b5ff0ff6843bad13ea72f3bde1400",
+      "text": "**Erratum (consensus 18).** See the erratum in `batch-8-comparison.md` (consensus 18) for lines 108 and 201."
+    },
+    {
+      "research": "docs/research/batch-9-comparison.md",
+      "line": 64,
+      "end": 65,
+      "sha256": "033b2f6f9f47ecff01017bf3243d2f673b4022ffd52b78da0434b34b749cf72d",
+      "text": "**Erratum (consensus 16).** The strict format's group scale is nonnegative, so for positive `d` the best legal scale is `max(0, r / d)`, the cost is `0.5 w^T H w - 0.5 max(0, r)^2 / d`, and a flip adds `0.5 (max(0, r)^2 / d - max(0, r')^2 / d')`. At `d = 0` (for PSD `H`, `H s = 0` and `r = 0`) every scale gives the same error and the frozen tie rule chooses it. The formula above is the unconstrained relaxation: on `H = I`, `w = (1, 2)`, `s = (+, +)`, flipping the second sign adds 2 under it and 2.25 under the legal scale. The random-group check above (5e-15) did not reach the clipped boundary; `scripts/flip_price_check.py` covers negative, zero and positive crossings and a PSD null direction. The measured numbers above stand.\n- Also from it: a flip is favourable to first order only when the gradient points against the sign, and helps for certain only when `s_i g_i` exceeds the scale times the curvature. Flips that each help can hurt together through cross terms."
+    },
+    {
+      "research": "docs/research/batch-9-comparison.md",
+      "line": 178,
+      "end": 185,
+      "sha256": "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b",
+      "text": "**Erratum (consensus 18).**\n\n- Line 65 is backwards: a flip helps to first order only when the gradient has the same sign as the weight (`s_i g_i > 0`); the first-order change is `-2 a s_i g_i`.\n- The projection in section 4C (line 69) is corrected in closure-ledger N15-06; the exact projection and its certificate are `../../scripts/cage_projection_check.py` and `../../PLAN.md`, H20.\n- Line 71: `n c^2 - r^2` bounds the squared distance to the format; the distance bound is its square root.\n- Line 85: 1.22 and 2.12 use the physical budget of 1.125 bits per weight; with the 1.1168 of line 83 they are 1.21 and 2.10.\n- Line 79: the tighter tied-matrix wording is in `../../PLAN.md`, H11, not in the findings.\n- Filing: in the filed return, names were replaced by roles (lines 7, 50 and 634); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/batch-9-findings.md",
+      "line": 375,
+      "end": 378,
+      "sha256": "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920",
+      "text": "**Erratum (consensus 18).**\n\n- Line 331 (item 6): the gap between two and three levels in Spectra does not shrink with size; it grows (3.7, 3.9 and 4.5 points), and two levels hold at 91% to 92% of three (line 271).\n- Line 3: RaBiT's third version (line 170), PBBQ (line 179) and arXiv 2611.01564 (line 265) were also opened after the second return was seen (`batch-9-comparison.md`, lines 10, 134 and 135)."
+    },
+    {
+      "research": "docs/research/bonsai-2-5-whitepaper-notes.md",
+      "line": 131,
+      "end": 134,
+      "sha256": "71d657c57de4eed40d478da60500d421ba604edc436d2ae1c299b7a4ac728a82",
+      "text": "**Erratum (consensus 18).**\n\n- Lines 7, 11, 101 and 102 should read as two releases of one format at different stated focus, with no method stated (line 10); they do not show retraining.\n- Line 91: the whitepaper's \"29 to 56% more\" is about the IQ2 builds (2.27 to 2.75 bits per weight); IQ3_XXS at 3.00 bits (line 62) is 70% more."
+    },
+    {
+      "research": "docs/research/consensus-11.md",
+      "line": 69,
+      "end": 72,
+      "sha256": "dfe1a1c01b7eb381a0ce0f33c2c6a6e46cf14b60b58835868205097cdd83e26e",
+      "text": "**Erratum (consensus 18).**\n\n- Filing: in his review and support files, `support/` means `integration-review-bfb09c9-second-reviewer-support/`, the old scripts named at line 33 are in its `prior_0d7387d/`, and other files named without a folder are in that support folder. His guide writes reruns to `reproduced/`; the filed outputs they reproduce are in the support folder itself.\n- `integration-review-bfb09c9-second-reviewer.md`, line 33: CROSS_SCOPE is in the old script's set and absent from the bfb09c9 contract, not the other way round."
+    },
+    {
+      "research": "docs/research/consensus-12.md",
+      "line": 67,
+      "end": 73,
+      "sha256": "75be7ffe5d67858bd9b3ae48d23152f74725fbc0156dabf9f1b34ab0ecbb5f18",
+      "text": "**Erratum (consensus 18).**\n\n- Filing: in his review and support files, `replay/` means `integration-review-2f69277-second-reviewer-support/replay/`, the ported scripts are in its `ported_replay/`, and files named without a folder are in that support folder. His guide writes to `OUT`; the filed outputs are in the support folder itself.\n- Line 15: Y19's 235 of 235 is from `variant_wait_full.py`, not `fresh_full_suite.py`.\n- `integration-review-2f69277-second-reviewer-support/README.md`, line 3: `fsm_v6.py` runs against the frozen snapshot; it does not regenerate it. The rejections still hold in regenerated form (`old_audit_port_v6.py`).\n- The baseline command of his guide rewrites `docs/plans/workflow.json` in the extracted repository, although line 3 of the guide says the sources stay unchanged; run it on a copy and compare the JSON too.\n- The replay case S07 is refused by the rule that a disposition takes only an operational event, before the conflict rule it names, on the rebuilt tree and on every later one; the record's count of misses does not cover that rule."
+    },
+    {
+      "research": "docs/research/consensus-13-replay/README.md",
+      "line": 9,
+      "end": 9,
+      "sha256": "637610bd50a328118d9fb0ce6d577934e6b0d1650be72ae910a8b8a11c99ec75",
+      "text": "- **Erratum (consensus 18).** F22 was replaced by E36 in v8: `first_reviewer_fresh_attacks_v8.py` has F01 to F21 and F23 to F27."
+    },
+    {
+      "research": "docs/research/consensus-13.md",
+      "line": 75,
+      "end": 81,
+      "sha256": "de80d8044e734dc7b98808622e6a024f55a38021c579950ade24f1dabc618eee",
+      "text": "**Erratum (consensus 18).**\n\n- Filing: in his review and support files, `support/` means `integration-review-eb08246-second-reviewer-support/`, the row tables named without a folder are in its `catalogue_rows/`, and other files named without a folder are in that support folder.\n- The baseline command of his guide rewrites `docs/plans/workflow.json` in the extracted repository, although line 3 of the guide says no script modifies the extracted files; run it on a copy and compare the JSON too.\n- `catalogue_rows.py` assigns its `source_group` column from key prefixes, which is wrong for at least ADMIT_D*, FIXTURE, BROAD_CLAIM.*, AUDITSCORE.*, R-rungs.*, L_rec, RECIPE_SEL and GUIDED_CAND; the script computes no graph parity, and its last column is a review note chosen from fixed strings, not a computed parity result.\n- `integration-review-eb08246-second-reviewer.md`, line 173: S1's line 67 should be 71.\n- The replay case S07 is refused by the rule that a disposition takes only an operational event, before the conflict rule it names; the record's count of misses does not cover that rule."
+    },
+    {
+      "research": "docs/research/consensus-14.md",
+      "line": 87,
+      "end": 92,
+      "sha256": "227bbd39ea836b379dbe21b7daf0b8e12521b2fd2db238e8651b6dc82ae533c9",
+      "text": "**Erratum (consensus 18).**\n\n- Filing: in his review and support files, `support/` means `integration-review-e4632b6-second-reviewer-support/`, and files named without a folder are in that support folder. `replay/README.md` there is a copy of `consensus-13-replay/README.md` as it stood before this erratum; its `../` links resolve from `docs/research/`.\n- Line 18: J06 is accepted (`consensus-14-replay/recipe_cases_v9.py`, line 22).\n- The replay case S07 is refused by the rule that a disposition takes only an operational event, before the conflict rule it names; `fuzz_schedules_v9.py` counts any ValueError as a refusal, Python's own included. The record's counts do not cover those rules.\n- `fuzz_schedules_v9.py`, line 33, names an invariant (a confirmation that ran has a recipe equal to some passed route's) that the script does not check; the seeds' results cover only the invariant it codes (T3 never awarded without the pilot and both first-stage arms)."
+    },
+    {
+      "research": "docs/research/consensus-15.md",
+      "line": 75,
+      "end": 79,
+      "sha256": "7db74c7714017db33c6626027c26f428e9a9d077bb125fc2619199334ddb635f",
+      "text": "**Erratum (consensus 18).**\n\n- Filing: in his review and support files, `support/` and `SUPPORT/` mean `integration-review-2b435e9-second-reviewer-support/`, and files named without a folder are in that support folder. `replay/README.md` there is a copy of `consensus-14-replay/README.md`; its `../` links resolve from `docs/research/`.\n- On the ed8ba1e tree, these replay cases do not reach the rule they name: H41 is refused by the exhaustion conflict before the cut rule, S07 by the rule that a disposition takes only an operational event before the conflict rule, and H25 survives through Python's own ValueError. G09, F18, H07, G11 and G14 (`first_reviewer_fresh_attacks_v10.py`), J02 and J03 (`recipe_cases_v10.py`) and the pending approval behind a failed alternative (`reviewer_cases_v10.py`) are refused by a second rule when the first is deleted. Y04, Y05, F04, F08, F09, F10 and G04 assert a refusal without its message, and the `cat()` cases of `reviewer_cases_v10.py` accept any message; `fuzz_schedules_v10.py` counts any ValueError as a refusal. The record's count of misses does not cover the named rules of those cases.\n- `fuzz_schedules_v10.py`, line 33, names an invariant (a confirmation that ran has a recipe equal to some passed route's) that the script does not check; the seeds' results cover only the invariants it codes (T3, inherited certificates, history length, F2 issued once and earlier records unchanged)."
+    },
+    {
+      "research": "docs/research/consensus-16-replay/README.md",
+      "line": 11,
+      "end": 11,
+      "sha256": "a442ca7283277d43b08b2c1ffb02a5ea40d0c57350f0ca629e60a9272d0c1f46",
+      "text": "- **Erratum (consensus 18).** H33 also edits `CAT['RECIPE_BINDINGS']['A6.fresh.T4']`, not only the key table."
+    },
+    {
+      "research": "docs/research/consensus-16.md",
+      "line": 80,
+      "end": 85,
+      "sha256": "f0c7de7eb4badaa3b0fa65aeb36bbc8c0cf6168b49fd0a74a863a749b9440bfc",
+      "text": "**Erratum (consensus 18).**\n\n- Filing: in his review and support files, `support/` means `integration-review-8ba2b07-second-reviewer-support/`; his `FULL_READ_REPRODUCTION.md` copies `support/coverage/` to `exhaustive_8ba2b07/` and `support/full_read_checks/` to `fullread_8ba2b07/`. Scripts named without a folder are in that support folder or, in the reading notes, files of the commit read. The report cited as `Review_8ba2b07.md` was delivered as `Review_8ba2b07_Full.md` and is filed as `integration-review-8ba2b07-second-reviewer.md`.\n- `crosswalk_check.py` regenerates the compact records from source before reading them, so it checks source against source; the archived records were separately shown byte-identical to a regeneration from the exact commit.\n- Coverage method labels describe the chunk group, not each file: line coverage is verified, the per-range method is not, and table-mode verification starts at line 2.\n- The matrices of `consensus-16-replay/` and `fuzz_histories_v11.py` count any ValueError as a refusal, Python's own included; the record's counts do not show which rule refused."
+    },
+    {
+      "research": "docs/research/consensus-17.md",
+      "line": 92,
+      "end": 99,
+      "sha256": "9e915f6765cbe843c886303a73586b08457c0a76838001d2923bbe0b9e76a4a7",
+      "text": "**Erratum (consensus 18).**\n\n- Filing: in his review and support files, `full_read/` means `integration-review-64e1945-second-reviewer-support/full_read/` and `code_support/` its `full_read/code_support/`. In the reading notes, `full_64e1945/` means `full_read/`, and the FP16 cage witness cited as `support/cage_certificate_fp16.py` is `full_read/research_b_support/cage_certificate_fp16.py`.\n- `crosswalk_check.py` regenerates the compact records from source before reading them, so it checks source against source; the archived records were separately shown byte-identical to a regeneration from the exact commit.\n- Coverage method labels describe the chunk group, not each file: line coverage is verified, the per-range method is not, and table-mode verification starts at line 2.\n- `integration-review-64e1945-second-reviewer.md`, line 297, and `full_read/full_read_findings.md`, line 67: the cited PLAN line is 13, not 17.\n- `integration-review-64e1945-second-reviewer.md`, lines 22 and 229: no root-reader notes file was delivered; root findings appear only in `full_read/full_read_findings.md`.\n- Line 79's \"0 misses of 24\" is no evidence for the history-schema repair: K19 and K20 tamper a copy of an unissued schedule, so they are refused by provenance and, with that rule deleted, pass through Python's own TypeError; K5, K7, K8 and K12 name only a node and survive the deletion of any single rule."
+    },
+    {
+      "research": "docs/research/consensus-18.md",
+      "line": 362,
+      "end": 363,
+      "sha256": "e71994095c63becbdbd88f3effbe5a5fce6250fc075e83a90a37cda9df456531",
+      "text": "- Erratum blocks labelled \"Erratum (consensus 18)\", in 50 records and two replay READMEs: batch-1, -2, -4, -5, -5-prism, -6, -7, -8, -9, -10, -10-figures, -10-followup, -11, -11-recovery, -12-recovery, -13, -14 and -15 comparisons; batch-2, -3, -4, -6, -7, -8, -9, -10, -11, -13 and -15 findings; consensus 2 to 4, 6 to 9 and 11 to 17; plan-review-comparison; rulings-1-comparison and rulings-2-comparison; bonsai-2-5-whitepaper-notes; fingerprint-displacement-reading; pipette-quality-rows; first-reviewer-audit-be01108; and `consensus-13-replay/README.md` and `consensus-16-replay/README.md`.\n- New files: `plan-sections-1a-1b-2026-12-26.md`, `consensus-18-replay/whole_suite_mutants_v13.py` and its README, the tests this record and the closure ledger cite by script (`consensus-18-replay/`, listed in its README), this record and `design-questions-consensus-18.md`."
+    },
+    {
+      "research": "docs/research/consensus-18.md",
+      "line": 629,
+      "end": 631,
+      "sha256": "749b2208f4561d20fae522ef495e4e096354bc998411c15b946891009087a568",
+      "text": "## Erratum (consensus 19): FR-256 replay provenance\n\nThe FR-256 stage of `consensus-18-replay/archive_numbers.py` originally printed the supplied percentages rather than reconstructing the statistic. The corrected replay now reads the recorded candidate transcription in `batch-14-second-reviewer-support/s191_transcription.csv` and independently enumerates unordered pairs, excluding exact score ties and counting proxy ties as half agreement. For Qwen, strict less than two points gives 175.5/256 = 68.554688%; inclusive at most two gives 185.5/266 = 69.736842%. For Devstral the corresponding values are 217.5/327 = 66.513761% and 224.5/334 = 67.215569%. The values in the first reviewer's corrected assertion were right; the claimed recomputation was not. This is a replay from an archived transcription, not a fresh measurement or reading of the source's original figure."
+    },
+    {
+      "research": "docs/research/consensus-2.md",
+      "line": 58,
+      "end": 63,
+      "sha256": "6aaf4188cebb7026518dd5f5a2e5509e59da8079f2f179255aef45260a5a5d82",
+      "text": "**Erratum (consensus 18).**\n\n- The contest response prints rounded operands; its stated values use exact normal quantiles (line 37).\n- `contest-response-second-reviewer.md`, line 140: the odds are in sections 1 and 8 of `plan-review-second-reviewer.md`, not section 7.\n- `contest-response-second-reviewer.md`, line 165: no earlier record gives a 90% figure for T1a/b; `plan-review-second-reviewer.md`, line 554, gives none.\n- Filing: in his response, `support/` means `contest-response-second-reviewer-support/`, and \"independent support/\" (line 58) means `independent-plans-second-reviewer/support/`. In the filed response, names were replaced by roles (lines 15, 29, 37, 52, 58, 117, 140 and 169); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/consensus-3.md",
+      "line": 50,
+      "end": 50,
+      "sha256": "4e085c708243e9f33089661eaf97957bd2c4c6f7df540504e14ca8a7da57ef80",
+      "text": "**Erratum (consensus 18).** Filing: in the filed readiness review, a name was replaced by a role (line 156); the text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/consensus-4.md",
+      "line": 66,
+      "end": 66,
+      "sha256": "6be70db25e908a037ad1d3973a050d24fe26671c1046852a7eb337f2ec07f1ba",
+      "text": "**Erratum (consensus 18).** The decision review prints rounded operands; its stated values use exact normal quantiles (`decision-review-second-reviewer.md`, line 45)."
+    },
+    {
+      "research": "docs/research/consensus-6.md",
+      "line": 41,
+      "end": 41,
+      "sha256": "2836e20877ef698f7e7bdf3e9d0387b3541d4421b985b692c81da0de12614017",
+      "text": "**Erratum (consensus 18).** Filing: in his review, `support/` means `consensus-5-review-second-reviewer-support/`, and the cc9c583 `audit.py` and `audit.txt` (line 35) are in `integration-review-second-reviewer-support/`. In the filed review, the opening words of line 121 were reworded so that the sentence does not begin with a graph term; the meaning is unchanged. The text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/consensus-7.md",
+      "line": 62,
+      "end": 67,
+      "sha256": "93603b92b656598eb57a63bddb8835ffa4dc65f88f0bc25ebab50dc1cc9c5452",
+      "text": "**Erratum (consensus 18).**\n\n- Filing: `audit.py` and `checks.txt`, which his review cites as beside it (lines 11 and 506 to 512), are in `adversarial-audit-second-reviewer-support/`.\n- The audit prints rounded operands; its stated values use exact normal quantiles (`adversarial-audit-second-reviewer.md`, lines 342, 344 and 353).\n- Paths in the \"Where\" column of the table (lines 35 and 37) are relative to `docs/`.\n- `adversarial-audit-second-reviewer-support/audit.py`, lines 3 and 4: only the simulator and the mutations run in temporary folders; the graph declaration runs in-process (lines 21 and 22)."
+    },
+    {
+      "research": "docs/research/consensus-8.md",
+      "line": 57,
+      "end": 57,
+      "sha256": "dca76d751f9e2d58237cda0b4327c4afa9bf0c4729a831456459b5eb6bfb5839",
+      "text": "**Erratum (consensus 18).** Filing: files his review names without a folder (`audit.py`, `audit.txt`, `arithmetic.py` and `arithmetic.txt`) are in `integration-review-74d9b2c-second-reviewer-support/`."
+    },
+    {
+      "research": "docs/research/consensus-9.md",
+      "line": 68,
+      "end": 68,
+      "sha256": "46b731a5c20caf6dcc955d42946a08c8c946eeda6e6d52126bcf433fafe384a7",
+      "text": "**Erratum (consensus 18).** Line 16: the guardrail row is in section 9 of `rulings-2-comparison.md` (the table row at line 206); section 9A is in `rulings-2-second-reviewer.md`."
+    },
+    {
+      "research": "docs/research/fingerprint-displacement-reading.md",
+      "line": 86,
+      "end": 86,
+      "sha256": "8e244b4b9057eb4909b7f1cb2c7d19d277d1b062b060339771644a2ad725eb84",
+      "text": "**Erratum (consensus 18).** The column labelled r = 1.3 (lines 24 to 30) was computed at r = 1.29; at r = 1.3 the predictions are 29.1%, 6.3%, 1.64 and 2.06 where the table shows 29.0%, 6.1%, 1.63 and 2.05. The conclusions do not change."
+    },
+    {
+      "research": "docs/research/first-reviewer-audit-be01108.md",
+      "line": 32,
+      "end": 32,
+      "sha256": "03aad752c5801bc7ca5faf13a7098b5db44d201bc3dcef860c10e2b4a57b5aae",
+      "text": "**Erratum (consensus 18).** Rows 2, 7 and 8, and the cc9c583 half of row 9, were introduced at 28f49cc, not cc9c583: cc9c583's audit (`integration-review-second-reviewer-support/audit.txt`) has no SCREEN and tests only D12, and those changes are listed in `consensus-5.md` (lines 22 to 34) and checked at 28f49cc in `consensus-5-review-second-reviewer-support/checks.txt` (lines 40 to 48)."
+    },
+    {
+      "research": "docs/research/pipette-quality-rows.md",
+      "line": 80,
+      "end": 83,
+      "sha256": "ab0861dcd92c1635017798afde1223f3919879a96d6462fa4352bc03a897e3ee",
+      "text": "**Erratum (consensus 18).**\n\n- Line 40: \"identical weights\" is PrismML's presentation, not verified here: S73's `docs/PACKING-PARITY.md` was not read (`batch-5-findings.md`, line 173). The averages across the three packings differ by at most 0.4 to 1.0 points, not 0.5 to 1.0.\n- Line 71: LFM2-350M is the project's engineering check, not a target."
+    },
+    {
+      "research": "docs/research/plan-review-comparison.md",
+      "line": 182,
+      "end": 186,
+      "sha256": "591c57a41647d495de04be16ad2add3e37e93b5e560058b9ab36d3ec6f3eb67a",
+      "text": "**Erratum (consensus 18).**\n\n- Section 6, \"Unconditional unless marked\", does not hold for every figure: the second reviewer's R-rung and MAP-1BIT figures are conditional (`plan-review-second-reviewer.md`, lines 9, 549 and 581), and his MAP-M2 90% mixes conditional estimates (`revised-plan-review-second-reviewer.md`, line 292). Section 6 does not hold T1a/b's 90% (`contest-response-second-reviewer.md`, line 165) or the MAP-LFM figures (`plan-review-second-reviewer.md`, line 582).\n- `plan-review-second-reviewer-support/checks.py` writes `source_manifest.json` rather than comparing it with the filed one.\n- Filing: in the filed review, a commit link was rewritten as a commit hash (line 115) and a support path was rewritten (line 628). Line 167's table head was reworded from the graph's term for a source step; the meaning is unchanged. In the filed second look, the companion file name was rewritten (line 5), a commit link was rewritten as a commit hash (line 15) and support paths were rewritten (lines 72 and 159). The text is otherwise as delivered."
+    },
+    {
+      "research": "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "line": 22,
+      "end": 27,
+      "sha256": "3eb1ff54283cc3dd0d5d46baf59eab4c1dc0fc54f372c8f5bdde7a2440fade3e",
+      "text": "Errata to the table above, noted when it was moved:\n\n- The odds are not the operative ones. `../plans/conversion-track.md`, section 2A, gives T0 80% and 72%, T1 40% and 38% (T1a and T1b alone 90%), T4 50% and 58%, T6 45% and 42%, T8 3% and 3%, T5a 18% and 24%, T5b 20% and 20%, and T7 80% given T4, or 40% and 32% unconditionally (each pair is the first reviewer's figure, then the second reviewer's).\n- The row for 99% retention cites `batch-6-comparison.md`, section 6A, which withdrew the move to 4% and put the figure at 5% (lines 125, 143 and 165); batch 9 put it at 4% (`batch-9-findings.md`, line 32) and batch 11 at 3% (`batch-11-findings.md`, lines 28 and 173). In the same row, 1.22 bits per weight should be 1.21 (1.1168/0.91921 = 1.215; 1.22 uses the 1.125 budget).\n- The two ternary rows are superseded by decision D4 (`../plans/shared-rules.md`, section 9): no ternary rung and no ternary goal; a ternary file is scored only as a labelled comparator where row C55 needs it.\n- The row for transfer to the LFM family names \"the owner's choice of target (section 10)\"; the targets are fixed as LFM2-1.2B and LFM3-1.7B (`../plans/shared-rules.md`, section 1; D3 item 3). Its \"85% to 87% in three published models\" holds for two papers (four models: Ternary Mamba 1.3B, Bi-Mamba 780M, 1.3B and 2.7B); DF-SSM keeps 69% on one task with an 8-bit embedding (`batch-7-findings.md`, section 3D)."
+    },
+    {
+      "research": "docs/research/rulings-1-comparison.md",
+      "line": 152,
+      "end": 152,
+      "sha256": "b28348bfbf9ff9a0ddbbe82ebccc52bd18890ba3c0f35b87a3b7c6e978be5627",
+      "text": "**Erratum (consensus 18).** Line 73: the GSM8K threshold is above -1.2, not -1.3."
+    },
+    {
+      "research": "docs/research/rulings-2-comparison.md",
+      "line": 225,
+      "end": 229,
+      "sha256": "c6f8d0dbd8a8848008ae9df77d39031a2a1b06278673b172fb6853d230ce5936",
+      "text": "**Erratum (consensus 18).**\n\n- `rulings-2-second-reviewer.md`, line 340: 2/(1.645 + 1.282) is 0.683, not 0.684; at 0.684 the power is 89.96%, just under the 90% stated.\n- Line 58: on a rerun, `../../scripts/qk_scale_check.py` prints a largest difference of 1.4e-14; the figure is rounding noise and its last digits depend on the platform's arithmetic.\n- Lines 75 and 160 endorse the run-count rule of `rulings-2-first-reviewer.md`, lines 151 and 152, whose constant 2.93 is z.95 + z.90, the constant for 90% power: \"four times in five\" should read \"nine times in ten\". The operative run count comes from the later TOST rule and is unaffected."
+    }
+  ],
+  "notice": "Exact correction block identity; preserve old findings, verify interpretation in context.",
+  "ledger_bindings": [
+    {
+      "id": "S-36",
+      "research": "docs/research/batch-11-second-reviewer.md",
+      "erratum_sha256": "0dd0fc3e6de920ffd3ef2404d4a0bbb67591eda004356f2cf6bc73d7a6fa89d7",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "19edfad64741a532964bd460bfcb5153400b9ea6dd20fcd20b7d0e6bb705b50c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "1c6ffdad9d0b0ff1ea19497d21f6ebcbf76b29d0dd0582c5a91f742b0b8e9e30",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "2cc0c07dc3b19dc88034b4a8a63bf93fbacc1c9b6fa2a2545bfb69168b921a5a",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f35b5d248b4c536571c81158e90a039f6a9e6087bf78a92b2862585c70405744",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "aaacebc5f86697691bcdada4526a322083894f561ca1ec81fbffe8c9dd047149",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "b86859fdedf42931f3af413e6c3f3a100d0e2e850078b33bc2ad3dda56d58fec",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "dd9d089665e84dcc7fdc417023dc2a7dd05a2e2ff1bec5c1f847d4826c1c6752",
+          "occurrence": 1
+        }
+      ],
+      "scope": "file-level conservative all indexed live reuses"
+    },
+    {
+      "id": "S-36",
+      "research": "docs/research/batch-2-findings.md",
+      "erratum_sha256": "c5a628fe1e045311f542331c4953fe500c201cad2bdd3e08e67cf3345771a60c",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "32220f29b5afb331023bf09bfafa5769c06b2ed107981323b8d6038c6b903f4d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "67060b8be78759eb5a7e0373edfb56e8c4e6da4f9d30de46fee18cfd58a4dd0c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "810b3c9ae68060ec6ddd902ae618e34ecbc07a3d5989ddddb1f4136beb9b57ac",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ba88090500b903e21c99f84ee49517eba993fa8628ceba79e9d9e7d4d333da0b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c57faa91e5e153eefb2b024c26a0821b760dc0f4fa49b29227789eed0c840fc1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "dadb7f29f5f400d9f5104f4e5646df7b4790f9d5b59e934dc667fa8523063310",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2f7ceb7c889aa71ac35134667bdf3ec3d31e6ec8722e9a86d1707bad760a3eae",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "677de75e6a2ee723d5fac9d1820d4dc3ed1ada76d7e9b24b7a726aae89c1f32c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "6f332c5283a8850db10cd1995ea7c31d011b85f4b4ea74ef2c3fe5a3f416388d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "7956b5eecaa4387a1b4f525c2056f6d7cbe370bb150a54c63c7173b12a6ca29a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "a20a386c9bfb88c960859e175a6736d4199db8e2a5ccecf160658c73de4a9e0a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "d7d1af0d285395f8b7f99261e2d3e95d1cfc4766c3e86d523583ae4b090bb993",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "27239f6b98d0bdccad5443970c7a830d402978aa93bf858caaba0d0a4f5fec60",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "814d3ea3c9a09ae898d32e9080dfce1563d68aa4a882326b61eb9edd11288232",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "9a861c462f890f473a88a79c803b35881cfbad7118cbdfd234d38c2952714435",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "67efc0be9ca8606c82cd7e839ef32d99d6fcba7451d631ef70170e974f6d1f4c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "ab87aecc334208b5917b1492ec2a99a6edeb11fb8e3fab41ec036753015f0c6b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "422e4421ad073d0e66d44a318db9177813f8a78a23d2ffbb088a2325d0c41035",
+          "occurrence": 1
+        }
+      ],
+      "scope": "file-level conservative all indexed live reuses"
+    },
+    {
+      "id": "S-36",
+      "research": "docs/research/batch-4-findings.md",
+      "erratum_sha256": "cb67df62db9dbe6ff5a93815bc5fe627264ce9b1947506a86f7c3d3ca16a931e",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "394fa841edd87e5310fb6fecc921be180e6b3d115255e286b58d3f1c04552318",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "5080a672dfc0d1c4de52656c2dedb6f89ff0e5def265eee2ec79472b0ab5b2de",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8308918d2a3efedaaaf88bd9e02764aaa40415f6105b9da5cdc8dd15d7d63079",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "87009fc4aa557f1706a27041c8c96cd023e2910177d1d78897f9737454abe7c4",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b3b17b86ef4b43b14620f7df0f59fdae1ab9fd816bb296c40a920c65e1d1c2f5",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "23ee17c1bdda6b502c04dbea925312471a2e21ee40bf74b95e3d3fade30db88d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "677de75e6a2ee723d5fac9d1820d4dc3ed1ada76d7e9b24b7a726aae89c1f32c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "c823868ccd96352f7f54acd7c6298ea7d0635af63c5aae04d53188b4b56fcc5c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "cb6d24d6a5575078ce381569f4df32b183be1c06d0523ffcc186770321bb303d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "2824d8d406c9afe249ab138f59b962883c39b2ebf45646aa5171b18dce1bc1a9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "ce82b53aa01163e69a8b836e1d3bd104e9e7655c86f506e2866709bd1482a2c0",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "15d916385aac03f5a2293134f3697b88464818eaee7605f5a0ce6b03a14961a3",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "627b4f1f43efd59eec2dc84e30d31d10bc96de03219d9273de0e9dd4b78b1f43",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "a4fb8f159f22508a8a51a5ca4f5bd9466d8fe66de3722ae90655480723a947e9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0b0a42606b38be5770f1deec20472c72169f32d5718cf0ab439448342b6c6a7b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "4a724bd6681041f02d438fee67def4903b48751e3e10ddaf53f105720f59249a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "8d563a632ddde46e84ffa5f89f0926227ec7154af53ed627ba6f9da2340cb60c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "b2f17d7fb30fe630e342df5194087bbf4844110885a4823b8ed7e08f462cb417",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "17bd72278fe4bd6ebf1908254b0d3bb568b905142859b6fd253afb14aa619c8a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "422e4421ad073d0e66d44a318db9177813f8a78a23d2ffbb088a2325d0c41035",
+          "occurrence": 1
+        }
+      ],
+      "scope": "file-level conservative all indexed live reuses"
+    },
+    {
+      "id": "S-36",
+      "research": "docs/research/consensus-18.md",
+      "erratum_sha256": "749b2208f4561d20fae522ef495e4e096354bc998411c15b946891009087a568",
+      "reuses": [
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "ee99c2c1447f2596d6305056be116c8e587540f44d4d59032c409b0ce1a2b240",
+          "occurrence": 1
+        }
+      ],
+      "scope": "file-level conservative all indexed live reuses"
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/batch-2-findings.md",
+      "erratum_sha256": "c5a628fe1e045311f542331c4953fe500c201cad2bdd3e08e67cf3345771a60c",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "32220f29b5afb331023bf09bfafa5769c06b2ed107981323b8d6038c6b903f4d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "67060b8be78759eb5a7e0373edfb56e8c4e6da4f9d30de46fee18cfd58a4dd0c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "810b3c9ae68060ec6ddd902ae618e34ecbc07a3d5989ddddb1f4136beb9b57ac",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ba88090500b903e21c99f84ee49517eba993fa8628ceba79e9d9e7d4d333da0b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c57faa91e5e153eefb2b024c26a0821b760dc0f4fa49b29227789eed0c840fc1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "dadb7f29f5f400d9f5104f4e5646df7b4790f9d5b59e934dc667fa8523063310",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2f7ceb7c889aa71ac35134667bdf3ec3d31e6ec8722e9a86d1707bad760a3eae",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "677de75e6a2ee723d5fac9d1820d4dc3ed1ada76d7e9b24b7a726aae89c1f32c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "6f332c5283a8850db10cd1995ea7c31d011b85f4b4ea74ef2c3fe5a3f416388d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "7956b5eecaa4387a1b4f525c2056f6d7cbe370bb150a54c63c7173b12a6ca29a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "a20a386c9bfb88c960859e175a6736d4199db8e2a5ccecf160658c73de4a9e0a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "d7d1af0d285395f8b7f99261e2d3e95d1cfc4766c3e86d523583ae4b090bb993",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "27239f6b98d0bdccad5443970c7a830d402978aa93bf858caaba0d0a4f5fec60",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "814d3ea3c9a09ae898d32e9080dfce1563d68aa4a882326b61eb9edd11288232",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "9a861c462f890f473a88a79c803b35881cfbad7118cbdfd234d38c2952714435",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "67efc0be9ca8606c82cd7e839ef32d99d6fcba7451d631ef70170e974f6d1f4c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "ab87aecc334208b5917b1492ec2a99a6edeb11fb8e3fab41ec036753015f0c6b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "422e4421ad073d0e66d44a318db9177813f8a78a23d2ffbb088a2325d0c41035",
+          "occurrence": 1
+        }
+      ],
+      "scope": "file-level conservative all indexed live reuses"
+    },
+    {
+      "id": "N18-02",
+      "research": "docs/research/batch-13-second-reviewer.md",
+      "erratum_sha256": "e2443d3604df0105807c8c0d414d8e9f6f897cfac65ca10b55c7b25c8a6508a8",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "19edfad64741a532964bd460bfcb5153400b9ea6dd20fcd20b7d0e6bb705b50c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "1c6ffdad9d0b0ff1ea19497d21f6ebcbf76b29d0dd0582c5a91f742b0b8e9e30",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "2cc0c07dc3b19dc88034b4a8a63bf93fbacc1c9b6fa2a2545bfb69168b921a5a",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "30989ff1b030178035c8880ee6b2be8789c9dc6611a3ee4ae6820f894806f8a1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "32220f29b5afb331023bf09bfafa5769c06b2ed107981323b8d6038c6b903f4d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "7d422d101bbaceff13b6faae7b075b506646eccb545445f3e0c29963558ec098",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "9a040110bfb1df4b071af948b51d09132edea39d444435a20c7968dc4c8d6d0c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "cceb96197042ac965167977e33f2b8a0ffd0734a2cdc6fb09dd2baa1e8b48066",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d1dbfc7a634f957401857e9cce60190bd4627cce6b12c7d62c01905aa0b670a4",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d556ad49431f00242f2b36d3609c671caaa0d5030ee84670aad03d732693c579",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f90815f993ef33cd62f5402f9ad628c453316710efd376549741d1e94ebd50e9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "13de99b75b4eb3c5271aefda65a1b3320892f54cf01f763238b4af961491017a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "ce70eef4ca92f101d2cbd59a81233d42eef48b056d157c1cdbdee8f1877d119b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "2824d8d406c9afe249ab138f59b962883c39b2ebf45646aa5171b18dce1bc1a9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "f88675e058bb2bdf832c2ac35a0b0b5607cf365fd24504cd30b0bee1e26b8d35",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "a27e3d2498097d9591f82eff0b28c82a3d64f0a9f63db574465238c27b6901f3",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "e9760eebb09c3dfbb7052c2f91e1b6f8cd7c995fb30d3e95b0ec8c6c7d056112",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "f9f6a194209ed18e7748cf424c8fedb31ab1ad03d102cf083377266f0cd9dace",
+          "occurrence": 1
+        }
+      ],
+      "scope": "file-level conservative all indexed live reuses"
+    },
+    {
+      "id": "N18-02",
+      "research": "docs/research/batch-14-second-reviewer.md",
+      "erratum_sha256": "fdb3e6e80377e1c63b54b8ef83873c0d32f98686071c31b1aa218e639e438b71",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "19edfad64741a532964bd460bfcb5153400b9ea6dd20fcd20b7d0e6bb705b50c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "1c6ffdad9d0b0ff1ea19497d21f6ebcbf76b29d0dd0582c5a91f742b0b8e9e30",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "30989ff1b030178035c8880ee6b2be8789c9dc6611a3ee4ae6820f894806f8a1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "9a040110bfb1df4b071af948b51d09132edea39d444435a20c7968dc4c8d6d0c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "a68215c3d791db74d6109381b7c5792ca94acbd5fcb4cd2649a5a8d9cc788072",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "cceb96197042ac965167977e33f2b8a0ffd0734a2cdc6fb09dd2baa1e8b48066",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d556ad49431f00242f2b36d3609c671caaa0d5030ee84670aad03d732693c579",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "5194f367925762d9a338d5487847677ba8f850d6bd05b2813ebbb5a5672264c6",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "5c1f75b0dbe3a920c62b736414b90078fa9f9657345471fd83ddf904784a8229",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "2824d8d406c9afe249ab138f59b962883c39b2ebf45646aa5171b18dce1bc1a9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "f88675e058bb2bdf832c2ac35a0b0b5607cf365fd24504cd30b0bee1e26b8d35",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "e9760eebb09c3dfbb7052c2f91e1b6f8cd7c995fb30d3e95b0ec8c6c7d056112",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "f9f6a194209ed18e7748cf424c8fedb31ab1ad03d102cf083377266f0cd9dace",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "a89e70b1464c68370238e03903519416bdc0dbe0391311db9521a9ddcb6a37db",
+          "occurrence": 1
+        }
+      ],
+      "scope": "file-level conservative all indexed live reuses"
+    },
+    {
+      "id": "N18-03",
+      "research": "docs/research/batch-15-findings.md",
+      "erratum_sha256": "9f8cff6087b17e427794b4a2db388934aff06ce17217600fe6a3ab135edab1b3",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "436e341d3e034ecb527c516bccd08ffdf657ed9083ec614a2d645edf11662f8a",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "48a7d106e334194c9d04ef8a18827c537836bf317208cb597044ebacd61d25b1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ce1a1e43e0569f6e1c756486af88c06c176073b4bb54b0f49d54f22c01f3717c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d089ab79bc0d08a83091449764cb5b0cfa8feb1e945b7e2cff7f4018755bb5ca",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f01cbd3bf7f2e2d1308787b64b9aed853b25fe53e95dc55889c65df7fe89ea3d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "89720593df04f99cae8f7f3fdbec7df9345dffe6ed101c093d849419d9a01e12",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "d790b59075c4f167de018dfa4145fe9d871097263b4a9546829aec4fb1b36f29",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "82375eb6fdf910486b15523ada2c15cbc15ce1e53154f2948e1d8dacca82a9f6",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "99f8bc6ac854b3e5057bfe9db426c19ab0cded476566c3efbbc6deee33af9757",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "1199f3727a68b16a9d03f953450933a1f29da4947914548f627ad7e5983f9387",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "17c15f5f1f40b9cd6deb2e89d3f57780f4502bacdd26979cbe402245b4b72680",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "39d1e9f124428d299a4ff6f0521ad0d5e01dd6aaf716a392b47a4a6c449ade42",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "4ba0b88af2dd7f20ad41da393c52b8d3a1edf4d78b0592f223e31f105586006c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "cabf5aee2655802c5ef3ad5b10b876b67ffa00c2f0136f7d98810ca3f1cbff56",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "8efd37bd44482a5f869330bef18858af2198e263a13786f5002fbf6deb505970",
+          "occurrence": 1
+        }
+      ],
+      "scope": "file-level conservative all indexed live reuses"
+    }
+  ]
+}

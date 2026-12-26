@@ -1,0 +1,24 @@
+PASS positive exact, indirect, nested and batch citations
+PASS reject lost binding FR330_MISSING_OR_EXTRA_REUSE
+PASS reject duplicate binding FR330_MISSING_OR_EXTRA_REUSE
+PASS reject unreviewed FR330_UNREVIEWED_CITATION
+PASS reject wrong amendment FR330_MISSING_OR_EXTRA_REUSE
+PASS reject unhashable field FR330_DISPOSITION_TYPE
+PASS reject boolean schema FR330_CITATION_SCHEMA
+PASS reject extra field FR330_CITATION_SCHEMA
+PASS reject new citation FR330_CITATION_DRIFT: review candidate index, do not auto-approve
+PASS reject changed erratum FR330_AMENDMENT_DRIFT: missing or changed erratum
+PASS reject missing nested erratum FR330_AMENDMENT_DRIFT: missing or changed erratum
+PASS all FR330 fixture cases; no semantic review implied
+PASS actual checked-out registry (396, 66, 1025)
+PASS reject one ledger live reuse omitted FR330_LEDGER_REUSE_MISSING
+PASS reject one ledger correction omitted FR330_LEDGER_CORRECTION_MISSING N18-03 batch-15-findings.md
+PASS reject bool occurrence FR330_CITATION_DRIFT: review candidate index, do not auto-approve
+PASS reject float occurrence FR330_CITATION_DRIFT: review candidate index, do not auto-approve
+PASS reject float line FR330_CITATION_DRIFT: review candidate index, do not auto-approve
+PASS reject tuple citations FR330_TABLE_TYPE
+PASS reject list notice FR330_CITATION_SCHEMA
+PASS reject bool live reuse FR330_LEDGER_REUSE_MISSING
+PASS reject float live reuse FR330_LEDGER_REUSE_MISSING
+PASS reject float erratum end FR330_AMENDMENT_DRIFT: missing or changed erratum
+PASS reject list amendment notice FR330_AMENDMENT_SCHEMA

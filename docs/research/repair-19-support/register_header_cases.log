@@ -1,0 +1,11 @@
+positive: healthy registry passes static preflight and warm schedule
+negative: schema: REGISTER_HEADERS has no required row for reviewed-dependencies.tsv
+negative: schema: REGISTER_HEADERS has no required row for reviewed-scopes.tsv
+negative: schema: REGISTER_HEADERS has no required row for reviewed-operands.tsv
+negative: schema: REGISTER_HEADERS names an unregistered file unknown.tsv
+negative: schema: REGISTER_HEADERS row reviewed-dependencies.tsv must name the exact reviewed columns in order
+negative: schema: REGISTER_HEADERS row reviewed-operands.tsv must name the exact reviewed columns in order
+negative: schema: REGISTER_HEADERS keys must be exact file-name strings
+negative: schema: REGISTER_HEADERS must be a dict, not NoneType
+positive: restored original exact domain and identity passes
+8 bad register headers rejected

@@ -1,0 +1,5 @@
+PASS cage_projection_check.py unchanged: exit 0, 'all checks pass'; planted: exit 1, '1 checks FAIL'
+PASS cage_zero_check.py unchanged: exit 0, 'all checks pass'; planted: exit 1, '1 checks FAIL'
+PASS kurtosis_replicate_check.py unchanged: exit 0, 'all checks pass'; planted: exit 1, '1 checks FAIL'
+PASS flip_price_check.py unchanged: exit 0, 'all checks pass'; planted: exit 1, '1 checks FAIL'
+FAILS 0

@@ -1,0 +1,4 @@
+CRASH REGISTER_HEADERS -'reviewed-dependencies.tsv' | full_check EXCEPTION KeyError: 'reviewed-dependencies.tsv'
+CRASH REGISTER_HEADERS -'reviewed-scopes.tsv' | full_check EXCEPTION KeyError: 'reviewed-scopes.tsv'
+CRASH REGISTER_HEADERS -'reviewed-operands.tsv' | full_check EXCEPTION KeyError: 'reviewed-operands.tsv'
+920 edits of 7364 (worker 5 of 8); 3 crashes; tables put back: no crash after; the same objects, holding the same objects

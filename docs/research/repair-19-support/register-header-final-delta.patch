@@ -1,0 +1,95 @@
+--- pre-header/docs/plans/workflow.py
++++ final/docs/plans/workflow.py
+@@ -2309,7 +2309,7 @@
+         bad += table_shape(n,t,typ,"a well-formed typed policy row",f)[0]
+     if not isinstance(MAP_TRACK,re.Pattern):
+         bad.append("schema: MAP_TRACK must be the reviewed map-work classification pattern")
+-    return bad
++    return bad + register_header_errors()
+ 
+ 
+ def schema(G, DL, ct):
+@@ -3487,13 +3487,41 @@
+ 
+ # These registers are a one-time reviewed amendment, independent of the graph and its generated mirror.
+ # They are read, never regenerated, by this checker or a mutation. Approval changes are explicit plan edits.
+-REGISTER_HEADERS = {
+-    "reviewed-dependencies.tsv": ("consumer", "prerequisite", "relation", "source", "meaning", "scope"),
+-    "reviewed-scopes.tsv": ("node", "family", "lineage", "role", "source", "purpose"),
+-    "reviewed-operands.tsv": ("consumer", "operand", "role", "scope", "source"),
+-}
++def _required_register_headers():
++    # Independent file/column contract, not reconstructed from a candidate header map.
++    return {
++        "reviewed-dependencies.tsv": ("consumer", "prerequisite", "relation", "source", "meaning", "scope"),
++        "reviewed-scopes.tsv": ("node", "family", "lineage", "role", "source", "purpose"),
++        "reviewed-operands.tsv": ("consumer", "operand", "role", "scope", "source"),
++    }
++
++REGISTER_HEADERS = _required_register_headers()
++
++
++def register_header_errors():
++    """Validate the whole header registry before any row reader or identity walk consumes it."""
++    if type(REGISTER_HEADERS) is not dict:
++        return ["schema: REGISTER_HEADERS must be a dict, not " + type(REGISTER_HEADERS).__name__]
++    want = _required_register_headers()
++    if any(type(k) is not str for k in REGISTER_HEADERS):
++        return ["schema: REGISTER_HEADERS keys must be exact file-name strings"]
++    bad = []
++    for fn in sorted(set(want) | set(REGISTER_HEADERS)):
++        if fn not in REGISTER_HEADERS:
++            bad.append("schema: REGISTER_HEADERS has no required row for " + fn)
++        elif fn not in want:
++            bad.append("schema: REGISTER_HEADERS names an unregistered file " + fn)
++        elif (type(REGISTER_HEADERS[fn]) is not tuple
++                or any(type(x) is not str for x in REGISTER_HEADERS[fn])
++                or REGISTER_HEADERS[fn] != want[fn]):
++            bad.append("schema: REGISTER_HEADERS row " + fn + " must name the exact reviewed columns in order")
++    return bad
++
++
+ def load_registers():
+-    rows, failures = {}, []
++    rows, failures = {}, register_header_errors()
++    if failures:
++        return rows, failures
+     for fn, header in REGISTER_HEADERS.items():
+         try:
+             with Path(__file__).with_name(fn).open(newline="") as h:
+@@ -3764,7 +3792,7 @@
+             return hashlib.sha256(Path(__file__).with_name(fn).read_bytes()).hexdigest()
+         except (OSError,ValueError,TypeError) as e:
+             return ("unreadable", type(e).__name__)
+-    register_id = [(fn, file_identity(fn)) for fn in sorted(set(REGISTER_HEADERS) |
++    register_id = [(fn, file_identity(fn)) for fn in sorted(set(_required_register_headers()) |
+                    {"reviewed-source-claims.tsv", "inventory.md", "shared-rules.md", "conversion-track.md", "map-track.md"}, key=repr)]
+     # Serialization is only a same-process cache fingerprint, never an authorization token or an unpickle.
+     # Code-backed lambda declarations are separately represented; every semantic value remains in the identity.
+@@ -6096,6 +6124,17 @@
+     for what, table, edit, want in SCHEMA_CASES:
+         report("A malformed oracle or contract row is exactly one named schema error, never read: %s" % what,
+                *schema_case(table, edit, want))
++    for fn in _required_register_headers():
++        report("A missing reviewed-register header row is a named schema refusal: " + fn,
++               *schema_case(REGISTER_HEADERS, lambda t,fn=fn: t.pop(fn),
++                            "schema: REGISTER_HEADERS has no required row for " + fn))
++    header_fn = "reviewed-dependencies.tsv"
++    report("A changed reviewed-register column sequence is a named schema refusal",
++           *schema_case(REGISTER_HEADERS, lambda t: t.__setitem__(header_fn, t[header_fn][::-1]),
++                        "schema: REGISTER_HEADERS row " + header_fn + " must name the exact reviewed columns in order"))
++    report("An undeclared reviewed-register file is a named schema refusal",
++           *schema_case(REGISTER_HEADERS, lambda t: t.__setitem__("unknown.tsv", ("id",)),
++                        "schema: REGISTER_HEADERS names an unregistered file unknown.tsv"))
+     # a row of a table that is rebound, not edited in place: a tuple, or VALID, which REASON_STATUSES rows hold
+     REBOUND_CASES = [
+         ("a declaration field given as a number", "DECL_FIELDS", lambda t: t + (5,),
+@@ -6113,6 +6152,8 @@
+         finally:
+             globals()[name] = saved
+         return got == [want] and sim_got == want, "%s; simulate: %s" % (got[:2], sim_got)
++    REBOUND_CASES.append(("a reviewed-register header table rebound to None", "REGISTER_HEADERS", lambda t: None,
++                          "schema: REGISTER_HEADERS must be a dict, not NoneType"))
+     for what, name, make, want in REBOUND_CASES:
+         report("A malformed oracle or contract row is exactly one named schema error, never read: %s" % what,
+                *guarded([], lambda name=name, make=make, want=want: rebound(name, make, want)))

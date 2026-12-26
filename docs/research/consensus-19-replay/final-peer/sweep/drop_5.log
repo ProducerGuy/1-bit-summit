@@ -1,0 +1,8 @@
+SHA256 8a631e02b30d847bb9e970fa0e3ad85a20a017c9ae9b8c8a213905ed0970583f worker 5 of 8
+PASS baseline
+progress 50 last ordinal 397
+progress 100 last ordinal 797
+progress 150 last ordinal 1197
+progress 200 last ordinal 1597
+progress 250 last ordinal 1997
+dependencies dropped 295 of 2362 accepted under M1 0 accepted and changing meaning 0 with an exception 0 ordinal range (5, 2357)

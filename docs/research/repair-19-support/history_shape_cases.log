@@ -1,0 +1,13 @@
+positive: valid immutable record chain
+malformed history refused by field: primary_recipes
+malformed history refused by field: stage_checkpoints
+malformed history refused by field: start_kinds
+malformed history refused by field: FIRST_QUAL_start
+malformed history refused by field: FIRST_QUAL_source
+malformed history refused by field: F2_start
+malformed history refused by field: F2_source
+malformed history refused by field: awards
+malformed history refused by field: statuses
+malformed history refused by field: candidates
+malformed history refused by field: start_kinds
+No model runs.

@@ -1,0 +1,9 @@
+all common-start consumers, selected confirmation and freeze bind: P0rtn
+all common-start consumers, selected confirmation and freeze bind: P0cov
+all common-start consumers, selected confirmation and freeze bind: P1
+outside-domain A4.6 start refused: P2
+outside-domain A4.6 start refused: P4
+outside-domain A4.6 start refused: P5
+outside-domain A4.6 start refused: P6
+two conflicting shared-start fixture choices refused
+failed selected P1 cannot substitute even if other starts pass; E_init independent

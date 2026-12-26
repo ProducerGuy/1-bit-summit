@@ -360,3 +360,8 @@ Reasons: new evidence principally improves decision design and highlights uncert
 5. Add a close-pair results table to the project register for every proxy study, with row provenance, selection policy, score scale, matched artifact, pair filters and cluster unit. Pooled accuracy or correlation is never a substitute for the relevant decision estimand. Distinguish actual data recovery from abstract discovery; publish null fields for unknown metrics.
 
 End of independent report. All included scripts operate on bytes or recorded tables/synthetic examples only. No model training, inference or benchmark run was performed. The archive contains no fabricated model headers, tokenizer JSON, or corpus overlap results.
+
+
+## Erratum (consensus 19): archived header reader
+
+The historical model_bytes_audit.py is unsafe for adoption without repair. The archived reader did not reject all of duplicate tensor/field/metadata members, boolean or float dimensions/offsets, unsupported dtypes and non-string metadata. These omissions do not establish a discrepancy in any particular recorded public header; they establish missing validation. Preserve the original historical file and logs. The independent current synthetic reference is `../../scripts/tools/strict_safetensors_header.py`, whose malformed/valid cases are in `consensus-19-replay/science_regressions.py`. B1 must reject invalid headers before reading or hashing tensor payloads; this parser is not a complete production file-identity gate.

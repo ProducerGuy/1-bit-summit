@@ -1,7 +1,9 @@
 """Toy test: a layer's error only matters where inputs are used AND where later layers read.
 Matrix W (m x d). Inputs span k_in directions; downstream reads k_out output directions.
-Claim: an equivalent matrix exists with at least m*d - k_out*k_in + G entries at +-group scale,
-so redundancy from the two sides multiplies. Error is measured on held-out inputs, as read downstream."""
+At a finite LP vertex with p positive caps and equality rank k, at least m*d - k + p
+coordinates are at their cap (including zero caps). The printed m*d - k_out*k_in + G
+column is the full-rank, all-positive-cap reference, not an unconditional theorem.
+Error is measured on held-out inputs, as read downstream."""
 import numpy as np, sys
 from scipy.optimize import linprog
 from scipy.sparse import csr_matrix, hstack, vstack, identity, kron

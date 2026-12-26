@@ -1,0 +1,21 @@
+workflow SHA256 8a631e02b30d847bb9e970fa0e3ad85a20a017c9ae9b8c8a213905ed0970583f
+PASS two genuine predecessor schedules
+FAIL unknown enormous version with genuine prior T4 expected AWARD_NOT_ISSUED got ValueError without stable code: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_in
+PASS short missing version T4 expected AWARD_NOT_ISSUED got AWARD_NOT_ISSUED: the T4 award of version v3 was never issued
+PASS leading zero version T4 expected BAD_AWARD got BAD_AWARD: an invalid award fixture: T4='v03' (current, or an earlier version v1, v2, ...)
+FAIL unknown enormous version with genuine prior T8 expected AWARD_NOT_ISSUED got ValueError without stable code: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_in
+PASS short missing version T8 expected AWARD_NOT_ISSUED got AWARD_NOT_ISSUED: the T8 award of version v3 was never issued
+PASS leading zero version T8 expected BAD_AWARD got BAD_AWARD: an invalid award fixture: T8='v03' (current, or an earlier version v1, v2, ...)
+PASS not a version object expected PRIOR_TYPE got PRIOR_TYPE: the prior fixture must be an earlier simulated Schedule, not dict
+PASS closed mapping first, no model runs expected FIXTURE_TYPE got FIXTURE_TYPE: the selected fixture must map nodes to values, not list
+PASS unconditional owner decision not applicable expected BAD_CONDITIONAL got BAD_CONDITIONAL: NOT_APPLICABLE on an unconditional decision: D1
+PASS reopen issued primary task expected INHERITED_REWRITE got INHERITED_REWRITE: a later version rewrites the inherited record of A5.lfm2.conv
+PASS reopen issued disposition expected INHERITED_REWRITE got INHERITED_REWRITE: a later version rewrites issued primary disposition DISP.lfm3
+PASS input cannot be forced expected FORCE_INPUT got FORCE_INPUT: a input is issued or not; only BLOCKED may be forced on it: X4_READY
+PASS inconsistent shared start choice expected START_CONFLICT got START_CONFLICT: conflicting fixture choices for the one issued START_SEL certificate
+PASS map-guided start outside canonical common set expected BAD_START got BAD_START: START_SEL for A4.6 selects a canonical floor or P1, not P5
+PASS attempt retry after successful disposal expected BAD_RETRY got BAD_RETRY: primary retry A5.lfm2.conv has no live exhausted-technical attempt with remaining authority
+PASS terminal-first alongside actual scorer verdict expected TERMINAL_CONFLICT got TERMINAL_CONFLICT: conflicting events: a terminal-first control and another event on DISP.lfm2
+PASS terminal-first no score permitted
+PASS disposed primary persists across subsequent attempt
+Cases 19 failures 2

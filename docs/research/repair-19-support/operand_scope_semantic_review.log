@@ -1,0 +1,14 @@
+Exact family reference identities tested: 68 and exact named comparison identities: 9
+Existing exact operand rows viewed: 677 {'subject': 182, 'admitted data': 225, 'reference teacher': 68, 'atlas or floor': 112, 'comparison file': 9, 'initializer': 36, 'admitted tool': 35, 'teacher output': 8, 'candidate data': 2}
+Existing exact scope rows viewed: 693 {'dev': 300, 'evaluator': 54, 'steward_priv': 32, 'reserve_audit': 1, 'replicator': 32, 'declass': 98, 'owner': 30, 'auditor': 11, 'fmap_lfm2': 38, 'fmap_lfm3': 38, 'adjudicator': 47, 'control': 6, 'h_author': 3, 'H': 3}
+Identity/role consistency findings: []
+PASS conversion-track.md:328 A1.7 SYNTH_FIX admitted data omission refuses: ['catalogue: A1.7 must bind SYNTH_FIX as its admitted data (its reviewed operand contract)']
+PASS conversion-track.md:602 A4.6 X4_READY atlas or floor omission refuses: ['catalogue: A4.6 must bind X4_READY as its atlas or floor (its reviewed operand contract)']
+PASS conversion-track.md:602 A4.6einit X4_READY atlas or floor omission refuses: ['catalogue: A4.6einit must bind X4_READY as its atlas or floor (its reviewed operand contract)']
+PASS protected H panel port H_CONFIRM.qwen H_ADMIT.qwen
+PASS protected H panel port H_CONFIRM.lfm2 H_ADMIT.lfm2
+PASS protected H panel port H_CONFIRM.lfm3 H_ADMIT.lfm3
+PASS exact X4 typed producer and readers {'what': 'a delivered X4 certificate', 'kind': 'input', 'deps': [], 'producers': ['B12']}
+PASS X4 mutation status-only ['producer B8.role of X4_READY does not emit kind x4_role_weights_qwen', "emitters of kind x4_role_weights_qwen not listed by ['X4_READY']: ['B12']", 'oracle E016: A4.6 must rest on B12', "catalogue: interface X4_READY has producers ['B8.role'], catalogued ['B12']", "reviewed dependency: ('X4_READY', 'B12', 'producer') expected ('x4_role_weights_qwen', 'qwen/none'), got None"]
+PASS X4 mutation no emitted artifact ['producer B12 of X4_READY does not emit kind x4_role_weights_qwen', "catalogue: the signature of B12 differs in outputs: graph ('task', 'dev', 'qwen', 'none', ('fwd', 'readD'), ('RA_map',), None, ()), catalogued ('task', 'dev', 'qwen', 'none', ('fwd', 'readD'), ('RA_map',), None, ('x4_role_weights_qwen',))"]
+Final findings []

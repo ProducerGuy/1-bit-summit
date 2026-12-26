@@ -53,8 +53,8 @@ Teacher Qwen3-1.7B averages 58.24, the 1-bit model 40.88.
 
 - Two benchmarks carry 44% of the loss: multi-step mathematics answered directly (MATH-500) and tool calling (BFCL v3). With general knowledge (MMLU-Redux) it is 58%.
 - Instruction following and short commonsense reasoning (IFEval, MuSR) are nearly intact at 90%.
-- A step of five points of retention is 2.9 points of average score, or 29 points summed over the ten benchmarks. Recovering half of the MATH-500 loss and a quarter of the BFCL loss would be one full step.
-- At this size the ternary release scores 20 points above the 1-bit release on MATH-500 and 16 on BFCL v3. The two benchmarks where the ternary release scores furthest above the 1-bit release are the same two the 1-bit release loses most; the two files are separately trained, so the third level is not shown to be the cause.
+- A step of five points of retention is 2.9 points of average score, or 29 points summed over the ten benchmarks. Recovering half of the MATH-500 loss and one quarter of the BFCL loss would give a point sum of 39.6/2+36.9/4 = 29.025, against 0.05*582.4 = 29.12 for five retention points. That is a hypothetical 4.984 retention-point gain if all other scores and the reference stay fixed, not a measured full step or a current rung.
+- At this size the ternary release scores 20 points above the 1-bit release on MATH-500 and 16 on BFCL v3. The two benchmarks where the ternary release scores furthest above the 1-bit release are the same two the 1-bit release loses most; the two files are separate released checkpoints with no matched intervention, so the third level is not shown to be the cause.
 
 ## 4. How the damage changes with size
 
@@ -67,7 +67,7 @@ Retention of the 1-bit models on the four largest losses.
 | MMLU-Redux | 65% | 74% | 79% | 89% |
 | GSM8K | 80% | 95% | 95% | 97% |
 
-- Every one of them recovers with size. The 27B column is scored with thinking on, on a newer base, so it shows direction only.
+- The measured pattern generally improves with size, except MATH-500 falls from 79% at 4B to 78% at 8B, and GSM8K is flat between those two sizes. The 27B column is scored with thinking on, on a newer base, so it shows direction only.
 - Below 4B the loss in mathematics and tool calling is steep. From 4B to 1.7B, MATH-500 retention falls from 79% to 46%. Our targets sit at 1.7B and below.
 - At 27B what still lags is a different list: tau2-Bench 74%, MMMU-Pro 76%, IFBench 77%, LiveCodeBench 87%, MuSR 88% (table 14). Long agentic tasks and vision replace mathematics as the weak points.
 
@@ -87,14 +87,14 @@ PrismML's table 7, relative to the same-size Qwen3.5 baseline.
 - At 2B the converted model beats its own teacher on GSM8K (80.74 against 65.96), HumanEval+ (50.00 against 45.12), MBPP+, IFEval and IFBench (table 6).
 - The published 2B ternary student exceeds its reference on these scores, which makes the training data, teacher, objective, optimizer, inductive bias, calibration, test settings and exposure plausible hypotheses. The gain identifies none of them: a student trained only on teacher outputs can outperform that teacher on held-out tasks. The aggregate does not establish a larger teacher, independent correct labels, or which aspect of the recipe caused it. It is evidence for that ternary configuration, not for strict 1-bit retention or an identified repair.
 - What stays lost even there is knowledge: GPQA Diamond 39.60 against 58.48, MMLU-Redux 67.60 against 79.39.
-- In this generation mathematics and tool calling are repaired and knowledge is not. That is the reverse of where the first-generation 1-bit model stands.
+- In this separately released generation, mathematics and tool-calling retention is comparatively higher while knowledge lags. These scores do not identify a repair of a given checkpoint.
 
 ## 6. What this says for our targets
 
-- At 1.7B and 1-bit, the damage is concentrated: exact multi-step computation, structured tool calls, then stored knowledge. Fluency and instruction following survive.
-- The two largest losses are the ones PrismML itself later repaired in ternary at 2B, by a recipe these scores do not identify. So they are repairable in principle at this size, in ternary. Whether they are repairable at 1 bit is not shown anywhere in these documents.
-- Knowledge is the loss that no released model has recovered at small size.
-- On the same suite the full-precision LFM2 1.2B averages 41.08, with MATH-500 42.2, BFCL v3 26.4 and IFEval 77.5 (table 9 of the 1-bit whitepaper). Its teacher profile is already weak on tool calling and strong on instruction following, so a converted LFM2 will lose its points in different places than Qwen does.
+- In this 1.7B 1-bit comparison, the measured benchmark losses are concentrated in mathematics, tool calling and MMLU-Redux. IFEval retains 90%; fluency itself is not measured. The table cannot localize the affected internal computation.
+- The two largest losses correspond to task categories with relatively high scores in the separate 2B ternary release. This establishes retention for that configuration, not repair of the earlier checkpoint, a causal recipe, or the attainable result at strict 1 bit.
+- Knowledge remains a weak category in the cited small releases; this table does not establish a limit for other recipes or releases.
+- On the same suite the full-precision LFM2 1.2B averages 41.08, with MATH-500 42.2, BFCL v3 26.4 and IFEval 77.5 (table 9 of the 1-bit whitepaper). Its teacher profile is already weak on tool calling and strong on instruction following, which motivates a hypothesis of a different damage pattern in converted LFM2; it is not measured by these parent scores.
 
 ## 7. Limits of this table
 

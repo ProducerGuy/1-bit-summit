@@ -317,3 +317,8 @@ The "before" figures were written into the notes before any reading this batch.
 - Line 106 is not an example of a zero remainder: with every part active the decomposition recovers 82.4% (line 81), so it does not belong in that list.
 - Line 260: the vocabularies are Qwen3 151,936, LFM2 65,536 and LFM3 128,000 (LFM3's configuration). LFM3's `tokenizer.json` was not read in batch 14 (`batch-14-findings.md`, line 61), so it was not checked.
 - See also the erratum in `batch-15-comparison.md` (consensus 18) for line 255.
+
+
+## Erratum (consensus 19): section 2D reserve evidence
+
+Section 2D is historical exploratory evidence only. Its reserve-derived importance weighting, tuning and selection instructions are superseded. Fit map-derived effects only on permitted D splits; train conversion on admitted T and its authorized teacher streams only; select on approved V_select and authorized D diagnostics only under the frozen task-specific rule. V_audit, R and H, and derivative feature labels, rankings, teacher outputs or per-item decisions from those contexts, never enter training or selection. H is opened only under its confirmation contract. Only the approved release ports described in shared-rules can leave an audit. This erratum does not prohibit map-guided training on independent admitted development/training material under A4.7. Together with the earlier 1D and 1G erratum, it identifies the correction for the affected historical citations, subject to independent reviewer acceptance.

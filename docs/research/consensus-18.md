@@ -624,3 +624,8 @@ Not run, because they do not test the plan or checker: the second reviewer's ful
 6. Check that every "Erratum (consensus 18)" names a correct line and value.
 7. Decide or return each design item in `design-questions-consensus-18.md`.
 8. Confirm or return each of the 39 entries awaiting you, and read the repair commit in full.
+
+
+## Erratum (consensus 19): FR-256 replay provenance
+
+The FR-256 stage of `consensus-18-replay/archive_numbers.py` originally printed the supplied percentages rather than reconstructing the statistic. The corrected replay now reads the recorded candidate transcription in `batch-14-second-reviewer-support/s191_transcription.csv` and independently enumerates unordered pairs, excluding exact score ties and counting proxy ties as half agreement. For Qwen, strict less than two points gives 175.5/256 = 68.554688%; inclusive at most two gives 185.5/266 = 69.736842%. For Devstral the corresponding values are 217.5/327 = 66.513761% and 224.5/334 = 67.215569%. The values in the first reviewer's corrected assertion were right; the claimed recomputation was not. This is a replay from an archived transcription, not a fresh measurement or reading of the source's original figure.

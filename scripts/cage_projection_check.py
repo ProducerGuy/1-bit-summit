@@ -17,6 +17,7 @@
 # Every returned point passes a separate certificate in cap units: the cap, the radius to a relative tolerance, and
 # the nearest-point (KKT) conditions.
 import itertools
+from fractions import Fraction
 import math
 import numbers
 import numpy as np
@@ -43,7 +44,13 @@ def _real(x, name):
 def _inputs(y, c, r2):
     """Validated inputs and the problem in cap units: (y, c, r2, rho). The request is refused, by name, if it is
     infeasible (r^2 > n c^2, with n c^2 evaluated as float(n) * c * c) or cannot be written in cap units."""
-    y = np.asarray(y, dtype=float)
+    try:
+        raw_y = np.asarray(y)
+        if raw_y.dtype.kind not in "iuf":
+            raise ValueError("y is not a real numeric vector")
+        y = np.asarray(raw_y, dtype=float)
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError("y must be a nonempty finite real numeric vector") from None
     if y.ndim != 1 or len(y) == 0 or not np.all(np.isfinite(y)):
         raise ValueError("y must be a nonempty finite vector")
     c = _real(c, "the cap")
@@ -63,7 +70,13 @@ def _inputs(y, c, r2):
 def certify(w, y, c, r2):
     """Separate certificate of a returned point, in cap units. Raises a named RuntimeError on any failure."""
     y, c, r2, rho = _inputs(y, c, r2)
-    w = np.asarray(w, dtype=float)
+    try:
+        raw_w = np.asarray(w)
+        if raw_w.dtype.kind not in "iuf":
+            raise ValueError("point is not a real numeric vector")
+        w = np.asarray(raw_w, dtype=float)
+    except (TypeError, ValueError, OverflowError):
+        raise RuntimeError("certificate: point must be a finite real numeric vector") from None
     n = len(y)
     if w.shape != y.shape or not np.all(np.isfinite(w)):
         raise RuntimeError("certificate: the point must be a finite vector of the length of y")
@@ -74,30 +87,41 @@ def certify(w, y, c, r2):
     tol = KAPPA * n * EPS
     u = w / c
     au = np.abs(u)
-    if np.any(au > 1.0):
+    if np.any(np.abs(w) > c):
         raise RuntimeError("certificate: a coordinate exceeds the cap")
     if abs(math.fsum((u * u).tolist()) - rho) > tol * rho:
         raise RuntimeError("certificate: the squared norm misses r^2 (cap units: %r against %r)"
                            % (math.fsum((u * u).tolist()), rho))
     a = np.abs(y)
     nz = a > 0
-    if np.any(u[nz] * y[nz] < 0):
+    # Sign agreement must be checked on the original nonzero values, not a product
+    # that can underflow to negative zero (or on w/c, which can round to zero).
+    nz_both = nz & (w != 0)
+    if np.any(np.signbit(w[nz_both]) != np.signbit(y[nz_both])):
         raise RuntimeError("certificate: a nonzero coordinate of y changed sign")
     m = int(nz.sum())
     if m <= rho:
         # the support cannot reach the radius: it is saturated, and the zero coordinates follow the fixed rule
-        if np.any(au[nz] != 1.0):
+        if np.any(np.abs(w[nz]) != c):
             raise RuntimeError("certificate: the support must be saturated when it cannot reach the radius")
         fill = u[~nz]
-        if np.any(fill < 0):
+        if np.any(w[~nz] < 0):
             raise RuntimeError("certificate: a zero coordinate of y must take sign + (the tie rule)")
         full = int(np.argmax(fill < 1.0)) if np.any(fill < 1.0) else len(fill)
-        if np.any(fill[full + 1:] != 0):
+        if np.any(w[~nz][full + 1:] != 0):
             raise RuntimeError("certificate: zero coordinates must be filled in index order")
+        # A coordinate with no prescribed remainder must be exactly zero in raw units.
+        allowed = max(0.0, rho - m)
+        for i, value in enumerate(w[~nz]):
+            want = math.sqrt(min(1.0, max(0.0, allowed - i)))
+            if want == 0.0 and value != 0:
+                raise RuntimeError("certificate: no prescribed remainder for a zero coordinate")
+            if want > 0.0 and abs(abs(value) / c - want) > tol * want + SUB / c + SUB:
+                raise RuntimeError("certificate: prescribed fill magnitude not met")
         return
-    if np.any(u[~nz] != 0):
+    if np.any(w[~nz] != 0):
         raise RuntimeError("certificate: zero coordinates of y must stay zero while the support reaches the radius")
-    sat = nz & (au == 1.0)
+    sat = nz & (np.abs(w) == c)
     free = nz & ~sat
     if not free.any():
         # Every support coordinate at the cap: its squared norm is exactly m, so the radius test above has already
@@ -124,9 +148,11 @@ def certify(w, y, c, r2):
     if sat.any():
         if a[sat].min() < top:
             raise RuntimeError("certificate: a saturated coordinate lies below the water level")
-        with np.errstate(over="ignore"):
-            level = (t + nf * res) * (np.float64(a[sat].min()) / top)
-        if level < 1 - tol:
+        # Compare the water-level inequality without overflow in a_sat/top
+        # or underflow in either product.
+        level = Fraction(float(t + nf * res)) * Fraction(float(a[sat].min()))
+        threshold = Fraction(float(top)) * Fraction(1 - tol)
+        if level < threshold:
             raise RuntimeError("certificate: a saturated coordinate lies below the water level" if t > 0 else
                                "certificate: unsaturated coordinates are zero although their |y| is not negligible")
 
@@ -262,8 +288,12 @@ cases += bool(np.max(np.abs(w - [1.0, math.sqrt(0.5)])) <= KAPPA * 2 * EPS)
 # a support whose smallest-to-largest ratio underflows, with the large coordinates saturated: closed form (1, 0)
 # and (1, 0, 0), the small coordinates below the float range
 for yy in (np.array([1e200, 1e-200]), np.array([1e200, 1e-200, 1e-200])):
-    w = project(yy, 1.0, 1.0)
-    cases += bool(np.array_equal(w, np.eye(len(yy))[0]))
+    try:
+        w = project(yy, 1.0, 1.0)
+    except (ValueError, RuntimeError) as exc:
+        print(f"a feasible underflow-ratio control was refused: {exc}: FAIL")
+    else:
+        cases += bool(np.array_equal(w, np.eye(len(yy))[0]))
 # integers beyond the float range, as cap and as r^2: refused by name
 cases += refused(lambda: project(np.array([1.0, 2.0]), 10 ** 400, 1.0), ValueError)
 cases += refused(lambda: project(np.array([1.0, 2.0]), 1.0, 10 ** 400), ValueError)
@@ -369,7 +399,9 @@ minus = np.array([1.0, -math.sqrt(0.5), 0.0])   # the nearest point (1, sqrt(0.5
 ytie = np.array([1.0, 1.0 + 4 * EPS])   # r^2 = 2 - 4 EPS: the nearest point (sqrt(1 - 4 EPS), 1) saturates the larger
 rtie = 2.0 - 4 * EPS                    # |y|; swapped, the point stays within the radius and water-level tolerances
 swapped = np.array([1.0, math.sqrt(rtie - 1.0)])
-bad = [("zero vector at r^2 = 5e-13", np.zeros(3), y3, 1.0, 5e-13),
+bad = [("nonzero wrong-sign negative subnormal input", np.array([0.25]), np.array([-SUB]), 1.0, 0.0625),
+       ("nonzero wrong-sign positive subnormal input", np.array([-1e-10]), np.array([SUB]), 1.0, 1e-20),
+       ("zero vector at r^2 = 5e-13", np.zeros(3), y3, 1.0, 5e-13),
        ("zero vector at the FP16 subnormal cap", np.zeros(128), y128, c16, r16),
        ("one sign flipped", flip, y128, cn, rn),
        ("two unsaturated magnitudes swapped", swap, y128, cn, rn),
@@ -384,6 +416,12 @@ bad = [("zero vector at r^2 = 5e-13", np.zeros(3), y3, 1.0, 5e-13),
        ("a point of the wrong length", np.array([1.0, 0.0, 0.0]), np.array([1.0, 0.5]), 1.0, 1.0),
        ("a nonzero point at zero radius", np.array([1.0, 0.0]), np.array([3.0, -1.0]), 1.0, 0.0),
        ("a short support left unsaturated", short, np.array([1.0, 0.0, 0.0]), 1.0, 1.5),
+       ("one ULP below exact short-support saturation", np.array([math.nextafter(1.0, 0.0), math.sqrt(0.5)]),
+        np.array([1.0, 0.0]), 1.0, 1.5),
+       ("forbidden tiny negative zero-coordinate fill", np.array([1e150, -SUB]), np.array([1.0, 0.0]), 1e150, 1e150*1e150),
+       ("forbidden tiny positive zero-coordinate fill", np.array([1e150, SUB]), np.array([1.0, 0.0]), 1e150, 1e150*1e150),
+       ("forbidden tiny fill outside the index order", np.array([1e150, 1e150, 0., SUB]), np.array([1.,0.,0.,0.]), 1e150, 2*1e150*1e150),
+       ("forbidden tiny mass inside larger support", np.array([0.8e150, 0.6e150, SUB]), np.array([4.,3.,0.]), 1e150, 1e150*1e150),
        ("sign - on a zero coordinate of y", minus, np.array([1.0, 0.0, 0.0]), 1.0, 1.5),
        ("the smaller of two nearly equal |y| saturated", swapped, ytie, 1.0, rtie)]
 
@@ -400,7 +438,7 @@ def named(wb, yb, cb, rb):   # True only when the certificate refuses the point 
 
 caught = sum(named(wb, yb, cb, rb) for _, wb, yb, cb, rb in bad)
 right = all(not refused(lambda: certify(project(yy, 1.0, rr), yy, 1.0, rr), RuntimeError)
-            for yy, rr in ((yk, 2.0), (ytie, rtie)))
+            for yy, rr in ((yk, 2.0), (ytie, rtie), (np.array([-SUB]), 0.0625), (np.array([SUB]), 1e-20)))
 print(f"certificate: refuses {caught} of {len(bad)} wrong points ({', '.join(b[0] for b in bad)}); "
       f"accepts the closed form {right}")
 fails += caught != len(bad) or not right

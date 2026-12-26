@@ -1,0 +1,3 @@
+baseline: 426 checks, 0 failed
+FAILS table_shape: the table's type: 41 checks fail
+FAILS table_shape: a mapping's key a string: 13 checks fail

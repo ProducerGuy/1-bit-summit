@@ -1,0 +1,7 @@
+positive: warm baseline and exact graph clone both accepted
+warm cache rejected: SCHEMA B1
+warm cache rejected: DECLARATION B1
+warm cache rejected: SCHEMA B1
+warm cache rejected distinct container type: START_KINDS
+warm cache rejected distinct container type: START_PRODUCERS
+positive: original validated prior still accepted

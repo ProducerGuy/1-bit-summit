@@ -1,0 +1,9 @@
+PASS S1-6 rule 10 adds no rule beyond D4
+PASS S1-6 rule 10 states the unscored step
+PASS S1-7 PLAN CH5: the square of one
+PASS S1-7 conversion-track DA6: the square of one
+PASS S1-8 shared-rules: two runs set up separately, one harness version
+PASS S1-8 conversion-track: two runs set up separately, one harness version
+PASS S1-8 ruler-spec: two runs set up separately, one harness version
+PASS S1-9 PLAN: at most 29.3%
+FAILS 0

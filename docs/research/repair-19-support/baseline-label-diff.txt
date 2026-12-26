@@ -1,0 +1,34 @@
+Original PASS labels: 782
+Repaired graph PASS labels: 785
+Five aggregate counts changed; three new literal tests; no removed obligations.
+--- 5a4a999 PASS labels
+
++++ repaired graph PASS labels
+
+@@ -2 +2 @@
+
+-PASS Truth tables: each of 425 required components without a valid record, all others present, leaves its consumer unreached, and every consumer is reached on its control schedule without the cause (an H_ONLY consumer under its H_ONLY registration)
++PASS Truth tables: each of 429 required components without a valid record, all others present, leaves its consumer unreached, and every consumer is reached on its control schedule without the cause (an H_ONLY consumer under its H_ONLY registration)
+@@ -341 +341 @@
+
+-PASS INV 3D: every one of the 218 model operations binds exactly its reviewed operand contract; removing or repeating any operand of any row, or adding any foreign one (33017 additions, every operand another row binds), is refused by name
++PASS INV 3D: every one of the 238 model operations binds exactly its reviewed operand contract; removing or repeating any operand of any row, or adding any foreign one (64297 additions, every operand another row binds), is refused by name
+@@ -355 +355 @@
+
+-PASS P1-08 3B: the identity of an issued schedule covers every policy table by construction: an edit to any of the 143 tables (terminal reasons, conditional decisions, status vocabularies, derived tables and the operand contract included) is another identity, and restoring it restores the identity
++PASS P1-08 3B: the identity of an issued schedule covers every policy table by construction: an edit to any of the 159 tables (terminal reasons, conditional decisions, status vocabularies, derived tables and the operand contract included) is another identity, and restoring it restores the identity
+@@ -523,0 +524 @@
+
++PASS A malformed oracle or contract row is exactly one named schema error, never read: the table RECURSIVE given as a list
+@@ -540 +541 @@
+
+-PASS Every guarded case puts the reviewed tables back as the same objects: each policy table, catalogue and contract table (and its loaded namespace's binding), row and shared container (14530 containers, 685 of them held in more than one place, VALID inside REASON_STATUSES among them) holds exactly the objects it held before the cases
++PASS Every guarded case puts the reviewed tables back as the same objects: each policy table, catalogue and contract table (and its loaded namespace's binding), row and shared container (15496 containers, 723 of them held in more than one place, VALID inside REASON_STATUSES among them) holds exactly the objects it held before the cases
+@@ -653,0 +655,2 @@
+
++PASS Rejected fixture: FX-AW4 a T4 award version too long to convert to an integer
++PASS Rejected fixture: FX-AW5 a T8 award version too long to convert to an integer
+@@ -778 +781 @@
+
+-PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 209 restricted nodes, none of the 297 development nodes changes status except downstream of a registered release other than a receipt
++PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 214 restricted nodes, none of the 300 development nodes changes status except downstream of a registered release other than a receipt

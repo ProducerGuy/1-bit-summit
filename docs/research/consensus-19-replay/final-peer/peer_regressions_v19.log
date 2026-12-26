@@ -1,0 +1,37 @@
+workflow SHA256 8a631e02b30d847bb9e970fa0e3ad85a20a017c9ae9b8c8a213905ed0970583f
+catalogue SHA256 070d398b33db82fd44ebe51e266349e1082cb9026bfac1e670be1c17f4f9dd44
+PASS static clean
+PASS common map start P6: START_SEL for A4.6 selects a canonical floor or P1, not P6
+PASS common map start P5: START_SEL for A4.6 selects a canonical floor or P1, not P5
+PASS common map conflicts START_SEL: conflicting fixture choices for the one issued START_SEL certificate
+PASS legal common map P1
+PASS family calibration P0rtn
+PASS family calibration P0cov
+PASS lfm2 technical first not a successful conversion record
+PASS lfm2 successful retry
+PASS lfm2 replica keys identify successful retry
+PASS lfm2 owner stop prohibits later unstarted primary
+PASS lfm3 technical first not a successful conversion record
+PASS lfm3 successful retry
+PASS lfm3 replica keys identify successful retry
+PASS lfm3 owner stop prohibits later unstarted primary
+PASS lfm2 prior successful primary supports fresh and replay replicas
+PASS lfm2 only admitted shared static data is carried
+PASS lfm3 prior successful primary supports fresh and replay replicas
+PASS lfm3 only admitted shared static data is carried
+PASS policy mutation rejected: START_PRODUCERS P6
+   schema: START_PRODUCERS disagrees with the reviewed domain for P6
+PASS policy mutation rejected: START_PRODUCERS P0cov
+   schema: START_PRODUCERS disagrees with the reviewed domain for P0cov
+PASS policy mutation rejected: PRIMARY_RECORDS lfm2
+   schema: PRIMARY_RECORDS disagrees with the reviewed domain for lfm2
+PASS policy mutation rejected: PRIMARY_RECORDS lfm2
+   schema: PRIMARY_RECORDS disagrees with the reviewed domain for lfm2
+PASS policy mutation rejected: REFERENCE_BY_FAMILY unknown
+   schema: REFERENCE_BY_FAMILY disagrees with the reviewed domain for unknown
+PASS policy mutation rejected: START_CALIB_PORTS NO_NODE
+   schema: START_CALIB_PORTS disagrees with the reviewed domain for NO_NODE
+PASS policy mutation rejected: OP_ROLE BOGUS
+   schema: OP_ROLE row BOGUS names an unknown model operation, duplicate or unknown role
+PASS clean after mutation restoration
+27 checks passed

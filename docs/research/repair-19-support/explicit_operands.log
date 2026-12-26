@@ -1,0 +1,8 @@
+missing operand refused A1.7 SYNTH_FIX
+missing operand refused A4.6 X4_READY
+missing operand refused A4.6einit X4_READY
+missing artifact emission refused, even with regenerated contract producer B12 of X4_READY does not emit kind x4_role_weights_qwen
+blocked evidence stayed blocked SYNTH_FIX ['A1.7']
+blocked evidence stayed blocked B12 ['X4_READY', 'A4.6', 'A4.6einit']
+blocked evidence stayed blocked X4_READY ['A4.6', 'A4.6einit']
+no model jobs

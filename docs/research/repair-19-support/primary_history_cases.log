@@ -1,0 +1,17 @@
+lfm2 TECH→successful retry→inherited replica: exact successful version only
+lfm2 unstarted stopped conversion stays closed; independent floor remains lawful
+lfm3 TECH→successful retry→inherited replica: exact successful version only
+lfm3 unstarted stopped conversion stays closed; independent floor remains lawful
+KL+on-policy replicas inherit immutable static admission, generate their own current-student batches
+schema refused: START_PRODUCERS['P6']='NO_NODE'
+schema refused: START_PRODUCERS['P0cov']='RTN'
+schema refused: PRIMARY_RECORDS['lfm2']=PRIMARY_RECORDS['lfm2'][1:]
+schema refused: PRIMARY_RECORDS['lfm2']+=('NO_NODE',)
+schema refused: START_CALIB_KINDS.remove('P0cov')
+schema refused: START_CALIB_KINDS.add('NO_KIND')
+schema refused: START_CALIB_PORTS['NO_NODE']='CALIB_T.lfm2'
+schema refused: START_ROUTE_NODES.add('NO_NODE')
+schema refused: REFERENCE_BY_FAMILY['unknown']='RTN'
+schema refused: OP_ROLE['BOGUS']=['dev']
+schema refused: START_SEL_KINDS += ('P6',)
+No model runs.

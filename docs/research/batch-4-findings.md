@@ -448,3 +448,10 @@ Probabilities:
 
 **Erratum (consensus 18).** Line 229: BinaryLLM's figures show the opposite (87.17% kept from SmolLM-135M and 88.22% from LLaMA3-1.3B, `batch-2-second-reviewer.md`, lines 199 and 200), and ParetoQ's table is not monotonic in teacher strength. The claim rests on one cross-recipe comparison and is withdrawn.
 - See also the erratum in `batch-4-comparison.md` (consensus 18) for lines 219 and 236.
+
+
+## Erratum (consensus 19): algebraic equality is not finite-precision identity
+
+The original line 341's algebraic symmetry does not prove bit-identical implementation behavior. In FP32, sequential addition of (2^24, 1, -2^24) gives 0, whereas (2^24, -2^24, 1) gives 1 because the first ordering rounds the intermediate sum. Even power-of-two scaling across an arbitrary implementation requires representability, operation order, overflow/underflow, epsilon, accumulation and rounding checks. Exact real-arithmetic identity motivates a separately certified folded graph; it cannot replace the B3 parity or packed-file checks. The repair changes no previously measured value.
+
+The interpretations at lines 368, 385, 393 and 407 are hypotheses, not identified training histories or unique causal explanations. Compatibility of sampled tied rows with an untrained rounding pattern cannot establish that the released matrix was never trained; the blockwise tool-call intervention localizes sensitivity in that tested setting but does not uniquely identify the mechanism of all failed calls. No frozen training or selection step is chosen from this historical interpretation. See current PLAN U4, S4, D8 and ranked-work for the corrected scope.
