@@ -143,3 +143,10 @@ The first reviewer's second figure falls from 50% to 48%: a second public run at
 - The two announced Boole models (2B, and a 1-bit 27B) once their posts and weights are public.
 - The cause of the BFCL and HumanEval+ differences between the two harnesses. Only the first benchmark run on our ruler settles it.
 - The second reviewer's acquisition list (its section 5): the files it could not reach. The owner's PDFs of the PrismML reports are the largest item on it.
+
+**Erratum (consensus 18).**
+
+- Line 84: five benchmarks agree within 1.5 points (MATH-500, MBPP+, MMLU-Redux, MuSR and GSM8K), not six (also `batch-8-findings.md`, line 108).
+- Line 87: the magnitude growth from such a displacement is 13.4% to 29.4% (also `batch-8-findings.md`, line 201).
+- Line 60: only the 1.7B run (S108) gives a sign-change figure (0.034%); the 0.8B study's 14% counts ternary code changes (`batch-8-findings.md`, line 173), not sign reversals.
+- Filing: in the filed return, names were replaced by roles (lines 3, 189, 581, 583 and 600); the text is otherwise as delivered.

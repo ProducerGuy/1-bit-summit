@@ -1,8 +1,8 @@
-Graph: 655 nodes (10 authorization, 19 decision, 3 disposition, 174 input, 50 predicate, 3 receipt, 3 request, 347 task, 46 trophy), 2153 dependencies.
-Contract: 552d191bb63522da (recorded 552d191bb63522da).
+Graph: 655 nodes (10 authorization, 19 decision, 3 disposition, 174 input, 50 predicate, 3 receipt, 3 request, 347 task, 46 trophy), 2156 dependencies.
+Contract: 2240f7b1c9d485e0 (recorded 2240f7b1c9d485e0).
 PASS Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement
-  480 requirements, 218 independence and 15 no-wait obligations, 44 operation rules, 44 campaign rules, 10 release ports.
-PASS Truth tables: each of 480 required components without a valid record, all others present, leaves its consumer unreached
+  425 requirements, 144 independence, 12 no-wait and 45 absence obligations (each listed once; an absence is checked as both), 44 operation rules, 44 campaign rules, 10 release ports.
+PASS Truth tables: each of 425 required components without a valid record, all others present, leaves its consumer unreached, and every consumer is reached on its control schedule without the cause (an H_ONLY consumer under its H_ONLY registration)
 PASS rejects: G01 T1 without actual generation
 PASS rejects: G02 layout without the byte inventory
 PASS rejects: G03 the stock-runtime check under the data campaign
@@ -16,12 +16,14 @@ PASS rejects: G09 a T8 award feeds the T4 replication
 PASS rejects: G10 a child uses the parent's floor
 PASS rejects: G11 a technical failure counts as evidence
 PASS rejects: G12 the score rule loses core integrity in a contract copy
+PASS rejects: G12-graph the graph half of G12 on a valid contract: a scorer loses core integrity
 PASS rejects: G13 early recovery waits on proxy pilots
 PASS rejects: G14 the open role set emptied in a contract copy
 PASS rejects: G15 qualification reads the T8 award
 PASS rejects: G16 an unrelated recipient of a receipt
 PASS rejects: G17 a scorer moved to development
 PASS rejects: G17b a new role added to a contract copy of the role set and a scorer moved into it
+PASS rejects: G17b-graph the graph half of G17b on a valid contract: a scorer given an unregistered role
 PASS rejects: G18 an input's declared kind differs from the contract
 PASS rejects: G19 a missing scope field
 PASS rejects: G20 a strict packer without the actual layout
@@ -95,8 +97,8 @@ PASS rejects: J16 early recovery waits on the full map
 PASS rejects: J17 the proxy pilots wait on the full map
 PASS rejects: J18 the race's reserve audit waits on the full map
 PASS rejects: N11-01 PrismML stage 1 waits on the full map
-PASS rejects: N11-01 the engineering check waits on the full map
-PASS rejects: N11-01 a start generator waits on the map freeze
+PASS rejects: N11-01b the engineering check waits on the full map
+PASS rejects: N11-01c a start generator waits on the map freeze
 PASS rejects: N01 an LFM2 child built on a Qwen file
 PASS rejects: N02 a Qwen strict file enters the LFM2 file input
 PASS rejects: N03 the protected manifest moves to an open role and a forensic task reads it
@@ -199,262 +201,460 @@ PASS rejects: Y06b the guided arm starts from a legal candidate, not the selecte
 PASS rejects: Y06c the E_init treatment loses its map certificate
 PASS rejects: Y06d a later stage starts again from a start candidate
 PASS rejects: N11-02 a count added to the opaque manifest handle
+PASS rejects: U01 an unknown producer of an admission
+PASS rejects: U02 an unknown producer of a checkpoint chain
+PASS rejects: U03 a receipt contract row names an unknown source
+PASS rejects: U04 a disposition observes an unknown node
+PASS rejects: U05 a dangling dependency
 PASS rejects: F41 a trainer without its direct initializer
 PASS rejects: F42 a raw-only arm declares a teacher operation
 PASS rejects: F43 the verified-answer screen waits for the map
 PASS rejects: F44 a second producer of one registration kind
-PASS rejects: E01 a plain start generator waits for the map
-PASS rejects: E02 the further plain campaign waits for the map
+PASS rejects: RV-eb08246-E01 a plain start generator waits for the map
+PASS rejects: RV-eb08246-E02 the further plain campaign waits for the map
 PASS rejects: E01b a plain start waits for a map stage short of any conclusion
-PASS rejects: E30 confirmation starts from a race arm's initializer
-PASS rejects: E31 an arm starts from another arm's initializer
+PASS rejects: RV-eb08246-E30 confirmation starts from a race arm's initializer
+PASS rejects: RV-eb08246-E31 an arm starts from another arm's initializer
 PASS rejects: E30b a second initializer beside the declared one
 PASS rejects: E30c the declared initializer made conditional
-PASS rejects: E03 the fixed KL pilot offered a raw component
-PASS rejects: E09 a template offered a component no approved profile uses
-PASS rejects: E27 the RTN-floor ladder starts from the covariance floor
-PASS rejects: E28 the engineering check loses its pinned model
+PASS rejects: RV-eb08246-E03 the fixed KL pilot offered a raw component
+PASS rejects: RV-eb08246-E09 a template offered a component no approved profile uses
+PASS rejects: RV-eb08246-E27 the RTN-floor ladder starts from the covariance floor
+PASS rejects: RV-eb08246-E28 the engineering check loses its pinned model
 PASS rejects: F3 the proxy pilot loses its pinned proxy model
-  212 of 212 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule.
-PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, both tables
+  219 of 219 mutations rejected as submitted and, with every snapshot table regenerated from the broken graph, by the named rule, with no exception in either layer.
+PASS U: an unknown node name gives exactly one message, the schema's, naming it, in both layers (U03's contract-only edit is erased by regeneration), and is never read
+PASS The crosswalk is exactly the canonical rendering of the reviewed catalogue, all of its sections, byte for byte
 PASS rejects the crosswalk change: C01 a wrong class, role and scope on one port
 PASS rejects the crosswalk change: C02 a changed requiredness and operation text
 PASS rejects the crosswalk change: C03 section 2 deleted
 PASS rejects the crosswalk change: C04 a duplicate conflicting row
-PASS rejects the catalogue amendment: E18 confirmation's start record names a race arm's initializer
-PASS rejects the catalogue amendment: a model task's subject replaced by a data fixture
-PASS rejects the catalogue amendment: a composite resolving to a non-model
-PASS rejects the catalogue amendment: N13-01 a malformed composite row is named, never an exception
-PASS rejects the catalogue amendment: N13-01 a malformed signature row is named
-PASS rejects the catalogue amendment: N13-01 a malformed asset row is named
-PASS rejects the catalogue amendment: J11 B4d compares RTN only
-PASS rejects the catalogue amendment: J12 a released file's freeze reduced to the parent
-PASS rejects the catalogue amendment: J13 the pilot names the parent without its comparator
-PASS rejects the catalogue amendment: J14 a family pin names another family's parent
-PASS rejects the catalogue amendment: J15 the screen names a parent as its embedding identity
-PASS rejects the catalogue amendment: INV the S4 diagnosis loses its released file
-PASS rejects the catalogue amendment: INV a forward ladder names its floor without the parent
-PASS rejects the catalogue amendment: INV a claim cohort binds every alternative conjunctively
-PASS rejects the catalogue amendment: INV the plain compared set includes unrun map candidates
-PASS rejects the catalogue amendment: INV a block swap names a configuration check instead of the released file
-PASS rejects the catalogue amendment: INV the Boole projection names a configuration check instead of Boole's file
-PASS rejects the catalogue amendment: INV a released file's structure names its preflight
-PASS rejects the catalogue amendment: I1 a child structure binds only its parent
-PASS rejects the catalogue amendment: I1 a child structure task names only its parent
-PASS rejects the catalogue amendment: I2 an LFM2 H screen loses its candidate panel
-PASS rejects the catalogue amendment: I2 an LFM3 H screen loses its candidate panel
-PASS rejects the catalogue amendment: I3 an LFM2 claim cohort nests another family's parent
-PASS rejects the catalogue amendment: INV an LFM3 H confirmation loses its claim cohort
-PASS rejects the catalogue amendment: INV a composite with no reviewed form
-PASS rejects the catalogue amendment: N13-01 an identity bound in two groups
-PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as a list
-PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as a mapping
-PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as nothing
-PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as a number
-PASS rejects the catalogue amendment: N13-01 I5 a composite membership given as an unknown word
-PASS rejects the catalogue amendment: N13-01 a recipe binding of the wrong type
-PASS rejects the catalogue amendment: 3F the A5.lfm2.conv bound to T4
-PASS rejects the catalogue amendment: 3F the A5.lfm2.conv bound to T8
-PASS rejects the catalogue amendment: 3F the A5.lfm2.conv bound to A5.lfm2.conv
-PASS rejects the catalogue amendment: 3F the A5.lfm2.conv bound to A5.lfm3.conv
-PASS rejects the catalogue amendment: 3F the A5.lfm3.conv bound to T4
-PASS rejects the catalogue amendment: 3F the A5.lfm3.conv bound to T8
-PASS rejects the catalogue amendment: 3F the A5.lfm3.conv bound to A5.lfm2.conv
-PASS rejects the catalogue amendment: 3F the A5.lfm3.conv bound to A5.lfm3.conv
-PASS rejects the catalogue amendment: 3F the A6.fresh.T4 bound to F2
-PASS rejects the catalogue amendment: 3F the A6.fresh.T4 bound to T8
-PASS rejects the catalogue amendment: 3F the A6.fresh.T4 bound to A5.lfm2.conv
-PASS rejects the catalogue amendment: 3F the A6.fresh.T4 bound to A5.lfm3.conv
-PASS rejects the catalogue amendment: 3F the A6.fresh.T5a bound to F2
-PASS rejects the catalogue amendment: 3F the A6.fresh.T5a bound to T4
-PASS rejects the catalogue amendment: 3F the A6.fresh.T5a bound to T8
-PASS rejects the catalogue amendment: 3F the A6.fresh.T5a bound to A5.lfm3.conv
-PASS rejects the catalogue amendment: 3F the A6.fresh.T5b bound to F2
-PASS rejects the catalogue amendment: 3F the A6.fresh.T5b bound to T4
-PASS rejects the catalogue amendment: 3F the A6.fresh.T5b bound to T8
-PASS rejects the catalogue amendment: 3F the A6.fresh.T5b bound to A5.lfm2.conv
-PASS rejects the catalogue amendment: 3F the A6.fresh.T8 bound to F2
-PASS rejects the catalogue amendment: 3F the A6.fresh.T8 bound to T4
-PASS rejects the catalogue amendment: 3F the A6.fresh.T8 bound to A5.lfm2.conv
-PASS rejects the catalogue amendment: 3F the A6.fresh.T8 bound to A5.lfm3.conv
-PASS rejects the catalogue amendment: 3F the A6.replay.T4 bound to F2
-PASS rejects the catalogue amendment: 3F the A6.replay.T4 bound to T8
-PASS rejects the catalogue amendment: 3F the A6.replay.T4 bound to A5.lfm2.conv
-PASS rejects the catalogue amendment: 3F the A6.replay.T4 bound to A5.lfm3.conv
-PASS rejects the catalogue amendment: 3F the A6.replay.T5a bound to F2
-PASS rejects the catalogue amendment: 3F the A6.replay.T5a bound to T4
-PASS rejects the catalogue amendment: 3F the A6.replay.T5a bound to T8
-PASS rejects the catalogue amendment: 3F the A6.replay.T5a bound to A5.lfm3.conv
-PASS rejects the catalogue amendment: 3F the A6.replay.T5b bound to F2
-PASS rejects the catalogue amendment: 3F the A6.replay.T5b bound to T4
-PASS rejects the catalogue amendment: 3F the A6.replay.T5b bound to T8
-PASS rejects the catalogue amendment: 3F the A6.replay.T5b bound to A5.lfm2.conv
-PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to F2
-PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to T4
-PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to A5.lfm2.conv
-PASS rejects the catalogue amendment: 3F the A6.replay.T8 bound to A5.lfm3.conv
-PASS rejects the catalogue amendment: 3F a recipe binding dropped
-PASS rejects the catalogue amendment: W7 a family replica bound to the confirmation instead of its transfer
-PASS rejects the catalogue amendment: 3F an extra recipe binding
-PASS rejects the catalogue amendment: W5 B11.lfm2 names only the family parent, not the child, its structure or the parent atlas
-PASS rejects the catalogue amendment: W6 the stage cut names its ancestor parent instead of the arm checkpoints
-PASS rejects the catalogue amendment: INV the LFM2 floor names the LFM3 parent, an ancestor through F2
-PASS rejects the catalogue amendment: INV an LFM2 replica bound to the Qwen parent
-PASS rejects the catalogue amendment: INV a shared task mixing families
-PASS rejects the catalogue amendment: M1 the later selector names only the parent
-PASS rejects the catalogue amendment: M2 the recovery scorer names the parent, not its confirmation
-PASS rejects the catalogue amendment: M3 the LFM2 path audit omits the parent's path records
-PASS rejects the catalogue amendment: INV the recovery selector names only the parent
-PASS rejects the catalogue amendment: INV the later selector chooses the RTN floor
-PASS rejects the catalogue amendment: INV the recovery scorer scores a released file
-PASS rejects the catalogue amendment: INV the recovery scorer scores the covariance floor
-PASS rejects the catalogue amendment: 8B B6model without its label tool
-PASS rejects the catalogue amendment: 8B B13.lfm2.discmodel without its label tool
-PASS rejects the catalogue amendment: 8B CHILD.qwen.discmodel without its label tool
-PASS rejects the catalogue amendment: 8B A1.5desc without the batch it screens
-PASS rejects the catalogue amendment: 8B ONDESC.conf without the batch it screens
-PASS rejects the catalogue amendment: 8B SCREEN without the batch it screens
-PASS rejects the catalogue amendment: 8B the teacher screen reads the parent in place of the embedding tool
-PASS rejects the catalogue amendment: 8B student generation reads the parent in place of its checkpoint
-PASS rejects the catalogue amendment: 8B the raw arm reads the unadmitted candidate batch
-PASS rejects the catalogue amendment: INV the cut's KL screen without the parent
-PASS rejects the catalogue amendment: INV the selector A3.ckptsel.boole without the parent
-PASS rejects the catalogue amendment: INV the selector A3.ckptsel.prism without the parent
-PASS rejects the catalogue amendment: INV the selector A3.ckptsel.prism2 without the parent
-PASS rejects the catalogue amendment: INV the selector A3.sel.boole without the parent
-PASS rejects the catalogue amendment: INV the selector A3.sel.prism without the parent
-PASS rejects the catalogue amendment: INV the selector A4.4 without the parent
-PASS rejects the catalogue amendment: INV the selector A4.6sel without the parent
-PASS rejects the catalogue amendment: INV the selector A4.7sel without the parent
-PASS rejects the catalogue amendment: INV the selector A4.startsel without the parent
-PASS rejects the catalogue amendment: INV a teacher-distillation stage names only its initializer
-PASS rejects the catalogue amendment: INV a family transfer queries its teacher without binding the family pin
-PASS rejects the catalogue amendment: INV P1 screened without the RTN floor
-PASS rejects the catalogue amendment: INV P1 fitted without the parent
-PASS rejects the catalogue amendment: INV a registry bound as one model
-PASS rejects the catalogue amendment: an initializer's start record loses a prerequisite
-PASS INV 3D: every one of the 218 model operations binds exactly its reviewed operand contract; removing or repeating any operand of any row, or adding a foreign one (same class, wrong lineage or purpose), is refused by name
+PASS rejects the crosswalk change: C05 the canonical text stored with CRLF line endings, read as the shipped file is read
+PASS rejects the catalogue amendment: CA-E18 confirmation's start record names a race arm's initializer
+PASS rejects the catalogue amendment: CA-01 a model task's subject replaced by a data fixture
+PASS rejects the catalogue amendment: CA-02 a composite resolving to a non-model
+PASS rejects the catalogue amendment: CA-N13-01-01 a malformed composite row is named, never an exception
+PASS rejects the catalogue amendment: CA-N13-01-02 a malformed signature row is named
+PASS rejects the catalogue amendment: CA-N13-01-03 a malformed asset row is named
+PASS rejects the catalogue amendment: CA-J11 B4d compares RTN only
+PASS rejects the catalogue amendment: CA-J12 a released file's freeze reduced to the parent
+PASS rejects the catalogue amendment: CA-J13 the pilot names the parent without its comparator
+PASS rejects the catalogue amendment: CA-J14 a family pin names another family's parent
+PASS rejects the catalogue amendment: CA-J15 the screen names a parent as its embedding identity
+PASS rejects the catalogue amendment: CA-INV-01 the S4 diagnosis loses its released file
+PASS rejects the catalogue amendment: CA-INV-02 a forward ladder names its floor without the parent
+PASS rejects the catalogue amendment: CA-INV-03 a claim cohort binds every alternative conjunctively
+PASS rejects the catalogue amendment: CA-INV-04 the plain compared set includes unrun map candidates
+PASS rejects the catalogue amendment: CA-INV-05 a block swap names a configuration check instead of the released file
+PASS rejects the catalogue amendment: CA-INV-06 the Boole projection names a configuration check instead of Boole's file
+PASS rejects the catalogue amendment: CA-INV-07 a released file's structure names its preflight
+PASS rejects the catalogue amendment: CA-I1-01 a child structure binds only its parent
+PASS rejects the catalogue amendment: CA-I1-02 a child structure task names only its parent
+PASS rejects the catalogue amendment: CA-I2-01 an LFM2 H screen loses its candidate panel
+PASS rejects the catalogue amendment: CA-I2-02 an LFM3 H screen loses its candidate panel
+PASS rejects the catalogue amendment: CA-I3 an LFM2 claim cohort nests another family's parent
+PASS rejects the catalogue amendment: CA-INV-08 an LFM3 H confirmation loses its claim cohort
+PASS rejects the catalogue amendment: CA-INV-09 a composite with no reviewed form
+PASS rejects the catalogue amendment: CA-N13-01-04 an identity bound in two groups
+PASS rejects the catalogue amendment: CA-N13-01-I5a a composite membership given as a list
+PASS rejects the catalogue amendment: CA-N13-01-I5b a composite membership given as a mapping
+PASS rejects the catalogue amendment: CA-N13-01-I5c a composite membership given as nothing
+PASS rejects the catalogue amendment: CA-N13-01-I5d a composite membership given as a number
+PASS rejects the catalogue amendment: CA-N13-01-I5e a composite membership given as an unknown word
+PASS rejects the catalogue amendment: CA-N13-01-05 a recipe binding of the wrong type
+PASS rejects the catalogue amendment: CA-3F-A5.lfm2.conv-T4 the A5.lfm2.conv bound to T4
+PASS rejects the catalogue amendment: CA-3F-A5.lfm2.conv-T8 the A5.lfm2.conv bound to T8
+PASS rejects the catalogue amendment: CA-3F-A5.lfm2.conv-A5.lfm2.conv the A5.lfm2.conv bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: CA-3F-A5.lfm2.conv-A5.lfm3.conv the A5.lfm2.conv bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: CA-3F-A5.lfm3.conv-T4 the A5.lfm3.conv bound to T4
+PASS rejects the catalogue amendment: CA-3F-A5.lfm3.conv-T8 the A5.lfm3.conv bound to T8
+PASS rejects the catalogue amendment: CA-3F-A5.lfm3.conv-A5.lfm2.conv the A5.lfm3.conv bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: CA-3F-A5.lfm3.conv-A5.lfm3.conv the A5.lfm3.conv bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T4-F2 the A6.fresh.T4 bound to F2
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T4-T8 the A6.fresh.T4 bound to T8
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T4-A5.lfm2.conv the A6.fresh.T4 bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T4-A5.lfm3.conv the A6.fresh.T4 bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T5a-F2 the A6.fresh.T5a bound to F2
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T5a-T4 the A6.fresh.T5a bound to T4
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T5a-T8 the A6.fresh.T5a bound to T8
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T5a-A5.lfm3.conv the A6.fresh.T5a bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T5b-F2 the A6.fresh.T5b bound to F2
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T5b-T4 the A6.fresh.T5b bound to T4
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T5b-T8 the A6.fresh.T5b bound to T8
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T5b-A5.lfm2.conv the A6.fresh.T5b bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T8-F2 the A6.fresh.T8 bound to F2
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T8-T4 the A6.fresh.T8 bound to T4
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T8-A5.lfm2.conv the A6.fresh.T8 bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: CA-3F-A6.fresh.T8-A5.lfm3.conv the A6.fresh.T8 bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T4-F2 the A6.replay.T4 bound to F2
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T4-T8 the A6.replay.T4 bound to T8
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T4-A5.lfm2.conv the A6.replay.T4 bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T4-A5.lfm3.conv the A6.replay.T4 bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T5a-F2 the A6.replay.T5a bound to F2
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T5a-T4 the A6.replay.T5a bound to T4
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T5a-T8 the A6.replay.T5a bound to T8
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T5a-A5.lfm3.conv the A6.replay.T5a bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T5b-F2 the A6.replay.T5b bound to F2
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T5b-T4 the A6.replay.T5b bound to T4
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T5b-T8 the A6.replay.T5b bound to T8
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T5b-A5.lfm2.conv the A6.replay.T5b bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T8-F2 the A6.replay.T8 bound to F2
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T8-T4 the A6.replay.T8 bound to T4
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T8-A5.lfm2.conv the A6.replay.T8 bound to A5.lfm2.conv
+PASS rejects the catalogue amendment: CA-3F-A6.replay.T8-A5.lfm3.conv the A6.replay.T8 bound to A5.lfm3.conv
+PASS rejects the catalogue amendment: CA-3F-01 a recipe binding dropped
+PASS rejects the catalogue amendment: CA-W7 a family replica bound to the confirmation instead of its transfer
+PASS rejects the catalogue amendment: CA-3F-02 an extra recipe binding
+PASS rejects the catalogue amendment: CA-W5 B11.lfm2 names only the family parent, not the child, its structure or the parent atlas
+PASS rejects the catalogue amendment: CA-W6 the stage cut names its ancestor parent instead of the arm checkpoints
+PASS rejects the catalogue amendment: CA-INV-10 the LFM2 floor names the LFM3 parent, an ancestor through F2
+PASS rejects the catalogue amendment: CA-INV-11 an LFM2 replica bound to the Qwen parent
+PASS rejects the catalogue amendment: CA-INV-12 a shared task mixing families
+PASS rejects the catalogue amendment: CA-M1 the later selector names only the parent
+PASS rejects the catalogue amendment: CA-M2 the recovery scorer names the parent, not its confirmation
+PASS rejects the catalogue amendment: CA-M3 the LFM2 path audit omits the parent's path records
+PASS rejects the catalogue amendment: CA-INV-13 the recovery selector names only the parent
+PASS rejects the catalogue amendment: CA-INV-14 the later selector chooses the RTN floor
+PASS rejects the catalogue amendment: CA-INV-15 the recovery scorer scores a released file
+PASS rejects the catalogue amendment: CA-INV-16 the recovery scorer scores the covariance floor
+PASS rejects the catalogue amendment: CA-8B-label-B6model B6model without its label tool
+PASS rejects the catalogue amendment: CA-8B-label-B13.lfm2.discmodel B13.lfm2.discmodel without its label tool
+PASS rejects the catalogue amendment: CA-8B-label-CHILD.qwen.discmodel CHILD.qwen.discmodel without its label tool
+PASS rejects the catalogue amendment: CA-8B-batch-A1.5desc A1.5desc without the batch it screens
+PASS rejects the catalogue amendment: CA-8B-batch-ONDESC.conf ONDESC.conf without the batch it screens
+PASS rejects the catalogue amendment: CA-8B-batch-SCREEN SCREEN without the batch it screens
+PASS rejects the catalogue amendment: CA-8B-01 the teacher screen reads the parent in place of the embedding tool
+PASS rejects the catalogue amendment: CA-8B-02 student generation reads the parent in place of its checkpoint
+PASS rejects the catalogue amendment: CA-8B-03 the raw arm reads the unadmitted candidate batch
+PASS rejects the catalogue amendment: CA-INV-17 the cut's KL screen without the parent
+PASS rejects the catalogue amendment: CA-INV-selector-A3.ckptsel.boole the selector A3.ckptsel.boole without the parent
+PASS rejects the catalogue amendment: CA-INV-selector-A3.ckptsel.prism the selector A3.ckptsel.prism without the parent
+PASS rejects the catalogue amendment: CA-INV-selector-A3.ckptsel.prism2 the selector A3.ckptsel.prism2 without the parent
+PASS rejects the catalogue amendment: CA-INV-selector-A3.sel.boole the selector A3.sel.boole without the parent
+PASS rejects the catalogue amendment: CA-INV-selector-A3.sel.prism the selector A3.sel.prism without the parent
+PASS rejects the catalogue amendment: CA-INV-selector-A4.4 the selector A4.4 without the parent
+PASS rejects the catalogue amendment: CA-INV-selector-A4.6sel the selector A4.6sel without the parent
+PASS rejects the catalogue amendment: CA-INV-selector-A4.7sel the selector A4.7sel without the parent
+PASS rejects the catalogue amendment: CA-INV-selector-A4.startsel the selector A4.startsel without the parent
+PASS rejects the catalogue amendment: CA-INV-18 a teacher-distillation stage names only its initializer
+PASS rejects the catalogue amendment: CA-INV-19 a family transfer queries its teacher without binding the family pin
+PASS rejects the catalogue amendment: CA-INV-20 P1 screened without the RTN floor
+PASS rejects the catalogue amendment: CA-INV-21 P1 fitted without the parent
+PASS rejects the catalogue amendment: CA-INV-22 a registry bound as one model
+PASS rejects the catalogue amendment: CA-03 an initializer's start record loses a prerequisite
+PASS INV 3D: every one of the 218 model operations binds exactly its reviewed operand contract; removing or repeating any operand of any row, or adding any foreign one (33017 additions, every operand another row binds), is refused by name
 PASS W10: a jointly amended LFM3 claim cohort nesting the LFM2 parent is refused by its family
 PASS INV operand roles: a reviewed role names an identity that is not an operand is refused
 PASS INV operand roles: a floor relabelled as the reference teacher is refused
 PASS INV operand roles: the parent relabelled as a comparison file is refused
 PASS INV operand roles: an unknown role word is refused
 PASS INV A4.2 pair: without valid RTN bytes (failed or blocked) P1 cannot pass; with RTN valid and its T2 score failed or blocked, P1 still runs
-PASS P1-08 3B: the oracle's terminal-first reasons and conditional decisions are exactly those inventory.md registers; an unregistered reason or condition is a plan amendment the text must carry first
+PASS P1-08 3B: the oracle's terminal-first reasons, and each conditional decision with its consumers, are exactly those inventory.md and shared-rules.md register; an unregistered reason, decision or consumer is a plan amendment the text must carry first
+PASS P1-08 3B: a consumer added to a conditional decision in the oracle alone (B1 for D8) is refused by both texts
 PASS Every registered artifact kind's class and subtype is a row of inventory.md section 1B, and every row is used
-PASS rejects the catalogue amendment: E19 a strict file given a wrong subtype (not in the inventory's vocabulary)
-PASS rejects the catalogue amendment: E35 a strict file given another class (not in the inventory's vocabulary)
+PASS rejects the catalogue amendment: CA-E19 a strict file given a wrong subtype (not in the inventory's vocabulary)
+PASS rejects the catalogue amendment: CA-E35 a strict file given another class (not in the inventory's vocabulary)
 PASS Every closed asset class leads exactly one row of inventory.md section 1A, and every row has one
 PASS L15: an earlier schedule issued under another template default is refused as another policy
-PASS P1-08 3B: the identity of an issued schedule covers every policy table by construction: an edit to any of the 140 tables (terminal reasons, conditional decisions, status vocabularies, derived tables and the operand contract included) is another identity, and restoring it restores the identity
+PASS P1-08 3B: the identity of an issued schedule covers every policy table by construction: an edit to any of the 143 tables (terminal reasons, conditional decisions, status vocabularies, derived tables and the operand contract included) is another identity, and restoring it restores the identity
 PASS P1-08 3C: every lawful decision state of every decision issues a schedule that continues unaltered as an earlier version, through two further versions with a delayed pin
 PASS P1-08 3E: the catalogue rules, reached from the graph check, name a malformed KEY_DOMAIN row before reading it
 PASS P1-08 3E: a malformed KEY_DOMAIN row (None, empty, one element, an integer, a mixed-type key, an unknown consumer, an unregistered key or handle) is a named schema failure, never an exception
 PASS W1/W2: the simulator's key for A6.replay.T4 edited to T8 is refused even where recipes coincide
 PASS W1/W2: the simulator's key for A6.replay.T5a edited to A5.lfm3.conv is refused even where recipes coincide
 PASS 3F: both key sources edited consistently are still refused by the closed key domain
+PASS A confirmation whose own profile is removed is named once, as the selector with no profile
 PASS A plain node hidden in the reviewed map-guided list is refused as stale
 PASS An independence obligation naming a missing node is an error, never vacuously met
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an independence row listed twice
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an absence row listed again as a no-wait row
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a requirement listed twice
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a requirement with the mode rest
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a requirement whose consumer is unknown
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a requirement whose component is unknown
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a requirement row of four fields
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown optional step
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a no-wait row naming an unknown node
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an absence row naming an unknown node
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a contract release naming an unknown recipient
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a conditional decision's unknown consumer
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown later initializer
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown later student
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown lock
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown screen
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown member of the cut's closure
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown role pin
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown crossing
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown reader exempt from a read operation
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown integrity exception
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown packing exemption
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown evidence input
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown floor
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown plain map prerequisite
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown panel reader
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown conditional decision
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown batch of a screen
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown node with a closure rule
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown absent handle of the cut's closure
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown input whose readers are exempt
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown consumer of a crossing
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown capability of an integrity exception
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an unknown panel
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a conditional decision without its consumers
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a conditional decision whose consumers are None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a later initializer given as a string
+PASS A malformed oracle or contract row is exactly one named schema error, never read: later students given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a lock given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a screen's batch given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the cut's closure without its absent handle
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the cut's closure members given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a role pin keyed by None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a crossing of three nodes
+PASS A malformed oracle or contract row is exactly one named schema error, never read: exempt readers given as a string
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an integrity exception of two fields
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a packing exemption given as a pair
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an evidence input given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a floor whose family is None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a plain map prerequisite given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a panel whose readers are None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a selection candidate and predecessor without its profile
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a continuation without its profile
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a training template whose profiles are emptied
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a selection given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a continuation's predecessors given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an objective that profiles name, removed
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a producer of exclusive kinds with none
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an approved reason without its statuses
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a port without its recipient roles
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the training-data ports' default read removed
+PASS A malformed oracle or contract row is exactly one named schema error, never read: PASS removed from the valid records
+PASS A malformed oracle or contract row is exactly one named schema error, never read: PASS removed from the decision values
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an inventory model identity without its purpose
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a conditional decision with a field beyond its consumers
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a conditional decision given as its field names
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a later initializer list given as a tuple
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the cut's closure with a repeated member
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the cut's closure with an absent handle of 5
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the cut's closure given as its field names
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a role pin whose role is None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a crossing with a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: exempt readers with a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a panel's readers given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an optional step keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an optional step whose reason is None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a contract table name given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a node kind given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an edge type given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a family given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a lineage given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a role given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a training operation given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a data asset identity given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a requirement mode given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a decision value given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a training template's profiles keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a training template's profiles given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a training template's profiles given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a training template whose profiles repeat an objective
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a selector keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a selection given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an empty selection
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a selection naming a candidate by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a selection mapping a candidate to a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a continuation keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a continuation's predecessors given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a continuation with no predecessors
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a producer of exclusive kinds keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a producer's exclusive kinds given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a producer's exclusive kind listed twice
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an inventory model identity keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an inventory model identity given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an inventory model identity given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an inventory model identity whose family is a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an inventory model identity whose purpose is None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an objective keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an objective's components given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an objective's components given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an approved reason keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an approved reason's description given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an approved reason's description given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a reason's statuses keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a reason's statuses given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a reason admitting a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a port's fields keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a port's fields given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a port releasing a field twice
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a port's recipient roles keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a port's recipient roles given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a port's recipient roles given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a read operation keyed by a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the training-data ports' default read given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an input read by no operation
+PASS A malformed oracle or contract row is exactly one named schema error, never read: an input read by an operation given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a declaration field given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a training-data component given as None
+PASS A malformed oracle or contract row is exactly one named schema error, never read: a valid record's status given as a number
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CONDITIONAL given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table LATER_INITS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CONTEXT_STUDENTS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table LOCK_NODES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table SCREENED given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table SPECIAL_CLOSURES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table NODE_ROLE_PIN given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CROSSINGS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CONSUME_EXEMPT given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table REQUIRE_EXCEPT given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table OP_IMPLIES_EXEMPT given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table EVIDENCE_INPUTS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table FLOOR_NODES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table PLAIN_MAP_PREREQS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table PANEL_READERS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table OPTIONAL given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CONTRACT_TABLES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table NODE_KINDS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table EDGE_TYPES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table DECL_FIELDS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table FAMILIES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table LINEAGES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table ROLES_ORACLE given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table COMPONENTS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table TRAIN_OPS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table ASSET_DATA given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table REQUIREMENT_MODES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table VALID given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table DECISION_VALUES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table TEMPLATE_PROFILES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table SELECTORS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CONTINUES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table EXCLUSIVE given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table ASSET_MODELS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table OBJECTIVES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table REASON_IDS given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table REASON_STATUSES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table PORT_SCHEMA given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table PORT_RECIPIENT_ROLES given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table CONSUME given as a list
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table REQUIREMENTS given as a tuple
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table INDEPENDENT given as a tuple
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table NO_WAIT given as a tuple
+PASS A malformed oracle or contract row is exactly one named schema error, never read: the table ABSENCE given as a tuple
+PASS P16a: with the cut's closure rule removed (SPECIAL_CLOSURES.pop('A4.4cut')), each of the 8 schema cases that edit it fails by name, never with a traceback
+PASS An emptied table: with INDEPENDENT, ABSENCE and REQUIREMENTS emptied in turn, each of the 4 schema cases that read the table's first row fails by name, never with a traceback
+PASS A test that edits a reviewed table and then reaches for a row that is not there fails by name, never with a traceback, and the table is put back as it was
+PASS Every guarded case puts the reviewed tables back as the same objects: each policy table, catalogue and contract table (and its loaded namespace's binding), row and shared container (14530 containers, 685 of them held in more than one place, VALID inside REASON_STATUSES among them) holds exactly the objects it held before the cases
 PASS With every decision ruled, every node reaches a status on a lawful schedule
 PASS Before planning closes, no task runs
-PASS Rejected fixture: UNAVAILABLE on a node with no optional disposition
-PASS Rejected fixture: an operational disposition on a non-disposition
-PASS Rejected fixture: a forced value outside the enumeration
-PASS Rejected fixture: a fixture naming an unknown node
-PASS Rejected fixture: a decision forced as a task outcome
-PASS Rejected fixture: a decision fixture on a non-decision
-PASS Rejected fixture: a decision value outside the enumeration
-PASS Rejected fixture: an unregistered objective variant
-PASS Rejected fixture: an objective outside a fixed-objective arm's ports
-PASS Rejected fixture: an objective given as a free component list
-PASS Rejected fixture: S10 the frozen recipe's objective differs between confirmation and a family transfer
-PASS Rejected fixture: S10 a replication runs another objective than the award it reproduces
-PASS Rejected fixture: E05 the confirmation runs a recipe the selected candidate never ran
-PASS Rejected fixture: E04 the fixed KL pilot run as a raw objective
-PASS Rejected fixture: E08 the raw arm run under KL
-PASS Rejected fixture: a confirmation selecting another board's candidate
-PASS Rejected fixture: a confirmation selecting its own successor
-PASS Rejected fixture: a staged confirmation whose first stage was not KL
-PASS Rejected fixture: a staged recipe named as one free objective
-PASS Rejected fixture: a prior version given as a free value, not an earlier schedule
-PASS Rejected fixture: C7 an earlier schedule constructed by hand stands for a raw freeze
-PASS Rejected fixture: C8 a malformed hand-made earlier schedule
-PASS Rejected fixture: an earlier schedule whose recipes were altered after it was issued
-PASS Rejected fixture: an earlier schedule simulated under another graph
-PASS Rejected fixture: an earlier award with no earlier version
-PASS Rejected fixture: an award named by no version
-PASS Rejected fixture: an award of a version that does not exist
-PASS Rejected fixture: an award key that names no replicated award
-PASS Rejected fixture: a continuation naming itself as its predecessor
-PASS Rejected fixture: a continuation naming another board's stage
-PASS Rejected fixture: a recipe with an unregistered stage
-PASS Rejected fixture: an empty recipe
-PASS Rejected fixture: a recipe tuple on a single-stage template
-PASS Rejected fixture: J02 a staged candidate confirmed as its last stage only
-PASS Rejected fixture: J03 a three-stage recovery candidate confirmed as its last stage only
-PASS Rejected fixture: J07 a map-guided candidate selected while its own selector is blocked
-PASS Rejected fixture: J24 a plain candidate selected while the plain selector is blocked
-PASS Rejected fixture: J08 the pilot closed infeasible with its teacher targets admitted
-PASS Rejected fixture: J10 an infeasibility record with no evidence
-PASS Rejected fixture: an optional raw arm closed infeasible with its raw text admitted
-PASS Rejected fixture: K2 an arm closed infeasible while its run authorization is pending
-PASS Rejected fixture: K3 the pilot closed infeasible while its run authorization is pending
-PASS Rejected fixture: K4 an arm closed infeasible because the race design is not yet frozen
-PASS Rejected fixture: K5 a later stage closed infeasible while its predecessors wait for approval
-PASS Rejected fixture: K7 the proxy pilots closed unavailable with everything present
-PASS Rejected fixture: K10 the cut closed unavailable with first-stage checkpoints present
-PASS Rejected fixture: K9 the raw arm closed infeasible while its raw text is only pending
-PASS Rejected fixture: K9 the proxy pilots closed unavailable while the pin is only pending
-PASS Rejected fixture: K8 a later version rewrites the inherited selection of the candidate it confirms
-PASS Rejected fixture: C4 a failed alternative start stands for a teacher admission that is only delayed
-PASS Rejected fixture: C9 a bare technical failure stands for a terminal admission failure
-PASS Rejected fixture: L2 an issued earlier schedule whose binding was altered
-PASS Rejected fixture: L3 an issued earlier schedule whose inherited certificates were cleared
-PASS Rejected fixture: L4 an issued earlier schedule given a status keyed by a number
-PASS Rejected fixture: L5 an issued earlier schedule given a recipe keyed by a number
-PASS Rejected fixture: an issued earlier schedule whose planned binding was altered
-PASS Rejected fixture: an issued earlier schedule given an unregistered binding map
-PASS Rejected fixture: an issued earlier schedule given a status word the simulator never issues
-PASS Rejected fixture: an issued earlier schedule given a recipe stage that is no approved profile
-PASS Rejected fixture: an issued earlier schedule whose confirmation names no version
-PASS Rejected fixture: an issued earlier schedule whose replica key is not its reviewed key
-PASS Rejected fixture: an issued earlier schedule whose continuation names an unregistered predecessor
-PASS Rejected fixture: L6 the cut closes while both first stages passed with checkpoints
-PASS Rejected fixture: L7 the cut closes while its selection lock is pending
-PASS Rejected fixture: L10 the cut closes while its V check is pending
-PASS Rejected fixture: L14 the cut closes while its floor is pending
-PASS Rejected fixture: the cut closes while an ordinary prerequisite failed rather than passed
-PASS Rejected fixture: L12 one component terminal while another required component only waits
-PASS Rejected fixture: L13 a component terminal while the approval is pending
-PASS Rejected fixture: a named predecessor only pending never closes its continuation
-PASS Rejected fixture: an unnamed continuation closes while a registered predecessor is only pending
-PASS Rejected fixture: C6 the cut closes while the raw first stage is pending
-PASS Rejected fixture: C6b the cut closes while a passed first stage's checkpoint is only delayed
-PASS Rejected fixture: the cut closes while a first stage ended only technically
-PASS Rejected fixture: an approval pending behind a failed alternative
-PASS Rejected fixture: K8 a later version rewrites the earlier freeze it keeps
-PASS Rejected fixture: K7 a forward ladder closed unavailable with everything present
-PASS Rejected fixture: K7 a forward ladder closed unavailable while its authorization is pending
-PASS Rejected fixture: J23 a staged recipe standing on a failed KL predecessor
-PASS Rejected fixture: E10 a forced value of the wrong type
-PASS Rejected fixture: E11 a forced key of the wrong type
-PASS Rejected fixture: E12 a decision key of the wrong type
-PASS Rejected fixture: E13 a terminal reason of the wrong type
-PASS Rejected fixture: E06 a receipt forced to a task outcome
-PASS Rejected fixture: a request forced to a task outcome
-PASS Rejected fixture: E07 an exhaustion event beside the default valid score
-PASS Rejected fixture: a terminal-control event on a non-disposition
-PASS Rejected fixture: a terminal-first control with no registered reason
-PASS Rejected fixture: a terminal-first control with no reason at all
-PASS Rejected fixture: S07 conflicting events: a terminal-first control and a score of the same request
-PASS Rejected fixture: S08 conflicting events: a terminal-first control and an exhaustion event on one disposition
-PASS Rejected fixture: S06 an exhaustion event on a request whose source has a valid record
-PASS Rejected fixture: S09 NOT_APPLICABLE on an unconditional decision
-PASS Rejected fixture: S11 a typed input forced to a task outcome
-PASS Rejected fixture: S11 a typed input forced present
-PASS Rejected fixture: S12 a disposition forced to a score outcome
-PASS Rejected fixture: a registration of another family's kind
-PASS Rejected fixture: a registration on a node with no exclusive kinds
+PASS Rejected fixture: FX-01 UNAVAILABLE on a node with no optional disposition
+PASS Rejected fixture: FX-02 an operational disposition on a non-disposition
+PASS Rejected fixture: FX-03 a forced value outside the enumeration
+PASS Rejected fixture: FX-04 a fixture naming an unknown node
+PASS Rejected fixture: FX-05 a decision forced as a task outcome
+PASS Rejected fixture: FX-06 a decision fixture on a non-decision
+PASS Rejected fixture: FX-07 a decision value outside the enumeration
+PASS Rejected fixture: FX-08 an unregistered objective variant
+PASS Rejected fixture: FX-09 an objective outside a fixed-objective arm's ports
+PASS Rejected fixture: FX-10 an objective given as a free component list
+PASS Rejected fixture: FX-S10-01 the frozen recipe's objective differs between confirmation and a family transfer
+PASS Rejected fixture: FX-S10-02 a replication runs another objective than the award it reproduces
+PASS Rejected fixture: FX-E05 the confirmation runs a recipe the selected candidate never ran
+PASS Rejected fixture: FX-E04 the fixed KL pilot run as a raw objective
+PASS Rejected fixture: FX-E08 the raw arm run under KL
+PASS Rejected fixture: FX-11 a confirmation selecting another board's candidate
+PASS Rejected fixture: FX-12 a confirmation selecting its own successor
+PASS Rejected fixture: FX-13 a staged confirmation whose first stage was not KL
+PASS Rejected fixture: FX-14 a staged recipe named as one free objective
+PASS Rejected fixture: FX-15 a prior version given as a free value, not an earlier schedule
+PASS Rejected fixture: FX-C7 an earlier schedule constructed by hand stands for a raw freeze
+PASS Rejected fixture: FX-C8 a malformed earlier schedule the simulator issued (its inherited certificates removed)
+PASS Rejected fixture: FX-16 an earlier schedule whose recipes were altered after it was issued
+PASS Rejected fixture: FX-17 an earlier schedule simulated under another graph
+PASS Rejected fixture: FX-18 an earlier award with no earlier version
+PASS Rejected fixture: FX-19 an award named by no version
+PASS Rejected fixture: FX-20 an award of a version that does not exist
+PASS Rejected fixture: FX-21 an award key that names no replicated award
+PASS Rejected fixture: FX-22 a continuation naming itself as its predecessor
+PASS Rejected fixture: FX-23 a continuation naming another board's stage
+PASS Rejected fixture: FX-24 a recipe with an unregistered stage
+PASS Rejected fixture: FX-25 an empty recipe
+PASS Rejected fixture: FX-26 a recipe tuple on a single-stage template
+PASS Rejected fixture: FX-J02 a staged candidate confirmed as its last stage only
+PASS Rejected fixture: FX-J03 a three-stage recovery candidate confirmed as its last stage only
+PASS Rejected fixture: FX-J07 a map-guided candidate selected while its own selector is blocked
+PASS Rejected fixture: FX-J24 a plain candidate selected while the plain selector is blocked
+PASS Rejected fixture: FX-J08 the pilot closed infeasible with its teacher targets admitted
+PASS Rejected fixture: FX-J10 an infeasibility record with no evidence
+PASS Rejected fixture: FX-27 an optional raw arm closed infeasible with its raw text admitted
+PASS Rejected fixture: FX-K2 an arm closed infeasible while its run authorization is pending
+PASS Rejected fixture: FX-K3 the pilot closed infeasible while its run authorization is pending
+PASS Rejected fixture: FX-K4 an arm closed infeasible because the race design is not yet frozen
+PASS Rejected fixture: FX-K5 a later stage closed infeasible while its predecessors wait for approval
+PASS Rejected fixture: FX-K7-01 the proxy pilots closed unavailable with everything present
+PASS Rejected fixture: FX-K10 the cut closed unavailable with first-stage checkpoints present
+PASS Rejected fixture: FX-K9-01 the raw arm closed infeasible while its raw text is only pending
+PASS Rejected fixture: FX-K9-02 the proxy pilots closed unavailable while the pin is only pending
+PASS Rejected fixture: FX-K8-01 a later version rewrites the inherited selection of the candidate it confirms
+PASS Rejected fixture: FX-C4 a failed alternative start stands for a teacher admission that is only delayed
+PASS Rejected fixture: FX-C9 a bare technical failure stands for a terminal admission failure
+PASS Rejected fixture: FX-L2 an issued earlier schedule whose binding was altered
+PASS Rejected fixture: FX-L3 an issued earlier schedule whose inherited certificates were cleared
+PASS Rejected fixture: FX-L4 an issued earlier schedule given a status keyed by a number
+PASS Rejected fixture: FX-L5 an issued earlier schedule given a recipe keyed by a number
+PASS Rejected fixture: FX-28 an issued earlier schedule whose planned binding was altered
+PASS Rejected fixture: FX-29 an issued earlier schedule given an unregistered binding map
+PASS Rejected fixture: FX-30 an issued earlier schedule given a status word the simulator never issues
+PASS Rejected fixture: FX-31 an issued earlier schedule given a recipe stage that is no approved profile
+PASS Rejected fixture: FX-32 an issued earlier schedule whose confirmation names no version
+PASS Rejected fixture: FX-33 an issued earlier schedule whose replica key is not its reviewed key
+PASS Rejected fixture: FX-34 an issued earlier schedule whose continuation names an unregistered predecessor
+PASS Rejected fixture: FX-L7 the cut closes while its selection lock is pending
+PASS Rejected fixture: FX-L10 the cut closes while its V check is pending
+PASS Rejected fixture: FX-L14 the cut closes while its floor is pending
+PASS Rejected fixture: FX-35 the cut closes while an ordinary prerequisite failed rather than passed
+PASS Rejected fixture: FX-L12 one component terminal while another required component only waits
+PASS Rejected fixture: FX-L13 a component terminal while the approval is pending
+PASS Rejected fixture: FX-36 a named predecessor only pending never closes its continuation
+PASS Rejected fixture: FX-37 an unnamed continuation closes while a registered predecessor is only pending
+PASS Rejected fixture: FX-C6 the cut closes while the raw first stage is pending
+PASS Rejected fixture: FX-C6b the cut closes while its checkpoint handle is only delayed, both first stages terminal
+PASS Rejected fixture: FX-38 the cut closes while a first stage ended only technically
+PASS Rejected fixture: FX-39 an approval pending behind a failed alternative
+PASS Rejected fixture: FX-K8-02 a later version rewrites the earlier freeze it keeps
+PASS Rejected fixture: FX-K7-02 a forward ladder closed unavailable with everything present
+PASS Rejected fixture: FX-K7-03 a forward ladder closed unavailable while its authorization is pending
+PASS Rejected fixture: FX-J23 a staged recipe standing on a failed KL predecessor
+PASS Rejected fixture: FX-E10 a forced value of the wrong type
+PASS Rejected fixture: FX-E11 a forced key of the wrong type
+PASS Rejected fixture: FX-E12 a decision key of the wrong type
+PASS Rejected fixture: FX-E13 a terminal reason of the wrong type
+PASS Rejected fixture: FX-E06 a receipt forced to a task outcome
+PASS Rejected fixture: FX-40 a request forced to a task outcome
+PASS Rejected fixture: FX-E07 an exhaustion event beside the default valid score
+PASS Rejected fixture: FX-41 a terminal-control event on a non-disposition
+PASS Rejected fixture: FX-42 a terminal-first control with no registered reason
+PASS Rejected fixture: FX-43 a terminal-first control with no reason at all
+PASS Rejected fixture: FX-S07 conflicting events: a terminal-first control and a score of the same request
+PASS Rejected fixture: FX-S08 conflicting events: a terminal-first control and an exhaustion event on one disposition
+PASS Rejected fixture: FX-S06 an exhaustion event on a request whose source the fixture declares valid, though it never runs
+PASS Rejected fixture: FX-S09 NOT_APPLICABLE on an unconditional decision
+PASS Rejected fixture: FX-S11-01 a typed input forced to a task outcome
+PASS Rejected fixture: FX-S11-02 a typed input forced present
+PASS Rejected fixture: FX-S12 a disposition forced to a score outcome
+PASS Rejected fixture: FX-44 a registration of another family's kind
+PASS Rejected fixture: FX-45 a registration on a node with no exclusive kinds
+PASS Rejected fixture: FX-U01 an unknown producer of an admission
+PASS Rejected fixture: FX-U02 an unknown producer of a checkpoint chain
+PASS Rejected fixture: FX-U03 a receipt contract row naming an unknown source
+PASS Rejected fixture: FX-U04 a disposition observing an unknown node
+PASS Rejected fixture: FX-U05 a dangling dependency
+PASS Rejected fixture: FX-U06 a disposition without its request edge
+PASS Rejected fixture: FX-U07 a contract without its edge policy
+PASS Rejected fixture: FX-CYC a graph with a dependency cycle
+PASS Rejected fixture: FX-KEY3 an explicit replica recipe against the issued T4 award, the replica never running
+PASS Rejected fixture: FX-KEY1 an explicit transfer recipe that contradicts the issued freeze
+PASS Rejected fixture: FX-KEY2 the same contradicting transfer recipe while the transfer is blocked
+PASS Rejected fixture: FX-AW1 an award version with a non-ASCII digit
+PASS Rejected fixture: FX-AW2 an award version with a leading zero
+PASS Rejected fixture: FX-AW3 an award version zero
 PASS P0-01: LFM2's scorer gives no valid record and no terminal-control event exists: its disposition stays open, nothing downstream of its receipt runs, LFM3's request is not closed
 PASS P0-01: with LFM2's authorized operational disposition, the fixed receipt is emitted, LFM3 is scored and gets its own SCIENTIFIC disposition, LFM2's comparators, floor and audit scoring run, no T5a
 PASS A scientific LFM2 failure: a SCIENTIFIC disposition and the same receipt; LFM3 scored
@@ -495,7 +695,7 @@ PASS P0-04: no formula cohort: a recovery cohort's broad claim joins its own R s
 PASS P1-07: no comparator registry: confirmation is scored, T6 is never awarded
 PASS An invalid LFM2 denominator, closed by the authority: LFM3 and its H go on, no LFM2 student or H
 PASS An unscreened on-policy batch never enters recovery
-PASS P1-08: no admitted data for the confirmation context: no confirmation training
+PASS P1-08: no admitted data for the confirmation context (its own ports, never the race's): no confirmation training, while the race still gives its candidate
 PASS LFM2's map stays open: LFM3's map goes on
 PASS One site fails to close: X4, parent paths and the LFM maps go on
 PASS No X4: the plain race, confirmation and F2 still run
@@ -506,6 +706,7 @@ PASS N10-03: a terminal-first stop beside a scorer outcome PASS is a conflict
 PASS N10-03: a terminal-first stop beside a scorer outcome FAIL is a conflict
 PASS N10-03: a terminal-first stop beside a scorer outcome INCONCLUSIVE is a conflict
 PASS N10-03: a terminal-first stop beside a scorer outcome TECH is a conflict
+PASS An explicit replica recipe whose award was never issued contradicts no issued record: accepted, and the replica never runs
 PASS N10-03: terminal control first: the scorer never runs, the disposition is OPERATIONAL, the receipt lets A4.7 run
 PASS N10-03: a technical attempt with retry remaining: no disposition, no receipt, A4.7 waits
 PASS N10-03: LFM2 closed first by its authority: LFM2 never scored, LFM3 scored after the receipt
@@ -577,10 +778,11 @@ PASS N10-03 S04: a pending approval is never exhaustion: the request stays open
 PASS N10-03 S05: blocked training is never exhaustion
 PASS N10-03: attempts made and ended technically, with an exhaustion certificate: OPERATIONAL, the receipt is emitted
 PASS N10-03 S06: an authorized stop of LFM3 before any score closes it, independent of LFM2's wait
-PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 209 restricted nodes, no development status changes except downstream of a registered release other than a receipt
+PASS Every negative scenario's consumer is reached on its control schedule without the cause, so no refusal passes vacuously (77 consumers)
+PASS Status regression: across a valid pass, a valid failure and a technical failure (closed by its authority where it is a request's source) of each of 209 restricted nodes, none of the 297 development nodes changes status except downstream of a registered release other than a receipt
 PASS P1-08 cut matrix: across 450 arm, V, floor and approval outcomes the stage cut closes exactly when both first stages failed terminally and every ordinary prerequisite passed
 PASS P1-08 template matrix: across 512 first-stage profile and data outcomes and 96 continuation outcomes, a stage closes exactly when a needed component or its applicable predecessor is terminal, nothing in its scope only waits, and every other prerequisite holds
-PASS P1-08 history matrix: across 576 two-version histories of confirmation, pin and later-candidate outcomes FIRST_QUAL is issued once by the first passed confirmation, F2 once from it in the first version with both pins, and every transfer reproduces it
+PASS P1-08 history matrix: across 768 two-version histories of confirmation (failed, blocked or stopped by its owner), pin and later-candidate outcomes FIRST_QUAL is issued once by the first passed confirmation, F2 once from it in the first version with both pins, and every transfer reproduces it; 64 of them confirm an earlier version's later candidate first
 PASS Every truth-table, reachability and status-regression schedule runs on the graph as declared
 Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
-580 checks, 580 passed. Static and synthetic only; no model was run.
+782 checks, 782 passed. Static and synthetic only; no model was run.

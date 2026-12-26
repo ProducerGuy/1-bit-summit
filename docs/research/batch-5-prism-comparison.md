@@ -335,3 +335,5 @@ Whether the released 1-bit 1.7B lost recall, read-out or composition. Its tied m
 - Its stated code address: https://github.com/Swa-s-tik/PRISM (not found on 2026-11-24; repository listing read directly)
 - Its data sets: https://huggingface.co/datasets/akariasai/PopQA, https://huggingface.co/datasets/NeelNanda/counterfact-tracing, https://huggingface.co/datasets/cais/mmlu, https://huggingface.co/datasets/Salesforce/wikitext
 - Model configurations used in section 7: https://huggingface.co/Qwen/Qwen2.5-3B-Instruct, https://huggingface.co/Qwen/Qwen3-1.7B
+
+**Erratum (consensus 18).** Line 14 records one slip; there is a second. The second reviewer gives the 7B third-outcome rate as <0.08 over the sweep (`batch-5-prism-second-reviewer.md`, lines 86 to 89); Table 7 gives 0.08 (8 of 100) at Q3, as section 5C here records.

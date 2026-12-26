@@ -16,7 +16,8 @@ it always or only under its objective.
 RELEASES: declassifier -> (port, sources, recipients). Each port fixes its exact fields (workflow.py
 PORT_SCHEMA).
 
-STARTS: verified initializer -> its exact prerequisites. What each training instance's version 0 certifies.
+STARTS: verified initializer -> its exact prerequisites. What each training instance's verified start certifies:
+version 0 of its context's checkpoint chain, or for a registered continuation its named prior certified version.
 
 OUTPUT_CLASSES: every artifact kind a node may emit or a typed input may carry -> (asset class of inventory
 section 1A, subtype). An unregistered kind is refused.
@@ -29,6 +30,10 @@ COMPOSITES: a frozen, admitted or locked subject -> its constituent groups, each
 binds every identity, "one_of" exactly one member of an explicit alternative set, "selected_set" the members one
 selector version actually compared, "registry" the exact admitted entries a registry selects. Each identity is a
 node of a model class or an inventory model identity that precedes it.
+
+RECIPE_BINDINGS: recipe-key consumer -> the issued record whose recipe it reproduces (F2, an award T4 or T8, or a
+family transfer). The simulator's key table (workflow.py RECIPE_KEYS) must equal it both ways, and both lie in the
+closed key domain (workflow.py KEY_DOMAIN).
 """
 
 SIGNATURES = {
@@ -1600,7 +1605,8 @@ OUTPUT_CLASSES = {
     'h_registration_r_lfm2': ('H', 'H claim registration of kind H_R'),
     'h_registration_r_lfm3': ('H', 'H claim registration of kind H_R'),
     'h_registration_r_qwen': ('H', 'H claim registration of kind H_R'),
-    'init_cert': ('Packed file or checkpoint', 'verified initializer certificate, checkpoint version 0'),
+    'init_cert': ('Packed file or checkpoint',
+                  'verified initializer certificate, checkpoint version 0 or a later certified version registered in LATER_INITS (INIT.race.armN)'),
     'label_tool': ('Dictionary, feature or transcoder asset', 'optional admitted local labelling model'),
     'legal_fixed_file': ('Model weights', 'legal fixed comparator file'),
     'onpolicy_batch': ('Teacher response cache', 'unscreened on-policy batch, never read before its screen'),

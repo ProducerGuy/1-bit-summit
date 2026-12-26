@@ -32,18 +32,27 @@ def gains(sg, start):
         st.bwd(df.astype(np.float32), last, caches, We, G, tb, lambda k, g: Ga[k].__iadd__(g)); del caches
     return {k: np.where(cand[k], We[k] * Ga[k], -np.inf) for k in st.BODY}
 def apply(sg, gn, kk, by):
-    if by == 'gain': v = np.concatenate([gn[k].ravel() for k in st.BODY]); thr = np.partition(v, len(v) - kk)[len(v) - kk]; return {k: np.where((gn[k] >= thr) & (gn[k] > 0), -sg[k], sg[k]) for k in st.BODY}
-    v = np.concatenate([np.where(gn[k] > 0, U[k], np.inf).ravel() for k in st.BODY]); thr = np.partition(v, kk)[kk]; return {k: np.where((gn[k] > 0) & (U[k] <= thr), -sg[k], sg[k]) for k in st.BODY}
+    """Flip exactly kk favored signs (all of them if fewer are favored). Ranked by gain, largest first, or by
+    smallest U; ties are broken by the larger gain, then by position, so equal U values (such as the teacher's exact
+    zeros) cannot widen the set."""
+    g = np.concatenate([gn[k].ravel() for k in st.BODY]); fav = np.flatnonzero(g > 0)
+    if by == 'gain': rank = np.lexsort((fav, -g[fav]))
+    else: rank = np.lexsort((fav, -g[fav], np.concatenate([U[k].ravel() for k in st.BODY])[fav]))
+    pick = np.zeros(len(g), bool); pick[fav[rank[:kk]]] = True; out = {}; o = 0
+    for k in st.BODY: out[k] = np.where(pick[o:o + sg[k].size].reshape(sg[k].shape), -sg[k], sg[k]); o += sg[k].size
+    return out
 gn = gains(s0, 0); fav = sum(int((gn[k] > 0).sum()) for k in st.BODY); print(f"favored by the gradient: {fav}", flush=True)
 best = None
 for by in ('gain', 'smallest'):
     for kk in (8000, 16000, 33000, 66000, 132000, 264000):
         sg = apply(s0, gn, kk, by); ch = sum(int((sg[k] != s0[k]).sum()) for k in st.BODY); hit = sum(int(((sg[k] != s0[k]) & FD[k]).sum()) for k in st.BODY); e = ev(sg)
-        print(f"   one pass, flip {ch:>6} favored free signs, ranked by {by:>8}: {e}; overlap with training's changes {hit / nfD:.1%}", flush=True)
+        print(f"   one pass, flip {kk:>6} (flipped {ch:>6}) favored free signs, ranked by {by:>8}: {e}; overlap with training's changes {hit / nfD:.1%}", flush=True)
         kl = float(e.split()[1])
-        if best is None or kl < best[0]: best = (kl, by, kk, sg)
-kl, by, kk, sg = best; print(f"best single pass: {by}, {kk}; second pass with fresh batches from there:", flush=True)
+        if best is None or kl < best[0]: best = (kl, by, kk, sg, ch)
+kl, by, kk, sg, ch = best; print(f"best single pass: {by}, {kk} (flipped {ch}); second pass with fresh batches from there:", flush=True)
 gn2 = gains(sg, 24)
 for k2 in (kk // 2, kk):
-    sg2 = apply(sg, gn2, k2, by); ch = sum(int((sg2[k] != s0[k]).sum()) for k in st.BODY); print(f"   second pass flip {k2}: changed from start {ch}; {ev(sg2)}", flush=True)
-ctl = {k: np.where(cand[k] & (rng.random(s0[k].shape) < kk / nc), -s0[k], s0[k]) for k in st.BODY}; print(f"   control, {kk} random free signs flipped: {ev(ctl)}", flush=True)
+    sg2 = apply(sg, gn2, k2, by); f2 = sum(int((sg2[k] != sg[k]).sum()) for k in st.BODY); ch = sum(int((sg2[k] != s0[k]).sum()) for k in st.BODY)
+    print(f"   second pass flip {k2} (flipped {f2}): changed from start {ch}; {ev(sg2)}", flush=True)
+ctl = {k: np.where(cand[k] & (rng.random(s0[k].shape) < kk / nc), -s0[k], s0[k]) for k in st.BODY}; fc = sum(int((ctl[k] != s0[k]).sum()) for k in st.BODY)
+print(f"   control, {kk} (flipped {fc}) random free signs flipped: {ev(ctl)}", flush=True)

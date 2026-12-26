@@ -127,3 +127,8 @@ Four community files of the same base model at 2.27 to 3.00 bits per weight, mad
 
 - The works in its reference list other than those already in the plan.
 - The model files and model card of this release.
+
+**Erratum (consensus 18).**
+
+- Lines 7, 11, 101 and 102 should read as two releases of one format at different stated focus, with no method stated (line 10); they do not show retraining.
+- Line 91: the whitepaper's "29 to 56% more" is about the IQ2 builds (2.27 to 2.75 bits per weight); IQ3_XXS at 3.00 bits (line 62) is 70% more.

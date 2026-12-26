@@ -93,3 +93,4 @@ print(f"grouped map, group 1 inside the ball: corrected first weight {new[0]:.5f
 print(f"grouped map against the per-group inverse: max difference {np.abs(new - ref).max():.2e}")
 fails += not (new[0] == 0 and np.allclose(new, ref) and old[0] < 0)
 print("all checks pass" if not fails else f"{fails} checks FAIL")
+raise SystemExit(1 if fails else 0)

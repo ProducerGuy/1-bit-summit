@@ -110,3 +110,8 @@ Kudos to the second reviewer:
 - S34's training loop (`llm/flame`), not read by either reviewer.
 - Quamba's main code and its pinned submodule trees.
 - llama.cpp's quantizer and `conversion/base.py`, line by line.
+
+**Erratum (consensus 18).**
+
+- Line 85: every number checked was right except the file length and line numbers listed in section 5 (line 70) and the table of section 2 (line 34).
+- Filing: in the filed addendum, `Batch12.md` (lines 3 and 7) is the Batch 12 return, `batch-12-second-reviewer.md`, and `batch12_addendum_support/` (lines 132 and 330) is `batch-12-recovery-second-reviewer-support/`. At filing, line 295's two links were rewritten as repository paths. They named two different routes to the project queue (the raw file and the contents API); both now read as one path. The text is otherwise as delivered.

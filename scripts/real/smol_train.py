@@ -8,8 +8,13 @@ Starts:  round  signs and mean magnitudes of the teacher
          comp   signs and scales from the training-free conversion fitted on the student's own inputs (smol_exp.py);
                 latent magnitudes from the teacher
 Modes:   gradcheck | cache | train
-Scores on 32 held-out sequences against the teacher: KL, top-token agreement, next-token accuracy, perplexity."""
-import numpy as np, sys, os, time, json
+Scores on 32 held-out sequences against the teacher: KL, top-token agreement, next-token accuracy, perplexity.
+Every training record carries the run's arguments: model and text files, the teacher caches in the output folder and
+the start files (each as its path relative to the repository, or its name if it lies outside, with its sha256), init,
+lr, lr_s, steps, tag and seed. A signs:FILE start is logged as init 'signs', with the file in signs_file, so no path
+given on the command line enters a log.
+Logs are strict JSON: a value that is not a finite number is written as null."""
+import numpy as np, sys, os, time, json, math, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import smol
 from smol import NL, D, H, HK, HD, MATS
@@ -64,6 +69,20 @@ def data(tk, path):
     rest = rest[:len(rest) // 127 * 127].reshape(-1, 127); z = lambda a: np.concatenate([np.zeros((len(a), 1), int), a], 1)
     return np.concatenate([z(ids[:96]), z(rest)]), z(ids[96:])
 BODY = [f'blk.{L}.{m}' for L in range(NL) for m in MATS]; gs = lambda d: 96 if d == 576 else 128
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+def ident(path):
+    """A file's identity for a log: its path relative to the repository (its name if it lies outside) and sha256."""
+    full = os.path.abspath(path); rel = os.path.relpath(full, ROOT); h = hashlib.sha256()
+    with open(full, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''): h.update(chunk)
+    return dict(file=os.path.basename(full) if rel.startswith('..') else rel, sha256=h.hexdigest())
+def finite(o):
+    """The same object with every float that is not finite replaced by None, for strict JSON."""
+    if isinstance(o, (float, np.floating)): return float(o) if math.isfinite(o) else None
+    if isinstance(o, dict): return {k: finite(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)): return [finite(v) for v in o]
+    return o
+def dumps(o): return json.dumps(finite(o), allow_nan=False)
 def evaluate(We, G, E, held, ft_held, tb, nseq=None):
     kl = ag = ac = nl = 0.0; n = 0; hs = held if nseq is None else held[:nseq]
     for i in range(0, len(hs), 8):
@@ -101,6 +120,8 @@ if __name__ == '__main__':
     init, lr, steps, tag, seed = sys.argv[5], float(sys.argv[6]), int(sys.argv[7]), sys.argv[8], int(sys.argv[9])
     lr_s = float(sys.argv[10]) if len(sys.argv) > 10 else lr; evals = [0, 8, 25, 75, 150, 300, 450, 600, 900, 1200]
     ft_train = np.load(out + '/ft_train.npy', mmap_mode='r'); ft_held = np.load(out + '/ft_held.npy'); comp = dict(np.load(sys.argv[11])) if init != 'round' else None; given = np.load(init[6:]) if init.startswith('signs:') else None
+    recipe = dict(model=ident(sys.argv[2]), text=ident(sys.argv[3]), teacher_cache=[ident(out + '/ft_train.npy'), ident(out + '/ft_held.npy')], steps=steps, tag=tag, lr_s=lr_s,
+                  start_file=ident(sys.argv[11]) if init != 'round' else None, signs_file=ident(init[6:]) if given is not None else None)
     U, S0, A, M1, V1, MA, VA, sign_t = {}, {}, {}, {}, {}, {}, {}, {}
     for k in BODY:
         Wm = W[k]; R, d = Wm.shape; g = gs(d); mt = np.maximum(np.abs(Wm).reshape(R, -1, g).mean(2), 1e-8)
@@ -124,8 +145,9 @@ if __name__ == '__main__':
     def flips(ref): return sum(int(np.unpackbits(np.packbits(U[k] >= 0) ^ ref[k]).sum()) for k in BODY) / ntot
     order = np.random.default_rng(seed).permutation(len(train)); log = []; b1, b2, eps = 0.9, 0.999, 1e-8; t = 0; t_train = 0.0
     def record(step, We, loss):
-        r = evaluate(We, G, E, held, ft_held, tb); r.update(step=step, tokens=step * 4 * 128, train_loss=loss, flips_vs_teacher=flips(sign_t), flips_vs_start=flips(sign0), seconds=t_train, init=init, lr=lr, seed=seed)
-        log.append(r); print(json.dumps(r), flush=True); json.dump(log, open(f'{out}/{tag}.json', 'w'))
+        r = evaluate(We, G, E, held, ft_held, tb); r.update(step=step, tokens=step * 4 * 128, train_loss=loss, flips_vs_teacher=flips(sign_t), flips_vs_start=flips(sign0), seconds=t_train, init='signs' if given is not None else init, lr=lr, seed=seed, **recipe)
+        log.append(r); print(dumps(r), flush=True)
+        with open(f'{out}/{tag}.json', 'w') as f: f.write(dumps(log))
         np.savez(f'{out}/{tag}_step{step}.npz', **{k: np.packbits(U[k] >= 0) for k in BODY}, **{'s.' + k: S0[k] * np.exp(A[k]) for k in BODY})
     We = effective(); record(0, We, float('nan')); run = []
     for step in range(1, steps + 1):

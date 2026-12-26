@@ -2,7 +2,9 @@
 Setup of exp_realistic.py. For each layout: signs by alternating coordinate descent with jointly solved scales,
 then scales stored on a log grid of 2^bits levels spanning the row's own range, then one more sign pass with the
 stored scales fixed. Error is the exact expected output error relative to the row's output energy.
-Layouts: g128 with a 16-bit scale, g64 with 8-bit scales, g32 with 4-bit, g16 with 2-bit. 'exact' = unrounded scales."""
+Layouts: g128 with a 16-bit scale, g64 with 8-bit scales, g32 with 4-bit, g16 with 2-bit. 'exact' = unrounded scales.
+The 16-bit layout is not rounded: its stored scales are the exact ones (no FP16 rounding), so its stored error
+differs from its exact error only by the final sign pass."""
 import numpy as np, sys
 rng = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
 d = 1024

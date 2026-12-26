@@ -86,7 +86,7 @@ for mode in ('scales', 'local', 'feedback'):
         mt = silu(h2t @ W[p + 'ffn_gate'].T) * (h2t @ W[p + 'ffn_up'].T); ms = silu(h2s @ Wd[p + 'ffn_gate'].T) * (h2s @ Wd[p + 'ffn_up'].T) if fb else mt
         Wd[p + 'ffn_down'] = fit(W[p + 'ffn_down'], fl(ms), fl(mt), sg)
         xt = x1t + mt @ W[p + 'ffn_down'].T; xs = x1s + ms @ Wd[p + 'ffn_down'].T if fb else xt
-    fl_ = np.mean([np.mean(np.sign(Wd[k]) != np.sign(W[k])) for k in body])
+    fl_ = sum(int(((Wd[k] >= 0) != (W[k] >= 0)).sum()) for k in body) / sum(W[k].size for k in body)   # element-weighted; zeros count as positive
     report(f'body: {mode}', Wd=Wd); print(f"{'':>34}  signs flipped {fl_:.1%}", flush=True); best = Wd
 np.savez_compressed(sys.argv[3], **best)
 report('feedback body + rounded embedding', Wd=best, emb=En, head=En)

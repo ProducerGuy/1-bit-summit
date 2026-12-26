@@ -135,3 +135,11 @@ The first reviewer's findings are `batch-7-findings.md`. The second reviewer's d
 - The model files' headers, read by neither reviewer.
 - The papers read in part by both, the figures of every source, and the list in section 8 of the first reviewer's findings.
 - What the first reviewer did not read is taken up next, by the owner's instruction.
+
+**Erratum (consensus 18).**
+
+- Two papers in table 3D land at 85% to 87% (four models), not three; DF-SSM keeps 69% on one task with an 8-bit embedding (line 79; also `batch-7-findings.md`, lines 15, 216 and 219).
+- The two records pin different LFM2 revisions: the findings 6dae451d and 3dbef329, the second reviewer 40f3da0d and f37d3f5c (the 350M pair differs by a chat-template change). Lines 7, 68 and 120 do not name the conflict; the pin is fixed at staging (`../plans/inventory.md`, ENG_PIN).
+- The column-factor range in `batch-7-findings.md`, section 4E (line 294), 0.2% to 2.9%, is SmolLM2's; with RoBERTa-base (1.1% to 4.1%) it is 0.2% to 4.1%.
+- Lines 82 and 111: the second reviewer lists four of the ten benchmarks as unverified for LFM2 (five with BFCL v3 for 1.2B), not six.
+- Filing: in the filed return, names were replaced by roles (lines 58, 177, 629, 748, 750 and 762); the text is otherwise as delivered.

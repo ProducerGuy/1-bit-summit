@@ -8475,6 +8475,10 @@
     },
     {
      "need": "pass",
+     "on": "A1.2layout"
+    },
+    {
+     "need": "pass",
      "on": "RA_diag"
     },
     {
@@ -10504,6 +10508,10 @@
      "on": "INIT.repfresh.T4"
     },
     {
+     "need": "pass",
+     "on": "A1.2layout"
+    },
+    {
      "need": "cond",
      "on": "TDATA.repfresh.T4.raw"
     },
@@ -10838,6 +10846,10 @@
     {
      "need": "pass",
      "on": "INIT.repreplay.T4"
+    },
+    {
+     "need": "pass",
+     "on": "A1.2layout"
     },
     {
      "need": "cond",
@@ -16000,6 +16012,10 @@
     },
     {
      "need": "pass",
+     "on": "F0"
+    },
+    {
+     "need": "pass",
      "on": "RA_eval"
     },
     {
@@ -16564,7 +16580,7 @@
     }
    ],
    "kind": "task",
-   "what": "race: the verified initializer certificate, checkpoint version 0"
+   "what": "race: the verified initializer certificate, a later certified version of the chain"
   },
   "INIT.race.armRaw": {
    "deps": [
@@ -16788,10 +16804,6 @@
   },
   "LABEL_TOOL": {
    "deps": [
-    {
-     "need": "pass",
-     "on": "D10"
-    },
     {
      "need": "pass",
      "on": "PLAN_CLOSED"

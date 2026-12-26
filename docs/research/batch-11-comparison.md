@@ -169,3 +169,8 @@ The first reviewer does not move after the comparison. The LFM3 report is a 4-bi
 - The rest of the LFM3 report: sections 3, 5 to 7 and its figures.
 - The appendix of the Nemotron paper, which its published version does not carry.
 - Which number decides development, row C154.
+
+**Erratum (consensus 18).**
+
+- Line 128: S9's figures were not inspected by either reviewer in batch 11; the second reviewer read S9 in part (`batch-11-second-reviewer.md`, lines 164 and 208).
+- Filing: in the filed return, names were replaced by roles (line 536), repository links were rewritten as repository paths (lines 13, 170 and 262) and support paths were rewritten to `batch-11-second-reviewer-support/` (lines 58, 262, 494 and 498); the text is otherwise as delivered.

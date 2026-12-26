@@ -273,3 +273,9 @@ This is inference, not a measurement.
 ## 7. Not read
 
 - Nothing listed for this batch is left unread. The Kalaris page and the thread were read through extractions that condense; the numbers above are every number those extractions returned.
+
+**Erratum (consensus 18).**
+
+- Line 70: with 5% to 15% of weight mass flipped the ratio is 1.75 to 2.24 for bell-shaped weights and 2.22 to 2.86 for Laplace weights (the ratio of the mean square to the squared mean magnitude, divided by 1 minus twice the flipped share). The conclusion on line 72 stands.
+- Line 75: the norm rule gives about 1.25 (line 69), so the statement should read that no single rule gives both about 1.2 and above 3.
+- Lines 166, 235 and 256: the items give 65% for sign and scale training; the 67% in the table is not derived in the items.

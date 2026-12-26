@@ -313,3 +313,9 @@ Searched: web search for 1-bit, ternary, binary language-model work and for rele
 
 - The model host allowed for this workspace: the three headers, LFM3's `tokenizer.json`, the rollout dataset's overlap check, and the byte comparison of Qwen3-1.7B's stored head with its embedding.
 - Pipette's LFM2.5-1.2B rows, copied as text from a browser.
+
+**Erratum (consensus 18).**
+
+- Line 19: the list after "The other four" names six items, not four.
+- Line 100: the 0.5% clipped and the errors of 0.113 against 0.153 have no recorded setup and do not reproduce on Gaussian rows of 1,024 to 4,096 values; only the direction holds (signed-maximum scaling lowers the error on Gaussian rows).
+- See also the erratum in `batch-13-comparison.md` (consensus 18) for lines 31, 32, 76 to 78 and 279.

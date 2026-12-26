@@ -221,3 +221,9 @@ One place to read what was decided and why. The fuller argument, with the strong
 | The packed file is what is scored, through a reference decoder tested on made-up inputs. A native kernel is a separate result. | The reference runtime's quantizer leaves kernels and gains out, so a strict file needs the project's own packer and decoder. Scoring the training-time weights would not be scoring the file. | Section 14C; first, section 14 |
 
 For the owner's word: the five items of section 4B.
+
+**Erratum (consensus 18).**
+
+- `rulings-2-second-reviewer.md`, line 340: 2/(1.645 + 1.282) is 0.683, not 0.684; at 0.684 the power is 89.96%, just under the 90% stated.
+- Line 58: on a rerun, `../../scripts/qk_scale_check.py` prints a largest difference of 1.4e-14; the figure is rounding noise and its last digits depend on the platform's arithmetic.
+- Lines 75 and 160 endorse the run-count rule of `rulings-2-first-reviewer.md`, lines 151 and 152, whose constant 2.93 is z.95 + z.90, the constant for 90% power: "four times in five" should read "nine times in ten". The operative run count comes from the later TOST rule and is unaffected.

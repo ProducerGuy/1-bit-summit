@@ -63,7 +63,7 @@ def tfinal(x):
         out.append(h)
     return np.concatenate(out)
 xT = tfinal(cal); Ht = fl(rms(xT, W['output_norm']))
-Q = fit(E, Ht, Ht); print(f"tied matrix fitted for the output role on teacher states: signs changed {np.mean(np.sign(Q) != np.sign(E)):.1%}, lookup error {np.sqrt(((Q - E) ** 2).sum() / (E ** 2).sum()):.3f}", flush=True)
+Q = fit(E, Ht, Ht); print(f"tied matrix fitted for the output role on teacher states: signs changed {np.mean((Q >= 0) != (E >= 0)):.1%}, lookup error {np.sqrt(((Q - E) ** 2).sum() / (E ** 2).sum()):.3f}", flush=True)
 np.save(sys.argv[3] + '.Q.npy', Q)
 En = Q; Wd = {}; xt = E[cal]; xs = En[cal]
 for L in range(NL):
@@ -90,7 +90,7 @@ def score2(gain):
 print("output-first tied matrix as input, original output matrix:", score(Wd, Q, E), flush=True)
 print("all binary, tied matrix in both roles:                    ", score2(W['output_norm']), flush=True)
 Us = fl(rms(xs, np.ones(D, np.float32))).astype(np.float64); Ht64 = Ht.astype(np.float64); Q64 = Q.astype(np.float64); E64 = E.astype(np.float64)
-for name, Qc, Ec in (('plain', Q64, E64), ('softmax-aware', Q64 - Q64.mean(0), E64 - E64.mean(0))):
+for name, Qc, Ec in (('plain', Q64, E64), ('uniform-centered', Q64 - Q64.mean(0), E64 - E64.mean(0))):
     A = (Us.T @ Us) * (Qc.T @ Qc); rhs = np.einsum('tj,tj->j', Us, Ht64 @ (Ec.T @ Qc)); g = np.linalg.solve(A + 1e-6 * np.trace(A) / D * np.eye(D), rhs)
     print(f"all binary, final gain refitted ({name}):                 ", score2(g.astype(np.float32)), flush=True)
     np.save(sys.argv[3] + f'.gain_{name}.npy', g)

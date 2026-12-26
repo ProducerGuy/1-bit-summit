@@ -81,3 +81,8 @@ Unchanged. First reviewer: LFM2-1.2B within five points of the Qwen result 30%, 
 - The WO publication's drawings.
 - LFM3's tokenizer file and the per-tensor names and shapes in the model headers.
 - The figures of the sources listed in Batch 11 as not seen, and the second reviewer's own unfinished readings.
+
+**Erratum (consensus 18).**
+
+- Line 3: `batch-10-findings.md` should read `batch-12-findings.md` (lines 151 to 154).
+- Filing: in the filed addendum, the file name of the Batch 11 return was rewritten as `batch-11-second-reviewer.md` (line 3); the text is otherwise as delivered.

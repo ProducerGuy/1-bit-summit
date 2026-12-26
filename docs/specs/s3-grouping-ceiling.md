@@ -6,7 +6,7 @@ Trial S3 of `../trials.md`. Weights only. No model is run.
 
 Idea I1: the 128 weights that share one scale are whichever 128 happen to sit next to each other. Some reorderings of a model's channels leave its function exactly unchanged. Choosing such an order so that like-sized weights share a group would lower the error of sign-and-scale conversion at no stored bits and no runtime step.
 
-On two other real models the stronger form of this, a free factor per column, was worth 0.2% to 2.9% of weight error in the body (`PLAN.md`, sections 2J and 2M). Nothing has been measured on Qwen3-1.7B, and nothing for reordering as such. This trial measures the reductions reachable in weight space under the declared search and metric, class of matrix by class of matrix. It prioritizes functional tests; it never closes I1 and never certifies the maximum gain.
+On two other real models the stronger form of this, a free factor per column, was worth 0.2% to 4.1% of weight error in the body (SmolLM2 0.2% to 2.9%, RoBERTa-base 1.1% to 4.1%; `../../PLAN.md`, sections 2J and 2M). Nothing has been measured on Qwen3-1.7B, and nothing for reordering as such. This trial measures the reductions reachable in weight space under the declared search and metric, class of matrix by class of matrix. It prioritizes functional tests; it never closes I1 and never certifies the maximum gain.
 
 ## 2. Inputs
 
@@ -53,7 +53,7 @@ The swap pass is bounded: it stops after a pass that improves the error by less 
 
 ### 3D. The tied matrix
 
-Its rows are tokens and its columns are residual channels. It is measured in arms A to F like any residual reader, and reported apart, because on another real model free column factors cut its weight error by a quarter and the converted model was no better (`PLAN.md`, section 2M).
+Its rows are tokens and its columns are residual channels. It is measured in arms A to F like any residual reader, and reported apart, because on another real model free column factors cut its weight error by a quarter and the converted model was no better (`../../PLAN.md`, section 2M).
 
 ## 4. Outputs
 

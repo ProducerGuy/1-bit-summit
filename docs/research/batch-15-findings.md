@@ -217,9 +217,9 @@ There are three ways to compare. Each has a known failure mode.
 - one with KL to the parent (the plan's distillation);
 - one with KL plus a feature-preservation term on 4 to 6 middle layers, using the frozen Llama Scope 2 transcoders (sum over features of influence weight × (parent activation − student activation)²).
 
-The test is whether the second run raises retention on the reserve items by more than the project's noise floor of 0.37 points (pooled SD).
+The test is whether the second run raises retention on the reserve items by more than the project's noise floor of 0.37 points (pooled SD). Importance-weighted survival is reported for both. Running this needs only public dictionaries and existing training code.
 
-**Erratum (consensus 16).** The 0.37 points is a between-packing spread on Pipette's separate configuration, not a measured noise floor of the project's ruler; the threshold for this test comes from paired repeated runs on the project's preregistered development panel. The same applies to the floor named in item 2 above. Importance-weighted survival is reported for both. Running this needs only public dictionaries and existing training code.
+**Erratum (consensus 16).** The 0.37 points is a between-packing spread on Pipette's separate configuration, not a measured noise floor of the project's ruler; the threshold for this test comes from paired repeated runs on the project's preregistered development panel. The same applies to the floor named in section 1D, item 2.
 
 ## 3. Item 3: mapping the LFM models, and new work since 8 December 2026
 
@@ -310,3 +310,10 @@ The "before" figures were written into the notes before any reading this batch.
    - In the converted model every weight is a sign, so a part's weight footprint is a set of signs.
    - Comparing which parent parts depend on which sign flips gives a sign-level map of loss, which no full-precision study can produce.
    - This is untested and is offered as an idea, not a finding.
+
+**Erratum (consensus 18).**
+
+- Sections 1D (line 122) and 1G (lines 159 and 164) put the ten benchmarks' items into corpus D and into the first measurement. That is superseded: the ruler never enters D, labelling or selection (`../plans/shared-rules.md`, section 3, rule 1), and the first measurement's graphs and KL run on the project's own items (`batch-15-comparison.md`, section 8, item 2; `../plans/map-track.md`, step B4). Section 1E's L6 (line 134, every benchmark item's path) is map level 5: it runs only in step B10's separate audit context and never feeds D, labelling or selection (`../plans/shared-rules.md`, section 3, row R and rule 3; `../plans/map-track.md`, step B10).
+- Line 106 is not an example of a zero remainder: with every part active the decomposition recovers 82.4% (line 81), so it does not belong in that list.
+- Line 260: the vocabularies are Qwen3 151,936, LFM2 65,536 and LFM3 128,000 (LFM3's configuration). LFM3's `tokenizer.json` was not read in batch 14 (`batch-14-findings.md`, line 61), so it was not checked.
+- See also the erratum in `batch-15-comparison.md` (consensus 18) for line 255.

@@ -63,3 +63,11 @@ No finding of his failed verification. Four of his instructions were adopted in 
 2. Review the new catalogue tables (STARTS, OUTPUT_CLASSES, TASK_ASSETS) and the changed signatures and interfaces against the plans, entry by entry.
 3. Attack the objective registry, the initializer prerequisites, the exclusive H registrations, the exhaustion rule and the route-specific independence check.
 4. Report full-read compliance in the ledger's six fields.
+
+**Erratum (consensus 18).**
+
+- Filing: in his review and support files, `replay/` means `integration-review-2f69277-second-reviewer-support/replay/`, the ported scripts are in its `ported_replay/`, and files named without a folder are in that support folder. His guide writes to `OUT`; the filed outputs are in the support folder itself.
+- Line 15: Y19's 235 of 235 is from `variant_wait_full.py`, not `fresh_full_suite.py`.
+- `integration-review-2f69277-second-reviewer-support/README.md`, line 3: `fsm_v6.py` runs against the frozen snapshot; it does not regenerate it. The rejections still hold in regenerated form (`old_audit_port_v6.py`).
+- The baseline command of his guide rewrites `docs/plans/workflow.json` in the extracted repository, although line 3 of the guide says the sources stay unchanged; run it on a copy and compare the JSON too.
+- The replay case S07 is refused by the rule that a disposition takes only an operational event, before the conflict rule it names, on the rebuilt tree and on every later one; the record's count of misses does not cover that rule.

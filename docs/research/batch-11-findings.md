@@ -224,3 +224,8 @@ S1 and S2 each have one figure, the six-benchmark average against stored size. S
 - Quantized listing: https://huggingface.co/models?other=base_model:quantized:LiquidAI/LFM2-1.2B and https://huggingface.co/ZTFlynn/LFM2-1.2B-Cascadia-ternary3
 - Nemotron 3.5 Bolt: https://arxiv.org/pdf/2610.33039v1
 - Quamba: `enyac-group/Quamba`, `quamba/qConvLayer.py`
+
+**Erratum (consensus 18).**
+
+- Line 159: LFM3-1.7B shares LFM2's token strings for bos, eos and pad, not their ids; LFM3's ids are 124894, 124900 and 124893 (`batch-10-second-reviewer.md`, line 93).
+- Lines 170 and 171: the event is "within five points of the Qwen result", as briefed (`batch-11-prompt.md`, lines 96 and 97), not "at 70%"; the figures are unchanged.

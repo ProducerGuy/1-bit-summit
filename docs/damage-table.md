@@ -1,6 +1,6 @@
 # Damage table from published scores
 
-Step 1 of the order of work. Every number is PrismML's own, read from its whitepapers in the repository https://github.com/PrismML-Eng/Bonsai-demo. Retention is the converted model's score divided by its full-precision teacher's score on the same benchmark. No run was made.
+Step 1 of the earlier order of work (`research/plan-sections-1a-1b-2026-12-26.md`, from section 1B). Every number is PrismML's own, read from its whitepapers in the repository https://github.com/PrismML-Eng/Bonsai-demo. Retention is the converted model's score divided by its full-precision teacher's score on the same benchmark. No run was made.
 
 ## 1. Sources and their conditions
 
@@ -28,7 +28,9 @@ The first-generation small models and the 27B models are scored under different 
 | HumanEval+ | 79% | 96% | 90% | 90% | 106% | 94% |
 | MBPP+ | 73% | 83% | 81% | 85% | 94% | 93% |
 | BFCL v3 | 49% | 61% | 81% | 71% | 86% | 91% |
-| Average of ten | 70.2% | 81.1% | 84.3% | 85.1% | 92.0% | 91.7% |
+| Ten-benchmark retention (ratio of average scores, `ruler-spec.md`, section 3) | 70.2% | 81.1% | 84.3% | 85.1% | 92.0% | 91.7% |
+
+The mean of the ten per-benchmark retentions differs (71.0% and 85.9% for the 1.7B releases).
 
 GPQA Diamond and IFBench have teacher scores of 18 to 49 points. A few points of noise move their retention by ten points or more, so they are weak evidence in either direction.
 
@@ -52,7 +54,7 @@ Teacher Qwen3-1.7B averages 58.24, the 1-bit model 40.88.
 - Two benchmarks carry 44% of the loss: multi-step mathematics answered directly (MATH-500) and tool calling (BFCL v3). With general knowledge (MMLU-Redux) it is 58%.
 - Instruction following and short commonsense reasoning (IFEval, MuSR) are nearly intact at 90%.
 - A step of five points of retention is 2.9 points of average score, or 29 points summed over the ten benchmarks. Recovering half of the MATH-500 loss and a quarter of the BFCL loss would be one full step.
-- The move from 1-bit to ternary at this size gives back 20 points on MATH-500 and 16 on BFCL v3. The abilities that the third level restores are the same two that 1-bit loses most.
+- At this size the ternary release scores 20 points above the 1-bit release on MATH-500 and 16 on BFCL v3. The two benchmarks where the ternary release scores furthest above the 1-bit release are the same two the 1-bit release loses most; the two files are separately trained, so the third level is not shown to be the cause.
 
 ## 4. How the damage changes with size
 

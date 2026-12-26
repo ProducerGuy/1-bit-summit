@@ -174,3 +174,12 @@ Second reviewer:
 - No figure of any paper has been seen by either reviewer in this batch.
 - The count of negative scales in Boole's file (trial S5).
 - Which backward rule the straight-through specification uses (C111). This is settled on paper between the reviewers; nothing is needed from the project owner for it.
+
+**Erratum (consensus 18).**
+
+- Line 65 is backwards: a flip helps to first order only when the gradient has the same sign as the weight (`s_i g_i > 0`); the first-order change is `-2 a s_i g_i`.
+- The projection in section 4C (line 69) is corrected in closure-ledger N15-06; the exact projection and its certificate are `../../scripts/cage_projection_check.py` and `../../PLAN.md`, H20.
+- Line 71: `n c^2 - r^2` bounds the squared distance to the format; the distance bound is its square root.
+- Line 85: 1.22 and 2.12 use the physical budget of 1.125 bits per weight; with the 1.1168 of line 83 they are 1.21 and 2.10.
+- Line 79: the tighter tied-matrix wording is in `../../PLAN.md`, H11, not in the findings.
+- Filing: in the filed return, names were replaced by roles (lines 7, 50 and 634); the text is otherwise as delivered.

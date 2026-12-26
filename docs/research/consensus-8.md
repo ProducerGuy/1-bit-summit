@@ -53,3 +53,5 @@ No error was found in his checker findings, his contract findings or his arithme
 1. The rebuilt `workflow.py`: whether the DONE_OK, DECLASSIFY, PRODUCES, INPUT_KIND, CAMPAIGN and FLOOR registries are right and complete; whether the noninterference test is strong enough; fresh negative cases.
 2. The interpretation of QUAL's guardrails (against the formula anchor and the parent, so a canonical floor that cannot be scored leaves QUAL open under its retry budget), which the first reviewer adopted from D3 and D6; confirm or reject.
 3. The replacement text listed in section 3, especially the transfer receipts and technical disposition, the H chain, the child map and the restored MAP-CLOSED finish.
+
+**Erratum (consensus 18).** Filing: files his review names without a folder (`audit.py`, `audit.txt`, `arithmetic.py` and `arithmetic.txt`) are in `integration-review-74d9b2c-second-reviewer-support/`.

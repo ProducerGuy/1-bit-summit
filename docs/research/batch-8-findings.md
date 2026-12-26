@@ -306,3 +306,5 @@ Nothing for this batch. The chart was supplied on 25 November 2026.
 - BWLA, SAGE-PTQ, PTQ1.61 and the GSQ refinement page were read through a fetch tool that returns an account of a page, not its text. Figures were not seen. PV-Tuning was read the same way to the end of its third appendix; the later appendices, which hold its learning rates and token counts, were not returned.
 - LBLLM, Tequila, Spectral-LLM, BiLLM and PB-LLM: known from the survey only.
 - Unsloth's documentation of its dynamic method; the upstream pull requests beyond their titles and state; MLX.
+
+**Erratum (consensus 18).** See the erratum in `batch-8-comparison.md` (consensus 18) for lines 108 and 201.

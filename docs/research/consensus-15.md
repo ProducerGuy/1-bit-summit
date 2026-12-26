@@ -71,3 +71,9 @@ Static and synthetic only; no model was loaded. Each is in `consensus-15-replay/
 2. Review COMPOSITE_FORMS (all 28), COMPARISON_SUBJECTS and RECIPE_BINDINGS against the plan, entry by entry.
 3. Attack the history and its validation, the single route resolution, the terminal-evidence evaluation and the stage cut, the key bindings and the composite rules, by whole-suite mutants as well as direct calls.
 4. Report the closure ledger's six fields, full-read compliance included.
+
+**Erratum (consensus 18).**
+
+- Filing: in his review and support files, `support/` and `SUPPORT/` mean `integration-review-2b435e9-second-reviewer-support/`, and files named without a folder are in that support folder. `replay/README.md` there is a copy of `consensus-14-replay/README.md`; its `../` links resolve from `docs/research/`.
+- On the ed8ba1e tree, these replay cases do not reach the rule they name: H41 is refused by the exhaustion conflict before the cut rule, S07 by the rule that a disposition takes only an operational event before the conflict rule, and H25 survives through Python's own ValueError. G09, F18, H07, G11 and G14 (`first_reviewer_fresh_attacks_v10.py`), J02 and J03 (`recipe_cases_v10.py`) and the pending approval behind a failed alternative (`reviewer_cases_v10.py`) are refused by a second rule when the first is deleted. Y04, Y05, F04, F08, F09, F10 and G04 assert a refusal without its message, and the `cat()` cases of `reviewer_cases_v10.py` accept any message; `fuzz_schedules_v10.py` counts any ValueError as a refusal. The record's count of misses does not cover the named rules of those cases.
+- `fuzz_schedules_v10.py`, line 33, names an invariant (a confirmation that ran has a recipe equal to some passed route's) that the script does not check; the seeds' results cover only the invariants it codes (T3, inherited certificates, history length, F2 issued once and earlier records unchanged).

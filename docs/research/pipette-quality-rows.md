@@ -76,3 +76,8 @@ LFM2 models (the 1.2B and 350M targets of this project) are not on Pipette. Not 
 - **The 8-bit files show the measurement noise.** An 8-bit file should sit at its reference, yet LFM3's q8_0 is 1.3 points above it on average and 2.4 points above on GPQA Diamond, and LFM2.5-350M's q8_0 is 2.6 above on GPQA Diamond. With five sampled attempts at temperature 0.6, a single benchmark moves by about 2.5 points between runs of near-identical files.
 - **With reasoning off, plain 4-bit rounding of a 350M LFM loses a quarter of its average.** LFM2.5-350M at q4_0 keeps 74.1% (IFStruct 37%, MATH-500 54%); the k-quant at about the same size keeps 94.3%. The 230M model at q4_0 keeps 88.0%. Several of these reference scores sit near chance (GPQA Diamond 28.2 and 24.9 against 25), so their ratios carry little weight; IFStruct and MATH-500 are the clearer losses.
 
+
+**Erratum (consensus 18).**
+
+- Line 40: "identical weights" is PrismML's presentation, not verified here: S73's `docs/PACKING-PARITY.md` was not read (`batch-5-findings.md`, line 173). The averages across the three packings differ by at most 0.4 to 1.0 points, not 0.5 to 1.0.
+- Line 71: LFM2-350M is the project's engineering check, not a target.

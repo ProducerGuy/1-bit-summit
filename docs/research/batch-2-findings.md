@@ -245,3 +245,5 @@ Three accounts exist. None was measured on a pretrained model at 1 bit.
 - The last 9 thousand characters of the AngelSlim report.
 - BitDistiller's table on teacher size, https://arxiv.org/abs/2402.10631, seen only as a search excerpt.
 - Code for ΣΔ-Sampler, on-policy distillation, BinaryLLM and BitDistill: not released or not found.
+
+**Erratum (consensus 18).** Line 119: the 1.88-bit model's MBPP share is 76% (41.3 of 54.0), not 77%, and the released model's MBPP+ at 73% is below it, so "level with or above" does not hold for MBPP.

@@ -1,10 +1,21 @@
 """Real activations from a real pretrained transformer on real English text, then the single-row conversion test.
-Model: RoBERTa-base weights as shipped in spaCy en_core_web_trf 3.7.3 (extract.py). Text: the license texts under
-/usr/share/common-licenses, tokenized with the package's own byte-level BPE, 250 sequences of 128 tokens.
+Usage: real_acts.py WEIGHTS.npz en_core_web_trf-3.7.3.whl TEXT_FOLDER
+Model: RoBERTa-base weights as shipped in spaCy en_core_web_trf 3.7.3 (extract.py). Text: every file in TEXT_FOLDER,
+read as UTF-8 in name order and joined with spaces, tokenized with the package's own byte-level BPE, 250 sequences of
+128 tokens. The text used is the license folder of Debian and Ubuntu, /usr/share/common-licenses (public license
+texts: Apache-2.0, Artistic, BSD, CC0-1.0, GFDL, GPL, LGPL and MPL versions). The script prints the SHA-256 of the
+joined text. The folder of Ubuntu 24.04.5 (17 files, three of them links to the current GFDL, GPL and LGPL) gives
+b038bbed934ac1c997e7afade22bf1b9cd7056d0cf0a8fb568513c81e5dbb6e9; the folder of the machine that made the figures in
+PLAN.md was not hashed.
 For the input of each projection type at layers 0, 5 and 11: spectrum of the centered covariance (log-log slope over
 ranks 5 to 300, participation ratio), and on 16 real rows the expected output error, relative to output energy, of
 sign * group scales with (a) group-mean scales, (b) jointly solved scales, (c) coordinate-descent signs + joint scales."""
-import numpy as np, sys, re, glob, zipfile, msgpack
+import numpy as np, sys, os, re, glob, zipfile, hashlib, msgpack
+if len(sys.argv) < 4: sys.exit("real_acts.py needs three arguments: the weights (.npz), the spaCy wheel and the text folder")
+files = [f for f in sorted(glob.glob(os.path.join(sys.argv[3], '*'))) if os.path.isfile(f)]
+if not files: sys.exit(f"no text files in the text folder {sys.argv[3]}")
+text = ' '.join(open(f, encoding='utf-8', errors='ignore').read() for f in files)
+print(f"text: {len(files)} files, SHA-256 of the joined text {hashlib.sha256(text.encode('utf-8')).hexdigest()}", flush=True)
 sd = np.load(sys.argv[1]); rng = np.random.default_rng(0); g = 128
 blob = zipfile.ZipFile(sys.argv[2]).read('en_core_web_trf/en_core_web_trf-3.7.3/transformer/model')
 tok = msgpack.unpackb(msgpack.unpackb(blob, raw=False, strict_map_key=False)['attrs'][3]['byte_bpe_processor'], raw=False)
@@ -22,10 +33,11 @@ def bpe(word):
         if r == 1e9: break
         parts[i:i + 2] = [parts[i] + parts[i + 1]]
     cache[word] = [vocab.get(p, 3) for p in parts]; return cache[word]
-text = ' '.join(open(f, errors='ignore').read() for f in sorted(glob.glob('/usr/share/common-licenses/*')))
 text = re.sub(r'\s+', ' ', text)
 ids = [i for w in re.findall(r"'s|'t|'re|'ve|'m|'ll|'d| ?[A-Za-z]+| ?[0-9]+| ?[^\sA-Za-z0-9]+", text) for i in bpe(w)]
-T, N = 126, 250; ids = np.array(ids[:T * N]).reshape(N, T); ids = np.concatenate([np.zeros((N, 1), int), ids, np.full((N, 1), 2)], 1)
+T, N = 126, 250
+if len(ids) < T * N: sys.exit(f"the text gives {len(ids)} tokens; {T * N} are needed")
+ids = np.array(ids[:T * N]).reshape(N, T); ids = np.concatenate([np.zeros((N, 1), int), ids, np.full((N, 1), 2)], 1)
 print(f"{ids.size} tokens, unknown-token share {np.mean(ids == 3):.4f}")
 P = lambda k: sd['curated_encoder.' + k].astype(np.float32)
 def ln(x, p): return (x - x.mean(-1, keepdims=True)) / np.sqrt(x.var(-1, keepdims=True) + 1e-5) * P(p + '.weight') + P(p + '.bias')

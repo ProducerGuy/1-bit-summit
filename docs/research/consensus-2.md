@@ -54,3 +54,10 @@ Every other figure is unchanged from `plan-review-comparison.md`, section 6. The
 2. No further plan rewrites. The next review is of concrete run specifications and gate checkers.
 3. Ready before any owner decision: the byte inventory (B1) and the codec with its fixtures (A1.2). The configuration check follows them. The ruler build waits only for D4.
 4. The owner's decisions: D1 to D13 in `../plans/shared-rules.md`, section 8.
+
+**Erratum (consensus 18).**
+
+- The contest response prints rounded operands; its stated values use exact normal quantiles (line 37).
+- `contest-response-second-reviewer.md`, line 140: the odds are in sections 1 and 8 of `plan-review-second-reviewer.md`, not section 7.
+- `contest-response-second-reviewer.md`, line 165: no earlier record gives a 90% figure for T1a/b; `plan-review-second-reviewer.md`, line 554, gives none.
+- Filing: in his response, `support/` means `contest-response-second-reviewer-support/`, and "independent support/" (line 58) means `independent-plans-second-reviewer/support/`. In the filed response, names were replaced by roles (lines 15, 29, 37, 52, 58, 117, 140 and 169); the text is otherwise as delivered.

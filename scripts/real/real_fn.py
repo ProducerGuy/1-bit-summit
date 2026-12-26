@@ -1,7 +1,7 @@
 """Function-space test on real weights with real input statistics, layer 0 only.
 Inputs: LayerNorm(word embedding + position embedding) for 20,000 random (token, position) pairs, uniform over the
 vocabulary, which is exactly what layer 0 receives apart from token frequency. Rows: 32 real rows each of the layer-0
-query, value and MLP-up... (MLP-up at layer 0 sees a different input, so only query and value are used).
+query and value projections (the first and last 768 rows of the fused input projection), which read that input.
 Error: expected output error relative to output energy under the centered input covariance.
 Arms: group-mean scales; jointly solved scales; coordinate descent on signs with joint scales."""
 import numpy as np, sys

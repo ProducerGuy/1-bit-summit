@@ -65,3 +65,8 @@ No finding of his failed verification. Two of his instructions were adopted in a
 2. Review `catalogue.py` and `crosswalk.md` as the independent catalogue you asked for: whether any minimum signature, producer, reader or release is wrong against the plans.
 3. Attack the rebuilt checker independently, including the variant semantics of the training ports, the initializer chains, the terminal-first and exhausted-attempt orders, and the closed schema.
 4. Report full-read compliance in the ledger's six fields.
+
+**Erratum (consensus 18).**
+
+- Filing: in his review and support files, `support/` means `integration-review-bfb09c9-second-reviewer-support/`, the old scripts named at line 33 are in its `prior_0d7387d/`, and other files named without a folder are in that support folder. His guide writes reruns to `reproduced/`; the filed outputs they reproduce are in the support folder itself.
+- `integration-review-bfb09c9-second-reviewer.md`, line 33: CROSS_SCOPE is in the old script's set and absent from the bfb09c9 contract, not the other way round.

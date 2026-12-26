@@ -65,3 +65,8 @@ Both reviewers worked the same three items without seeing each other's work. The
 - Into the sign-and-scale trial's settings: a budget on sign changes per step with scales re-fitted; output-role and lookup-role gradients of the tied matrix handled separately. Both are design points to settle in its specification, not proven methods.
 - Into the ideas register, when it is next edited: tied-matrix gradient control; budgeted sign movement; on-policy distillation; hidden-state matching.
 - Not adopted: importing any of the three recipes; a three-arm optimizer comparison as a first run. It needs a working training setup that the scale-only trial has to produce first.
+
+**Erratum (consensus 18).**
+
+- Line 9: only the Qwen3-8B figures match (57.55 and 57.6); 49.27 is Llama-2-7B, which the first reviewer did not report (it reported Llama-3-8B at 48.7).
+- Filing: in the filed return, a name was replaced by a role (line 10); the text is otherwise as delivered.

@@ -6,7 +6,8 @@ This is research, not a product. No trophy has been claimed yet.
 
 ## What is here
 
-- `PLAN.md`: the research plan. It opens with a status board (odds per goal, open problems, the work queue), then what is established with sources, the hypotheses, the statistical protocol, the checklist and the source list.
+- `PLAN.md`: the research plan. It opens with a status board (open problems, challenges and unknowns), then what is established with sources, the hypotheses, the statistical protocol, the checklist and the source list.
+- `docs/plans/`: the execution plans and the planning checker (`shared-rules.md`, `conversion-track.md`, `map-track.md`, `inventory.md`, `closure-ledger.md`, `workflow.py`, `catalogue.py` and its generated files). These govern; see `PLAN.md`'s authority preface.
 - `scripts/toy/`: small synthetic and small-network experiments. Each script states its setup and what it measures at the top.
 - `scripts/real/`: experiments on real pretrained models that are fetched from public packages, not stored here: RoBERTa-base (from spaCy's `en_core_web_trf` release) and SmolLM2-135M (from the `llm-smollm2` package).
 - `docs/damage-table.md`: where the released 1-bit and ternary models lose their benchmark points, from PrismML's published tables.
@@ -24,20 +25,20 @@ This is research, not a product. No trophy has been claimed yet.
 - `scripts/real/smol_signs.py`, `smol_signs2.py`, `smol_zero.py`, `smol_freesigns.py`: the sign-change study of section 2M.
 - `scripts/real/smol_train.py`: straight-through training of a binary body in plain numpy with hand-derived gradients, checked against finite differences. It exists because the planning workspace cannot install a training library.
 - `scripts/tools/`: the paired-evidence calculator used by the statistical protocol.
-- `results/smollm2/`: the printed output and training curves of every SmolLM2 run reported in `PLAN.md` sections 2K to 2M. No model weights.
+- `results/smollm2/`: the printed output and training curves of most SmolLM2 runs reported in `PLAN.md` sections 2K to 2M. Not committed: the output of `smol_exp.py` (the ladder of section 2K), `smol_zero.py`, the gradient checks of `smol_train.py` and `smol_train_tied.py` and the per-pass sign-change lines of `smol_c84.py`. `c84_fitq.txt` collates several runs. No model weights.
 
 ## Results so far
 
 - Plain rounding to 1 bit destroys a real pretrained model. Searching signs row by row against the original model's activations barely helps.
 - Running the same search front to back, so each matrix is fitted on the converted model's own inputs, gives a working model with no training: 48% of the original's next-token accuracy on SmolLM2-135M with a binary body.
 - Short training from that start reaches 65% at 230 thousand tokens and is still rising. Training from plain rounding reaches 33% at 77 thousand.
-- In every converted model that works, the parts are fitted to each other's errors: putting an original matrix or block back makes it worse.
+- On the proxy, in the converted models that worked, the parts were fitted to each other's errors: putting an original matrix or block back made it worse in the cases tested (`PLAN.md`, section 2M).
 - The tied embedding matrix, rounded on its own, is as damaging as rounding every transformer block. An ordering fixes most of that without training: fit the tied matrix for its output role on the original model's final states, convert the body from that binary lookup, then refit the final normalization gain. The fully binary model, embedding included, then reaches 42% of the original's accuracy against 48% with the embedding left in full precision. Rounding gave 13%. Trained on 230 thousand tokens with the tied matrix trained in both roles, it reaches 61% against 65%.
-- The signs that short training changes are few (0.06%) and all sit on weights at or near zero, and they matter. Picking signs to flip in one pass from the loss gradient made every one of 21 variants worse than no change.
+- The signs that short training changes are few (0.06%) and all sit on weights at or near zero, and they matter. Picking signs to flip in one pass from the loss gradient made every one of 20 distinct choices worse than no change.
 - Top-token agreement with the original ranks converted models the way accuracy does. KL divergence does not always.
 
 Details, tables and limits are in `PLAN.md` sections 2J to 2M. One seed per run so far.
 
 ## Reproducing
 
-Every script takes its input paths as arguments and prints its own results. Python 3 with numpy and scipy is enough for the toy scripts; the real-model scripts also need `msgpack` and `gguf`. No model weights are stored in this repository.
+Most scripts take their input paths as arguments and print their own results; `scripts/real/real_acts.py` takes the folder of text it reads as an argument. Python 3 with numpy and scipy is enough for most toy scripts: `exp_multilayer.py`, `exp_varpro.py` and `exp_vertex_ml.py` also need scikit-learn, and `check_radix_package.py` needs the outside reviewer's package, which is not in this repository. The real-model scripts also need `msgpack` and `gguf`. No model weights are stored in this repository.

@@ -1,14 +1,22 @@
 """U3: do cheap measures rank trained binary students the way next-token accuracy does?
-Reads every training log of smol_train.py. Reports rank correlation with accuracy for KL, top-token agreement and
+Reads a fixed list of smol_train.py training logs from the results folder given as the argument: the two main runs
+(main_comp.json, main_round.json) and the six pilot runs, whose logs are committed as the printed output
+pilot_*.txt (their JSON lines are read). Reports rank correlation with accuracy for KL, top-token agreement and
 perplexity over (a) all trained checkpoints, (b) the close set: checkpoints from the compensating start only,
 (c) checkpoints from the rounding start only. Accuracy is on 4,032 held-out positions; its standard error is printed."""
-import json, glob, sys, numpy as np
+import json, os, sys, numpy as np
 from scipy.stats import spearmanr
+LOGS = ['main_comp.json', 'main_round.json', 'pilot_comp_0.0003.txt', 'pilot_comp_0.001.txt', 'pilot_comp_0.003.txt',
+        'pilot_round_0.001.txt', 'pilot_round_0.003.txt', 'pilot_round_0.01.txt']
+def read(path):
+    if path.endswith('.json'): return json.load(open(path))
+    return [json.loads(line) for line in open(path) if line.startswith('{')]
 rows = []
-for f in sorted(glob.glob(sys.argv[1] + '/*.json')):
-    if 'swap' in f: continue
-    for r in json.load(open(f)):
-        rows.append((f.split('/')[-1][:-5], r['init'], r['step'], r['kl'], r['agree'], r['ppl'], r['acc']))
+for name in LOGS:
+    log = read(os.path.join(sys.argv[1], name))
+    if any('init' not in r for r in log): print(f"skipped {name}: a record has no init field"); continue
+    for r in log:
+        rows.append((name.rsplit('.', 1)[0], r['init'], r['step'], r['kl'], r['agree'], r['ppl'], r['acc']))
 seen = set(); uniq = []
 for r in rows:
     key = (r[1], round(r[3], 6), round(r[6], 6))

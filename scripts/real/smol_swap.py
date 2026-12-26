@@ -44,4 +44,4 @@ if 'block' in what:
         p = f'blk.{L}.'; r = ev({k: (S[k] if k.startswith(p) else T[k]) for k in st.BODY}); show(f'only block {L} binary', r); single.append(r['kl'])
     worse = sum(res[f'restore block {L}']['kl'] > full['kl'] for L in range(NL))
     print(f"restoring one block makes KL worse in {worse} of {NL} blocks; sum of single-block KLs {sum(single):.3f} against whole body {full['kl']:.3f}", flush=True)
-json.dump(res, open(out, 'w'))
+with open(out, 'w') as f: f.write(st.dumps(res))   # strict JSON: a value that is not a finite number is written as null

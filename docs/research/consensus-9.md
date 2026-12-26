@@ -64,3 +64,5 @@ No error was found in his findings, his mutations or his arithmetic. Where his r
 3. The receipt and disposition design, the role set and flow matrix, and items 1 to 3 of section 4.
 4. The replacement text listed in section 3.
 5. One known open gap: the inventory's asset-class schema is not yet exhaustive (inventory head, M4). It must be before planning closes.
+
+**Erratum (consensus 18).** Line 16: the guardrail row is in section 9 of `rulings-2-comparison.md` (the table row at line 206); section 9A is in `rulings-2-second-reviewer.md`.

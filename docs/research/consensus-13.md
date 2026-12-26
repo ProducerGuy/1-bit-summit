@@ -71,3 +71,11 @@ No finding of his failed verification. Where his proposed text or code was not t
 3. Attack the exact-initializer rule, the profile and port equality, the selection and recipe-key binding, the map-track plain-route rule, fixture typing and conflict refusal, and the model-subject rule.
 4. Check the corrected S4 estimand and its reading row.
 5. Report the closure ledger's six fields, full-read compliance included.
+
+**Erratum (consensus 18).**
+
+- Filing: in his review and support files, `support/` means `integration-review-eb08246-second-reviewer-support/`, the row tables named without a folder are in its `catalogue_rows/`, and other files named without a folder are in that support folder.
+- The baseline command of his guide rewrites `docs/plans/workflow.json` in the extracted repository, although line 3 of the guide says no script modifies the extracted files; run it on a copy and compare the JSON too.
+- `catalogue_rows.py` assigns its `source_group` column from key prefixes, which is wrong for at least ADMIT_D*, FIXTURE, BROAD_CLAIM.*, AUDITSCORE.*, R-rungs.*, L_rec, RECIPE_SEL and GUIDED_CAND; the script computes no graph parity, and its last column is a review note chosen from fixed strings, not a computed parity result.
+- `integration-review-eb08246-second-reviewer.md`, line 173: S1's line 67 should be 71.
+- The replay case S07 is refused by the rule that a disposition takes only an operational event, before the conflict rule it names; the record's count of misses does not cover that rule.

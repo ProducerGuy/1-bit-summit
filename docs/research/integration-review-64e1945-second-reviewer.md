@@ -6,7 +6,7 @@ Archive SHA-256: `a6fcd7eec53da59cb52e6e908b98a54853b2db875f6f67094bab4ee4829ed2
 
 ## 1. Owner's decision summary
 
-**Converging, but planning remains open.** Ten entries awaited confirmation. Six are resolved and four remain. One independent verifier regression and three newly discovered defect groups bring the total outstanding to eight. the first reviewer's extensive work made real progress: the cut and terminal-evidence rules have meaningful exhaustive small matrices, the first-qualification value survives delayed pins, and several mathematical issues were fixed. But recipe identity, exact operands, protected evidence and legal scale instructions are not yet sound. The fresh review found additional discrepancies in the older operative documents and mathematical claims.
+**Converging, but planning remains open.** Ten entries awaited confirmation. Six are resolved and four remain. One independent verifier regression and three newly discovered defect groups bring the total outstanding to eight. The first reviewer's extensive work made real progress: the cut and terminal-evidence rules have meaningful exhaustive small matrices, the first-qualification value survives delayed pins, and several mathematical issues were fixed. But recipe identity, exact operands, protected evidence and legal scale instructions are not yet sound. The fresh review found additional discrepancies in the older operative documents and mathematical claims.
 
 | Closure ledger | Result |
 |---|---:|
@@ -116,7 +116,7 @@ E(a) = 0.5(w^T H w - 2 a r + a² d).
 
 If d>0, a*=max(0,r/d) for the nonnegative continuous problem. The exact codec minimizer is the finite legal FP16 grid point nearest a*, with the frozen tie rule. If the continuous optimum exceeds the legal grid, explicitly optimize over the bounded grid, checking its endpoint; the codec must refuse invalid requested scales, never silently clamp them. If d=0, Hb=0 therefore r=0, all legal scales give the same error. Inverting all signs to make r positive changes the sign budget and is not free.
 
-`flip_edge.py`: H=I128, w=(1,2,0,...), b=(+1,-1,+1,...). r=-1,d=128. Old instruction returns -0.0078125 and E=2.49609375; legal a=0 gives E=2.5. The difference is small in the padded case but the stored weight is invalid under the strict rule. the first reviewer's current verifier confirms 25,600 flips, 1,659 sign-crossings, max legal error 3.69e-18, unconstrained formula error 1.11e-3.
+`flip_edge.py`: H=I128, w=(1,2,0,...), b=(+1,-1,+1,...). r=-1,d=128. Old instruction returns -0.0078125 and E=2.49609375; legal a=0 gives E=2.5. The difference is small in the padded case but the stored weight is invalid under the strict rule. The first reviewer's current verifier confirms 25,600 flips, 1,659 sign-crossings, max legal error 3.69e-18, unconstrained formula error 1.11e-3.
 
 Exact replacement for the trailing sentence:
 

@@ -391,3 +391,9 @@ What a conversion can use.
 - DF-SSM's code, and Bi-Mamba's beyond its quantized linear layer. The papers in 3D, 3E and 4C were read through questions put to their full text, not line by line.
 - The earlier of the two vision papers in 3E.
 - A leaderboard Liquid AI links from its distillation post, and its fine-tuning cookbook.
+
+**Erratum (consensus 18).**
+
+- Line 190: the listed mix (39% of weights at 2 bits, 61% at 3 and 0.022% at 16) gives 2.61 bits per weight before per-group overhead; the record does not say what the publisher's 3.0 includes.
+- Line 109: a converted model can score below chance (PrismML's 1-bit Qwen3-1.7B scores 20.7 on GPQA Diamond, `batch-7-prompt.md`, line 20), so it can lose points there; retention on those two tasks is still uninformative.
+- See also the erratum in `batch-7-comparison.md` for lines 15, 162, 163, 216 and 219 and section 4E.

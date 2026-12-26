@@ -7,12 +7,21 @@
 # so the loss the flip adds is 0.5 (max(0, r)^2 / d - max(0, r')^2 / d'). The unconstrained ratio r / d is the
 # continuous relaxation and can be negative. When d = 0 (H s = 0 for PSD H, so r = 0), every scale gives the same
 # error and the frozen tie rule picks it. The legal FP16 cost compares the neighbouring representable scales.
+# A direction counts as null when d <= 8 eps (s.s) trace(H), a bound relative to the largest value d can take, so
+# the test does not depend on the scale of H.
 import numpy as np
+
+EPS = float(np.finfo(float).eps)
+
+
+def null(d, s, H):
+    """Is d = s^T H s zero to working precision? Scale-free: d is at most (s.s) trace(H) for PSD H."""
+    return d <= 8 * EPS * float(s @ s) * float(np.trace(H))
 
 
 def reduced(w, s, H):
     r, d = s @ H @ w, s @ H @ s
-    if d <= 1e-15:
+    if null(d, s, H):
         return 0.5 * w @ H @ w   # null direction: the scale has no effect
     return 0.5 * (w @ H @ w - max(0.0, r) ** 2 / d)
 
@@ -22,8 +31,8 @@ def flip_cost(w, s, H, i, legal=True):
     r2 = r - 2 * s[i] * (H @ w)[i]
     d2 = d - 4 * s[i] * (H @ s)[i] + 4 * H[i, i]
     f = (lambda x: max(0.0, x)) if legal else (lambda x: x)
-    a = f(r) ** 2 / d if d > 1e-15 else 0.0
-    b = f(r2) ** 2 / d2 if d2 > 1e-15 else 0.0
+    a = f(r) ** 2 / d if not null(d, s, H) else 0.0
+    b = f(r2) ** 2 / d2 if not null(d2, s, H) else 0.0
     return 0.5 * (a - b)
 
 
@@ -36,7 +45,7 @@ def legal_scale(w, s, H):
     go to the smaller scale (a stand-in for the frozen tie rule). Returns (scale, error, continuous optimum)."""
     r, d = s @ H @ w, s @ H @ s
     err = lambda c: 0.5 * (w - c * s) @ H @ (w - c * s)
-    if d <= 1e-15:   # null direction: every scale gives the same error; the tie rule picks zero
+    if null(d, s, H):   # null direction: every scale gives the same error; the tie rule picks zero
         return 0.0, err(0.0), None
     star = max(0.0, r / d)
     x = np.float16(min(star, FP16_MAX))
@@ -49,8 +58,10 @@ def legal_scale(w, s, H):
 
 
 def encode(scale):
-    """The writer: it stores a requested scale only if it is a legal finite nonnegative FP16 value, never clamping."""
-    if not np.isfinite(scale) or scale < 0 or scale > FP16_MAX or float(np.float16(scale)) != scale:
+    """The writer: it stores a requested scale only if it is a legal finite nonnegative FP16 value, never clamping.
+    A negative zero is refused: its sign bit is set."""
+    if (not np.isfinite(scale) or scale < 0 or np.signbit(scale) or scale > FP16_MAX
+            or float(np.float16(scale)) != scale):
         raise ValueError("invalid scale %r: the strict format stores only finite nonnegative FP16 values" % scale)
     return np.float16(scale)
 
@@ -120,12 +131,23 @@ c, e, star = legal_scale(np.array([0.3, -0.1, 0.2, 0.4]), np.ones(4), np.eye(4) 
 print(f"null direction: no continuous optimum ({star}), tie rule scale {c}")
 fails += not (star is None and c == 0.0)
 refused = 0
-for bad in (-1.0, float("inf"), float("nan"), 70000.0, 0.1):
+for bad in (-1.0, float("inf"), float("nan"), 70000.0, 0.1, -0.0):
     try:
         encode(bad)
     except ValueError:
         refused += 1
-encode(0.0); encode(FP16_MAX); encode(float(np.float16(0.1)))
-print(f"the writer refuses {refused} of 5 invalid or unrepresentable requested scales and stores legal ones unchanged")
-fails += refused != 5
+stored = [encode(0.0), encode(FP16_MAX), encode(float(np.float16(0.1)))]
+print(f"the writer refuses {refused} of 6 invalid or unrepresentable requested scales (negative zero included) and "
+      f"stores legal ones unchanged, with the sign bit clear {not any(np.signbit(x) for x in stored)}")
+fails += refused != 6 or any(np.signbit(x) for x in stored)
+# the null-direction test is scale-free: the same group at H and at H * 1e-17 has the same reduced-error ratio
+rng = np.random.default_rng(3)
+A = rng.standard_normal((128, 64))
+H = A @ A.T / 128 + 1e-3 * np.eye(128)
+w = rng.standard_normal(128) * 0.02
+s = np.where(w >= 0, 1.0, -1.0)
+ratios = [reduced(w, s, k * H) / (0.5 * w @ (k * H) @ w) for k in (1.0, 1e-17)]
+print(f"scale of H: reduced-error ratio {ratios[0]:.3f} at H and {ratios[1]:.3f} at H * 1e-17")
+fails += not np.isclose(ratios[0], ratios[1], rtol=1e-12, atol=0) or ratios[0] >= 1
 print("all checks pass" if not fails else f"{fails} checks FAIL")
+raise SystemExit(1 if fails else 0)

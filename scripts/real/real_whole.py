@@ -108,6 +108,6 @@ for mode in ('scales', 'local', 'feedback'):
         Wd[(L, KEYS[2])] = fit(w[2], fl(x1s), fl(x1t), sg); hs = hidden(x1s, L, Wd[(L, KEYS[2])]) if fb else ht
         Wd[(L, KEYS[3])] = fit(w[3], fl(hs), fl(ht), sg); xs = after_mlp(x1s, hs, L, Wd[(L, KEYS[3])]) if fb else xt_next
         xt = xt_next
-    flips = np.mean([np.mean(np.sign(Wd[k]) != np.sign(teacher[k])) for k in Wd])
+    flips = sum(int(((Wd[k] >= 0) != (teacher[k] >= 0)).sum()) for k in Wd) / sum(teacher[k].size for k in Wd)   # element-weighted; zeros count as positive
     report(mode, Wd); print(f"            signs flipped {flips:.1%}", flush=True)
     np.savez_compressed(sys.argv[4] + f'_{mode}.npz', **{f'{k[0]}|{k[1]}': v for k, v in Wd.items()})

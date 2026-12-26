@@ -11,6 +11,7 @@ def runs(arr,thr,off):
     for i,v in enumerate(arr):
         if v>thr and start is None: start=i
         if v<=thr and start is not None: out.append((start+off+i-1+off)/2); start=None
+    if start is not None: out.append((start+off+len(arr)-1+off)/2)   # a run that reaches the end of the crop
     return out
 print("hgrid",[round(v) for v in runs(rows,0.5*sub.shape[1],y0)])
 print("vgrid",[round(v) for v in runs(cols,0.5*sub.shape[0],x0)])

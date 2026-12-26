@@ -100,3 +100,5 @@ First reviewer:
 - A fifth script trial, the reference fingerprint, on the two open pairs.
 - New ideas I19 (margin survival as the health number that sorts repairs) and I20 (reference fingerprint). The second reviewer's joint program of grouping and scale fitting is recorded under I1 with its 24%, to be settled by S3.
 - Odds after the batch: scale-only training 55%, sign and scale training 67%, either 74%, an on-policy stage 52%, the tool-calling loss mainly a one-sided shift 30%, a better choice of groups alone under 5%.
+
+**Erratum (consensus 18).** Line 12: the methods tied to a scale sit within 1.2% of each other at 30M and 1.9% at 50M, not within about 1% (also `batch-4-findings.md`, lines 219 and 236).

@@ -83,3 +83,8 @@ Done well, first reviewer: the second slip, with a test that separates the four 
 - The plan's rows on the patent take the flat step, the dual start, the zero case and both slips.
 - Idea I43 is entered: the flat-step map as a way to hold weights exactly on one magnitude during training. Idea I5 takes the dual start.
 - The Google Patents page was read in full after the comparison: description through the group-pruning section, the systems section, the 20 claims and the legal events. It adds one inconsistency in the kurtosis section (two names for one weighting constant) and confirms the plan's record of the claims: independent claims 1, 11 and 20 all recite pruning. Its 16 drawing sheets are images, which a fetch does not return.
+
+**Erratum (consensus 18).**
+
+- Line 44's 0.6% was read from the column of `../../scripts/plateau_check.py` labelled 1.05U, which the script then evaluated at 10.5L (1.06U at an excess of 0.01; corrected since, it now prints 1.0054); a dual value 5% past the top gives a weight larger by 1.05^(1/9) - 1 = 0.54%.
+- Filing: in the filed return, a name was replaced by a role (line 162); the text is otherwise as delivered.

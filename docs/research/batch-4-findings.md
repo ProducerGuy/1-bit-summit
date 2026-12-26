@@ -445,3 +445,6 @@ Probabilities:
 - "One Model, Two Precisions" (https://arxiv.org/abs/2611.16478), surfaced by the same search. It uses disagreement between two precisions of one model to detect wrong answers, which is a use of the damage and not a study of it. Not opened.
 - The weights of ParetoQ's released files. They are gated (section 2B).
 - Every source listed for the batch was read whole. All were read through extractions that condense; where an extraction marked a table as garbled, the numbers from that table are left out above.
+
+**Erratum (consensus 18).** Line 229: BinaryLLM's figures show the opposite (87.17% kept from SmolLM-135M and 88.22% from LLaMA3-1.3B, `batch-2-second-reviewer.md`, lines 199 and 200), and ParetoQ's table is not monotonic in teacher strength. The claim rests on one cross-recipe comparison and is withdrawn.
+- See also the erratum in `batch-4-comparison.md` (consensus 18) for lines 219 and 236.

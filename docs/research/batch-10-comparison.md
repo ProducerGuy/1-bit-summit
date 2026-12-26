@@ -222,3 +222,5 @@ The first reviewer does not move after the comparison. The community measurement
 - ARB-LLM's supplementary file; the appendix of the Nemotron paper.
 - The form of the per-benchmark test and of the transfer test, row C143.
 - The layout of short vectors, row C139.
+
+**Erratum (consensus 18).** Filing: in the filed return, a name was replaced by a role (line 556); the text is otherwise as delivered.

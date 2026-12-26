@@ -112,3 +112,9 @@ The two definitions of a complete map differ (section 2), so the last row is not
 4. **C161 records the LFM convolution decomposition** (kernel 3 for LFM2, 7 for LFM3) and the transfer rule for maps.
 5. **Ideas: I44** (a sign-level loss map from the 1-bit format) and **I45** (a map-aware weighted scale objective).
 6. **Sources S230 to S252 added.**
+
+**Erratum (consensus 18).**
+
+- Line 46 and `batch-15-findings.md`, line 255: the convolution layers span windows of 21 and 79 positions, that is 20 and 78 tokens back (the receptive field is 1 plus the sum of the kernel lengths minus 1, `batch-15-second-reviewer.md`, line 408).
+- Line 3: on a rerun, `verify_map_math.py` differs from the filed `map_math_results.json` in four values, not one, all at rounding level: three differ by at most 1.6e-16 relative, and the fourth, the gauge identity's residual (zero in exact arithmetic), is 1.55e-15 against 2.0e-15; the last digits depend on the platform's arithmetic.
+- Filing: in the filed return, names were replaced by descriptions (lines 25, 82, 86 and 112), a link was rewritten as a repository path (line 13) and a support path was rewritten to `batch-15-second-reviewer-support/` (line 461); the text is otherwise as delivered.

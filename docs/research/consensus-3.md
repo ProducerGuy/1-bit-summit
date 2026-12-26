@@ -46,3 +46,5 @@ The graph now has 106 nodes and 177 dependencies, with no cycle. Its 27 forbidde
 2. **Ready now, with no run:** the byte inventory (B1), the codec and its fixtures (A1.2), the ruler build (A1.3build) and the pilot lock (F1p).
 3. **One owner action:** installing the isolated evaluator on its own account (D13). It is needed before any counted score, not before the work above.
 4. **Odds.** No measurement exists, so neither reviewer changes his odds.
+
+**Erratum (consensus 18).** Filing: in the filed readiness review, a name was replaced by a role (line 156); the text is otherwise as delivered.

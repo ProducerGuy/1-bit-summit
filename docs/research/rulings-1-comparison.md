@@ -148,3 +148,5 @@ One place to read what was decided and why. The second reviewer's full argument 
 
 Open, with both positions: the form of the per-benchmark test (section 4, row C143).
 
+
+**Erratum (consensus 18).** Line 73: the GSM8K threshold is above -1.2, not -1.3.

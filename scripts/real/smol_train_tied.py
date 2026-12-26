@@ -10,6 +10,10 @@ the teacher's weights (the restored-magnitude start of section 2M), signs and sc
 Loss: KL(teacher || student) over the full vocabulary at every position; the teacher uses its own embedding and gain.
 Adam, no weight decay. At every evaluation the share of latent coordinates whose root second moment is below Adam's
 epsilon is printed, because an epsilon that is large against the gradients silently shrinks the updates.
+Every record carries the run's arguments: model, text, teacher caches in the output folder, Q, body and gain files
+(each as its path relative to the repository, or its name if it lies outside, with its sha256), lr, lr_s, lr_g,
+eps, freezeq, gain, steps, tag, seed, and init = 'comp_tied' (the start above). Logs are strict JSON: a value that
+is not a finite number is written as null.
 
 Modes
   gradcheck GGUF
@@ -21,7 +25,7 @@ import numpy as np, sys, os, time, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import smol
 from smol import NL, D, H, HK, HD, MATS
-from smol_train import tables, rope, rms_f, rms_b, fwd, data, BODY, gs, REP
+from smol_train import tables, rope, rms_f, rms_b, fwd, data, BODY, gs, REP, ident, dumps
 def bwd(df, last, caches, We, G, tb, sink):
     """As smol_train.bwd, and returns the gradient at the lookup output and at the final gain."""
     c, s, mask = tb; x, ro = last; dgain = (df * (x / ro)).sum((0, 1)); dx = rms_b(df, x, ro, G['output_norm']); N, T, _ = dx.shape; fl = lambda a: a.reshape(N * T, -1)
@@ -92,6 +96,8 @@ if __name__ == '__main__':
     opt = dict(a.split('=') for a in sys.argv[12:]); lr_s = float(opt.get('lr_s', lr)); eps = float(opt.get('eps', 1e-8)); freezeq = opt.get('freezeq', '0') == '1'
     train_gain = opt.get('gain', '0') == '1'; lr_g = float(opt.get('lr_g', lr)); evals = [0, 8, 25, 75, 150, 300, 450, 600, 900, 1200]
     ft_train = np.load(out + '/ft_train.npy', mmap_mode='r'); ft_held = np.load(out + '/ft_held.npy')
+    recipe = dict(init='comp_tied', model=ident(sys.argv[2]), text=ident(sys.argv[3]), teacher_cache=[ident(out + '/ft_train.npy'), ident(out + '/ft_held.npy')], q_file=ident(sys.argv[5]), body_file=ident(sys.argv[6]),
+                  gain_file=ident(sys.argv[7]), steps=steps, tag=tag, lr_s=lr_s, lr_g=lr_g)
     U, S0, A, M1, V1, MA, VA = {}, {}, {}, {}, {}, {}, {}
     for k in BODY + ['tied']:
         Wm = E if k == 'tied' else W[k]; C = Q0 if k == 'tied' else comp[k]; R, d = Wm.shape; g = gs(d); mt = np.maximum(np.abs(Wm).reshape(R, -1, g).mean(2), 1e-8)
@@ -120,8 +126,9 @@ if __name__ == '__main__':
     def record(step, loss):
         r = evaluate(We, Gs, E, Q, held, ft_held, tb)
         r.update(step=step, tokens=step * 4 * 128, train_loss=loss, flips_body=flips(BODY), flips_tied=flips(['tied']), seconds=t_train, lr=lr, eps=eps, seed=seed,
-                 freezeq=freezeq, train_gain=train_gain, damping_body=damping(BODY, t), damping_tied=None if freezeq else damping(['tied'], t))
-        log.append(r); print(json.dumps(r), flush=True); json.dump(log, open(f'{out}/{tag}.json', 'w'))
+                 freezeq=freezeq, train_gain=train_gain, damping_body=damping(BODY, t), damping_tied=None if freezeq else damping(['tied'], t), **recipe)
+        log.append(r); print(dumps(r), flush=True)
+        with open(f'{out}/{tag}.json', 'w') as f: f.write(dumps(log))
         np.savez(f'{out}/{tag}_step{step}.npz', **{k: np.packbits(U[k] >= 0) for k in U}, **{'s.' + k: S0[k] * np.exp(A[k]) for k in U}, gain=Gs['output_norm'])
     def adam(P, Gd, M, Vv, l):
         M *= b1; M += (1 - b1) * Gd; Vv *= b2; Vv += (1 - b2) * Gd * Gd

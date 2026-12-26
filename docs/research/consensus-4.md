@@ -62,3 +62,5 @@ The second reviewer reviewed the repository at commit 5d9cb08 (`decision-review-
 1. One more model to stage: `prism-ml/Bonsai-1.7B-mlx-1bit` (S2 compares every packaging PrismML publishes).
 2. `precision-numerics/Boole-1.7B-GGUF` may duplicate the GGUF already inside `precision-numerics/Boole-1.7B`; the agent compares hashes on first use.
 3. Three of the four training-prompt sources may be staged into quarantine: OpenMathReasoning, OpenCodeReasoning, and a FineWeb-Edu sample once A1.5's specification names which. Staging is not admission; none is training text yet. OpenScienceReasoning-2 stays held.
+
+**Erratum (consensus 18).** The decision review prints rounded operands; its stated values use exact normal quantiles (`decision-review-second-reviewer.md`, line 45).

@@ -76,3 +76,10 @@ Static and synthetic only; no model was loaded. Each is in `consensus-16-replay/
 2. Review KEY_DOMAIN, SPECIAL_CLOSURES, OPERAND_ROLES, REFERENCE_BY_OP and DIRECT_OPERANDS against the plan, entry by entry, and the role shown for every operand in the crosswalk.
 3. Attack the first-qualification record, whole-value validation and policy identity, the closure rules and the operand rules, by whole-suite mutants as well as direct calls.
 4. Report the closure ledger's six fields, full-read compliance included.
+
+**Erratum (consensus 18).**
+
+- Filing: in his review and support files, `support/` means `integration-review-8ba2b07-second-reviewer-support/`; his `FULL_READ_REPRODUCTION.md` copies `support/coverage/` to `exhaustive_8ba2b07/` and `support/full_read_checks/` to `fullread_8ba2b07/`. Scripts named without a folder are in that support folder or, in the reading notes, files of the commit read. The report cited as `Review_8ba2b07.md` was delivered as `Review_8ba2b07_Full.md` and is filed as `integration-review-8ba2b07-second-reviewer.md`.
+- `crosswalk_check.py` regenerates the compact records from source before reading them, so it checks source against source; the archived records were separately shown byte-identical to a regeneration from the exact commit.
+- Coverage method labels describe the chunk group, not each file: line coverage is verified, the per-range method is not, and table-mode verification starts at line 2.
+- The matrices of `consensus-16-replay/` and `fuzz_histories_v11.py` count any ValueError as a refusal, Python's own included; the record's counts do not show which rule refused.

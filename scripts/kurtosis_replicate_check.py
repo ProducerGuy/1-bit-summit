@@ -42,3 +42,4 @@ for name, pattern in (("pattern (1, 2)", np.array([1.0, 2.0])),
           f"limit 8 m^3 |mean(d)| = {limit:.6g}")
     fails += errs[-1] < 0.99 * limit
 print("all checks pass" if not fails else f"{fails} checks FAIL")
+raise SystemExit(1 if fails else 0)

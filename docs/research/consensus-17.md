@@ -88,3 +88,12 @@ Static and synthetic only; no model was loaded. Each script is in `consensus-17-
 3. Attack the policy identity with any table not named here, and the registered vocabularies through the text.
 4. Rerun research_a_cage_witness.py and cage_certificate_fp16.py against the repaired verifier.
 5. Confirm or return each of the nine entries awaiting you.
+
+**Erratum (consensus 18).**
+
+- Filing: in his review and support files, `full_read/` means `integration-review-64e1945-second-reviewer-support/full_read/` and `code_support/` its `full_read/code_support/`. In the reading notes, `full_64e1945/` means `full_read/`, and the FP16 cage witness cited as `support/cage_certificate_fp16.py` is `full_read/research_b_support/cage_certificate_fp16.py`.
+- `crosswalk_check.py` regenerates the compact records from source before reading them, so it checks source against source; the archived records were separately shown byte-identical to a regeneration from the exact commit.
+- Coverage method labels describe the chunk group, not each file: line coverage is verified, the per-range method is not, and table-mode verification starts at line 2.
+- `integration-review-64e1945-second-reviewer.md`, line 297, and `full_read/full_read_findings.md`, line 67: the cited PLAN line is 13, not 17.
+- `integration-review-64e1945-second-reviewer.md`, lines 22 and 229: no root-reader notes file was delivered; root findings appear only in `full_read/full_read_findings.md`.
+- Line 79's "0 misses of 24" is no evidence for the history-schema repair: K19 and K20 tamper a copy of an unissued schedule, so they are refused by provenance and, with that rule deleted, pass through Python's own TypeError; K5, K7, K8 and K12 name only a node and survive the deletion of any single rule.

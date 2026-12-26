@@ -23,7 +23,8 @@ def plateau_inverse(x, beta, q, d):
 for d in (0.5, 0.1, 0.01):
     q, m_target = 10, 0.3
     beta = m_target ** (-(q - 1 - d))
-    xs = np.array([0.5, 0.9, 0.99, 1.0, 3.0, 9.99, 10.5])  # multiples of L
     _, m, L, U = plateau_inverse(np.array([1.0]), beta, q, d)
-    w, *_ = plateau_inverse(xs * L, beta, q, d)
-    print(f"delta {d}: m {m:.3f}, plateau {L:.3f}..{U:.3f}; weight/m at 0.5L,0.9L,0.99L,L,3L,U,1.05U:", np.round(w / m, 4))
+    xs = np.concatenate([np.array([0.5, 0.9, 0.99, 1.0, 3.0]) * L, np.array([1.0, 1.05]) * U])
+    w, *_ = plateau_inverse(xs, beta, q, d)
+    print(f"delta {d}: m {m:.3f}, plateau {L:.3f}..{U:.3f} (U/L {U / L:.2f}); weight/m at 0.5L,0.9L,0.99L,L,3L,U,1.05U:",
+          np.round(w / m, 4))

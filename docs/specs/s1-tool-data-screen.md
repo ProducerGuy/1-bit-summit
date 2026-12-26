@@ -4,9 +4,9 @@ Trial S1 of `../trials.md`. No language model is trained or scored. Every model 
 
 ## 1. Purpose
 
-BFCL v3 has no training split, and no public tool-calling set is certified clean of it. Tool calling is 36.9 of the 173.6 summed points the released 1-bit 1.7B loses. Any training text for tool calling therefore has to come from other sets, and the ruler forbids test items in training text in their original words or restated (`ruler-spec.md`, section 9).
+BFCL v3 has no training split, and no public tool-calling set is certified clean of it. Tool calling is 36.9 of the 173.6 summed points the released 1-bit 1.7B loses. Any training text for tool calling therefore has to come from other sets, and the ruler forbids test items in training text in their original words or restated (`../ruler-spec.md`, section 9).
 
-This is the restricted all-ten reference and cross-split contamination protocol; the tool-specific BFCL checks are a subroutine, not its scope. It protects every task field sufficient to recover an item: prompts, answers and options, facts, multilingual and restated variants, code tests, tool schemas and dialogue turns. Independent controls and hard negatives are pinned per format, and retrieval thresholds and index recall are calibrated on those controls, never on how much candidate text survives. Similarity is evidence to adjudicate, not proof either way. Unknown source ancestry, disputed or contaminated clusters and their generated descendants are excluded. Only the admission port's fixed fields (admission ID, manifest hash and a handle to the kept bytes) and the admitted content itself are exported, never protected matched IDs, excerpts or per-reference hits that can be joined back to a benchmark. The steward and the evaluator have separate roles; the owner stages allowed public assets, and agents do not fetch. Every screen subjob and descendant admission is scoped, and no numerical false-positive target authorizes ignoring a real match. For each candidate set it measures how much overlaps the protected reference of section 2A (all ten benchmarks, BFCL v3 first), removes the overlap, and counts what is left by kind of case. Its output is the admission evidence for each set, with a restricted ledger of everything excluded. Only an approved admitted-corpus certificate releases a set to the scale-only and sign-and-scale trials (`../plans/shared-rules.md`, section 3, rule 5).
+This is the restricted all-ten reference and cross-split contamination protocol; the tool-specific BFCL checks are a subroutine, not its scope. It protects every task field sufficient to recover an item: prompts, answers and options, facts, multilingual and restated variants, code tests, tool schemas and dialogue turns. Independent controls and hard negatives are pinned per format, and retrieval thresholds and index recall are calibrated on those controls, never on how much candidate text survives. Similarity is evidence to adjudicate, not proof either way. Unknown source ancestry, disputed or contaminated clusters and their generated descendants are excluded. Only the admission port's fixed fields (admission ID, manifest hash and a handle to the kept bytes) and the admitted content itself are exported, never protected matched IDs, excerpts or per-reference hits that can be joined back to a benchmark. The steward and the evaluator have separate roles; the owner stages allowed public assets, and agents do not fetch. Every screen subjob and descendant admission is scoped, and no numerical false-positive target authorizes ignoring a real match. For each candidate set it measures how much overlaps the protected reference of section 2A (all ten benchmarks, BFCL v3 first), removes the overlap, and counts what is left by kind of case. Its output is the admission evidence for each set, with a restricted ledger of everything excluded. Only an approved admitted-corpus certificate releases a set to the consumers that `../plans/shared-rules.md`, section 2C, item 9 registers for that admission (every training-data context that names it; `../plans/shared-rules.md`, section 3, rule 5).
 
 ## 2. Inputs
 
@@ -40,7 +40,7 @@ For every set the report records: the exact source, the revision, the file hashe
 
 - Three views of every text are kept: raw, structure-preserving (Unicode NFKC, whitespace collapsed, punctuation kept), and aggressive (also lower case, punctuation removed). The aggressive view is one retrieval view, never the canonical identity: minus signs, decimal points, code operators, identifiers and JSON syntax can be substantive. A test checks that punctuation-bearing mathematics, code and tool syntax survive in the identity record.
 - Tool definition as text: the name, the description and each parameter's name and description, in a fixed order, from the definition's canonical form (keys sorted).
-- Tokens: the Qwen3-1.7B tokenizer, because that is what training would see.
+- Tokens: the tokenizer of the family whose admission is being screened (Qwen3-1.7B, LFM2-1.2B or LFM3-1.7B), because that is what training would see; a set admitted for several families is screened once per family.
 - Embeddings: one open embedding model run locally, the same for every set. The report names it and its revision.
 
 ### 3B. When an item is flagged
@@ -52,7 +52,7 @@ A candidate query is flagged against the reference set when any of these holds a
 | Test | Threshold |
 |---|---|
 | Exact match of normalized text | Equal |
-| Shared token run | A run of 11 or more consecutive tokens in common that covers more than 10% of the candidate query's tokens |
+| Shared token run | A run of 11 or more consecutive tokens in common that covers more than 10% of the candidate query's tokens, counted in the screened family's tokens |
 | Character-level similarity of normalized text | 0.9 or higher |
 | Embedding cosine similarity | 0.9 or higher |
 
@@ -60,7 +60,7 @@ A candidate tool definition is flagged when either holds against any BFCL tool d
 
 | Test | Threshold |
 |---|---|
-| Shared token runs | More than 10% of the definition's tokens sit in shared runs of more than 10 tokens |
+| Shared token runs | More than 10% of the definition's tokens sit in shared runs of more than 10 tokens, counted in the screened family's tokens |
 | Embedding cosine similarity | Above 0.9 |
 
 Also recorded and not used alone to flag: a candidate tool whose name equals a BFCL tool's name after normalization; a candidate reference call that equals a BFCL reference call in function name and arguments.

@@ -58,3 +58,10 @@ The second reviewer audited commit 51673e6 adversarially (`adversarial-audit-sec
 1. The rebuilt `workflow.py`: whether each operation's REQUIRES entry is the right one and complete; whether any development operation can still receive a result; whether any task's operations are under-declared.
 2. The replacement text of section 3 above, especially the transfer contract, the rung adjudication rule, the H rule and the S2 and S4 reading tables.
 3. The new inventory candidates and their stated verification status.
+
+**Erratum (consensus 18).**
+
+- Filing: `audit.py` and `checks.txt`, which his review cites as beside it (lines 11 and 506 to 512), are in `adversarial-audit-second-reviewer-support/`.
+- The audit prints rounded operands; its stated values use exact normal quantiles (`adversarial-audit-second-reviewer.md`, lines 342, 344 and 353).
+- Paths in the "Where" column of the table (lines 35 and 37) are relative to `docs/`.
+- `adversarial-audit-second-reviewer-support/audit.py`, lines 3 and 4: only the simulator and the mutations run in temporary folders; the graph declaration runs in-process (lines 21 and 22).

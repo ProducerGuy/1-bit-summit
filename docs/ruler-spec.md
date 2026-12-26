@@ -1,6 +1,6 @@
 # Ruler specification
 
-Step 4 of the order of work. This is the one measurement every model is scored on. A step on the ladder is counted here and nowhere else. No run was made to write it.
+Step 4 of the earlier order of work (`research/plan-sections-1a-1b-2026-12-26.md`, from section 1B). This is the one measurement every model is scored on. A step on the ladder is counted here and nowhere else. No run was made to write it.
 
 **Authority.** Sections 1 to 10 are the draft A1.3 rewrites (section 11). Until then the current policy is that of `plans/shared-rules.md` (decisions D3, D4, D6, D9 and D13) and `plans/conversion-track.md`, A1.3; where a passage below differs, those govern.
 
@@ -10,7 +10,7 @@ Step 4 of the order of work. This is the one measurement every model is scored o
 - It names the damage, not only its size: every failed item is sorted by the way it failed.
 - It is the same for every model and every candidate. Nothing about it is tuned to a model.
 
-Text loss, KL and token agreement are not part of the ruler. They stay on the science scoreboard.
+Text loss, KL and token agreement are not part of the ruler. They are development measures, reported as results of their own (`../PLAN.md`, section 6B, rule 10).
 
 ## 2. Models scored
 
@@ -68,13 +68,13 @@ The ruler is accepted before any candidate is scored.
 | Teacher | Reported against 58.24 and table 9 as D9's descriptive historical comparison, never a band that accepts or rejects the ruler | A difference is investigated and written down; ruler integrity is decided by the core checks of A1.3 |
 | Reference retention | The released 1-bit model's retention on our ruler, reported beside 70.2% under D9 | Same |
 
-The earlier 3 and 3.5 point tolerances were about three standard errors of section 6; under D9 they are reporting references, not acceptance bands.
+The earlier 3 and 3.5 point tolerances were about four and three standard errors of section 6 (3/0.7 and 3.5/1.2); under D9 they are reporting references, not acceptance bands.
 
 The outcome of acceptance is the row the ladder is missing: our own baseline on our own suite.
 
-Four kinds of score exist and are never mixed: the published figure; a reproduction of the published protocol on other hardware; a comparison on one frozen ruler of our own; a corrected modern harness. This ruler is the third. Two published runs of the released 1-bit model on one harness version give 70.2% and 76.4% retention, so the reference-retention check can fail for a harness reason; the unextracted column and the stored-form check tell that apart from a loading error.
+Four kinds of score exist and are never mixed: the published figure; a reproduction of the published protocol on other hardware; a comparison on one frozen ruler of our own; a corrected modern harness. This ruler is the third. Two published runs of the released 1-bit model give 70.2% and 76.4% retention: the two runs were set up separately, PrismML's own table and an outside rerun (`research/batch-8-findings.md`, section 2E, line 92), both state the same harness version, EvalScope 1.4.2, and PrismML's settings (`research/batch-5-findings.md`, lines 359 and 376; `research/batch-8-findings.md`, line 49), and the cause of the score difference is not established (`research/batch-8-findings.md`, section 2E, line 109), so the reference-retention check can fail for a harness reason; the unextracted column and the stored-form check tell that apart from a loading error.
 
-Settings written down before the first run, each of which changes a score: the harness version, pinned; thinking off through the chat template; greedy decoding; the judge mode set to rule only; for BFCL, native function calling off and function names kept as written; code run in an isolated container; answer and context limits per benchmark; the seed; the runtime and its version. Stock MLX from 0.32.5 and stock llama.cpp load the released 1-bit files. A score taken through stock MLX reads a file that stores 1.25 bits per weight and computes the same function as the 1.125 file; that allowance is stated with the score.
+Settings written down before the first run, each of which changes a score: the harness version, pinned; thinking off through the chat template; greedy decoding; the judge mode set to rule only; for BFCL, native function calling off and function names kept as written; code run in an isolated container; answer and context limits per benchmark; the seed; the runtime and its version. Stock MLX from 0.32.5 and stock llama.cpp load the released 1-bit files. A score taken through stock MLX reads a file that stores 1.25 bits per weight and computes the same function as the 1.125 file wherever 2s is finite in FP16 (s at most 32,752), which the finite FP16 check of A2.1's decode of that packaging verifies (`plans/inventory.md`, section 3); that allowance is stated with the score.
 
 ## 6. What the ruler can resolve
 
@@ -98,7 +98,7 @@ Sampling error from the number of items alone, at the released 1-bit model's pub
 
 - A five-point step is 2.9 standard errors of the difference before pairing. Both models answer the same questions, so the paired comparison is tighter than this.
 - The whole suite resolves a step. A single small benchmark does not: a 5-point move on HumanEval+ alone is inside its noise.
-- A three-benchmark screen (MATH-500, BFCL v3, GSM8K) has a standard error of 4.3 summed points on a difference. Candidate 1 aims at 29 summed points, most of them on these three. These are historical precision estimates, kept as provenance. The ten-benchmark ruler, this subset included, is never a recipe or hyperparameter screen: training and stage selection use the registered T_inner and V panels in their exact roles (`plans/shared-rules.md`, section 3). A step is only ever counted on the full suite, by D3 and D6.
+- A three-benchmark screen (MATH-500, BFCL v3, GSM8K) has a standard error of 4.3 summed points on a difference. Candidate 1 aims at 29 summed points, most of them on these three. These are historical precision estimates, kept as provenance. The ten-benchmark ruler, this subset included, is never a recipe or hyperparameter screen: training and stage selection use the registered T_inner and V panels in their exact roles (`plans/conversion-track.md`, A4.4 and A4.6; `../PLAN.md`, section 6B). A step is only ever counted on the full suite, by D3 and D6.
 
 ## 7. Records kept for every scored model
 
@@ -146,7 +146,7 @@ What the split is for: it is descriptive, restricted evidence. Calculation, answ
 
 ## 11. Decisions, settled between the two reviewers
 
-By the project owner's ruling of 26 November 2026 the open decisions were handed to the two reviewers. Each ruled alone and the rulings were compared: `docs/research/rulings-1-comparison.md`. The owner may overrule any of them. Sections 1 to 10 of this document are a draft written before these rulings and are to be rewritten to them (plan row C140) before any model is scored.
+By the project owner's ruling of 26 November 2026 the open decisions were handed to the two reviewers. Each ruled alone and the rulings were compared: `research/rulings-1-comparison.md`. The owner may overrule any of them. Sections 1 to 10 of this document are a draft written before these rulings and are to be rewritten to them (plan row C140) before any model is scored.
 
 | Decision | Ruling |
 |---|---|

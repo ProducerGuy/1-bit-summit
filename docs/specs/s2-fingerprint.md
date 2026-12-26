@@ -4,7 +4,7 @@ Trial S2 of `../trials.md`. Weights and file metadata only. No model is run.
 
 ## 1. Purpose
 
-Two published numbers describe how PrismML's released 1-bit Bonsai 1.7B differs from Qwen3-1.7B: 28.38% of signs differ, and group scales are 2.257 times the naive mean at the median. Both are totals over the 196 block matrices, from a script that skipped the embedding. The breakdowns were computed and never published.
+Two published numbers describe how PrismML's released 1-bit Bonsai 1.7B differs from Qwen3-1.7B: 28.38% of signs differ, and group scales are 2.257 times the naive mean at the median. The sign figure is a total over the 196 block matrices; the scale figure is the median over those matrices of each matrix's median ratio. Both come from a script that skipped the embedding. The breakdowns were computed and never published.
 
 This trial produces the breakdowns. They are descriptive fingerprints that rank competing hypotheses; a causal claim about training needs independent training evidence or a discriminating controlled experiment. They inform four things:
 
@@ -19,6 +19,7 @@ It also supplies the coordinate check that trial S4 depends on.
 
 - Qwen3-1.7B, full precision, as published by its authors.
 - PrismML's released 1-bit Bonsai 1.7B, in every packaging PrismML publishes for it (the 1-bit GGUF file, the MLX package, and any unpacked form).
+- Boole-1.7B's pinned released file (`../plans/inventory.md`, section 3), for step zero only: its coordinate and configuration check (`../plans/conversion-track.md`, A2.1, graph node A2.1cfg.boole).
 - For each: exact source, revision and file hashes, recorded in the report.
 
 Architecture facts the script confirms from the files before anything else: 28 blocks; hidden width 2,048; feed-forward width 6,144; 16 query heads over 8 key and value heads; head width 128; seven matrices per block (query, key, value, attention output, gate, up, down), 196 in all; one embedding matrix of 151,936 rows in Qwen3-1.7B, tied to the output matrix.
@@ -106,9 +107,9 @@ Fixed before the run. Each reading below is a hypothesis to rank, fitted against
 | Result | Reading |
 |---|---|
 | The packagings disagree on a group's magnitude | A storage convention is in play. It is resolved before any other reading. The published figure was computed from the unpacked release with the scale taken as the released magnitude, so this is not expected |
-| Ratio D at 1 with a spread under a tenth, in most matrix types | Supports a local descriptive scaling relation: the scales keep the amplitude of what each group passes on. It identifies no unique recipe and measures no scale-only headroom; the judged odds of scale-only training move from 50% to about 40% |
-| None of ratios A to D at 1 with a spread under a tenth | Compatible with scales carrying information of their own; many algorithms can fit the same ratios. The judged odds of scale-only training move to about 55% |
-| Ratio A near 2.26 from dequantized weights, in residual writers only, with the rest near 1 and normalization gains unchanged | Fits I8's by-product reading, within its idealization (`ideas.md`, I8); it does not show that the figure carries no recipe |
+| Ratio D at 1 with a spread under a tenth, in most matrix types | Supports a local descriptive scaling relation: the scales keep the amplitude of what each group passes on. It identifies no unique recipe and measures no scale-only headroom; the judged odds of scale-only training move from 55% (`../ranked-work.md`, rank 2) to about 45% |
+| None of ratios A to D at 1 with a spread under a tenth | Compatible with scales carrying information of their own; many algorithms can fit the same ratios. The judged odds of scale-only training move above 55% |
+| Ratio A near 2.26 from dequantized weights, in residual writers only, with the rest near 1 and normalization gains unchanged | Fits I8's by-product reading, within its idealization (`../ideas.md`, I8); it does not show that the figure carries no recipe |
 | Ratio A near 2.26 in every matrix type, with products along symmetries far from 1 | Fits scales that carry part of how the model was made. Scale-only training may have less headroom than assumed |
 | Ratio B far above 1 everywhere | The scales are not a weight-space fit to the base for the stored signs. Compatible with end-to-end training, among other histories |
 | Sign change rising along the row by more than a tenth of its mean from the first quarter of columns to the last, in at least four fifths of matrices | Fits compensation in column order. The rounded reading is reopened and trial M4 gains priority |
@@ -135,7 +136,7 @@ Trained against rounded is not decided here; rank, threshold and symmetry hypoth
 - Installing software is the project owner's step. The agent lists what it needs before starting.
 - Downloaded files are untrusted data: parsed by scripts, never executed.
 - The agent writes and runs scripts and reads script output. It does not inspect raw tensors by hand.
-- An outside audit script exists for part of this (the reproduction study's fingerprint routine). It reads PrismML's unpacked release, skips the embedding by name, takes the scale as the largest released magnitude in the group, and reports the median over matrices of each matrix's median ratio A. The acceptance figures of section 6 are reproduced with those same definitions before any other is used.
+- An outside audit script exists for part of this (the reproduction study's fingerprint routine). It reads PrismML's unpacked release, skips the embedding by name, takes the scale as the largest released magnitude in the group, and reports the median over matrices of each matrix's median ratio A. The acceptance figures of section 6 are computed with those same definitions first; a discrepancy opens the reproduction ticket of section 6 and does not stop other definitions being reported.
 - Disposable diagnostic logs prune themselves within three days; registered evidence, manifests and per-item records follow the evidence-retention policy (`../plans/shared-rules.md`, section 2A, rule 5).
 - Nothing from the machine (paths, account names, hostnames) enters results, code or commit messages.
 - Work is done on a local task branch. Nothing merges without the project owner's approval.

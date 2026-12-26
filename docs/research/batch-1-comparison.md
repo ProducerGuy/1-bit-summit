@@ -62,3 +62,8 @@ Both reviewers worked the same three items without seeing each other's work. The
 - The scale growth by matrix type.
 - Whether the Caltech potential works at 1 bit.
 - Any measurement that isolates tool-calling text at 1 bit or ternary.
+
+**Erratum (consensus 18).**
+
+- The second reviewer's return (`batch-1-second-reviewer.md`, line 232) gives 2.09 times as the perplexity ratio of a clean QuIP-style holdout; 2.09 is S20's clean straight-through baseline, and the error-compensation pipeline on held-out text is 1,178 times (`batch-1-findings.md`, line 207).
+- Filing: the companion file `01_function_preserving_binary_group_assignment.md`, cited at line 255 of his return, is filed as `batch-1-second-reviewer-idea.md`. In the filed return, names were replaced by roles (line 282); the text is otherwise as delivered.

@@ -178,3 +178,9 @@ Project-level judgments, unchanged by this review: transfer within five points g
 
 1. **The owner's decisions D1 to D10** in `../plans/shared-rules.md`, section 8. Both reviewers recommend the same option on D6 and D7.
 2. **The second reviewer's own plan**, compared when it arrives.
+
+**Erratum (consensus 18).**
+
+- Section 6, "Unconditional unless marked", does not hold for every figure: the second reviewer's R-rung and MAP-1BIT figures are conditional (`plan-review-second-reviewer.md`, lines 9, 549 and 581), and his MAP-M2 90% mixes conditional estimates (`revised-plan-review-second-reviewer.md`, line 292). Section 6 does not hold T1a/b's 90% (`contest-response-second-reviewer.md`, line 165) or the MAP-LFM figures (`plan-review-second-reviewer.md`, line 582).
+- `plan-review-second-reviewer-support/checks.py` writes `source_manifest.json` rather than comparing it with the filed one.
+- Filing: in the filed review, a commit link was rewritten as a commit hash (line 115) and a support path was rewritten (line 628). Line 167's table head was reworded from the graph's term for a source step; the meaning is unchanged. In the filed second look, the companion file name was rewritten (line 5), a commit link was rewritten as a commit hash (line 15) and support paths were rewritten (lines 72 and 159). The text is otherwise as delivered.

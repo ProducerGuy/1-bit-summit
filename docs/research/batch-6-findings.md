@@ -435,3 +435,8 @@ Judgments.
 - LittleBit-2; the TWLA paper (arXiv 2606.13054) behind the Qwen3-4B report; a 2026 survey of transforms for quantization (arXiv 2608.25188).
 - The code of the mirror-descent-view paper, of the greedy rounding papers, of MagR and of CEWT. Their addresses are in section 8.
 - The Caltech application was not re-read; it was read in full under checklist row C25.
+
+**Erratum (consensus 18).**
+
+- Line 188: layer-by-layer fitting (about 1,400 times) is about 150 times worse than the final-state loss and 99 times worse than logit distillation, two orders of magnitude, not three.
+- Line 192: with 16-bit vectors and a middle width of half the size, the three vectors add 0.0098 bits per weight on a 4,096-square matrix, not 0.012.

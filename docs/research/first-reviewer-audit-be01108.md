@@ -28,3 +28,5 @@ Eight properties are now checked across every task, each tied to its source: the
 
 1. **Auditing LFM 1-bit files.** B11 rests on B8.role, a Qwen role certificate. Shared section 2C, item 9 says a Qwen role certificate cannot validate an LFM inventory, and B13 has no role-level certificate. As written, an LFM transfer file cannot be audited against a validated LFM inventory before that family's full closure. The plan needs a family role certificate in B13, or a stated rule that LFM files are audited only after closure.
 2. **Not yet audited.** The plan's numbers against every historical research batch (only spot-checked), `trials.md` and `ideas.md` against the current steps, and every inventory entry against the steps that use it.
+
+**Erratum (consensus 18).** Rows 2, 7 and 8, and the cc9c583 half of row 9, were introduced at 28f49cc, not cc9c583: cc9c583's audit (`integration-review-second-reviewer-support/audit.txt`) has no SCREEN and tests only D12, and those changes are listed in `consensus-5.md` (lines 22 to 34) and checked at 28f49cc in `consensus-5-review-second-reviewer-support/checks.txt` (lines 40 to 48).

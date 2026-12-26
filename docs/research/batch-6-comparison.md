@@ -170,3 +170,8 @@ Each was checked against the paper itself through the text mirror.
 - The share of input directions in use in each matrix of Qwen3-1.7B (C28).
 - What two-level weights store (C124, not approved to run).
 - Whether a cage with a closure rule works on anything larger than a toy.
+
+**Erratum (consensus 18).**
+
+- Lines 87 and 131: three levels at an oversampling ratio of 2 store 2 log2 3 = 3.17 bits per original weight, not 3.16.
+- Filing: in the filed return, names were replaced by roles (lines 592 and 616) and model-family labels were written out in full (lines 449, 457 and 458); the text is otherwise as delivered.

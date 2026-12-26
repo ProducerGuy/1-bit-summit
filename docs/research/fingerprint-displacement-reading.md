@@ -1,5 +1,7 @@
 # Reading the released model's fingerprint without a reference pair
 
+Dated record (26 November 2026); a reading, not an identification: a weight fingerprint does not show how the file was made (`../specs/s2-fingerprint.md`, lines 9, 105 and 130).
+
 Work on paper. No file was downloaded and no model was run. It uses the numbers two outside analyses published for PrismML's 1-bit Bonsai 1.7B against Qwen3-1.7B (`batch-3-findings.md`, section 1) and one figure from the ParetoQ paper (`batch-4-findings.md`, section 2).
 
 ## 1. The question
@@ -80,3 +82,5 @@ For sign and scale training: the budget on sign changes (idea I13) gets a unit. 
 | The body's scales follow the moved weights by a fixed rule within a tenth | 45% | S2's ratio and group tests. The second analysis found scales uncorrelated with the parent in the last block's feed-forward matrices, which the reading allows only where movement is largest |
 | PrismML's body moved at least twice as far as ParetoQ's 1-bit runs, relative to weight size | 55% | A ParetoQ parent and child, or the paper's authors |
 | S5 on open pairs changes how PrismML's fingerprint is read | 45%, from 30% | The curve test makes pairs of different formats comparable |
+
+**Erratum (consensus 18).** The column labelled r = 1.3 (lines 24 to 30) was computed at r = 1.29; at r = 1.3 the predictions are 29.1%, 6.3%, 1.64 and 2.06 where the table shows 29.0%, 6.1%, 1.63 and 2.05. The conclusions do not change.

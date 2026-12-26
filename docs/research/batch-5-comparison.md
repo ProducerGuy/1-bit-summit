@@ -130,3 +130,8 @@ Registers:
 - Which settings separate the two published runs.
 - Any 1-bit result for the methods of item 1.
 - The schedule question (checklist row C111): one outside source finds a late drop in rate necessary on one seed of three; another finds short trials biased against higher rates.
+
+**Erratum (consensus 18).**
+
+- `lowbit-formula-plan-v21.md`, the second reviewer's secondary source (line 12 here), was an earlier copy of the plan supplied by the owner and is not filed; figures that rest only on it are unverified.
+- Filing: in the filed return, dashes in number ranges were replaced by "to" (lines 22, 23, 25, 52, 54, 74, 100, 114, 120, 126, 168, 180, 182, 191, 211 and 318); the text is otherwise as delivered.

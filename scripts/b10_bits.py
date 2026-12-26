@@ -1,8 +1,10 @@
 # bits accounting for three models under four storage layouts
+# short: gain vectors shorter than 128, as (count, length): LFM2's query and key norms are 64 wide (6 attention
+# layers, 2 each); Qwen3's and LFM3's are 128 wide
 models = {
- "Qwen3-1.7B": dict(mats=1720451072, kern=0, gains=123904, fold=114688, taps=0, ch=0),
- "LFM2-1.2B":  dict(mats=805306368+62914560+125829120+41943040+134217728, kern=61440, gains=68352, fold=65536, taps=3, ch=2048*10),
- "LFM3-1.7B":  dict(mats=1132462080+115703808+218103808+262144000, kern=186368, gains=201472, fold=98304, taps=7, ch=2048*13),
+ "Qwen3-1.7B": dict(mats=1720451072, kern=0, gains=123904, fold=114688, taps=0, ch=0, short=(0, 128)),
+ "LFM2-1.2B":  dict(mats=805306368+62914560+125829120+41943040+134217728, kern=61440, gains=68352, fold=65536, taps=3, ch=2048*10, short=(12, 64)),
+ "LFM3-1.7B":  dict(mats=1132462080+115703808+218103808+262144000, kern=186368, gains=201472, fold=98304, taps=7, ch=2048*13, short=(0, 128)),
 }
 for n, m in models.items():
     tot = m["mats"] + m["kern"] + m["gains"]
@@ -10,12 +12,14 @@ for n, m in models.items():
     ref  = mb + 32 * (m["kern"] + m["gains"])            # reference runtime: F32 kernels and gains
     t16  = mb + 16 * (m["kern"] + m["gains"])            # named track: 16-bit kernels and gains
     fold = mb + 16 * (m["kern"] + m["gains"] - m["fold"])  # 16-bit, foldable pre-norm gains folded away
-    strict = 1.125 * tot                                  # everything binary, groups of 128
+    cnt, ln = m["short"]; sw = cnt * ln                   # a vector shorter than 128 is one group: 1 + 16/len bits
+    gains = 1.125 * (m["gains"] - sw) + sw * (1 + 16 / ln)
+    strict = 1.125 * (m["mats"] + m["kern"]) + gains      # everything binary, groups of 128, shorter vectors one group each
     # kernels grouped along their own row (one scale per channel): 1 + 16/taps bits per kernel weight
-    strict_row = 1.125 * (m["mats"] + m["gains"]) + (m["kern"] * (1 + 16 / m["taps"]) if m["taps"] else 0)
+    strict_row = 1.125 * m["mats"] + gains + (m["kern"] * (1 + 16 / m["taps"]) if m["taps"] else 0)
     print(n, "total", f"{tot:,}")
-    for lab, b in (("reference F32", ref), ("16-bit small tensors", t16), ("16-bit, pre-norm gains folded", fold), ("strict, all groups of 128", strict), ("strict, kernel scale per channel", strict_row)):
-        print(f"   {lab:34s} {b/tot:.5f} bits/weight  {b/8/1e6:9.3f} MB")
+    for lab, b in (("reference F32", ref), ("16-bit small tensors", t16), ("16-bit, pre-norm gains folded", fold), ("strict, groups of 128, shorter vectors one group each", strict), ("strict, kernel scale per channel", strict_row)):
+        print(f"   {lab:54s} {b/tot:.5f} bits/weight  {b/8/1e6:9.3f} MB")
     print("   not foldable gains:", f"{m['gains']-m['fold']:,}", " kernels+gains share of weights:", f"{100*(m['kern']+m['gains'])/tot:.4f}%")
     if m["taps"]:
         print("   distinct kernel shapes per channel under a sign-only kernel (overall sign absorbed):", 2 ** (m["taps"] - 1))

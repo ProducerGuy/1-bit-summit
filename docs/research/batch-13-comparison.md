@@ -200,3 +200,10 @@ Nothing in this batch is a scored strict conversion. Upstream support for LFM3 H
   - code links added to S30 and S206;
   - S86 marked as the same as S30.
 - **C159 closed;** the ledger rows for Batch 13 marked returned.
+
+**Erratum (consensus 18).**
+
+- Line 83: table S5 is a 0.13B run of 100 steps (`batch-2-findings.md`, line 101), not 370M; the guide's pilot is 370M and 20 steps. The two do not rank caps on the same model, so they do not contradict each other (also `batch-13-findings.md`, lines 31, 32, 76 to 78 and 279).
+- Line 155: this is the second time (S34, then QDA); both reviewers found QAOPD (line 8).
+- Line 145 is too broad: the second reviewer's return did read cheap-measure work the plan did not hold (ACBench and "Saying, Not Knowing", lines 113 to 116 and 199). What it missed are the four papers named there: the proxy-metrics paper, GRACE, K2P and the KL-tail study.
+- Filing: in the filed return, links were rewritten as repository paths (lines 11 and 284) and support paths were rewritten to `batch-13-second-reviewer-support/` (lines 101, 147, 161, 219 and 318); the text is otherwise as delivered.

@@ -371,3 +371,8 @@ Read in this batch, in the order used: arXiv 1801.06313; 1810.00861; 2211.03741;
 - No figure of any paper. Every paper was read through a tool that returns an account of the page, so quoted numbers are as that tool reported them. The values in the figures of Spectra and of the appendix of Allen-Zhu and Li cannot be read this way.
 - No public code was found for the quantized-endpoint paper (arXiv 2609.21834).
 - In the SDQ-LLM repository: its table of Hadamard matrices and its runners for other published methods.
+
+**Erratum (consensus 18).**
+
+- Line 331 (item 6): the gap between two and three levels in Spectra does not shrink with size; it grows (3.7, 3.9 and 4.5 points), and two levels hold at 91% to 92% of three (line 271).
+- Line 3: RaBiT's third version (line 170), PBBQ (line 179) and arXiv 2611.01564 (line 265) were also opened after the second return was seen (`batch-9-comparison.md`, lines 10, 134 and 135).

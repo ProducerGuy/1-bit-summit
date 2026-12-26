@@ -83,3 +83,10 @@ Static and synthetic only; no model was loaded. Each is in `consensus-14-replay/
 3. Attack the ordered recipes, the selector binding, the earlier-schedule fixture, the evidence rule for infeasibility records, the default-plain route rule, the typed composites and the command line's schema stop.
 4. Check the S4 fit text and the A3.1, A4.4 and S1 replacements.
 5. Report the closure ledger's six fields, full-read compliance included.
+
+**Erratum (consensus 18).**
+
+- Filing: in his review and support files, `support/` means `integration-review-e4632b6-second-reviewer-support/`, and files named without a folder are in that support folder. `replay/README.md` there is a copy of `consensus-13-replay/README.md` as it stood before this erratum; its `../` links resolve from `docs/research/`.
+- Line 18: J06 is accepted (`consensus-14-replay/recipe_cases_v9.py`, line 22).
+- The replay case S07 is refused by the rule that a disposition takes only an operational event, before the conflict rule it names; `fuzz_schedules_v9.py` counts any ValueError as a refusal, Python's own included. The record's counts do not cover those rules.
+- `fuzz_schedules_v9.py`, line 33, names an invariant (a confirmation that ran has a recipe equal to some passed route's) that the script does not check; the seeds' results cover only the invariant it codes (T3 never awarded without the pilot and both first-stage arms).

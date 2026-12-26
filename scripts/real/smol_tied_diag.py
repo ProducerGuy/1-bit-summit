@@ -51,7 +51,7 @@ print(f"teacher logits on fitting text: mean square {np.mean(Z ** 2):.2f}; of wh
 P = np.exp(smol.lsm(Z)); mass = np.zeros(V)
 for i in range(0, len(ft_cal), 8): mass += np.exp(smol.lsm(fl(ft_cal[i:i + 8]) @ E.T)).sum(0)
 mass /= mass.sum(); order = np.argsort(-mass); cum = np.cumsum(mass[order])
-print("rows holding teacher probability mass on fitting text: " + ", ".join(f"{p:.0%} in {int(np.searchsorted(cum, p)) + 1}" for p in (.5, .9, .99, .999)), flush=True)
+print("rows holding teacher probability mass on fitting text: " + ", ".join(f"{p:.1%} in {int(np.searchsorted(cum, p)) + 1}" for p in (.5, .9, .99, .999)), flush=True)
 del Z, P
 def score(Wd, Qin, Qout):
     fs = final(held, Wd, Qin); kl = ag = ac = nl = 0.0; n = 0

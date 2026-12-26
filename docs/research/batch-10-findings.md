@@ -558,3 +558,8 @@ Item 3:
 - The second page of the listing of quantized versions of LFM2-1.2B.
 - Liquid AI's documentation pages.
 - Quamba2's code.
+
+**Erratum (consensus 18).**
+
+- Line 389's 74.5% is PrismML's 1-bit 1.7B model's retention on six benchmarks; on the ten it is 70.2% (40.88 against 58.24). Lines 398 and 475 compare it with a five-benchmark Qwen3-0.6B ratio, so they compare different benchmark sets.
+- Lines 121 and 285 mix two sources. Liquid AI's post gives four sizes (230M to 2.6B) kept at 96.5% to 97.4% after distillation, with 70.6%, 73.4%, 65.5% and 48.4% of the gap closed. The workshop paper's three sizes (230M, 350M and 1.2B, line 135) give 96.5% to 97.7% distilled, 86.7% to 92.6% plain, and 64.7%, 73.4% and 68.7% of the gap closed. `rulings-prompt-2.md`, line 67, repeats the mixed range for four sizes.

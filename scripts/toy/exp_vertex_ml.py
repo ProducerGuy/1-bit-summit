@@ -1,4 +1,4 @@
-"""C48. The shrinking cage on a small trained network with two converted layers, against straight-through training.
+"""C61. The vertex penalty (H21) on the two-layer network of exp_multilayer.py, against straight-through training.
 Teacher: 64-256-256-256-10 ReLU network trained on the sklearn digits set. The two 256x256 matrices are converted
 to sign * one scale per (row, group of 128). Everything else stays full precision and frozen, so the only way to
 recover is better signs in the two converted layers, including one layer compensating for the other.
@@ -6,9 +6,13 @@ Student objective: match teacher logits on training inputs with input noise. Sco
 relative logit error and agreement with the teacher's top class. Equal step counts for every trained arm.
   naive   signs of the trained weights, group-mean scales
   ste     latent weights, forward sign*scale, gradient passed straight through, Adam, best of three step sizes
-  cage    full precision weights, exact gradients, Adam, clip each group to a cap lowered from 3.0 to 0.8 times the
-          original group mean over the first 80% of steps; then signs are taken and the last 20% is straight-through
-  cage0   the same without the final straight-through stage (signs and group-mean scales taken at the end)
+  vertex  full precision weights, exact gradients, Adam, each group clipped at every step to a fixed cap, the
+          original group mean; the penalty g - sqrt(g) * ||u||_2 per group (u = weights / cap) is added with a
+          weight that rises geometrically from 1e-3 to 10 times a gradient-matched reference over the first 80% of
+          steps; then signs are taken and the last 20% is straight-through. Best of two penalty step sizes and three
+          straight-through step sizes. The second line of the vertex result is the state at the end of the penalty
+          phase: share of weights at the cap, error of the clipped full precision model, signs flipped, and the
+          signs alone with group-mean scales (no straight-through at any step)
 """
 import numpy as np, sys, warnings
 from sklearn.datasets import load_digits

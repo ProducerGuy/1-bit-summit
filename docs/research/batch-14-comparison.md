@@ -155,3 +155,11 @@ Both batches change how candidates will be chosen, not how good the best candida
 - **Queue section 6:** all five items rechecked 8 December 2026, none released.
 - **Sources:** arXiv 2610.00694, 2611.30835, 2611.06858, 2605.08894, 2609.07664, 2611.13410; Klein's posts; llama.cpp's LFM3-Omni-2B conversion log.
 - **Closed:** C160. The Batch 14 ledger rows are marked returned.
+
+**Erratum (consensus 18).**
+
+- Line 115: BitState (arXiv 2612.01664) is in no operative file and is dated 1 December, inside the batch 14 window; the listing was correct.
+- Line 125: the first reviewer called S191's 99%-of-BF16 band untestable, which is right, since the transcription has no BF16 row; the fault is that another definition of close was available.
+- Line 57: 1,963 is from the simplified 7.849 d/δ²; with (d - δ²) it is 1,955.
+- Line 25: "under 2 points" was computed as at most 2 points (`batch-14-second-reviewer-support/close_pairs.py`, line 44); strictly under 2 points the agreement is 69% and 67%.
+- Filing: in the filed return, a link was rewritten as a repository path (line 13) and support paths were rewritten to `batch-14-second-reviewer-support/` (lines 49, 108 and 124); the text is otherwise as delivered.
