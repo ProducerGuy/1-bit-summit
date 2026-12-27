@@ -7,3 +7,8 @@ Static and synthetic only; no model is loaded. Run each with the repository path
 - `fuzz_schedules_v9.py REPO SEED COUNT`: seeded random fixtures; prints the refusal reasons, the numbers accepted and refused, and crashes, which must be 0.
 - `recipe_cases_v9.py REPO`: the second reviewer's schedule cases J01 to J10 and J21 to J27, translated to this round's fixtures, each printed with its intended result ("ok") or not ("BAD").
 - The second reviewer's own scripts are in `../integration-review-e4632b6-second-reviewer-support/`; `fresh_e463.py` still passes the removed `frozen` fixture in J04 and J25, which now raises a TypeError by design, and its last block forces the pilot UNAVAILABLE with its teacher targets admitted, which is now refused (J10); the translations are in `recipe_cases_v9.py`.
+
+
+## Erratum (consensus 20): relative links in this copy
+
+This file was filed as a byte copy of `consensus-14-replay/README.md`, and its relative links were written for that folder. From this `replay/` folder, line 5's `../consensus-13-replay/first_reviewer_fresh_attacks_v8.py` and line 9's `../integration-review-e4632b6-second-reviewer-support/` resolve to nothing; the files are `../../consensus-13-replay/first_reviewer_fresh_attacks_v8.py` and `../../integration-review-e4632b6-second-reviewer-support/`. The filing note in `consensus-15.md`, line 77, says these links "resolve from `docs/research/`"; they resolve from `docs/research/consensus-14-replay/`.

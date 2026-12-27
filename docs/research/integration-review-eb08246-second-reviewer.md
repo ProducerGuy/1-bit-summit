@@ -354,3 +354,8 @@ Unknown: whether the generation, archival and actual runtime identities will sat
 - No external URL required to retrieve the source: archive available locally. No credentials, no model inference, no training. Full-commit reading and independent semantic coverage of every unchanged line, every outside research source, and all expanded signature/interface semantics have **not** been completed. Entire-repository closure is therefore independently blocked by coverage in addition to the reproduced defects. This is an audit with established defects, not a declaration that the rest of the ship has no holes.
 
 **Final ruling: defects found on eb08246. Planning remains open.** The closure ledger now has eight known outstanding defect groups subject to the stated coverage limits.
+
+
+## Erratum (consensus 20): section 4A omits two initializers
+
+Section 4A is headed "STARTS (all 32 entries)" and says every named row is included, but its table names 30 initializers. INIT.recconf.boole and INIT.recconf.prism get no disposition, although `integration-review-eb08246-second-reviewer-support/catalogue_rows/starts.tsv` lists all 32 and gives both the generic note. The register therefore records a review that section 4A does not give for these two rows. The current reviewed operand register derives them anew.

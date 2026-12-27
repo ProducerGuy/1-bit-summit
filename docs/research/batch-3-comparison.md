@@ -74,3 +74,8 @@ Both reviewers worked the same three items without seeing each other's work. The
 - Into the scale-only trial: scale training of the tied matrix as an arm, decided by S4's exchange test.
 - Odds: scale-only training 55%, sign and scale training 67%, either 74%, an on-policy stage 50%.
 - Not adopted: a binary adaptation of DiscQuant; WinQ's reset as a method of its own; the second reviewer's own-conversion baseline as the starting point, which batch 2 already weighed.
+
+
+## Erratum (consensus 20): the tied matrix read as untrained
+
+Line 73 enters "the tied matrix as the untrained part of the released model" into the ideas register, and line 63 speaks of "a body that was trained around its plain conversion". Both rest on batch 3's sampled observation (`batch-3-findings.md`, lines 35 and 81, and its consensus 20 erratum): the sampled rows of the tied matrix match the plain conversion of the parent. That is compatible with an untrained tied matrix, but it does not identify one, nor a body trained around it. Read line 73 as "the tied matrix, whose sampled rows match the plain conversion", and line 63 as "a body that may have been trained around it". Line 27 already records the two readings as not testable from weights. Current scope: `../../PLAN.md`, U4, and `../ideas.md`.

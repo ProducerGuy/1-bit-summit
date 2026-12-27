@@ -207,3 +207,8 @@ Nothing in this batch is a scored strict conversion. Upstream support for LFM3 H
 - Line 155: this is the second time (S34, then QDA); both reviewers found QAOPD (line 8).
 - Line 145 is too broad: the second reviewer's return did read cheap-measure work the plan did not hold (ACBench and "Saying, Not Knowing", lines 113 to 116 and 199). What it missed are the four papers named there: the proxy-metrics paper, GRACE, K2P and the KL-tail study.
 - Filing: in the filed return, links were rewritten as repository paths (lines 11 and 284) and support paths were rewritten to `batch-13-second-reviewer-support/` (lines 101, 147, 161, 219 and 318); the text is otherwise as delivered.
+
+
+## Erratum (consensus 20): the header reader is not ready for use
+
+Line 112 calls the second reviewer's header reader (`batch-13-second-reviewer-support/read_header.py`) ready for when the model host is reachable, and line 179 lists it among the edits to C9. The reader is unsafe for adoption without repair: it accepts boolean and float offsets, non-string and non-object metadata and unknown fields, and an unknown dtype or a missing field ends in an unnamed exception (`batch-13-second-reviewer.md`, consensus 20 erratum). The reference is `../../scripts/tools/strict_safetensors_header.py`.

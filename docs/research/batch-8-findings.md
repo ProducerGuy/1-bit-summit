@@ -308,3 +308,14 @@ Nothing for this batch. The chart was supplied on 25 November 2026.
 - Unsloth's documentation of its dynamic method; the upstream pull requests beyond their titles and state; MLX.
 
 **Erratum (consensus 18).** See the erratum in `batch-8-comparison.md` (consensus 18) for lines 108 and 201.
+
+
+## Erratum (consensus 20): where the two-harness gap sits
+
+Line 108's attribution of the gap between the two averages to "BFCL (3.25 of the 4.09 points), IFEval and HumanEval+" does not follow from the table at lines 96 to 106. Five benchmarks agree within 1.5 points (MATH-500, MBPP+, MMLU-Redux, MuSR, GSM8K, as the consensus 18 erratum in `batch-8-comparison.md` says), so five differ: BFCL +32.5, IFEval +11.3, GPQA-Diamond +4.7, IFBench +3.1 and HumanEval+ -9.1. GPQA-Diamond and IFBench add 0.78 of the 4.09 average points, nearly as much as HumanEval+ takes away (0.91).
+
+
+## Erratum (consensus 20): small-weight signs read as re-chosen and free to re-choose
+
+- Line 200 ("The small weights were re-chosen", "many signs PrismML's training did not keep"): the measurement is that the small-weight subset of the released 1-bit file agrees in sign with the parent on 55% to 58% of weights. That is compatible with training having changed those signs, but it does not identify how the file was made (`../../PLAN.md`, U4), and it does not show that those signs carry nothing the released model needs.
+- Line 276: the reason "The small weights' signs in the released file are near a coin against the parent, so they are free to be re-chosen" is withdrawn for the same reason: near-coin agreement with the parent is not evidence that those signs are cost-free to change. The other reason, PV-Tuning's result that fine-tuning from compressed weights beats plain straight-through training in that setting, stands. The record does not divide the two points between its reasons, so the change from 74% to 76% is withdrawn with the reason it rests on in part; PV-Tuning stays a support that is not priced on its own. The current forecast is `../ranked-work.md`, rank 1.

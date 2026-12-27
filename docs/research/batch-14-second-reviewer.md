@@ -365,3 +365,14 @@ End of independent report. All included scripts operate on bytes or recorded tab
 ## Erratum (consensus 19): archived header reader
 
 The historical model_bytes_audit.py is unsafe for adoption without repair. The archived reader did not reject all of duplicate tensor/field/metadata members, boolean or float dimensions/offsets, unsupported dtypes and non-string metadata. These omissions do not establish a discrepancy in any particular recorded public header; they establish missing validation. Preserve the original historical file and logs. The independent current synthetic reference is `../../scripts/tools/strict_safetensors_header.py`, whose malformed/valid cases are in `consensus-19-replay/science_regressions.py`. B1 must reject invalid headers before reading or hashing tensor payloads; this parser is not a complete production file-identity gate.
+
+
+## Erratum (consensus 20): what the archived header reader actually rejects
+
+`batch-14-second-reviewer-support/model_bytes_audit.py`'s `inspect()` was run, through an in-memory source, on the same synthetic headers as the batch 13 reader (`batch-13-second-reviewer.md`, consensus 20 erratum).
+
+- It wrongly accepts twelve cases: duplicate tensor names and duplicate metadata members (plain `json.loads`, line 31, keeps the last value), a duplicated tensor field whose two values have the same width, an unknown dtype (line 37 skips the byte check for a dtype outside its table), a boolean dimension when the byte count still matches, boolean offsets, float offsets, non-string metadata values, metadata that is not an object, an unknown field in a tensor record, a non-space byte after the JSON object and an unpaired surrogate in a name.
+- It rejects float and negative dimensions (line 36), so "float dimensions" in the consensus 19 erratum above does not apply to this reader; it also rejects bad byte sizes, gaps, overlaps and a payload that does not end at the file's end.
+- It ends in an unnamed exception for a missing tensor field (KeyError, line 35), a top level that is not an object (AttributeError, line 33) and invalid UTF-8.
+
+Line 49's "checks ... offsets, shape and item width" is therefore partial. The reference is `../../scripts/tools/strict_safetensors_header.py`.

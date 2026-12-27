@@ -353,3 +353,9 @@ Preserve every confirmed repair. Reopen only P1-08, INV, N10-03, N11-01, S-09, a
 These are local fixes to a finite set of already adopted requirements. Do not drop them to make the count smaller. Equally, do not create a new simulation engine to make every hypothetical circumstance “proved” before a specification exists; use the smallest explicit witness for the distinctions the plan itself promises. All seven groups remain blocking, irrespective of severity.
 
 **Final ruling: defects found on e4632b6. PLAN_CLOSED remains unearned.**
+
+
+## Erratum (consensus 20): checker length and the catalogue schema log
+
+- Line 24: the e4632b6 `docs/plans/workflow.py` has 3,641 lines, not 3,644. The 3,644 is the length of the whole_fresh mutant copy, which inserts three lines (`whole_fresh.log` reports its traceback at line 3644).
+- `catalogue_schema.py`, line 18, prints NAMED for any non-empty result, including the checker's generic `EXCEPTION ...` wrapper. So `catalogue_schema.log` labels four of its five cases (NULL_SUBJECT, NULL_START, NULL_INTERFACE, NULL_OUTPUT_CLASS) NAMED for exactly the unnamed TypeError the review reports as a defect at line 236. Read those four as generic exceptions; only NULL_COMPOSITE is refused by a named catalogue error.

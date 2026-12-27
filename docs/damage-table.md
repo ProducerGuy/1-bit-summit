@@ -87,13 +87,13 @@ PrismML's table 7, relative to the same-size Qwen3.5 baseline.
 - At 2B the converted model beats its own teacher on GSM8K (80.74 against 65.96), HumanEval+ (50.00 against 45.12), MBPP+, IFEval and IFBench (table 6).
 - The published 2B ternary student exceeds its reference on these scores, which makes the training data, teacher, objective, optimizer, inductive bias, calibration, test settings and exposure plausible hypotheses. The gain identifies none of them: a student trained only on teacher outputs can outperform that teacher on held-out tasks. The aggregate does not establish a larger teacher, independent correct labels, or which aspect of the recipe caused it. It is evidence for that ternary configuration, not for strict 1-bit retention or an identified repair.
 - What stays lost even there is knowledge: GPQA Diamond 39.60 against 58.48, MMLU-Redux 67.60 against 79.39.
-- In this separately released generation, mathematics and tool-calling retention is comparatively higher while knowledge lags. These scores do not identify a repair of a given checkpoint.
+- In this separately released generation, mathematics retention is 98% or more at every size. Knowledge is the lowest category at 2B (82.9%, against 95.5% for agentic and tool calling), but at 4B and 9B agentic and tool calling is the lowest (90.0% and 92.4%, against 90.9% and 93.0% for knowledge). These scores do not identify a repair of a given checkpoint.
 
 ## 6. What this says for our targets
 
 - In this 1.7B 1-bit comparison, the measured benchmark losses are concentrated in mathematics, tool calling and MMLU-Redux. IFEval retains 90%; fluency itself is not measured. The table cannot localize the affected internal computation.
 - The two largest losses correspond to task categories with relatively high scores in the separate 2B ternary release. This establishes retention for that configuration, not repair of the earlier checkpoint, a causal recipe, or the attainable result at strict 1 bit.
-- Knowledge remains a weak category in the cited small releases; this table does not establish a limit for other recipes or releases.
+- Knowledge is a weak category in the first-generation 1-bit releases and in the 2B ternary release; in the 4B and 9B ternary releases it is within a point of agentic and tool calling, the lowest category there. This table does not establish a limit for other recipes or releases.
 - On the same suite the full-precision LFM2 1.2B averages 41.08, with MATH-500 42.2, BFCL v3 26.4 and IFEval 77.5 (table 9 of the 1-bit whitepaper). Its teacher profile is already weak on tool calling and strong on instruction following, which motivates a hypothesis of a different damage pattern in converted LFM2; it is not measured by these parent scores.
 
 ## 7. Limits of this table

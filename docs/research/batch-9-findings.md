@@ -376,3 +376,15 @@ Read in this batch, in the order used: arXiv 1801.06313; 1810.00861; 2211.03741;
 
 - Line 331 (item 6): the gap between two and three levels in Spectra does not shrink with size; it grows (3.7, 3.9 and 4.5 points), and two levels hold at 91% to 92% of three (line 271).
 - Line 3: RaBiT's third version (line 170), PBBQ (line 179) and arXiv 2611.01564 (line 265) were also opened after the second return was seen (`batch-9-comparison.md`, lines 10, 134 and 135).
+
+
+## Erratum (consensus 20): two figures in section 4D
+
+- Line 306: with the record's own inputs (a quarter of 1.125 bits is 0.28125 bits per weight; Boole keeps (50.7 - 25) / (66.8 - 25) = 0.615 of the parent's score above chance), the parent's load is 0.457 bits per weight, so 90% and 99% of it need 0.41 and 0.45, not 0.46 (0.46 is the full load). The percentages, 37% and 40% of raw bits, are right.
+- Line 301: 99% of a parent at 1 bit per weight needs 0.99 of 1.125 bits, which is 88% of raw bits; 89% is the figure for all of it.
+
+
+## Erratum (consensus 20): the isolated-solutions result and PrismML's released file
+
+- Line 29 ("A trained 1-bit model is such a point. A rounded parent is not."): the result it rests on (arXiv 2610.06275, line 275) is for one neuron with sign weights and random patterns. That a trained many-layer 1-bit model sits in a connected cluster and a rounded parent at an isolated solution is an extrapolation from it, not a finding.
+- Line 344: the reason "the freezing result favours starting from a trained sign pattern over a rounded one" applies to PrismML's released model only if its signs are such a trained pattern. The released weights do not identify how that file was made (`batch-1-findings.md` and `batch-3-findings.md`, consensus 20 errata; `../../PLAN.md`, U4), so that reason is withdrawn for this row. The other reason, that a sign-budget trainer exists in code, stands. The record does not divide the two points between its reasons, so the change from 76% to 78% is withdrawn with the reason it rests on in part; the trainer stays a support that is not priced on its own. The current forecast is `../ranked-work.md`, rank 1.

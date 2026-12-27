@@ -90,3 +90,8 @@ Static and synthetic only; no model was loaded. Each is in `consensus-14-replay/
 - Line 18: J06 is accepted (`consensus-14-replay/recipe_cases_v9.py`, line 22).
 - The replay case S07 is refused by the rule that a disposition takes only an operational event, before the conflict rule it names; `fuzz_schedules_v9.py` counts any ValueError as a refusal, Python's own included. The record's counts do not cover those rules.
 - `fuzz_schedules_v9.py`, line 33, names an invariant (a confirmation that ran has a recipe equal to some passed route's) that the script does not check; the seeds' results cover only the invariant it codes (T3 never awarded without the pilot and both first-stage arms).
+
+
+## Erratum (consensus 20): a later edit to the filed support folder
+
+Line 5 ("The review and its support folder were filed unchanged") was true when filed: the copy in 8ba2b07 equals the delivered package. `integration-review-e4632b6-second-reviewer-support/catalogue.diff` was edited later, in the consensus 18 commit (now 6340180): lines 1 and 2 lost their file modification timestamps (date, time and offset). The history rewrite carried the edited bytes into every earlier commit. No record noted the edit, so the delivered checksum file no longer matches this file. The same commit's privacy edits also changed `integration-review-d47cbc8-second-reviewer-support/` and `integration-review-bfb09c9-second-reviewer-support/` files (`consensus-9.md` and `consensus-11.md`, consensus 20 errata).

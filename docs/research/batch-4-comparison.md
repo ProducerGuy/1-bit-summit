@@ -102,3 +102,10 @@ First reviewer:
 - Odds after the batch: scale-only training 55%, sign and scale training 67%, either 74%, an on-policy stage 52%, the tool-calling loss mainly a one-sided shift 30%, a better choice of groups alone under 5%.
 
 **Erratum (consensus 18).** Line 12: the methods tied to a scale sit within 1.2% of each other at 30M and 1.9% at 50M, not within about 1% (also `batch-4-findings.md`, lines 219 and 236).
+
+
+## Erratum (consensus 20): causal readings and exactness
+
+- Lines 65, 90, 94 and 97 ("puts the cause of lost tool calls mid-network", "cause mid-network", "whether the cause sits mid-network here too", "if S4 places the call damage there"): the block-by-block test is one intervention on one 4B model at 3 bits. It localizes sensitivity in that setting and does not identify the cause of lost tool calls, and not in the released 1-bit 1.7B (`batch-4-findings.md`, consensus 20 erratum). A block exchange measures recovery in its co-adapted context, not the location of the original loss; an arm on the middle blocks is registered on that recovery, not on a located cause.
+- Line 75 ("a tied matrix whose scales were never trained"): the tied matrix's sampled rows match the plain conversion of the parent. That is compatible with untrained scales but does not identify them (`batch-3-findings.md`, consensus 20 erratum).
+- Lines 15 and 50 call the foldable transformations exact and say an exact transformation changes nothing for a binary model. That holds in real arithmetic. At the stored precision only reorderings and power-of-two factors can be bit-identical, and even those need the checks of the consensus 19 erratum in `batch-4-findings.md`; a folded graph still needs the B3 parity and packed-file checks.

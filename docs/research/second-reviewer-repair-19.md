@@ -87,3 +87,50 @@ The production gate has not been built or verified against real files, model run
 ## 7. Handoff to the first reviewer
 
 Review this complete snapshot, not the moving main branch. Verify the archive digest supplied alongside the delivered file. Read the closure ledger, repair matrix, full reading ledger and this report first, then the modified sources themselves. Re-run the checker against the included output and crosswalk and run the independent replay suite. Review every returned entry and each repair-induced interaction, including the B4 independence, exact selected start, static replica admissions, operand completeness and cache identity. Do not adopt our text or implementation automatically. A counterexample with a concrete failing case remains blocking regardless of severity; do not promote a self-tested FIXED entry to CONFIRMED on the strength of this report alone. Do not run any real model. If a repair is rejected, attach the witness, exact source and replacement to the existing ledger ID. Independently check for new defects on the same bytes. No remote changes have been made by this submission.
+
+
+## Erratum (consensus 20): removed obligations and done edges
+
+- `repair-19-support/baseline-label-diff.txt`, line 3, says "no removed obligations". Compared table by table with the 5a4a999 checker, the delivered checker's EARLIER_INDEPENDENT (and so INDEPENDENT) lost ("B13freeze", "B4p") and gained nothing, and NO_WAIT lost ("A4.5train", "A1.5") and ("A5.lfm3.score", "A5.lfm2.score"). The checkers' own headers show it: 144 independence and 12 no-wait obligations at 5a4a999, 143 and 10 in the delivered `workflow_check.txt`. The two NO_WAIT removals follow ruling C of the 5a4a999 review; no record gives a reason for the independence removal.
+- Section 3, item 4, says "Two obsolete done edges removed". Three done edges onto B4p were removed: from B4d, B4d.boole and B13freeze. Only MAP-FIRST's pass edge onto B4p remains.
+
+## Erratum (consensus 20): five final prose line replacements
+
+Section 5 ("The final four prose corrections") and section 6 ("the four final prose repairs"), and `repair-19-support/final-narrative-wiring-read.md` (lines 3 and 30, "four final line replacements"), count four. The two patches replace five lines: shared-rules.md lines 64, 70 and 160 (`repair-19-support/final-shared-prose-delta.patch`) and inventory.md lines 158 and 237 (`repair-19-support/final-inventory-prose-delta.patch`), as section 3, item 11, lists. The narrative read's findings (lines 25 to 28) do not name shared-rules.md line 70, the positive-case list under Tests; its final text is correct.
+
+## Erratum (consensus 20): replay logs filed under replays/
+
+Section 5's table cites `repair-19-support/replays/` as evidence for the delivered snapshot. None of its logs names its script, arguments or tree. At least two were made on an intermediate tree of the repair: `exclusion_lock_reach.log` counts 693 nodes but 174 typed inputs, which matches neither 5a4a999 (655 and 174) nor the delivered graph (693 and 175), and `register_paths.log` places `qad/provenance.json` at inventory.md line 155, where 5a4a999 has 150 and the delivered tree 156. Four do not reproduce on the delivered tree:
+
+- `register_paths.log`, line 136, has `docs/plans/inventory.md:155`; `consensus-18-replay/register_paths.py` on the delivered tree prints 156 (the only difference).
+- `exclusion_lock_reach.log` has input 154, predicate 46 and "typed inputs left unreached: 154 of 174"; `consensus-18-replay/exclusion_lock_reach.py` on the delivered tree, whose graph has 175 typed inputs, prints 155, 45 and 155 of 175.
+- `archive_moved_blocks.log` has six tamper cases; `consensus-18-replay/archive_moved_blocks.py` on the delivered tree prints a seventh, "reject changed contextual header: S21_NEW_CONTEXT_DIGEST", and its output equals `repair-19-support/archive_proof.log`.
+- `toy_means.log`, line 16, gives 0.27 for the 2/4 row's mean equivalent-then-snap error; `consensus-18-replay/toy_means.py` rerun gives 0.28, as PLAN's table does, and the per-seed saturations and means of the 4/2 and 4/4 rows differ (one rerun on a 02d1fb8 copy: up to 0.4 points per seed, under 0.05 points in the means); rounded as PLAN rounds them, the rows equal PLAN's table. The same seeds give slightly different LP vertices in different environments.
+
+The conclusions drawn from them hold on the delivered tree: 19 of 19 admission nodes stay unreached after a failed exclusion lock, every tamper case is refused, and no operative path is broken. `seed_counts.log` holds two runs one after the other, the default allowance 0.5824 and then 0.58.
+
+## Erratum (consensus 20): file names in the mutant judges and runners
+
+`repair-19-support/judge_static_mutants.py` (lines 7 to 9), `judge_parallel_replay.py` (lines 7, 12, 16 and 18), `parallel_whole_suite_raw.py` (lines 14 and 20) and `parallel_extra_dynamic.py` (line 10) read or write `parallel-mutants-raw.jsonl`, `parallel-remaining-static-raw.jsonl`, `parallel-extra-dynamic-raw.jsonl`, `baseline-check.log`, `baseline-error.log` and `<repo>-replay.log`, none of which is filed. The filed files are, in that order, `final-main-parallel-raw.jsonl`, `final-early-static-parallel-raw.jsonl` (the runner's `--remaining-static` mode), `final-extra-dynamic-parallel-raw.jsonl`, `final-exact-baseline.log`, `final-exact-baseline-error.log` and `final-exact-baseline-runner.log`. Copied under the names the judges read, beside a copy of `docs/plans`, both judges reproduce their logs byte for byte: `final-static-mutants.log` (98 judged, 0 bad) and, given `whole-suite-mutants-raw.jsonl`, `whole-suite-mutants-final.log` (106 executed, 0 bad).
+
+`whole_suite_mutants_repair19.py` (lines 177 to 184) and `whole_suite_mutants_pre_header.py` (lines 168 to 175) write `baseline-check.log` and `baseline-error.log` to `root.parent.parent`, where root is the `docs/plans` given. Run from the repository root as `repair-19-support/architecture-evidence.md` gives, they create or overwrite two files in the repository under test, although their docstring says every run uses a temporary copy. Run them on a copy of the repository.
+
+## Erratum (consensus 20): support scripts that need their own folder on the path
+
+`repair-19-support/operand_scope_semantic_review.py` (line 15) imports `source_register_semantic_review`, which imports `source_register_coverage` (line 15). Under `python3 -I -B`, the invocation `repair-19-support/architecture-evidence.md` gives for the support tests, a script's own folder is not on the import path, so it stops with ModuleNotFoundError. Run it with `repair-19-support/` added to the path (for example `PYTHONPATH` set and `-I` dropped, or a wrapper that inserts the folder); it then reproduces `operand_scope_semantic_review.log` and its two annotation TSVs.
+
+## Erratum (consensus 20): the coverage inventory
+
+- `repair-19-support/coverage_manifest.py`, line 42, classes every `.log`, `.tsv`, `.json`, `.sha256`, `.exit`, `.jsonl` and `.patch` file not matched earlier as "generated evidence / produced by cited test or census". Five such files are authored, and no script writes them: `repair-19-support/repair-matrix.tsv`, `repair-19-support/support-source-read.tsv`, `repair-19-support/final-mutant-provenance.tsv`, `consensus-19-replay/science-source-manifest.tsv` and `consensus-19-replay/final-peer/source_reads.tsv`. `coverage.tsv` therefore records no read of the repair matrix or of the two read ledgers.
+- `repair-19-support/support-source-read.tsv`, line 19, records `coverage_manifest.py` as 50 lines with SHA-256 `f1e58216...`; the delivered file has 55 lines and SHA-256 `62450733...` (as `coverage.tsv` records). That row certifies a read of other bytes.
+- `coverage_manifest.py` (line 19) walks every file under the repository root except `__pycache__` and `.pyc`. In a Git checkout it also inventories the files under `.git/`, as "review status unestablished". Run it on an export without `.git`.
+
+## Erratum (consensus 20): witness scripts that check less than they print
+
+- `repair-19-support/scenario_cases.py` copies the suite's `nran` and `scenarios` and fills `live`, but never reads `live`. The suite itself (02d1fb8's `docs/plans/workflow.py`, lines 6795 to 6796 and 7246 to 7248) fails unless every negative scenario's consumer is reached on its control schedule, so no refusal passes vacuously; the standalone replay would pass 123 scenarios whose consumers are never reached. Section 3, item 13, presents it as the independent harness; the four harness attacks do not test this.
+- `repair-19-support/selected_start_cases.py` prints "all common-start consumers, selected confirmation and freeze bind" after asserting only A4.startsel, START_SEL, A4.6, F2 and F2_start, and it accepts A4.7 with no start kind. It never reads the start kind of the selected confirmation A4.5train or of the transfers. Its last case prints "even if other starts pass" without asserting that any other start passed.
+
+## Erratum (consensus 20): FR-023 evidence and the truncated clause-removal log
+
+- `repair-19-support/repair-matrix.tsv`, row FR-023, cites `repair-19-support/wiring_cases.py`. None of its 16 cases concerns A4.2's D screen, A4.Qscreen, A4.6signscreen or RA_diag (its one A4.2 case is about the P2 start). The FR-023 evidence is FR023-a to FR023-c of `repair-19-support/wiring_source_claims.log` and the architecture and production-gate tests `repair-19-support/wiring_notes.md` lists.
+- `consensus-19-replay/schema_clause_removals_v19.log` stops after the baseline and the first two removals, without the closing count of removals the script prints (line 185) or an exit status, and nothing marks it as incomplete. The completed evidence for the schema clauses is `consensus-19-replay/schema_targeted_replay.log` and `schema_targeted_final_headers.log`, as section 5 cites. The script's docstring usage line names `schema_clause_removals.py`.

@@ -1,5 +1,45 @@
-"""Reviewed execution/operand catalogue, amended for consensus 18. Do not regenerate to test a changed graph.
-See independent reviewed-dependencies.tsv and the plan sections encoded there; interface rows are not an authority for deleting dependencies."""
+"""The reviewed catalogue that workflow.py checks the graph against, exactly and both ways.
+
+An approved requirements record, not a generated snapshot: its first draft was generated once from the graph
+and reviewed against the plans, and it is amended by hand for each reviewed requirement. The mutation tests
+never regenerate it, so a weakened graph cannot pass by being re-snapshotted. A change here is a plan
+amendment.
+
+SIGNATURES: node -> (kind, role, family, lineage, operations, direct run authorizations, floor, output kinds).
+The minimum signature of the work, its scope and what it may emit; neutral scope is legal only where written
+here.
+
+INTERFACES: typed input -> (kind, producers, readers), each reader with its edge kind (pass, cond, done, ...).
+The interface crosswalk: who may make each asset, exactly which tasks read it, and whether each reader needs
+it always or only under its objective.
+
+RELEASES: declassifier -> (port, sources, recipients). Each port fixes its exact fields (workflow.py
+PORT_SCHEMA).
+
+STARTS: verified initializer -> its exact prerequisites. What each training instance's verified start certifies:
+version 0 of its context's checkpoint chain, or for a registered continuation its named prior certified version.
+
+OUTPUT_CLASSES: every artifact kind a node may emit or a typed input may carry -> (asset class of inventory
+section 1A, subtype), exactly as inventory section 1B registers each kind. An unregistered kind is refused.
+
+TASK_ASSETS: model-executing task -> (subject or start artifacts it executes on, whether it keeps temporary
+training state, evidence retention class). Its requirements outside the graph's ports. A training task names
+exactly its one direct initializer; every task names at least one model subject.
+
+COMPOSITES: a frozen, admitted or locked subject -> its constituent groups, each (membership, identities): "all"
+binds every identity, "one_of" exactly one member of an explicit alternative set, "selected_set" the members one
+selector version actually compared, "registry" the exact admitted entries a registry selects. Each identity is a
+node of a model class or an inventory model identity that precedes it.
+
+RECIPE_BINDINGS: recipe-key consumer -> the issued record whose recipe it reproduces (F2, an award T4 or T8, or a
+family transfer). The simulator's key table (workflow.py RECIPE_KEYS) must equal it both ways, and both lie in the
+closed key domain (workflow.py KEY_DOMAIN).
+
+The independently reviewed registers (reviewed-dependencies.tsv, reviewed-scopes.tsv, reviewed-operands.tsv and
+reviewed-source-claims.tsv, each recorded in contract.sha256 with FR-330's two citation registers) carry the exact dependency, scope and operand
+obligations and the plan sections they rest on; an interface row here is never an authority for deleting a
+dependency.
+"""
 
 SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), None, ('effective_parent',)),
  'A1.2build': ('task', 'dev', 'shared', 'none', (), (), None, ()),
@@ -264,7 +304,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
           'dev',
           'qwen',
           'formula',
-          ('calT', 'fwd', 'pack', 'readD', 'teacherQ'),
+          ('calT', 'fwd', 'kl', 'pack', 'readD', 'teacherQ'),
           ('RA_diag',),
           None,
           ('start_candidate', 'strict_file')),
@@ -379,7 +419,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
                     'dev',
                     'qwen',
                     'formula',
-                    ('fwd', 'readD', 'teacherQ'),
+                    ('fwd', 'kl', 'readD', 'teacherQ'),
                     ('RA_diag',),
                     None,
                     ('diagnostic_gsign_ticket',)),
@@ -404,7 +444,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
                 'dev',
                 'qwen',
                 'formula',
-                ('fwd', 'readD', 'teacherQ'),
+                ('fwd', 'kl', 'readD', 'teacherQ'),
                 ('RA_diag',),
                 None,
                 ('diagnostic_q_ticket',)),
@@ -823,7 +863,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
                    'fmap_lfm2',
                    'lfm2',
                    'none',
-                   ('dict', 'fwd', 'interv', 'readD_lfm2'),
+                   ('fwd', 'interv', 'readD_lfm2'),
                    ('RA_map',),
                    'B13.lfm2.struct',
                    ('role_hypothesis_lfm2',)),
@@ -905,7 +945,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
                    'fmap_lfm3',
                    'lfm3',
                    'none',
-                   ('dict', 'fwd', 'interv', 'readD_lfm3'),
+                   ('fwd', 'interv', 'readD_lfm3'),
                    ('RA_map',),
                    'B13.lfm3.struct',
                    ('role_hypothesis_lfm3',)),
@@ -1033,7 +1073,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
                      'fmap_lfm2',
                      'lfm2',
                      'none',
-                     ('dict', 'fwd', 'interv', 'readD_lfm2'),
+                     ('fwd', 'interv', 'readD_lfm2'),
                      ('RA_map',),
                      'CHILD.lfm2.struct',
                      ('child_role_hypothesis_lfm2',)),
@@ -1096,7 +1136,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
                      'fmap_lfm3',
                      'lfm3',
                      'none',
-                     ('dict', 'fwd', 'interv', 'readD_lfm3'),
+                     ('fwd', 'interv', 'readD_lfm3'),
                      ('RA_map',),
                      'CHILD.lfm3.struct',
                      ('child_role_hypothesis_lfm3',)),
@@ -1159,7 +1199,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
                      'dev',
                      'qwen',
                      'none',
-                     ('dict', 'fwd', 'interv', 'readD'),
+                     ('fwd', 'interv', 'readD'),
                      ('RA_map',),
                      'CHILD.qwen.struct',
                      ('child_role_hypothesis_qwen',)),
@@ -1222,7 +1262,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
                          'dev',
                          'qwen',
                          'boole',
-                         ('dict', 'fwd', 'interv', 'readD'),
+                         ('fwd', 'interv', 'readD'),
                          ('RA_map',),
                          'CHILD.relboole.struct',
                          ('child_role_hypothesis_relboole',)),
@@ -1292,7 +1332,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
                          'dev',
                          'qwen',
                          'prism',
-                         ('dict', 'fwd', 'interv', 'readD'),
+                         ('fwd', 'interv', 'readD'),
                          ('RA_map',),
                          'CHILD.relprism.struct',
                          ('child_role_hypothesis_relprism',)),
@@ -1485,7 +1525,7 @@ SIGNATURES = {'A1.1': ('task', 'dev', 'qwen', 'none', ('fwdFix',), ('RA_ref',), 
  'INIT.A3.4b': ('task', 'dev', 'qwen', 'boole', (), (), None, ('init_cert',)),
  'INIT.A4.1Lr.cov': ('task', 'dev', 'qwen', 'formula', (), (), None, ('init_cert',)),
  'INIT.A4.1Lr.rtn': ('task', 'dev', 'qwen', 'formula', (), (), None, ('init_cert',)),
- 'INIT.A4.3': ('task', 'dev', 'qwen', 'none', (), (), None, ('init_cert',)),
+ 'INIT.A4.3': ('task', 'dev', 'shared', 'none', (), (), None, ('init_cert',)),
  'INIT.A4.4pilot': ('task', 'dev', 'qwen', 'formula', (), (), None, ('init_cert',)),
  'INIT.A4.startP6': ('task', 'dev', 'qwen', 'formula', (), (), None, ('init_cert',)),
  'INIT.A5.check350': ('task', 'dev', 'lfm2', 'none', (), (), None, ('init_cert',)),
@@ -3264,7 +3304,7 @@ TASK_ASSETS = {'A1.1': (('B1', 'FIXTURE'), False, 'development evidence'),
  'A4.1Lr.cov': (('A1.1', 'INIT.A4.1Lr.cov', 'TDATA.static.teacher'), True, 'development evidence'),
  'A4.1Lr.rtn': (('A1.1', 'INIT.A4.1Lr.rtn', 'TDATA.static.teacher'), True, 'development evidence'),
  'A4.1cov': (('A1.1', 'B3', 'CALIB_T'), False, 'development evidence'),
- 'A4.2': (('A1.1', 'A4.1cov', 'ADMIT_D', 'CALIB_T', 'RTN'), False, 'development evidence'),
+ 'A4.2': (('A1.1', 'A4.1cov', 'ADMIT_D', 'B3', 'CALIB_T', 'RTN'), False, 'development evidence'),
  'A4.3': (('INIT.A4.3', 'PROXY_ADMIT'), True, 'development evidence'),
  'A4.4': (('A1.1', 'ADMIT_VSELECT.1', 'ARM_CKPT', 'B3'), False, 'development evidence'),
  'A4.4arm0': (('A1.1', 'INIT.race.arm0', 'TDATA.race.raw', 'TDATA.race.teacher', 'TDATA.race.verified'),

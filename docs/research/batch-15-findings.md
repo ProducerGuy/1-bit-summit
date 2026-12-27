@@ -322,3 +322,8 @@ The "before" figures were written into the notes before any reading this batch.
 ## Erratum (consensus 19): section 2D reserve evidence
 
 Section 2D is historical exploratory evidence only. Its reserve-derived importance weighting, tuning and selection instructions are superseded. Fit map-derived effects only on permitted D splits; train conversion on admitted T and its authorized teacher streams only; select on approved V_select and authorized D diagnostics only under the frozen task-specific rule. V_audit, R and H, and derivative feature labels, rankings, teacher outputs or per-item decisions from those contexts, never enter training or selection. H is opened only under its confirmation contract. Only the approved release ports described in shared-rules can leave an audit. This erratum does not prohibit map-guided training on independent admitted development/training material under A4.7. Together with the earlier 1D and 1G erratum, it identifies the correction for the affected historical citations, subject to independent reviewer acceptance.
+
+
+## Erratum (consensus 20): the step named in the section 2D erratum
+
+The consensus 19 erratum's last sentence permits map-guided training "under A4.7". Map-guided training is A4.6, the map-guided race, in `../plans/conversion-track.md`; A4.7 ("Toward 95% and 99%") has no map-guided arm. The sentence should read "under A4.6".

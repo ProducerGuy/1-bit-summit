@@ -416,3 +416,11 @@ A third assumption is that sparse dictionaries, causal tests and finite discover
 My own review is bounded: I checked the supplied source, the requested changed clauses and relevant retained research; I did not independently reacquire every public publication or prove all original benchmark or model-data assertions. I ran synthetic graph and arithmetic checks, not an executable production gate. Some findings are template-vs-contract mismatches and some are genuine baseline schedule counterexamples; they are distinguished above. A mutation count is not a count of independent failures. A future reviewer should attack the proposed replacements as well as the code, rather than adopt my wording automatically.
 
 **Final ruling: defects found on d47cbc8. Planning remains open.** No move to build specifications is recommended. Preserve the successful changes while correcting these findings, and audit the resulting exact same commit independently. No scientific trophy or probability changes from these static tests alone.
+
+
+## Erratum (consensus 20): two citations of the d47cbc8 checker
+
+In the d47cbc8 `docs/plans/workflow.py` (SHA-256 10f7cb38..., the hash `audit.txt` prints):
+
+- Line 21: the block beginning with the comment "the second reviewer's eighteen" starts at line 1010, not 993; the mutation list opens at line 987, and line 993 lies inside the first reviewer's eleven.
+- Line 182: the comment "Every executable node, and every authorization and input, rests on planning closure" is at line 640, and the loop that adds the PLAN_CLOSED edge only to tasks and authorizations is lines 641 to 643, not W:163-165, 652-655 or 657. The finding itself (inputs do not get the edge) stands.

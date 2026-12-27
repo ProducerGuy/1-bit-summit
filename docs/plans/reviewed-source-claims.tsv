@@ -2,15 +2,15 @@ claim	file	verbatim_phrase	consumer	relation	target
 FR325-a	conversion-track.md	F0parent freezes the effective parent (A1.1)	F0parent	pass	A1.1
 FR325-b	conversion-track.md	F0parent freezes the effective parent (A1.1)	F0parent	pass	A1.3build
 FR325-c	conversion-track.md	F0parent freezes the effective parent (A1.1)	F0parent	pass	RULER_ITEMS.pub
-FR325-d	conversion-track.md	does not need the strict codec, D3/D5/D15, release import or any candidate/qualification.	A1.3parent	no-ancestor	A1.2layout
-FR325-e	conversion-track.md	does not need the strict codec, D3/D5/D15, release import or any candidate/qualification.	A1.3parent	no-ancestor	D3
-FR325-f	conversion-track.md	does not need the strict codec, D3/D5/D15, release import or any candidate/qualification.	A1.3parent	no-ancestor	D5
-FR325-g	conversion-track.md	does not need the strict codec, D3/D5/D15, release import or any candidate/qualification.	A1.3parent	no-ancestor	D15
+FR325-d	conversion-track.md	That parent-only protocol and its scorer (A1.3parent), including repeatability,	A1.3parent	no-ancestor	A1.2layout
+FR325-e	conversion-track.md	That parent-only protocol and its scorer (A1.3parent), including repeatability,	A1.3parent	no-ancestor	D3
+FR325-f	conversion-track.md	That parent-only protocol and its scorer (A1.3parent), including repeatability,	A1.3parent	no-ancestor	D5
+FR325-g	conversion-track.md	That parent-only protocol and its scorer (A1.3parent), including repeatability,	A1.3parent	no-ancestor	D15
 FR324-a	map-track.md	Post-role validation needs ROLE_SET, SITES.qwen, B7native, B7cov, B3	B7validate	pass	ROLE_SET
 FR324-b	map-track.md	Post-role validation needs ROLE_SET, SITES.qwen, B7native, B7cov, B3	B7validate	pass	SITES.qwen
 FR324-c	map-track.md	MAP-WIRING needs the registered validated semantic proof from B7validate	MAP-WIRING	ancestor	B7validate
-FR322-a	map-track.md	Native discovery does not wait for B7sem, B5overlay, B4 or any optional label model.	B8.first	no-ancestor	B7sem
-FR322-b	map-track.md	Native discovery does not wait for B7sem, B5overlay, B4 or any optional label model.	B8.site	no-ancestor	B5overlay
+FR322-a	map-track.md	Native discovery (B8.first, B8.site) does not wait for B7sem, B5overlay, B4 or any optional label model.	B8.first	no-ancestor	B7sem
+FR322-b	map-track.md	Native discovery (B8.first, B8.site) does not wait for B7sem, B5overlay, B4 or any optional label model.	B8.site	no-ancestor	B5overlay
 FR316-a	conversion-track.md	P2 cyclic repair of that exact passed P1 file (A4.startP2)	A4.startP2	pass	A4.2
 FR320-weight	conversion-track.md	registered weight-only P4 and sign-pattern generators (A4.startgen.weight)	A4.startgen.weight	no-ancestor	CALIB_T
 FR320-cal	conversion-track.md	calibrated P5 and sign-pattern generators (A4.startgen)	A4.startgen	pass	CALIB_T
@@ -19,11 +19,11 @@ FR321-a	conversion-track.md	C55_CORR joins valid actual item-level results of A1
 FR321-b	conversion-track.md	C55_CORR joins valid actual item-level results of A1.3tern and A1.3rel.prism	C55_CORR	done	A1.3rel.prism
 FR314-a	conversion-track.md	Qwen's T1b is not a family layout certificate.	A5.lfm2.conv	pass	A5.lfm2.layout
 FR314-b	conversion-track.md	Qwen's T1b is not a family layout certificate.	A5.lfm3.conv	pass	A5.lfm3.layout
-FR023-a	conversion-track.md	the admitted D development partition (ADMIT_D) for the prespecified screen of fixed packed checkpoints only	A4.2	pass	ADMIT_D
+FR023-a	conversion-track.md	(graph node A4.2): A4.3 items 7 and 8;	A4.2	pass	ADMIT_D
 FR023-b	conversion-track.md	separately authorized diagnosis subjobs under RA_diag (A4.Qscreen and A4.6signscreen)	A4.Qscreen	pass	RA_diag
 FR023-c	conversion-track.md	separately authorized diagnosis subjobs under RA_diag (A4.Qscreen and A4.6signscreen)	A4.6signscreen	pass	RA_diag
-FR315-a	conversion-track.md	The respective fixed-corpus control requires its matched initializer under L_rec and TDATA.static.teacher	A3.3early.fixed	pass	TDATA.static.teacher
-FR315-b	conversion-track.md	The respective fixed-corpus control requires its matched initializer under L_rec and TDATA.static.teacher	A3.3late.fixed	pass	TDATA.static.teacher
+FR315-a	conversion-track.md	fixed-corpus teacher-KL control per phase (A3.3early.fixed and A3.3late.fixed)	A3.3early.fixed	pass	TDATA.static.teacher
+FR315-b	conversion-track.md	fixed-corpus teacher-KL control per phase (A3.3early.fixed and A3.3late.fixed)	A3.3late.fixed	pass	TDATA.static.teacher
 INV-a	map-track.md	parent's own floor (B3 for Qwen and the released files, B13.{family}.struct for an LFM family)	B11.qwen	pass	B3
 INV-b	map-track.md	parent's own floor (B3 for Qwen and the released files, B13.{family}.struct for an LFM family)	B11.relprism	pass	B3
 INV-c	map-track.md	parent's own floor (B3 for Qwen and the released files, B13.{family}.struct for an LFM family)	B11.relboole	pass	B3
@@ -33,6 +33,7 @@ FR321-tern-config	conversion-track.md	non-R runtime preflight (A2.3pre.tern)	A2.
 FR321-t6-qwen	conversion-track.md	T6_PREFLIGHT.{family}	T6_LOCK.qwen	pass	T6_PREFLIGHT.qwen
 FR321-t6-lfm2	conversion-track.md	T6_PREFLIGHT.{family}	T6_LOCK.lfm2	pass	T6_PREFLIGHT.lfm2
 FR321-t6-lfm3	conversion-track.md	T6_PREFLIGHT.{family}	T6_LOCK.lfm3	pass	T6_PREFLIGHT.lfm3
-FR318-arm	conversion-track.md	from a stage certificate issued by A4.4cut and the named arm checkpoint	INIT.race.armN	pass	STAGE_CERT
-FR317-optional-parent-prism	map-track.md	B4p's own measurement is read when it ran	B4d	no-ancestor	B4p
-FR317-optional-parent-boole	map-track.md	B4p's own measurement is read when it ran	B4d.boole	no-ancestor	B4p
+FR318-arm	conversion-track.md	from a stage certificate (STAGE_CERT) issued by A4.4cut	INIT.race.armN	pass	STAGE_CERT
+FR317-optional-parent-prism	map-track.md	neither first view reads or waits for B4p's parent measurement	B4d	no-ancestor	B4p
+FR317-optional-parent-boole	map-track.md	neither first view reads or waits for B4p's parent measurement	B4d.boole	no-ancestor	B4p
+FR317-optional-parent-freeze	map-track.md	it neither reads nor waits for B4p	B13freeze	no-ancestor	B4p

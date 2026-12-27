@@ -70,3 +70,8 @@ No finding of his failed verification. Two of his instructions were adopted in a
 
 - Filing: in his review and support files, `support/` means `integration-review-bfb09c9-second-reviewer-support/`, the old scripts named at line 33 are in its `prior_0d7387d/`, and other files named without a folder are in that support folder. His guide writes reruns to `reproduced/`; the filed outputs they reproduce are in the support folder itself.
 - `integration-review-bfb09c9-second-reviewer.md`, line 33: CROSS_SCOPE is in the old script's set and absent from the bfb09c9 contract, not the other way round.
+
+
+## Erratum (consensus 20): later edits to the filed support folder
+
+Line 5 ("The review and its support folder were filed unchanged") was true when filed: the copies in 8ba2b07 equal the delivered package. Two support files were edited later, in the consensus 18 commit (now 6340180), to shorten absolute scratch paths: `integration-review-bfb09c9-second-reviewer-support/old_audit.txt` lines 93, 95 and 98, and `old_catalogue.txt` line 2. The history rewrite carried the edited bytes into every earlier commit. No record noted the edit, so the delivered checksum file no longer matches these two files.

@@ -44,3 +44,9 @@ B1 at map-track:213/218 requires validating dtype, shape, exact offsets, duplica
 ## Coverage close-out
 
 All 222 assigned files, including all prose fresh, are accounted for in history_a_combined_coverage.tsv: 109 fully inspected fresh (raw or exactly reversible metadata view, exact duplicate bytes read once), 113 carry-forward from completed 64e1945 coverage with current SHA-256, byte count and line count all matching. The fresh reading has 18,504 of 30,390 assigned lines; the rest are covered by the earlier complete read. All 29 new/uncovered files found by the prior-match test were subsequently covered. The prior raw archive itself was absent in this workspace, so the hash equality is against its filed complete-read manifest, not a fresh cmp with the old zip; do not claim direct comparison of historical raw archive bytes. The coverage-verification log in the archive records 682/682 prior files fully read. Current literal duplicates M1/M4 were compared byte for byte. This is cumulative exact-content coverage rather than 222 fresh reads in this turn; user's requested fresh all-file read is not literal if re-reading unchanged content is required.
+
+
+## Erratum (consensus 20): lines 27 and 46
+
+- Line 27: the ceilings 841 and 2479 for delta .05 and .02912 come from d = .20 at 90% power (z .975 and z .90), as `history_a_math.py`, lines 30 to 32, and `../../batch-11-second-reviewer.md`, line 406, use. With the stated d = .30 and 80% power they would be 942 and 2777.
+- Line 46 does not match `full_coverage.tsv`. Its history_a lane has 222 rows: 111 fresh complete (109 of them with fresh lines) and 111 prior exact content, with 18,236 fresh lines and 12,154 prior lines of 30,390. The note says 109 fresh, 113 carry-forward and 18,504 fresh lines.

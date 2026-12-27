@@ -248,3 +248,15 @@ Searched: arXiv listings and general web search for 1-bit, binary, ternary, quan
 - The model host allowed for this workspace's shell: Qwen3-1.7B's byte comparison, the three headers, LFM3's tokenizer and the rollout dataset's overlap.
 - A browser for Pipette's LFM2.5-1.2B rows.
 - A route to figure images on arXiv for the reports' figures.
+
+
+## Erratum (consensus 20): S191 gap bands outside the silent zone
+
+`batch-14-findings-support/s191_lossy.py` bins each pair by `100*(float(a) - float(b))` into half-open bands, and binary rounding moves three Qwen pairs whose exact gap is a whole number of points into the band below: the two pairs at composites 0.705 and 0.685 (exact gap 2 points) fall into the 1-to-2 band, and the pair at 0.695 and 0.685 (exact gap 1 point) into the under-1 band. The same rule on exact decimal gaps gives these figures, which replace those at lines 23 to 25, in the Qwen rows of the table at lines 97 to 99, and at line 215:
+
+- Outside the silent zone, pairs 2 to 5 points apart agree with score order 100% (Qwen, 19 pairs) and 98% (Devstral, 65 pairs).
+- Pairs 1 to 2 points apart agree 85% (Qwen, 11 of 13) and 85% (Devstral, 22 of 26).
+- Pairs under 1 point apart agree 57% (Qwen, 8 of 14) and 56% (Devstral, 24 of 43).
+- Line 215 should read: 98% to 100% at 2 to 5 points outside the near-lossless zone, 85% at 1 to 2, 56% to 57% under 1.
+
+The Devstral rows and the silent-zone rows of `s191_noise.py`, which bins the same way, are unchanged under exact gaps. `output.txt` stays the archived scripts' own output. The conclusions of line 22 stand: KL orders pairs 2 or more points apart outside the near-lossless zone and is a coin toss below 1 point. The same correction applies to `batch-14-comparison.md`, lines 29 and 30.

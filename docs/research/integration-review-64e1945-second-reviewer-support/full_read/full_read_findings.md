@@ -117,3 +117,8 @@ Add §2A and §4 erratum for history inference: the unit-covariance least-square
 (d) PLAN.md:918 H20 says “while closing, the squared distance to the format is at most 128 c² minus r².” Batch-9 second reviewer L144 explicitly qualifies prior-to-FP16-rounding. Witness with n=128, a=1+2^-11, w=a·ones, c=a+1e-10, r²=n a²: continuous bound ≈2.56125e-8, nearest FP16 scale is 1 or 1+2^-10, squared strict distance 3.05176e-5. This is an error in the currently active bound separate from the now-correct support geometry. Replacement: “The squared distance to c sign(w) in the continuous-scale relaxation is at most n c²−r². For strict storage evaluate the FP16 scale error and the legal discrete best; when c is itself a representable legal scale the continuous bound is also a strict upper bound.” A valid general FP16 bound is (sqrt(n c²−r²)+sqrt(n)|q16−c|)² by the triangle inequality, where q16 is a legal rounded cap. Closure at a representable cap remains sound. See research_b_support/cage_certificate_fp16.py and its log. Include exact witness and use a numerical allowance only within the defined metric, not to change format.
 
 All these findings require qualifying the current mathematical assertions to their actual model, coordinate domain and finite format. Grouped in one analytical-scope entry; every symptom is required. No odds update from synthetic witnesses.
+
+
+## Erratum (consensus 20): line 67
+
+"PLAN.md:17" should be PLAN.md:13 in 64e1945, where the "single place" sentence is; line 17 begins "Judgment figures, uncalibrated until real Qwen results exist."

@@ -254,3 +254,8 @@ Hypotheses to test once authorized, not defects: calibrated coverage and sign/co
 
 **Defects found on 5a4a999.** Confirm 28 of 39 submitted entries; return 11 including the reproducibility-pending S-21; retain 31 open design entries; add three new defect groups. Outstanding 45. No independent additional regression group counted twice. The planning baseline and guard passed; malformed cases, actual operand and numeric witnesses remain. All these fixes remain blocking, regardless of size. Resolve the grouped design decisions and specific defects, replay the old and fresh attacks including the entire original v13 replay, and review a single pinned commit with the owner's complete-read and acknowledgement conditions. This is not a recommendation to begin specifications or any model run.
 
+
+
+## Erratum (consensus 20): cited logs and the replay folder
+
+Section 2 (lines 26 to 33) and the findings at lines 41, 48, 55, 62, 114 and 215 cite logs that are not in the repository: `code_baseline.log`, `code_guard_attack.log`, `code_schema_attack.log`, `code_recursive_cli.log`, `code_obligations.log`, `code_v13.log`, `history_a_header.log`, `history_b_schedule.log` and the "corresponding logs" of the numeric and static witnesses. Their scripts are filed in `repair-19-support/prior-review/`; the logs are not, so the 782/782 byte-identical baseline and the v13 prefix (Y19 and Y01 caught) cannot be checked from the repository without rerunning. The `replay/` folder of line 32 is not filed under that name. `repair-19-support/replays/` holds later runs made during the repair, at least two of them on an intermediate tree (`second-reviewer-repair-19.md`, consensus 20 erratum on that folder), not this review's replay output.

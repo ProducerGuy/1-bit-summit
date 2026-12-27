@@ -83,3 +83,8 @@ First reviewer:
 - Two decisions added to the ruler's list for the owner.
 - A reading row for batch 5: everything Precision Numerics has published, in full, for any statement of method.
 - Odds: Boole's retention on our ruler is at least 80%: 65%. Scale-only training from PrismML's model reaches a step: 57%, from 55%, on the evidence of the separated head scales.
+
+
+## Erratum (consensus 20): fingerprint and tool-calling readings
+
+Line 69 reads the block-by-block test as evidence that the tool-calling damage "is not at the output". That test is one intervention on one 4B model at 3 bits (`batch-4-comparison.md`, line 90); it does not locate the damage in PrismML's model or in Boole, and Boole's lower BFCL score is an observation, not a localization. Line 66 ("where their movement and their scales differ is where the nine points are") is a hypothesis: two released files of one parent that differ in score and in fingerprint do not identify which difference causes the score difference. Current scope: trials S4 and S5 in `../trials.md`.

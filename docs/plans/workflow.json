@@ -902,6 +902,7 @@
    "ops": [
     "calT",
     "fwd",
+    "kl",
     "pack",
     "readD",
     "teacherQ"
@@ -1202,6 +1203,7 @@
    "lin": "formula",
    "ops": [
     "fwd",
+    "kl",
     "readD",
     "teacherQ"
    ],
@@ -1265,6 +1267,7 @@
    "lin": "formula",
    "ops": [
     "fwd",
+    "kl",
     "readD",
     "teacherQ"
    ],
@@ -2456,7 +2459,6 @@
    "floor": "B13.lfm2.struct",
    "lin": "none",
    "ops": [
-    "dict",
     "fwd",
     "interv",
     "readD_lfm2"
@@ -2697,7 +2699,6 @@
    "floor": "B13.lfm3.struct",
    "lin": "none",
    "ops": [
-    "dict",
     "fwd",
     "interv",
     "readD_lfm3"
@@ -3366,7 +3367,6 @@
    "floor": "CHILD.lfm2.struct",
    "lin": "none",
    "ops": [
-    "dict",
     "fwd",
     "interv",
     "readD_lfm2"
@@ -3546,7 +3546,6 @@
    "floor": "CHILD.lfm3.struct",
    "lin": "none",
    "ops": [
-    "dict",
     "fwd",
     "interv",
     "readD_lfm3"
@@ -3726,7 +3725,6 @@
    "floor": "CHILD.qwen.struct",
    "lin": "none",
    "ops": [
-    "dict",
     "fwd",
     "interv",
     "readD"
@@ -3906,7 +3904,6 @@
    "floor": "CHILD.relboole.struct",
    "lin": "boole",
    "ops": [
-    "dict",
     "fwd",
     "interv",
     "readD"
@@ -4086,7 +4083,6 @@
    "floor": "CHILD.relprism.struct",
    "lin": "prism",
    "ops": [
-    "dict",
     "fwd",
     "interv",
     "readD"
@@ -5315,7 +5311,7 @@
    "role": "dev"
   },
   "INIT.A4.3": {
-   "fam": "qwen",
+   "fam": "shared",
    "floor": null,
    "lin": "none",
    "ops": [],
@@ -9973,6 +9969,10 @@
     },
     {
      "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
      "on": "RA_diag"
     },
     {
@@ -13122,7 +13122,7 @@
     }
    ],
    "kind": "task",
-   "what": "lfm2: dictionaries, native label hypotheses and discovery"
+   "what": "lfm2: native label hypotheses and discovery"
   },
   "B13.lfm2.discmodel": {
    "deps": [
@@ -13552,7 +13552,7 @@
     }
    ],
    "kind": "task",
-   "what": "lfm3: dictionaries, native label hypotheses and discovery"
+   "what": "lfm3: native label hypotheses and discovery"
   },
   "B13.lfm3.discmodel": {
    "deps": [
@@ -14713,7 +14713,7 @@
     }
    ],
    "kind": "task",
-   "what": "lfm2 child: dictionaries, native label hypotheses and discovery"
+   "what": "lfm2 child: native label hypotheses and discovery"
   },
   "CHILD.lfm2.discmodel": {
    "deps": [
@@ -15009,7 +15009,7 @@
     }
    ],
    "kind": "task",
-   "what": "lfm3 child: dictionaries, native label hypotheses and discovery"
+   "what": "lfm3 child: native label hypotheses and discovery"
   },
   "CHILD.lfm3.discmodel": {
    "deps": [
@@ -15305,7 +15305,7 @@
     }
    ],
    "kind": "task",
-   "what": "qwen child: dictionaries, native label hypotheses and discovery"
+   "what": "qwen child: native label hypotheses and discovery"
   },
   "CHILD.qwen.discmodel": {
    "deps": [
@@ -15601,7 +15601,7 @@
     }
    ],
    "kind": "task",
-   "what": "relboole child: dictionaries, native label hypotheses and discovery"
+   "what": "relboole child: native label hypotheses and discovery"
   },
   "CHILD.relboole.discmodel": {
    "deps": [
@@ -15901,7 +15901,7 @@
     }
    ],
    "kind": "task",
-   "what": "relprism child: dictionaries, native label hypotheses and discovery"
+   "what": "relprism child: native label hypotheses and discovery"
   },
   "CHILD.relprism.discmodel": {
    "deps": [

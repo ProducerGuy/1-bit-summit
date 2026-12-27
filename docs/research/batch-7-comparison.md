@@ -143,3 +143,8 @@ The first reviewer's findings are `batch-7-findings.md`. The second reviewer's d
 - The column-factor range in `batch-7-findings.md`, section 4E (line 294), 0.2% to 2.9%, is SmolLM2's; with RoBERTa-base (1.1% to 4.1%) it is 0.2% to 4.1%.
 - Lines 82 and 111: the second reviewer lists four of the ten benchmarks as unverified for LFM2 (five with BFCL v3 for 1.2B), not six.
 - Filing: in the filed return, names were replaced by roles (lines 58, 177, 629, 748, 750 and 762); the text is otherwise as delivered.
+
+
+## Erratum (consensus 20): the header script adopted as the method for C9
+
+Line 119 adopts the second reviewer's header-only script (`batch-7-second-reviewer.md`, section 5A) as the method for checklist row C9. That script is not a validator (`batch-7-second-reviewer.md`, consensus 20 erratum): it accepts duplicate keys, unknown dtypes, boolean and float offsets and malformed metadata, and its remaining checks are asserts. It is superseded as the method. Header reads use `../../scripts/tools/strict_safetensors_header.py`, and B1 rejects an invalid header before reading any tensor payload.

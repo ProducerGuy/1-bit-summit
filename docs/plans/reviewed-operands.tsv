@@ -1,678 +1,679 @@
-consumer	operand	role	scope	source
-A1.1	B1	subject	qwen/none	conversion-track.md#A1.1
-A1.1	FIXTURE	admitted data	shared/none	conversion-track.md#A1.1
-A1.2c	FIXTURE	admitted data	shared/none	conversion-track.md#A1.2
-A1.2c	RTN	subject	qwen/formula	conversion-track.md#A1.2
-A1.3parent	F0parent	subject	qwen/none	conversion-track.md#A1.3
-A1.3rel.boole	F0rel.boole	subject	qwen/boole	conversion-track.md#A1.3
-A1.3rel.prism	F0rel.prism	subject	qwen/prism	conversion-track.md#A1.3
-A1.3tern	F0tern	subject	qwen/none	conversion-track.md#A1.3
-A1.4	A1.1	reference teacher	qwen/none	conversion-track.md#A1.4
-A1.4	ADMIT_D	admitted data	qwen/none	conversion-track.md#A1.4
-A1.4	ADMIT_VPILOT	admitted data	qwen/none	conversion-track.md#A1.4
-A1.4	B3	atlas or floor	qwen/none	conversion-track.md#A1.4
-A1.4	PILOT_PAIR	comparison file	qwen/none	conversion-track.md#A1.4
-A1.5	A1.1	reference teacher	qwen/none	conversion-track.md#A1.5
-A1.5	ADMIT_TGEN	admitted data	qwen/none	conversion-track.md#A1.5
-A1.5	INIT.A1.5	initializer	qwen/none	conversion-track.md#A1.5
-A1.5desc	A1.5gen	subject	qwen/none	conversion-track.md#A1.5
-A1.5desc	screen embedding model	admitted tool	inventory	conversion-track.md#A1.5
-A1.5gen	A1.1	reference teacher	qwen/none	conversion-track.md#A1.5
-A1.5gen	ADMIT_PROMPTS	admitted data	qwen/none	conversion-track.md#A1.5
-A1.7	A1.1	reference teacher	qwen/none	conversion-track.md#A1.7
-A1.7	INIT.A1.7	initializer	qwen/none	conversion-track.md#A1.7
-A1.7	SYNTH_FIX	admitted data	shared/none	conversion-track.md#A1.7
-A2.3	A1.1	reference teacher	qwen/none	conversion-track.md#A2.3
-A2.3	A1.2import.prism	comparison file	qwen/prism	conversion-track.md#A2.3
-A2.3	ADMIT_D	admitted data	qwen/none	conversion-track.md#A2.3
-A2.3	B3	atlas or floor	qwen/none	conversion-track.md#A2.3
-A2.3	RTN	atlas or floor	qwen/formula	conversion-track.md#A2.3
-A2.3.boole	A1.1	reference teacher	qwen/none	conversion-track.md#A2.3
-A2.3.boole	A1.2import.boole	comparison file	qwen/boole	conversion-track.md#A2.3
-A2.3.boole	ADMIT_D	admitted data	qwen/none	conversion-track.md#A2.3
-A2.3.boole	B3	atlas or floor	qwen/none	conversion-track.md#A2.3
-A2.3.boole	RTN	atlas or floor	qwen/formula	conversion-track.md#A2.3
-A2.3pre	A1.1	reference teacher	qwen/none	conversion-track.md#A2.3
-A2.3pre	A1.2import.prism	comparison file	qwen/prism	conversion-track.md#A2.3
-A2.3pre	FIXTURE	admitted data	shared/none	conversion-track.md#A2.3
-A2.3pre.boole	A1.1	reference teacher	qwen/none	conversion-track.md#A2.3
-A2.3pre.boole	A1.2import.boole	comparison file	qwen/boole	conversion-track.md#A2.3
-A2.3pre.boole	FIXTURE	admitted data	shared/none	conversion-track.md#A2.3
-A2.3pre.tern	A1.2import.tern	subject	qwen/none	conversion-track.md#A2.3
-A2.3pre.tern	FIXTURE	admitted data	shared/none	conversion-track.md#A2.3
-A2.4	A1.1	reference teacher	qwen/none	conversion-track.md#A2.4
-A2.4	A1.2import.boole	comparison file	qwen/boole	conversion-track.md#A2.4
-A2.4	ADMIT_VPILOT	admitted data	qwen/none	conversion-track.md#A2.4
-A2.4swap	A1.1	reference teacher	qwen/none	conversion-track.md#A2.4
-A2.4swap	A1.2import.prism	comparison file	qwen/prism	conversion-track.md#A2.4
-A2.4swap	ADMIT_D	admitted data	qwen/none	conversion-track.md#A2.4
-A2.4swap	B3	atlas or floor	qwen/none	conversion-track.md#A2.4
-A3.1	A1.1	reference teacher	qwen/none	conversion-track.md#A3.1
-A3.1	INIT.A3.1	initializer	qwen/prism	conversion-track.md#A3.1
-A3.1	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3.1
-A3.2	A1.1	reference teacher	qwen/none	conversion-track.md#A3.2
-A3.2	INIT.A3.2	initializer	qwen/prism	conversion-track.md#A3.2
-A3.2	TDATA.static.raw	admitted data	qwen/none	conversion-track.md#A3.2
-A3.2	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3.2
-A3.3early	A1.1	reference teacher	qwen/none	conversion-track.md#A3.3
-A3.3early	INIT.early	initializer	qwen/prism	conversion-track.md#A3.3
-A3.3early	TDATA.early.onpol	admitted data	qwen/prism	conversion-track.md#A3.3
-A3.3early.fixed	A1.1	reference teacher	qwen/none	conversion-track.md#A3.3
-A3.3early.fixed	INIT.early.fixed	initializer	qwen/prism	conversion-track.md#A3.3
-A3.3early.fixed	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3.3
-A3.3late	A1.1	reference teacher	qwen/none	conversion-track.md#A3.3
-A3.3late	INIT.late	initializer	qwen/prism	conversion-track.md#A3.3
-A3.3late	TDATA.late.onpol	admitted data	qwen/prism	conversion-track.md#A3.3
-A3.3late.fixed	A1.1	reference teacher	qwen/none	conversion-track.md#A3.3
-A3.3late.fixed	INIT.late.fixed	initializer	qwen/prism	conversion-track.md#A3.3
-A3.3late.fixed	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3.3
-A3.4	A1.1	reference teacher	qwen/none	conversion-track.md#A3.4
-A3.4	INIT.A3.4	initializer	qwen/boole	conversion-track.md#A3.4
-A3.4	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3.4
-A3.4b	A1.1	reference teacher	qwen/none	conversion-track.md#A3.4
-A3.4b	INIT.A3.4b	initializer	qwen/boole	conversion-track.md#A3.4
-A3.4b	TDATA.static.raw	admitted data	qwen/none	conversion-track.md#A3.4
-A3.4b	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3.4
-A3.anchor.boole	A2.4adm	subject	qwen/boole	shared-rules.md#2C
-A3.ckptsel.boole	A1.1	reference teacher	qwen/none	shared-rules.md#2C
-A3.ckptsel.boole	ADMIT_VSELECT.1	admitted data	qwen/none	shared-rules.md#2C
-A3.ckptsel.boole	B3	atlas or floor	qwen/none	shared-rules.md#2C
-A3.ckptsel.boole	STAGE1.boole	subject	qwen/boole	shared-rules.md#2C
-A3.ckptsel.prism	A1.1	reference teacher	qwen/none	shared-rules.md#2C
-A3.ckptsel.prism	ADMIT_VSELECT.1	admitted data	qwen/none	shared-rules.md#2C
-A3.ckptsel.prism	B3	atlas or floor	qwen/none	shared-rules.md#2C
-A3.ckptsel.prism	STAGE1.prism	subject	qwen/prism	shared-rules.md#2C
-A3.ckptsel.prism2	A1.1	reference teacher	qwen/none	shared-rules.md#2C
-A3.ckptsel.prism2	ADMIT_VSELECT.1	admitted data	qwen/none	shared-rules.md#2C
-A3.ckptsel.prism2	B3	atlas or floor	qwen/none	shared-rules.md#2C
-A3.ckptsel.prism2	STAGE2.prism	subject	qwen/prism	shared-rules.md#2C
-A3.confirm.boole	A1.1	reference teacher	qwen/none	shared-rules.md#2C
-A3.confirm.boole	INIT.recconf.boole	initializer	qwen/boole	shared-rules.md#2C
-A3.confirm.boole	TDATA.recconf.boole.raw	admitted data	qwen/boole	shared-rules.md#2C
-A3.confirm.boole	TDATA.recconf.boole.teacher	admitted data	qwen/boole	shared-rules.md#2C
-A3.confirm.prism	A1.1	reference teacher	qwen/none	shared-rules.md#2C
-A3.confirm.prism	INIT.recconf.prism	initializer	qwen/prism	shared-rules.md#2C
-A3.confirm.prism	TDATA.recconf.prism.onpol	admitted data	qwen/prism	shared-rules.md#2C
-A3.confirm.prism	TDATA.recconf.prism.raw	admitted data	qwen/prism	shared-rules.md#2C
-A3.confirm.prism	TDATA.recconf.prism.teacher	admitted data	qwen/prism	shared-rules.md#2C
-A3.score.boole	A3.confirm.boole	subject	qwen/boole	shared-rules.md#2C
-A3.score.prism	A3.confirm.prism	subject	qwen/prism	shared-rules.md#2C
-A3.sel.boole	A1.1	reference teacher	qwen/none	shared-rules.md#2C
-A3.sel.boole	ADMIT_VSELECT.1	admitted data	qwen/none	shared-rules.md#2C
-A3.sel.boole	B3	atlas or floor	qwen/none	shared-rules.md#2C
-A3.sel.boole	REC_CAND.boole	subject	qwen/boole	shared-rules.md#2C
-A3.sel.prism	A1.1	reference teacher	qwen/none	shared-rules.md#2C
-A3.sel.prism	ADMIT_VSELECT.1	admitted data	qwen/none	shared-rules.md#2C
-A3.sel.prism	B3	atlas or floor	qwen/none	shared-rules.md#2C
-A3.sel.prism	REC_CAND.prism	subject	qwen/prism	shared-rules.md#2C
-A4.1Lf.cov	A1.1	reference teacher	qwen/none	conversion-track.md#A4.1
-A4.1Lf.cov	A4.1cov	atlas or floor	qwen/formula	conversion-track.md#A4.1
-A4.1Lf.cov	ADMIT_D	admitted data	qwen/none	conversion-track.md#A4.1
-A4.1Lf.cov	ADMIT_VPILOT	admitted data	qwen/none	conversion-track.md#A4.1
-A4.1Lf.cov	B3	atlas or floor	qwen/none	conversion-track.md#A4.1
-A4.1Lf.rtn	A1.1	reference teacher	qwen/none	conversion-track.md#A4.1
-A4.1Lf.rtn	ADMIT_D	admitted data	qwen/none	conversion-track.md#A4.1
-A4.1Lf.rtn	ADMIT_VPILOT	admitted data	qwen/none	conversion-track.md#A4.1
-A4.1Lf.rtn	B3	atlas or floor	qwen/none	conversion-track.md#A4.1
-A4.1Lf.rtn	RTN	atlas or floor	qwen/formula	conversion-track.md#A4.1
-A4.1Lr.cov	A1.1	reference teacher	qwen/none	conversion-track.md#A4.1
-A4.1Lr.cov	INIT.A4.1Lr.cov	initializer	qwen/formula	conversion-track.md#A4.1
-A4.1Lr.cov	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A4.1
-A4.1Lr.rtn	A1.1	reference teacher	qwen/none	conversion-track.md#A4.1
-A4.1Lr.rtn	INIT.A4.1Lr.rtn	initializer	qwen/formula	conversion-track.md#A4.1
-A4.1Lr.rtn	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A4.1
-A4.1cov	A1.1	reference teacher	qwen/none	conversion-track.md#A4.1
-A4.1cov	B3	atlas or floor	qwen/none	conversion-track.md#A4.1
-A4.1cov	CALIB_T	admitted data	qwen/none	conversion-track.md#A4.1
-A4.2	A1.1	reference teacher	qwen/none	conversion-track.md#A4.2
-A4.2	A4.1cov	atlas or floor	qwen/formula	conversion-track.md#A4.2
-A4.2	ADMIT_D	admitted data	qwen/none	conversion-track.md#A4.2
-A4.2	CALIB_T	admitted data	qwen/none	conversion-track.md#A4.2
-A4.2	RTN	atlas or floor	qwen/formula	conversion-track.md#A4.2
-A4.3	INIT.A4.3	initializer	qwen/none	conversion-track.md#A4.3
-A4.3	PROXY_ADMIT	admitted data	shared/none	conversion-track.md#A4.3
-A4.4	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.4	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.4
-A4.4	ARM_CKPT	subject	qwen/formula	conversion-track.md#A4.4
-A4.4	B3	atlas or floor	qwen/none	conversion-track.md#A4.4
-A4.4arm0	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.4arm0	INIT.race.arm0	initializer	qwen/formula	conversion-track.md#A4.4
-A4.4arm0	TDATA.race.raw	admitted data	qwen/formula	conversion-track.md#A4.4
-A4.4arm0	TDATA.race.teacher	admitted data	qwen/formula	conversion-track.md#A4.4
-A4.4arm0	TDATA.race.verified	admitted data	qwen/formula	conversion-track.md#A4.4
-A4.4armN	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.4armN	INIT.race.armN	initializer	qwen/formula	conversion-track.md#A4.4
-A4.4armN	TDATA.race.onpol	admitted data	qwen/formula	conversion-track.md#A4.4
-A4.4armN	TDATA.race.raw	admitted data	qwen/formula	conversion-track.md#A4.4
-A4.4armN	TDATA.race.teacher	admitted data	qwen/formula	conversion-track.md#A4.4
-A4.4armN	TDATA.race.verified	admitted data	qwen/formula	conversion-track.md#A4.4
-A4.4armRaw	INIT.race.armRaw	initializer	qwen/formula	conversion-track.md#A4.4
-A4.4armRaw	TDATA.race.raw	admitted data	qwen/formula	conversion-track.md#A4.4
-A4.4armReduced	INIT.rawReduced	initializer	qwen/formula	conversion-track.md#A4.4
-A4.4armReduced	TDATA.race.raw	admitted data	qwen/formula	conversion-track.md#A4.4
-A4.4audit	ADMIT_VAUDIT.1	admitted data	qwen/none	conversion-track.md#A4.4
-A4.4audit	B3	atlas or floor	qwen/none	conversion-track.md#A4.4
-A4.4audit	SELECTED_SET	subject	qwen/formula	conversion-track.md#A4.4
-A4.4cut	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.4cut	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.4
-A4.4cut	ARM_CKPT	subject	qwen/formula	conversion-track.md#A4.4
-A4.4cut	B3	atlas or floor	qwen/none	conversion-track.md#A4.4
-A4.4pilot	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.4pilot	INIT.A4.4pilot	initializer	qwen/formula	conversion-track.md#A4.4
-A4.4pilot	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A4.4
-A4.4rawsel	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.4rawsel	A4.4armReduced	subject	qwen/formula	conversion-track.md#A4.4
-A4.4rawsel	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.4
-A4.4rawsel	B3	atlas or floor	qwen/none	conversion-track.md#A4.4
-A4.5score	A4.5train	subject	qwen/formula	conversion-track.md#A4.5
-A4.5train	A1.1	reference teacher	qwen/none	conversion-track.md#A4.5
-A4.5train	INIT.conf	initializer	qwen/formula	conversion-track.md#A4.5
-A4.5train	TDATA.conf.onpol	admitted data	qwen/formula	conversion-track.md#A4.5
-A4.5train	TDATA.conf.raw	admitted data	qwen/formula	conversion-track.md#A4.5
-A4.5train	TDATA.conf.teacher	admitted data	qwen/formula	conversion-track.md#A4.5
-A4.5train	TDATA.conf.verified	admitted data	qwen/formula	conversion-track.md#A4.5
-A4.6	A1.1	reference teacher	qwen/none	conversion-track.md#A4.6
-A4.6	INIT.race.a46	initializer	qwen/formula	conversion-track.md#A4.6
-A4.6	TDATA.race.teacher	admitted data	qwen/formula	conversion-track.md#A4.6
-A4.6	X4_READY	atlas or floor	qwen/none	conversion-track.md#A4.6
-A4.6einit	A1.1	reference teacher	qwen/none	conversion-track.md#A4.6
-A4.6einit	INIT.race.einit	initializer	qwen/formula	conversion-track.md#A4.6
-A4.6einit	TDATA.race.teacher	admitted data	qwen/formula	conversion-track.md#A4.6
-A4.6einit	X4_READY	atlas or floor	qwen/none	conversion-track.md#A4.6
-A4.6sel	A1.1	reference teacher	qwen/none	conversion-track.md#A4.6
-A4.6sel	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.6
-A4.6sel	B3	atlas or floor	qwen/none	conversion-track.md#A4.6
-A4.6sel	GUIDED_CAND	subject	qwen/formula	conversion-track.md#A4.6
-A4.6signscreen	A1.1	reference teacher	qwen/none	conversion-track.md#A4.6
-A4.6signscreen	ADMIT_D	admitted data	qwen/none	conversion-track.md#A4.6
-A4.6signscreen	B3	atlas or floor	qwen/none	conversion-track.md#A4.6
-A4.6signscreen	GUIDED_CAND	subject	qwen/formula	conversion-track.md#A4.6
-A4.7	A1.1	reference teacher	qwen/none	conversion-track.md#A4.7
-A4.7	INIT.a47	initializer	qwen/formula	conversion-track.md#A4.7
-A4.7	TDATA.a47.onpol	admitted data	qwen/formula	conversion-track.md#A4.7
-A4.7	TDATA.a47.raw	admitted data	qwen/formula	conversion-track.md#A4.7
-A4.7	TDATA.a47.teacher	admitted data	qwen/formula	conversion-track.md#A4.7
-A4.7	TDATA.a47.verified	admitted data	qwen/formula	conversion-track.md#A4.7
-A4.7sel	A1.1	reference teacher	qwen/none	conversion-track.md#A4.7
-A4.7sel	A4.7	subject	qwen/formula	conversion-track.md#A4.7
-A4.7sel	ADMIT_VSELECT.2	admitted data	qwen/none	conversion-track.md#A4.7
-A4.7sel	B3	atlas or floor	qwen/none	conversion-track.md#A4.7
-A4.Qscreen	A1.1	reference teacher	qwen/none	shared-rules.md#2C
-A4.Qscreen	ADMIT_D	admitted data	qwen/none	shared-rules.md#2C
-A4.Qscreen	ARM_CKPT	subject	qwen/formula	shared-rules.md#2C
-A4.Qscreen	B3	atlas or floor	qwen/none	shared-rules.md#2C
-A4.startP2	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.startP2	A4.2	subject	qwen/formula	conversion-track.md#A4.4
-A4.startP2	CALIB_T	admitted data	qwen/none	conversion-track.md#A4.4
-A4.startP6	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.startP6	INIT.A4.startP6	initializer	qwen/formula	conversion-track.md#A4.4
-A4.startP6	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A4.4
-A4.startgen	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.startgen	B3	atlas or floor	qwen/none	conversion-track.md#A4.4
-A4.startgen	CALIB_T	admitted data	qwen/none	conversion-track.md#A4.4
-A4.startgen.weight	A1.1	subject	qwen/none	conversion-track.md#A4.4
-A4.startgen.weight	FIXTURE	admitted data	shared/none	conversion-track.md#A4.4
-A4.startsel	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4
-A4.startsel	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.4
-A4.startsel	B3	atlas or floor	qwen/none	conversion-track.md#A4.4
-A4.startsel	START_CAND	subject	qwen/formula	conversion-track.md#A4.4
-A5.check350	ADMIT_ENG	admitted data	lfm2/none	conversion-track.md#A5
-A5.check350	FIXTURE	admitted data	shared/none	conversion-track.md#A5
-A5.check350	INIT.A5.check350	initializer	lfm2/none	conversion-track.md#A5
-A5.lfm2.conv	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A5
-A5.lfm2.conv	CALIB_T.lfm2	admitted data	lfm2/none	conversion-track.md#A5
-A5.lfm2.conv	INIT.lfm2	initializer	lfm2/formula	conversion-track.md#A5
-A5.lfm2.conv	TDATA.lfm2.onpol	admitted data	lfm2/formula	conversion-track.md#A5
-A5.lfm2.conv	TDATA.lfm2.raw	admitted data	lfm2/formula	conversion-track.md#A5
-A5.lfm2.conv	TDATA.lfm2.teacher	admitted data	lfm2/formula	conversion-track.md#A5
-A5.lfm2.conv	TDATA.lfm2.verified	admitted data	lfm2/formula	conversion-track.md#A5
-A5.lfm2.desc	A5.lfm2.gen	subject	lfm2/none	conversion-track.md#A5
-A5.lfm2.desc	screen embedding model	admitted tool	inventory	conversion-track.md#A5
-A5.lfm2.floor	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A5
-A5.lfm2.floor	CALIB_T.lfm2	admitted data	lfm2/none	conversion-track.md#A5
-A5.lfm2.floorscore	A5.lfm2.floor	subject	lfm2/none	conversion-track.md#A5
-A5.lfm2.gen	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A5
-A5.lfm2.gen	ADMIT_PROMPTS.lfm2	admitted data	lfm2/none	conversion-track.md#A5
-A5.lfm2.parent	FAM_LOCK.lfm2	subject	lfm2/none	conversion-track.md#A5
-A5.lfm2.pin	FIXTURE	admitted data	shared/none	conversion-track.md#A5
-A5.lfm2.pin	LFM2-1.2B parent checkpoint	subject	inventory	conversion-track.md#A5
-A5.lfm2.score	A5.lfm2.conv	subject	lfm2/formula	conversion-track.md#A5
-A5.lfm3.conv	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A5
-A5.lfm3.conv	CALIB_T.lfm3	admitted data	lfm3/none	conversion-track.md#A5
-A5.lfm3.conv	INIT.lfm3	initializer	lfm3/formula	conversion-track.md#A5
-A5.lfm3.conv	TDATA.lfm3.onpol	admitted data	lfm3/formula	conversion-track.md#A5
-A5.lfm3.conv	TDATA.lfm3.raw	admitted data	lfm3/formula	conversion-track.md#A5
-A5.lfm3.conv	TDATA.lfm3.teacher	admitted data	lfm3/formula	conversion-track.md#A5
-A5.lfm3.conv	TDATA.lfm3.verified	admitted data	lfm3/formula	conversion-track.md#A5
-A5.lfm3.desc	A5.lfm3.gen	subject	lfm3/none	conversion-track.md#A5
-A5.lfm3.desc	screen embedding model	admitted tool	inventory	conversion-track.md#A5
-A5.lfm3.floor	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A5
-A5.lfm3.floor	CALIB_T.lfm3	admitted data	lfm3/none	conversion-track.md#A5
-A5.lfm3.floorscore	A5.lfm3.floor	subject	lfm3/none	conversion-track.md#A5
-A5.lfm3.gen	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A5
-A5.lfm3.gen	ADMIT_PROMPTS.lfm3	admitted data	lfm3/none	conversion-track.md#A5
-A5.lfm3.parent	FAM_LOCK.lfm3	subject	lfm3/none	conversion-track.md#A5
-A5.lfm3.pin	FIXTURE	admitted data	shared/none	conversion-track.md#A5
-A5.lfm3.pin	LFM3-1.7B parent checkpoint	subject	inventory	conversion-track.md#A5
-A5.lfm3.score	A5.lfm3.conv	subject	lfm3/formula	conversion-track.md#A5
-A6.fresh.T4	A1.1	reference teacher	qwen/none	conversion-track.md#A6
-A6.fresh.T4	INIT.repfresh.T4	initializer	qwen/formula	conversion-track.md#A6
-A6.fresh.T4	TDATA.repfresh.T4.onpol	admitted data	qwen/formula	conversion-track.md#A6
-A6.fresh.T4	TDATA.repfresh.T4.raw	admitted data	qwen/formula	conversion-track.md#A6
-A6.fresh.T4	TDATA.repfresh.T4.teacher	admitted data	qwen/formula	conversion-track.md#A6
-A6.fresh.T4	TDATA.repfresh.T4.verified	admitted data	qwen/formula	conversion-track.md#A6
-A6.fresh.T5a	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A6
-A6.fresh.T5a	CALIB_T.lfm2	admitted data	lfm2/none	conversion-track.md#A6
-A6.fresh.T5a	INIT.repfresh.T5a	initializer	lfm2/formula	conversion-track.md#A6
-A6.fresh.T5a	TDATA.repfresh.T5a.onpol	admitted data	lfm2/formula	conversion-track.md#A6
-A6.fresh.T5a	TDATA.repfresh.T5a.raw	admitted data	lfm2/formula	conversion-track.md#A6
-A6.fresh.T5a	TDATA.repfresh.T5a.teacher	admitted data	lfm2/formula	conversion-track.md#A6
-A6.fresh.T5a	TDATA.repfresh.T5a.verified	admitted data	lfm2/formula	conversion-track.md#A6
-A6.fresh.T5b	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A6
-A6.fresh.T5b	CALIB_T.lfm3	admitted data	lfm3/none	conversion-track.md#A6
-A6.fresh.T5b	INIT.repfresh.T5b	initializer	lfm3/formula	conversion-track.md#A6
-A6.fresh.T5b	TDATA.repfresh.T5b.onpol	admitted data	lfm3/formula	conversion-track.md#A6
-A6.fresh.T5b	TDATA.repfresh.T5b.raw	admitted data	lfm3/formula	conversion-track.md#A6
-A6.fresh.T5b	TDATA.repfresh.T5b.teacher	admitted data	lfm3/formula	conversion-track.md#A6
-A6.fresh.T5b	TDATA.repfresh.T5b.verified	admitted data	lfm3/formula	conversion-track.md#A6
-A6.fresh.T8	A1.1	reference teacher	qwen/none	conversion-track.md#A6
-A6.fresh.T8	INIT.repfresh.T8	initializer	qwen/formula	conversion-track.md#A6
-A6.fresh.T8	TDATA.repfresh.T8.onpol	admitted data	qwen/formula	conversion-track.md#A6
-A6.fresh.T8	TDATA.repfresh.T8.raw	admitted data	qwen/formula	conversion-track.md#A6
-A6.fresh.T8	TDATA.repfresh.T8.teacher	admitted data	qwen/formula	conversion-track.md#A6
-A6.fresh.T8	TDATA.repfresh.T8.verified	admitted data	qwen/formula	conversion-track.md#A6
-A6.freshscore.T4	A6.fresh.T4	subject	qwen/formula	conversion-track.md#A6
-A6.freshscore.T5a	A6.fresh.T5a	subject	lfm2/formula	conversion-track.md#A6
-A6.freshscore.T5b	A6.fresh.T5b	subject	lfm3/formula	conversion-track.md#A6
-A6.freshscore.T8	A6.fresh.T8	subject	qwen/formula	conversion-track.md#A6
-A6.replay.T4	A1.1	reference teacher	qwen/none	conversion-track.md#A6
-A6.replay.T4	INIT.repreplay.T4	initializer	qwen/formula	conversion-track.md#A6
-A6.replay.T4	TDATA.repreplay.T4.onpol	admitted data	qwen/formula	conversion-track.md#A6
-A6.replay.T4	TDATA.repreplay.T4.raw	admitted data	qwen/formula	conversion-track.md#A6
-A6.replay.T4	TDATA.repreplay.T4.teacher	admitted data	qwen/formula	conversion-track.md#A6
-A6.replay.T4	TDATA.repreplay.T4.verified	admitted data	qwen/formula	conversion-track.md#A6
-A6.replay.T5a	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A6
-A6.replay.T5a	CALIB_T.lfm2	admitted data	lfm2/none	conversion-track.md#A6
-A6.replay.T5a	INIT.repreplay.T5a	initializer	lfm2/formula	conversion-track.md#A6
-A6.replay.T5a	TDATA.repreplay.T5a.onpol	admitted data	lfm2/formula	conversion-track.md#A6
-A6.replay.T5a	TDATA.repreplay.T5a.raw	admitted data	lfm2/formula	conversion-track.md#A6
-A6.replay.T5a	TDATA.repreplay.T5a.teacher	admitted data	lfm2/formula	conversion-track.md#A6
-A6.replay.T5a	TDATA.repreplay.T5a.verified	admitted data	lfm2/formula	conversion-track.md#A6
-A6.replay.T5b	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A6
-A6.replay.T5b	CALIB_T.lfm3	admitted data	lfm3/none	conversion-track.md#A6
-A6.replay.T5b	INIT.repreplay.T5b	initializer	lfm3/formula	conversion-track.md#A6
-A6.replay.T5b	TDATA.repreplay.T5b.onpol	admitted data	lfm3/formula	conversion-track.md#A6
-A6.replay.T5b	TDATA.repreplay.T5b.raw	admitted data	lfm3/formula	conversion-track.md#A6
-A6.replay.T5b	TDATA.repreplay.T5b.teacher	admitted data	lfm3/formula	conversion-track.md#A6
-A6.replay.T5b	TDATA.repreplay.T5b.verified	admitted data	lfm3/formula	conversion-track.md#A6
-A6.replay.T8	A1.1	reference teacher	qwen/none	conversion-track.md#A6
-A6.replay.T8	INIT.repreplay.T8	initializer	qwen/formula	conversion-track.md#A6
-A6.replay.T8	TDATA.repreplay.T8.onpol	admitted data	qwen/formula	conversion-track.md#A6
-A6.replay.T8	TDATA.repreplay.T8.raw	admitted data	qwen/formula	conversion-track.md#A6
-A6.replay.T8	TDATA.repreplay.T8.teacher	admitted data	qwen/formula	conversion-track.md#A6
-A6.replay.T8	TDATA.repreplay.T8.verified	admitted data	qwen/formula	conversion-track.md#A6
-A6.replayscore.T4	A6.replay.T4	subject	qwen/formula	conversion-track.md#A6
-A6.replayscore.T5a	A6.replay.T5a	subject	lfm2/formula	conversion-track.md#A6
-A6.replayscore.T5b	A6.replay.T5b	subject	lfm3/formula	conversion-track.md#A6
-A6.replayscore.T8	A6.replay.T8	subject	qwen/formula	conversion-track.md#A6
-AUDITSCORE.lfm2	X2_FILE.lfm2	subject	lfm2/none	shared-rules.md#2C
-AUDITSCORE.lfm3	X2_FILE.lfm3	subject	lfm3/none	shared-rules.md#2C
-AUDITSCORE.qwen	X2_FILE	subject	qwen/none	shared-rules.md#2C
-B10model.lfm2	CHILD.lfm2.role	atlas or floor	lfm2/none	map-track.md#B10
-B10model.lfm2	CHILD.lfm2.struct	atlas or floor	lfm2/none	map-track.md#B10
-B10model.lfm2	PARENT_ATLAS.lfm2	atlas or floor	lfm2/none	map-track.md#B10
-B10model.lfm2	PARENT_PATHS.lfm2	teacher output	lfm2/none	map-track.md#B10
-B10model.lfm2	X5.lfm2	subject	lfm2/none	map-track.md#B10
-B10model.lfm3	CHILD.lfm3.role	atlas or floor	lfm3/none	map-track.md#B10
-B10model.lfm3	CHILD.lfm3.struct	atlas or floor	lfm3/none	map-track.md#B10
-B10model.lfm3	PARENT_ATLAS.lfm3	atlas or floor	lfm3/none	map-track.md#B10
-B10model.lfm3	PARENT_PATHS.lfm3	teacher output	lfm3/none	map-track.md#B10
-B10model.lfm3	X5.lfm3	subject	lfm3/none	map-track.md#B10
-B10model.qwen	CHILD.qwen.role	atlas or floor	qwen/none	map-track.md#B10
-B10model.qwen	CHILD.qwen.struct	atlas or floor	qwen/none	map-track.md#B10
-B10model.qwen	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B10
-B10model.qwen	PARENT_PATHS	teacher output	qwen/none	map-track.md#B10
-B10model.qwen	X5	subject	qwen/none	map-track.md#B10
-B10model.relboole	CHILD.relboole.role	atlas or floor	qwen/boole	map-track.md#B10
-B10model.relboole	CHILD.relboole.struct	atlas or floor	qwen/boole	map-track.md#B10
-B10model.relboole	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B10
-B10model.relboole	PARENT_PATHS	teacher output	qwen/none	map-track.md#B10
-B10model.relboole	X5.relboole	subject	qwen/boole	map-track.md#B10
-B10model.relprism	CHILD.relprism.role	atlas or floor	qwen/prism	map-track.md#B10
-B10model.relprism	CHILD.relprism.struct	atlas or floor	qwen/prism	map-track.md#B10
-B10model.relprism	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B10
-B10model.relprism	PARENT_PATHS	teacher output	qwen/none	map-track.md#B10
-B10model.relprism	X5.relprism	subject	qwen/prism	map-track.md#B10
-B10parent	B3	atlas or floor	qwen/none	map-track.md#B10
-B10parent	B8.role	atlas or floor	qwen/none	map-track.md#B10
-B10parent	PARENT_ARCHIVE.qwen	teacher output	qwen/none	map-track.md#B10
-B11.lfm2	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11
-B11.lfm2	B13.lfm2.struct	atlas or floor	lfm2/none	map-track.md#B11
-B11.lfm2	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11
-B11.lfm2	PARENT_ATLAS.lfm2	atlas or floor	lfm2/none	map-track.md#B11
-B11.lfm2	X2_FILE.lfm2	subject	lfm2/none	map-track.md#B11
-B11.lfm3	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11
-B11.lfm3	B13.lfm3.struct	atlas or floor	lfm3/none	map-track.md#B11
-B11.lfm3	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11
-B11.lfm3	PARENT_ATLAS.lfm3	atlas or floor	lfm3/none	map-track.md#B11
-B11.lfm3	X2_FILE.lfm3	subject	lfm3/none	map-track.md#B11
-B11.qwen	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-B11.qwen	B3	atlas or floor	qwen/none	map-track.md#B11
-B11.qwen	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11
-B11.qwen	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B11
-B11.qwen	X2_FILE	subject	qwen/none	map-track.md#B11
-B11.relboole	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-B11.relboole	B3	atlas or floor	qwen/none	map-track.md#B11
-B11.relboole	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11
-B11.relboole	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B11
-B11.relboole	RELEASED_FILE.boole	subject	qwen/boole	map-track.md#B11
-B11.relprism	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-B11.relprism	B3	atlas or floor	qwen/none	map-track.md#B11
-B11.relprism	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11
-B11.relprism	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B11
-B11.relprism	RELEASED_FILE.prism	subject	qwen/prism	map-track.md#B11
-B12	A1.1	subject	qwen/none	map-track.md#B12
-B12	ADMIT_D	admitted data	qwen/none	map-track.md#B12
-B12	B8.role	atlas or floor	qwen/none	map-track.md#B12
-B13.lfm2.disc	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13
-B13.lfm2.disc	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13
-B13.lfm2.discmodel	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13
-B13.lfm2.discmodel	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13
-B13.lfm2.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B13
-B13.lfm2.gen	B13.lfm2.lock	subject	lfm2/none	map-track.md#B13
-B13.lfm2.joint	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13
-B13.lfm2.joint	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13
-B13.lfm2.paths	B13.lfm2.role	atlas or floor	lfm2/none	map-track.md#B13
-B13.lfm2.paths	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13
-B13.lfm2.paths	PARENT_ARCHIVE.lfm2	teacher output	lfm2/none	map-track.md#B13
-B13.lfm2.roletest	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13
-B13.lfm2.roletest	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13
-B13.lfm2.roletest	ROLE_HYP.lfm2	atlas or floor	lfm2/none	map-track.md#B13
-B13.lfm2.sites	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13
-B13.lfm2.sites	B13.lfm2.roleset	atlas or floor	lfm2/none	map-track.md#B13
-B13.lfm2.sites	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13
-B13.lfm2.struct	A5.lfm2.pin	subject	lfm2/none	map-track.md#B13
-B13.lfm2.struct	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13
-B13.lfm2.wirecheck	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13
-B13.lfm2.wirecheck	B13.lfm2.roleset	atlas or floor	lfm2/none	map-track.md#B13
-B13.lfm2.wirecheck	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13
-B13.lfm3.disc	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13
-B13.lfm3.disc	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13
-B13.lfm3.discmodel	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13
-B13.lfm3.discmodel	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13
-B13.lfm3.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B13
-B13.lfm3.gen	B13.lfm3.lock	subject	lfm3/none	map-track.md#B13
-B13.lfm3.joint	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13
-B13.lfm3.joint	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13
-B13.lfm3.paths	B13.lfm3.role	atlas or floor	lfm3/none	map-track.md#B13
-B13.lfm3.paths	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13
-B13.lfm3.paths	PARENT_ARCHIVE.lfm3	teacher output	lfm3/none	map-track.md#B13
-B13.lfm3.roletest	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13
-B13.lfm3.roletest	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13
-B13.lfm3.roletest	ROLE_HYP.lfm3	atlas or floor	lfm3/none	map-track.md#B13
-B13.lfm3.sites	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13
-B13.lfm3.sites	B13.lfm3.roleset	atlas or floor	lfm3/none	map-track.md#B13
-B13.lfm3.sites	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13
-B13.lfm3.struct	A5.lfm3.pin	subject	lfm3/none	map-track.md#B13
-B13.lfm3.struct	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13
-B13.lfm3.wirecheck	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13
-B13.lfm3.wirecheck	B13.lfm3.roleset	atlas or floor	lfm3/none	map-track.md#B13
-B13.lfm3.wirecheck	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13
-B2.screen	candidate source batch	candidate data	inventory	map-track.md#B2
-B2.screen	screen embedding model	admitted tool	inventory	map-track.md#B2
-B3	A1.1	reference teacher	qwen/none	map-track.md#B3
-B3	ADMIT_D	admitted data	qwen/none	map-track.md#B3
-B3.parity	B1	subject	qwen/none	map-track.md#B3
-B3.parity	FIXTURE	admitted data	shared/none	map-track.md#B3
-B4.basis	A1.1	subject	qwen/none	map-track.md#B4
-B4.basis	ADMIT_D	admitted data	qwen/none	map-track.md#B4
-B4.basis	B3	atlas or floor	qwen/none	map-track.md#B4
-B4d	A1.1	reference teacher	qwen/none	map-track.md#B4
-B4d	A1.2import.prism	comparison file	qwen/prism	map-track.md#B4
-B4d	ADMIT_D	admitted data	qwen/none	map-track.md#B4
-B4d	BASIS	atlas or floor	qwen/none	map-track.md#B4
-B4d	RTN	atlas or floor	qwen/formula	map-track.md#B4
-B4d.boole	A1.1	reference teacher	qwen/none	map-track.md#B4
-B4d.boole	A1.2import.boole	comparison file	qwen/boole	map-track.md#B4
-B4d.boole	ADMIT_D	admitted data	qwen/none	map-track.md#B4
-B4d.boole	BASIS	atlas or floor	qwen/none	map-track.md#B4
-B4d.boole	RTN	atlas or floor	qwen/formula	map-track.md#B4
-B4p	A1.1	reference teacher	qwen/none	map-track.md#B4
-B4p	ADMIT_D	admitted data	qwen/none	map-track.md#B4
-B4p	B3	atlas or floor	qwen/none	map-track.md#B4
-B4p	BASIS	atlas or floor	qwen/none	map-track.md#B4
-B5native	A1.1	reference teacher	qwen/none	map-track.md#B5
-B5native	ADMIT_D	admitted data	qwen/none	map-track.md#B5
-B5native	B3	atlas or floor	qwen/none	map-track.md#B5
-B5overlay	A1.1	subject	qwen/none	map-track.md#B5
-B5overlay	ADMIT_D	admitted data	qwen/none	map-track.md#B5
-B5overlay	B3	atlas or floor	qwen/none	map-track.md#B5
-B5overlay	B5native	atlas or floor	qwen/none	map-track.md#B5
-B5overlay	BASIS	atlas or floor	qwen/none	map-track.md#B5
-B6model	A1.1	subject	qwen/none	map-track.md#B6
-B6model	ADMIT_D	admitted data	qwen/none	map-track.md#B6
-B6model	B3	atlas or floor	qwen/none	map-track.md#B6
-B6model	B5overlay	atlas or floor	qwen/none	map-track.md#B6
-B6model	LABEL_TOOL	admitted tool	shared/none	map-track.md#B6
-B6native	A1.1	subject	qwen/none	map-track.md#B6
-B6native	ADMIT_D	admitted data	qwen/none	map-track.md#B6
-B6native	B3	atlas or floor	qwen/none	map-track.md#B6
-B6native	B5native	atlas or floor	qwen/none	map-track.md#B6
-B7cov	A1.1	subject	qwen/none	map-track.md#B7
-B7cov	ADMIT_D	admitted data	qwen/none	map-track.md#B7
-B7cov	B7native	atlas or floor	qwen/none	map-track.md#B7
-B7sem	A1.1	subject	qwen/none	map-track.md#B7
-B7sem	ADMIT_D	admitted data	qwen/none	map-track.md#B7
-B7sem	B5overlay	atlas or floor	qwen/none	map-track.md#B7
-B7validate	A1.1	subject	qwen/none	map-track.md#B7
-B7validate	ADMIT_D	admitted data	qwen/none	map-track.md#B7
-B7validate	B3	atlas or floor	qwen/none	map-track.md#B7
-B7validate	B7cov	atlas or floor	qwen/none	map-track.md#B7
-B7validate	B7native	atlas or floor	qwen/none	map-track.md#B7
-B7validate	ROLE_SET	atlas or floor	qwen/none	map-track.md#B7
-B8.confirm	A1.1	subject	qwen/none	map-track.md#B8
-B8.confirm	ADMIT_D	admitted data	qwen/none	map-track.md#B8
-B8.confirm	B3	atlas or floor	qwen/none	map-track.md#B8
-B8.confirm	ROLE_SET	atlas or floor	qwen/none	map-track.md#B8
-B8.first	A1.1	subject	qwen/none	map-track.md#B8
-B8.first	ADMIT_D	admitted data	qwen/none	map-track.md#B8
-B8.first	B3	atlas or floor	qwen/none	map-track.md#B8
-B8.first	B7native	atlas or floor	qwen/none	map-track.md#B8
-B8.roletest	A1.1	subject	qwen/none	map-track.md#B8
-B8.roletest	ADMIT_D	admitted data	qwen/none	map-track.md#B8
-B8.roletest	B3	atlas or floor	qwen/none	map-track.md#B8
-B8.roletest	ROLE_HYP	atlas or floor	qwen/none	map-track.md#B8
-B8.site	A1.1	subject	qwen/none	map-track.md#B8
-B8.site	ADMIT_D	admitted data	qwen/none	map-track.md#B8
-B8.site	B3	atlas or floor	qwen/none	map-track.md#B8
-B8.site	B7native	atlas or floor	qwen/none	map-track.md#B8
-B9	A1.1	subject	qwen/none	map-track.md#B9
-B9	ADMIT_D	admitted data	qwen/none	map-track.md#B9
-B9	B3	atlas or floor	qwen/none	map-track.md#B9
-B9	B5native	atlas or floor	qwen/none	map-track.md#B9
-CHILD.lfm2.disc	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11
-CHILD.lfm2.disc	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11
-CHILD.lfm2.discmodel	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11
-CHILD.lfm2.discmodel	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11
-CHILD.lfm2.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B11
-CHILD.lfm2.joint	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11
-CHILD.lfm2.joint	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11
-CHILD.lfm2.roletest	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11
-CHILD.lfm2.roletest	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11
-CHILD.lfm2.roletest	CHILD_ROLE_HYP.lfm2	atlas or floor	lfm2/none	map-track.md#B11
-CHILD.lfm2.sites	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11
-CHILD.lfm2.sites	CHILD.lfm2.roleset	atlas or floor	lfm2/none	map-track.md#B11
-CHILD.lfm2.sites	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11
-CHILD.lfm2.struct	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11
-CHILD.lfm2.struct	X2_FILE.lfm2	subject	lfm2/none	map-track.md#B11
-CHILD.lfm2.wirecheck	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11
-CHILD.lfm2.wirecheck	CHILD.lfm2.roleset	atlas or floor	lfm2/none	map-track.md#B11
-CHILD.lfm2.wirecheck	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11
-CHILD.lfm3.disc	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11
-CHILD.lfm3.disc	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11
-CHILD.lfm3.discmodel	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11
-CHILD.lfm3.discmodel	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11
-CHILD.lfm3.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B11
-CHILD.lfm3.joint	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11
-CHILD.lfm3.joint	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11
-CHILD.lfm3.roletest	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11
-CHILD.lfm3.roletest	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11
-CHILD.lfm3.roletest	CHILD_ROLE_HYP.lfm3	atlas or floor	lfm3/none	map-track.md#B11
-CHILD.lfm3.sites	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11
-CHILD.lfm3.sites	CHILD.lfm3.roleset	atlas or floor	lfm3/none	map-track.md#B11
-CHILD.lfm3.sites	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11
-CHILD.lfm3.struct	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11
-CHILD.lfm3.struct	X2_FILE.lfm3	subject	lfm3/none	map-track.md#B11
-CHILD.lfm3.wirecheck	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11
-CHILD.lfm3.wirecheck	CHILD.lfm3.roleset	atlas or floor	lfm3/none	map-track.md#B11
-CHILD.lfm3.wirecheck	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11
-CHILD.qwen.disc	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.qwen.disc	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11
-CHILD.qwen.discmodel	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.qwen.discmodel	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11
-CHILD.qwen.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B11
-CHILD.qwen.joint	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.qwen.joint	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11
-CHILD.qwen.roletest	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.qwen.roletest	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11
-CHILD.qwen.roletest	CHILD_ROLE_HYP.qwen	atlas or floor	qwen/none	map-track.md#B11
-CHILD.qwen.sites	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.qwen.sites	CHILD.qwen.roleset	atlas or floor	qwen/none	map-track.md#B11
-CHILD.qwen.sites	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11
-CHILD.qwen.struct	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.qwen.struct	X2_FILE	subject	qwen/none	map-track.md#B11
-CHILD.qwen.wirecheck	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.qwen.wirecheck	CHILD.qwen.roleset	atlas or floor	qwen/none	map-track.md#B11
-CHILD.qwen.wirecheck	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11
-CHILD.relboole.disc	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relboole.disc	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11
-CHILD.relboole.discmodel	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relboole.discmodel	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11
-CHILD.relboole.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B11
-CHILD.relboole.joint	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relboole.joint	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11
-CHILD.relboole.roletest	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relboole.roletest	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11
-CHILD.relboole.roletest	CHILD_ROLE_HYP.relboole	atlas or floor	qwen/boole	map-track.md#B11
-CHILD.relboole.sites	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relboole.sites	CHILD.relboole.roleset	atlas or floor	qwen/boole	map-track.md#B11
-CHILD.relboole.sites	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11
-CHILD.relboole.struct	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relboole.struct	RELEASED_FILE.boole	subject	qwen/boole	map-track.md#B11
-CHILD.relboole.wirecheck	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relboole.wirecheck	CHILD.relboole.roleset	atlas or floor	qwen/boole	map-track.md#B11
-CHILD.relboole.wirecheck	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11
-CHILD.relprism.disc	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relprism.disc	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11
-CHILD.relprism.discmodel	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relprism.discmodel	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11
-CHILD.relprism.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B11
-CHILD.relprism.joint	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relprism.joint	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11
-CHILD.relprism.roletest	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relprism.roletest	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11
-CHILD.relprism.roletest	CHILD_ROLE_HYP.relprism	atlas or floor	qwen/prism	map-track.md#B11
-CHILD.relprism.sites	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relprism.sites	CHILD.relprism.roleset	atlas or floor	qwen/prism	map-track.md#B11
-CHILD.relprism.sites	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11
-CHILD.relprism.struct	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relprism.struct	RELEASED_FILE.prism	subject	qwen/prism	map-track.md#B11
-CHILD.relprism.wirecheck	ADMIT_D	admitted data	qwen/none	map-track.md#B11
-CHILD.relprism.wirecheck	CHILD.relprism.roleset	atlas or floor	qwen/prism	map-track.md#B11
-CHILD.relprism.wirecheck	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11
-ENG_PIN	FIXTURE	admitted data	shared/none	conversion-track.md#A5
-ENG_PIN	LFM2-350M engineering checkpoint	subject	inventory	conversion-track.md#A5
-H_CONFIRM.lfm2	CLAIM_CAND.lfm2	subject	lfm2/none	shared-rules.md#3
-H_CONFIRM.lfm3	CLAIM_CAND.lfm3	subject	lfm3/none	shared-rules.md#3
-H_CONFIRM.qwen	CLAIM_CAND.qwen	subject	qwen/none	shared-rules.md#3
-H_SCREEN.lfm2	H_AUTHOR.lfm2	subject	lfm2/none	shared-rules.md#3
-H_SCREEN.lfm2	screen embedding model	admitted tool	inventory	shared-rules.md#3
-H_SCREEN.lfm3	H_AUTHOR.lfm3	subject	lfm3/none	shared-rules.md#3
-H_SCREEN.lfm3	screen embedding model	admitted tool	inventory	shared-rules.md#3
-H_SCREEN.qwen	H_AUTHOR.qwen	subject	qwen/none	shared-rules.md#3
-H_SCREEN.qwen	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.a47	ONGEN.a47	subject	qwen/formula	shared-rules.md#3
-ONDESC.a47	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.conf	ONGEN.conf	subject	qwen/formula	shared-rules.md#3
-ONDESC.conf	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.early	ONGEN.early	subject	qwen/prism	shared-rules.md#3
-ONDESC.early	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.late	ONGEN.late	subject	qwen/prism	shared-rules.md#3
-ONDESC.late	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.lfm2	ONGEN.lfm2	subject	lfm2/formula	shared-rules.md#3
-ONDESC.lfm2	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.lfm3	ONGEN.lfm3	subject	lfm3/formula	shared-rules.md#3
-ONDESC.lfm3	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.race	ONGEN.race	subject	qwen/formula	shared-rules.md#3
-ONDESC.race	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.recconf.prism	ONGEN.recconf.prism	subject	qwen/prism	shared-rules.md#3
-ONDESC.recconf.prism	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.repfresh.T4	ONGEN.repfresh.T4	subject	qwen/formula	shared-rules.md#3
-ONDESC.repfresh.T4	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.repfresh.T5a	ONGEN.repfresh.T5a	subject	lfm2/formula	shared-rules.md#3
-ONDESC.repfresh.T5a	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.repfresh.T5b	ONGEN.repfresh.T5b	subject	lfm3/formula	shared-rules.md#3
-ONDESC.repfresh.T5b	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.repfresh.T8	ONGEN.repfresh.T8	subject	qwen/formula	shared-rules.md#3
-ONDESC.repfresh.T8	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.repreplay.T4	ONGEN.repreplay.T4	subject	qwen/formula	shared-rules.md#3
-ONDESC.repreplay.T4	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.repreplay.T5a	ONGEN.repreplay.T5a	subject	lfm2/formula	shared-rules.md#3
-ONDESC.repreplay.T5a	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.repreplay.T5b	ONGEN.repreplay.T5b	subject	lfm3/formula	shared-rules.md#3
-ONDESC.repreplay.T5b	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONDESC.repreplay.T8	ONGEN.repreplay.T8	subject	qwen/formula	shared-rules.md#3
-ONDESC.repreplay.T8	screen embedding model	admitted tool	inventory	shared-rules.md#3
-ONGEN.a47	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.a47	CKPT.a47	subject	qwen/formula	shared-rules.md#3
-ONGEN.conf	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.conf	CKPT.conf	subject	qwen/formula	shared-rules.md#3
-ONGEN.early	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.early	CKPT.early	subject	qwen/prism	shared-rules.md#3
-ONGEN.late	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.late	CKPT.late	subject	qwen/prism	shared-rules.md#3
-ONGEN.lfm2	ADMIT_PROMPTS.lfm2	admitted data	lfm2/none	shared-rules.md#3
-ONGEN.lfm2	CKPT.lfm2	subject	lfm2/formula	shared-rules.md#3
-ONGEN.lfm3	ADMIT_PROMPTS.lfm3	admitted data	lfm3/none	shared-rules.md#3
-ONGEN.lfm3	CKPT.lfm3	subject	lfm3/formula	shared-rules.md#3
-ONGEN.race	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.race	CKPT.race	subject	qwen/formula	shared-rules.md#3
-ONGEN.recconf.prism	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.recconf.prism	CKPT.recconf.prism	subject	qwen/prism	shared-rules.md#3
-ONGEN.repfresh.T4	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.repfresh.T4	CKPT.repfresh.T4	subject	qwen/formula	shared-rules.md#3
-ONGEN.repfresh.T5a	ADMIT_PROMPTS.lfm2	admitted data	lfm2/none	shared-rules.md#3
-ONGEN.repfresh.T5a	CKPT.repfresh.T5a	subject	lfm2/formula	shared-rules.md#3
-ONGEN.repfresh.T5b	ADMIT_PROMPTS.lfm3	admitted data	lfm3/none	shared-rules.md#3
-ONGEN.repfresh.T5b	CKPT.repfresh.T5b	subject	lfm3/formula	shared-rules.md#3
-ONGEN.repfresh.T8	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.repfresh.T8	CKPT.repfresh.T8	subject	qwen/formula	shared-rules.md#3
-ONGEN.repreplay.T4	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.repreplay.T4	CKPT.repreplay.T4	subject	qwen/formula	shared-rules.md#3
-ONGEN.repreplay.T5a	ADMIT_PROMPTS.lfm2	admitted data	lfm2/none	shared-rules.md#3
-ONGEN.repreplay.T5a	CKPT.repreplay.T5a	subject	lfm2/formula	shared-rules.md#3
-ONGEN.repreplay.T5b	ADMIT_PROMPTS.lfm3	admitted data	lfm3/none	shared-rules.md#3
-ONGEN.repreplay.T5b	CKPT.repreplay.T5b	subject	lfm3/formula	shared-rules.md#3
-ONGEN.repreplay.T8	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#3
-ONGEN.repreplay.T8	CKPT.repreplay.T8	subject	qwen/formula	shared-rules.md#3
-PROXY_PIN	FIXTURE	admitted data	shared/none	conversion-track.md#A4.3
-PROXY_PIN	SmolLM2-135M proxy checkpoint	subject	inventory	conversion-track.md#A4.3
-SCREEN	candidate source batch	candidate data	inventory	shared-rules.md#3
-SCREEN	screen embedding model	admitted tool	inventory	shared-rules.md#3
-T2score.cov	A4.1cov	subject	qwen/formula	conversion-track.md#A4.1
-T2score.rtn	RTN	subject	qwen/formula	conversion-track.md#A4.1
-T6_CMP	T6_LOCK.qwen	subject	qwen/none	conversion-track.md#2A
-T6_CMP.lfm2	T6_LOCK.lfm2	subject	lfm2/none	conversion-track.md#2A
-T6_CMP.lfm3	T6_LOCK.lfm3	subject	lfm3/none	conversion-track.md#2A
-T6_PREFLIGHT.lfm2	FIXTURE	admitted data	shared/none	conversion-track.md#2A
-T6_PREFLIGHT.lfm2	T6_PREP.lfm2	subject	lfm2/none	conversion-track.md#2A
-T6_PREFLIGHT.lfm3	FIXTURE	admitted data	shared/none	conversion-track.md#2A
-T6_PREFLIGHT.lfm3	T6_PREP.lfm3	subject	lfm3/none	conversion-track.md#2A
-T6_PREFLIGHT.qwen	FIXTURE	admitted data	shared/none	conversion-track.md#2A
-T6_PREFLIGHT.qwen	T6_PREP.qwen	subject	qwen/none	conversion-track.md#2A
-VA_DESC	VA_GEN	subject	shared/none	shared-rules.md#3
-VA_DESC	screen embedding model	admitted tool	inventory	shared-rules.md#3
-VA_DESC.lfm2	VA_GEN	subject	shared/none	shared-rules.md#3
-VA_DESC.lfm2	screen embedding model	admitted tool	inventory	shared-rules.md#3
-VA_DESC.lfm3	VA_GEN	subject	shared/none	shared-rules.md#3
-VA_DESC.lfm3	screen embedding model	admitted tool	inventory	shared-rules.md#3
+consumer	operand	role	scope	source	test
+A1.1	B1	subject	qwen/none	conversion-track.md#A1.1	register; operand contract
+A1.1	FIXTURE	admitted data	shared/none	conversion-track.md#A1.1	register; operand contract
+A1.2c	FIXTURE	admitted data	shared/none	conversion-track.md#A1.2	register; operand contract
+A1.2c	RTN	subject	qwen/formula	conversion-track.md#A1.2	register; operand contract
+A1.3parent	F0parent	subject	qwen/none	conversion-track.md#A1.3	register; operand contract
+A1.3rel.boole	F0rel.boole	subject	qwen/boole	conversion-track.md#A1.3	register; operand contract
+A1.3rel.prism	F0rel.prism	subject	qwen/prism	conversion-track.md#A1.3	register; operand contract
+A1.3tern	F0tern	subject	qwen/none	conversion-track.md#A1.3	register; operand contract
+A1.4	A1.1	reference teacher	qwen/none	conversion-track.md#A1.4	register; operand contract; comparison subject
+A1.4	ADMIT_D	admitted data	qwen/none	conversion-track.md#A1.4	register; operand contract
+A1.4	ADMIT_VPILOT	admitted data	qwen/none	conversion-track.md#A1.4	register; operand contract
+A1.4	B3	atlas or floor	qwen/none	conversion-track.md#A1.4	register; operand contract
+A1.4	PILOT_PAIR	comparison file	qwen/none	conversion-track.md#A1.4	register; operand contract; comparison subject
+A1.5	A1.1	reference teacher	qwen/none	conversion-track.md#A1.5	register; operand contract
+A1.5	ADMIT_TGEN	admitted data	qwen/none	conversion-track.md#A1.5	register; operand contract
+A1.5	INIT.A1.5	initializer	qwen/none	conversion-track.md#A1.5	register; operand contract
+A1.5desc	A1.5gen	subject	qwen/none	conversion-track.md#A1.5	register; operand contract
+A1.5desc	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+A1.5gen	A1.1	reference teacher	qwen/none	conversion-track.md#A1.5	register; operand contract
+A1.5gen	ADMIT_PROMPTS	admitted data	qwen/none	conversion-track.md#A1.5	register; operand contract
+A1.7	A1.1	reference teacher	qwen/none	conversion-track.md#A1.7	register; operand contract
+A1.7	INIT.A1.7	initializer	qwen/none	conversion-track.md#A1.7	register; operand contract
+A1.7	SYNTH_FIX	admitted data	shared/none	conversion-track.md#A1.7	register; operand contract; direct operand
+A2.3	A1.1	reference teacher	qwen/none	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3	A1.2import.prism	comparison file	qwen/prism	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3	ADMIT_D	admitted data	qwen/none	conversion-track.md#A2.3	register; operand contract
+A2.3	B3	atlas or floor	qwen/none	conversion-track.md#A2.3	register; operand contract
+A2.3	RTN	atlas or floor	qwen/formula	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3.boole	A1.1	reference teacher	qwen/none	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3.boole	A1.2import.boole	comparison file	qwen/boole	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3.boole	ADMIT_D	admitted data	qwen/none	conversion-track.md#A2.3	register; operand contract
+A2.3.boole	B3	atlas or floor	qwen/none	conversion-track.md#A2.3	register; operand contract
+A2.3.boole	RTN	atlas or floor	qwen/formula	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3pre	A1.1	reference teacher	qwen/none	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3pre	A1.2import.prism	comparison file	qwen/prism	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3pre	FIXTURE	admitted data	shared/none	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3pre.boole	A1.1	reference teacher	qwen/none	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3pre.boole	A1.2import.boole	comparison file	qwen/boole	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3pre.boole	FIXTURE	admitted data	shared/none	conversion-track.md#A2.3	register; operand contract; comparison subject
+A2.3pre.tern	A1.2import.tern	subject	qwen/none	conversion-track.md#A1.3	register; operand contract
+A2.3pre.tern	FIXTURE	admitted data	shared/none	conversion-track.md#A1.3	register; operand contract
+A2.4	A1.1	reference teacher	qwen/none	conversion-track.md#A2.4	register; operand contract; comparison subject
+A2.4	A1.2import.boole	comparison file	qwen/boole	conversion-track.md#A2.4	register; operand contract; comparison subject
+A2.4	ADMIT_VPILOT	admitted data	qwen/none	conversion-track.md#A2.4	register; operand contract
+A2.4swap	A1.1	reference teacher	qwen/none	conversion-track.md#A2.4	register; operand contract; comparison subject
+A2.4swap	A1.2import.prism	comparison file	qwen/prism	conversion-track.md#A2.4	register; operand contract; comparison subject
+A2.4swap	ADMIT_D	admitted data	qwen/none	conversion-track.md#A2.4	register; operand contract
+A2.4swap	B3	atlas or floor	qwen/none	conversion-track.md#A2.4	register; operand contract
+A3.1	A1.1	reference teacher	qwen/none	conversion-track.md#A3.1	register; operand contract
+A3.1	INIT.A3.1	initializer	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.1	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.2	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.2	INIT.A3.2	initializer	qwen/prism	conversion-track.md#A3.2	register; operand contract
+A3.2	TDATA.static.raw	admitted data	qwen/none	conversion-track.md#A3.2	register; operand contract
+A3.2	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3.2	register; operand contract
+A3.3early	A1.1	reference teacher	qwen/none	conversion-track.md#A3.3	register; operand contract
+A3.3early	INIT.early	initializer	qwen/prism	conversion-track.md#A3.3	register; operand contract
+A3.3early	TDATA.early.onpol	admitted data	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.3early.fixed	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.3early.fixed	INIT.early.fixed	initializer	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.3early.fixed	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.3late	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.3late	INIT.late	initializer	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.3late	TDATA.late.onpol	admitted data	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.3late.fixed	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.3late.fixed	INIT.late.fixed	initializer	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.3late.fixed	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.4	A1.1	reference teacher	qwen/none	conversion-track.md#A3.4	register; operand contract
+A3.4	INIT.A3.4	initializer	qwen/boole	conversion-track.md#A3.4	register; operand contract
+A3.4	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3.4	register; operand contract
+A3.4b	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.4b	INIT.A3.4b	initializer	qwen/boole	conversion-track.md#A3.4	register; operand contract
+A3.4b	TDATA.static.raw	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.4b	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.anchor.boole	A2.4adm	subject	qwen/boole	conversion-track.md#A3	register; operand contract
+A3.ckptsel.boole	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.ckptsel.boole	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.ckptsel.boole	B3	atlas or floor	qwen/none	shared-rules.md#5	register; operand contract
+A3.ckptsel.boole	STAGE1.boole	subject	qwen/boole	conversion-track.md#A3	register; operand contract
+A3.ckptsel.prism	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.ckptsel.prism	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.ckptsel.prism	B3	atlas or floor	qwen/none	shared-rules.md#5	register; operand contract
+A3.ckptsel.prism	STAGE1.prism	subject	qwen/prism	conversion-track.md#A3	register; operand contract
+A3.ckptsel.prism2	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.ckptsel.prism2	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.ckptsel.prism2	B3	atlas or floor	qwen/none	shared-rules.md#5	register; operand contract
+A3.ckptsel.prism2	STAGE2.prism	subject	qwen/prism	conversion-track.md#A3	register; operand contract
+A3.confirm.boole	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.confirm.boole	INIT.recconf.boole	initializer	qwen/boole	shared-rules.md#2C	register; operand contract
+A3.confirm.boole	TDATA.recconf.boole.raw	admitted data	qwen/boole	shared-rules.md#2C	register; operand contract
+A3.confirm.boole	TDATA.recconf.boole.teacher	admitted data	qwen/boole	shared-rules.md#2C	register; operand contract
+A3.confirm.prism	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.confirm.prism	INIT.recconf.prism	initializer	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.confirm.prism	TDATA.recconf.prism.onpol	admitted data	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.confirm.prism	TDATA.recconf.prism.raw	admitted data	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.confirm.prism	TDATA.recconf.prism.teacher	admitted data	qwen/prism	shared-rules.md#2C	register; operand contract
+A3.score.boole	A3.confirm.boole	subject	qwen/boole	conversion-track.md#A3.1	register; operand contract
+A3.score.prism	A3.confirm.prism	subject	qwen/prism	conversion-track.md#A3.1	register; operand contract
+A3.sel.boole	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.sel.boole	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.sel.boole	B3	atlas or floor	qwen/none	shared-rules.md#5	register; operand contract
+A3.sel.boole	REC_CAND.boole	subject	qwen/boole	conversion-track.md#A3	register; operand contract
+A3.sel.prism	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A3.sel.prism	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A3	register; operand contract
+A3.sel.prism	B3	atlas or floor	qwen/none	shared-rules.md#5	register; operand contract
+A3.sel.prism	REC_CAND.prism	subject	qwen/prism	conversion-track.md#A3	register; operand contract
+A4.1Lf.cov	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract; comparison subject
+A4.1Lf.cov	A4.1cov	atlas or floor	qwen/formula	conversion-track.md#A4.1	register; operand contract; comparison subject
+A4.1Lf.cov	ADMIT_D	admitted data	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1Lf.cov	ADMIT_VPILOT	admitted data	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1Lf.cov	B3	atlas or floor	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1Lf.rtn	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract; comparison subject
+A4.1Lf.rtn	ADMIT_D	admitted data	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1Lf.rtn	ADMIT_VPILOT	admitted data	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1Lf.rtn	B3	atlas or floor	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1Lf.rtn	RTN	atlas or floor	qwen/formula	conversion-track.md#A4.1	register; operand contract; comparison subject
+A4.1Lr.cov	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.1Lr.cov	INIT.A4.1Lr.cov	initializer	qwen/formula	conversion-track.md#A4.1	register; operand contract
+A4.1Lr.cov	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1Lr.rtn	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.1Lr.rtn	INIT.A4.1Lr.rtn	initializer	qwen/formula	conversion-track.md#A4.1	register; operand contract
+A4.1Lr.rtn	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1cov	A1.1	reference teacher	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1cov	B3	atlas or floor	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.1cov	CALIB_T	admitted data	qwen/none	conversion-track.md#A4.1	register; operand contract
+A4.2	A1.1	reference teacher	qwen/none	conversion-track.md#A4.2	register; operand contract; direct operand; comparison subject
+A4.2	A4.1cov	atlas or floor	qwen/formula	conversion-track.md#A4.2	register; operand contract; direct operand; comparison subject
+A4.2	ADMIT_D	admitted data	qwen/none	conversion-track.md#A4.2	register; operand contract
+A4.2	B3	atlas or floor	qwen/none	conversion-track.md#A4.2	register; operand contract; direct operand
+A4.2	CALIB_T	admitted data	qwen/none	conversion-track.md#A4.2	register; operand contract
+A4.2	RTN	atlas or floor	qwen/formula	conversion-track.md#A4.2	register; operand contract; direct operand; comparison subject
+A4.3	INIT.A4.3	initializer	shared/none	conversion-track.md#A4.3	register; operand contract
+A4.3	PROXY_ADMIT	admitted data	shared/none	conversion-track.md#A4.3	register; operand contract
+A4.4	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.4	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.4	ARM_CKPT	subject	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.4	B3	atlas or floor	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.4arm0	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.4arm0	INIT.race.arm0	initializer	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.4arm0	TDATA.race.raw	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.4arm0	TDATA.race.teacher	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.4arm0	TDATA.race.verified	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.4armN	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.4armN	INIT.race.armN	initializer	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.4armN	TDATA.race.onpol	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.4armN	TDATA.race.raw	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.4armN	TDATA.race.teacher	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.4armN	TDATA.race.verified	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.4armRaw	INIT.race.armRaw	initializer	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.4armRaw	TDATA.race.raw	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.4armReduced	INIT.rawReduced	initializer	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.4armReduced	TDATA.race.raw	admitted data	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.4audit	ADMIT_VAUDIT.1	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.4audit	B3	atlas or floor	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.4audit	SELECTED_SET	subject	qwen/formula	conversion-track.md#A4.4	register; operand contract; comparison subject
+A4.4cut	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.4cut	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.4cut	ARM_CKPT	subject	qwen/formula	conversion-track.md#A4.4	register; operand contract; comparison subject
+A4.4cut	B3	atlas or floor	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.4pilot	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.4pilot	INIT.A4.4pilot	initializer	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.4pilot	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.4rawsel	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.4rawsel	A4.4armReduced	subject	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.4rawsel	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.4rawsel	B3	atlas or floor	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.5score	A4.5train	subject	qwen/formula	conversion-track.md#A4.5	register; operand contract
+A4.5train	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.5train	INIT.conf	initializer	qwen/formula	conversion-track.md#A4.5	register; operand contract
+A4.5train	TDATA.conf.onpol	admitted data	qwen/formula	conversion-track.md#A4.5	register; operand contract
+A4.5train	TDATA.conf.raw	admitted data	qwen/formula	conversion-track.md#A4.5	register; operand contract
+A4.5train	TDATA.conf.teacher	admitted data	qwen/formula	conversion-track.md#A4.5	register; operand contract
+A4.5train	TDATA.conf.verified	admitted data	qwen/formula	conversion-track.md#A4.5	register; operand contract
+A4.6	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.6	INIT.race.a46	initializer	qwen/formula	conversion-track.md#A4.6	register; operand contract
+A4.6	TDATA.race.teacher	admitted data	qwen/formula	conversion-track.md#A4.6	register; operand contract
+A4.6	X4_READY	atlas or floor	qwen/none	conversion-track.md#A4.6	register; operand contract; direct operand
+A4.6einit	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.6einit	INIT.race.einit	initializer	qwen/formula	conversion-track.md#A4.6	register; operand contract
+A4.6einit	TDATA.race.teacher	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.6einit	X4_READY	atlas or floor	qwen/none	conversion-track.md#A4.6	register; operand contract; direct operand
+A4.6sel	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.6sel	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.6	register; operand contract
+A4.6sel	B3	atlas or floor	qwen/none	conversion-track.md#A4.6	register; operand contract
+A4.6sel	GUIDED_CAND	subject	qwen/formula	conversion-track.md#A4.6	register; operand contract
+A4.6signscreen	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.6signscreen	ADMIT_D	admitted data	qwen/none	conversion-track.md#A4.2	register; operand contract
+A4.6signscreen	B3	atlas or floor	qwen/none	shared-rules.md#5	register; operand contract
+A4.6signscreen	GUIDED_CAND	subject	qwen/formula	conversion-track.md#A4.6	register; operand contract
+A4.7	A1.1	reference teacher	qwen/none	conversion-track.md#A4.7	register; operand contract
+A4.7	INIT.a47	initializer	qwen/formula	conversion-track.md#A4.7	register; operand contract
+A4.7	TDATA.a47.onpol	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.7	TDATA.a47.raw	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.7	TDATA.a47.teacher	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.7	TDATA.a47.verified	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.7sel	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.7sel	A4.7	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+A4.7sel	ADMIT_VSELECT.2	admitted data	qwen/none	conversion-track.md#A4.7	register; operand contract
+A4.7sel	B3	atlas or floor	qwen/none	conversion-track.md#A4.7	register; operand contract
+A4.Qscreen	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.Qscreen	ADMIT_D	admitted data	qwen/none	conversion-track.md#A4.2	register; operand contract
+A4.Qscreen	ARM_CKPT	subject	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.Qscreen	B3	atlas or floor	qwen/none	shared-rules.md#5	register; operand contract
+A4.startP2	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4	register; operand contract; direct operand; comparison subject
+A4.startP2	A4.2	subject	qwen/formula	conversion-track.md#A4.4	register; operand contract; direct operand; comparison subject
+A4.startP2	CALIB_T	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.startP6	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.startP6	INIT.A4.startP6	initializer	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A4.startP6	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.startgen	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.startgen	B3	atlas or floor	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.startgen	CALIB_T	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.startgen.weight	A1.1	subject	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.startgen.weight	FIXTURE	admitted data	shared/none	conversion-track.md#A4.4	register; operand contract
+A4.startsel	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
+A4.startsel	ADMIT_VSELECT.1	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.startsel	B3	atlas or floor	qwen/none	conversion-track.md#A4.4	register; operand contract
+A4.startsel	START_CAND	subject	qwen/formula	conversion-track.md#A4.4	register; operand contract
+A5.check350	ADMIT_ENG	admitted data	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.check350	FIXTURE	admitted data	shared/none	conversion-track.md#A5	register; operand contract
+A5.check350	INIT.A5.check350	initializer	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.conv	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.conv	CALIB_T.lfm2	admitted data	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.conv	INIT.lfm2	initializer	lfm2/formula	conversion-track.md#A5	register; operand contract
+A5.lfm2.conv	TDATA.lfm2.onpol	admitted data	lfm2/formula	shared-rules.md#2C	register; operand contract
+A5.lfm2.conv	TDATA.lfm2.raw	admitted data	lfm2/formula	conversion-track.md#A5	register; operand contract
+A5.lfm2.conv	TDATA.lfm2.teacher	admitted data	lfm2/formula	conversion-track.md#A5	register; operand contract
+A5.lfm2.conv	TDATA.lfm2.verified	admitted data	lfm2/formula	conversion-track.md#A5	register; operand contract
+A5.lfm2.desc	A5.lfm2.gen	subject	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.desc	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+A5.lfm2.floor	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.floor	CALIB_T.lfm2	admitted data	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.floorscore	A5.lfm2.floor	subject	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.gen	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.gen	ADMIT_PROMPTS.lfm2	admitted data	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.parent	FAM_LOCK.lfm2	subject	lfm2/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.pin	FIXTURE	admitted data	shared/none	conversion-track.md#A5	register; operand contract
+A5.lfm2.pin	LFM2-1.2B parent checkpoint	subject	inventory	conversion-track.md#A5	register; operand contract
+A5.lfm2.score	A5.lfm2.conv	subject	lfm2/formula	conversion-track.md#A5	register; operand contract
+A5.lfm3.conv	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.conv	CALIB_T.lfm3	admitted data	lfm3/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.conv	INIT.lfm3	initializer	lfm3/formula	conversion-track.md#A5	register; operand contract
+A5.lfm3.conv	TDATA.lfm3.onpol	admitted data	lfm3/formula	shared-rules.md#2C	register; operand contract
+A5.lfm3.conv	TDATA.lfm3.raw	admitted data	lfm3/formula	conversion-track.md#A5	register; operand contract
+A5.lfm3.conv	TDATA.lfm3.teacher	admitted data	lfm3/formula	conversion-track.md#A5	register; operand contract
+A5.lfm3.conv	TDATA.lfm3.verified	admitted data	lfm3/formula	conversion-track.md#A5	register; operand contract
+A5.lfm3.desc	A5.lfm3.gen	subject	lfm3/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.desc	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+A5.lfm3.floor	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.floor	CALIB_T.lfm3	admitted data	lfm3/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.floorscore	A5.lfm3.floor	subject	lfm3/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.gen	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.gen	ADMIT_PROMPTS.lfm3	admitted data	lfm3/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.parent	FAM_LOCK.lfm3	subject	lfm3/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.pin	FIXTURE	admitted data	shared/none	conversion-track.md#A5	register; operand contract
+A5.lfm3.pin	LFM3-1.7B parent checkpoint	subject	inventory	conversion-track.md#A5	register; operand contract
+A5.lfm3.score	A5.lfm3.conv	subject	lfm3/formula	conversion-track.md#A5	register; operand contract
+A6.fresh.T4	A1.1	reference teacher	qwen/none	conversion-track.md#A6	register; operand contract
+A6.fresh.T4	INIT.repfresh.T4	initializer	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T4	TDATA.repfresh.T4.onpol	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T4	TDATA.repfresh.T4.raw	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T4	TDATA.repfresh.T4.teacher	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T4	TDATA.repfresh.T4.verified	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5a	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A6	register; operand contract
+A6.fresh.T5a	CALIB_T.lfm2	admitted data	lfm2/none	conversion-track.md#A6	register; operand contract
+A6.fresh.T5a	INIT.repfresh.T5a	initializer	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5a	TDATA.repfresh.T5a.onpol	admitted data	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5a	TDATA.repfresh.T5a.raw	admitted data	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5a	TDATA.repfresh.T5a.teacher	admitted data	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5a	TDATA.repfresh.T5a.verified	admitted data	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5b	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A6	register; operand contract
+A6.fresh.T5b	CALIB_T.lfm3	admitted data	lfm3/none	conversion-track.md#A6	register; operand contract
+A6.fresh.T5b	INIT.repfresh.T5b	initializer	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5b	TDATA.repfresh.T5b.onpol	admitted data	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5b	TDATA.repfresh.T5b.raw	admitted data	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5b	TDATA.repfresh.T5b.teacher	admitted data	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T5b	TDATA.repfresh.T5b.verified	admitted data	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T8	A1.1	reference teacher	qwen/none	conversion-track.md#A6	register; operand contract
+A6.fresh.T8	INIT.repfresh.T8	initializer	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T8	TDATA.repfresh.T8.onpol	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T8	TDATA.repfresh.T8.raw	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T8	TDATA.repfresh.T8.teacher	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.fresh.T8	TDATA.repfresh.T8.verified	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.freshscore.T4	A6.fresh.T4	subject	qwen/formula	conversion-track.md#A6	register; operand contract
+A6.freshscore.T5a	A6.fresh.T5a	subject	lfm2/formula	conversion-track.md#A6	register; operand contract
+A6.freshscore.T5b	A6.fresh.T5b	subject	lfm3/formula	conversion-track.md#A6	register; operand contract
+A6.freshscore.T8	A6.fresh.T8	subject	qwen/formula	conversion-track.md#A6	register; operand contract
+A6.replay.T4	A1.1	reference teacher	qwen/none	conversion-track.md#A6	register; operand contract
+A6.replay.T4	INIT.repreplay.T4	initializer	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T4	TDATA.repreplay.T4.onpol	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T4	TDATA.repreplay.T4.raw	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T4	TDATA.repreplay.T4.teacher	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T4	TDATA.repreplay.T4.verified	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5a	A5.lfm2.pin	reference teacher	lfm2/none	conversion-track.md#A6	register; operand contract
+A6.replay.T5a	CALIB_T.lfm2	admitted data	lfm2/none	conversion-track.md#A6	register; operand contract
+A6.replay.T5a	INIT.repreplay.T5a	initializer	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5a	TDATA.repreplay.T5a.onpol	admitted data	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5a	TDATA.repreplay.T5a.raw	admitted data	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5a	TDATA.repreplay.T5a.teacher	admitted data	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5a	TDATA.repreplay.T5a.verified	admitted data	lfm2/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5b	A5.lfm3.pin	reference teacher	lfm3/none	conversion-track.md#A6	register; operand contract
+A6.replay.T5b	CALIB_T.lfm3	admitted data	lfm3/none	conversion-track.md#A6	register; operand contract
+A6.replay.T5b	INIT.repreplay.T5b	initializer	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5b	TDATA.repreplay.T5b.onpol	admitted data	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5b	TDATA.repreplay.T5b.raw	admitted data	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5b	TDATA.repreplay.T5b.teacher	admitted data	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T5b	TDATA.repreplay.T5b.verified	admitted data	lfm3/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T8	A1.1	reference teacher	qwen/none	conversion-track.md#A6	register; operand contract
+A6.replay.T8	INIT.repreplay.T8	initializer	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T8	TDATA.repreplay.T8.onpol	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T8	TDATA.repreplay.T8.raw	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T8	TDATA.repreplay.T8.teacher	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replay.T8	TDATA.repreplay.T8.verified	admitted data	qwen/formula	shared-rules.md#2C	register; operand contract
+A6.replayscore.T4	A6.replay.T4	subject	qwen/formula	conversion-track.md#A6	register; operand contract
+A6.replayscore.T5a	A6.replay.T5a	subject	lfm2/formula	conversion-track.md#A6	register; operand contract
+A6.replayscore.T5b	A6.replay.T5b	subject	lfm3/formula	conversion-track.md#A6	register; operand contract
+A6.replayscore.T8	A6.replay.T8	subject	qwen/formula	conversion-track.md#A6	register; operand contract
+AUDITSCORE.lfm2	X2_FILE.lfm2	subject	lfm2/none	map-track.md#B10	register; operand contract
+AUDITSCORE.lfm3	X2_FILE.lfm3	subject	lfm3/none	map-track.md#B10	register; operand contract
+AUDITSCORE.qwen	X2_FILE	subject	qwen/none	map-track.md#B10	register; operand contract
+B10model.lfm2	CHILD.lfm2.role	atlas or floor	lfm2/none	map-track.md#B10	register; operand contract
+B10model.lfm2	CHILD.lfm2.struct	atlas or floor	lfm2/none	map-track.md#B10	register; operand contract
+B10model.lfm2	PARENT_ATLAS.lfm2	atlas or floor	lfm2/none	map-track.md#B10	register; operand contract
+B10model.lfm2	PARENT_PATHS.lfm2	teacher output	lfm2/none	map-track.md#B10	register; operand contract
+B10model.lfm2	X5.lfm2	subject	lfm2/none	map-track.md#B10	register; operand contract
+B10model.lfm3	CHILD.lfm3.role	atlas or floor	lfm3/none	map-track.md#B10	register; operand contract
+B10model.lfm3	CHILD.lfm3.struct	atlas or floor	lfm3/none	map-track.md#B10	register; operand contract
+B10model.lfm3	PARENT_ATLAS.lfm3	atlas or floor	lfm3/none	map-track.md#B10	register; operand contract
+B10model.lfm3	PARENT_PATHS.lfm3	teacher output	lfm3/none	map-track.md#B10	register; operand contract
+B10model.lfm3	X5.lfm3	subject	lfm3/none	map-track.md#B10	register; operand contract
+B10model.qwen	CHILD.qwen.role	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
+B10model.qwen	CHILD.qwen.struct	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
+B10model.qwen	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
+B10model.qwen	PARENT_PATHS	teacher output	qwen/none	map-track.md#B10	register; operand contract
+B10model.qwen	X5	subject	qwen/none	map-track.md#B10	register; operand contract
+B10model.relboole	CHILD.relboole.role	atlas or floor	qwen/boole	map-track.md#B10	register; operand contract
+B10model.relboole	CHILD.relboole.struct	atlas or floor	qwen/boole	map-track.md#B10	register; operand contract
+B10model.relboole	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
+B10model.relboole	PARENT_PATHS	teacher output	qwen/none	map-track.md#B10	register; operand contract
+B10model.relboole	X5.relboole	subject	qwen/boole	map-track.md#B10	register; operand contract
+B10model.relprism	CHILD.relprism.role	atlas or floor	qwen/prism	map-track.md#B10	register; operand contract
+B10model.relprism	CHILD.relprism.struct	atlas or floor	qwen/prism	map-track.md#B10	register; operand contract
+B10model.relprism	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
+B10model.relprism	PARENT_PATHS	teacher output	qwen/none	map-track.md#B10	register; operand contract
+B10model.relprism	X5.relprism	subject	qwen/prism	map-track.md#B10	register; operand contract
+B10parent	B3	atlas or floor	qwen/none	map-track.md#B3	register; operand contract
+B10parent	B8.role	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
+B10parent	PARENT_ARCHIVE.qwen	teacher output	qwen/none	map-track.md#B10	register; operand contract
+B11.lfm2	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11	register; operand contract
+B11.lfm2	B13.lfm2.struct	atlas or floor	lfm2/none	map-track.md#B11	register; operand contract; comparison subject
+B11.lfm2	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11	register; operand contract; comparison subject
+B11.lfm2	PARENT_ATLAS.lfm2	atlas or floor	lfm2/none	map-track.md#B11	register; operand contract; comparison subject
+B11.lfm2	X2_FILE.lfm2	subject	lfm2/none	map-track.md#B11	register; operand contract; comparison subject
+B11.lfm3	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11	register; operand contract
+B11.lfm3	B13.lfm3.struct	atlas or floor	lfm3/none	map-track.md#B11	register; operand contract; comparison subject
+B11.lfm3	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11	register; operand contract; comparison subject
+B11.lfm3	PARENT_ATLAS.lfm3	atlas or floor	lfm3/none	map-track.md#B11	register; operand contract; comparison subject
+B11.lfm3	X2_FILE.lfm3	subject	lfm3/none	map-track.md#B11	register; operand contract; comparison subject
+B11.qwen	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+B11.qwen	B3	atlas or floor	qwen/none	map-track.md#B11	register; operand contract; direct operand; comparison subject
+B11.qwen	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11	register; operand contract; comparison subject
+B11.qwen	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B11	register; operand contract; comparison subject
+B11.qwen	X2_FILE	subject	qwen/none	map-track.md#B11	register; operand contract; comparison subject
+B11.relboole	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+B11.relboole	B3	atlas or floor	qwen/none	map-track.md#B11	register; operand contract; direct operand; comparison subject
+B11.relboole	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11	register; operand contract; comparison subject
+B11.relboole	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B11	register; operand contract; comparison subject
+B11.relboole	RELEASED_FILE.boole	subject	qwen/boole	map-track.md#B11	register; operand contract; comparison subject
+B11.relprism	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+B11.relprism	B3	atlas or floor	qwen/none	map-track.md#B11	register; operand contract; direct operand; comparison subject
+B11.relprism	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11	register; operand contract; comparison subject
+B11.relprism	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B11	register; operand contract; comparison subject
+B11.relprism	RELEASED_FILE.prism	subject	qwen/prism	map-track.md#B11	register; operand contract; comparison subject
+B12	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B12	ADMIT_D	admitted data	qwen/none	map-track.md#B12	register; operand contract
+B12	B8.role	atlas or floor	qwen/none	map-track.md#B12	register; operand contract
+B13.lfm2.disc	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.disc	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.discmodel	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.discmodel	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B6	register; operand contract
+B13.lfm2.gen	B13.lfm2.lock	subject	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.joint	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.joint	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.paths	B13.lfm2.role	atlas or floor	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.paths	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.paths	PARENT_ARCHIVE.lfm2	teacher output	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.roletest	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.roletest	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.roletest	ROLE_HYP.lfm2	atlas or floor	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.sites	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.sites	B13.lfm2.roleset	atlas or floor	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.sites	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.struct	A5.lfm2.pin	subject	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.struct	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.wirecheck	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.wirecheck	B13.lfm2.roleset	atlas or floor	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm2.wirecheck	B13.lfm2.struct	subject	lfm2/none	map-track.md#B13	register; operand contract
+B13.lfm3.disc	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.disc	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.discmodel	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.discmodel	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B6	register; operand contract
+B13.lfm3.gen	B13.lfm3.lock	subject	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.joint	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.joint	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.paths	B13.lfm3.role	atlas or floor	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.paths	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.paths	PARENT_ARCHIVE.lfm3	teacher output	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.roletest	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.roletest	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.roletest	ROLE_HYP.lfm3	atlas or floor	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.sites	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.sites	B13.lfm3.roleset	atlas or floor	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.sites	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.struct	A5.lfm3.pin	subject	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.struct	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.wirecheck	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.wirecheck	B13.lfm3.roleset	atlas or floor	lfm3/none	map-track.md#B13	register; operand contract
+B13.lfm3.wirecheck	B13.lfm3.struct	subject	lfm3/none	map-track.md#B13	register; operand contract
+B2.screen	candidate source batch	candidate data	inventory	shared-rules.md#3	register; operand contract; comparison subject
+B2.screen	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract; comparison subject
+B3	A1.1	reference teacher	qwen/none	map-track.md#B3	register; operand contract
+B3	ADMIT_D	admitted data	qwen/none	map-track.md#B3	register; operand contract
+B3.parity	B1	subject	qwen/none	map-track.md#B3	register; operand contract
+B3.parity	FIXTURE	admitted data	shared/none	map-track.md#B3	register; operand contract
+B4.basis	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B4.basis	ADMIT_D	admitted data	qwen/none	map-track.md#B4	register; operand contract
+B4.basis	B3	atlas or floor	qwen/none	map-track.md#B4	register; operand contract
+B4d	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract; comparison subject
+B4d	A1.2import.prism	comparison file	qwen/prism	map-track.md#B4	register; operand contract; comparison subject
+B4d	ADMIT_D	admitted data	qwen/none	map-track.md#B4	register; operand contract
+B4d	BASIS	atlas or floor	qwen/none	map-track.md#B4	register; operand contract
+B4d	RTN	atlas or floor	qwen/formula	map-track.md#B4	register; operand contract; comparison subject
+B4d.boole	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract; comparison subject
+B4d.boole	A1.2import.boole	comparison file	qwen/boole	map-track.md#B4	register; operand contract; comparison subject
+B4d.boole	ADMIT_D	admitted data	qwen/none	map-track.md#B4	register; operand contract
+B4d.boole	BASIS	atlas or floor	qwen/none	map-track.md#B4	register; operand contract
+B4d.boole	RTN	atlas or floor	qwen/formula	map-track.md#B4	register; operand contract; comparison subject
+B4p	A1.1	reference teacher	qwen/none	map-track.md#B3	register; operand contract
+B4p	ADMIT_D	admitted data	qwen/none	map-track.md#B4	register; operand contract
+B4p	B3	atlas or floor	qwen/none	map-track.md#B4	register; operand contract
+B4p	BASIS	atlas or floor	qwen/none	map-track.md#B4	register; operand contract
+B5native	A1.1	reference teacher	qwen/none	map-track.md#B3	register; operand contract
+B5native	ADMIT_D	admitted data	qwen/none	map-track.md#B5	register; operand contract
+B5native	B3	atlas or floor	qwen/none	map-track.md#B5	register; operand contract
+B5overlay	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B5overlay	ADMIT_D	admitted data	qwen/none	map-track.md#B5	register; operand contract
+B5overlay	B3	atlas or floor	qwen/none	map-track.md#B3	register; operand contract
+B5overlay	B5native	atlas or floor	qwen/none	map-track.md#B5	register; operand contract
+B5overlay	BASIS	atlas or floor	qwen/none	map-track.md#B5	register; operand contract
+B6model	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B6model	ADMIT_D	admitted data	qwen/none	map-track.md#B6	register; operand contract
+B6model	B3	atlas or floor	qwen/none	map-track.md#B3	register; operand contract
+B6model	B5overlay	atlas or floor	qwen/none	map-track.md#B6	register; operand contract
+B6model	LABEL_TOOL	admitted tool	shared/none	map-track.md#B6	register; operand contract
+B6native	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B6native	ADMIT_D	admitted data	qwen/none	map-track.md#B6	register; operand contract
+B6native	B3	atlas or floor	qwen/none	map-track.md#B3	register; operand contract
+B6native	B5native	atlas or floor	qwen/none	map-track.md#B6	register; operand contract
+B7cov	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B7cov	ADMIT_D	admitted data	qwen/none	map-track.md#B7	register; operand contract
+B7cov	B7native	atlas or floor	qwen/none	map-track.md#B7	register; operand contract
+B7sem	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B7sem	ADMIT_D	admitted data	qwen/none	map-track.md#B7	register; operand contract
+B7sem	B5overlay	atlas or floor	qwen/none	map-track.md#B7	register; operand contract
+B7validate	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B7validate	ADMIT_D	admitted data	qwen/none	map-track.md#B7	register; operand contract
+B7validate	B3	atlas or floor	qwen/none	map-track.md#B7	register; operand contract
+B7validate	B7cov	atlas or floor	qwen/none	map-track.md#B7	register; operand contract
+B7validate	B7native	atlas or floor	qwen/none	map-track.md#B7	register; operand contract
+B7validate	ROLE_SET	atlas or floor	qwen/none	map-track.md#B7	register; operand contract
+B8.confirm	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B8.confirm	ADMIT_D	admitted data	qwen/none	map-track.md#B8	register; operand contract
+B8.confirm	B3	atlas or floor	qwen/none	map-track.md#B3	register; operand contract
+B8.confirm	ROLE_SET	atlas or floor	qwen/none	map-track.md#B8	register; operand contract
+B8.first	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B8.first	ADMIT_D	admitted data	qwen/none	map-track.md#B8	register; operand contract
+B8.first	B3	atlas or floor	qwen/none	map-track.md#B3	register; operand contract
+B8.first	B7native	atlas or floor	qwen/none	map-track.md#B8	register; operand contract
+B8.roletest	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B8.roletest	ADMIT_D	admitted data	qwen/none	map-track.md#B8	register; operand contract
+B8.roletest	B3	atlas or floor	qwen/none	map-track.md#B3	register; operand contract
+B8.roletest	ROLE_HYP	atlas or floor	qwen/none	map-track.md#B8	register; operand contract
+B8.site	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B8.site	ADMIT_D	admitted data	qwen/none	map-track.md#B8	register; operand contract
+B8.site	B3	atlas or floor	qwen/none	map-track.md#B3	register; operand contract
+B8.site	B7native	atlas or floor	qwen/none	map-track.md#B8	register; operand contract
+B9	A1.1	subject	qwen/none	map-track.md#B3	register; operand contract
+B9	ADMIT_D	admitted data	qwen/none	map-track.md#B9	register; operand contract
+B9	B3	atlas or floor	qwen/none	map-track.md#B3	register; operand contract
+B9	B5native	atlas or floor	qwen/none	map-track.md#B9	register; operand contract
+CHILD.lfm2.disc	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.disc	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.discmodel	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.discmodel	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B6	register; operand contract
+CHILD.lfm2.joint	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.joint	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.roletest	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.roletest	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.roletest	CHILD_ROLE_HYP.lfm2	atlas or floor	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.sites	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.sites	CHILD.lfm2.roleset	atlas or floor	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.sites	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.struct	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.struct	X2_FILE.lfm2	subject	lfm2/none	map-track.md#B11	register; operand contract; comparison subject
+CHILD.lfm2.wirecheck	ADMIT_D.lfm2	admitted data	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.wirecheck	CHILD.lfm2.roleset	atlas or floor	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm2.wirecheck	CHILD.lfm2.struct	subject	lfm2/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.disc	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.disc	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.discmodel	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.discmodel	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B6	register; operand contract
+CHILD.lfm3.joint	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.joint	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.roletest	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.roletest	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.roletest	CHILD_ROLE_HYP.lfm3	atlas or floor	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.sites	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.sites	CHILD.lfm3.roleset	atlas or floor	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.sites	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.struct	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.struct	X2_FILE.lfm3	subject	lfm3/none	map-track.md#B11	register; operand contract; comparison subject
+CHILD.lfm3.wirecheck	ADMIT_D.lfm3	admitted data	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.wirecheck	CHILD.lfm3.roleset	atlas or floor	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.lfm3.wirecheck	CHILD.lfm3.struct	subject	lfm3/none	map-track.md#B11	register; operand contract
+CHILD.qwen.disc	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.disc	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.discmodel	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.discmodel	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B6	register; operand contract
+CHILD.qwen.joint	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.joint	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.roletest	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.roletest	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.roletest	CHILD_ROLE_HYP.qwen	atlas or floor	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.sites	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.sites	CHILD.qwen.roleset	atlas or floor	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.sites	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.struct	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.struct	X2_FILE	subject	qwen/none	map-track.md#B11	register; operand contract; comparison subject
+CHILD.qwen.wirecheck	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.wirecheck	CHILD.qwen.roleset	atlas or floor	qwen/none	map-track.md#B11	register; operand contract
+CHILD.qwen.wirecheck	CHILD.qwen.struct	subject	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relboole.disc	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relboole.disc	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11	register; operand contract
+CHILD.relboole.discmodel	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relboole.discmodel	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11	register; operand contract
+CHILD.relboole.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B6	register; operand contract
+CHILD.relboole.joint	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relboole.joint	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11	register; operand contract
+CHILD.relboole.roletest	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relboole.roletest	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11	register; operand contract
+CHILD.relboole.roletest	CHILD_ROLE_HYP.relboole	atlas or floor	qwen/boole	map-track.md#B11	register; operand contract
+CHILD.relboole.sites	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relboole.sites	CHILD.relboole.roleset	atlas or floor	qwen/boole	map-track.md#B11	register; operand contract
+CHILD.relboole.sites	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11	register; operand contract
+CHILD.relboole.struct	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relboole.struct	RELEASED_FILE.boole	subject	qwen/boole	map-track.md#B11	register; operand contract; comparison subject
+CHILD.relboole.wirecheck	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relboole.wirecheck	CHILD.relboole.roleset	atlas or floor	qwen/boole	map-track.md#B11	register; operand contract
+CHILD.relboole.wirecheck	CHILD.relboole.struct	subject	qwen/boole	map-track.md#B11	register; operand contract
+CHILD.relprism.disc	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relprism.disc	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11	register; operand contract
+CHILD.relprism.discmodel	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relprism.discmodel	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11	register; operand contract
+CHILD.relprism.discmodel	LABEL_TOOL	admitted tool	shared/none	map-track.md#B6	register; operand contract
+CHILD.relprism.joint	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relprism.joint	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11	register; operand contract
+CHILD.relprism.roletest	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relprism.roletest	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11	register; operand contract
+CHILD.relprism.roletest	CHILD_ROLE_HYP.relprism	atlas or floor	qwen/prism	map-track.md#B11	register; operand contract
+CHILD.relprism.sites	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relprism.sites	CHILD.relprism.roleset	atlas or floor	qwen/prism	map-track.md#B11	register; operand contract
+CHILD.relprism.sites	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11	register; operand contract
+CHILD.relprism.struct	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relprism.struct	RELEASED_FILE.prism	subject	qwen/prism	map-track.md#B11	register; operand contract; comparison subject
+CHILD.relprism.wirecheck	ADMIT_D	admitted data	qwen/none	map-track.md#B11	register; operand contract
+CHILD.relprism.wirecheck	CHILD.relprism.roleset	atlas or floor	qwen/prism	map-track.md#B11	register; operand contract
+CHILD.relprism.wirecheck	CHILD.relprism.struct	subject	qwen/prism	map-track.md#B11	register; operand contract
+ENG_PIN	FIXTURE	admitted data	shared/none	conversion-track.md#A5	register; operand contract
+ENG_PIN	LFM2-350M engineering checkpoint	subject	inventory	conversion-track.md#A5	register; operand contract
+H_CONFIRM.lfm2	CLAIM_CAND.lfm2	subject	lfm2/none	shared-rules.md#3	register; operand contract; comparison subject
+H_CONFIRM.lfm3	CLAIM_CAND.lfm3	subject	lfm3/none	shared-rules.md#3	register; operand contract; comparison subject
+H_CONFIRM.qwen	CLAIM_CAND.qwen	subject	qwen/none	shared-rules.md#3	register; operand contract; comparison subject
+H_SCREEN.lfm2	H_AUTHOR.lfm2	subject	lfm2/none	shared-rules.md#3	register; operand contract; comparison subject
+H_SCREEN.lfm2	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract; comparison subject
+H_SCREEN.lfm3	H_AUTHOR.lfm3	subject	lfm3/none	shared-rules.md#3	register; operand contract; comparison subject
+H_SCREEN.lfm3	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract; comparison subject
+H_SCREEN.qwen	H_AUTHOR.qwen	subject	qwen/none	shared-rules.md#3	register; operand contract; comparison subject
+H_SCREEN.qwen	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract; comparison subject
+ONDESC.a47	ONGEN.a47	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONDESC.a47	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.conf	ONGEN.conf	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONDESC.conf	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.early	ONGEN.early	subject	qwen/prism	shared-rules.md#2C	register; operand contract
+ONDESC.early	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.late	ONGEN.late	subject	qwen/prism	shared-rules.md#2C	register; operand contract
+ONDESC.late	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.lfm2	ONGEN.lfm2	subject	lfm2/formula	shared-rules.md#2C	register; operand contract
+ONDESC.lfm2	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.lfm3	ONGEN.lfm3	subject	lfm3/formula	shared-rules.md#2C	register; operand contract
+ONDESC.lfm3	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.race	ONGEN.race	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONDESC.race	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.recconf.prism	ONGEN.recconf.prism	subject	qwen/prism	shared-rules.md#2C	register; operand contract
+ONDESC.recconf.prism	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.repfresh.T4	ONGEN.repfresh.T4	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONDESC.repfresh.T4	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.repfresh.T5a	ONGEN.repfresh.T5a	subject	lfm2/formula	shared-rules.md#2C	register; operand contract
+ONDESC.repfresh.T5a	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.repfresh.T5b	ONGEN.repfresh.T5b	subject	lfm3/formula	shared-rules.md#2C	register; operand contract
+ONDESC.repfresh.T5b	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.repfresh.T8	ONGEN.repfresh.T8	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONDESC.repfresh.T8	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.repreplay.T4	ONGEN.repreplay.T4	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONDESC.repreplay.T4	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.repreplay.T5a	ONGEN.repreplay.T5a	subject	lfm2/formula	shared-rules.md#2C	register; operand contract
+ONDESC.repreplay.T5a	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.repreplay.T5b	ONGEN.repreplay.T5b	subject	lfm3/formula	shared-rules.md#2C	register; operand contract
+ONDESC.repreplay.T5b	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONDESC.repreplay.T8	ONGEN.repreplay.T8	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONDESC.repreplay.T8	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+ONGEN.a47	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.a47	CKPT.a47	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONGEN.conf	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.conf	CKPT.conf	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONGEN.early	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.early	CKPT.early	subject	qwen/prism	shared-rules.md#2C	register; operand contract
+ONGEN.late	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.late	CKPT.late	subject	qwen/prism	shared-rules.md#2C	register; operand contract
+ONGEN.lfm2	ADMIT_PROMPTS.lfm2	admitted data	lfm2/none	shared-rules.md#2C	register; operand contract
+ONGEN.lfm2	CKPT.lfm2	subject	lfm2/formula	shared-rules.md#2C	register; operand contract
+ONGEN.lfm3	ADMIT_PROMPTS.lfm3	admitted data	lfm3/none	shared-rules.md#2C	register; operand contract
+ONGEN.lfm3	CKPT.lfm3	subject	lfm3/formula	shared-rules.md#2C	register; operand contract
+ONGEN.race	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.race	CKPT.race	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONGEN.recconf.prism	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.recconf.prism	CKPT.recconf.prism	subject	qwen/prism	shared-rules.md#2C	register; operand contract
+ONGEN.repfresh.T4	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.repfresh.T4	CKPT.repfresh.T4	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONGEN.repfresh.T5a	ADMIT_PROMPTS.lfm2	admitted data	lfm2/none	shared-rules.md#2C	register; operand contract
+ONGEN.repfresh.T5a	CKPT.repfresh.T5a	subject	lfm2/formula	shared-rules.md#2C	register; operand contract
+ONGEN.repfresh.T5b	ADMIT_PROMPTS.lfm3	admitted data	lfm3/none	shared-rules.md#2C	register; operand contract
+ONGEN.repfresh.T5b	CKPT.repfresh.T5b	subject	lfm3/formula	shared-rules.md#2C	register; operand contract
+ONGEN.repfresh.T8	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.repfresh.T8	CKPT.repfresh.T8	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONGEN.repreplay.T4	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.repreplay.T4	CKPT.repreplay.T4	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+ONGEN.repreplay.T5a	ADMIT_PROMPTS.lfm2	admitted data	lfm2/none	shared-rules.md#2C	register; operand contract
+ONGEN.repreplay.T5a	CKPT.repreplay.T5a	subject	lfm2/formula	shared-rules.md#2C	register; operand contract
+ONGEN.repreplay.T5b	ADMIT_PROMPTS.lfm3	admitted data	lfm3/none	shared-rules.md#2C	register; operand contract
+ONGEN.repreplay.T5b	CKPT.repreplay.T5b	subject	lfm3/formula	shared-rules.md#2C	register; operand contract
+ONGEN.repreplay.T8	ADMIT_PROMPTS	admitted data	qwen/none	shared-rules.md#2C	register; operand contract
+ONGEN.repreplay.T8	CKPT.repreplay.T8	subject	qwen/formula	shared-rules.md#2C	register; operand contract
+PROXY_PIN	FIXTURE	admitted data	shared/none	conversion-track.md#A4.3	register; operand contract
+PROXY_PIN	SmolLM2-135M proxy checkpoint	subject	inventory	conversion-track.md#A4.3	register; operand contract
+SCREEN	candidate source batch	candidate data	inventory	shared-rules.md#3	register; operand contract
+SCREEN	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+T2score.cov	A4.1cov	subject	qwen/formula	conversion-track.md#A4.1	register; operand contract
+T2score.rtn	RTN	subject	qwen/formula	conversion-track.md#A4.1	register; operand contract
+T6_CMP	T6_LOCK.qwen	subject	qwen/none	conversion-track.md#2A	register; operand contract
+T6_CMP.lfm2	T6_LOCK.lfm2	subject	lfm2/none	conversion-track.md#2A	register; operand contract
+T6_CMP.lfm3	T6_LOCK.lfm3	subject	lfm3/none	conversion-track.md#2A	register; operand contract
+T6_PREFLIGHT.lfm2	FIXTURE	admitted data	shared/none	conversion-track.md#2A	register; operand contract
+T6_PREFLIGHT.lfm2	T6_PREP.lfm2	subject	lfm2/none	conversion-track.md#2A	register; operand contract
+T6_PREFLIGHT.lfm3	FIXTURE	admitted data	shared/none	conversion-track.md#2A	register; operand contract
+T6_PREFLIGHT.lfm3	T6_PREP.lfm3	subject	lfm3/none	conversion-track.md#2A	register; operand contract
+T6_PREFLIGHT.qwen	FIXTURE	admitted data	shared/none	conversion-track.md#2A	register; operand contract
+T6_PREFLIGHT.qwen	T6_PREP.qwen	subject	qwen/none	conversion-track.md#2A	register; operand contract
+VA_DESC	VA_GEN	subject	shared/none	conversion-track.md#A4.4	register; operand contract
+VA_DESC	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+VA_DESC.lfm2	VA_GEN	subject	shared/none	conversion-track.md#A4.4	register; operand contract
+VA_DESC.lfm2	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract
+VA_DESC.lfm3	VA_GEN	subject	shared/none	conversion-track.md#A4.4	register; operand contract
+VA_DESC.lfm3	screen embedding model	admitted tool	inventory	shared-rules.md#3	register; operand contract

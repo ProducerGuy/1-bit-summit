@@ -40,3 +40,9 @@ Each prints what it checks. A script whose name begins with `plan_text_tests`, a
 - `fr308_twins.py REPO`: the Boole-branch nodes with lineage none and their PrismML twins' lineage (`../design-questions-consensus-18.md`, FR-308).
 - `exclusion_lock_reach.py REPO`: what a failed exclusion lock leaves unreached in the simulator (`../design-questions-consensus-18.md`, FR-323).
 - `drop_sweep.py REPO`: the drop sweep under M1 on the current graph (`../design-questions-consensus-18.md`, Part 1 and FR-306).
+
+
+## Erratum (consensus 20): lines 9 and 29
+
+- Line 9: the bfb09c9 script's X03 renames the confirmation's edge on `TDATA.conf` to `TDATA.race` (`../integration-review-bfb09c9-second-reviewer-support/fresh_full_suite.py`, line 7), not to `TDATA.conf`; it stops with StopIteration because no such edge remains.
+- Line 29 describes the script replaced in Repair 19. `archive_moved_blocks.py REPO [COMMIT]` no longer reads Git history. It runs `../repair-19-support/archive_proof.py`, which compares four ordered blocks of `../plan-sections-1a-1b-2026-12-26.md` (49 lines, headings and blank lines included) with the bundled `../repair-19-support/historical/PLAN-911ad9d.md` at its pinned SHA-256 and refuses 7 tampering cases. COMMIT is accepted only as a 7- to 40-character prefix of 911ad9d; any other value exits 1 with S21_SOURCE_COMMIT (for example `ed8ba1e`).

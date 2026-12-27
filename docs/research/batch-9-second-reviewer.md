@@ -643,3 +643,8 @@ These are retrieval requests only. They are not requests for the other reviewer'
 6. Acquire the exact [Boole](https://huggingface.co/precision-numerics/Boole-1.7B) model headers and loader commit from [boole-demo](https://github.com/PrecisionNumerics/boole-demo) plus equivalent PrismML and teacher headers. Record one sign tensor/two scale tensors for vocabulary if present, element dtype and scale orientation, tied alias semantics and all nonbinary tensors. This is necessary to verify the exact retie intervention rather than rely on the project brief. No full-model inference or training is needed to supply these materials.
 
 The unresolved work is substantive. This document does not satisfy the requested full-reading condition; it is a partial primary-source audit plus completed independent mathematical analysis and experimental specification. In particular I did not obtain the full named code/configuration corpus or certify an exhaustive set of small-model comparisons. No absence claim or probability increase is based on those gaps. The intended follow-up is to audit the acquired files directly, correct provisional numerical extracts if necessary, and finish the comparison tables without conflating inference with proof.
+
+
+## Erratum (consensus 20): line 328
+
+Line 328's AF1 ratio for Gemma3-4B-it should be 74.28%: 49.86 / 67.12 = 0.742849.

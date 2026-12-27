@@ -352,3 +352,8 @@ All these findings require qualifying the current mathematical assertions to the
 ## 9. Final ruling
 
 **Defects found on 64e1945. Planning remains open.** Six prior defects confirmed resolved, four remain, one independent regression and three newly found groups: eight outstanding. This is reduction from ten, but only by two after reading everything, rather than by seven as my incomplete review implied. The repairs have substantive value; they are not sufficient for closure. The owner has not acknowledged closure and both reviewers have not found zero defects on this commit. No model job ran, no trophy was awarded, and none of these replacement proposals has been implemented or accepted in the repository by me.
+
+
+## Erratum (consensus 20): line 297
+
+Line 297 (also `integration-review-64e1945-second-reviewer-support/full_read/full_read_findings.md`, line 67) cites "PLAN.md:17" for the sentence presenting that section as the single place for odds, open problems, the work queue and owner needs. In 64e1945 that sentence is PLAN.md line 13; line 17 begins "Judgment figures, uncalibrated until real Qwen results exist."

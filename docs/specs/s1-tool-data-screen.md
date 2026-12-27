@@ -67,7 +67,7 @@ Also recorded and not used alone to flag: a candidate tool whose name equals a B
 
 ### 3C. Uncertain cases
 
-- A query or tool definition with embedding similarity from 0.8 up to 0.9 and no other flag is uncertain.
+- A query with embedding similarity of at least 0.8 and below 0.9, or a tool definition with embedding similarity of at least 0.8 and at most 0.9, and no other flag, is uncertain. Every value is thus either flagged, uncertain or kept: a query at exactly 0.9 is flagged and a tool definition at exactly 0.9 is uncertain.
 - Uncertain cases are clustered by the restricted reference domain and the item or prohibited source they matched, with every matched field kept, and written to a restricted review file with both texts side by side. BFCL subsets are reported for the BFCL-specific diagnostic; every other protected reference is reported by task and split, detector, ancestry and matched field.
 - Uncertain clusters stay quarantined. Only the authorized data steward, or a separately scoped restricted reviewer, inspects both texts and adjudicates. No development agent or development-facing reviewer receives protected text, excerpts, match identities, nearest-neighbour scores or paraphrases. A reviewer exposed through stewardship logs the exposure and does not use that evidence in recipe selection.
 
@@ -144,6 +144,6 @@ Fixed before the run:
 
 ## 9. Gaps
 
-- No published overlap measurement exists for queries, for any set. The thresholds for queries are set here by analogy with the one published for tool definitions.
+- Batch 1's reading found one published overlap measurement against BFCL, for tool definitions, and none for queries (`../research/batch-1-findings.md`, section 1D). The thresholds for queries are set here by analogy with the one for tool definitions.
 - The 0.9 embedding threshold depends on the embedding model. The control table is what shows whether it is placed well for the model chosen.
 - A restatement that changes the task's surface and keeps its solution can pass every test here. No automatic screen read so far claims to catch that.

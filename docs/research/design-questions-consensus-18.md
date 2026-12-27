@@ -310,3 +310,7 @@ None of the eight class rules closes 120 deletions and 28 weakenings, all single
 ## The ternary reading: settled
 
 The second reviewer may want to confirm this; it is not an open item. Under D4 a ternary file is scored only as a labelled comparator where row C55 needs it, never as a step on the binary ladder. PLAN's goal line, H3, H22, section 6B rule 10, C17 and its note on PrismML's ternary checkpoint now say so in those words, and no passage reads as allowing a ternary rung or a scored ternary step. D4 rules on rungs and scoring only; it does not forbid training. Two sentences (the note on PrismML's ternary checkpoint, and rule 10) state that a ternary stage built by our own recipe is admissible only as an unscored step inside a binary candidate. It scores no ternary file and adds no rung, so the first reviewer reads it as within D4. Whether A1.3tern itself stays is part of FR-321. H13's mixed ternary layers are a separate open item, FR-334 in Part 4.
+
+## Erratum (consensus 20): status of these items
+
+Line 3's "Every item is an OPEN entry of the closure ledger" describes ed8ba1e, when this file was written. It is not the items' current status. The second reviewer ruled on all 31 items in decisions A to E of `integration-review-5a4a999-second-reviewer.md`, section 6, and Repair 19 built those rulings as FR-019, FR-023 and FR-306 to FR-334 of `../plans/closure-ledger.md`. The status of every item is the closure ledger's, not this file's.

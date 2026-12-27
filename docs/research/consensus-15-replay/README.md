@@ -8,3 +8,8 @@ Static and synthetic only; no model is loaded. Run each with the repository path
 - `recipe_cases_v10.py REPO`: the second reviewer's e4632b6 schedule cases J01 to J27 in this round's fixture forms.
 - `fuzz_schedules_v10.py REPO SEED COUNT`: seeded random fixtures, earlier versions and awards included; prints the refusal reasons and the numbers accepted, refused and crashed (0), and any broken invariant (an inherited certificate reported as the current attempt's, F2 issued twice, an earlier record changed, T3 without the pilot and both first-stage arms).
 - The second reviewer's own scripts are in his support folders. Those of 2b435e9 (`fresh_schedule.py`, `cut_witness.py`) stop at the first case that is now refused, since they do not catch the refusal, and C3 uses the retired `prior` award value; their translations are in `reviewer_cases_v10.py`.
+
+
+## Erratum (consensus 20): line 5
+
+`reviewer_cases_v10.py` replays the C and I cases of the second reviewer's 2b435e9 register, not every case. Its W1 to W3 are whole-suite mutants and W4 a command-line schema case, all replayed by `whole_suite_mutants_v10.py` (lines 32 to 46).

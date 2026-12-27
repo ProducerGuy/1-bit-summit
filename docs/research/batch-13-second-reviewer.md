@@ -321,3 +321,14 @@ Supporting files: `batch-13-second-reviewer-support/audit_checks.py`, `checks.tx
 ## Erratum (consensus 19): archived header reader
 
 The historical read_header.py is unsafe for adoption without repair. The archived reader did not reject all of duplicate tensor/field/metadata members, boolean or float dimensions/offsets, unsupported dtypes and non-string metadata. These omissions do not establish a discrepancy in any particular recorded public header; they establish missing validation. Preserve the original historical file and logs. The independent current synthetic reference is `../../scripts/tools/strict_safetensors_header.py`, whose malformed/valid cases are in `consensus-19-replay/science_regressions.py`. B1 must reject invalid headers before reading or hashing tensor payloads; this parser is not a complete production file-identity gate.
+
+
+## Erratum (consensus 20): what the archived header reader actually rejects
+
+The consensus 19 erratum above copies its list of gaps from the batch 14 reader; several are not gaps of this reader. `batch-13-second-reviewer-support/read_header.py`'s `validate()` was run on synthetic headers: the 24 malformed cases of `consensus-19-replay/science_regressions.py` (lines 110 to 135), a tensor record missing a field, and three variants whose malformed value leaves the byte count right.
+
+- It rejects by name duplicate tensor names, duplicate tensor fields and duplicate metadata members (its `object_pairs_hook`, lines 7 to 14, applies at every level), boolean, float and negative dimensions (line 18), a byte size that disagrees with shape and dtype, gaps, overlaps, offsets outside the payload and trailing payload. Line 147's "validate unique JSON keys" is right.
+- It wrongly accepts seven cases: boolean offsets, float offsets, non-string metadata values, metadata that is not an object, an unknown field in a tensor record, a non-space byte after the JSON object and an unpaired surrogate in a name.
+- It ends in an unnamed exception, not a named refusal, for an unknown dtype (KeyError, line 19), a missing tensor field (KeyError, line 17), a top level that is not an object (AttributeError, line 15), invalid UTF-8 and an empty header (JSONDecodeError, line 14; on the command line, line 48 refuses a zero header length before `validate()` is reached).
+
+The reader stays unsafe for adoption without repair. The reference is `../../scripts/tools/strict_safetensors_header.py`.

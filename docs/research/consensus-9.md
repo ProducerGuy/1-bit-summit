@@ -66,3 +66,9 @@ No error was found in his findings, his mutations or his arithmetic. Where his r
 5. One known open gap: the inventory's asset-class schema is not yet exhaustive (inventory head, M4). It must be before planning closes.
 
 **Erratum (consensus 18).** Line 16: the guardrail row is in section 9 of `rulings-2-comparison.md` (the table row at line 206); section 9A is in `rulings-2-second-reviewer.md`.
+
+
+## Erratum (consensus 20): the earlier mutations ported, and later edits to the filed support files
+
+- Line 18: the d47cbc8 checker ran 39 earlier mutations (the first reviewer's eleven, the second reviewer's eighteen and ten new ones; that commit's `docs/plans/workflow.py`, lines 987 to 1066, as `consensus-8.md`, line 22, says). E01 to E35 do not port all of them. E01 to E25 and E27 to E35 carry 34 of them, under the same or reworded names; E26 (a child using the parent's floor across families) is new. Five earlier mutations have no E case: "receipt from a trophy", "the original Boole score anchors the projected lineage", "a packer and its X2 registration removed together", "cond on an unconditional decision" and "disp used outside a receipt endpoint". Attacks on the same rules are among the second reviewer's own d47cbc8 cases ported as R28, R15 (the same attack under the same name), R26, R23 and R25. "All 83 pass both runs" holds for the 83 cases run; it does not show that every earlier mutation was carried over unchanged.
+- Line 5 concerns the review text. The support files `integration-review-d47cbc8-second-reviewer-support/audit.txt` and `prior_api_replay.txt` were filed as delivered, byte for byte. They were edited later, in the consensus 18 commit (now 6340180): absolute scratch paths were shortened in `audit.txt` line 1 and `prior_api_replay.txt` lines 1, 95 and 98. The history rewrite carried the edited bytes into every earlier commit. No record noted the edit, so the delivered checksum file no longer matches these two files.

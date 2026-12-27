@@ -29,3 +29,8 @@ python3 whole_suite_mutants_v10_parallel.py "$REPO"
 The last script changes only concurrency (8 workers vs 2); the previous all-mutant batch was interrupted before returning a completed result in this review. The script is supplied for reproducibility, not claimed as a completed run. Prior W4/W4b/J19/J19b/J20 schema cases were rerun to completion using schema_replay.py, plus W8/W9 on the new whole-suite script. The original replay cases, direct attacks, recipe cases and both fuzz runs completed. See report for exact final whole-suite completion.
 
 The log files are actual output, not expected-output templates. W5-W7 test the entire unmodified built-in suite on each disposable mutated copy, including its other cases. A clean CLI result on a deliberately wrong declaration is a counterexample, while a static failure is the intended outcome. Reported failures of original current code are direct witnesses; no real model execution or production gate authorization is implied. If a subsequent repair refuses a formerly accepted fixture or fixes its dates/identity, compare the outcome with the specific expectation in Review_8ba2b07.md, not simply whether the old witness script exits.
+
+
+## Erratum (consensus 20): interrupted_replay.txt
+
+`interrupted_replay.txt` calls the interrupted replay "32+5". The replay is `whole_suite_mutants_v10_parallel.py` (its output is the zero-length `whole_suite_mutants_v10.log`), whose `mutants` table has 33 entries and `schema_cases` 5: 33+5.

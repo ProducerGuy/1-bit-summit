@@ -150,3 +150,8 @@ The first reviewer's second figure falls from 50% to 48%: a second public run at
 - Line 87: the magnitude growth from such a displacement is 13.4% to 29.4% (also `batch-8-findings.md`, line 201).
 - Line 60: only the 1.7B run (S108) gives a sign-change figure (0.034%); the 0.8B study's 14% counts ternary code changes (`batch-8-findings.md`, line 173), not sign reversals.
 - Filing: in the filed return, names were replaced by roles (lines 3, 189, 581, 583 and 600); the text is otherwise as delivered.
+
+
+## Erratum (consensus 20): five benchmarks differ, not three
+
+The consensus 18 erratum corrects line 84's count of agreeing benchmarks to five but leaves its conclusion, "the chart narrows it to three benchmarks", and line 144, which names only the BFCL and HumanEval+ differences as open. By the per-task table (`batch-8-findings.md`, lines 96 to 106) five benchmarks differ by more than 1.5 points: BFCL +32.5, IFEval +11.3, GPQA-Diamond +4.7, IFBench +3.1 and HumanEval+ -9.1. GPQA-Diamond and IFBench add 0.78 of the 4.09 average points, nearly as much as HumanEval+ takes away (0.91).

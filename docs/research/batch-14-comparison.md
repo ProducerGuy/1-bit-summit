@@ -163,3 +163,14 @@ Both batches change how candidates will be chosen, not how good the best candida
 - Line 57: 1,963 is from the simplified 7.849 d/δ²; with (d - δ²) it is 1,955.
 - Line 25: "under 2 points" was computed as at most 2 points (`batch-14-second-reviewer-support/close_pairs.py`, line 44); strictly under 2 points the agreement is 69% and 67%.
 - Filing: in the filed return, a link was rewritten as a repository path (line 13) and support paths were rewritten to `batch-14-second-reviewer-support/` (lines 49, 108 and 124); the text is otherwise as delivered.
+
+
+## Erratum (consensus 20): lines 41 and 51
+
+- Line 51: the S191 close-pair table has 14 rows, 7 filters for each of the 2 cohorts (`batch-14-second-reviewer.md`, lines 132 to 145; `batch-14-second-reviewer-support/pairwise_results.csv`, rows 2 to 15), not 13.
+- Line 41: "see 2C" points nowhere; this record has no section 2C. The distribution-free figure is in section 2's table (line 58) and in the second reviewer's section 2H.
+
+
+## Erratum (consensus 20): S191 gap bands outside the silent zone
+
+Lines 29 and 30 copy the first reviewer's Qwen bands from `batch-14-findings.md`, section 3B, which binned pairs by floating-point gaps. On exact decimal gaps, three Qwen pairs whose gap is a whole number of points move up one band (`batch-14-findings.md`, consensus 20 erratum). Line 29's Qwen figure (gap 1 to 2 points) should be 85%, not 86%, and line 30's (gap under 1 point) 57%, not 60%. Line 28's 100% for gaps of 2 to 5 points stands, now on 19 pairs, and the Devstral column is unchanged.

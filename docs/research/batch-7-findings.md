@@ -397,3 +397,8 @@ What a conversion can use.
 - Line 190: the listed mix (39% of weights at 2 bits, 61% at 3 and 0.022% at 16) gives 2.61 bits per weight before per-group overhead; the record does not say what the publisher's 3.0 includes.
 - Line 109: a converted model can score below chance (PrismML's 1-bit Qwen3-1.7B scores 20.7 on GPQA Diamond, `batch-7-prompt.md`, line 20), so it can lose points there; retention on those two tasks is still uninformative.
 - See also the erratum in `batch-7-comparison.md` for lines 15, 162, 163, 216 and 219 and section 4E.
+
+
+## Erratum (consensus 20): line 333
+
+Line 333 (the reason in the first probability row) still says that blocks of this shape convert "at 85% to 87% on three published models". Table 3D gives 87% for Ternary Mamba (48.1 of 55.5) and 86%, 87% and 85% for Bi-Mamba's three sizes (45.3 of 52.5, 48.4 of 55.8, 50.6 of 59.6): two papers, four models. DF-SSM's only task figure, HellaSwag 41.4 against 59.9, is 69.1%, with an 8-bit embedding. The consensus 18 correction in `batch-7-comparison.md`, line 141, names lines 15, 216 and 219 of this record but not line 333.

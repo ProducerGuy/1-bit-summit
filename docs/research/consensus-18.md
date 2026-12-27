@@ -629,3 +629,10 @@ Not run, because they do not test the plan or checker: the second reviewer's ful
 ## Erratum (consensus 19): FR-256 replay provenance
 
 The FR-256 stage of `consensus-18-replay/archive_numbers.py` originally printed the supplied percentages rather than reconstructing the statistic. The corrected replay now reads the recorded candidate transcription in `batch-14-second-reviewer-support/s191_transcription.csv` and independently enumerates unordered pairs, excluding exact score ties and counting proxy ties as half agreement. For Qwen, strict less than two points gives 175.5/256 = 68.554688%; inclusive at most two gives 185.5/266 = 69.736842%. For Devstral the corresponding values are 217.5/327 = 66.513761% and 224.5/334 = 67.215569%. The values in the first reviewer's corrected assertion were right; the claimed recomputation was not. This is a replay from an archived transcription, not a fresh measurement or reading of the source's original figure.
+
+
+## Erratum (consensus 20): three replay descriptions
+
+- Line 420: `consensus-18-replay/whole_suite_mutants_v13.py` holds 73 suite mutants (its `mutants` table) and 12 schema cases (`schema_cases`), not 72 and 13; P16d is a suite mutant. The total of 85 is right.
+- Line 433: `integration-review-bfb09c9-second-reviewer-support/fresh_full_suite.py`'s X03 (line 7) finds A4.5train's edge on `TDATA.conf` and renames it to `TDATA.race`, not to `TDATA.conf`. The rest holds: no edge on `TDATA.conf` remains, so the script stops with StopIteration, and v13 restates the attack on `TDATA.conf.raw`.
+- Line 501: `consensus-16-replay/history_matrix.py`'s "576 histories, 0 mismatches" cannot test its later-candidate branch, and that branch's oracle names the wrong version (`consensus-16-replay/README.md`, consensus 20 erratum). The suite's own matrix, corrected under FR-005 (line 62), is the evidence for that branch.

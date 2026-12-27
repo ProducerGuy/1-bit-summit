@@ -331,11 +331,12 @@ rbad = [("mass on a zero coordinate of y with rho just below the support size", 
         ("two unsaturated values below the normal range swapped", c24 * y03[[0, 2, 1]], y03, c24, c24 * c24),
         ("a representable unsaturated value below the normal range set to zero", c24 * np.array([1.0, 0.0, 0.0]),
          y03, c24, c24 * c24)]
-rcaught = sum(refused(lambda: certify(wb, yb, cb, rb), RuntimeError) for _, wb, yb, cb, rb in rbad)
+rmissed = [b[0] for b in rbad if not refused(lambda: certify(*b[1:]), RuntimeError)]
+rcaught = len(rbad) - len(rmissed)
 print(f"rounding regression cases: {rcases} of 6 behave as required (rho a few ulps below the support size: "
       f"all-equal |y|, a dominant head, an FP16 cap; unsaturated values below the normal float range: one, one "
       f"at a ratio 1e308, two); the certificate refuses {rcaught} of {len(rbad)} wrong points beside them "
-      f"({', '.join(b[0] for b in rbad)})")
+      f"({', '.join(b[0] for b in rbad)})" + (f"; not refused: {', '.join(rmissed)}" if rmissed else ""))
 fails += rcases != 6 or rcaught != len(rbad)
 # small radii and FP16 caps: the radius is met relative to r^2 at every scale (the certificate inside project()
 # enforces it; this prints the relative error)
@@ -372,8 +373,9 @@ fails += accepted != 3 or named != 6
 # the certificate refuses wrong points, each by its own named rule: zero vectors at tiny radii, a sign flip, two
 # unsaturated magnitudes swapped, the unsaturated part off the radius, one coordinate too many saturated, and one
 # point for each rule that no other case needs (a non-finite coordinate, a point of the wrong length, a nonzero
-# point at zero radius, a short support left unsaturated, sign - on a zero coordinate of y, and the smaller of two
-# nearly equal |y| saturated in place of the larger)
+# point at zero radius, a short support left unsaturated, sign - on a zero coordinate of y, the smaller of two
+# nearly equal |y| saturated in place of the larger, a zero coordinate filled one ULP short of the cap before the
+# next, a fill left out where its square is inside the radius tolerance, and a complex point)
 y3 = np.array([1.0, 2.0, 3.0])
 c16 = float(np.float16(6e-8))
 r16 = 64 * c16 * c16
@@ -399,6 +401,17 @@ minus = np.array([1.0, -math.sqrt(0.5), 0.0])   # the nearest point (1, sqrt(0.5
 ytie = np.array([1.0, 1.0 + 4 * EPS])   # r^2 = 2 - 4 EPS: the nearest point (sqrt(1 - 4 EPS), 1) saturates the larger
 rtie = 2.0 - 4 * EPS                    # |y|; swapped, the point stays within the radius and water-level tolerances
 swapped = np.array([1.0, math.sqrt(rtie - 1.0)])
+# y = (1, 0, 0), r^2 = 2.5: the fixed rule gives (1, 1, sqrt(0.5)). With the first zero coordinate one ULP below the
+# cap and the remainder on the next, every magnitude is within its fill tolerance and the squared norm within the
+# radius tolerance, but the zero coordinates are not filled in index order (only that rule refuses it)
+ulpfill = np.array([1.0, math.nextafter(1.0, 0.0), math.sqrt(0.5)])
+# y = (1, 0), r^2 = 1 + 2^-50: the fixed rule gives (1, 2^-25). Without the fill the point misses r^2 by 2^-50, inside
+# the radius tolerance, while its zero coordinate is 2^-25 of a cap from the prescribed fill (only the fill
+# magnitude rule refuses it)
+yrem, rrem = np.array([1.0, 0.0]), 1.0 + 2.0 ** -50
+# y = (3, 1), r^2 = 1.2: the nearest point (1, sqrt(0.2)) with an imaginary part 0.5 on its second coordinate, which
+# a conversion to float would drop (only the real dtype check refuses it)
+cplx = project(np.array([3.0, 1.0]), 1.0, 1.2) + np.array([0.0, 0.5j])
 bad = [("nonzero wrong-sign negative subnormal input", np.array([0.25]), np.array([-SUB]), 1.0, 0.0625),
        ("nonzero wrong-sign positive subnormal input", np.array([-1e-10]), np.array([SUB]), 1.0, 1e-20),
        ("zero vector at r^2 = 5e-13", np.zeros(3), y3, 1.0, 5e-13),
@@ -423,7 +436,10 @@ bad = [("nonzero wrong-sign negative subnormal input", np.array([0.25]), np.arra
        ("forbidden tiny fill outside the index order", np.array([1e150, 1e150, 0., SUB]), np.array([1.,0.,0.,0.]), 1e150, 2*1e150*1e150),
        ("forbidden tiny mass inside larger support", np.array([0.8e150, 0.6e150, SUB]), np.array([4.,3.,0.]), 1e150, 1e150*1e150),
        ("sign - on a zero coordinate of y", minus, np.array([1.0, 0.0, 0.0]), 1.0, 1.5),
-       ("the smaller of two nearly equal |y| saturated", swapped, ytie, 1.0, rtie)]
+       ("the smaller of two nearly equal |y| saturated", swapped, ytie, 1.0, rtie),
+       ("a zero coordinate one ULP below the cap before the next fill", ulpfill, np.array([1.0, 0.0, 0.0]), 1.0, 2.5),
+       ("a fill left out where its square is inside the radius tolerance", np.array([1.0, 0.0]), yrem, 1.0, rrem),
+       ("a complex point whose real part is the nearest point", cplx, np.array([3.0, 1.0]), 1.0, 1.2)]
 
 
 def named(wb, yb, cb, rb):   # True only when the certificate refuses the point by name; any other exception is False
@@ -436,11 +452,12 @@ def named(wb, yb, cb, rb):   # True only when the certificate refuses the point 
     return False
 
 
-caught = sum(named(wb, yb, cb, rb) for _, wb, yb, cb, rb in bad)
+missed = [b[0] for b in bad if not named(*b[1:])]
+caught = len(bad) - len(missed)
 right = all(not refused(lambda: certify(project(yy, 1.0, rr), yy, 1.0, rr), RuntimeError)
             for yy, rr in ((yk, 2.0), (ytie, rtie), (np.array([-SUB]), 0.0625), (np.array([SUB]), 1e-20)))
 print(f"certificate: refuses {caught} of {len(bad)} wrong points ({', '.join(b[0] for b in bad)}); "
-      f"accepts the closed form {right}")
+      f"accepts the closed form {right}" + (f"; not refused: {', '.join(missed)}" if missed else ""))
 fails += caught != len(bad) or not right
 # project() runs the certificate on every point it returns
 _certify, seen = certify, []

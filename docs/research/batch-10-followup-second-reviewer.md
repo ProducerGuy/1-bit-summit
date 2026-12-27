@@ -160,3 +160,8 @@ Useful design implication: an exact binary start can be placed anywhere in this 
 - No change to strict format, gain exception classification, transfer target order, benchmark margins, or authorization to run models. No defensible new numerical probability of strict 1-bit success follows from these two files alone.
 
 Remaining acquisition note for the first reviewer: the QAD PDF reading gap is closed at the paper level, not the private training implementation/data or weight-header level. For the patent, obtain the actual public typeset US20260220467A1 or WO2026161822A1 document with drawings and all claims, not another printout of Justia. Compare Eq. 28's unsaturated branch against the official original and inspect Figs. 6-7, including any stated model, axes and experiment conditions. The supplied copy was useful for visual confirmation of the transcription but does not close that outstanding acquisition item.
+
+
+## Erratum (consensus 20): line 73
+
+Line 73's "20.85 points of teacher-relative retention" should be 20.84: 100 x 7.80 / 37.42 = 20.844, and the table's own retention cells give 96.47 - 75.63 = 20.84.

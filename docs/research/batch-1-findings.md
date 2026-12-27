@@ -257,3 +257,8 @@ What does not carry:
 - APIGen, https://arxiv.org/abs/2406.18518
 - BFCL release posts for v1 and v2
 - The discussion thread on the second-generation 27B model page
+
+
+## Erratum (consensus 20): training history read from released weights
+
+Lines 170, 213, 220 and 221, and the reasons at lines 244 and 247, state the released 1-bit 1.7B's training history as identified: it "has been trained end to end", it is "trained, at about 90%", "the successor's quality is proven to sit in trained weights", it "is a trained model", and its two largest losses "look like a property of how the model was made". The evidence the record gives (a ternary sibling's codes compared with a rounding of the base, 28% of signs changed with scales more than doubled, the failure of public compensation methods on held-out text) constrains the candidate mechanisms. It does not identify the procedure that produced the released file: the same end weights can come from different procedures, and the failure of one reproduction method excludes only that method. Lines 170 and 220 should read as the record's own judgment (line 213, about 90%, and the row at line 247), not as a fact, and line 221 as a hypothesis about the losses. The measured numbers of this record stand. Current scope: `../../PLAN.md`, U4, and `../ranked-work.md`, which calls the 90% a forecast, not an identified history.

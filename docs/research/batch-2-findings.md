@@ -252,3 +252,8 @@ Three accounts exist. None was measured on a pretrained model at 1 bit.
 ## Erratum (consensus 19): chance and fixed-sign interventions
 
 The claims at original lines 40 and 67 are superseded, not measurements removed. Below-chance GPQA accuracy does not establish malformed or invalid responses: 41 valid correct, 157 valid incorrect responses of 198 gives 20.707% even with every letter valid. For fixed signs, scale-only interventions can reverse a decision: two positive signed groups with activations (1,-1), scales (2,1) produce margin +1, whereas scales (1,2) produce margin -1. This simple counterexample extends to 128-wide groups by zero activation in other coordinates. Thus a margin statistic cannot identify the uniquely required repair. Current operative decisions are in S4 and A4.2; preserve the published and historical measured rows.
+
+
+## Erratum (consensus 20): operative pointer of the consensus 19 erratum
+
+The consensus 19 erratum above ends "Current operative decisions are in S4 and A4.2". Neither holds the decisions it corrects. Line 40 (GPQA below chance) belongs to the ruler's failure split: trial M1 in `../trials.md`, node A1.3 in `../plans/conversion-track.md`. Line 67 (frozen signs, scale-only training first) belongs to scale-only training: trial M2 in `../trials.md`, node A3.1 in `../plans/conversion-track.md`. A4.2 is the compensating start on Qwen, built by rounding and layer-by-layer compensation with no gradient step. "S4" alone is ambiguous: in `../../PLAN.md` S4 is a source entry, while the damage-map trial S4 is in `../trials.md` (node A2.3).

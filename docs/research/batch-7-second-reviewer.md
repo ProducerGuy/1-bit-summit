@@ -762,3 +762,13 @@ Provide this section to the first reviewer without asking for its independent sc
 If the first reviewer cannot retrieve the materials, the priority owner downloads are the [full report PDF](https://arxiv.org/pdf/2511.23404), the two original selected model header/metadata bundles, and the [MLX-LM source archive](https://github.com/ml-explore/mlx-lm/archive/refs/heads/main.zip). Prefer the metadata-only script output to downloading gigabytes solely for a shape check. The [QAD primary source directory](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/tree/main/qad) has a separate source checkpoint and provenance; retrieve its metadata only at this stage. The exact public links and missing artifacts are documented above. These requests are not a reason to defer the substantive research already recorded in this document.
 
 The evidence required to upgrade the review to the original full-reading standard is explicit. A later ingestion must verify each primary file independently, revise the source ledger, replace reconstructed tensor metadata with actual header entries, and change scientific conclusions only where the new primary evidence warrants it.
+
+
+## Erratum (consensus 20): the section 5A header script is not a validator
+
+`get_header` (lines 686 to 713), offered in section 5A as the exact script for the header audit, does not validate a header. It was run with in-memory replacements for `prefix()` and `hf_hub_url` on the synthetic headers described in `batch-13-second-reviewer.md` (consensus 20 erratum).
+
+- It wrongly accepts 14 of the 27 malformed cases (the 28 described there less the boolean payload length, which does not apply, since this helper takes the length from the file): duplicate tensor names and duplicate metadata members (plain `json.loads`, line 692); a duplicated tensor field whose two values have the same width; an unknown dtype (the byte check at lines 704 and 705 is skipped for a dtype outside its table); float dimensions, and boolean or negative dimensions whenever the byte count still matches; boolean and float offsets; non-string metadata; metadata that is not an object; an unknown field; a non-space byte after the JSON object; and an unpaired surrogate.
+- Its other checks are `assert` statements (lines 703, 705 and the gap and size checks after them), which `python3 -O` removes. Under `-O` it accepts 23 of the 27, refusing only an empty header and a top level that is not an object, and ending in an unnamed exception for a missing field and invalid UTF-8.
+
+It must not be adopted unmodified (N18-02). The reference is `../../scripts/tools/strict_safetensors_header.py`.

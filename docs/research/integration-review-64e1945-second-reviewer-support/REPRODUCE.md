@@ -35,3 +35,18 @@ The coverage declarations and reading notes are in full_read/. The original inpu
 The historical reading helpers record how the team viewed complete source data and are not required to rerun the defect witnesses. Their original layout uses full_64e1945/ next to the exact extracted repository. The previous incremental coverage TSV is retained in support/ as historical evidence only; current full-read compliance is in full_read/coverage_verification.log and the per-reader ledgers.
 
 The main review supersedes the earlier incremental owner summary and all counts in intermediate reader notes. All findings remain documented. No production model or runtime was executed.
+
+
+## Erratum (consensus 20): two toy-script paths renamed after this package was filed
+
+The rename described in `../integration-review-8ba2b07-second-reviewer-support/FULL_READ_REPRODUCTION.md` (consensus 20 erratum) also rewrote this package's records in place, with the hashes kept: `scripts/toy/check_radix_package.py` stands for the archive's one file matching `scripts/toy/check_g*_zip.py` (SHA-256 bbae7dd45fed9e5ed238fe30250859014faa24a901b22b26ffbd20eb3d306c40), and `scripts/toy/exp_equivalence_note.py` for its one file matching `scripts/toy/exp_g*3.py` (SHA-256 512a4cfca07dd6f7203623c83060aa085bf016fb0bdc62c528ba46fd6c35f957). Rewritten rows: `full_read/research_a_assignment.json` lines 789 and 819 (the second is now out of sorted order), `full_read/research_a_ranges.tsv` lines 186 and 191, `full_read/research_a_notes.md` line 21, `support/prior_full_read_manifest.tsv` lines 549 and 554 and `support/coverage.tsv` lines 665 and 670.
+
+`full_read/verify_full_read.py` checks the archive's SHA-256 and reads its members by name, so with the filed declarations it stops with KeyError: 'scripts/toy/check_radix_package.py'. Use the original archive (SHA-256 a6fcd7ee...); commit 1954bf9 of the rewritten history differs from it in 29 files and in the two scripts' names. Map the two paths back in a scratch copy of `full_read/`, taking the names from the clean extract:
+
+    old1=$(cd /path/to/1-bit-summit-64e1945/scripts/toy && ls check_g*_zip.py)
+    old2=$(cd /path/to/1-bit-summit-64e1945/scripts/toy && ls exp_g*3.py)
+    cp -r full_read full_read_mapped
+    sed -i "s#scripts/toy/check_radix_package.py#scripts/toy/$old1#; s#scripts/toy/exp_equivalence_note.py#scripts/toy/$old2#" full_read_mapped/research_a_assignment.json full_read_mapped/research_a_ranges.tsv
+    python3 full_read/verify_full_read.py /path/to/1-bit-summit-64e1945.zip /path/to/1-bit-summit-64e1945 full_read_mapped
+
+Its output is then byte-identical to `full_read/coverage_verification.log` (682 of 682, PASS). The reading helpers need the same mapped copy in their original layout `full_64e1945/`; `read_chunks.py research_a` then lists its 65 chunks. For `support/coverage.py`, map the same two rows of `support/prior_full_read_manifest.tsv`; its rows for the two scripts then equal the filed rows of `support/coverage.tsv` under the map.

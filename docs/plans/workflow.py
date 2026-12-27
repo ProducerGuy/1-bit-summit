@@ -18,8 +18,10 @@ shared-rules.md, section 2E. Passing this checker grants no specification, launc
 Edge types:
   pass     the predecessor is PASS (an approval, lock, admission, integrity result or certificate)
   cond     a registered conditional decision (oracle CONDITIONAL): PASS, or NOT_APPLICABLE; or a training
-           consumer's objective-component port (TDATA.<context>.<raw|teacher|onpol>): required when the
-           instance's frozen objective uses that component, never interchangeable with another component
+           consumer's objective-component port (TDATA.<context>.<raw|verified|teacher|onpol>): required when the
+           instance's frozen objective uses that component, never interchangeable with another component; or a
+           family transfer's registered calibration port (oracle START_CALIB_PORTS): PASS required exactly when
+           the frozen start kind is calibration-based (START_CALIB_KINDS), and the start kind is always bound first
   done     the exact (consumer, predecessor) pair is in the edge policy, with its allowed valid terminal
            statuses: exactly those its reason admits (oracle REASON_STATUSES); UNAVAILABLE only with the
            optional-result reason, for a registered optional predecessor
@@ -51,7 +53,6 @@ from types import MappingProxyType
 
 P, C, D, RC, DISP, OBS = "pass", "cond", "done", "receipt", "disp", "outcome"
 EDGE_TYPES = {P, C, D, RC, DISP, OBS}
-TERMINAL = {"PASS", "FAIL", "INCONCLUSIVE"}
 FAMS = ("lfm2", "lfm3")
 ALLF = ("qwen",) + FAMS
 DECL_FIELDS = ("role", "fam", "lin", "ops", "ra", "out", "floor")
@@ -97,7 +98,6 @@ def request(rid, what, deps, source, note, fam):
 
 RECCONF_COMPONENTS = ("raw", "teacher", "onpol")   # the recovery confirmation contexts' components: no verified port
 COMPONENTS_V = ("raw", "verified", "teacher", "onpol")   # with independently verified answers
-TRAIN_CONSUMERS = {}                        # port -> consumers, filled by tdata(), checked against the catalogue
 LATER_INITS = {   # initializers that continue a context's chain from a later certified version (staged arms)
     "race": ["INIT.race.armN"]}
 
@@ -347,7 +347,8 @@ initc("INIT.A4.startP6", "A4.startP6: verified start, the pinned effective paren
       lin="formula")
 task("PROXY_PIN", "the proxy model (SmolLM2-135M) pinned: revision, hash, configuration, tokenizer, parity on "
      "fixtures", [("FIXTURE", P)], ops={"fwdFix"}, ra=["RA_ref"], out={"proxy_model"})
-initc("INIT.A4.3", "A4.3: verified start, the pinned proxy model under the pilot lock", [("F1p", P), ("PROXY_PIN", P)])
+initc("INIT.A4.3", "A4.3: verified start, the pinned proxy model under the pilot lock", [("F1p", P), ("PROXY_PIN", P)],
+      fam="shared")
 task("ENG_PIN", "the engineering model (LFM2-350M) pinned: revision, hash, configuration, tokenizer, parity on "
      "fixtures; never a confirmatory parent", [("FIXTURE", P)], fam="lfm2", ops={"fwdFix"}, ra=["RA_ref"],
      out={"engineering_model"})
@@ -492,9 +493,10 @@ for fl, src in FLOORS:
     task("A4.1Lr." + fl, fl + " floor: retraining ladder, strict controls, under the common KL baseline",
          [("A4.1Lf." + fl, D), ("A4.4pilot", P), ("INIT.A4.1Lr." + fl, P), ("TDATA.static.teacher", P)],
          fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file"})
-task("A4.2", "compensating start P1", [("A1.1", P), ("RTN", P), ("A4.1cov", P), ("A4.3", D), ("CALIB_T", P), ("ADMIT_D", P)],
+task("A4.2", "compensating start P1", [("A1.1", P), ("RTN", P), ("A4.1cov", P), ("A4.3", D), ("CALIB_T", P), ("ADMIT_D", P),
+                                       ("B3", P)],
      fam="qwen", lin="formula",
-     ops={"fwd", "calT", "readD", "teacherQ", "pack"}, ra=["RA_diag"], out={"strict_file", "start_candidate"})
+     ops={"fwd", "calT", "kl", "readD", "teacherQ", "pack"}, ra=["RA_diag"], out={"strict_file", "start_candidate"})
 task("A4.startP2", "cyclic scale/sign repair from the exact P1 start, no gradient update",
      [("A4.2", P), ("A1.1", P), ("A1.2layout", P), ("CALIB_T", P)], fam="qwen", lin="formula",
      ops={"fwd", "calT", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "start_candidate"})
@@ -854,8 +856,8 @@ for f in FAMS:
     for lk in ("rolelock", "sitelock", "pathlock"):
         task(b + "." + lk, f + ": " + lk + " from the family's own pilot", [("D12", P), (b + ".struct", P)], role=r,
              fam=f)
-    task(b + ".disc", f + ": dictionaries, native label hypotheses and discovery", [(b + ".struct", P),
-         ("ADMIT_D." + f, P)], role=r, fam=f, ops={"fwd", "readD_" + f, "dict", "interv"},
+    task(b + ".disc", f + ": native label hypotheses and discovery", [(b + ".struct", P),
+         ("ADMIT_D." + f, P)], role=r, fam=f, ops={"fwd", "readD_" + f, "interv"},
          ra=["RA_map"], out={"role_hypothesis_" + f}, floor=b + ".struct")
     task(b + ".discmodel", f + ": optional model-assisted label hypotheses", [(b + ".struct", P), ("LABEL_TOOL", P),
          ("ADMIT_D." + f, P)], role=r, fam=f, ops={"fwd", "readD_" + f, "labelModel"},
@@ -940,8 +942,8 @@ for c, (fin, atlas, paths, x5, dadm, r, aop, aauth, preflight) in CHILDREN.items
          (k + ".sites_universe", P)], role=r, fam=f, lin=ln)
     task(k + ".locks", c + " child: role, site and path locks from its own pilot", [("D12", P), (k + ".struct", P)],
          role=r, fam=f, lin=ln)
-    task(k + ".disc", c + " child: dictionaries, native label hypotheses and discovery", [(k + ".struct", P),
-         (dadm, P)], role=r, fam=f, lin=ln, ops={"fwd", rd, "dict", "interv"}, ra=["RA_map"],
+    task(k + ".disc", c + " child: native label hypotheses and discovery", [(k + ".struct", P),
+         (dadm, P)], role=r, fam=f, lin=ln, ops={"fwd", rd, "interv"}, ra=["RA_map"],
          out={"child_role_hypothesis_" + c}, floor=k + ".struct")
     task(k + ".discmodel", c + " child: optional model-assisted label hypotheses", [(k + ".struct", P),
          ("LABEL_TOOL", P), (dadm, P)], role=r, fam=f, lin=ln, ops={"fwd", rd, "labelModel"}, ra=["RA_map"],
@@ -984,10 +986,10 @@ claim("MAP-CLOSED", "the finish: all six levels on one map version, no unresolve
 # cannot consume a diagnostic merely by being a descendant; its candidate identity and receipt are gate-bound.
 task("A4.Qscreen", "Q: fixed-checkpoint D screen of a registered arm only",
      [("ARM_CKPT", P), ("B3", P), ("ADMIT_D", P)], fam="qwen", lin="formula",
-     ops={"fwd", "readD", "teacherQ"}, ra=["RA_diag"], out={"diagnostic_q_ticket"})
+     ops={"fwd", "kl", "readD", "teacherQ"}, ra=["RA_diag"], out={"diagnostic_q_ticket"})
 task("A4.6signscreen", "G_sign: fixed-checkpoint D screen of a registered map-guided candidate only",
      [("GUIDED_CAND", P), ("B3", P), ("ADMIT_D", P)], fam="qwen", lin="formula",
-     ops={"fwd", "readD", "teacherQ"}, ra=["RA_diag"], out={"diagnostic_gsign_ticket"})
+     ops={"fwd", "kl", "readD", "teacherQ"}, ra=["RA_diag"], out={"diagnostic_gsign_ticket"})
 
 # producers of the per-family file and archive inputs, from the declared outputs
 for f in ALLF:
@@ -1115,13 +1117,16 @@ COMPARISON_SUBJECTS = {
     "A4.startP2": {"A1.1", "A4.2"}, "A4.4cut": {"ARM_CKPT"}, "A4.2": {"A1.1", "RTN", "A4.1cov"},
 }
 # operands a task must read through its own direct pass edge, not through an ancestor (conversion A4.2: P1 is
-# fitted on the parent's states and logits and screened against both floor files by hash)
+# fitted on the parent's states and logits and screened against both floor files by hash, on D's development split
+# against the numerical floor B3 of shared-rules 5, X1)
 DIRECT_OPERANDS = {"A1.7": ("SYNTH_FIX",), "A4.6": ("X4_READY",), "A4.6einit": ("X4_READY",),
-                   "A4.2": ("A1.1", "RTN", "A4.1cov"), "A4.startP2": ("A1.1", "A4.2"),
+                   "A4.2": ("A1.1", "RTN", "A4.1cov", "B3"), "A4.startP2": ("A1.1", "A4.2"),
                    **{k: ("B3",) for k in ("B11.qwen", "B11.relprism", "B11.relboole")}}
+# the dictionary, basis, hypothesis, atlas and numerical-floor handles any operation binds as its atlas or floor
+# operand (B3 also for every conversion KL screen, selector and start generator)
+DICTIONARY_HANDLES = {"BASIS", "ROLE_HYP", "ROLE_RESULT", "B3"} | set(STRUCTURE_EVIDENCE) - {x for x in STRUCTURE_EVIDENCE if x.endswith(".struct")} | {"ROLE_HYP." + f for f in ("lfm2", "lfm3")} | {"CHILD_ROLE_HYP." + x for x in ("qwen", "lfm2", "lfm3", "relprism", "relboole")}
 # the selection-panel instance each selection operation reads by its own direct edge (conversion A1.4, A4.4, A4.7:
 # the first selection panel and its lock; the later candidate's fresh panel and its own lock)
-DICTIONARY_HANDLES = {"BASIS", "ROLE_HYP", "ROLE_RESULT", "B3"} | set(STRUCTURE_EVIDENCE) - {x for x in STRUCTURE_EVIDENCE if x.endswith(".struct")} | {"ROLE_HYP." + f for f in ("lfm2", "lfm3")} | {"CHILD_ROLE_HYP." + x for x in ("qwen", "lfm2", "lfm3", "relprism", "relboole")}
 SELECTION_PANELS = {"selV": ("F1s", "V_READY", "ADMIT_VSELECT.1"), "selVfresh": ("F1s.v2", "ADMIT_VSELECT.2")}
 # the reference model an operation reads (conversion A1.4 item 3: KL against the original parent; A3: the pinned
 # effective teacher for every teacher query; A5: each family's own pinned teacher). A task with one of these
@@ -1752,7 +1757,8 @@ OPTIONAL = {   # optional by plan: attempted, or closed as UNAVAILABLE by its ow
     "A4.4armN": "a later stage runs only from a certified continuation the design registered",
     "A4.4arm0": "an arm whose objective's data cannot be admitted is closed only by the design's registered "
                 "infeasibility rule for that element",
-    "B4p": "the first parent measurement informs the damage view and the freeze; the freeze rests on native interfaces",
+    "B4p": "the first parent measurement is MAP-FIRST's own evidence; the damage views use their own basis, floor and "
+           "import, and the freeze rests on native interfaces, so neither reads it",
     "B6model": "the labelling model is an optional second route; the native route always runs",
     "B13.lfm2.discmodel": "the labelling model is an optional second route; the family's native route always runs",
     "B13.lfm3.discmodel": "the labelling model is an optional second route; the family's native route always runs",
@@ -1786,7 +1792,6 @@ LOCK_NODES = {   # approvals, locks and integrity results: never consumed by a d
     "B13.lfm2.rolelock", "B13.lfm2.sitelock", "B13.lfm2.pathlock", "B13.lfm3.rolelock", "B13.lfm3.sitelock",
     "B13.lfm3.pathlock", "LABEL_TOOL",
 }
-SITE_COUNT = {"qwen": 56}
 
 
 def floor_of(k, fam):
@@ -1830,7 +1835,7 @@ EARLIER_RESTS = [   # the capability obligations carried from earlier rounds, re
 ]
 EARLIER_INDEPENDENT = [
     ("A5.lfm2.conv", "A5.lfm2.score"), ("A4.4", "A4.3"), ("A4.4", "A4.1Lf.rtn"), ("A4.4", "A4.1Lf.cov"),
-    ("A6.fresh.T4", "A5.lfm2.score"), ("F2", "B8.first"), ("F2", "B12"), ("F2", "B13freeze"),
+    ("B13freeze", "B4p"), ("A6.fresh.T4", "A5.lfm2.score"), ("F2", "B8.first"), ("F2", "B12"), ("F2", "B13freeze"),
     ("F2", "F-rungs"), ("F2", "T6"), ("T2", "T0"), ("A4.5score", "T0"), ("F0", "D9"), ("F0", "D6"),
     ("A4.5train", "D12"), ("A4.1cov", "A1.2c"), ("A4.5train", "A1.2c"), ("MAP-CLOSED", "A4.5score"),
     ("B10parent", "A4.5score"), ("B13freeze", "B9"), ("B13freeze", "B8.first"), ("B12", "B8.all"),
@@ -1872,6 +1877,8 @@ REQUIREMENTS = (   # (id, node, component, mode, source); rests: a pass-chain ca
         "A4.1Lf.rtn", "A4.1Lf.cov", mode="evidence", src="conversion A4.4: every arm's record closes the race")
     + R("P1", "A4.2", "A1.1", "RTN", "A4.1cov", src="conversion A4.2 items 1 to 3, Passes when and Depends on: "
         "the parent's states and logits, and both packed floor files by hash, never T2's scores")
+    + R("P1X1", "A4.2", "B3", src="conversion A4.2 Depends on; shared 5, X1: the numerical floor before P1's "
+        "fixed-checkpoint D screen, the same rule as the Q and G_sign screens")
     + R("T4", "T4", "A4.5score", "A1.3rel.prism", mode="evidence", src="conversion 2A, T4")
     + R("FR", "F-rungs", "ANCHOR_F", "PRED_F", "D6", "D15", src="conversion 2B; D15")
     + R("FRe", "F-rungs", "A4.5score", "T2score.cov", mode="evidence", src="conversion 2B")
@@ -2019,8 +2026,6 @@ NO_WAIT = [   # the first must not wait, on any lawful schedule, for the second 
 ]
 SCHED_FREE_ORACLE = ["A4.4", "A4.4cut", "A4.5train", "A4.5score", "QUAL", "F2", "T4", "T8", "A5.lfm2.conv",
                      "A5.lfm3.conv", "A3.1", "A3.sel.prism", "A3.sel.boole"]
-TRACK_B_PREFIX = ("B4", "B5", "B6", "B7", "B8", "B9", "B10", "B11", "B12", "B13", "MAP", "CHILD", "ATLAS", "ROLE_",
-                  "VALID_WIRING", "X4_READY", "PARENT_ATLAS", "PARENT_PATHS", "BASIS", "SITES", "D12_")
 NO_DONE_TARGET_KINDS = {"input", "decision", "authorization", "request", "receipt", "disposition"}
 RECORD_JOINERS = {"B6"}  # map B6 native hypotheses with optional separately recorded model assistance
 BATCH_EMISSIONS = {"generated_batch", "va_batch", "onpolicy_batch"}
@@ -2129,7 +2134,7 @@ def walk_routes(G, i, memo, stack=()):
 
 
 def is_component(t):
-    """A training-data component port: TDATA.<context>.<raw|teacher|onpol>."""
+    """A training-data component port: TDATA.<context>.<raw|verified|teacher|onpol>."""
     return t.startswith("TDATA.") and t.rsplit(".", 1)[-1] in COMPONENTS
 
 
@@ -2222,7 +2227,11 @@ def table_shape(table, tab, typ, form, shaped):
 def policy_tables():
     """Every table the schema stages read, other than the node-naming tables of oracle_tables(): (name, table, its
     type, the form of one row, the row's exact shape as a test of the row). The vocabularies the schema compares
-    records with, and the tables the last stage (required_rows) reads by name."""
+    records with, the tables the last stage (required_rows) reads by name, and every reviewed vocabulary a rule body
+    reads. Not tables of the plan: the edge-type groupings BLOCK, CAP and EVID (built from the edge-type constants),
+    FAMS (the family names every table is built from), CAT_TABLES (the catalogue's own table names, checked by
+    cat_schema), DERIVED_TABLES and POLICY_NAMES (computed from the tables above) and SCORE_OPS (derived from
+    MODEL_OPS)."""
     return [
         ("CONTRACT_TABLES", CONTRACT_TABLES, set, "a contract table name", lambda r: isinstance(r, str)),
         ("NODE_KINDS", NODE_KINDS, set, "a node kind", lambda r: isinstance(r, str)),
@@ -2261,7 +2270,37 @@ def policy_tables():
         ("PORT_RECIPIENT_ROLES", PORT_RECIPIENT_ROLES, dict, "a port with the set of its recipient roles",
          lambda r: is_str_set(r[1])),
         ("CONSUME", CONSUME, dict, "an input with a nonempty list of the distinct operations that read it",
-         lambda r: is_str_list(r[1]) and bool(r[1]))]
+         lambda r: is_str_list(r[1]) and bool(r[1])),
+        # the rule bodies' own vocabularies: each checked here by shape, and in closed_policy_errors by its domain
+        ("CANDIDATE_OPS", CANDIDATE_OPS, set, "an operation name", lambda r: isinstance(r, str)),
+        ("TEACHER_OPS", TEACHER_OPS, set, "an operation name", lambda r: isinstance(r, str)),
+        ("NO_DONE_TARGET_KINDS", NO_DONE_TARGET_KINDS, set, "a node kind", lambda r: isinstance(r, str)),
+        ("BATCH_EMISSIONS", BATCH_EMISSIONS, set, "an output kind", lambda r: isinstance(r, str)),
+        ("OPERAND_ROLE_SET", OPERAND_ROLE_SET, tuple, "an operand role name", lambda r: isinstance(r, str)),
+        ("FORBIDDEN_REACH", FORBIDDEN_REACH, dict, "a role with the set of roles it must never reach",
+         lambda r: is_str_set(r[1])),
+        # the reviewed vocabularies the rule bodies and closed_policy_errors read as domains
+        ("OP_UNIVERSE", OP_UNIVERSE, set, "an operation name", lambda r: isinstance(r, str)),
+        ("RA", RA, list, "a run authorization node name, each once", lambda r: isinstance(r, str) and RA.count(r) == 1),
+        ("MODEL_OPS", MODEL_OPS, set, "an operation name", lambda r: isinstance(r, str)),
+        ("DATA_OPS", DATA_OPS, set, "an operation name", lambda r: isinstance(r, str)),
+        ("SCREENING_OPS", SCREENING_OPS, set, "an operation name", lambda r: isinstance(r, str)),
+        ("MODEL_PREREQ", MODEL_PREREQ, tuple, "a node name", lambda r: isinstance(r, str)),
+        ("SCHED_FREE_ORACLE", SCHED_FREE_ORACLE, list, "a node name, each once",
+         lambda r: isinstance(r, str) and SCHED_FREE_ORACLE.count(r) == 1),
+        ("KEY_NAMES", KEY_NAMES, set, "an issued record name", lambda r: isinstance(r, str)),
+        ("TEACHER_DEPENDENT", TEACHER_DEPENDENT, set, "a training-data component name", lambda r: isinstance(r, str)),
+        ("CANDIDATE_DATA", CANDIDATE_DATA, set, "a candidate data identity", lambda r: isinstance(r, str)),
+        ("ASSET_CLASSES", ASSET_CLASSES, tuple, "an asset class name", lambda r: isinstance(r, str)),
+        ("MODEL_CLASSES", MODEL_CLASSES, set, "an asset class name", lambda r: isinstance(r, str)),
+        ("MEMBERSHIP", MEMBERSHIP, set, "a composite membership form", lambda r: isinstance(r, str)),
+        ("NEUTRAL", NEUTRAL, set, "a neutral family or lineage value", lambda r: isinstance(r, str)),
+        ("RETENTION_BY_ROLE", RETENTION_BY_ROLE, dict, "a role with its retention class",
+         lambda r: isinstance(r[1], str)),
+        ("COMPOSITE_FORMS", COMPOSITE_FORMS, dict, "a composite with a nonempty tuple of (membership form, nonempty set "
+         "of node names) groups", lambda r: isinstance(r[1], tuple) and bool(r[1]) and all(
+             isinstance(g, tuple) and len(g) == 2 and isinstance(g[0], str) and is_str_set(g[1]) and bool(g[1])
+             for g in r[1]))]
 
 
 def policy_shapes():
@@ -2303,7 +2342,6 @@ def policy_shapes():
         ("OPERAND_ROLES", OPERAND_ROLES, dict, lambda r: isinstance(r[1], dict)
          and all(isinstance(x,str) and isinstance(y,str) for x,y in r[1].items())),
         ("COMPARISON_SUBJECTS", COMPARISON_SUBJECTS, dict, lambda r: is_str_set(r[1])),
-        ("DICTIONARY_HANDLES", DICTIONARY_HANDLES, set, lambda r: isinstance(r, str)),
     ]
     for n,t,typ,f in extra:
         bad += table_shape(n,t,typ,"a well-formed typed policy row",f)[0]
@@ -2455,7 +2493,14 @@ def oracle_tables():
         ("PANEL_READERS", PANEL_READERS, dict, "a panel with a set of node names", lambda r: is_str_set(r[1]),
          lambda r: [r[0]] + sorted(r[1])),
         ("OPTIONAL", OPTIONAL, dict, "a node with the reason it is optional", lambda r: isinstance(r[1], str),
-         lambda r: [r[0]])]
+         lambda r: [r[0]]),
+        ("DICTIONARY_HANDLES", DICTIONARY_HANDLES, set, "a node name", lambda r: isinstance(r, str), lambda r: [r]),
+        ("RECORD_JOINERS", RECORD_JOINERS, set, "a node name", lambda r: isinstance(r, str), lambda r: [r]),
+        ("ON_REFERENCE", ON_REFERENCE, set, "a node name", lambda r: isinstance(r, str), lambda r: [r]),
+        ("RECEIPT_REQUIRED", RECEIPT_REQUIRED, list, "a (consumer, receipt) pair of node names",
+         lambda r: _strs(r, 2), list),
+        ("SELECTION_PANELS", SELECTION_PANELS, dict, "a selection operation with a nonempty tuple of distinct node names",
+         lambda r: _strs(r[1]) and bool(r[1]) and len(set(r[1])) == len(r[1]), lambda r: list(r[1]))]
 
 
 def oracle_names():
@@ -2591,7 +2636,12 @@ def closed_policy_errors(G):
         ("START_SEL_CONSUMERS", START_SEL_CONSUMERS, {"A4.6","A4.7"}),
         ("START_ROUTE_NODES", START_ROUTE_NODES, {"A4.4arm0","A4.4armRaw","A4.4armReduced","A4.6einit",
                                                  "A4.startsel","A4.6","A4.7"}),
-        ("REFERENCE_BY_FAMILY", REFERENCE_BY_FAMILY, {"qwen":"A1.1","lfm2":"A5.lfm2.pin","lfm3":"A5.lfm3.pin"}))
+        ("REFERENCE_BY_FAMILY", REFERENCE_BY_FAMILY, {"qwen":"A1.1","lfm2":"A5.lfm2.pin","lfm3":"A5.lfm3.pin"}),
+        # VALID: shared 2C item 9 (a done edge accepts PASS, FAIL or INCONCLUSIVE, never INVALID_TECHNICAL);
+        # DECISION_VALUES: the simulator's ruling values, PASS, FAIL, NOT_APPLICABLE (item 8, conditional decisions
+        # only) and BLOCKED for a decision not yet ruled (item 8's BLOCKED_OWNER)
+        ("VALID", VALID, {"PASS", "FAIL", "INCONCLUSIVE"}),
+        ("DECISION_VALUES", DECISION_VALUES, {"PASS", "FAIL", "NOT_APPLICABLE", "BLOCKED"}))
     for name, actual, expected in comparisons:
         if actual != expected:
             if isinstance(actual,dict):
@@ -2609,6 +2659,44 @@ def closed_policy_errors(G):
     for op, roles in OP_ROLE.items():
         if op not in MODEL_OPS or not roles or set(roles)-ROLES_ORACLE or len(set(roles))!=len(roles):
             bad.append("schema: OP_ROLE row %s names an unknown model operation, duplicate or unknown role" % op)
+    # The closed vocabularies every other rule-body table draws from: a role, campaign, operation, port or node kind
+    # outside its registered set is one named error, never a silently dead entry.
+    ras = set(RA)
+    oc = CAT.get("OUTPUT_CLASSES") if isinstance(CAT, dict) else None
+    output_kinds = set(oc) if isinstance(oc, dict) else set()
+    for name, rows, domain, what in (
+            ("FLOW", [(k, [k] + list(v)) for k, v in FLOW.items()], ROLES_ORACLE, "role"),
+            ("FORBIDDEN_REACH", [(k, [k] + sorted(v)) for k, v in FORBIDDEN_REACH.items()], ROLES_ORACLE, "role"),
+            ("PORT_RECIPIENT_ROLES", [(k, sorted(v)) for k, v in PORT_RECIPIENT_ROLES.items()], ROLES_ORACLE, "role"),
+            ("PORT_RECIPIENT_ROLES", [(k, [k]) for k in PORT_RECIPIENT_ROLES], set(PORT_SCHEMA), "port"),
+            ("OP_CAMPAIGN", [(k, [k]) for k in OP_CAMPAIGN], OP_UNIVERSE, "operation"),
+            ("OP_CAMPAIGN", [(k, sorted(v)) for k, v in OP_CAMPAIGN.items()], ras, "run authorization"),
+            ("SELECTION_PANELS", [(k, [k]) for k in SELECTION_PANELS], OP_UNIVERSE, "operation"),
+            ("CANDIDATE_OPS", [(k, [k]) for k in sorted(CANDIDATE_OPS)], OP_UNIVERSE, "operation"),
+            ("TEACHER_OPS", [(k, [k]) for k in sorted(TEACHER_OPS)], OP_UNIVERSE, "operation"),
+            ("REQUIRE_EXCEPT", [(r, [r[0]]) for r in sorted(REQUIRE_EXCEPT)], OP_UNIVERSE, "operation"),
+            ("NO_DONE_TARGET_KINDS", [(k, [k]) for k in sorted(NO_DONE_TARGET_KINDS)], NODE_KINDS, "node kind"),
+            ("BATCH_EMISSIONS", [(k, [k]) for k in sorted(BATCH_EMISSIONS)], output_kinds, "output kind")):
+        for k, vals in rows:
+            for x in vals:
+                if x not in domain:
+                    bad.append("schema: %s row %s names the unknown %s %s" % (name, k, what, x))
+    # Exact reviewed value sets of rule-body tables, so a weakened table (a member added or dropped) is refused by
+    # name: inventory 1A's nine operand roles; the teacher queries, one per family (shared 2C, Training data: a
+    # teacher query only for a teacher-dependent profile); map B6, the one joiner of separately recorded label
+    # routes; and the kinds no done edge may target: shared 2C Scheduling's approval, request, receipt and
+    # disposition (authorization, request, receipt, disposition), with every typed input (admissions and locks among
+    # them) and every decision, which the oracle adds.
+    for name, actual, expected in (
+            ("OPERAND_ROLE_SET", OPERAND_ROLE_SET, ("initializer", "reference teacher", "teacher output",
+                                                    "comparison file", "atlas or floor", "admitted tool",
+                                                    "admitted data", "candidate data", "subject")),
+            ("TEACHER_OPS", TEACHER_OPS, {"teacherQ", "teacher_lfm2", "teacher_lfm3"}),
+            ("RECORD_JOINERS", RECORD_JOINERS, {"B6"}),
+            ("NO_DONE_TARGET_KINDS", NO_DONE_TARGET_KINDS, {"input", "decision", "authorization", "request", "receipt",
+                                                            "disposition"})):
+        if actual != expected and not any(x.startswith("schema: %s row " % name) for x in bad):
+            bad.append("schema: %s disagrees with its exact reviewed domain" % name)
     return bad
 
 
@@ -3490,9 +3578,9 @@ def render_crosswalk(cat):
 def _required_register_headers():
     # Independent file/column contract, not reconstructed from a candidate header map.
     return {
-        "reviewed-dependencies.tsv": ("consumer", "prerequisite", "relation", "source", "meaning", "scope"),
-        "reviewed-scopes.tsv": ("node", "family", "lineage", "role", "source", "purpose"),
-        "reviewed-operands.tsv": ("consumer", "operand", "role", "scope", "source"),
+        "reviewed-dependencies.tsv": ("consumer", "prerequisite", "relation", "source", "meaning", "scope", "test"),
+        "reviewed-scopes.tsv": ("node", "family", "lineage", "role", "source", "purpose", "test"),
+        "reviewed-operands.tsv": ("consumer", "operand", "role", "scope", "source", "test"),
     }
 
 REGISTER_HEADERS = _required_register_headers()
@@ -3524,25 +3612,65 @@ def load_registers():
         return rows, failures
     for fn, header in REGISTER_HEADERS.items():
         try:
-            with Path(__file__).with_name(fn).open(newline="") as h:
-                r = csv.reader(h, delimiter="\t")
-                if tuple(next(r)) != header:
-                    raise ValueError("header differs from " + repr(header))
-                got = [tuple(row) for row in r]
-            if any(len(r) != len(header) or not all(r) for r in got):
-                raise ValueError("empty field or wrong field count")
-            rows[fn] = got
-        except (OSError, ValueError, StopIteration) as e:
-            failures.append("schema: reviewed register %s: %s" % (fn, e))
+            r = csv.reader(_plan_bytes(fn).decode("utf-8").splitlines(True), delimiter="\t")
+            if tuple(next(r, ())) != header:
+                failures.append("schema: reviewed register %s: header differs from %r" % (fn, header))
+                continue
+            got = [tuple(row) for row in r]
+        except (OSError, UnicodeDecodeError, csv.Error) as e:
+            failures.append("schema: reviewed register " + _unreadable(fn, e))
+            continue
+        if any(len(r) != len(header) or not all(r) for r in got):
+            failures.append("schema: reviewed register %s: empty field or wrong field count" % fn)
+            continue
+        rows[fn] = got
     return rows, failures
+
+
+def _plan_relative(path, plans):
+    """A file's name relative to the plans folder (../../PLAN.md, ../research/...), never an absolute path."""
+    return os.path.relpath(os.path.abspath(path), os.path.abspath(plans))
+
+
+def _unreadable(fn, e):
+    """A file the checker cannot read, named by its plan-relative name and the condition only (never the exception's
+    own text, which carries the checkout's absolute path)."""
+    if isinstance(e, FileNotFoundError):
+        return "%s is missing" % fn
+    if isinstance(e, UnicodeDecodeError):
+        return "%s is not UTF-8 text" % fn
+    if isinstance(e, PermissionError):
+        return "%s cannot be read (permission denied)" % fn
+    if isinstance(e, csv.Error):
+        return "%s is not well-formed tab-separated text" % fn
+    return "%s cannot be read" % fn
+
+# The three registers the register stage reads by name, pinned apart from the header contract it reads them with, so a
+# row deleted from that contract is a named refusal, never a lookup that fails.
+def _register_stage_files():
+    return ("reviewed-dependencies.tsv", "reviewed-scopes.tsv", "reviewed-operands.tsv")
+
+
+def source_headings(lines, ref):
+    """The headings a register source id names: a heading whose title is the id itself, followed by ". ", a space or the
+    end of the line (never ".digit", so A3 is not A3.1); only when no such heading exists, a "Phase <id>" heading of
+    that form. A source must name exactly one heading."""
+    tail = r"(?:\. | |$)"
+    exact = [l for l in lines if re.match(r"^#{2,4} " + re.escape(ref) + tail, l)]
+    return exact or [l for l in lines if re.match(r"^#{2,4} Phase " + re.escape(ref) + tail, l)]
+
 
 def reviewed_register_errors(G, DL, ct):
     rows, bad = load_registers()
     if bad:
         return bad
+    missing = [fn for fn in _register_stage_files() if fn not in rows]
+    if missing:
+        return ["schema: the header contract (_required_register_headers) registers no header for %s, which the "
+                "register stage reads" % ", ".join(missing)]
     # Exact meaning/evidence and scope are independent obligations, not only edge existence.
     expected, actual = {}, {}
-    for k, x, relation, source, meaning, scope in rows["reviewed-dependencies.tsv"]:
+    for k, x, relation, source, meaning, scope, _ in rows["reviewed-dependencies.tsv"]:
         key = k, x, relation
         if key in expected:
             bad.append("reviewed dependency: duplicate row %r" % (key,))
@@ -3566,7 +3694,7 @@ def reviewed_register_errors(G, DL, ct):
                 if k not in want or k not in got or want[k] != got[k]]
     bad += diff("dependency", expected, actual)
     expected, actual = {}, {}
-    for k, fam, lin, role, source, purpose in rows["reviewed-scopes.tsv"]:
+    for k, fam, lin, role, source, purpose, _ in rows["reviewed-scopes.tsv"]:
         if k in expected:
             bad.append("reviewed scope: duplicate row " + k)
         expected[k] = fam, lin, role, purpose
@@ -3574,43 +3702,134 @@ def reviewed_register_errors(G, DL, ct):
         actual[k] = d["fam"], d["lin"], d["role"], G[k]["what"].replace("\t", " ")
     bad += diff("scope", expected, actual)
     expected, actual = {}, {}
-    for k, x, role, scope, source in rows["reviewed-operands.tsv"]:
+    for k, x, role, scope, source, _ in rows["reviewed-operands.tsv"]:
         if (k, x) in expected:
             bad.append("reviewed operand: duplicate row %r" % ((k,x),))
         expected[k,x] = role, scope
     for k, (subj, _, _) in CAT["TASK_ASSETS"].items():
+        if k not in DL or k not in G:   # the catalogue rules name the row; its operands have no role to compare
+            bad.append("reviewed operand: the catalogue TASK_ASSETS row %s names no node of the graph" % k)
+            continue
         for x in subj:
             scope = DL[x]["fam"] + "/" + DL[x]["lin"] if x in DL else "inventory"
             actual[k,x] = operand_role(k,x,DL),scope
     bad += diff("operand", expected, actual)
+    bad += register_test_errors(rows, G)
     # A real source heading is required on every row. The heading is traceability, not a proof of the science.
     sources = {r[3] for r in rows["reviewed-dependencies.tsv"]} | {r[4] for r in rows["reviewed-scopes.tsv"]} | {r[4] for r in rows["reviewed-operands.tsv"]}
-    headings = {}
+    return bad + source_errors(sources)
+
+
+def source_errors(sources):
+    """Each register source names exactly one heading of a normative plan file, as <file>#<heading id>. Each
+    malformed or unresolved source is one named reason."""
+    bad, headings = [], {}
     for ref in sorted(sources):
+        if ref.count("#") != 1:
+            bad.append("reviewed source: %s: not one <file>#<heading id> reference" % ref)
+            continue
+        fn, heading = ref.split("#")
+        if fn not in {"shared-rules.md", "conversion-track.md", "map-track.md"}:
+            bad.append("reviewed source: %s: not a normative plan" % ref)
+            continue
         try:
-            fn, heading = ref.split("#",1)
-            if fn not in {"shared-rules.md", "conversion-track.md", "map-track.md"}:
-                raise ValueError("not a normative plan")
             if fn not in headings:
-                headings[fn] = tuple(line for line in Path(__file__).with_name(fn).read_text().splitlines()
+                headings[fn] = tuple(line for line in _plan_bytes(fn).decode("utf-8").splitlines()
                                      if line.startswith(("## ", "### ", "#### ")))
-            pattern = re.compile(r"^#{2,4} (?:Phase )?" + re.escape(heading) + r"(?:[.) ]|$)")
-            if not any(pattern.match(line) for line in headings[fn]):
-                raise ValueError("no such section")
-        except (OSError, ValueError) as e:
-            bad.append("reviewed source: %s: %s" % (ref, e))
+        except (OSError, UnicodeDecodeError) as e:
+            bad.append("reviewed source: %s: the plan file %s" % (ref, _unreadable(fn, e)[len(fn) + 1:]))
+            continue
+        found = source_headings(headings[fn], heading)
+        if not found:
+            bad.append("reviewed source: %s: no such section" % ref)
+        elif len(found) > 1:
+            bad.append("reviewed source: %s: ambiguous: %d headings match (%s)" % (ref, len(found), "; ".join(found)))
     return bad
+
+def _claim_rows():   # each reviewed source claim: its ID -> (consumer, relation, target)
+    lines = _plan_bytes("reviewed-source-claims.tsv").decode("utf-8").splitlines(True)
+    return {r["claim"]: (r["consumer"], r["relation"], r["target"]) for r in csv.DictReader(lines, delimiter="\t")}
+
+
+def register_tests(row_kind, key, claims):
+    """The regression tests that refuse deleting or substituting one register row, other than the requirements, each
+    named only where it holds: the register comparison and its recorded identity (every row); the reviewed catalogue,
+    which the graph must equal both ways (a node's signature; a typed input's producer or reader; an initializer's
+    start prerequisite); a role pin; the operand contract of every catalogued operation (its INV 3D sweep), a direct
+    operand and a comparison subject; and every source claim that asserts exactly that edge. In that order."""
+    tests = ["register"]
+    if row_kind == "scope":
+        tests += ["catalogue signature"] * (key in CAT["SIGNATURES"]) + ["role pin"] * (key in NODE_ROLE_PIN)
+    elif row_kind == "operand":
+        k, x = key
+        tests += (["operand contract"] * (k in CAT["TASK_ASSETS"]) + ["direct operand"] * (x in DIRECT_OPERANDS.get(k, ()))
+                  + ["comparison subject"] * (x in COMPARISON_SUBJECTS.get(k, ())))
+    else:
+        k, x, rel = key
+        iface = CAT["INTERFACES"]
+        if (rel == "producer" and k in iface and x in iface[k][1]) or (x in iface and (k, rel) in iface[x][2]):
+            tests.append("catalogue interface")
+        if (x, rel) in CAT["STARTS"].get(k, ()):
+            tests.append("catalogue start")
+        tests += ["claim " + c for c, (ck, r, t) in sorted(claims.items()) if (ck, r, t) == (k, rel, x)]
+    return tests
+
+
+def register_test_errors(rows, G):
+    """Ruling A: every register row names its regression tests. Each row's test column must name exactly the tests
+    register_tests finds for it, then only requirements of REQUIREMENTS that bind exactly that consumer and
+    prerequisite (the suite checks that removing the edge breaks each requirement it names), in order: the tests
+    register_tests names other than claims, the requirements without repetition, then the claims. Named failures."""
+    try:
+        claims = _claim_rows()
+    except (OSError, UnicodeDecodeError, csv.Error) as e:
+        return ["schema: for the register tests, " + _unreadable("reviewed-source-claims.tsv", e)]
+    except (KeyError, ValueError):
+        return ["schema: reviewed-source-claims.tsv lacks a column the register tests read"]
+    req = {}
+    for rid, nd, comp, mode, _ in REQUIREMENTS:
+        req.setdefault((nd, comp), set()).add((rid, mode))
+    bad = []
+    for fn, kind, width in (("reviewed-dependencies.tsv", "dependency", 3), ("reviewed-scopes.tsv", "scope", 1),
+                            ("reviewed-operands.tsv", "operand", 2)):
+        for r in rows[fn]:
+            key = tuple(r[:width]) if width > 1 else r[0]
+            listed = r[-1].split("; ")
+            reqs = [t[len("requirement "):] for t in listed if t.startswith("requirement ")]
+            want = register_tests(kind, key, claims)
+            mode = "evidence" if kind == "dependency" and key[2] == D else "rests"
+            if ([t for t in listed if not t.startswith("requirement ")] != want
+                    or (reqs and (kind != "dependency" or key[2] not in (P, C, D)))
+                    or any((rid, mode) not in req.get(key[:2], ()) for rid in reqs)
+                    or reqs != sorted(set(reqs))
+                    or listed != [t for t in listed if not t.startswith(("requirement ", "claim "))]
+                    + ["requirement " + x for x in reqs] + [t for t in listed if t.startswith("claim ")]):
+                bad.append("reviewed test: %s row %s names %r; the tests that hold for it are %r%s" % (
+                    fn, "/".join(key) if width > 1 else key, r[-1], "; ".join(want),
+                    ", with only requirements binding exactly this edge, after the catalogue tests and before the claims"
+                    if kind == "dependency" else ""))
+    return bad
+
+
+def claim_names(phrase, node):
+    """A source claim's cited line names a node: by its own name, or by the plan's template for its family or
+    child ({f}, {family}, {child} in place of lfm2, lfm3, qwen, relprism or relboole), never as part of a longer name."""
+    forms = {node} | {re.sub(r"(?<=\.)(lfm2|lfm3|qwen|relprism|relboole)(?=\.|$)", t, node)
+                      for t in ("{f}", "{family}", "{child}")}
+    return any(re.search(r"(?<![A-Za-z0-9_.{}])" + re.escape(x) + r"(?![A-Za-z0-9_{}]|\.[A-Za-z0-9{])", phrase)
+               for x in forms)
+
 
 def source_claim_errors(G):
     # Hand-transcribed positive and negative claims for amended high-value prerequisites.
     # The prose can change only by a recorded review of the linked assertion, not by graph regeneration.
     bad = []
     try:
-        with Path(__file__).with_name("reviewed-source-claims.tsv").open(newline="") as f:
-            reader = csv.DictReader(f,delimiter="\t")
-            if reader.fieldnames != ["claim","file","verbatim_phrase","consumer","relation","target"]:
-                return ["schema: reviewed-source-claims.tsv wrong header"]
-            rows = list(reader)
+        reader = csv.DictReader(_plan_bytes("reviewed-source-claims.tsv").decode("utf-8").splitlines(True),
+                                delimiter="\t")
+        if reader.fieldnames != ["claim","file","verbatim_phrase","consumer","relation","target"]:
+            return ["schema: reviewed-source-claims.tsv wrong header"]
+        rows = list(reader)
         seen, texts, memo = set(), {}, {}
         for r in rows:
             if not all(isinstance(v,str) and v for v in r.values()) or None in r:
@@ -3623,16 +3842,142 @@ def source_claim_errors(G):
                 bad.append("reviewed source claim: unknown domain " + ident)
                 continue
             if fn not in texts:
-                texts[fn] = Path(__file__).with_name(fn).read_text()
+                texts[fn] = _plan_bytes(fn).decode("utf-8")
             if phrase not in texts[fn]:
                 bad.append("reviewed source claim: %s missing cited text in %s" % (ident,fn))
+            cited = [line for line in texts[fn].splitlines() if phrase in line]
+            for x in (c, t):
+                if cited and not any(claim_names(line, x) for line in cited):
+                    bad.append("reviewed source claim: %s's cited line does not name %s" % (ident, x))
             valid = (t in ancestry(G,c,memo) if rel=="ancestor" else t not in ancestry(G,c,memo)
                      if rel=="no-ancestor" else any(d["on"]==t and d["need"]==rel for d in G[c]["deps"]))
             if not valid:
                 bad.append("reviewed source claim: %s (%s %s %s) contradicted" % (ident,c,rel,t))
-    except (OSError,ValueError,KeyError,TypeError) as e:
-        return ["schema: reviewed-source-claims.tsv: " + str(e)]
+    except (OSError, UnicodeDecodeError, csv.Error) as e:
+        return ["schema: " + _unreadable("reviewed-source-claims.tsv", e)]
+    except (ValueError, KeyError, TypeError):
+        return ["schema: reviewed-source-claims.tsv malformed row"]
     return bad
+
+def _plan_bytes(fn):   # a plan file's exact bytes, read from beside this checker
+    return Path(__file__).with_name(fn).read_bytes()
+
+
+def _recorded_registers():
+    # The reviewed registers whose exact bytes the recorded amendment pins beside the contract, in their recorded order.
+    return ("reviewed-dependencies.tsv", "reviewed-operands.tsv", "reviewed-scopes.tsv", "reviewed-source-claims.tsv",
+            "research-citation-register.json", "research-amendments.json")
+
+
+def register_record_errors():
+    """Every reviewed register is part of the recorded contract identity: contract.sha256 holds, in sha256sum's
+    format, the contract's hash and then each register's exact bytes' hash (the dependency, operand, scope and
+    source-claim registers, and FR-330's citation register and amendment registry). A register edit (a deleted,
+    weakened or retargeted row, a source claim or a reviewed citation disposition included) is refused by name until
+    it is deliberately re-recorded, exactly as a contract edit is."""
+    try:
+        lines = _plan_bytes("contract.sha256").decode("ascii").splitlines()
+    except (OSError, UnicodeDecodeError) as e:
+        return ["schema: " + _unreadable("contract.sha256", e)]
+    recorded = {}
+    for i, line in enumerate(lines, 1):
+        parts = line.split("  ")
+        if len(parts) != 2 or not re.fullmatch(r"[0-9a-f]{64}", parts[0]) or parts[1] in recorded:
+            return ["schema: contract.sha256 line %d is not one 'hash  file' record of a file not recorded before" % i]
+        recorded[parts[1]] = parts[0]
+    want = ("contract.py",) + _recorded_registers()
+    bad = []
+    if tuple(recorded) != want:
+        bad.append("schema: contract.sha256 records %s, required %s in this order" % (", ".join(recorded),
+                                                                                    ", ".join(want)))
+    for fn in _recorded_registers():
+        try:
+            got = hashlib.sha256(_plan_bytes(fn)).hexdigest()
+        except OSError as e:
+            bad.append("schema: reviewed register " + _unreadable(fn, e))
+            continue
+        if fn in recorded and recorded[fn] != got:
+            bad.append("reviewed register %s changed without a recorded amendment (contract.sha256)" % fn)
+    return bad
+
+
+def _research_citations():   # the FR-330 validator, loaded from beside this file by its path (no import path needed)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("research_citations", Path(__file__).with_name("research_citations.py"))
+    rc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rc)
+    return rc
+
+
+def _register_grounding():   # the FR-319 grounding core, loaded from beside this file by its path
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("register_grounding", Path(__file__).with_name("register_grounding.py"))
+    core = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(core)
+    return core
+
+
+def register_grounding_errors(extra_rows=None, root=None):
+    """FR-319 as a named check of the planning checker: every row of the three reviewed registers must be grounded
+    by its cited source section in the operative plan text (register_grounding.py, beside this file). The core is
+    handed only the edgeless view of this checker (register_grounding.edgeless: node names, kinds and descriptions;
+    each declaration's role, family, lineage and operations, never its run authorizations, outputs or floor; the
+    children's names, never their binding rows; and the oracle's template, campaign and operation tables), so it
+    reads no edge of the graph. extra_rows, given, are judged instead of the registers, and root, given, is another
+    checkout whose plan text and registers are read (the suite's controls). Returns one named refusal per row its
+    cited section does not ground, with the section that would ground it when one does."""
+    try:
+        core = _register_grounding()
+    except OSError as e:
+        return ["reviewed grounding: the grounding core " + _unreadable("register_grounding.py", e)]
+    except SyntaxError as e:
+        return ["reviewed grounding: the grounding core register_grounding.py has a syntax error at line %s" % e.lineno]
+    except ImportError:
+        return ["reviewed grounding: the grounding core register_grounding.py cannot be imported"]
+    view = core.edgeless(sys.modules[__name__])
+    root = Path(__file__).resolve().parents[2] if root is None else Path(root)
+    plans = root / "docs" / "plans"
+    try:
+        _, res = core.run(root, plans, None, extra_rows=extra_rows, w=view)
+    except OSError as e:
+        return ["reviewed grounding: " + _unreadable(_plan_relative(e.filename, plans) if e.filename
+                                                     else "a plan or register file", e)]
+    except UnicodeDecodeError:
+        return ["reviewed grounding: a plan or register file is not UTF-8 text"]
+    except (ValueError, KeyError):
+        return ["reviewed grounding: a register lacks a column the grounding reads, or a row is malformed"]
+    return ["reviewed grounding: %s row %s cites %s, which does not ground it (%s%s)" % (
+        reg, "|".join(key), src, status, ", proposed " + new if new else "")
+        for reg, key, src, status, new, ev in res if status != "grounded"]
+
+
+def research_citation_errors(register=None, amendments=None):
+    """FR-330 as a named check of the planning checker: the research citation and erratum index
+    (research_citations.py, beside this file) validated against the repository it sits in, through its own
+    validator. With no arguments the repository's own registers are judged (research_citations.check); given a
+    register and an amendment registry, those are judged against the same tree. Returns its named refusal, or
+    nothing; a missing file is named, never an exception."""
+    try:
+        rc = _research_citations()
+    except OSError as e:
+        return ["FR330 refused: the citation validator " + _unreadable("research_citations.py", e)]
+    except SyntaxError as e:
+        return ["FR330 refused: the citation validator research_citations.py has a syntax error at line %s" % e.lineno]
+    except ImportError:
+        return ["FR330 refused: the citation validator research_citations.py cannot be imported"]
+    root = Path(__file__).resolve().parents[2]
+    try:
+        if register is None and amendments is None:
+            rc.check(root)
+        else:
+            rc.validate(root, register, amendments)
+    except rc.FR330Error as e:
+        return ["FR330 refused: %s" % e]
+    except OSError as e:
+        return ["FR330 refused: " + _unreadable(_plan_relative(e.filename, Path(__file__).resolve().parent)
+                                                if e.filename else "a file the citation index reads", e)]
+    return []
+
 
 def inventory_kind_errors():
     try:
@@ -3650,8 +3995,10 @@ def inventory_kind_errors():
                 (k, expected.get(k), CAT["OUTPUT_CLASSES"].get(k))
                 for k in sorted(set(expected) | set(CAT["OUTPUT_CLASSES"]))
                 if expected.get(k) != CAT["OUTPUT_CLASSES"].get(k)]
-    except (OSError, ValueError, IndexError) as e:
-        return ["schema: inventory kind register: " + str(e)]
+    except (OSError, UnicodeDecodeError) as e:
+        return ["schema: inventory kind register: " + _unreadable("inventory.md", e)]
+    except (ValueError, IndexError):
+        return ["schema: inventory kind register: inventory.md has no well-formed section 1B table"]
 
 def full_check(G, DL, ct=None, recorded=RECORDED_SHA):
     """Both layers of rules, every named failure reported. A schema failure, a dependency cycle or a producer loop
@@ -3670,10 +4017,15 @@ def full_check(G, DL, ct=None, recorded=RECORDED_SHA):
         return loop + ["EXCEPTION " + type(e).__name__ + ": " + str(e)]
     if any(x.startswith(("schema:", "cycle", PRODUCER_LOOP)) for x in bad):
         return bad
-    try:
-        return bad + [x for x in extra_rules(G, DL, ct) if x not in bad] + reviewed_register_errors(G, DL, ct) + inventory_kind_errors() + source_claim_errors(G)
-    except Exception as e:
-        return bad + ["EXCEPTION " + type(e).__name__ + ": " + str(e)]
+    # Each later stage on its own: an exception in one is reported after the named errors the earlier stages gave,
+    # never in place of them.
+    for stage in (lambda: [x for x in extra_rules(G, DL, ct) if x not in bad], lambda: reviewed_register_errors(G, DL, ct),
+                  register_record_errors, inventory_kind_errors, lambda: source_claim_errors(G)):
+        try:
+            bad = bad + stage()
+        except Exception as e:
+            bad = bad + ["EXCEPTION " + type(e).__name__ + ": " + str(e)]
+    return bad
 
 
 # ================================================================ lawful schedules (optimistic abstract reachability)
@@ -3734,7 +4086,8 @@ class Schedule(dict):
     bindings = None
 
 
-_ISSUED = {}   # id of each Schedule the simulator issued -> (its frozen statuses, recipes, history, graph identity)
+_ISSUED = {}   # id of each Schedule the simulator issued -> (a weak reference to it, the canonical form of its issued
+             # statuses, recipes, inherited certificates, bindings and plan, its history, its graph identity)
 
 
 def _canon(o):
@@ -3752,7 +4105,7 @@ def _canon(o):
 _MAIN_GUARD = "\nif __name__ == " + '"__main__":'   # built, so the guard's text occurs once in this file
 SOURCE_DIGEST = hashlib.sha256(Path(__file__).read_text().split(_MAIN_GUARD)[0].encode()).hexdigest()
 POLICY_EXCLUDED = {"_NS", "_CNS", "_ISSUED", "_IDENTITY_CACHE", "_PREFLIGHT_CACHE"}
-_PREFLIGHT_CACHE = set()   # loaded namespaces and runtime registries
+_PREFLIGHT_CACHE = set()   # graph identities that passed full_check, so simulate preflights each graph once
 _IDENTITY_CACHE = {}
 
 
@@ -3825,7 +4178,7 @@ VERSION_RE = re.compile(r"(current|v[1-9][0-9]*)", re.ASCII)   # an issued versi
 
 def _issued_shape(sch, G):
     """The issued fields of a schedule, checked against their closed vocabularies before any comparison: node
-    names of the graph, the status words the simulator issues, approved stage profiles, the four registered
+    names of the graph, the status words the simulator issues, approved stage profiles, the five registered
     binding maps with their exact forms, and version tags. A malformed field is named."""
     for name, m in (("statuses", dict(sch)), ("inherited certificates", sch.inherited)):
         if not isinstance(m, dict) or not all(isinstance(k, str) and k in G and isinstance(v, str)
@@ -5460,7 +5813,8 @@ if __name__ == "__main__":
          lambda c: c["TASK_ASSETS"].__setitem__("A6.replay.T5a", (("A1.1", "INIT.repreplay.T5a"), True,
                                                                    "restricted replica evidence"))),
         ("CA-INV-12", "a shared task mixing families", "the shared model task A4.3 mixes operands of families",
-         lambda c: c["TASK_ASSETS"].__setitem__("A4.3", (("A5.lfm2.pin", "INIT.A4.3"), True, "development evidence"))),
+         lambda c: c["TASK_ASSETS"].__setitem__("A4.3", (("A5.lfm2.pin", "A1.1", "INIT.A4.3"), True,
+                                                         "development evidence"))),
         ("CA-M1", "the later selector names only the parent", "A4.7sel must bind A4.7 as its subject",
          lambda c: c["TASK_ASSETS"].__setitem__("A4.7sel", (("A1.1",), False, "development evidence"))),
         ("CA-M2", "the recovery scorer names the parent, not its confirmation", "A3.score.boole must bind A3.confirm.boole",
@@ -5844,6 +6198,9 @@ if __name__ == "__main__":
         ("an unknown consumer of a crossing", CROSSINGS, lambda t: t.add((X, "A2.3")), unknown("CROSSINGS")),
         ("an unknown capability of an integrity exception", REQUIRE_EXCEPT, lambda t: t.add(("score", "A1.1", X)),
          unknown("REQUIRE_EXCEPT")),
+        ("an unknown operation of an integrity exception", REQUIRE_EXCEPT,
+         lambda t: t.add(("zz", "A1.3parent", "RULER_INTEGRITY_CORE")),
+         "schema: REQUIRE_EXCEPT row ('zz', 'A1.3parent', 'RULER_INTEGRITY_CORE') names the unknown operation zz"),
         ("an unknown panel", PANEL_READERS, lambda t: t.__setitem__(X, set()), unknown("PANEL_READERS")),
         # shape before names: a row of the wrong shape is one schema error, and no name in it is read
         ("a conditional decision without its consumers", CONDITIONAL, lambda t: t.__setitem__("D8", {}),
@@ -6104,6 +6461,96 @@ if __name__ == "__main__":
         ("an input read by an operation given as a number", CONSUME, lambda t: t["ADMIT_D"].append(5),
          lambda t: "schema: the CONSUME row %r is not an input with a nonempty list of the distinct operations that "
          "read it" % (("ADMIT_D", t["ADMIT_D"]),)),
+        # S-31 (p09 F2): every table a rule body reads has its shape stage; a malformed row is named, never read
+        ("a selection panel given as None", SELECTION_PANELS, lambda t: t.__setitem__("selV", None),
+         "schema: the SELECTION_PANELS row ('selV', None) is not a selection operation with a nonempty tuple of "
+         "distinct node names"),
+        ("a receipt requirement given as None", RECEIPT_REQUIRED, lambda t: t.append(None),
+         "schema: the RECEIPT_REQUIRED row None is not a (consumer, receipt) pair of node names"),
+        ("a candidate-producing operation given as None", CANDIDATE_OPS, lambda t: t.add(None),
+         "schema: the CANDIDATE_OPS row None is not an operation name"),
+        ("a node kind no done edge may target given as a number", NO_DONE_TARGET_KINDS, lambda t: t.add(5),
+         "schema: the NO_DONE_TARGET_KINDS row 5 is not a node kind"),
+        ("a batch emission given as None", BATCH_EMISSIONS, lambda t: t.add(None),
+         "schema: the BATCH_EMISSIONS row None is not an output kind"),
+        ("a teacher operation given as a number", TEACHER_OPS, lambda t: t.add(5),
+         "schema: the TEACHER_OPS row 5 is not an operation name"),
+        ("an operation on the reference alone given as None", ON_REFERENCE, lambda t: t.add(None),
+         "schema: the ON_REFERENCE row None is not a node name"),
+        ("a role's forbidden reach given as None", FORBIDDEN_REACH, lambda t: t.__setitem__("dev", None),
+         "schema: the FORBIDDEN_REACH row ('dev', None) is not a role with the set of roles it must never reach"),
+        ("a dictionary handle given as a number", DICTIONARY_HANDLES, lambda t: t.add(7),
+         "schema: the DICTIONARY_HANDLES row 7 is not a node name"),
+        ("a record joiner given as None", RECORD_JOINERS, lambda t: t.add(None),
+         "schema: the RECORD_JOINERS row None is not a node name"),
+        # S-12 (p09 F3): a role, campaign, operation, port, node kind or node outside its closed vocabulary
+        ("an unknown role a development flow reaches", FLOW, lambda t: t["dev"].append("zz"),
+         "schema: FLOW row dev names the unknown role zz"),
+        ("a flow from an unknown role", FLOW, lambda t: t.__setitem__("zz", ["dev"]),
+         "schema: FLOW row zz names the unknown role zz"),
+        ("an unknown role a forbidden reach names", FORBIDDEN_REACH, lambda t: t["dev"].add("zz"),
+         "schema: FORBIDDEN_REACH row dev names the unknown role zz"),
+        ("an unknown recipient role of a port", PORT_RECIPIENT_ROLES, lambda t: t["receipt"].add("zz"),
+         "schema: PORT_RECIPIENT_ROLES row receipt names the unknown role zz"),
+        ("recipient roles of an unregistered port", PORT_RECIPIENT_ROLES, lambda t: t.__setitem__("zz", {"dev"}),
+         "schema: PORT_RECIPIENT_ROLES row zz names the unknown port zz"),
+        ("campaigns of an unknown operation", OP_CAMPAIGN, lambda t: t.__setitem__("zzz", {"RA_eval"}),
+         "schema: OP_CAMPAIGN row zzz names the unknown operation zzz"),
+        ("an unknown campaign an operation may run under", OP_CAMPAIGN, lambda t: t["score"].add("RA_zz"),
+         "schema: OP_CAMPAIGN row score names the unknown run authorization RA_zz"),
+        ("an unknown dictionary handle", DICTIONARY_HANDLES, lambda t: t.add(X), unknown("DICTIONARY_HANDLES")),
+        ("an unknown record joiner", RECORD_JOINERS, lambda t: t.add(X), unknown("RECORD_JOINERS")),
+        ("an unknown operation on the reference alone", ON_REFERENCE, lambda t: t.add(X), unknown("ON_REFERENCE")),
+        ("an unknown receipt a consumer requires", RECEIPT_REQUIRED, lambda t: t.append(("A4.7", X)),
+         unknown("RECEIPT_REQUIRED")),
+        ("an unknown node of a selection panel", SELECTION_PANELS, lambda t: t.__setitem__("selV", t["selV"] + (X,)),
+         unknown("SELECTION_PANELS")),
+        ("a selection panel of an unknown operation", SELECTION_PANELS, lambda t: t.__setitem__("zz", ("F1s",)),
+         "schema: SELECTION_PANELS row zz names the unknown operation zz"),
+        ("an unknown candidate-producing operation", CANDIDATE_OPS, lambda t: t.add("zz"),
+         "schema: CANDIDATE_OPS row zz names the unknown operation zz"),
+        ("an unknown teacher operation", TEACHER_OPS, lambda t: t.add("zz"),
+         "schema: TEACHER_OPS row zz names the unknown operation zz"),
+        ("an unknown node kind no done edge may target", NO_DONE_TARGET_KINDS, lambda t: t.add("zz"),
+         "schema: NO_DONE_TARGET_KINDS row zz names the unknown node kind zz"),
+        ("a technical failure admitted as a valid record", VALID, lambda t: t.add("TECH"),
+         "schema: VALID disagrees with its exact reviewed domain"),
+        ("a decision value outside the four rulings", DECISION_VALUES, lambda t: t.add("TECH"),
+         "schema: DECISION_VALUES disagrees with its exact reviewed domain"),
+        ("an unknown batch output kind", BATCH_EMISSIONS, lambda t: t.add("zz_kind"),
+         "schema: BATCH_EMISSIONS row zz_kind names the unknown output kind zz_kind"),
+        ("a forward pass counted as a teacher query", TEACHER_OPS, lambda t: t.add("fwd"),
+         "schema: TEACHER_OPS disagrees with its exact reviewed domain"),
+        ("a receipt dropped from the kinds no done edge may target", NO_DONE_TARGET_KINDS,
+         lambda t: t.discard("receipt"), "schema: NO_DONE_TARGET_KINDS disagrees with its exact reviewed domain"),
+        ("a second record joiner (A1.1)", RECORD_JOINERS, lambda t: t.add("A1.1"),
+         "schema: RECORD_JOINERS disagrees with its exact reviewed domain"),
+        # N20-02 (p10 F2, review 3B): the row witnesses of S-12 and S-31, each one named schema refusal
+        ("a later-version row of None", RECURSIVE, lambda t: t.__setitem__("ARM_CKPT", None),
+         "schema: the RECURSIVE row ('ARM_CKPT', None) is not a typed input with its distinct later-version "
+         "producers"),
+        ("an unknown later-version producer", RECURSIVE, lambda t: t.__setitem__("ARM_CKPT", t["ARM_CKPT"] + [X]),
+         unknown("RECURSIVE")),
+        ("an unknown input with later versions", RECURSIVE, lambda t: t.__setitem__(X, list(t["ARM_CKPT"])),
+         unknown("RECURSIVE")),
+        ("an unknown producer of exclusive kinds", EXCLUSIVE, lambda t: t.__setitem__(X, list(t["H_CLAIM.qwen"])),
+         unknown("EXCLUSIVE")),
+        ("an unknown exclusive kind", EXCLUSIVE,
+         lambda t: t.__setitem__("H_CLAIM.qwen", t["H_CLAIM.qwen"][:1] + [X]), unknown("EXCLUSIVE")),
+        ("an unknown predecessor of a continuation", CONTINUES, lambda t: t.__setitem__("A3.2", (X,)),
+         unknown("CONTINUES")),
+        ("an unknown continuation", CONTINUES, lambda t: t.__setitem__(X, ("A3.1",)), unknown("CONTINUES")),
+        ("a contract dependency row of an unknown node", CT, lambda t: t["DEPS"].__setitem__(X, []),
+         unknown("contract DEPS row")),
+        ("a contract input row of an unknown node", CT,
+         lambda t: t["INPUTS"].__setitem__(X, {"kind": "x", "producers": []}), unknown("contract INPUTS row")),
+        ("a contract kind owned by an unknown node", CT, lambda t: t["KIND_OWNER"].__setitem__("zz", [X]),
+         unknown("contract KIND_OWNER row zz")),
+        ("a contract edge policy of an unknown consumer", CT,
+         lambda t: t["EDGE_POLICY"].__setitem__((X, "A1.1"), {"statuses": ["PASS"], "reason": "VALID_RECORD"}),
+         unknown("contract EDGE_POLICY consumer")),
+        ("a contract floor naming an unknown node", CT, lambda t: t["NODES"]["B1"].__setitem__("floor", X),
+         unknown("contract NODES floor B1")),
     ]
 
     def simulated():   # the simulator's refusal of the graph as it stands: its named schema message, or what it did
@@ -6154,6 +6601,20 @@ if __name__ == "__main__":
         return got == [want] and sim_got == want, "%s; simulate: %s" % (got[:2], sim_got)
     REBOUND_CASES.append(("a reviewed-register header table rebound to None", "REGISTER_HEADERS", lambda t: None,
                           "schema: REGISTER_HEADERS must be a dict, not NoneType"))
+    REBOUND_CASES.append(("an operand role given as None", "OPERAND_ROLE_SET", lambda t: t + (None,),
+                          "schema: the OPERAND_ROLE_SET row None is not an operand role name"))
+    REBOUND_CASES.append(("an operand role outside inventory 1A's nine", "OPERAND_ROLE_SET", lambda t: t + ("zz role",),
+                          "schema: OPERAND_ROLE_SET disagrees with its exact reviewed domain"))
+    for name in ("SELECTION_PANELS", "RECEIPT_REQUIRED", "CANDIDATE_OPS", "NO_DONE_TARGET_KINDS", "BATCH_EMISSIONS",
+                 "OPERAND_ROLE_SET", "TEACHER_OPS", "ON_REFERENCE", "FORBIDDEN_REACH", "DICTIONARY_HANDLES",
+                 "RECORD_JOINERS",   # p09 F2's witnesses: each rule-body table rebound to None
+                 # and every reviewed vocabulary a rule body reads as a domain (S-31)
+                 "OP_UNIVERSE", "RA", "MODEL_OPS", "DATA_OPS", "SCREENING_OPS", "MODEL_PREREQ", "SCHED_FREE_ORACLE",
+                 "KEY_NAMES", "TEACHER_DEPENDENT", "CANDIDATE_DATA", "ASSET_CLASSES", "MODEL_CLASSES", "MEMBERSHIP",
+                 "NEUTRAL", "RETENTION_BY_ROLE", "COMPOSITE_FORMS"):
+        REBOUND_CASES.append(("the table %s rebound to None" % name, name, lambda t: None,
+                              "schema: the oracle table %s must be a %s, not NoneType"
+                              % (name, type(globals()[name]).__name__)))
     for what, name, make, want in REBOUND_CASES:
         report("A malformed oracle or contract row is exactly one named schema error, never read: %s" % what,
                *guarded([], lambda name=name, make=make, want=want: rebound(name, make, want)))
@@ -6280,6 +6741,10 @@ if __name__ == "__main__":
             fn(g, c)
             return dict(G=g, ct=c)
         return built(make)
+    PRIOR_T4FAIL = built(lambda: simulate(forced={"T4": "FAIL"}))   # a version that issued no T4 award
+    # LFM2's primary score technically exhausted: still live (its conversion passed), or operationally disposed
+    PRIOR_LIVE_TECH = built(lambda: simulate(forced={"A5.lfm2.score": TECH}))
+    PRIOR_DISPOSED_TECH = built(lambda: simulate(forced={"A5.lfm2.score": TECH, "DISP.lfm2": OPERATIONAL}))
     UNCONDITIONAL_DECISION = built(lambda: next(k for k in sorted(N) if N[k]["kind"] == "decision"
                                                 and k not in CONDITIONAL))
     FIXTURES = [   # (ID, fixture, what it attempts, the refusal it must raise: rule and node)
@@ -6631,6 +7096,41 @@ if __name__ == "__main__":
         ("FX-AW5", dict(awards={"T8": "v" + "1" * 5000}, prior=PRIOR_DEFAULT),
          "a T8 award version too long to convert to an integer",
          "the T8 award of version v1111"),
+        # N20-02 (p10 F2): every refusal branch of the repaired simulator keeps a regression fixture
+        ("FX-N20-02-01", dict(prior=PRIOR_DISPOSED_TECH,
+                              primary_retries={"A5.lfm2.score": "registered_remaining_attempt"}),
+         "a primary retry after its exhausted technical attempt's request was operationally disposed",
+         "primary retry A5.lfm2.score has no live exhausted-technical attempt with remaining authority"),
+        ("FX-N20-02-02", dict(start_fixtures={"A4.4armReduced": "P1"}),
+         "the frozen reduced raw lane started from P1",
+         "the frozen reduced raw lane starts from RTN only"),
+        ("FX-N20-02-03", dict(start_fixtures={"A4.6": "P6"}),
+         "the common start of A4.6 chosen outside START_SEL's kinds",
+         "START_SEL for A4.6 selects a canonical floor or P1, not P6"),
+        ("FX-N20-02-04", dict(start_fixtures={"A4.5train": "P0rtn"}),
+         "a start fixture on a node that has no registered start route",
+         "unregistered start fixture A4.5train=P0rtn"),
+        ("FX-N20-02-05", dict(start_fixtures={"A4.6": "P1", "A4.7": "P0cov"}),
+         "two common-start consumers given different starts",
+         "conflicting fixture choices for the one issued START_SEL certificate"),
+        ("FX-N20-02-06", dict(prior=PRIOR_DEFAULT, forced={"INIT.lfm2": "FAIL"}),
+         "a later version forces work for an already disposed primary request",
+         "a later version attempts work for an already disposed primary request: INIT.lfm2"),
+        ("FX-N20-02-07", dict(prior=PRIOR_DEFAULT, terminal_first={"DISP.lfm2": "owner_stop"}),
+         "a later version's terminal-first control on an inherited primary disposition",
+         "a later version rewrites issued primary disposition DISP.lfm2"),
+        ("FX-N20-02-08", dict(prior=PRIOR_T4FAIL, awards={"T4": "v1"}),
+         "the award of an existing version that never issued it",
+         "the T4 award of version v1 was never issued"),
+        ("FX-N20-02-09", malformed(lambda g, c: (add(g, "SCREEN", "ADMIT_D"), c.update(derive(g, DECL, c)))),
+         "a producer loop with its snapshot regenerated, entered directly (review 3B: never a valid-looking schedule)",
+         "producer loop: an input's producer rests on the input outside its registered recursive versions"),
+        ("FX-N20-02-10", malformed(lambda g, c: add(g, "SCREEN", "ADMIT_D")),
+         "a producer loop as submitted, entered directly",
+         "conformance: dependencies of SCREEN differ from the contract"),
+        ("FX-N20-02-11", dict(prior=PRIOR_LIVE_TECH, primary_retries={"A5.lfm2.conv": "registered_remaining_attempt"}),
+         "a primary retry of a conversion attempt that passed, its request still live",
+         "primary retry A5.lfm2.conv has no live exhausted-technical attempt with remaining authority"),
     ]
     FIXTURE_REASONS = {
         'FX-01': 'NOT_OPTIONAL',
@@ -6683,6 +7183,17 @@ if __name__ == "__main__":
         'FX-AW3': 'BAD_AWARD',
         'FX-AW4': 'AWARD_NOT_ISSUED',
         'FX-AW5': 'AWARD_NOT_ISSUED',
+        'FX-N20-02-01': 'BAD_RETRY',
+        'FX-N20-02-02': 'BAD_START',
+        'FX-N20-02-03': 'BAD_START',
+        'FX-N20-02-04': 'BAD_START',
+        'FX-N20-02-05': 'START_CONFLICT',
+        'FX-N20-02-06': 'CLOSED_REQUEST',
+        'FX-N20-02-07': 'INHERITED_REWRITE',
+        'FX-N20-02-08': 'AWARD_NOT_ISSUED',
+        'FX-N20-02-09': 'DECLARATION',
+        'FX-N20-02-10': 'DECLARATION',
+        'FX-N20-02-11': 'BAD_RETRY',
         'FX-C4': 'INFEASIBILITY_EVIDENCE',
         'FX-C6': 'NO_CHECKPOINT',
         'FX-C6b': 'NO_CHECKPOINT',
@@ -7016,12 +7527,12 @@ if __name__ == "__main__":
         for obj in sorted(OBJECTIVES):
             sel, var = route(obj)
             s = sv(mapfail, var, selected=sel)
-            S.append(("N11-01: the plain confirmation under %s, with every map-track task failed, is trained and "
-                      "scored" % obj, ran("A4.5train", s) and ran("A4.5score", s) and ran("A5.lfm2.score", s)
+            S.append(("N11-01: the plain confirmation under %s, with every map-track task beyond the B1, B2 and B3 "
+                      "foundations failed, is trained and scored" % obj, ran("A4.5train", s) and ran("A4.5score", s) and ran("A5.lfm2.score", s)
                       and ran("A4.startgen", s) and ran("A4.startP6", s)))
         s = sv(mapfail)
-        S.append(("N11-01: with every map-track task failed, early recovery, both recovery confirmations, the proxy "
-                  "pilots, the race's reserve audit and T3 still run",
+        S.append(("N11-01: with every map-track task beyond the B1, B2 and B3 foundations failed, early recovery, both "
+                  "recovery confirmations, the proxy pilots, the race's reserve audit and T3 still run",
                   all(ran(k, s) for k in ("A3.3early", "A3.1", "A3.confirm.prism", "A3.confirm.boole", "A4.3",
                                           "A4.4audit", "T3", "A5.check350"))))
         s = sv({"B8.all": "FAIL"})
@@ -7373,6 +7884,637 @@ if __name__ == "__main__":
         closure_matrices()
     except Exception as e:
         report("P1-08 closure matrices run on the graph as declared", False, repr(e))
+
+    # ------------------------------------------------ the returned and new entries' regression cases (S-12, S-31,
+    # FR-317, FR-319, N20-01 to N20-03), each named by its closure-ledger entry and kept with its positive control
+    def refusal(**kw):   # the simulator's refusal of a fixture as (code, message), or ("accepted", the schedule)
+        try:
+            return "accepted", simulate(**kw)
+        except PlanningRefusal as e:
+            return e.code, str(e)
+
+    def case(entry, name, tables, body):
+        report(entry + ": " + name, *guarded(tables, body))
+
+    def asset_key_renamed():   # p09 F1: the register stage never throws away the catalogue's named errors
+        ta = CAT["TASK_ASSETS"]
+        ta["B4p_"] = ta.pop("B4p")
+        got = full_check(N, DECL, CT, None)
+        return (any("the model task B4p_ has no asset record" in x for x in got)
+                and "reviewed operand: the catalogue TASK_ASSETS row B4p_ names no node of the graph" in got
+                and not any(x.startswith("EXCEPTION") for x in got)), got[:4]
+    case("S-12", "a misspelt catalogue TASK_ASSETS key (B4p to B4p_) is refused by the catalogue's and the register's named "
+        "errors, never an exception", [CAT], asset_key_renamed)
+
+    def asset_key_added():
+        CAT["TASK_ASSETS"]["BOGUS"] = (("A1.1",), False, "development evidence")
+        got = full_check(N, DECL, CT, None)
+        return (any("the model task BOGUS has no asset record" in x for x in got)
+                and "reviewed operand: the catalogue TASK_ASSETS row BOGUS names no node of the graph" in got
+                and not any(x.startswith("EXCEPTION") for x in got)), got[:4]
+    case("S-12", "an unknown catalogue TASK_ASSETS key is refused by name, never an exception", [CAT], asset_key_added)
+
+    def header_contract_row_removed():   # p40 F2: the header contract's own source loses a row
+        orig = globals()["_required_register_headers"]
+
+        def fewer():
+            d = orig()
+            d.pop("reviewed-scopes.tsv")
+            return d
+        globals()["_required_register_headers"] = fewer
+        REGISTER_HEADERS.pop("reviewed-scopes.tsv")
+        try:
+            got, sim_got = full_check(N, DECL, CT, None), refusal()
+        finally:
+            globals()["_required_register_headers"] = orig
+        want = ("schema: the header contract (_required_register_headers) registers no header for reviewed-scopes.tsv, "
+                "which the register stage reads")
+        return got == [want] and sim_got == ("DECLARATION", want), (got[:2], sim_got)
+    case("S-31", "a row deleted from the register header contract's own source (with its binding) is one named refusal in the "
+        "checker and the simulator, never an exception", [REGISTER_HEADERS], header_contract_row_removed)
+
+    def register_edited(fn, edit):   # p07 F5: a register's exact bytes are part of the recorded contract identity
+        orig = globals()["_plan_bytes"]
+        globals()["_plan_bytes"] = lambda f: edit(orig(f)) if f == fn else orig(f)
+        try:
+            got = full_check(N, DECL)
+        finally:
+            globals()["_plan_bytes"] = orig
+        want = "reviewed register %s changed without a recorded amendment (contract.sha256)" % fn
+        return (want in got and not any(x.startswith("EXCEPTION") for x in got)
+                and all(x == want or not x.startswith("reviewed register") for x in got)), got[:3]
+
+    def drop_line(n):
+        return lambda b: b"\n".join(x for i, x in enumerate(b.split(b"\n")) if i != n)
+    report("FR-319: every reviewed register is recorded with the contract (contract.sha256), and the registers as "
+           "they stand match their record", not register_record_errors(), str(register_record_errors()[:2]))
+    for fn, name, edit in (
+            ("reviewed-source-claims.tsv", "its first source claim deleted", drop_line(1)),
+            ("reviewed-source-claims.tsv", "a source claim's pass relation weakened to ancestor",
+             lambda b: b.replace(b"\tpass\t", b"\tancestor\t", 1)),
+            ("reviewed-dependencies.tsv", "its first dependency row deleted", drop_line(1)),
+            ("reviewed-scopes.tsv", "its first scope row deleted", drop_line(1)),
+            ("reviewed-operands.tsv", "its first operand row deleted", drop_line(1)),
+            ("research-citation-register.json", "one byte changed", lambda b: b.replace(b'"', b"'", 1)),
+            ("research-amendments.json", "one byte changed", lambda b: b.replace(b'"', b"'", 1))):
+        report("FR-319: %s with %s is refused by name until it is deliberately re-recorded" % (fn, name),
+               *guarded([], lambda fn=fn, edit=edit: register_edited(fn, edit)))
+
+    def through_checker(fn, edit):   # full_check on the plan files as read, one file edited in memory
+        orig = globals()["_plan_bytes"]
+        globals()["_plan_bytes"] = lambda f: edit(orig(f)) if f == fn else orig(f)
+        try:
+            return full_check(N, DECL)
+        finally:
+            globals()["_plan_bytes"] = orig
+
+    def wrong_test_cell():   # the register stage reads the register's own bytes and judges its test column
+        got = through_checker("reviewed-scopes.tsv", lambda b: b"\n".join(
+            x + b"; mutation X" if x.startswith(b"A1.1\t") else x for x in b.split(b"\n")))
+        want = "reviewed test: reviewed-scopes.tsv row A1.1 names "
+        return (any(x.startswith(want) and "mutation X" in x for x in got)
+                and not any(x.startswith("EXCEPTION") for x in got)), got[:3]
+    case("FR-319 (ruling A)", "a register row whose test cell names a test that does not hold for it (A1.1's scope row "
+         "with '; mutation X') is refused by full_check by name", [], wrong_test_cell)
+
+    def duplicate_heading():   # the source stage reads the plan file's own bytes and refuses an ambiguous heading
+        got = through_checker("shared-rules.md", lambda b: b + b"\n#### D8 duplicate heading\n")
+        want = "reviewed source: shared-rules.md#D8: ambiguous: 2 headings match"
+        return (any(x.startswith(want) for x in got) and not any(x.startswith("EXCEPTION") for x in got)), got[:3]
+    case("FR-319", "a register source whose heading a second heading of the plan file repeats (shared-rules D8) is "
+         "refused by full_check by name as ambiguous", [], duplicate_heading)
+
+    def register_missing():   # a missing register is named by its plan-relative name and condition, never a path
+        orig = globals()["_plan_bytes"]
+
+        def gone(f):
+            if f == "reviewed-scopes.tsv":
+                raise FileNotFoundError(2, "No such file or directory", str(Path(__file__).with_name(f).resolve()))
+            return orig(f)
+        globals()["_plan_bytes"] = gone
+        try:
+            got = full_check(N, DECL)
+        finally:
+            globals()["_plan_bytes"] = orig
+        root = str(Path(__file__).resolve().parents[2])
+        return ("schema: reviewed register reviewed-scopes.tsv is missing" in got
+                and not any(root in x or x.startswith("EXCEPTION") for x in got)), got[:3]
+    case("S-31", "a missing register is one named refusal giving its plan-relative name and condition, never the "
+         "exception's text or an absolute path", [], register_missing)
+
+    def claim_off_its_endpoints():   # a source claim whose cited line names only its target is refused by name
+        orig = globals()["_plan_bytes"]
+        tsv = orig("reviewed-source-claims.tsv").decode("utf-8").split("\n")
+        first = tsv[1].split("\t")
+        tsv[1] = "\t".join([first[0], "map-track.md", "Post-role validation needs ROLE_SET, SITES.qwen, B7native, B7cov, B3"]
+                           + first[3:])
+        globals()["_plan_bytes"] = lambda f: "\n".join(tsv).encode() if f == "reviewed-source-claims.tsv" else orig(f)
+        try:
+            got = source_claim_errors(N)
+        finally:
+            globals()["_plan_bytes"] = orig
+        want = "reviewed source claim: %s's cited line does not name %s" % (first[0], first[3])
+        return want in got and claim_names("A5.{f}.conv and CALIB_T.{f}", "A5.lfm2.conv") and claim_names(
+            "D3/D5/D15", "D5") and not claim_names("B3.parity and A3.3early.fixed", "B3") and not claim_names(
+            "A3.3early.fixed", "A3.3early"), got[:2]
+    case("FR-319", "a source claim whose cited line does not name its consumer is refused by name; a family template names its "
+        "family node and a longer name never names a shorter one", [], claim_off_its_endpoints)
+
+    def selector_candidate_with_profile():   # review 3B: an unregistered SELECTORS candidate given a profile
+        SELECTORS["A3.confirm.boole"][X] = "A3.sel.boole"
+        TEMPLATE_PROFILES[X] = ("kl",)
+        got, sim_got = full_check(N, DECL, CT, None), simulated()
+        return got == [unknown("SELECTORS")] and sim_got == unknown("SELECTORS"), (got[:2], sim_got)
+    case("N20-02", "an unregistered SELECTORS candidate that is given a profile is one named schema refusal in the checker and "
+        "the simulator", [SELECTORS, TEMPLATE_PROFILES], selector_candidate_with_profile)
+
+    def closed_primary():   # FR-332: disposed family work never reruns in a later version; live work does
+        later = simulate(prior=PRIOR_DEFAULT)
+        live = simulate(prior=simulate(forced={"A5.lfm2.score": TECH}))
+        family = ({"A5.lfm2" + s for s in (".conv", ".score", ".gen", ".desc")}
+                  | {x + "lfm2" for x in ("RAW_ASM.", "VA_DESC.", "INIT.", "CKPT.", "ONGEN.", "ONDESC.")}
+                  | {"TDATA.lfm2." + c for c in COMPONENTS_V})
+        rerun = sorted(k for k in family if k in later)
+        return (PRIOR_DEFAULT.get("DISP.lfm2") == "SCIENTIFIC" and not rerun and "INIT.lfm2" in live
+                and later.inherited.get("A5.lfm2.score") == "PASS"), "rerun %s; live control %s" % (
+                    rerun[:4], live.get("INIT.lfm2"))
+    case("N20-02", "a later version reruns none of a disposed primary request's family work, while a live (undisposed) request's "
+        "work runs again (the control)", [], closed_primary)
+
+    def live_retry():   # BAD_RETRY's control: a live, technically exhausted primary attempt is retried and reruns
+        sched = simulate(prior=PRIOR_LIVE_TECH, primary_retries={"A5.lfm2.score": "registered_remaining_attempt"})
+        return (PRIOR_LIVE_TECH.get("A5.lfm2.score") == TECH and PRIOR_LIVE_TECH.get("DISP.lfm2") is None
+                and sched.get("A5.lfm2.score") == "PASS"), (PRIOR_LIVE_TECH.get("A5.lfm2.score"),
+                                                            sched.get("A5.lfm2.score"))
+    case("N20-02", "a retry of a live primary attempt that was technically exhausted (its request undisposed) is "
+         "accepted and the score runs again (the control of FX-N20-02-01 and FX-N20-02-11)", [], live_retry)
+
+    def common_start():   # the START_SEL repair: A4.6 and A4.7 bind the one issued START_SEL certificate
+        sk = simulate(start_fixtures={"A4.6": "P1"}).history[-1]["start_kinds"]
+        sk0 = simulate().history[-1]["start_kinds"]
+        return (sk.get("A4.startsel") == sk.get("A4.6") == sk.get("A4.7") == "P1"
+                and sk0.get("A4.startsel") == sk0.get("A4.6") == sk0.get("A4.7") is not None), (dict(sk), dict(sk0))
+    case("N20-02", "both common-start consumers (A4.6, A4.7) bind the one issued START_SEL certificate, chosen or by default",
+        [], common_start)
+
+    def history_start_check():   # an issued history whose common-start consumer leaves START_SEL is malformed
+        s = simulate(start_fixtures={"A4.6": "P1"})
+        control = refusal(prior=s)[0]
+        h = s.history
+        last = dict(h[-1])
+        last["start_kinds"] = MappingProxyType(dict(h[-1]["start_kinds"], **{"A4.6": "P0cov"}))
+        s.history = h[:-1] + (MappingProxyType(last),)
+        got = refusal(prior=s)
+        return control == "accepted" and got == (
+            "PRIOR_MALFORMED", "the prior fixture is malformed: its history common-start consumer does not bind "
+            "START_SEL at v1"), (control, got)
+    case("N20-02", "an earlier version whose history moves A4.6 off the START_SEL certificate is refused as malformed; the issued "
+        "history itself continues (the control)", [], history_start_check)
+
+    def four_stages():   # FR-318: at most four cumulative stages, the first included
+        s = simulate(variants={"A4.4armN": "kl"}, selected={"A4.5train": "A4.4armN"})
+        lens = [len(s.recipes.get("A4.4armN", ()))]
+        for _ in range(2):
+            s = simulate(prior=s, predecessors={"A4.4armN": "A4.4armN"}, variants={"A4.4armN": "kl"})
+            lens.append(len(s.recipes.get("A4.4armN", ())))
+        got = refusal(prior=s, predecessors={"A4.4armN": "A4.4armN"}, variants={"A4.4armN": "kl"})
+        return lens == [2, 3, 4] and got == ("CONTINUATION_CHAIN", "continuation A4.4armN names itself without a "
+                                             "strictly earlier certified stage below the four-stage limit"), (lens, got)
+    case("N20-02", "a self-continuation chain reaches its fourth cumulative stage and a fifth is refused (CONTINUATION_CHAIN)", [],
+        four_stages)
+
+    def stage_records():   # binding_records: an issued prior-stage binding of more than four stages is refused
+        s = simulate(variants={"A4.4armN": "kl"}, selected={"A4.5train": "A4.4armN"})
+        s = simulate(prior=s, predecessors={"A4.4armN": "A4.4armN"}, variants={"A4.4armN": "kl"})
+        s = simulate(prior=s, predecessors={"A4.4armN": "A4.4armN"}, variants={"A4.4armN": "kl"})
+        h = s.history + (MappingProxyType(dict(s.history[-1], version="v4")),)   # a distinct later record
+        three, four = h[1]["stage_checkpoints"]["A4.4armN"], h[2]["stage_checkpoints"]["A4.4armN"]
+
+        def fake(rec, ver):
+            return type("Issued", (), dict(history=h, recipes={"A4.4armN": rec}, planned={}, bindings={
+                "prior_stages": {"A4.4armN": ("A4.4armN", ver)}, "keys": {}, "confirmations": {}, "later": {}}))
+        ok4, bad5 = binding_records(fake(three + ("kl",), "v2")), binding_records(fake(four + ("kl",), "v3"))
+        return len(three) == 3 and len(four) == 4 and not ok4 and bool(bad5), (ok4, bad5)
+    case("N20-02", "an issued binding of a fourth stage on its exact earlier checkpoint holds, and a fifth stage is refused by the "
+        "issued-record check", [], stage_records)
+
+    def calibration_port():   # FR-320: the family calibration port waits only for a calibration-based start
+        got = {}
+        for start in ("P0rtn", "P0cov", "P1", "P6"):
+            s = simulate(start_fixtures={"A4.4arm0": start}, selected={"A4.5train": "A4.4arm0"},
+                         forced={"CALIB_T.lfm2": BLOCKED})
+            got[start] = (s.history[-1]["F2_start"], s.get("A5.lfm2.conv"), s.get("A5.lfm3.conv"))
+        return got == {"P0rtn": ("P0rtn", "PASS", "PASS"), "P0cov": ("P0cov", None, "PASS"),
+                       "P1": ("P1", None, "PASS"), "P6": ("P6", "PASS", "PASS")}, got
+    case("N20-02", "with LFM2's calibration split blocked, LFM2's transfer waits under a P0cov or P1 freeze and runs under a P0rtn "
+        "or P6 freeze; LFM3's runs throughout", [], calibration_port)
+
+    def transfer_start():   # every F2-keyed transfer and replica records the frozen first qualification's start
+        s = simulate(start_fixtures={"A4.4arm0": "P1"}, selected={"A4.5train": "A4.4arm0"})
+        h = s.history[-1]
+        keyed = {k: v for k, v in h["start_kinds"].items() if k.startswith(("A5.", "A6."))}
+        s0 = simulate().history[-1]
+        return (h["FIRST_QUAL_start"] == h["F2_start"] == "P1" and keyed.get("A5.lfm2.conv") == "P1"
+                and set(keyed.values()) == {"P1"} and s0["start_kinds"].get("A5.lfm2.conv") == s0["F2_start"]), keyed
+    case("N20-02", "each family transfer records the start F2 froze (P1 here; the default start in the control)", [],
+        transfer_start)
+
+    def freeze_on_parent_measurement():   # p38 F1: B13freeze must not rest on B4p, by the oracle itself
+        g, dl, c = copy.deepcopy(N), copy.deepcopy(DECL), copy.deepcopy(CT)
+        add(g, "B13freeze", "B4p")
+        c.update(derive(g, dl, c))
+        got = full_check(g, dl, c, None)
+        return "oracle: B13freeze must not rest on B4p" in got and ("B13freeze", "B4p") in INDEPENDENT, got[:3]
+    case("N20-01", "B4p added as a pass prerequisite of B13freeze, the snapshot regenerated, is refused by the independence "
+        "oracle", [], freeze_on_parent_measurement)
+
+    def p1_floor_edge():   # conversion A4.2, X1: P1's fixed-checkpoint D screen reads the numerical floor by its own edge
+        g, dl, c = copy.deepcopy(N), copy.deepcopy(DECL), copy.deepcopy(CT)
+        drop(g, "A4.2", "B3")
+        c.update(derive(g, dl, c))
+        got = full_check(g, dl, c, None)
+        return ("catalogue: A4.2 must read B3 through its own direct pass edge" in got
+                and any(d["on"] == "B3" and d["need"] == P for d in N["A4.2"]["deps"])), got[:3]
+    case("N20-03", "A4.2 without its direct B3 edge (the floor still an ancestor through A4.1cov), the snapshot regenerated, is "
+        "refused by name", [], p1_floor_edge)
+
+    def requirement_tests(rows):   # each dependency row's requirements: exactly those its edge's removal breaks
+        req = {}
+        for rid, nd, comp, mode, _ in REQUIREMENTS:
+            req.setdefault((nd, comp), []).append((rid, mode))
+        wrong = []
+        for r in rows["reviewed-dependencies.tsv"]:
+            k, x, rel = r[:3]
+            listed = [t[len("requirement "):] for t in r[-1].split("; ") if t.startswith("requirement ")]
+            want = set()
+            for rid, mode in req.get((k, x), ()) if rel in (P, C, D) else ():
+                if mode == ("evidence" if rel == D else "rests"):
+                    g = dict(N)
+                    g[k] = dict(N[k], deps=[e for e in N[k]["deps"] if not (e["on"] == x and e["need"] == rel)])
+                    if x not in walk(g, k, {}, RECURSIVE, CAP if mode == "rests" else EVID):
+                        want.add(rid)
+            if listed != sorted(want):
+                wrong.append((k, x, rel, listed, sorted(want)))
+        return wrong
+    regs, rerr = load_registers()
+    named_tests = [] if rerr else register_test_errors(regs, N) + requirement_tests(regs)
+    report("FR-319 (ruling A): every row of the three reviewed registers names its regression tests, exactly those "
+           "that hold for it: the register comparison and record, its catalogue, role-pin and operand-contract pins, the "
+           "source claims asserting its edge, and the requirements its edge's removal breaks (%d rows)"
+           % sum(len(v) for v in regs.values()), not rerr and not named_tests, str((rerr + named_tests)[:2]))
+
+    def amended(fn, width, key, edit):   # an in-memory copy of the registers with one row's test cell edited
+        rows2 = dict(regs)
+        rows2[fn] = [tuple(r[:-1]) + (edit(r[-1]),) if (tuple(r[:width]) if width > 1 else r[0]) == key else r
+                     for r in regs[fn]]
+        return rows2
+    for name, rows2, judge in (
+            ("a requirement the edge's removal does not break (P1X1 on A4.2's direct B3 edge; the floor is still "
+             "reached through A4.1cov)", lambda: amended("reviewed-dependencies.tsv", 3, ("A4.2", "B3", P),
+                                                         lambda t: t + "; requirement P1X1"),
+             lambda rows: bool(requirement_tests(rows))),
+            ("a requirement removed from the row whose edge it needs (T3e on T3's A4.4audit record)",
+             lambda: amended("reviewed-dependencies.tsv", 3, ("T3", "A4.4audit", D),
+                             lambda t: "; ".join(x for x in t.split("; ") if not x.startswith("requirement "))),
+             lambda rows: bool(requirement_tests(rows))),
+            ("a catalogue interface pin left out (A4.2's ADMIT_D edge)",
+             lambda: amended("reviewed-dependencies.tsv", 3, ("A4.2", "ADMIT_D", P), lambda t: "register"),
+             lambda rows: bool(register_test_errors(rows, N))),
+            ("a requirement that binds another edge (T3 named on A4.2's ADMIT_D edge)",
+             lambda: amended("reviewed-dependencies.tsv", 3, ("A4.2", "ADMIT_D", P), lambda t: t + "; requirement T3"),
+             lambda rows: bool(register_test_errors(rows, N))),
+            ("a role pin left out (RULER_ITEMS)",
+             lambda: amended("reviewed-scopes.tsv", 1, "RULER_ITEMS", lambda t: "register; catalogue signature"),
+             lambda rows: bool(register_test_errors(rows, N))),
+            ("a comparison subject claimed for an admitted-data operand (ADMIT_D of A4.2)",
+             lambda: amended("reviewed-operands.tsv", 2, ("A4.2", "ADMIT_D"), lambda t: t + "; comparison subject"),
+             lambda rows: bool(register_test_errors(rows, N))),
+            ("an unregistered test word", lambda: amended("reviewed-scopes.tsv", 1, "A1.1", lambda t: t + "; mutation X"),
+             lambda rows: bool(register_test_errors(rows, N)))):
+        report("FR-319 (ruling A): a register row's test cell naming %s is refused" % name,
+               *guarded([], lambda rows2=rows2, judge=judge: (not rerr and judge(rows2()), "")))
+
+    fr330 = research_citation_errors()   # FR-330: a revision never passes while the citation index has drifted
+    report("FR-330: the research citation and erratum index validates against this repository by its own validator "
+           "(research_citations.py), one named check of the suite", not fr330, str(fr330[:2]))
+
+    def fr330_edited(edit):   # the repository's own registers, one reviewed row removed in memory, judged as submitted
+        reg = json.loads(Path(__file__).with_name("research-citation-register.json").read_text())
+        amd = json.loads(Path(__file__).with_name("research-amendments.json").read_text())
+        edit(reg, amd)
+        got = research_citation_errors(reg, amd)
+        return not fr330 and bool(got) and got[0].startswith("FR330 refused: FR330_"), got[:1]
+    for name, edit in (("its first reviewed (citation, erratum) disposition deleted",
+                        lambda reg, amd: reg.__setitem__("disposition", reg["disposition"][1:])),
+                       ("its first registered erratum block deleted",
+                        lambda reg, amd: amd.__setitem__("amendments", amd["amendments"][1:]))):
+        report("FR-330: the citation index with %s is refused by its named FR330 code (the index as it stands "
+               "passing)" % name,
+               *guarded([], lambda edit=edit: fr330_edited(edit)))
+
+    def fr330_fixture_cases():
+        """FR-330's own named refusals on a synthetic fixture tree (the self-contained part of the citation index's
+        witness): the census forms, the reviewed fixture as the positive control, then each mutant refused by its
+        own stable code. Returns (label, expected code or None for acceptance, (ok, detail)) for each case."""
+        rc = _research_citations()
+        out = []
+
+        def expect(label, fn, code):
+            try:
+                got = fn()
+            except rc.FR330Error as e:
+                out.append((label, code, (e.code == code, str(e)[:200])))
+                return
+            except Exception as e:   # any other exception is an unnamed refusal, never a pass
+                out.append((label, code, (False, "unnamed %s: %s" % (type(e).__name__, e))))
+                return
+            out.append((label, code, (code is None, "accepted: %s" % (got,))))
+        with tempfile.TemporaryDirectory() as tmp:
+            F = Path(tmp) / "fixture"
+
+            def put(rel, text):
+                p = F / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            put("PLAN.md", "# Plan\nU6: the block converts at 85% to 87% in two papers (`docs/research/batch-7-findings.md`)."
+                "\nS1. Source (`docs/research/batch-7-findings.md`).\nSee S1 for the count.\n")
+            put("README.md", "# Readme\n")
+            put("docs/ideas.md", "# Ideas\n| I1 | T1a odds 90% (`research/other-record.md`, line 2) |\n")
+            put("docs/plans/shared-rules.md", "# Rules\nRead batches 6 to 7 and the rulings of round 2.\n")
+            put("docs/plans/map-track.md", "# Map\nSections are cited as \"first, 1D\".\n- Rests on: first, 1D.\n")
+            put("docs/plans/closure-ledger.md", "# Ledger\n\n| ID | Raised | Defect | Status | Fix | Test |\n"
+                "|---|---|---|---|---|---|\n| N18-03 | x | y | FIXED | z | t |\n| FR-330 | x | y | FIXED | z | t |\n")
+            put("docs/research/batch-7-findings.md", "# B7\nThree published models at 85%.\n\n**Erratum (consensus 18).** "
+                "Two papers, not three published models.\n")
+            put("docs/research/batch-6-findings.md", "# B6\nNothing corrected.\n")
+            put("docs/research/rulings-2-comparison.md", "# R2\n\n**Erratum (consensus 18).** Line 2: nine times in ten.\n")
+            put("docs/research/other-record.md", "# Other\nPreviously received 90%.\n")
+            put("docs/research/consensus-2.md", "# C2\n\n**Erratum (consensus 18).**\n\n- `other-record.md`, line 2: no "
+                "earlier record gives 90%.\n")
+            put("docs/research/consensus-18.md", "# C18\n\n- Erratum blocks labelled \"Erratum (consensus 18)\", in 50 "
+                "records: a change list, not an erratum.\n")
+            put("docs/research/batch-15-findings.md", "# B15\n\n## 1D. Ledger\n\n- Point one.\n  - **Erratum (consensus "
+                "16).** Inline correction.\n  - Section 3C.\n- Original point after the inline erratum.\n\n## Erratum "
+                "(consensus 19): section 2D\n\nCorrected statement.\n")
+            REQ = {"N18-03": {"batch-15-findings.md"}}
+            route = {r["file"]: r["research"] for r in rc.census(F)}
+            blocks = rc.amendment_census(F)
+            inline = [b for b in blocks if Path(b["research"]).name == "batch-15-findings.md" and b["line"] == 6]
+            out.append(("the census indexes a plural range, a rulings round and map-track's own convention, skips a "
+                        "change-list bullet and bounds an inline erratum", None, (
+                            "docs/research/batch-6-findings.md" in route.get("docs/plans/shared-rules.md", ())
+                            and "docs/research/rulings-2-comparison.md" in route.get("docs/plans/shared-rules.md", ())
+                            and "docs/research/batch-15-findings.md" in route.get("docs/plans/map-track.md", ())
+                            and not any(Path(b["research"]).name == "consensus-18.md" for b in blocks)
+                            and len(inline) == 1 and inline[0]["end"] == 6, str(route)[:200])))
+            reg, amd = rc.candidate(F)
+            expect("a fresh regenerated candidate, never reviewed", lambda: rc.validate(F, reg, amd, REQ),
+                   "FR330_ERRATUM_UNREVIEWED")
+            corr = {
+                ("batch-7-findings.md", 4): ([{"record": "docs/research/batch-7-findings.md", "place": "line 2",
+                                               "statement": "two papers, not three"}], ["three published models"]),
+                ("rulings-2-comparison.md", 3): ([{"record": "docs/research/rulings-2-comparison.md", "place": "line 2",
+                                                   "statement": "nine times in ten"}], []),
+                ("consensus-2.md", 3): ([{"record": "docs/research/other-record.md", "place": "line 2",
+                                          "statement": "no earlier record gives 90%"}], []),
+                ("batch-15-findings.md", 6): ([{"record": "docs/research/batch-15-findings.md", "place": "section 1D",
+                                                "statement": "inline correction"}], []),
+                ("batch-15-findings.md", 10): ([{"record": "docs/research/batch-15-findings.md", "place": "section 2D",
+                                                 "statement": "corrected statement"}], [])}
+            for a in amd["amendments"]:
+                a["corrects"], a["stale"] = corr[(Path(a["research"]).name, a["line"])]
+            reg, amd2 = rc.candidate(F, None, amd)
+            out.append(("a citation reaches an erratum written in another record through the record it corrects", None,
+                        ([r["research"] for r in reg["disposition"] if r["file"] == "docs/ideas.md"][:1]
+                         == ["docs/research/consensus-2.md"], "")))
+            for r in reg["disposition"]:
+                if r["file"] == "PLAN.md" and r["line"] == 2 and r["research"].endswith("batch-7-findings.md"):
+                    r.update(outcome="CORRECTED", note="states the corrected count", quote="in two papers")
+                else:
+                    r.update(outcome="NOT_AFFECTED", note="does not state the claim corrected at %s:%s (%s)" % (
+                        Path(r["research"]).name, r["erratum_line"], r["file"]))
+            amd2["ledger_bindings"] = [{"id": "N18-03", "research": "docs/research/batch-15-findings.md",
+                                        "erratum_sha256": next(a["sha256"] for a in amd2["amendments"] if a["line"] == 10),
+                                        "reuses": sorted(({"file": r["file"], "sha256": r["citation_sha256"],
+                                                           "occurrence": r["occurrence"]} for r in reg["disposition"]
+                                                          if r["research"].endswith("batch-15-findings.md")
+                                                          and r["erratum_line"] == 10),
+                                                         key=lambda x: (x["file"], x["sha256"], x["occurrence"])),
+                                        "scope": "fixture"}]
+            GOOD = (reg, amd2)
+            expect("the reviewed fixture (the positive control)", lambda: rc.validate(F, *GOOD, REQ), None)
+
+            def mut_reg(label, change, code):
+                r = copy.deepcopy(GOOD[0])
+                change(r)
+                expect(label, lambda: rc.validate(F, r, GOOD[1], REQ), code)
+
+            def mut_amd(label, change, code):
+                a = copy.deepcopy(GOOD[1])
+                change(a)
+                expect(label, lambda: rc.validate(F, GOOD[0], a, REQ), code)
+
+            def mut_tree(label, rel, new, code):
+                p = F / rel
+                old = p.read_text()
+                p.write_text(new(old))
+                try:
+                    expect(label, lambda: rc.validate(F, *GOOD, REQ), code)
+                finally:
+                    p.write_text(old)
+            mut_tree("a new operative citation (census drift)", "docs/ideas.md",
+                     lambda s: s + "As batches 6 and 7 found, three published models.\n", "FR330_CITATION_DRIFT")
+            mut_tree("an erratum's text changed", "docs/research/batch-7-findings.md",
+                     lambda s: s.replace("Two papers", "Three papers"), "FR330_ERRATUM_CHANGED")
+            mut_tree("an erratum deleted from the archive", "docs/research/rulings-2-comparison.md",
+                     lambda s: s.split("**Erratum")[0], "FR330_ERRATUM_MISSING")
+            mut_tree("a new unregistered erratum", "docs/research/batch-6-findings.md",
+                     lambda s: s + "\n## Erratum (consensus 20): new\n\nText.\n", "FR330_ERRATUM_UNREGISTERED")
+            mut_tree("the context after a reviewed inline extent changed", "docs/research/batch-15-findings.md",
+                     lambda s: s.replace("  - Section 3C.", "  - Section 3D."), "FR330_ERRATUM_CONTEXT_CHANGED")
+            mut_reg("a pair dropped", lambda r: r["disposition"].pop(), "FR330_PAIR_MISSING")
+            mut_reg("a pair duplicated", lambda r: r["disposition"].append(copy.deepcopy(r["disposition"][0])),
+                    "FR330_PAIR_DUPLICATE")
+            mut_reg("a pair for an erratum that does not reach the line",
+                    lambda r: r["disposition"].append(dict(r["disposition"][0], erratum_sha256="0" * 64)),
+                    "FR330_PAIR_EXTRA")
+            mut_reg("a derived field wrong (via)", lambda r: r["disposition"][0].update(via=[]), "FR330_PAIR_FIELD")
+            mut_reg("an outcome left PENDING", lambda r: r["disposition"][0].update(outcome="PENDING"),
+                    "FR330_UNREVIEWED")
+            mut_reg("an empty note", lambda r: r["disposition"][0].update(note=" "), "FR330_UNREVIEWED")
+            mut_reg("the old constant READ_SOURCE_WITH_ERRATA",
+                    lambda r: r["disposition"][0].update(outcome="READ_SOURCE_WITH_ERRATA"), "FR330_UNREVIEWED")
+            mut_reg("an OPEN pair", lambda r: next(x for x in r["disposition"] if x["file"] == "docs/plans/map-track.md"
+                                                   and x["line"] == 3).update(outcome="OPEN", note="needed: x",
+                                                                              quote="first, 1D"), "FR330_OPEN")
+            mut_reg("a CORRECTED quote not on the line",
+                    lambda r: next(x for x in r["disposition"] if x["outcome"] == "CORRECTED").update(quote="three papers"),
+                    "FR330_QUOTE")
+            mut_reg("a NOT_AFFECTED pair with a quote",
+                    lambda r: next(x for x in r["disposition"] if x["outcome"] == "NOT_AFFECTED").update(quote="x"),
+                    "FR330_QUOTE")
+            mut_reg("one outcome and note stamped everywhere",
+                    lambda r: [x.update(outcome="NOT_AFFECTED", note="read", quote="") for x in r["disposition"]],
+                    "FR330_REGENERATED")
+            mut_reg("an occurrence given as a bool", lambda r: r["disposition"][0].update(occurrence=True),
+                    "FR330_DISPOSITION_TYPE")
+            mut_reg("a disposition with an extra key", lambda r: r["disposition"][0].update(extra=1),
+                    "FR330_DISPOSITION_SCHEMA")
+            mut_reg("schema 1", lambda r: r.update(schema=1), "FR330_CITATION_SCHEMA")
+            mut_reg("the citations given as a tuple", lambda r: r.update(citations=tuple(r["citations"])),
+                    "FR330_TABLE_TYPE")
+            mut_amd("an erratum's corrections emptied (unreviewed)", lambda a: a["amendments"][0].update(corrects=[]),
+                    "FR330_ERRATUM_UNREVIEWED")
+            mut_amd("a correction naming a missing record",
+                    lambda a: a["amendments"][0]["corrects"][0].update(record="docs/research/nope.md"),
+                    "FR330_CORRECTS_TARGET")
+            mut_amd("an extent stretched over a heading",
+                    lambda a: next(x for x in a["amendments"] if x["line"] == 6).update(end=9), "FR330_ERRATUM_EXTENT")
+            mut_amd("an amendment duplicated", lambda a: a["amendments"].append(copy.deepcopy(a["amendments"][0])),
+                    "FR330_DUPLICATE_AMENDMENT")
+            mut_amd("a registered position wrong (the erratum moved)",
+                    lambda a: next(x for x in a["amendments"] if x["research"].endswith("batch-7-findings.md")).update(
+                        line=3, end=3), "FR330_ERRATUM_MOVED")
+            mut_amd("a ledger binding removed", lambda a: a.update(ledger_bindings=[]), "FR330_LEDGER_CORRECTION_MISSING")
+            mut_amd("a ledger binding's reuse removed", lambda a: a["ledger_bindings"][0]["reuses"].pop(),
+                    "FR330_LEDGER_REUSE_MISSING")
+            mut_amd("a binding for an unknown ledger ID", lambda a: a["ledger_bindings"][0].update(id="ZZ-1"),
+                    "FR330_LEDGER_IDENTITY")
+            p = F / "PLAN.md"
+            old = p.read_text()
+            p.write_text(old.replace("in two papers", "in three published models"))
+            r2, a2 = rc.candidate(F, GOOD[0], GOOD[1])
+            for x in r2["disposition"]:
+                if x["outcome"] == "PENDING":
+                    x.update(outcome="NOT_AFFECTED", note="stamped after the edit")
+            expect("a stale phrase reviewed as NOT_AFFECTED", lambda: rc.validate(F, r2, a2, REQ), "FR330_STALE_CLAIM")
+            p.write_text(old)
+            lp = F / "docs/plans/closure-ledger.md"
+            old = lp.read_text()
+            lp.write_text(old.replace("| FR-330 | x | y | FIXED | z | t |\n", ""))
+            a = copy.deepcopy(GOOD[1])
+            a["ledger_bindings"] = []
+            expect("the FR-330 ledger row deleted and its binding removed", lambda: rc.validate(F, GOOD[0], a, REQ),
+                   "FR330_LEDGER_CORRECTION_MISSING")
+            expect("the FR-330 ledger row deleted, the bindings intact (control)", lambda: rc.validate(F, *GOOD, REQ),
+                   None)
+            lp.unlink()
+            expect("the closure ledger missing", lambda: rc.validate(F, *GOOD, REQ), "FR330_LEDGER_FILE")
+            lp.write_text(old)
+            p = F / "docs/research/rulings-2-comparison.md"
+            old = p.read_text()
+            p.write_text(old.split("**Erratum")[0])
+            r3, a3 = rc.candidate(F, GOOD[0], GOOD[1])
+            expect("an erratum deleted and the register regenerated with the review carried",
+                   lambda: rc.validate(F, r3, a3, REQ), "FR330_ERRATUM_MISSING")
+            p.write_text(old)
+            dup = Path(tmp) / "dup.json"
+            dup.write_text('{"schema": 2, "schema": 2}')
+            expect("a duplicate JSON key", lambda: rc.load(dup), "FR330_DUPLICATE_JSON_KEY")
+        return out
+    try:
+        fixture_cases = fr330_fixture_cases()
+    except Exception as e:
+        fixture_cases = [("the fixture cases run", None, (False, "%s: %s" % (type(e).__name__, e)))]
+    for label, code, (ok, detail) in fixture_cases:
+        report("FR-330 fixture: %s %s" % (label, "is refused by its named code " + code if code else "holds"), ok, detail)
+
+    for ref, fn, want in (("2", "map-track.md", ["## 2. Trophies"]), ("A3", "conversion-track.md", ["### Phase A3."]),
+                          ("A3.1", "conversion-track.md", ["#### A3.1 "]), ("Phase 2", "map-track.md", ["### Phase 2."])):
+        lines = [l for l in Path(__file__).with_name(fn).read_text().splitlines() if l.startswith(("## ", "### ", "#### "))]
+        got = source_headings(lines, ref)
+        report("FR-319: the register source %s#%s names exactly one heading, %s (never a .digit subsection, and a "
+               "Phase heading only when no heading has the id itself)" % (fn, ref, want[0]),
+               len(got) == 1 and got[0].startswith(want[0]), str(got))
+    report("FR-319: a register source id that two headings carry is refused as ambiguous",
+           len(source_headings(["### X1. one", "#### X1 two", "### X1.2 three"], "X1")) == 2
+           and len(source_headings(["### X1. one", "### X1.2 three"], "X1")) == 1)
+
+    grounding = register_grounding_errors()   # FR-319: a source cell moved to a wrong section never passes
+    report("FR-319: every row of the three reviewed registers is grounded by its cited source section in the "
+           "operative plan text (register_grounding.py, given the checker's edgeless view), one named check of the suite",
+           not grounding, "%d ungrounded: %s" % (len(grounding), grounding[:2]))
+    row = ("dependencies", ("A4.2", "ADMIT_D", P), "A4.2", "ADMIT_D", P, "conversion-track.md#A4.2", "dep")
+    moved = register_grounding_errors([row[:5] + ("shared-rules.md#D8", "dep")])
+    report("FR-319: a register row grounded at its own section (A4.2's ADMIT_D edge at conversion-track A4.2, also "
+           "asserted by source claim FR023-a) is refused by name once its source is moved to another section "
+           "(shared-rules D8): a claim never rescues a source cell that left the claim's section",
+           not register_grounding_errors([row]) and len(moved) == 1 and "A4.2|ADMIT_D|pass cites shared-rules.md#D8"
+           in moved[0], str(moved))
+    FABRICATED = [   # rows of no graph edge; each refused by name at its cited section, and no other section grounds it
+        # the readers' fifteen (p45, p46)
+        ("A4.startgen.weight", "B13freeze", P, "conversion-track.md#A4.4"), ("A4.startgen", "B8.all", P,
+                                                                             "conversion-track.md#A4.4"),
+        ("A1.1", "ADMIT_VAUDIT.1", P, "conversion-track.md#A1.1"), ("B11.qwen", "A4.5score", P, "map-track.md#B11"),
+        ("A5.lfm2.conv", "R_SCORE.qwen", D, "conversion-track.md#A5"), ("A4.4", "H_CONFIRM.qwen", P, "shared-rules.md#3"),
+        ("MAP-CLOSED", "T3", P, "map-track.md#B9"), ("CHILD.qwen.struct", "T6_REG", P, "map-track.md#B11"),
+        ("T8", "MAP-WIRING", P, "conversion-track.md#2A"), ("F2", "MAP-CLOSED", P, "conversion-track.md#A1.6"),
+        ("A4.5train", "X4_READY", P, "conversion-track.md#A4.5"), ("TDATA.race.raw", "MAP-CLOSED", P, "shared-rules.md#3"),
+        ("CLAIM_CAND.qwen", "B8.all", P, "shared-rules.md#3"), ("A1.1", "B9", P, "shared-rules.md#D8"),
+        ("T3", "F1p", D, "conversion-track.md#A4.4"),
+        # a node of the step the Depends on sentence does not name; another family, lineage or claim
+        ("A1.3parent", "F0", P, "conversion-track.md#A1.3"), ("A1.3rel.boole", "F0rel.prism", P, "conversion-track.md#A1.3"),
+        ("A1.3rel.boole", "F0tern", P, "conversion-track.md#A1.3"), ("A1.3rel.prism", "F0parent", P,
+                                                                     "conversion-track.md#A1.3"),
+        ("A5.lfm2.score", "A5.lfm3.layout", P, "conversion-track.md#A5"),
+        ("A5.lfm2.score", "FAM_INTEGRITY.lfm3", P, "conversion-track.md#A5"),
+        ("A5.lfm3.conv", "INIT.lfm2", P, "conversion-track.md#A5"), ("B13.lfm3.wiring", "SITES.lfm2", P, "map-track.md#B13"),
+        ("B13.lfm3.wiring", "ADMIT_D.lfm2", P, "map-track.md#B13"),
+        # members of a bare list
+        ("T2score.cov", "A3.anchor.boole", P, "shared-rules.md#2C"), ("A3.score.prism", "A1.3rel.boole", P,
+                                                                      "shared-rules.md#2C"),
+        ("B8.confirm", "B5overlay", P, "map-track.md#B3"), ("B9", "B12", P, "map-track.md#B3"),
+        ("ADMIT_D.lfm2", "ADMIT_VPILOT", P, "shared-rules.md#3"),
+        # the plan's own "but not FAM_INTEGRITY.{f}" (and the reverse of a real edge)
+        ("A5.lfm2.parent", "FAM_INTEGRITY.lfm2", P, "conversion-track.md#A5"),
+        # a campaign the task's operations do not single out
+        ("B3.parity", "RA_transfer", P, "shared-rules.md#2C"),
+        # the relation swapped: the graph edge is pass
+        ("A4.2", "B3", D, "conversion-track.md#A4.2"), ("A4.Qscreen", "B3", "producer", "conversion-track.md#A4.2")]
+    fab = register_grounding_errors([("dependencies", (c, p, r), c, p, r, s, "dep") for c, p, r, s in FABRICATED])
+    unrefused = [(c, p, r) for c, p, r, s in FABRICATED
+                 if ["reviewed grounding: dependencies row %s|%s|%s cites %s, which does not ground it (ungrounded)"
+                     % (c, p, r, s)] != [x for x in fab if "row %s|%s|%s cites" % (c, p, r) in x]]
+    report("FR-319: each of the %d fabricated register rows (the readers' fifteen; a step node its Depends on sentence "
+           "does not name; another family, lineage or claim; a bare list; a negated prerequisite; a campaign its "
+           "operations do not single out; a swapped relation) is refused by name at its cited section, and no other "
+           "section grounds it" % len(FABRICATED), len(fab) == len(FABRICATED) and not unrefused, str(unrefused[:3]))
+
+    def grounding_text_deleted():   # the sentence that grounds a row deleted from a copy of the plan text
+        with tempfile.TemporaryDirectory() as tmp:
+            plans = Path(tmp) / "docs" / "plans"
+            plans.mkdir(parents=True)
+            for fn in ("shared-rules.md", "conversion-track.md", "map-track.md", "inventory.md", "reviewed-dependencies.tsv",
+                       "reviewed-operands.tsv", "reviewed-scopes.tsv", "reviewed-source-claims.tsv"):
+                (plans / fn).write_bytes(Path(__file__).with_name(fn).read_bytes())
+            (Path(tmp) / "PLAN.md").write_bytes(Path(__file__).resolve().parents[2].joinpath("PLAN.md").read_bytes())
+            kept = register_grounding_errors([row], root=tmp)
+            text = (plans / "conversion-track.md").read_text().split("\n")
+            (plans / "conversion-track.md").write_text("\n".join(l for l in text if not l.startswith(
+                "- **Depends on** (graph node A4.2):")))
+            gone = register_grounding_errors([row], root=tmp)
+        return not kept and len(gone) == 1 and "A4.2|ADMIT_D|pass" in gone[0], (kept, gone)
+    report("FR-319: the same row is refused by name once the Depends on line that grounds it is deleted from a copy "
+           "of the plan text (grounded in the unedited copy)", *guarded([], grounding_text_deleted))
+    report("FR-319: a register source with no '#', with two, or in a file that is not a normative plan is one named "
+           "reason, never a raw error", source_errors({"shared-rules.md", "map-track.md#B8#x", "inventory.md#1A",
+                                                       "map-track.md#B8"}) == [
+               "reviewed source: inventory.md#1A: not a normative plan",
+               "reviewed source: map-track.md#B8#x: not one <file>#<heading id> reference",
+               "reviewed source: shared-rules.md: not one <file>#<heading id> reference"])
+
+    native = ["B6native"] + sorted(k for k in N if re.fullmatch(r"(B13\.lfm[23]|CHILD\.[a-z0-9]+)\.disc", k))
+    report("FR-317: every native labelling route (B6native, B13.{family}.disc, CHILD.{child}.disc; inventory.md "
+           "1A) declares no dictionary fit and no labelling model, and reads no label tool",
+           len(native) == 8 and not [k for k in native if DECL[k]["ops"] & {"dict", "labelModel"}
+                                     or any(d["on"] == "LABEL_TOOL" for d in N[k]["deps"])], str(native))
+    inits = sorted((k, x) for k, row in CAT["TASK_ASSETS"].items() if k in DECL for x in row[0]
+                   if x.startswith("INIT.") and x in DECL)
+    report("FR-319: every verified initializer has its training consumer's family and lineage (%d bindings, the "
+           "SmolLM2 proxy's INIT.A4.3 shared like A4.3)" % len(inits),
+           bool(inits) and DECL["INIT.A4.3"]["fam"] == DECL["A4.3"]["fam"] == "shared" and not [
+               (k, x) for k, x in inits if (DECL[x]["fam"], DECL[x]["lin"]) != (DECL[k]["fam"], DECL[k]["lin"])],
+           str([(k, x) for k, x in inits if (DECL[x]["fam"], DECL[x]["lin"]) != (DECL[k]["fam"], DECL[k]["lin"])][:3]))
 
     report("Every truth-table, reachability and status-regression schedule runs on the graph as declared",
            not sim_errors, str(sim_errors[:2]))

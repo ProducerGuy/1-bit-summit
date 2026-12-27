@@ -456,3 +456,7 @@ To be applied when the two reviews are compared.
 - The forensics repository's files listed at the end of section 2A.
 - PrismML's llama.cpp fork and mlx-lm fork at source level.
 - Everything Precision Numerics has published beyond what batch 4 read (checklist row C118). It is not one of this batch's three items.
+
+## Erratum (consensus 20): section 4, lines 396 and 399
+
+Line 399 says the no-retraining label for the first generation "is contradicted by the same project's measurements", and line 396 says the three attempts locate "where the slack is". Measurements of a released file and of attempts to change it constrain how it could have been made and where changes moved scores; they do not identify its training history or locate the cause of its loss. The outside measurements are compatible with more than one history (`batch-5-comparison.md`, consensus 20 erratum). Read line 399 as: the outside project's measurements are hard to reconcile with a plain rounding of the parent, and S2's column-position test is one more way to rank the readings, not to settle them. Read line 396 as: in these three attempts, changes to whole-network behaviour on specific decisions moved scores and layer-local code changes did not.
