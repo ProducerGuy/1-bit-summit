@@ -1,0 +1,21 @@
+# Retained research batch records: supporting reviewer fresh literal read
+
+Scope: the exact retained copies in the final operative integration tree, read in full, in ordered visible chunks. No external source reopened. These are historical research findings, judgments, and errata; they are not current execution authority.
+
+| Path (under docs/research/) | Lines read | Bytes | SHA-256 |
+|---|---:|---:|---|
+| batch-1-findings.md | 1–269 | 31,581 | 42b67c6f8db62da866d8ace8ede85775c950465dbece2eef60b75a65a1c833e9 |
+| batch-2-findings.md | 1–264 | 34,550 | c2d30dbeae798e3bd1f21774c0939b7857d99b75462e445426c840a764f57dfc |
+| batch-3-findings.md | 1–291 | 37,966 | dcf082b051940386eb18d6d6babffb7c6f6ed8ccd93ff5fc0a180eb84739437d |
+| batch-5-comparison.md | 1–151 | 19,107 | 6df5eb076df2f67720a763384f6934f3657169deb2c59f7f1ceafb94e2d3048f |
+
+Total 4 files; 975 lines; 123,204 bytes. Verified hashes at both start and completion. All chunks returned intact: batch 1 1–70/71–140/141–210/211–269; batch 2 1–66/67–132/133–198/199–264; batch 3 1–73/74–146/147–219/220–291; batch 5 1–50/51–101/102–151.
+
+## Source-grounded observations
+
+- Batch 1 l170/213/220–221/244/247 historical training-history assertions are corrected by l262–264. The separate scratch exclusion and residual-writer scale claim at l207/228 are explicitly corrected in l267–269. Endpoints constrain but do not identify procedure; the retained measurements stand. The older ruler failure-split routing proposal (l65) is not operative: current rules seal the ruler failure split and route development only through admitted D/V/T.
+- Batch 2 l40/67 below-chance and frozen-sign statements are corrected by l252–254 with numerical counterexamples; l257–259 fixes the erroneous operative pointers. L262–264 corrects the historical table-scope, universal knowledge-retention, training attribution, BitDistill tied-matrix precision, and value-projection vs residual-writer statements. L56 repeats the universal knowledge claim in historical narrative; the correction explicitly rejects treating differential knowledge loss as a law, so no different scientific claim results.
+- Batch 3 l277–281 corrects the projection-ratio arithmetic and forecast inconsistency, l284–286 withdraws training-history certainty, and l289–291 constrains the cosine/scale hypotheses to their actual approximations and tested-rule scope. A separate concrete historical textual inconsistency remains at batch-3-findings l244: the summary says none of the three on-policy studies has a converted embedding/output matrix, whereas batch-2-findings l111 records a 4-bit embedding and output for the 1.88/2.79-bit study and batch-2 l121 correctly limits the unknown to a *1-bit* embedding/output. This is a historical overbroad summary, not an execution-graph contradiction; the current strict-format plan distinguishes 1-bit and higher-bit comparators. Recommend at most a future scoped archival clarification if maintained, not a new model restriction or design mandate, and do not treat the l244 statement as current evidence about external formats.
+- Batch 5 l32/36/37/109/110 training-history assertions are explicitly corrected by l140–142. L144–146 explicitly withdraws the unsupported 53%→55% raise and denies a fresh combined probability; l149–151 corrects BF16 computation inference and shared-objective identification. The implementing reviewer's recent A3.1 and S2 forecast cross-reference corrections match these actual retained errata.
+
+No newly demonstrated operative blocking defect from these four complete historical record reads; one archival wording discrepancy noted above. All four reports explicitly identify their own judgments and archival review role. No source edits, external retrieval, or model jobs.

@@ -1,0 +1,199 @@
+# Supporting reviewer: Repair 21 FIXED-group recheck
+
+The exact frozen Repair 21 repository was read alongside the historical
+Repair 20 source ZIP, and independent static/synthetic witnesses were rerun.
+This is evidence about nine already returned FIXED groups, not a closure
+determination. No model was loaded, trained, injected, or scored. No frozen
+baseline file was edited. The integrating reviewer owns final repair and
+submission. The earlier reviewer must independently confirm the final
+snapshot, and full-fresh-commit reading is not established here.
+
+## Findings by existing ledger group
+
+| Group | Evidence and verdict on frozen Repair 21 |
+|---|---|
+| P1-08 | Prior-stage interaction witness rerun: a valid exact earlier A4.4armN checkpoint can supply ARM_CKPT when both unrelated fresh first arms are blocked or failed, yet a forced no-checkpoint cut is refused, a blocked cut blocks the new stage, and fresh pass still selects the exact named prior. No T3 award inferred from race accounting. |
+| S-31 | Fresh policy witness: modified forced values, receipt fields, and terminal reasons refused, including malformed table types and invented values. Fresh status witness reproduced clean named schema refusal. Exact generated contract, crosswalk, and workflow output regenerated and matched (three files). |
+| N16-02 | Scientific correction predicates rerun: rank 1 67→71→72 dated provenance, rank 2 earlier 53 retained after historical 53→55 unsupported inference, historical 40→30 kernel shift withdrawn with earlier 40 retained, one-neuron boundary explicit, no new joint probability inferred from marginals. Follow-up/archive witnesses also pass scoped endpoint-history and representability corrections. |
+| S-33 | Scientific predicate confirms C18 exact staging pin remains open in the rank-10 summaries, not counted closed from reading publications. |
+| N18-02 | Header witness reproduces valid control accepted by both, four malformed accepted by historical reader and refused by strict B1. The scientific correction witness confirms C9 classifies the historical range-reader only as acquisition provenance, and the Batch 11 erratum records the malformed cases. |
+| N20-04 | Repair21 independent report and closure-accounting review read; it separates 14 returned + 1 additional independent regression + 6 new groups = 21 on the historical submission. I did not rerun the full recompute_figures.py numerical suite in this lane. |
+| N20-05 | Archive follow-up and final archival witnesses reproduce append-only corrections, scoped scientific claims and source-record provenance. Final archival witness reconciles exact hashes, bytes and line counts for 15 manifest records and passes polynomial, signed-encoding, divisor and mismatched-size controls; I25 distinction explicit. |
+| FR-319 | Source-grounding class scope witness rerun: 4,025 valid grounded rows, 17 adversarial relations not accepted as strong grounded evidence, one deliberately weak alternate co-mention. Per-row status and evidence-mode evidence are distinct. Full source-grounding core read. |
+| FR-330 | Existing tests reproduced, including three original Repair21 obligatory ledger bindings. Two additional genuine regressions under the **same existing group** were then detected and repaired in draft; see below. Do not claim independent closure of FR-330. |
+
+The exact prior assertion outputs, rather than this compact narrative,
+are in the corresponding `*.recheck.log` files. These are scoped replays,
+not a fresh whole-repository read and not a claim that all systematic
+adversarial cases were rerun by this lane.
+
+## FR-330 root causes, attacks, narrow draft fixes
+
+1. **Stale pair review on a changed erratum context.** The candidate
+   writer in `docs/plans/research_citations.py` frozen lines 638–695
+   correctly discarded an amendment's reviewed content on surrounding
+   context change (658–662) but carried its old pair's note and outcome
+   based only on citation scope and via (679–687). The prior pair had
+   never been independently reviewed under the changed erratum meaning.
+   In a synthetic minimal tree an unchanged citing line names a procedure
+   as optional. Its erratum's surrounding qualification changes from
+   negative control only to required procedure; the candidate refuses
+   the unreviewed amendment. After the amendment alone is reviewed,
+   the baseline erroneously validates an old NOT_AFFECTED citation note
+   based on the negative-control scope. `fr330_changed_amendment_context.py`
+   reproduces this independently of format and without model jobs.
+   Draft `FR330-context-carry.patch` permits disposition carry only for
+   unchanged, already reviewed amendment identities. The patched candidate
+   has PENDING, and validation refuses FR330_UNREVIEWED even after amendment
+   review alone. Both previous FR-330 context and fresh witnesses still
+   pass. The unchanged real Repair21 corpus retains 457 citations, 147
+   errata, 2,633 pairs and 25 bindings.
+2. **Incomplete unconditional binding obligations.** Frozen
+   `research_citations.py` lines 62–78 and 591–625 require the original
+   historical corrections and only the first three Repair21 corrections.
+   But the archived reviewed follow-up script
+   `repair-21-support/science/review_followup.py:130–141` explicitly
+   adds seven bindings and `review_final_archive.py:145–155` explicitly
+   adds six. The prior final archival report records 25 bindings. All
+   13 can be removed individually and validation still accepts; after
+   narrowly enumerating those approved identities, each deletion is
+   rejected by FR330_LEDGER_CORRECTION_MISSING and the 25-binding positive
+   control passes. The obligation identity is derived from approved
+   exact record path, ledger ID and erratum stage; it is not derived
+   from the possibly incomplete binding table. Draft
+   `FR330-required-later-bindings.patch` covers the exact 13 approved
+   links without changing the prior three-identity fixture or adding
+   scientific obligations. Reproduction `fr330_followup_binding_removals.py`;
+   baseline and patched logs show respectively 13/13 deletions escaped
+   and 0/13 escaped. These are two witness families under FR-330, not
+   new ledger entries.
+3. A contradictory OPEN docstring at frozen lines 29–31 (OPEN meant
+   the line still states the superseded claim, not the corrected claim)
+   was separately identified by the integrating reviewer. This is a
+   documentation repair under FR-330, not a third scientific defect.
+
+## Precise coverage record
+
+In addition to the reads listed in
+`P8_P9_role_and_coverage_draft.md`, I read all 725 frozen lines of
+`docs/plans/research_citations.py`. Complete Repair21 support files
+directly read (not line-count-only or search-based):
+
+- `README.md`; `checker/checker20-report.md`.
+- Checker witness scripts and logs: `interaction_prior.py`,
+  `interaction_prior.log`, `interaction_prior_repaired2.log`;
+  `fresh_schedule.py`, `fresh_schedule.log`, `fresh_schedule_repaired.log`;
+  `fresh_policy.py`, `fresh_policy.log`, `fresh_policy_repaired.log`;
+  `fresh_status.py`, `fresh_status.log`, `fresh_status_repaired.log`;
+  `full_policy_mutants.py`, `prior_whole_mutant.py`,
+  `repaired_FORCED_VALUES_cli.log`, `repaired_RECEIPT_FIELDS_cli.log`,
+  `repaired_TERMINAL_REASONS_cli.log`, `verify_generated.py`,
+  `verify_generated.log`.
+- Scientific review narratives `science/scientific_verdicts.md`,
+  `science/followup-summary.md`; witness scripts and logs
+  `scientific_corrections.py`, `scientific_corrections.log`;
+  `header11_fresh.py`, `header11_fresh.log`, `header11_fresh_repair21.log`;
+  `archive_followup_witness.py`, `archive_followup_witness.log`;
+  `final_archive_witness.py`, `final_archive_witness.log`;
+  `fr330_context_fresh.py`, `fr330_context_old.log`, `fr330_context_new.log`;
+  `fr330_fresh.py`, `fr330_fresh.log`, `fr330_fresh_fixed.log`;
+  `fr330_new_bindings.py`, `fr330_new_bindings.log`,
+  `fr330_final_archival.log`; `review_followup.py` 1–143,
+  `review_final_archive.py` 1–157,
+  `prepare_followup.py` 1–37, `prepare_final_archive.py` 1–35.
+- Full authored support source reads: `export_grounding_evidence.py`
+  1–109, `test_p8_evidence_export.py` 1–79,
+  `fr330_changed_amendment_context.py` 1–57 and
+  `fr330_followup_binding_removals.py` 1–51.
+- Fresh scoped integrated source reads: citation review ranges listed
+  in `citation_review_method.md`; post-merge
+  `research_citations.py` lines 638–760; changed module
+  documentation for `register_grounding.py`; original full core
+  read previously recorded.
+
+I did not line-by-line reread every giant raw console log, all archived
+JSON registries, every historical source or every newly amended operative
+file. I did not substitute parser results for source reads. Exact
+generated-table checks and machine-reconciled evidence are identified
+as such. The raw numerical tests do not settle real-world scientific
+claims or actual gate enforcement. Confidence is lowest for the
+direction/directness of weak co-mention grounding, especially 195
+child-map dependencies derived from broad template clauses, and for
+unread archival source findings. FR-330 recovery tests address
+concrete discovered regressions, not proof of all possible context drift.
+
+## Integrated-operand recheck
+
+The integrated operative source was replayed again after the final
+postattack citation re-review and source-claim wording amendment. The
+actual P8 export reports 4,036 grounded rows: 3,017 clause/rule class,
+326 undirected traceability only (212 dependencies and 114 operands),
+693 scope reference only. No new weak key was added. Compared with the
+frozen Repair21 330 weak keys, P2 removes the initializer's B3 edge and
+the three audit-only authorization edges have actual directed clause
+mode in map-track 414. The exact remaining 326 are retained. Of those,
+227 evidence line loci moved by one line in the map plan and the evidence
+excerpts are unchanged; only INIT.A4.startP6|A1.1|pass has a changed
+excerpt in conversion-track line 566 reflecting the approved no-B3
+initializer and exact pinned parent. Its tool mode is still honestly
+co-mention-only. The subsequent source-claim amendment changed no
+reported export row; no evidence class was manually relabelled.
+Actual source lines 409–415 of the integrated map plan and 566 of the
+integrated conversion plan were directly reread for these changes.
+
+### Final frozen replays
+
+After the final directive addition and installed citation-register
+regeneration, the 4,036-row export is byte-identical to the prior
+postattack export. P8 fixture + actual-export tests: 21 PASS lines.
+FR-330 positive: 458 citations / 147 erratum blocks / 2,633 reviewed
+pairs / 25 bindings. Context regression and the 11 historical
+fresh/context checks passed; all three initial and all 13 later
+required-binding removal attacks refused with the appropriate code.
+The earlier mid-edit binding replay encountered a concurrent citation
+change; that interrupted run is superseded by the successful frozen
+run and is not counted.
+
+Previously independent numerical and header/archive witnesses were
+rerun on the frozen integration tree; test sources were completely
+read before these runs. Results and exact logs:
+
+- `frozen_recompute_figures.log`: 34/34 tests, including exact gap bands,
+  stated power and ratios, header/provenance-related source text,
+  storage arithmetic, and damage-category ordering.
+- `frozen_scientific_corrections.log`: 10/10 predicates.
+- `frozen_header_cases.log`, `frozen_header_cases_O.log`: valid controls
+  accepted by all four historical code paths; malformed acceptance
+  counts reproduced 7/12/22/14 (23 on the fourth under -O). Those are
+  known historical reader defects, intentionally retained as archive
+  evidence, not acceptance by the operative strict B1 parser.
+- `frozen_header11_fresh.log`: valid control accepted by both; four
+  malformed headers accepted by the historical helper and refused by
+  strict B1 with ValueError.
+- `frozen_archive_followup_witness.log`: six original docs retained
+  with corrections appended; prior arithmetic/categorical evidence
+  reproduced. `frozen_final_archive_witness.log`: 15 read-manifest exact
+  identities reconcile and all seven correction clauses appended.
+  Original Repair20 archive input available.
+- `frozen_register_mutants.log`: 19/19 named mutations caught and both
+  positive controls accepted, including separate grounding checks for
+  all five moved-source cases.
+
+Full literal read list with source snapshot and hashes:
+`supporting_reviewer_full_read.tsv`. It includes the final integrated
+`research_citations.py` 1–761 fully reread; five historical test
+scripts and four header helpers newly fully read; the two embedded
+historical helper bodies were read directly at batch-10 570–606 and
+batch-7 686–713 (partial record reads, not full source document claims).
+All source names and participant references are role-only.
+
+The full historical FR-330 witness also completed on the frozen tree:
+103 PASS lines, no FAIL or NOT JUDGED; exit 0 and FAILURES: none
+(`frozen_fr330_full_historical_replay.log`). I then freshly reread all
+1,192 final lines of `docs/plans/register_grounding.py` in consecutive
+chunks with no truncation, separately from my earlier full frozen
+Repair21 read. Exact final SHA-256:
+`8c13e0c95ca6e92d00239cb7f662b223979661d4e1e175c5036d7eac08777d68`.
+Its natural-language direction modes remain explicitly heuristic, with
+co-mention deliberately never elevated to formal directional proof.
+No new demonstrated graph defect resulted from this read.

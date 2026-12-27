@@ -1,0 +1,25 @@
+inputs: 19 files of the snapshot's docs/plans and the 2 review scripts checked against repair-19-support/coverage.tsv; mismatched none; recorded but absent none
+fabricated rows absent from the snapshot's register: 16 of 16
+p45        A4.startgen.weight B13freeze pass [conversion-track.md#A4.4] -> reviewed step group | conversion-track.md#A4.4:509-565
+p45        A4.startgen B8.all pass [conversion-track.md#A4.4] -> reviewed step group | conversion-track.md#A4.4:509-565
+p45        A1.1 ADMIT_VAUDIT.1 pass [conversion-track.md#A1.1] -> reviewed step group | conversion-track.md#A1.1:148-158
+p45        B11.qwen A4.5score pass [map-track.md#B11] -> reviewed step group | map-track.md#B11:416-445
+p45        A5.lfm2.conv R_SCORE.qwen done [conversion-track.md#A5] -> reviewed step group | conversion-track.md#A5:638-646
+p45        A4.4 H_CONFIRM.qwen pass [shared-rules.md#3] -> unsupported | shared-rules.md#3
+p46        MAP-CLOSED T3 pass [map-track.md#B9] -> reviewed step group | map-track.md#B9:385-394
+p46        CHILD.qwen.struct T6_REG pass [map-track.md#B11] -> reviewed step group | map-track.md#B11:416-445
+p46        T8 MAP-WIRING pass [conversion-track.md#2A] -> reviewed step group | conversion-track.md#2A:28-43
+p46        F2 MAP-CLOSED pass [conversion-track.md#A1.6] -> reviewed step group | conversion-track.md#A1.6:306-317
+p46        A4.5train X4_READY pass [conversion-track.md#A4.5] -> reviewed step group | conversion-track.md#A4.5:569-579
+p46        TDATA.race.raw MAP-CLOSED pass [shared-rules.md#3] -> reviewed shared group | shared-rules.md:2C:65-66; 3 rule 5:127-131; conversion-track.md A1.5:295,A3.3:426,A4.4:520,537,552,A5:640,A6:650
+p46        CLAIM_CAND.qwen B8.all pass [shared-rules.md#3] -> reviewed shared group | shared-rules.md:3 rule 11:137
+p46        A1.1 B9 pass [shared-rules.md#D8] -> reviewed shared group | shared-rules.md:D8:271
+p46        T3 F1p done [conversion-track.md#A4.4] -> reviewed step group | conversion-track.md#A4.4:509-565
+control    MAP-CLOSED T3 pass [inventory.md#1A] -> unsupported | inventory.md#1A
+registered A1.1 B1 pass [conversion-track.md#A1.1] -> reviewed step group | conversion-track.md#A1.1:148-158
+registered A1.1 B3.parity pass [conversion-track.md#A1.1] -> reviewed step group | conversion-track.md#A1.1:148-158
+registered A1.1 D8 cond [shared-rules.md#D8] -> class | shared-rules.md:2C:62,65-66; conversion-track.md A5:640
+FABRICATED ROWS LABELLED REVIEWED: 14 of 15 (p45 5 of 6, p46 9 of 9)
+labels: {'reviewed shared group': 3, 'reviewed step group': 11, 'unsupported': 1}
+controls: the fabricated row under a source no group names is unsupported; the 3 registered rows are ['reviewed step group', 'reviewed step group', 'class']
+CONTROLS PASS

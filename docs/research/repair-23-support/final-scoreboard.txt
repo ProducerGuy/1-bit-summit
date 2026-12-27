@@ -1,0 +1,32 @@
+REPAIR 23 | FINAL SCOREBOARD | 2026-12-27
+
+CLOSURE LEDGER
+13 existing FIXED entries retained and rechecked; no independent confirmation claimed.
+One previously CONFIRMED entry (S-12, warm preflight bypass) reopened and repaired.
+Further repairs within five existing FIXED groups (N20-03, N20-04, N20-05, FR-319, FR-330).
+Zero additional independent defect group IDs. No known OPEN or unfixed defect after the completed internal tests.
+127 ledger entries: 113 CONFIRMED, 14 FIXED awaiting the first reviewer's exact-revision confirmation. Do not count FIXED as CONFIRMED.
+
+FULL READ
+1,414 original paths, 1,212 distinct exact byte contents freshly and literally read this turn; 202 byte-identical aliases.
+27,216,232 unique bytes; 832 explicitly acknowledged literal batches, 2,023 contiguous segments, no unread intervals.
+1,399 byte-identical original paths, 15 reviewed changed original paths, 1 new complete repair report.
+Changed source and revised citations reviewed; new generated evidence recorded separately. This is not a separate second literal reread of each final generated support output.
+Every previously credited exact source was freshly reread in this repair. No grep, parsing or hash substituted for reading.
+
+EXACT FINAL SOURCE CHECKS
+Main checker 1010/1010, all pass. Historical whole-suite attacks 85/85 + 106/106 = 191/191 rejected.
+Individual historical code-removal replays 18/18 expected (16 refusals, 2 recorded equivalent changes).
+New actual-file warm-cache witness 12/12 observations (six refusals and six restored positives); extra identity witness 16/16.
+New cross-record scope attacks 14/14 named refusals, 14/14 genuine restored positive controls. Prior unpatched source diversion reproduced; prior cache stale acceptance reproduced.
+New binding/reuse/review removals 18/18; prior Repair21 13/13, prior Repair22 3/3; historical FR330 witness 103 expected observations.
+Mapping 54/54, conversion race and retry/closed-primary/authorization witnesses pass. Science 156/156, cage rejects 27/27 wrong points; 19 individual rule-removal observations expected. Additional recorded static/synthetic controls pass.
+458 citation lines, 154 errata, 2,787 exact reviewed pairs (168 CORRECTED, 2,619 NOT_AFFECTED), 32 ledger bindings, 692 exact binding reuses, seven mandatory cross-record source/place scopes. Zero OPEN or PENDING.
+4,036 grounding rows: 3,018 clause/rule, 325 co-mention only, 693 scope-only. Co-mention is not a direction proof.
+Three generated artifacts identical, seven contract digest entries match, all 1,415 frozen files retain exact hashes.
+Planning remains OPEN. No model jobs. No production run authorization and no numerical retention claim.
+
+READ THIS FIRST
+docs/research/second-reviewer-completion-23.md; this scoreboard; replays/final_suite.log and the whole-checker and P10 logs.
+The original docs/plans/workflow_check.txt is retained byte-for-byte as historical Repair22 evidence. The actual Repair23 log is replays/final_suite.log. All operative and prior evidence bytes in the 1,415-file frozen manifest are preserved. The only delivery additions are this support directory; no operative checker/source was changed after the freeze. The two historical wrapper copies change only maximum worker count from 2 to 4; the full-context wrapper recreates the historical complete-repository copy and temporary placement, with untouched mutation definitions, control checks and judges. Earlier red witness results are distinct from final green results. An initial historical-wrapper invocation in a bare-copy context was stopped before any verdict; it was restarted using the required full repository context. No aborted or intermediate-source test is counted in the final results.
+Independent first-reviewer confirmation and owner acknowledgment on the returned revision are still required by shared-rules section 2C item 9. There is no request for the first reviewer to repair known defects.

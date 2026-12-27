@@ -1,0 +1,68 @@
+# Supporting conversion reviewer: final frozen read note
+
+`docs/plans/reviewed-dependencies.tsv`, SHA-256 `543321dfd1decd92ed942f2312641522856e9c4e6ce6c1c804afdf3d03d795b0` (before/after). Direct literal reading of physical lines 1–1186, header plus 1,185 rows, inclusive: 1–100, 101–200, 201–300, 301–400, 401–500, 501–600, 601–700, 701–800, 801–900, 901–1000, 1001–1100, 1101–1186. No truncation. No concrete newly established direction, role or scope defect. The cross-family receipt edge at line 604 is explicitly stated in conversion-track.md lines 643,645,647. The file has 2,662 physical lines. This is direct reading coverage, not proof by citation of every relationship. No frozen edits, no model jobs.
+
+## Primary research plan: fresh frozen read
+
+- File: `final-replay-v2/repair22-frozen/PLAN.md`.
+- SHA-256 checked before and after reading: `d00f7c0b853b15cb974cf21b34cc6436735122c9e04cb3089e17ff08c56abb8a`.
+- Literal, ordered, complete read: lines 1–1437 inclusive, including bibliography. Initially truncated outputs for ranges 1–100, 851–900 and 1101–1150 were explicitly replaced by complete smaller-chunk reads: 1–40, 41–100; 851–875, 876–888, 889–900; 1101–1117, 1118–1130, 1131–1140, 1141–1150. Other ranges were read in contiguous 50-line chunks (and final 1401–1437).
+- No new concrete conflict established with the approved P1–P9 package. Lines 5, 869 and 953 distinguish historical provenance from operative track plans. Lines 83, 1147 and 1150 retain map completion as a project-wide obligation while requiring local X4 for the guided routes; line 1149 maintains the governed fallback. Line 19's unlimited project compute statement is not retry authorization: acceptance, attempt identity, method evidence and preregistered retry remain governed at lines 960, 971–972, 981–984 and 1136. Line 974 retains staged controls and failed feasibility, and lines 1148–1151 retain open planning and production obligations.
+- Scope limitation: reading all contents, including bibliography, is not independent re-verification of external references or proof of every graph relation. No frozen edit or model execution was made.
+
+## Scientific check and top-level helper sources: fresh frozen read
+
+All 19 top-level `scripts/*.py` files (1,294 physical lines total) were read literally and in full from the v2 frozen tree. Hashes were obtained before/after reading; each file was separately compared byte-for-byte to the recovered Repair 21 tree and was unchanged. No script was executed. Source ranges and exact content hashes:
+
+| File under scripts/ | Inclusive lines | SHA-256 |
+|---|---:|---|
+| b10_bits.py | 1–46 | 2039e4272d020f1c8ea15f53f6b6f45f67ae7c121fdf856944a1066aa865a1a8 |
+| b11_grid.py | 1–17 | 17f168a4829bdbc135e353933a2cd53ec4a6af59e676c3090b147ca5c27a3487 |
+| b11_markers.py | 1–19 | 246c088772cf542e7c1b57ad270741aafb052170df31701607e75a0fc61cc17f |
+| b11_series.py | 1–23 | 3332b60fb36bbaa09eb5fdeae9d940bce5ed855d05c6b64b437dd4b35a420f59 |
+| b11_sizes.py | 1–19 | 3e75ad6cf9482649b44cb847282119957e1ba82551e57719e8fb0c977be9ad8d |
+| b11_ticks.py | 1–13 | c74e2c32780e2578b5ec88a88b6a3d346a12e10218f150c4f89dbde099eb2c87 |
+| cage_inverse_check.py | 1–41 | 3c5dfec998df4fc671d4a6008f15ebdc3438a98fcbb62edad49bc8ce7602f796 |
+| cage_projection_check.py | 1–472 | c920606546e7eb85e23b409f704a4f8804663ad09b5e69b411cc0dfea000fd2e |
+| cage_zero_check.py | 1–96 | 20c34e768d2bd490c08313134c4a83773a4d8264e7d0c8327750037d8853d857 |
+| fig_hist.py | 1–55 | 287c7187ab43dcfb64b01276561258c68128d370881244cc6096a9dcde8a3f62 |
+| fig_measure.py | 1–46 | 2ca775dabc0b0ea83295744e708952a7c2ca778edea0fed09bc978887ad9b451 |
+| flip_price_check.py | 1–273 | 749121d5ceba12a002ed6876c3d56964694f22b7a303490ea91de34725b3f7ce |
+| kurtosis_grad_check.py | 1–12 | adb5866f402c0a35375a4a9f7270cebb48a8db2375716aaadfe45369df454bd8 |
+| kurtosis_replicate_check.py | 1–45 | e3153271e3c427c3c093c7a9a22ea3d4fa7625972fdbf407d3c09c65d9c5ca69 |
+| lfm_counts.py | 1–35 | a90cb78bbfaf2fb8d582154ddc74f1d0dacb50b37086b2cffa2b0ce1ebb8d27a |
+| plateau_check.py | 1–30 | b5b0eb6fc74349de07556a3e22c789e05e80b45375e89311f8e0d7c28b9dbace |
+| qk_scale_check.py | 1–20 | 150bf2cefab5f5cde958b8cec246223686139d7cfddaf444e875eea02f4d98c7 |
+| r2_check.py | 1–14 | 1fe275210b757e60ba176ad1d6ea9ca69e3bc48e176f33ce0d17bd90c588a1e1 |
+| se.py | 1–18 | 3195a17abd9d0363fa0720f79019ee7b88519e2e5a43914557d5e05593b12d6d |
+
+Large file output was complete in contiguous chunks: cage_projection_check.py 1–85, 86–160, 161–235, 236–305, 306–380, 381–472; cage_zero_check.py 1–50, 51–96; flip_price_check.py 1–75, 76–150, 151–218, 219–273. All other files each rendered complete.
+
+Original repair provenance: the exact dyadic legal-grid verifier in flip_price_check.py (lines 10–15, 37–78, 128–160) retains its explicit PSD hypothesis and exact null tests, including its midpoint and tiny-curvature witnesses (255–271). The projection implementation retains separate raw sign/cap/tie-rule certificates (70–157), closed-form projection (160–198) and regression/refusal evidence (271–472). The cage_zero_check.py deliberately compares the corrected zero-region grouped inverse to the historical implementation (1–8, 36–59, 87–96). The kurtosis replicate check verifies the non-vanishing shared-mean gradient discrepancy with finite differences (5–8, 12–45). Other scripts contain model-count arithmetic, historical plot digitization, and synthetic mathematical illustrations, not new operational authority.
+
+No new operative failure was established by literal inspection. This statement is not numerical execution or new validation of the historical outputs, and not a proof of projection correctness for all floating-point inputs. No edits to the frozen tree and no model jobs.
+
+## Retained historical research/review records: fresh frozen read
+
+| File under docs/research/ | Inclusive literal lines | SHA-256 (before/after) |
+|---|---:|---|
+| consensus-18.md | 1–638 | 602922753e890afef6141885d6db1d30118835bc0ae469bf2104a4e0bf5cd4f3 |
+| second-reviewer-repair-19.md | 1–136 | d522a771f9104c194b52d6a925c735b2e3aa8266ec26a597a078970329af8674 |
+| consensus-20.md | 1–134 | 8249d63206124f8474ebbb7541418a4f1bdbd771cbf2dc3f07eb7d0fbb22ac12 |
+| integration-review-5a4a999-second-reviewer.md | 1–261 | e4d623920d875a79d16a3e179ce24e7e6a187d3dcd57e2ca2875819de5711df0 |
+
+All four present requested files, 1,169 lines in total, were read completely and sequentially, including every appended erratum. Each is byte-identical to recovered Repair 21. The fifth requested file `docs/research/consensus-19.md` is absent in the frozen snapshot; the Repair 19 historical submission is present under the name above. No script or replay was executed and no frozen files were edited.
+
+Complete displayed chunk ranges:
+- consensus-18: 1–40, 41–75, 76–110, 111–155, 156–200, 201–250, 251–295, 296–330, 331–365, 366–405, 406–445, 446–485, 486–525, 526–565, 566–600, 601–638.
+- second-reviewer-repair-19: 1–33, 34–65, 66–100, 101–136.
+- consensus-20: 1–30, 31–60, 61–90, 91–134.
+- integration-review-5a4a999-second-reviewer: 1–35, 36–70, 71–105, 106–140, 141–175, 176–207, 208–240, 241–261.
+
+Relevant acceptance history:
+- Consensus 18 lines 9–12 require independent same-commit complete reads, no defects, owner acknowledgement and no build specification before closure. Lines 383–396 distinguish nonvacuous whole-tree replay controls, exact named failure versus crash, archived support side effects, and external/experimental limits. Lines 629–638 explicitly correct replay provenance, mutation-class counts, and the history matrix's unreachable later-candidate branch.
+- The 5a4a999 independent review lines 18–22 expressly says the content-coverage reconciliation was not a fresh full read under the owner's standard. Lines 176–190 require independent register authority (not mere generated agreement), exact status/operand/scope semantics, finite predecessor stages and production-specific guarantees. Lines 198–205 require full required starts/cuts for T3 while the reduced raw-only lane stays independent. Lines 209–215 establish immutable first requests and exact F2 identities, independently scoped replications, live-only authorized retries and LFM3's wait for LFM2's own receipt rather than improvement. Lines 243–255 explicitly distinguish planning checks from production controls and refuse closure; the line 261 erratum states original replay logs were not filed.
+- Repair 19 lines 25–29 adopt the independent register and actual-route semantics; lines 35–36 preserve exact common starts and static replica admissions while stopping disposed primaries. Its historical claim of complete content coverage, lines 81–85, is explicitly not a fresh independent reread of every unchanged byte or real gate testing. Lines 92–136 correct removed obligations, intermediate-tree evidence, file paths, report/coverage counts and overbroad assertions.
+- Consensus 20 lines 31–43 and 53–56 distinguish graph/operand/source defects from a valid baseline and nonvacuous test coverage. Its earlier unresolved P1–P8 candidates are recorded at 118–125, not treated as new operating authority. The 330 co-mention rows, explicit direction and falsifiable grounding scope at line 67 are relevant to P8. Lines 103–114 record 21 outstanding FIXED entries on that prior snapshot; this is not a current closure count. The later review must preserve its prior-ledger accounting and avoid counting repaired historical findings as new defects.
+
+No currently operative contradiction was established in this historical read. The approved joint P1–P9 resolution supersedes the explicitly open questions in the earlier record, not its scientific acceptance conditions. Historical defect reports and pre-repair test counts remain provenance, and are not independently reverified empirical results or fresh replay evidence.

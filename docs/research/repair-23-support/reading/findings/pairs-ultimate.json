@@ -1,0 +1,52 @@
+{
+  "0": {
+    "outcome": "CORRECTED",
+    "note": "C156 explicitly attributes the claimed same decoded weights to PrismML and marks it unverified (the consensus-18 correction). It does not reproduce the incorrect range of differences between averages or label LFM2-350M a target. The same revised row correctly excludes the non-thinking Ternary-Bonsai-4B from the reasoning-on slice and distinguishes a codec from a verified strict artifact.",
+    "quote": "PrismML's three ternary packings, which PrismML presents as the same weights (not verified here), differ by up to 2.8 points on one benchmark."
+  },
+  "1": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C156 preserves the tabulated descriptive between-packing and Q8-versus-reference differences. It does not claim device invariance, equate Q8_0 to unquantized precision, or treat between-file differences as pure sampling noise. The new erratum expressly permits those descriptive observations.",
+    "quote": ""
+  },
+  "2": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S5 describes fingerprint measurements against paired parents, not the two-harness benchmark discrepancy; neither the erroneous three/five count nor the claim that only BFCL and HumanEval+ remain open appears.",
+    "quote": ""
+  },
+  "3": {
+    "outcome": "CORRECTED",
+    "note": "S5 now explicitly identifies the 0.8B study's 14% as ternary code changes, distinguishing this figure from the 1.7B run's reported sign changes. It makes neither the mistaken benchmark agreement count nor the mistaken magnitude-growth claim.",
+    "quote": "the 0.8B study: 14% of ternary codes"
+  },
+  "4": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S5 proposes counting negative stored scales and scales outside legal limits, without attributing their origin to unconstrained gradient training. It makes no same-size binary-versus-ternary GSM8K inference.",
+    "quote": ""
+  },
+  "5": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S5 contains no numerical or causal attribution of the two-harness average gap and no assertion excluding GPQA-Diamond or IFBench.",
+    "quote": ""
+  },
+  "6": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S5 treats fitted differences as descriptive and motivating registered arms; it does not claim small signs were re-chosen, are freely re-choosable, or warrant the withdrawn forecast increment. The revised feed expressly rejects fitted r as a total movement budget.",
+    "quote": ""
+  },
+  "7": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S5 does not state the incorrect six-benchmark agreement count or magnitude-growth interval corrected for lines 108 and 201.",
+    "quote": ""
+  },
+  "8": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S5 makes no claim about the whole-suite mutant/schema split, X03 edge renaming, or the history-matrix later-candidate branch.",
+    "quote": ""
+  },
+  "9": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S5 states no two-point close-pair ordering statistic and does not describe the FR-256's replay as a recomputation or fresh figure reading.",
+    "quote": ""
+  }
+}

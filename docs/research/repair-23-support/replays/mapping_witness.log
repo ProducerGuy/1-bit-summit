@@ -1,0 +1,56 @@
+PASS Final local full static check ''
+PASS Final local complete register grounding check ''
+PASS P1 native/discovery/freeze readiness while measurements pending {'B8.first': 'PASS', 'B8.site': 'PASS', 'B13freeze': 'PASS', 'B4p': None, 'B7cov': None, 'B7sem': None}
+PASS P1 no-dependency oracle (pass) B8.first/B4p ''
+PASS P1 no-dependency oracle (done) B8.first/B4p ''
+PASS P1 no-dependency oracle (pass) B8.first/B7cov ''
+PASS P1 no-dependency oracle (done) B8.first/B7cov ''
+PASS P1 no-dependency oracle (pass) B8.first/B7sem ''
+PASS P1 no-dependency oracle (done) B8.first/B7sem ''
+PASS P1 no-dependency oracle (pass) B8.site/B4p ''
+PASS P1 no-dependency oracle (done) B8.site/B4p ''
+PASS P1 no-dependency oracle (pass) B8.site/B7cov ''
+PASS P1 no-dependency oracle (done) B8.site/B7cov ''
+PASS P1 no-dependency oracle (pass) B8.site/B7sem ''
+PASS P1 no-dependency oracle (done) B8.site/B7sem ''
+PASS P1 no-dependency oracle (pass) B13freeze/B4p ''
+PASS P1 no-dependency oracle (done) B13freeze/B4p ''
+PASS P1 known-name port mutation B13freeze ''
+PASS P1 known-name port mutation B8.site ''
+PASS P1 known-name port mutation B8.first ''
+PASS P3 eight native signatures exclude dictionary fit and model-assisted labels ''
+PASS P3 all five separate B11 gauge templates retain dictionary and intervention work ''
+PASS P3 unauthorized dictionary operation B6native ["catalogue: the signature of B6native differs in operations: graph ('task', 'dev', 'qwen', 'none', ('dict', 'fwd', 'readD'), ('RA_map',), 'B3', ('role_hypothesis',)), catalogued ('task', 'dev', 'qwen', 'none', ('fwd', 'readD'), ('RA_map',), 'B3', ('role_hypothesis',))"]
+PASS P3 unauthorized dictionary operation B13.lfm2.disc ["catalogue: the signature of B13.lfm2.disc differs in operations: graph ('task', 'fmap_lfm2', 'lfm2', 'none', ('dict', 'fwd', 'interv', 'readD_lfm2'), ('RA_map',), 'B13.lfm2.struct', ('role_hypothesis_lfm2',)), catalogued ('task', 'fmap_lfm2', 'lfm2', 'none', ('fwd', 'interv', 'readD_lfm2'), ('RA_map',), 'B13.lfm2.struct', ('role_hypothesis_lfm2',))"]
+PASS P3 unauthorized dictionary operation B13.lfm3.disc ["catalogue: the signature of B13.lfm3.disc differs in operations: graph ('task', 'fmap_lfm3', 'lfm3', 'none', ('dict', 'fwd', 'interv', 'readD_lfm3'), ('RA_map',), 'B13.lfm3.struct', ('role_hypothesis_lfm3',)), catalogued ('task', 'fmap_lfm3', 'lfm3', 'none', ('fwd', 'interv', 'readD_lfm3'), ('RA_map',), 'B13.lfm3.struct', ('role_hypothesis_lfm3',))"]
+PASS P3 unauthorized dictionary operation CHILD.qwen.disc ["catalogue: the signature of CHILD.qwen.disc differs in operations: graph ('task', 'dev', 'qwen', 'none', ('dict', 'fwd', 'interv', 'readD'), ('RA_map',), 'CHILD.qwen.struct', ('child_role_hypothesis_qwen',)), catalogued ('task', 'dev', 'qwen', 'none', ('fwd', 'interv', 'readD'), ('RA_map',), 'CHILD.qwen.struct', ('child_role_hypothesis_qwen',))"]
+PASS P3 unauthorized dictionary operation CHILD.relboole.disc ["catalogue: the signature of CHILD.relboole.disc differs in operations: graph ('task', 'dev', 'qwen', 'boole', ('dict', 'fwd', 'interv', 'readD'), ('RA_map',), 'CHILD.relboole.struct', ('child_role_hypothesis_relboole',)), catalogued ('task', 'dev', 'qwen', 'boole', ('fwd', 'interv', 'readD'), ('RA_map',), 'CHILD.relboole.struct', ('child_role_hypothesis_relboole',))"]
+PASS P3 unauthorized dictionary operation CHILD.relprism.disc ["catalogue: the signature of CHILD.relprism.disc differs in operations: graph ('task', 'dev', 'qwen', 'prism', ('dict', 'fwd', 'interv', 'readD'), ('RA_map',), 'CHILD.relprism.struct', ('child_role_hypothesis_relprism',)), catalogued ('task', 'dev', 'qwen', 'prism', ('fwd', 'interv', 'readD'), ('RA_map',), 'CHILD.relprism.struct', ('child_role_hypothesis_relprism',))"]
+PASS P3 unauthorized dictionary operation CHILD.lfm2.disc ["catalogue: the signature of CHILD.lfm2.disc differs in operations: graph ('task', 'fmap_lfm2', 'lfm2', 'none', ('dict', 'fwd', 'interv', 'readD_lfm2'), ('RA_map',), 'CHILD.lfm2.struct', ('child_role_hypothesis_lfm2',)), catalogued ('task', 'fmap_lfm2', 'lfm2', 'none', ('fwd', 'interv', 'readD_lfm2'), ('RA_map',), 'CHILD.lfm2.struct', ('child_role_hypothesis_lfm2',))"]
+PASS P3 unauthorized dictionary operation CHILD.lfm3.disc ["catalogue: the signature of CHILD.lfm3.disc differs in operations: graph ('task', 'fmap_lfm3', 'lfm3', 'none', ('dict', 'fwd', 'interv', 'readD_lfm3'), ('RA_map',), 'CHILD.lfm3.struct', ('child_role_hypothesis_lfm3',)), catalogued ('task', 'fmap_lfm3', 'lfm3', 'none', ('fwd', 'interv', 'readD_lfm3'), ('RA_map',), 'CHILD.lfm3.struct', ('child_role_hypothesis_lfm3',))"]
+PASS P4 independent audit route, counted and LFM claims remain pending {'F0parent': 'PASS', 'RTN': 'PASS', 'X2_FILE': 'PASS', 'RULER_INTEGRITY_CORE': 'PASS', 'AUDITSCORE.qwen': 'PASS', 'X5': 'PASS', 'B10model.qwen': 'PASS', 'MAP-CHILD.qwen': 'PASS', 'F0': None, 'T2': None, 'T4': None, 'AUDITSCORE.lfm2': None, 'AUDITSCORE.lfm3': None}
+PASS P4 no audit-only authority, no independent audit or child closure ''
+PASS P4 Qwen has F0parent and no unconditional receipt; family audits own receipt only ''
+PASS P4 restoring counted F0 gate fails explicit no-wait oracle ''
+PASS P7 exact direct floor handles and separate primary floor qwen ''
+PASS P7 individual floor edge deletion B10model.qwen/CHILD.qwen.struct ''
+PASS P7 individual floor edge deletion B10model.qwen/B3 ''
+PASS P7 swapped primary floor B10model.qwen ["catalogue: the signature of B10model.qwen differs in floor: graph ('task', 'auditor', 'qwen', 'none', ('auditQ', 'fwd', 'interv'), ('RA_map',), 'B3', ()), catalogued ('task', 'auditor', 'qwen', 'none', ('auditQ', 'fwd', 'interv'), ('RA_map',), 'CHILD.qwen.struct', ())"]
+PASS P7 exact direct floor handles and separate primary floor relboole ''
+PASS P7 individual floor edge deletion B10model.relboole/CHILD.relboole.struct ''
+PASS P7 individual floor edge deletion B10model.relboole/B3 ''
+PASS P7 swapped primary floor B10model.relboole ["catalogue: the signature of B10model.relboole differs in floor: graph ('task', 'auditor', 'qwen', 'boole', ('auditQ', 'fwd', 'interv'), ('RA_map',), 'B3', ()), catalogued ('task', 'auditor', 'qwen', 'boole', ('auditQ', 'fwd', 'interv'), ('RA_map',), 'CHILD.relboole.struct', ())"]
+PASS P7 exact direct floor handles and separate primary floor relprism ''
+PASS P7 individual floor edge deletion B10model.relprism/CHILD.relprism.struct ''
+PASS P7 individual floor edge deletion B10model.relprism/B3 ''
+PASS P7 swapped primary floor B10model.relprism ["catalogue: the signature of B10model.relprism differs in floor: graph ('task', 'auditor', 'qwen', 'prism', ('auditQ', 'fwd', 'interv'), ('RA_map',), 'B3', ()), catalogued ('task', 'auditor', 'qwen', 'prism', ('auditQ', 'fwd', 'interv'), ('RA_map',), 'CHILD.relprism.struct', ())"]
+PASS P7 exact direct floor handles and separate primary floor lfm2 ''
+PASS P7 individual floor edge deletion B10model.lfm2/CHILD.lfm2.struct ''
+PASS P7 individual floor edge deletion B10model.lfm2/B13.lfm2.struct ''
+PASS P7 swapped primary floor B10model.lfm2 ["catalogue: the signature of B10model.lfm2 differs in floor: graph ('task', 'auditor', 'lfm2', 'none', ('audit_lfm2', 'fwd', 'interv'), ('RA_map',), 'B13.lfm2.struct', ()), catalogued ('task', 'auditor', 'lfm2', 'none', ('audit_lfm2', 'fwd', 'interv'), ('RA_map',), 'CHILD.lfm2.struct', ())"]
+PASS P7 exact direct floor handles and separate primary floor lfm3 ''
+PASS P7 individual floor edge deletion B10model.lfm3/CHILD.lfm3.struct ''
+PASS P7 individual floor edge deletion B10model.lfm3/B13.lfm3.struct ''
+PASS P7 swapped primary floor B10model.lfm3 ["catalogue: the signature of B10model.lfm3 differs in floor: graph ('task', 'auditor', 'lfm3', 'none', ('audit_lfm3', 'fwd', 'interv'), ('RA_map',), 'B13.lfm3.struct', ()), catalogued ('task', 'auditor', 'lfm3', 'none', ('audit_lfm3', 'fwd', 'interv'), ('RA_map',), 'CHILD.lfm3.struct', ())"]
+54/54 checks. Mapping lane planning witness. No model run.
+No artifact-instance receipt admission, frozen-manifest access, archive-prefix replay, or production gate is simulated here.

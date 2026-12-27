@@ -1,0 +1,16 @@
+file	sha256	bytes	lines	status	method
+docs/research/batch-10-followup-second-reviewer.md	b4fbfb4dced5dd2267ac005a4d12a3eb0acc9cdad1d365d225d3dcc43c206607	19081	167	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-10-second-reviewer.md	ffdd288f7423f8aad5a2af80b2b40592009f6fa8d80b64798f0bec79400493a2	142899	628	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-13-comparison.md	c5a5bb639c8f5223cafb5c9641dab6a7122dd3a1588d11f5a7849486c7b3f35c	19398	214	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-13-second-reviewer.md	013b5adeb555a2a6cc8bda7bd4e5b0e17780a569858abaed14ddbcb6f457e690	70716	334	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-14-findings.md	452347977881103c50a79a00086308d9f961d4b63195cc1df7ed29589e6ee00f	24249	262	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-14-second-reviewer.md	4e1bc74a5e05bb3e1f9006b84b0f9b972bf0acc123dfaa1efff9ab686a0dde6c	80157	378	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-15-comparison.md	72a83e1141bca4fa2b7b9c258ab40c8055f9e262348354a2b6c25e54393e305e	16496	125	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-15-findings.md	af41c7ffb44b83595e161034a63cbe1edac8466a8a4b7b468eb202ac137b34d3	42688	329	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-4-pair-search-comparison.md	e18fe24fc3364745f4f6c2b04c982b6dd2d34ed3828a72bf07b4af2d432c5948	10545	90	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-5-findings.md	1569c256bacf8d702097ac92d9280248edecda6b441c77e1abb0703276a5c29d	55790	462	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-7-findings.md	d9a05e27b0958257384f75bb5c92ddfaa508082e90993b9411da89c31ada2f56	48416	404	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-7-second-reviewer.md	206ffb51c171206c8b217ce3970880f53cc593a9177a58ec9e8edfabdec58328	124533	774	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-8-findings.md	7590a64f13ea3f08eaade3e90257667f507ae4775665c2a5f68573f7c47ae8d4	30581	321	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-9-findings.md	e61028419d2997563af08147e354562019679f8e53b38658e52773e798df6c24	56042	390	FULL	literal sequential chunks; omissions from tool truncation re-read
+docs/research/batch-9-second-reviewer.md	c2cd776fb1712d3d74509f99ee9faba6487dcc0b16686c504ef63635b844e383	136123	650	FULL	literal sequential chunks; omissions from tool truncation re-read

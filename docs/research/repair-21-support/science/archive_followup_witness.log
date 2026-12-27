@@ -1,0 +1,10 @@
+On-policy row QA retention 87.82545%, GSM8K retention 64.06341%; universal reverse ordering false.
+BitDistill embedding/output precision is explicitly Not stated; categorical full-precision inference unsupported.
+Residual branch scaling counterexample: (1.0, 1.0) (1.0, 2.0) not collinear.
+batch-1-findings.md original content retained; dated follow-up present
+batch-2-findings.md original content retained; dated follow-up present
+batch-3-findings.md original content retained; dated follow-up present
+batch-3-comparison.md original content retained; dated follow-up present
+batch-4-findings.md original content retained; dated follow-up present
+batch-5-comparison.md original content retained; dated follow-up present
+PASS archival follow-up controls

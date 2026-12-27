@@ -1,0 +1,9 @@
+PASS control ACCEPTED expected ACCEPTED
+citation's heading changes citing line states [('NOT_AFFECTED', ['docs/research/batch-1-findings.md'], 'Reviewed this B1 statement: 3')]
+FAIL citation's heading changes ACCEPTED expected FR330_UNREVIEWED
+bibliographic route changes citing line states [('NOT_AFFECTED', ['docs/research/batch-2-findings.md'], 'Reviewed this B1 statement: 3')]
+FAIL bibliographic route changes ACCEPTED expected FR330_UNREVIEWED
+PASS unchanged candidate carries review ACCEPTED expected ACCEPTED
+two registered blocks, collapsed citation pairs 2 1
+FAIL duplicate amendment identity ACCEPTED expected FR330_DUPLICATE_AMENDMENT
+FAILURES: ["citation's heading changes", 'bibliographic route changes', 'duplicate amendment identity']

@@ -1,0 +1,9 @@
+MUTANT TERMINAL_REASONS exit 1 output_created False traceback True
+SUMMARY []
+FAILS []
+STDERR Traceback (most recent call last):
+  File "<tmp>/tree/docs/plans/workflow.py", line 5972, in <module>
+    sorted(TERMINAL_REASONS), oracle_cond))
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+

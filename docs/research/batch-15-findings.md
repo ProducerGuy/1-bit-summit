@@ -327,3 +327,8 @@ Section 2D is historical exploratory evidence only. Its reserve-derived importan
 ## Erratum (consensus 20): the step named in the section 2D erratum
 
 The consensus 19 erratum's last sentence permits map-guided training "under A4.7". Map-guided training is A4.6, the map-guided race, in `../plans/conversion-track.md`; A4.7 ("Toward 95% and 99%") has no map-guided arm. The sentence should read "under A4.6".
+
+
+## Erratum (Repair 21 final archival pass): line 249
+
+The gated short-convolution has two elementwise products, so it is nonlinear. It has no separate pointwise nonlinear activation function in the stated bias-free polynomial sublayer. Its degree-three expression is for the sublayer as a function of the normalized inputs; it does not make the entire residual block or input normalization polynomial.

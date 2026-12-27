@@ -1,0 +1,5 @@
+valid ACCEPTED ACCEPTED
+unknown field ACCEPTED ValueError
+non-space padding ACCEPTED ValueError
+unpaired surrogate ACCEPTED ValueError
+leading whitespace ACCEPTED ValueError

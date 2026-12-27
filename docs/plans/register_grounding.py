@@ -8,7 +8,7 @@ operative plan text alone whether the row's cited source section grounds the row
                      ("C needs P", "P precedes C");
   clause-undirected  one sentence names c and p, one of them exactly or by template and neither by a stem or step
                      id, with words between the names that are more than a bare list, stating no opposite
-                     direction; this grounds only a pass dependency (or an operand), since 2C Scheduling states
+                     direction; this is co-mention traceability only for a pass dependency (or an operand), since 2C Scheduling states
                      every other relation for an exact consumer and predecessor pair;
   depends            a Depends on or Inputs sentence of c's own step names p, and either c is the step itself (or
                      its family instance), not named in the same clause after another node of the step, or c is
@@ -22,8 +22,8 @@ Every mode refuses a row whose relation 2C Scheduling does not admit between the
 denies ("needs F2 and the evaluator but not FAM_INTEGRITY.{f}"). A template, family-stripped base, stem, alias or
 prose phrase names only the instance of the other endpoint's own family, child, lineage and claim; an exact name
 stands for itself. A scope row is grounded when the section names the node or is its own step. A grounded row
-therefore shows that its cited text names both endpoints and, in every mode but clause-undirected, which one
-needs the other; the exact edge set is held by register equality with the graph and the dependency attacks.
+therefore records source evidence, not formal proof: clause-undirected gives no direction, necessity or directness;
+the reviewed semantic relation is enforced by register equality and dependency attacks, not inferred by equality.
 The registers' and the graph's edges are never evidence: of workflow.py the core reads only its edgeless view
 (edgeless(): node names, kinds and descriptions; each declaration's role, family, lineage and operations; the
 children's names; and the oracle's template, campaign and operation tables). A row its cited section does not
@@ -447,6 +447,10 @@ class Grounder:
         """shared-rules 2C Scheduling (and the snapshot's typed inputs): what each relation may join. cond only onto
         a conditional decision or a training port (a typed input); receipt only onto a receipt; disp only from a
         receipt onto a disposition; outcome only from a disposition; producer only into a typed input."""
+        # A floor producer never consumes itself as a same-instance scheduling capability.
+        # Registered checkpoint version chains are distinct producer/version records.
+        if c == p:
+            return False
         kc, kp = _kind(self, c), _kind(self, p)
         return {"pass": True, "done": not self.forbidden(c, p, rel), "cond": kp in ("decision", "input"),
                 "receipt": kp == "receipt", "disp": kc == "receipt" and kp == "disposition",
@@ -848,7 +852,7 @@ RULES = [
     Rule("CHILD_FLOOR", "map-track.md", "Every child map operation rests on the child's own floor",
          lambda g, c, p, rel, kind: kind == "dep" and rel == "pass" and _kind(g, c) == "task" and c.startswith("CHILD.")
          and p.endswith(".struct")
-         and p.startswith("CHILD.") and c.split(".")[1] == p.split(".")[1],
+         and p.startswith("CHILD.") and c != p and c.split(".")[1] == p.split(".")[1],
          "B11 MAP-CHILD paragraph"),
 ]
 
@@ -883,9 +887,7 @@ RULES += [
     ListRule("X2_FILE.lfm", "shared-rules.md", "For each LFM family: its conversion and floor", "X2_FILE.{f}",
              "producer", "prerequisite"),
     Rule("X5_SCORE", "shared-rules.md", "Every eligible score producer of a binary file emits one",
-         lambda g, c, p, rel, kind: kind == "dep" and rel == "producer" and c.split(".")[0] == "X5"
-         and bool(g.w.DECL.get(p, {}).get("ops", set()) & g.w.SCORE_OPS) and p not in ("A1.3tern",)
-         and not p.startswith("T6_CMP"),
+         lambda g, c, p, rel, kind: kind == "dep" and rel == "producer" and _x5_score(g, c, p),
          "5, X5 row: every eligible score producer of a binary file emits an X5 archive"),
     Rule("ONGEN_PROMPTS", "shared-rules.md", "version 0 generates the first batch from admitted prompts",
          lambda g, c, p, rel, kind: _as(kind, rel, "pass", "admitted data") and c.startswith("ONGEN.")
@@ -893,7 +895,7 @@ RULES += [
          "2C Initializers and versions: on-policy generation runs on the family's admitted prompts"),
     Rule("TDATA_PORT", "shared-rules.md", "has one typed port per objective component",
          lambda g, c, p, rel, kind: (_as(kind, rel, "pass", "admitted data") or _as(kind, rel, "cond", None))
-         and p.startswith("TDATA.") and c in _students(g, p),
+         and p.startswith("TDATA.") and _student_port(g, c, p),
          "2C Training data; 2C Scheduling allows cond onto an objective-component port"),
     Rule("TDATA_SCREEN", "shared-rules.md", "A generated target admission comes only from the descendant screen of its own batch",
          lambda g, c, p, rel, kind: kind == "dep" and rel == "producer" and c.startswith("TDATA.") and _port_screen(g, c, p),
@@ -979,6 +981,18 @@ def _students(g, port):
     return list(g.w.CONTEXT_STUDENTS.get(ctx, ())) + extra.get(ctx, [])
 
 
+def _student_port(g, c, port):
+    # Conversion A4.4 raw-only and A4.6 KL-only are explicit component contracts,
+    # not simply whichever component ports happen to exist in the race context.
+    if c == "A4.4armRaw" and port.rsplit(".", 1)[-1] != "raw":
+        return False
+    if c in {"A4.6", "A4.6einit"} and port.rsplit(".", 1)[-1] != "teacher":
+        return False
+    if c == "A4.4arm0" and port.rsplit(".", 1)[-1] == "onpol":
+        return False
+    return c in _students(g, port)
+
+
 def _port_screen(g, port, p):
     comp = port.rsplit(".", 1)[1]
     f = _fam(g, port)
@@ -993,14 +1007,67 @@ def _port_screen(g, port, p):
     return False
 
 
+def _x5_score(g, c, p):
+    """Shared 5 X5 row and map B10 Archives: only eligible binary subjects in the archive's own
+    family and lane. Parent, diagnostic and replica scores have their own archives; a generic
+    scoring operation alone is not evidence of eligibility. Qwen's strict channel includes
+    converted and recovered strict artifacts; released comparators each have their own lane."""
+    if not (g.w.DECL.get(p, {}).get("ops", set()) & g.w.SCORE_OPS):
+        return False
+    if _fam(g, c) != _fam(g, p):
+        return False
+    if c == "X5":
+        return p in {"A3.anchor.boole", "A3.score.boole", "A3.score.prism", "A4.5score",
+                     "AUDITSCORE.qwen", "T2score.cov", "T2score.rtn"}
+    if c in ("X5.lfm2", "X5.lfm3"):
+        f = _fam(g, c)
+        return p in {"A5.%s.floorscore" % f, "A5.%s.score" % f, "AUDITSCORE." + f}
+    if c in ("X5.relboole", "X5.relprism"):
+        return p == "A1.3rel." + g.w.DECL[c]["lin"]
+    return False
+
+
 def _init_bound(g, c, p):
     parents = {"A1.1", "PROXY_PIN", "ENG_PIN"} | {"A5.%s.pin" % f for f in ("lfm2", "lfm3")}
     locks = set(g.w.LOCK_NODES) | {"RECIPE_SEL", "START_SEL", "START_CAND", "F2", "X4_READY"} \
         | {x for x in g.w.N if x.startswith(("REC_SEL.", "REPL_TARGET."))}
     if p in parents:
-        f = _fam(g, c)
-        return p in ("A1.1", "PROXY_PIN", "ENG_PIN") or p == "A5.%s.pin" % f
-    return p in locks
+        # Conversion A4.3 / A5: the proxy and engineering models are separate pinned starts,
+        # not any Qwen or family training instance's effective confirmatory parent.
+        if c == "INIT.A4.3":
+            return p == "PROXY_PIN"
+        if c == "INIT.A5.check350":
+            return p == "ENG_PIN"
+        # Only contexts whose start certificate itself binds the effective parent
+        # have a separate parent dependency. A release start's parent identity is
+        # metadata, not permission to require a parent pin as an initializer edge.
+        if c in {"INIT.A1.5", "INIT.A1.7", "INIT.A4.startP6", "INIT.lfm2", "INIT.lfm3"} or \
+                c.startswith(("INIT.repfresh.", "INIT.repreplay.")):
+            return p == _parent(g, c)
+        return False
+    # A lock is evidence for a particular initialization, never a free interchangeable
+    # prerequisite. The cases are the initializers in conversion A3, A4.3-A4.7, A5 and A6.
+    if p not in locks:
+        return False
+    if c.startswith(("INIT.repfresh.", "INIT.repreplay.")):
+        return p == "REPL_TARGET." + c.rsplit(".", 1)[1]
+    if c in ("INIT.recconf.boole", "INIT.recconf.prism"):
+        return p in {"L_rec", "REC_SEL." + c.rsplit(".", 1)[1]}
+    if c in {"INIT.early", "INIT.early.fixed", "INIT.late", "INIT.late.fixed"}:
+        return p == "L_rec"
+    if c in {"INIT.lfm2", "INIT.lfm3", "INIT.A5.check350"}:
+        return p == "F2"
+    return p in {
+        "INIT.A4.3": {"F1p"},
+        "INIT.A4.4pilot": {"A4.4spec", "START_CAND"},
+        "INIT.a47": {"RACE_DESIGN", "START_SEL"},
+        "INIT.conf": {"RECIPE_SEL", "D6"},
+        "INIT.race.a46": {"RACE_DESIGN", "START_SEL"},
+        "INIT.race.arm0": {"RACE_DESIGN", "START_CAND"},
+        "INIT.race.armRaw": {"RACE_DESIGN", "START_CAND"},
+        "INIT.race.einit": {"RACE_DESIGN", "START_CAND", "X4_READY"},
+        "INIT.rawReduced": {"A4.rawspec"},
+    }.get(c, set())
 
 
 def CLASS_RULES(g):

@@ -1,0 +1,22 @@
+{
+"57":{"outcome":"NOT_AFFECTED","note":"S2 defines its fitted curve and endpoint rule but does not reproduce the corrected r=1.3 numerical column.","quote":""},
+"58":{"outcome":"CORRECTED","note":"The population straight-line statement now explicitly conditions on independent zero-mean Gaussian displacement and common relative variance; other fits and uncertainty remain.","quote":"Under independent zero-mean Gaussian displacement with common relative variance across the normalized groups"},
+"59":{"outcome":"NOT_AFFECTED","note":"S2 trial does not state rank-2 numeric forecasts or their joint probability.","quote":""},
+"60":{"outcome":"CORRECTED","note":"S2 reports conditional fits and explicitly denies training-history identification.","quote":"none identifies how the file was trained"},
+"61":{"outcome":"NOT_AFFECTED","note":"S2 does not cite any numbers solely from the missing earlier plan or filing typography.","quote":""},
+"62":{"outcome":"CORRECTED","note":"S2 requires separate storage and representability checks and does not infer actual procedure from the patterns.","quote":"FP16 storage and BF16 representability measured as separate predicates"},
+"63":{"outcome":"NOT_AFFECTED","note":"S2 asserts no 90.80 MATH-500 value or reasoning mode inferred from that value.","quote":""},
+"64":{"outcome":"CORRECTED","note":"Patterns are descriptive motivations for controlled repair, not identified training history.","quote":"Every pattern is descriptive"},
+"65":{"outcome":"NOT_AFFECTED","note":"S2 contains no 7B third-outcome probability or Q3 sweep result.","quote":""},
+"66":{"outcome":"NOT_AFFECTED","note":"S2 does not quote the erroneous r=1.3 numeric column.","quote":""},
+"67":{"outcome":"CORRECTED","note":"Conditional fitted displacement descriptor explicitly distinguished from observed movement or training history.","quote":"reporting a conditional fitted displacement parameter r rather than observed movement or a training history"},
+"68":{"outcome":"NOT_AFFECTED","note":"Trial's conditional latent crossing example contains neither a connected-cluster conclusion nor a rank forecast.","quote":""},
+"69":{"outcome":"NOT_AFFECTED","note":"Trial's crossing estimate contains no information-capacity calculation or 99% raw-bit figure.","quote":""},
+"70":{"outcome":"NOT_AFFECTED","note":"Trial's latent crossing example is not the Spectra size trend or list of source readings.","quote":""},
+"71":{"outcome":"CORRECTED","note":"Trial now states the fixed opposing increment assumption and explicitly denies guaranteed crossings and scale changes.","quote":"actual increments and margins can differ, do not guarantee crossings or scale changes"},
+"72":{"outcome":"NOT_AFFECTED","note":"C156 reports descriptive observed score differences and explicitly unverified packing provenance rather than a repeat-noise estimate.","quote":""},
+"73":{"outcome":"NOT_AFFECTED","note":"C146 is an explicitly dated reading status, including results table not opened at that review, not a noise estimate.","quote":""},
+"74":{"outcome":"NOT_AFFECTED","note":"S179 source list names the partial rendered reading and missing complete data, without claiming device invariance or sampling noise.","quote":""},
+"75":{"outcome":"CORRECTED","note":"C140 now describes between-file comparisons and explicitly denies measuring or bounding repeat-run noise.","quote":"they do not measure or bound repeat-run noise"},
+"76":{"outcome":"NOT_AFFECTED","note":"Shared intro lists historical sources and registers; no numerical noise or device-invariance claim.","quote":""}
+}

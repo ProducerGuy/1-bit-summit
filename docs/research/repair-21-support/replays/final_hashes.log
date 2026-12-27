@@ -1,0 +1,7 @@
+contract.py: OK
+reviewed-dependencies.tsv: OK
+reviewed-operands.tsv: OK
+reviewed-scopes.tsv: OK
+reviewed-source-claims.tsv: OK
+research-citation-register.json: OK
+research-amendments.json: OK

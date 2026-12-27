@@ -529,7 +529,7 @@ RA_repl	shared	none	owner	shared-rules.md#2C	run authorization template RA_repl	
 RA_transfer	shared	none	owner	shared-rules.md#2C	run authorization template RA_transfer	register; catalogue signature
 RECEIPT.a45	qwen	none	declass	conversion-track.md#A4.5	fixed-schema status-free receipt of a45 (to A4.7 only)	register; catalogue signature
 RECEIPT.lfm2	lfm2	none	declass	conversion-track.md#A5	fixed-schema status-free receipt of lfm2 (to the next family's primary score and this family's comparator, floor and audit scores)	register; catalogue signature
-RECEIPT.lfm3	lfm3	none	declass	conversion-track.md#2A	fixed-schema status-free receipt of lfm3 (to the next family's primary score and this family's comparator, floor and audit scores)	register; catalogue signature
+RECEIPT.lfm3	lfm3	none	declass	conversion-track.md#2A	fixed-schema status-free receipt of lfm3 (to this family's comparator, floor and audit scores)	register; catalogue signature
 RECIPE_SEL	qwen	formula	dev	conversion-track.md#A4.5	a selected recipe certificate	register; catalogue signature
 REC_CAND.boole	qwen	boole	dev	conversion-track.md#A3	a Boole-lineage candidate	register; catalogue signature
 REC_CAND.prism	qwen	prism	dev	conversion-track.md#A3	a PrismML-lineage candidate	register; catalogue signature

@@ -1,0 +1,15 @@
+FRESH A: an already issued prior stage's own continuation when new first stages blocked
+first accepted
+stage record {'A4.4armN': ('kl', 'kl'), 'A3.2': ('kl', 'kl'), 'A3.3late': ('kl', 'kl', 'onpol'), 'A3.3late.fixed': ('kl', 'kl', 'kl'), 'A3.4b': ('kl', 'kl')}
+self continuation with first arms blocked accepted
+{'A4.4arm0': None, 'A4.4armRaw': None, 'A4.4armN': 'PASS', 'ARM_CKPT': 'PASS', 'STAGE_CERT': 'PASS', 'A4.4cut': 'PASS'} inherited {'A4.4arm0': None, 'A4.4armRaw': None, 'A4.4armN': None, 'ARM_CKPT': None, 'STAGE_CERT': None, 'A4.4cut': None}
+self continuation control accepted
+{'A4.4arm0': 'PASS', 'A4.4armRaw': 'PASS', 'A4.4armN': 'PASS', 'ARM_CKPT': 'PASS', 'STAGE_CERT': 'PASS', 'A4.4cut': 'PASS'} inherited {'A4.4arm0': None, 'A4.4armRaw': None, 'A4.4armN': None, 'ARM_CKPT': None, 'STAGE_CERT': None, 'A4.4cut': None}
+FRESH B: primary live request prior data retained vs rerun
+live request accepted
+{'REQ.lfm2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm2.gen': 'PASS', 'A5.lfm2.desc': 'PASS', 'RAW_ASM.lfm2': 'PASS', 'VA_DESC.lfm2': 'PASS', 'A5.lfm2.score': None, 'DISP.lfm2': None} inherited {'REQ.lfm2': None, 'A5.lfm2.conv': None, 'A5.lfm2.gen': None, 'A5.lfm2.desc': None, 'RAW_ASM.lfm2': None, 'VA_DESC.lfm2': None, 'A5.lfm2.score': None, 'DISP.lfm2': None}
+resume accepted
+{'REQ.lfm2': None, 'A5.lfm2.conv': None, 'A5.lfm2.gen': None, 'A5.lfm2.desc': None, 'RAW_ASM.lfm2': None, 'VA_DESC.lfm2': None, 'A5.lfm2.score': 'PASS', 'DISP.lfm2': 'SCIENTIFIC'} inherited {'REQ.lfm2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm2.gen': 'PASS', 'A5.lfm2.desc': 'PASS', 'RAW_ASM.lfm2': 'PASS', 'VA_DESC.lfm2': 'PASS', 'A5.lfm2.score': None, 'DISP.lfm2': None}
+FRESH C: terminal-first stop no new subjobs
+terminal first accepted
+{'REQ.lfm2': 'PASS', 'A5.lfm2.conv': 'PASS', 'A5.lfm2.gen': 'PASS', 'A5.lfm2.desc': 'PASS', 'RAW_ASM.lfm2': 'PASS', 'VA_DESC.lfm2': 'PASS', 'A5.lfm2.score': None, 'DISP.lfm2': 'OPERATIONAL'} inherited {'REQ.lfm2': None, 'A5.lfm2.conv': None, 'A5.lfm2.gen': None, 'A5.lfm2.desc': None, 'RAW_ASM.lfm2': None, 'VA_DESC.lfm2': None, 'A5.lfm2.score': None, 'DISP.lfm2': None}

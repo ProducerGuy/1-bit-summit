@@ -1,0 +1,4 @@
+TERMINAL_REASONS None refused PlanningRefusal SCHEMA schema: the oracle table TERMINAL_REASONS must be a set, not NoneType
+TERMINAL_REASONS {'owner_stop', 'registered_operational', 'cancellation', 'fabricated'} refused PlanningRefusal SCHEMA schema: TERMINAL_REASONS disagrees with its exact reviewed domain
+FORCED_VALUES None refused PlanningRefusal SCHEMA schema: the oracle table FORCED_VALUES must be a set, not NoneType
+FORCED_VALUES {'fabricated', 'OPERATIONAL', 'INCONCLUSIVE', 'PASS', 'BLOCKED', 'FAIL', 'TECH', 'UNAVAILABLE'} refused PlanningRefusal SCHEMA schema: FORCED_VALUES disagrees with its exact reviewed domain

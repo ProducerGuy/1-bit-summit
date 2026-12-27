@@ -11,3 +11,8 @@ Static and synthetic only; no model is loaded. Run each with the repository path
 ## Erratum (consensus 20): relative links in this copy
 
 This file was filed as a byte copy of `consensus-13-replay/README.md` as it stood at 8ba2b07, before that file's consensus 18 erratum, and its relative links were written for that folder. From this `replay/` folder, line 7's `../consensus-12-replay/` resolves to nothing; the folder is `../../consensus-12-replay/`. The filing note in `consensus-14.md`, line 89, says these links "resolve from `docs/research/`"; they resolve from `docs/research/consensus-13-replay/`.
+
+
+## Erratum (Repair 21 final archival pass): line 5
+
+The original README's consensus 18 erratum (../../consensus-13-replay/README.md, line 9) also applies to this historical copy. F22 was replaced by E36 in v8: the copied first_reviewer_fresh_attacks_v8.py has E36 at line 139. Thus the list is F01 to F21, F23 to F27 and E36, not all F01 to F27.

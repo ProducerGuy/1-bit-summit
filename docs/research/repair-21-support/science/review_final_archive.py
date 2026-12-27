@@ -1,0 +1,157 @@
+"""Explicit dispositions of all pairs opened by the final archival batch.
+The IDs are those of this exact candidate; a changed census refuses this review.
+"""
+import json,sys
+from pathlib import Path
+p=Path(sys.argv[1]); root=Path(sys.argv[2])
+d=json.loads((p/'candidate.json').read_text())
+pending={x['id']:x for x in json.loads((p/'pending.json').read_text())}
+rows=d['register']['disposition']
+notes={}
+def n(ids,note):
+ for i in ids:
+  assert i not in notes,i
+  notes[i]=('NOT_AFFECTED',note,'')
+def c(ids,quote,note):
+ for i in ids:
+  assert i not in notes and quote in pending[i]['statement'],(i,quote)
+  notes[i]=('CORRECTED',note,quote)
+# PLAN: check the specific statement rather than accepting the complete cited batch.
+n([6,11],"H8's S35 and PTQ1.61 evidence uses a separately reported perplexity comparison; neither of the new scale-encoding, same-size or divisor errors underlies that evidence.")
+n([25],"C8 concerns a pinned runtime support date; no inference of thinking mode.")
+n([34],"C112 concerns the S33 and PRISM source read; no inference of ScaleQ's thinking mode.")
+n([45],"The paired ten-task numbers refer to the separate Boole-harness comparison in section 2E, not to BWLA at 32B or inferred scale training.")
+n([55,554],"Binary-perceptron bounds are independent of block-width divisibility.")
+n([64],"C143 describes the statistical guardrails and dated decisions, not the tensor shape arithmetic.")
+n([72,86],"Qwen model-card facts and reading status do not infer a thinking setting from a score.")
+c([103],"a vector that divides by 128 as one row","C139 states the correct traversal, a 128-element group along matrix input and pooled short vector tails, with explicit different-rate padding and short-group alternatives; the reversal of divisibility language does not alter this layout.")
+n([140],"C144 specifies exact gain folding and tests; it does not assert 128 is divisible by the matrix or combined tail width.")
+n([158],"H11 uses S155's rotation result at 13B, not the separate BWLA 32B / ternary 1.7B comparison and not the signed-scale training inference.")
+n([170,178],"These C rows record outside-project read coverage, not the causal interpretation of signed scales or the ScaleQ mode.")
+n([187],"C140 is about the frozen evaluation ruler and revisions, not a tensor divisor.")
+n([254,269,340,398,415,665],"These S35 comparisons and reading statements concern the reported perplexity factors and method, not the reversed tensor divisibility wording.")
+n([276,530,834,924],"The map goal, batch delivery and authorized first measurement do not assert a linear convolution block.")
+n([286],"C130 records the owner-supplied score chart and distinct harness rerun; it does not infer training from the stored Boole scales.")
+n([295],"C56 counts the outside study's processed tokens, not a thinking setting.")
+n([300],"C129 indexes the evidence batch; it does not assert optimizer identity or matched-size results.")
+n([321],"The QAD/patent follow-up delivery is independent of matrix-divisor wording.")
+n([330],"C147 records source checking and comparative research receipt, not a shape convention that 128 is divisible by every matrix width.")
+n([355,575],"C145/C146 index the batch scopes and proposals, not the reversed divisibility sentence.")
+n([379],"S188 lists released-code reading references, not shape-divisor arithmetic.")
+n([476],"C142 implements the F2 sealing policy rather than a divisor relation.")
+n([489],"C63 proposes a future real-checkpoint convolution gauge and tensor audit; its valid group layout is governed separately by D3.")
+n([559],"U2 compares the maker's Boole results and PrismML at the explicitly reported model identities and settings, not the erroneous BWLA same-size comparison.")
+n([603],"U4's facts about the Batch 5 outside study and released model's history are already qualified; no thinking conclusion is drawn from ScaleQ's MATH score.")
+c([608],"its signed scales and absolute-value decoding are compatible with free scale training","U4 now explicitly treats signed scales as compatible with multiple training histories, and later repeats that they fix the decoder convention but do not identify the optimizer. It does not use BWLA as an equal-size comparison.")
+n([623],"The YaRN and vocabulary-row facts are not derived from signing the group scale or from BWLA quality.")
+n([637],"C120 indexes Batch 5 and its returns, not an inferred ScaleQ thinking flag.")
+n([683],"C118 records public sources read or outstanding; its status does not assert knowledge of the scale optimizer from an encoding.")
+n([691],"C4 concerns harness support, not ScaleQ's thinking flag.")
+n([715],"C9 distinguishes header bytes, configuration totals and validation; no reversed divisor is specified in its actual header contract.")
+n([776],"C62 records which related papers were inspected, not thinking mode in the ScaleQ result.")
+n([787],"CH5's diagnostic arms and hypothesis-test design do not require reversed divisibility.")
+n([815],"U6's transfer and architecture statements do not depend on reversing the divisor.")
+n([821],"U6 calls convolutions more amenable to exact weight decomposition; the degree-three polynomial expression remains exact with its two products, so this is not an assertion of linearity.")
+n([855],"The U4 closure work proposes comparing released-weight fingerprints, rather than attributing a signed encoding to a unique optimizer.")
+n([866],"C66 records S35 and toy vertex-penalty work, not the tensor divisor.")
+n([878],"C122 describes a literature survey/read status, not an inference of same-size superiority or scale optimizer.")
+n([902],"Hidden-state matching evidence concerns a separate loss result, not the divisibility convention.")
+n([907],"P3 records a measured compensating-start proxy and planned comparison; it does not claim the BWLA/ternary 32B versus 1.7B contrast holds size fixed.")
+n([935],"C131 records checked sources and score observations, not how signed Boole scales were assigned.")
+n([952],"C6 records kernel source-reading boundaries, not ScaleQ's thinking mode.")
+n([963],"C148 records a decision brief and its scope, not reversed divisibility.")
+# Directive-ledger lines distinguish delivery from scientific inference.
+n([1007],"Delivery records checks of CAT-Q, ScaleQ and other papers; it does not claim ScaleQ's 90.80 implies thinking-on.")
+n([1020],"The rule and no-model execution disclosure is unrelated to ScaleQ's thinking mode.")
+n([1048],"Records the QAD and patent source handoff, not matrix divisor identity.")
+n([1065],"Records the reading brief and no-model-run condition; no tensor-divisor assertion.")
+n([1074],"Records the outside forensics project's reading scope; no ScaleQ thinking flag inferred.")
+n([1087],"Records runtime/harness research coverage, not a thinking mode inferred from benchmark score.")
+n([1175],"Records the Batch 15 return and freedoms, not a linearity claim.")
+n([1181],"Records Boole file and chart reading; does not identify scale training from its encoding.")
+n([1197],"Records outside study review scope and limitations, not the origin of signed scales.")
+n([1221],"Records sub-two-bit literature review coverage, not BWLA at the same size as ternary Bonsai.")
+n([1232],"The tools/reading constraint record does not make the optimizer or same-size inference.")
+n([1308],"The Batch 15 results summary records exact polynomial convolution decomposition and mapping proposals, not an assertion that the entire convolution is linear.")
+n([1350],"Records delivery of the LFM3/transfer/tensor research and missing bytes; the layout itself is governed by D3.")
+n([1362],"Read standard and disclosed unread parts do not assert causal scale training or a matched-size experiment.")
+# Ideas; distinguish each corrected reference.
+n([1400],"I27 proposes a QAD paired control, not reversed divisibility.")
+n([1409],"I34's exact gain fold and legal codec accounting do not require the reversed divisor.")
+n([1425],"I5's cage and mirror-descent discussion concerns magnitude attraction, not the shape-divisor typo.")
+n([1428],"I5's mirror-step evidence is not the ScaleQ MATH-500 comparison.")
+c([1438],"Pairing query with key keeps 1.125 bits","I29 retains the strict-all proposal and correct group/pool accounting; the B10 erroneous converse is not used.")
+n([1460],"I26 addresses post-layer norms and scale-only hypotheses, not which way a tensor width divides 128.")
+n([1470],"I45's PSD objective and scale fit do not assume convolution linearity; sensitivity weights are a candidate approximation.")
+n([1489],"I28's lag-ratio grouping remains a deterministic shape transformation, not the false converse divisibility relation.")
+n([1495],"I44 defines local causal sensitivities and legal perturbations; it does not assume a linear short convolution.")
+n([1505],"I1's exact permutation symmetry is independent of reversed divisibility.")
+n([1559],"I24's norm/cap closure holds at group size 128; it does not assert every width divides 128.")
+n([1581],"I20 records snapshot fingerprint statistics and constrained history hypotheses, not unconstrained scale training or a size-matched BWLA comparison.")
+n([1612],"I13 cites the PV-Tuning intervention, not the separate signed scale encoding or unmatched-size BWLA observation.")
+n([1622],"I25's correction changes its own algebraic wording only; the archive filing edits remain textual provenance.")
+n([1623],"I25's factor symmetry does not cite the magnitude spread in the patent histogram.")
+n([1624],"I25 has no printed kurtosis-gradient or asymptotic error claim.")
+n([1625],"I25 makes no retention comparison from either QAD source or the six versus ten-task PrismML tables.")
+n([1626],"I25 is not based on the separately corrected dual-to-magnitude plateau ratio or filing edits.")
+n([1627],"I25 states no QAD retention delta.")
+n([1628],"I25 now explicitly distinguishes separate factors from cubic normalized inputs; it never asserts reversed divisibility of the width or tail pool.")
+n([1629],"I25's proof of channel scaling does not require the historical header snippet.")
+n([1630],"I25 does not use the DF-SSM 1.65 gross bpw value.")
+# Plans.
+n([1653],"A1.3 cites the accumulated ruler settings, not a tensor divisor.")
+n([1686,1690],"Reference retention comes from the two disclosed, separately set-up harness runs, not ScaleQ thinking mode or the signed-scale/BWLA claims.")
+n([1769,1778],"LFM control entries record source and admission state; neither depends on reversed divisibility.")
+n([1800,1840,1903],"Index and shorthand for Batch 15 research references; not endorsement of a linear-convolution statement.")
+n([1807],"M1/B3's exact operator rebuild includes real nonlinear operations; it does not assume no multiplicative gates.")
+n([1814,1923],"Byte inventory and method references concern header metadata and parameter totals, not convolution linearity.")
+n([1826],"B12's D-only importance weighting is a causal certificate procedure, not a claim of linearity.")
+n([1834],"B5native's exact ledger can include nonlinear operators; no false linearity assumption.")
+n([1851,1881],"Dictionary inventories and replacement-size counts are independent of the convolution polynomial remark.")
+n([1859],"B4's measurement context excludes the ruler; does not assert convolution linearity.")
+n([1875],"B13 cites the corrected polynomial view for exact structural decomposition; the exact products remain valid, and role validation is not equivalent to linearity.")
+n([1889],"B7 and map wiring permit input-conditioned nonlinear connections, not a linear shortconv assumption.")
+n([1953,1978,2004,2016],"The shared-rules citation indexes the research corpus, not the individual corrected scientific inferences.")
+n([2060,2064],"D9's two historical reference scoreboard observations do not rely on ScaleQ's thinking flag or inferred Boole optimizer or equal-size BWLA claim.")
+n([2077],"Dictionary storage estimates do not depend on the polynomial's elementwise products.")
+# Ranked work.
+n([2121],"The dated rank-1 and rank-2 sources concern separate repair and format-text results, not ScaleQ thinking mode.")
+n([2131,2168],"The retained and withdrawn forecast supports explicitly concern endpoint sign agreement and PV-Tuning, not the extra signed-scale optimizer identification or unmatched-size BWLA comparison.")
+n([2208],"Tool-data research rank concerns the S1 screen and BFCL loss, not either new Batch 8 inference.")
+n([2216],"Rank 2's corrected odds rest on a historical forecast withdrawn for unidentifiable tied-weight training; not a thinking setting inferred from ScaleQ.")
+# Queue.
+n([2259],"Queue G records remaining ScaleQ/CAT-Q paper and code work, not the mode inference.")
+n([2302],"Queue K records compensation and factorization research completion and gaps, not the divisor wording.")
+n([2316],"Queue O says no method is stated; it does not assert signed encodings prove an optimizer.")
+n([2334],"Queue I lists runtime and harness factual reads, not an inference from the MATH score.")
+n([2347],"Queue H describes outside study coverage, not the mode inference.")
+n([2360],"Queue map reading and paper-work inventory does not assert shortconv linearity.")
+n([2372,2397,2403],"Queue section heading indexes batch range and date only.")
+n([2454],"Queue B records factorization and rotation literature backlog; does not use an unmatched BWLA comparison as equal-size evidence.")
+n([2487,2492],"Queue completion summary and open source items do not infer the ScaleQ setting, scale optimizer or a matched-size comparison.")
+n([2509],"Asset acquisition items and QAD source path are independent of tensor divisor wording.")
+# Ruler and trial register.
+n([2524,2528,2533,2537],"Ruler-spec's numbers refer to two separately set-up runs on the released 1.7B, not ScaleQ thinking mode or the extra Boole/BWLA claims.")
+n([2547],"S4's class comparisons concern controlled exchanges and separately scoped MLP weight counts, not the ScaleQ MATH-500 mode inference.")
+n([2557],"S2's row-position test and separate dtype/representability predicates do not infer thinking mode from scores.")
+n([2579],"M3's settings and named loss candidates do not use the ScaleQ MATH score as a mode test.")
+n([2598],"M2's stage objectives and historical repair controls are not conditioned on a score-based thinking inference.")
+n([2607],"S4's opening-line and answer-format probes are descriptive; do not infer the missing ScaleQ harness setting.")
+n([2620],"S5 requires per-pair legal-adapter evidence and reports negative scale counts without identifying their producing optimizer; no mismatched-size comparative conclusion.")
+n([2630],"M1 preserves four score kinds and records harness settings directly; it does not infer ScaleQ thinking mode from a score.")
+assert set(notes)==set(pending),(set(pending)-set(notes),set(notes)-set(pending))
+for i,(outcome,note,quote) in notes.items():
+ rows[i].update(outcome=outcome,note=note,quote=quote)
+a=d['amendments']
+for e in a['amendments']:
+ if not e['text'].startswith('## Erratum (Repair 21 final archival pass):'):continue
+ name=Path(e['research']).name
+ ids=['N20-05']
+ if name=='batch-8-findings.md':ids+=['N16-02']
+ for ident in ids:
+  a['ledger_bindings'].append({'id':ident,'research':e['research'],'erratum_sha256':e['sha256'],'scope':e['corrects'][0]['statement'],'reuses':[]})
+for b in a['ledger_bindings']:
+ b['reuses']=sorted(({'file':r['file'],'sha256':r['citation_sha256'],'occurrence':r['occurrence']}
+ for r in rows if r['research']==b['research'] and r['erratum_sha256']==b['erratum_sha256']),key=lambda x:(x['file'],x['sha256'],x['occurrence']))
+(p/'reviewed.json').write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n')
+print('Reviewed',len(notes),'pairs,',sum(x[0]=='CORRECTED' for x in notes.values()),'corrected,',sum(x[0]=='NOT_AFFECTED' for x in notes.values()),'unaffected')

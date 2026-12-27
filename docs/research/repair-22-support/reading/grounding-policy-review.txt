@@ -1,0 +1,67 @@
+# Joint design resolution implementation notes: P8, P9 and roles
+
+Scope: draft for the integrating second reviewer. This review used the frozen Repair 21 snapshot, archive digest `4cc0181902faeef040fc9cf4a3659e21b36c4806e4a7068669af12f481315929`. No baseline file was edited. No model was loaded, scored or trained.
+
+## P8: evidence mode and review obligation
+
+Root cause: source traceability and approved graph equivalence were conflated with direction and scientific semantics. The source-grounding heuristic accepts both directed or rule-based evidence and weaker co-mentions. A row's successful traceability verdict alone cannot show its dependency direction, obligatory directness, precise scope or scientific sufficiency.
+
+Source: `shared-rules.md:60–62` sets exact reviewed-register equality and typed relations. `register_grounding.py:459–503,557–562` retains `clause-undirected` only as a fallback and only for pass dependencies or operands. `register_grounding.py:1103–1127` records the actual mode and status, with an applicable reviewed source claim possibly superseding a weak co-mention. `consensus-20-replay/ground_register.py:55–56,127–129` emits the actual modes per row. Scope grounding is a distinct names/own-step check, not dependency proof (`register_grounding.py:564–598`).
+
+Narrow changes proposed to operative text:
+
+- Append to the existing reviewed-register paragraph in shared-rules 2C item 9: "Every source-grounding report distinguishes per row, by the grounding tool's own returned mode, its clause/rule/source-claim evidence from undirected co-mention traceability. Scope-name evidence is separate. An undirected co-mention does not establish dependency direction, necessity, directness or scope; even directed/class heuristics are evidence, not a formal proof of plan semantics. The exact normative register remains independently reviewed against the plan; new or changed rows require source-clause review, and a settled row is corrected only if review demonstrates the stated relation is unsupported. Report any source or relation correction and its governing plan amendment."
+- Clarify the module docstring in `register_grounding.py:9–12,24–26` and the wrapper docstring in `workflow.py:3928–3936`: `clause-undirected` signifies traceability, not dependency direction; row equality enforces the reviewed graph, not natural-language truth. Preserve the historical runner's exact raw mode format, historical logs and refusal tests. No new normative register, no blanket recoding of the weak rows.
+- Attach a fresh evidence export from the final candidate using `export_grounding_evidence.py` and test its mode distinction and row completeness with `test_p8_evidence_export.py`. The export is report evidence, not an oracle; the tool's status remains verbatim and a proposed alternative source is never silently upgraded to a grounded cited source.
+- Report the actual revised cardinality and list changed / removed weak rows against the reviewed decisions, not a required fixed 330. P2 explicitly removes the weak existing `INIT.A4.startP6|B3|pass` edge (if retained at this integration stage, it conflicts with the approved ruling). P4 and other amendments can change source lines or grouping; this does not inherently mean that a weak row was scientifically invalid.
+
+Fresh baseline run:
+
+| Register | Grounded rows | Co-mention only |
+|---|---:|---:|
+| Dependencies | 2,654 | 216 |
+| Operands | 678 | 114 |
+| Scopes | 693 | 0 |
+| Total | 4,025 | 330 |
+
+There are exactly 3,002 clause or rule evidence rows, 330 co-mention rows, and 693 scope-reference-only rows. All 330 weak row identities and cited evidence lines match the earlier replay and grouped register byte-derived records, across 33 source groups. The 330 rows were individually read from the grouped table and the associated 33 source paragraphs inspected. No demonstrated reversed installed dependency was found. This does not certify each direct edge; the largest group, 195 child-map rows in map-track line 446, relies on the native six-stage template, actual artifact identity, own family admission, ordered role testing and wiring validation, not on a direct verb between every pair. Confidence is lowest in natural-language directness in that group. Keep all rows for which no independently demonstrated defect exists.
+
+Witness: the earlier FR-319 fabricated `INIT.early` read of `A1.1` remains a weak alternate co-mention, not directional evidence. It cannot become a current reviewed dependency just by appearing in text. The final graph must not accept that edge by matching a regenerated snapshot; exact independently reviewed registers and existing dependency mutations remain mandatory.
+
+## P9: convergence without weakening verification
+
+Source: `shared-rules.md:59–60,70–71`; `closure-ledger.md:3–9`; Repair 21 report sections 4 and 5.
+
+Append at the end of the existing planning-closure paragraph: "The jointly approved design rulings remain settled unless a concrete contradiction, unmet governing requirement or failed required test shows a defect. Preferences and speculative improvements are separate backlog items, not blocking defects. During repair use scoped tests. Before submitting, freeze the exact complete candidate and rerun the current suite and every earlier adversarial test against the applicable frozen revision, with any deliberately superseded prior fixture documented by the approved ruling and its replacement test; preserve all historical results. A subsequent change invalidates the affected verification, and final integrated acceptance is performed on the final frozen candidate. Count each outstanding ledger group once, with changed verdicts separately. Do not declare full-read or independent closure from a passing checker, hash comparison or this repairer's own review."
+
+The existing two-reviewer, identical-commit, full-read and project-owner acknowledgement predicate is unchanged. Any blocking or minor genuine defect stays open until the reviewer repairs it and the independent reviewer confirms.
+
+## Roles and privacy
+
+Source: `shared-rules.md:26–33`; `closure-ledger.md:139` (historical N20-07). Project-owner ruling: records identify all participants by role only.
+
+Add after shared-rules 2A item 1: "Project participant identities are recorded solely as project owner, first reviewer, second reviewer, or their exact scoped review/operational role. Personal names, product names identifying the collaborating reviewers and links or signatures identifying their sessions do not belong in project research records. Preserve cited external source names and bibliographic identifiers as evidence, not as participant identities. Commit and repository actions remain subject to the existing owner-only rules."
+
+Test: scan final filenames and UTF-8 records using role-sensitive forbidden signatures supplied privately at test time; report only counts and non-identifying record paths. Review changed narrative files and commit/archive metadata directly. This scan is a privacy regression test, not a fresh read; it does not prove anonymization against every possible identity string. A fresh signature scan on Repair 21 found zero matching filenames and content occurrences for four supplied signatures. No identities are written into these draft artifacts.
+
+## Honest review coverage for this lane
+
+Full fresh reads:
+- `docs/research/second-reviewer-repair-21.md` 1–115 (the complete report passed from the frozen archive extraction).
+- `docs/research/repair-21-support/wiring_rulings.md` 1–106.
+- `docs/plans/register_grounding.py` 1–1192.
+- `docs/research/consensus-20-replay/ground_register.py` 1–234.
+- `docs/research/repair-21-support/grounding/undirected_groups.tsv` 1–331.
+- `docs/research/repair-21-support/grounding/grounding_scope_regression.py` complete.
+- `docs/research/repair-21-support/grounding/grounding_scope_after.log` complete.
+- `docs/research/repair-21-support/archive/archive_replay.py` 1–92.
+
+Reviewed source ranges (not full-file reads):
+- `shared-rules.md` 1–85 (truncated scheduling block 62–66 reread in full), 136–137.
+- `conversion-track.md` 53–55, 158–159, 198–199, 230–231, 243–244, 254–255, 295–296, 312–313, 328–329, 345–346, 370–371, 388–389, 400–401, 419–420, 426–429, 436–437, 496–497, 565–566, 578–579, 602–603, 621–622, 638–644, 646–647.
+- `map-track.md` 290–291, 409–414, 443–447, 493–494.
+- `closure-ledger.md` 1–19, 96–142, 145–159.
+- `directive-ledger.md` 1–14, 91–102.
+- `workflow.py` 3906–3983, 8468–8560.
+
+Generated evidence verification: actual full source-grounding tool replay (4,025 rows), exact row identity match of all 330 weak records and classification export tests. The 4,025-row log was machine-reconciled, not freshly read line by line. No claim of whole-repository fresh-read compliance, independent confirmation, or planning closure.

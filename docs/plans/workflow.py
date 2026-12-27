@@ -343,7 +343,7 @@ initc("INIT.A4.4pilot", "A4.4pilot: verified start, a registered legal start", [
 for fl, src in (("rtn", "RTN"), ("cov", "A4.1cov")):
     initc("INIT.A4.1Lr." + fl, "A4.1Lr." + fl + ": verified start, the " + fl + " legal floor file", [(src, P)],
           lin="formula")
-initc("INIT.A4.startP6", "A4.startP6: verified start, the pinned effective parent", [("A1.1", P), ("B3", P)],
+initc("INIT.A4.startP6", "A4.startP6: verified start, the pinned effective parent", [("A1.1", P)],
       lin="formula")
 task("PROXY_PIN", "the proxy model (SmolLM2-135M) pinned: revision, hash, configuration, tokenizer, parity on "
      "fixtures", [("FIXTURE", P)], ops={"fwdFix"}, ra=["RA_ref"], out={"proxy_model"})
@@ -501,12 +501,12 @@ task("A4.startP2", "cyclic scale/sign repair from the exact P1 start, no gradien
      [("A4.2", P), ("A1.1", P), ("A1.2layout", P), ("CALIB_T", P)], fam="qwen", lin="formula",
      ops={"fwd", "calT", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "start_candidate"})
 task("A4.startgen.weight", "P4 and weight/shape-only sign patterns: one verified exact offline start per design member, no calibration",
-     [("F0", P), ("A1.2layout", P), ("B3", P), ("FIXTURE", P), ("A1.1", P)], fam="qwen", lin="formula", ops={"fwdFix", "pack"}, ra=["RA_race","RA_ref"], out={"strict_file", "start_candidate"})
+     [("F0", P), ("A1.2layout", P), ("FIXTURE", P), ("A1.1", P)], fam="qwen", lin="formula", ops={"fwdFix", "pack"}, ra=["RA_race","RA_ref"], out={"strict_file", "start_candidate"})
 task("A4.startgen", "registered P5 activation-aware start generators: one accounting record per design member, no gradient update",
-     [("F0", P), ("A1.2layout", P), ("B3", P), ("CALIB_T", P)], fam="qwen", lin="formula",
+     [("F0", P), ("A1.2layout", P), ("CALIB_T", P)], fam="qwen", lin="formula",
      ops={"fwd", "calT", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "start_candidate"})
 task("A4.startP6", "P6 progressive compensation: staged training updates, published only as a verified strict file",
-     [("F0", P), ("A1.2layout", P), ("B3", P), ("A4.4spec", P), ("RACE_DESIGN", P), ("INIT.A4.startP6", P)] +
+     [("F0", P), ("A1.2layout", P), ("A4.4spec", P), ("RACE_DESIGN", P), ("INIT.A4.startP6", P)] +
      [("TDATA.static.teacher", P)], fam="qwen", lin="formula", ops={"train", "readTD", "teacherQ", "pack"},
      ra=["RA_race"], out={"strict_file", "start_candidate"})
 inp("START_CAND", "an immutable legal start candidate", [("F0", P)], ["RTN", "A4.1cov", "A4.2", "A4.startP2", "A4.startgen.weight", "A4.startgen",
@@ -542,7 +542,7 @@ task("A4.4armN", "a later fixed stage from a certified checkpoint, its arm's reg
      lin="formula",
      ops={"train", "readTD", "teacherQ", "pack"}, ra=["RA_race"], out={"strict_file", "arm_checkpoint"})
 pred("RACE_COMPLETE", "every required arm, control and cut of the frozen design has its record",
-     [("RACE_DESIGN", P), ("A4.4arm0", D), ("A4.4armRaw", D), ("A4.4armN", D), ("A4.4cut", D), ("A4.2", D),
+     [("RACE_DESIGN", P), ("A4.1cov", D), ("A4.4arm0", D), ("A4.4armRaw", D), ("A4.4armN", D), ("A4.4cut", D), ("A4.2", D),
       ("A4.1Lf.rtn", D), ("A4.1Lf.cov", D), ("A4.4pilot", D), ("A4.startP2", D), ("A4.startgen.weight", D), ("A4.startgen", D), ("A4.startP6", D)], fam="qwen", lin="formula")
 task("A4.4", "final race selection on V_select over the complete design", [("RACE_COMPLETE", P), ("ARM_CKPT", P),
      ("F1s", P), ("V_READY", P), ("B3", P)], fam="qwen", lin="formula", ops={"fwd", "selV", "kl", "teacherQ"},
@@ -669,7 +669,7 @@ for f in FAMS:
     train_port(f, f, "formula", ["RAW_ASM." + f], [a + ".desc"], [a + ".conv"], "ADMIT_PROMPTS." + f, "RA_transfer",
                verified=["VA_DESC." + f], inits=[("INIT." + f, [("F2", P), ("A5." + f + ".pin", P)])])
     request(f, f + "'s primary transfer", [("F2", P)], a + ".score",
-            "to the next family's primary score and this family's comparator, floor and audit scores", f)
+            ("to the next family's primary score and this family's comparator, floor and audit scores" if f == "lfm2" else "to this family's comparator, floor and audit scores"), f)
     deps = [(a + ".conv", P), ("FAM_INTEGRITY." + f, P), ("FAM_LOCK." + f, P), ("EVALUATOR", P), ("REQ." + f, P)]
     if f == "lfm3":
         deps.append(("RECEIPT.lfm2", RC))
@@ -728,7 +728,7 @@ for cl, f in CLAIMS.items():
 for f in ALLF:
     sfx = "" if f == "qwen" else "." + f
     sop = "score" if f == "qwen" else "score_" + f
-    integ = [("RULER_INTEGRITY_CORE", P), ("F0", P)] if f == "qwen" else [("FAM_INTEGRITY." + f, P),
+    integ = [("RULER_INTEGRITY_CORE", P), ("F0parent", P)] if f == "qwen" else [("FAM_INTEGRITY." + f, P),
                                                                           ("FAM_LOCK." + f, P), ("RECEIPT." + f, RC)]
     task("AUDITSCORE." + f, f + ": sealed benchmark audit of an eligible unscored strict file; never counted",
          [("X2_FILE" + sfx, P), ("AUDIT_ONLY_AUTH", P), ("EVALUATOR", P)] + integ, role="evaluator", fam=f,
@@ -775,7 +775,7 @@ task("B4.basis", "per-site dictionary compatibility: a published basis, a local 
      [("B3", P), ("ADMIT_D", P)], fam="qwen", ops={"fwd", "readD", "dict"}, ra=["RA_map"], out={"basis"}, floor="B3")
 inp("BASIS", "a compatible basis certificate per affected site", [("B3", P)], ["B4.basis"], fam="qwen")
 task("B4p", "first measurement on the parent", [("B3", P), ("BASIS", P), ("ADMIT_D", P)], fam="qwen",
-     ops={"fwd", "readD", "teacherQ", "dict"}, ra=["RA_map"], floor="B3")
+     ops={"fwd", "readD", "teacherQ", "dict"}, ra=["RA_map"], floor="B3", out={"parent_measurement_qwen"})
 claim("MAP-FIRST", "all 56 sites measured", [("B4p", P), ("D10", P), ("SITES.qwen", P)], role="dev", fam="qwen")
 task("B4d", "first damage view on PrismML's file", [("BASIS", P), ("A2.3pre", P), ("RTN", P),
      ("ADMIT_D", P)], fam="qwen", ops={"fwd", "readD", "teacherQ"}, ra=["RA_map"])
@@ -971,7 +971,7 @@ for c, (fin, atlas, paths, x5, dadm, r, aop, aauth, preflight) in CHILDREN.items
     task(k + ".joint", c + " child: joint closure and widening", [(k + ".allsites", P), (k + ".struct", P), (dadm, P)],
          role=r, fam=f, lin=ln, ops={"fwd", rd, "interv"}, ra=["RA_map"], floor=k + ".struct")
     task("B10model." + c, c + ": the file's per-item paths beside the same family's parent traces", [(x5, P),
-         (atlas, P), (paths, P), (k + ".role", P), (k + ".locks", P), (aauth, P), ("AUDITOR_READY", P)],
+         (atlas, P), (paths, P), (k + ".role", P), (k + ".locks", P), (k + ".struct", P), (pref, P), (aauth, P), ("AUDITOR_READY", P)],
          role="auditor", fam=f, lin=ln, ops={aop, "fwd", "interv"}, ra=["RA_map"], floor=k + ".struct")
     claim("MAP-CHILD." + c, c + ": the file's own six-level map", [(k + ".struct", P), (k + ".wiring", P),
           (k + ".allsites", P), (k + ".joint", P), ("B10model." + c, P), ("B11." + c, P)], fam=f, lin=ln)
@@ -1043,16 +1043,19 @@ for _k, _d in DECL.items():
 # ================================================================ the contract, loaded from its own file
 CONTRACT_PATH = Path(__file__).with_name("contract.py")
 _NS = {}
-exec(compile(CONTRACT_PATH.read_text(), str(CONTRACT_PATH), "exec"), _NS)
+_contract_bytes = CONTRACT_PATH.read_bytes()
+exec(compile(_contract_bytes, str(CONTRACT_PATH), "exec"), _NS)
 # only the seven named snapshot tables are taken from the module; interpreter metadata never enters the contract
 CT = {k: _NS[k] for k in ("DECLASSIFY", "DEPS", "EDGE_POLICY", "INPUTS", "KIND_OWNER", "NODES", "RECEIPTS")
       if k in _NS}
-CONTRACT_SHA = hashlib.sha256(CONTRACT_PATH.read_bytes()).hexdigest()
+CONTRACT_SHA = hashlib.sha256(_contract_bytes).hexdigest()
 RECORDED_SHA = Path(__file__).with_name("contract.sha256").read_text().split()[0]
 # ================================================================ the catalogue: reviewed interface pins
 CATALOGUE_PATH = Path(__file__).with_name("catalogue.py")
 _CNS = {}
-exec(compile(CATALOGUE_PATH.read_text(), str(CATALOGUE_PATH), "exec"), _CNS)
+_catalogue_bytes = CATALOGUE_PATH.read_bytes()
+exec(compile(_catalogue_bytes, str(CATALOGUE_PATH), "exec"), _CNS)
+CATALOGUE_SHA = hashlib.sha256(_catalogue_bytes).hexdigest()
 CAT_TABLES = ("SIGNATURES", "INTERFACES", "RELEASES", "STARTS", "OUTPUT_CLASSES", "TASK_ASSETS", "COMPOSITES",
               "RECIPE_BINDINGS")
 CAT = {k: _CNS[k] for k in CAT_TABLES if k in _CNS}
@@ -1092,6 +1095,11 @@ MEMBERSHIP = {"all", "one_of", "selected_set", "registry"}   # how a composite's
 # the comparison subjects a task or composite must bind (conversion A1.4, A2.3, A4.1; map B4d; shared-rules 11):
 # every counterpart a comparison or intervention needs, never one convenient ancestor
 COMPARISON_SUBJECTS = {
+    "B10model.lfm2": {"CHILD.lfm2.struct", "B13.lfm2.struct"},
+    "B10model.lfm3": {"CHILD.lfm3.struct", "B13.lfm3.struct"},
+    "B10model.qwen": {"CHILD.qwen.struct", "B3"},
+    "B10model.relboole": {"CHILD.relboole.struct", "B3"},
+    "B10model.relprism": {"CHILD.relprism.struct", "B3"},
     "A1.4": {"A1.1", "PILOT_PAIR"},
     "A2.3": {"A1.1", "A1.2import.prism", "RTN"}, "A2.3.boole": {"A1.1", "A1.2import.boole", "RTN"},
     "A2.3pre": {"A1.1", "A1.2import.prism", "FIXTURE"}, "A2.3pre.boole": {"A1.1", "A1.2import.boole", "FIXTURE"},
@@ -1119,11 +1127,17 @@ COMPARISON_SUBJECTS = {
 # operands a task must read through its own direct pass edge, not through an ancestor (conversion A4.2: P1 is
 # fitted on the parent's states and logits and screened against both floor files by hash, on D's development split
 # against the numerical floor B3 of shared-rules 5, X1)
-DIRECT_OPERANDS = {"A1.7": ("SYNTH_FIX",), "A4.6": ("X4_READY",), "A4.6einit": ("X4_READY",),
+DIRECT_OPERANDS = {
+    "B10model.lfm2": ("CHILD.lfm2.struct", "B13.lfm2.struct"),
+    "B10model.lfm3": ("CHILD.lfm3.struct", "B13.lfm3.struct"),
+    "B10model.qwen": ("CHILD.qwen.struct", "B3"),
+    "B10model.relboole": ("CHILD.relboole.struct", "B3"),
+    "B10model.relprism": ("CHILD.relprism.struct", "B3"),
+    "A1.7": ("SYNTH_FIX",), "A4.6": ("X4_READY",), "A4.6einit": ("X4_READY",),
                    "A4.2": ("A1.1", "RTN", "A4.1cov", "B3"), "A4.startP2": ("A1.1", "A4.2"),
                    **{k: ("B3",) for k in ("B11.qwen", "B11.relprism", "B11.relboole")}}
 # the dictionary, basis, hypothesis, atlas and numerical-floor handles any operation binds as its atlas or floor
-# operand (B3 also for every conversion KL screen, selector and start generator)
+# operand (B3 for conversion KL screens and selectors, and starts whose plan requires the numerical floor)
 DICTIONARY_HANDLES = {"BASIS", "ROLE_HYP", "ROLE_RESULT", "B3"} | set(STRUCTURE_EVIDENCE) - {x for x in STRUCTURE_EVIDENCE if x.endswith(".struct")} | {"ROLE_HYP." + f for f in ("lfm2", "lfm3")} | {"CHILD_ROLE_HYP." + x for x in ("qwen", "lfm2", "lfm3", "relprism", "relboole")}
 # the selection-panel instance each selection operation reads by its own direct edge (conversion A1.4, A4.4, A4.7:
 # the first selection panel and its lock; the later candidate's fresh panel and its own lock)
@@ -1158,9 +1172,9 @@ OPERAND_ROLES = {
     "B11.relboole": {"PARENT_ATLAS": "atlas or floor", "B3": "atlas or floor"},
     "B11.lfm2": {"PARENT_ATLAS.lfm2": "atlas or floor", "B13.lfm2.struct": "atlas or floor"},
     "B11.lfm3": {"PARENT_ATLAS.lfm3": "atlas or floor", "B13.lfm3.struct": "atlas or floor"},
-    "B10model.qwen": {"PARENT_ATLAS": "atlas or floor"}, "B10model.relprism": {"PARENT_ATLAS": "atlas or floor"},
-    "B10model.relboole": {"PARENT_ATLAS": "atlas or floor"},
-    "B10model.lfm2": {"PARENT_ATLAS.lfm2": "atlas or floor"}, "B10model.lfm3": {"PARENT_ATLAS.lfm3": "atlas or floor"},
+    "B10model.qwen": {"B3": "atlas or floor", "PARENT_ATLAS": "atlas or floor"}, "B10model.relprism": {"B3": "atlas or floor", "PARENT_ATLAS": "atlas or floor"},
+    "B10model.relboole": {"B3": "atlas or floor", "PARENT_ATLAS": "atlas or floor"},
+    "B10model.lfm2": {"B13.lfm2.struct": "atlas or floor", "PARENT_ATLAS.lfm2": "atlas or floor"}, "B10model.lfm3": {"B13.lfm3.struct": "atlas or floor", "PARENT_ATLAS.lfm3": "atlas or floor"},
 }
 
 
@@ -1259,12 +1273,12 @@ OPERAND_CONTRACT = {   # explicit entries: operand -> role (references and label
                                         "B8.first", "B8.site", "B8.confirm", "B8.roletest", "B9", "B12", "B7validate")},
     # map B10, B11: the child's or released file's structure beside the same-family parent atlas, and for the paths
     # audit the parent's own path records and the exact child archive
-    "B10model.qwen": {"X5": "subject", "PARENT_ATLAS": "atlas or floor", "PARENT_PATHS": "teacher output"},
-    "B10model.relboole": {"X5.relboole": "subject", "PARENT_ATLAS": "atlas or floor", "PARENT_PATHS": "teacher output"},
-    "B10model.relprism": {"X5.relprism": "subject", "PARENT_ATLAS": "atlas or floor", "PARENT_PATHS": "teacher output"},
-    "B10model.lfm2": {"X5.lfm2": "subject", "PARENT_ATLAS.lfm2": "atlas or floor",
+    "B10model.qwen": {"B3": "atlas or floor", "X5": "subject", "PARENT_ATLAS": "atlas or floor", "PARENT_PATHS": "teacher output"},
+    "B10model.relboole": {"B3": "atlas or floor", "X5.relboole": "subject", "PARENT_ATLAS": "atlas or floor", "PARENT_PATHS": "teacher output"},
+    "B10model.relprism": {"B3": "atlas or floor", "X5.relprism": "subject", "PARENT_ATLAS": "atlas or floor", "PARENT_PATHS": "teacher output"},
+    "B10model.lfm2": {"B13.lfm2.struct": "atlas or floor", "X5.lfm2": "subject", "PARENT_ATLAS.lfm2": "atlas or floor",
                       "PARENT_PATHS.lfm2": "teacher output"},
-    "B10model.lfm3": {"X5.lfm3": "subject", "PARENT_ATLAS.lfm3": "atlas or floor",
+    "B10model.lfm3": {"B13.lfm3.struct": "atlas or floor", "X5.lfm3": "subject", "PARENT_ATLAS.lfm3": "atlas or floor",
                       "PARENT_PATHS.lfm3": "teacher output"},
     "B10parent": {"PARENT_ARCHIVE.qwen": "teacher output"},
     "B13.lfm2.paths": {"B13.lfm2.struct": "subject", "PARENT_ARCHIVE.lfm2": "teacher output"},
@@ -1872,9 +1886,9 @@ REQUIREMENTS = (   # (id, node, component, mode, source); rests: a pass-chain ca
     + R("T3", "T3", "A4.4", "RACE_COMPLETE", "RACE_DESIGN", "F1s", "A4.4pilot", "A4.4arm0", "A4.4armRaw",
         src="conversion 2A, T3; A4.4: the complete design, its pilot and both first-stage arms passed")
     + R("T3e", "T3", "A4.4audit", "A4.4cut", mode="evidence", src="conversion A4.4")
-    + R("RACEe", "RACE_COMPLETE", "A4.4pilot", "A4.4arm0", "A4.4armRaw", "A4.4armN", "A4.4cut", "A4.2",
+    + R("RACEe", "RACE_COMPLETE", "A4.1cov", "A4.4pilot", "A4.4arm0", "A4.4armRaw", "A4.4armN", "A4.4cut", "A4.2",
         "A4.startP2", "A4.startgen.weight", "A4.startgen", "A4.startP6",
-        "A4.1Lf.rtn", "A4.1Lf.cov", mode="evidence", src="conversion A4.4: every arm's record closes the race")
+        "A4.1Lf.rtn", "A4.1Lf.cov", mode="evidence", src="conversion A4.4: every required start and arm's record closes the race")
     + R("P1", "A4.2", "A1.1", "RTN", "A4.1cov", src="conversion A4.2 items 1 to 3, Passes when and Depends on: "
         "the parent's states and logits, and both packed floor files by hash, never T2's scores")
     + R("P1X1", "A4.2", "B3", src="conversion A4.2 Depends on; shared 5, X1: the numerical floor before P1's "
@@ -2018,10 +2032,21 @@ PANEL_READERS = {
     "ADMIT_VSELECT.1": {"V_READY", "A4.4rawsel", *("A3.ckptsel.boole", "A3.ckptsel.prism", "A3.ckptsel.prism2", "A3.sel.boole", "A3.sel.prism", "A4.4", "A4.4cut", "A4.6sel", "A4.startsel")}, "ADMIT_VSELECT.2": {"A4.7sel", "F1s.v2"},
     "ADMIT_VAUDIT.1": {"A4.4audit"}, "SELECTED_SET": {"A4.4audit"},
 }
+# Map B8 and B13freeze: nonblocking input manifests are not graph edges.
+# Tuple fields: producer, registered evidence kind, access mode. Status receipts carry no model-record bytes.
+OPPORTUNISTIC_MAP_READS = {
+    "B8.first": (("B4p", "parent_measurement_qwen", "evidence"), ("B7cov", "wiring_coverage_qwen", "evidence"),
+                 ("B7sem", "semantic_wiring_qwen", "evidence")),
+    "B8.site": (("B4p", "parent_measurement_qwen", "evidence"), ("B7cov", "wiring_coverage_qwen", "evidence"),
+                ("B7sem", "semantic_wiring_qwen", "evidence")),
+    "B13freeze": (("B4p", "status_receipt", "status-only"),),
+}
 NO_WAIT = [   # the first must not wait, on any lawful schedule, for the second (blocking edges of every kind)
     ("A3.1", "A4.3"), ("A3.1", "A4.4pilot"), ("A4.4armRaw", "A1.5"),
     ("A4.4armRaw", "A1.5gen"), ("B5native", "B4.basis"),
-    ("B13freeze", "B8.confirm"), ("A4.5score", "T6_REG"), ("A4.5score", "B12"),
+    ("B13freeze", "B8.confirm"), ("AUDITSCORE.qwen", "F0"), ("AUDITSCORE.qwen", "D3"),
+    ("AUDITSCORE.qwen", "D5"), ("AUDITSCORE.qwen", "D15"), ("AUDITSCORE.qwen", "F2"),
+    ("A4.5score", "T6_REG"), ("A4.5score", "B12"),
     ("A5.lfm2.conv", "B13.lfm2.struct"), ("A5.lfm3.conv", "B13.lfm3.struct"),
 ]
 SCHED_FREE_ORACLE = ["A4.4", "A4.4cut", "A4.5train", "A4.5score", "QUAL", "F2", "T4", "T8", "A5.lfm2.conv",
@@ -2246,6 +2271,10 @@ def policy_tables():
         ("REQUIREMENT_MODES", REQUIREMENT_MODES, set, "a requirement mode", lambda r: isinstance(r, str)),
         ("VALID", VALID, set, "a valid record's status", lambda r: isinstance(r, str)),
         ("DECISION_VALUES", DECISION_VALUES, set, "a decision value", lambda r: isinstance(r, str)),
+        ("FORCED_VALUES", FORCED_VALUES, set, "a forced fixture status", lambda r: isinstance(r, str)),
+        ("TERMINAL_REASONS", TERMINAL_REASONS, set, "a terminal disposition reason", lambda r: isinstance(r, str)),
+        ("RECEIPT_FIELDS", RECEIPT_FIELDS, list, "a released receipt field",
+         lambda r: isinstance(r, str) and RECEIPT_FIELDS.count(r) == 1),
         ("TEMPLATE_PROFILES", TEMPLATE_PROFILES, dict, "a template with a nonempty tuple of distinct objective names",
          lambda r: _strs(r[1]) and bool(r[1]) and len(set(r[1])) == len(r[1])),
         ("SELECTORS", SELECTORS, dict, "a selector with a nonempty mapping of its candidates to their own selectors",
@@ -2317,6 +2346,7 @@ def policy_shapes():
     # Remaining oracle declarations consumed by the checker or simulator. These are checked before
     # the referential stage, not just when a mutated node happens to reach its consumer.
     extra = [
+        ("OPPORTUNISTIC_MAP_READS", OPPORTUNISTIC_MAP_READS, dict, lambda r: isinstance(r[1], tuple) and all(_strs(t, 3) for t in r[1])),
         ("OP_ROLE", OP_ROLE, dict, lambda r: is_str_list(r[1])),
         ("OP_RULES", OP_RULES, dict, lambda r: is_str_list(r[1])),
         ("OP_CAMPAIGN", OP_CAMPAIGN, dict, lambda r: is_str_set(r[1])),
@@ -2620,11 +2650,20 @@ def closed_policy_errors(G):
                  "P4":"A4.startgen.weight", "P5":"A4.startgen", "P6":"A4.startP6"}
     primary = {f: ("A5." + f + ".conv", "A5." + f + ".parent", "FAM_INTEGRITY." + f,
                    "REQ." + f, "A5." + f + ".score", "DISP." + f, "RECEIPT." + f, t,
-                   "REPL_TARGET." + t) for f,t in (("lfm2","T5a"),("lfm3","T5b"))}
+                   "REPL_TARGET." + t, "INIT." + f, "CKPT." + f, "ONGEN." + f, "ONDESC." + f,
+                   "TDATA." + f + ".raw", "TDATA." + f + ".verified", "TDATA." + f + ".teacher",
+                   "TDATA." + f + ".onpol") for f,t in (("lfm2","T5a"),("lfm3","T5b"))}
     cal_ports = {"A5." + f + ".conv":"CALIB_T." + f for f in ("lfm2","lfm3")}
     cal_ports.update({"A6." + mode + "." + t:"CALIB_T." + f for mode in ("replay","fresh")
                       for f,t in (("lfm2","T5a"),("lfm3","T5b"))})
     comparisons = (
+        ("OPPORTUNISTIC_MAP_READS", OPPORTUNISTIC_MAP_READS, {
+            "B8.first": (("B4p", "parent_measurement_qwen", "evidence"), ("B7cov", "wiring_coverage_qwen", "evidence"),
+                         ("B7sem", "semantic_wiring_qwen", "evidence")),
+            "B8.site": (("B4p", "parent_measurement_qwen", "evidence"), ("B7cov", "wiring_coverage_qwen", "evidence"),
+                        ("B7sem", "semantic_wiring_qwen", "evidence")),
+            "B13freeze": (("B4p", "status_receipt", "status-only"),),
+        }),
         ("START_PRODUCERS", START_PRODUCERS, producers),
         ("START_KINDS", START_KINDS, set(producers)),
         ("PRIMARY_RECORDS", PRIMARY_RECORDS, primary),
@@ -2641,7 +2680,11 @@ def closed_policy_errors(G):
         # DECISION_VALUES: the simulator's ruling values, PASS, FAIL, NOT_APPLICABLE (item 8, conditional decisions
         # only) and BLOCKED for a decision not yet ruled (item 8's BLOCKED_OWNER)
         ("VALID", VALID, {"PASS", "FAIL", "INCONCLUSIVE"}),
-        ("DECISION_VALUES", DECISION_VALUES, {"PASS", "FAIL", "NOT_APPLICABLE", "BLOCKED"}))
+        ("DECISION_VALUES", DECISION_VALUES, {"PASS", "FAIL", "NOT_APPLICABLE", "BLOCKED"}),
+        # shared 2C item 9: the simulator's explicit fixture and terminal-event vocabularies, and the receipt envelope.
+        ("FORCED_VALUES", FORCED_VALUES, {"PASS", "FAIL", "INCONCLUSIVE", "TECH", "BLOCKED", "UNAVAILABLE", "OPERATIONAL"}),
+        ("TERMINAL_REASONS", TERMINAL_REASONS, {"owner_stop", "cancellation", "registered_operational"}),
+        ("RECEIPT_FIELDS", RECEIPT_FIELDS, ["request_id", "slot"]))
     for name, actual, expected in comparisons:
         if actual != expected:
             if isinstance(actual,dict):
@@ -3141,6 +3184,17 @@ def extra_rules(G, DL, ct):
     for a, b in NO_WAIT + ABSENCE:
         if b in walk(G, a, block, rec, BLOCK, optional=opt):
             bad.append("oracle: %s must not wait for %s" % (a, b))
+    # A done edge to an OPTIONAL producer can evade a blocking reachability test while still declaring
+    # an ordinary input. Optional map reads never become edges, including done edges.
+    raw_map_ancestry = {}
+    for reader, ports in OPPORTUNISTIC_MAP_READS.items():
+        for producer, kind, mode in ports:
+            if any(d["on"] == producer for d in G[reader]["deps"]) or producer in walk(
+                    G, reader, raw_map_ancestry, rec, BLOCK):
+                bad.append("oracle: nonblocking mapping reader %s must not depend on %s" % (reader, producer))
+            if mode == "evidence" and kind not in DL[producer]["out"]:
+                bad.append("oracle: nonblocking mapping port %s lacks the producer %s certificate %s" %
+                           (reader, producer, kind))
     for a in SCHED_FREE_ORACLE:
         if a in G:
             hit = sorted(x for x in walk(G, a, block, rec, BLOCK, optional=opt) if MAP_TRACK.match(x) and x not in PLAIN_MAP_PREREQS)
@@ -3487,7 +3541,7 @@ def render_crosswalk(cat):
     out = ["# Asset and port crosswalk", "",
            "One row per typed interface of the execution graph, with its asset class (`inventory.md`, section 1A), "
            "its permitted producers, its exact readers with their operations and whether each needs it always or "
-           "only under its registered objective, the roles on each side, its scope, and whether it is required. "
+           "only under its registered objective or calibrated start, the roles on each side, its scope, and whether it is required. "
            "Section 2 gives each model-executing task's requirements outside the graph's ports. The file is the "
            "canonical rendering of the reviewed catalogue (`catalogue.py`): `workflow.py` checks the catalogue "
            "against the graph exactly and both ways, and this file against the rendering byte for byte. A missing, "
@@ -3503,7 +3557,7 @@ def render_crosswalk(cat):
            "|---|---|---|---|---|---|---|"]
     for k, (ik, prods, rds) in sorted(cat["INTERFACES"].items()):
         c, sub = oc[ik]
-        rdr = "; ".join("%s (%s%s)" % (r, ", ".join(sig[r][4]) + "; " if sig[r][4] else "", word[n])
+        rdr = "; ".join("%s (%s%s)" % (r, ", ".join(sig[r][4]) + "; " if sig[r][4] else "", ("under its frozen start P0cov/P1/P2/P5" if n == C and START_CALIB_PORTS.get(r) == k else word[n]))
                         for r, n in sorted(rds)) or "none"
         roles = (", ".join(sorted({sig[p][1] for p in prods})) + " to " +
                  ", ".join(sorted({sig[r][1] for r, _ in rds}) or ["none"]))
@@ -3537,6 +3591,14 @@ def render_crosswalk(cat):
             k, role, fam + ("" if lin == "none" else ", " + lin), ", ".join(ops), ", ".join(ra), fl or "none",
             ", ".join("%s (%s)" % (x, operand_role(k, x, rdl)) for x in subj), "kept with the run" if state
             else "none", ret))
+    out += ["", "### 2A. Nonblocking mapping observation ports", "",
+            "Resolve the exact available compatible evidence once at dispatch, never as a prerequisite. "
+            "The manifest may be empty; its members and actual reads are recorded. B13freeze observes only "
+            "a scoped status receipt (PENDING when absent), never measurement bytes. See map-track B8 and B13.", "",
+            "| Reader | Producer | Certificate | Access |", "|---|---|---|---|"]
+    for reader, ports in sorted(OPPORTUNISTIC_MAP_READS.items()):
+        for producer, kind, mode in ports:
+            out.append("| %s | %s | %s | %s |" % (reader, producer, kind, mode))
     out += ["", "## 3. Composite subjects and objective profiles", "",
             "A composite subject is a frozen, admitted or locked artifact that resolves to exact model identities. "
             "Each constituent group states how it binds: all (every member), one of (exactly one member of the "
@@ -3890,6 +3952,18 @@ def register_record_errors():
     if tuple(recorded) != want:
         bad.append("schema: contract.sha256 records %s, required %s in this order" % (", ".join(recorded),
                                                                                     ", ".join(want)))
+    # An already loaded contract or catalogue cannot silently be replaced underneath a warm simulator.
+    # Read the current decision record, rather than relying only on its first hash at module load.
+    for fn, loaded in (("contract.py", CONTRACT_SHA), ("catalogue.py", CATALOGUE_SHA)):
+        try:
+            got = hashlib.sha256(_plan_bytes(fn)).hexdigest()
+        except OSError as e:
+            bad.append("schema: " + _unreadable(fn, e))
+            continue
+        if fn == "contract.py" and fn in recorded and recorded[fn] != got:
+            bad.append("contract changed without a recorded amendment (contract.sha256)")
+        if got != loaded:
+            bad.append("loaded %s differs from its current bytes; reload the checker" % fn)
     for fn in _recorded_registers():
         try:
             got = hashlib.sha256(_plan_bytes(fn)).hexdigest()
@@ -3923,7 +3997,7 @@ def register_grounding_errors(extra_rows=None, root=None):
     handed only the edgeless view of this checker (register_grounding.edgeless: node names, kinds and descriptions;
     each declaration's role, family, lineage and operations, never its run authorizations, outputs or floor; the
     children's names, never their binding rows; and the oracle's template, campaign and operation tables), so it
-    reads no edge of the graph. extra_rows, given, are judged instead of the registers, and root, given, is another
+    reads no edge of the graph. clause-undirected is co-mention traceability, not directional proof. extra_rows, given, are judged instead of the registers, and root, given, is another
     checkout whose plan text and registers are read (the suite's controls). Returns one named refusal per row its
     cited section does not ground, with the section that would ground it when one does."""
     try:
@@ -4142,11 +4216,13 @@ def graph_identity(G, ct):
     rows = G
     def file_identity(fn):
         try:
-            return hashlib.sha256(Path(__file__).with_name(fn).read_bytes()).hexdigest()
+            return hashlib.sha256(_plan_bytes(fn)).hexdigest()
         except (OSError,ValueError,TypeError) as e:
             return ("unreadable", type(e).__name__)
     register_id = [(fn, file_identity(fn)) for fn in sorted(set(_required_register_headers()) |
-                   {"reviewed-source-claims.tsv", "inventory.md", "shared-rules.md", "conversion-track.md", "map-track.md"}, key=repr)]
+                   set(_recorded_registers()) |
+                   {"contract.py", "catalogue.py", "contract.sha256", "inventory.md", "shared-rules.md",
+                    "conversion-track.md", "map-track.md"}, key=repr)]
     # Serialization is only a same-process cache fingerprint, never an authorization token or an unpickle.
     # Code-backed lambda declarations are separately represented; every semantic value remains in the identity.
     try:
@@ -4167,9 +4243,30 @@ ISSUED_FIELDS = ("statuses", "recipes", "inherited", "bindings", "planned")
 PRIMARY_RECORDS = {f: (
     "A5." + f + ".conv", "A5." + f + ".parent", "FAM_INTEGRITY." + f,
     "REQ." + f, "A5." + f + ".score", "DISP." + f, "RECEIPT." + f, t,
-    "REPL_TARGET." + t) for f, t in (("lfm2", "T5a"), ("lfm3", "T5b"))}
+    "REPL_TARGET." + t, "INIT." + f, "CKPT." + f, "ONGEN." + f, "ONDESC." + f,
+    "TDATA." + f + ".raw", "TDATA." + f + ".verified", "TDATA." + f + ".teacher",
+    "TDATA." + f + ".onpol") for f, t in (("lfm2", "T5a"), ("lfm3", "T5b"))}
 PRIMARY_SHARED_STATIC = {f: ("A5." + f + ".gen", "A5." + f + ".desc", "RAW_ASM." + f, "VA_DESC." + f)
-                         for f in ("lfm2","lfm3")}  # shared immutable static data read by separate replica ports
+                         for f in ("lfm2","lfm3")}  # exact frozen data jobs, also read by separate replica ports
+
+
+def primary_task_families(G):
+    """The actual job templates of the primary transfer, not its approval, award or input certificates."""
+    return {k: f for f in FAMS for k in PRIMARY_RECORDS[f] + PRIMARY_SHARED_STATIC[f]
+            if G.get(k, {}).get("kind") == "task"}
+
+
+def retry_policy_ok(value, family, task_families):
+    """A synthetic request policy names a finite count and exact approved (job template, fault) pairs.
+
+    Each job still has its own graph-declared campaign authorization. A family request's permission cannot
+    stand in for another job's campaign grant. A fault before that request's issue has no such permission.
+    """
+    return (isinstance(value, tuple) and len(value) == 2 and type(value[0]) is int and value[0] >= 0
+            and isinstance(value[1], tuple) and all(isinstance(row, tuple) and len(row) == 2
+            and isinstance(row[0], str) and task_families.get(row[0]) == family
+            and isinstance(row[1], str) and bool(row[1].strip()) for row in value[1])
+            and len(value[1]) == len(set(value[1])) and (not value[0] or bool(value[1])))
 
 
 
@@ -4210,7 +4307,7 @@ def _issued_shape(sch, G):
     if not all(isinstance(k, str) and k in KEY_DOMAIN and pair(v, (KEY_DOMAIN[k][0],)) for k, v in b["keys"].items()):
         return None, "its key bindings are not each consumer's reviewed key with a version"
     hist = getattr(sch, "history", None)
-    rec_keys = {"version", "FIRST_QUAL", "F2", "FIRST_QUAL_source", "F2_source", "awards", "candidates", "statuses", "primary_recipes", "stage_checkpoints", "start_kinds", "FIRST_QUAL_start", "F2_start"}
+    rec_keys = {"version", "FIRST_QUAL", "F2", "FIRST_QUAL_source", "F2_source", "awards", "candidates", "statuses", "primary_recipes", "stage_checkpoints", "start_kinds", "FIRST_QUAL_start", "F2_start", "primary_retry_policies", "primary_attempts"}
     recipe = lambda r: isinstance(r, tuple) and bool(r) and all(isinstance(x,str) and x in OBJECTIVES for x in r)
     start = lambda x: isinstance(x,str) and x in START_KINDS
     if not isinstance(hist,tuple) or not hist:
@@ -4219,17 +4316,59 @@ def _issued_shape(sch, G):
                         if c in ancestry(G,x,{})}
     first = None
     freeze = None
+    primary_families = primary_task_families(G)
+    policies, attempts, last_status, disposed = {}, {}, {}, set()
+    attempt_at, issued_at, recorded_primary = {}, {}, set()
+    primary_records = {x for f in FAMS for x in PRIMARY_RECORDS[f] + PRIMARY_SHARED_STATIC[f]}
+    retry_counts = {f: 0 for f in FAMS}
     for i,h in enumerate(hist):
         version = "v%d" % (i+1)
         if not isinstance(h,MappingProxyType) or set(h)!=rec_keys or h["version"]!=version:
             return None, "its history is not one registered record per version, in order"
         if any(not isinstance(h[field],MappingProxyType) for field in ("awards","candidates","statuses",
-                "primary_recipes","stage_checkpoints","start_kinds")):
+                "primary_recipes","stage_checkpoints","start_kinds","primary_retry_policies","primary_attempts")):
             return None, "its history has a non-immutable record map at " + version
         statuses = h["statuses"]
         if any(not isinstance(k,str) or k not in G or not isinstance(v,str) or not issued_status_ok(G,k,v)
                for k,v in statuses.items()):
             return None, "its history statuses name an unknown node or outcome at " + version
+        # Request policy is issued once, no default retry grant. Each actual attempt is identified by
+        # (template, version), and a later retry consumes exactly one remaining permit of that request.
+        for f, policy in h["primary_retry_policies"].items():
+            if f not in FAMS or f in policies or statuses.get("REQ." + f) != "PASS" or not retry_policy_ok(policy, f, primary_families):
+                return None, "its history has an invalid or rewritten primary retry policy at " + version
+            policies[f], issued_at[f] = policy, i
+        if any(statuses.get("REQ." + f) == "PASS" and f not in h["primary_retry_policies"] for f in FAMS):
+            return None, "its history has a primary request with no frozen retry policy at " + version
+        if (set(statuses) & primary_records - set(primary_families)) & recorded_primary:
+            return None, "its history reissues an immutable primary certificate at " + version
+        recorded_primary.update(set(statuses) & primary_records)
+        if set(h["primary_attempts"]) != set(statuses) & set(primary_families):
+            return None, "its history does not account for every actual primary job attempt at " + version
+        for k, row in h["primary_attempts"].items():
+            if (not isinstance(row, tuple) or len(row) != 2 or type(row[0]) is not bool
+                    or (row[1] is not None and (not isinstance(row[1], str) or not row[1].strip()))
+                    or (row[1] is not None and statuses[k] != TECH)):
+                return None, "its history has a malformed primary attempt at " + version
+            f = primary_families[k]
+            if row[0]:
+                policy = policies.get(f, (0, ()))
+                if (f in disposed or last_status.get(k) != TECH or f not in issued_at or issued_at[f] >= i
+                        or attempt_at.get(k, -1) < issued_at[f] or (k, attempts.get(k)) not in policy[1]
+                        or policy[0] <= retry_counts[f]):
+                    return None, "its history has an unauthorized primary retry at " + version
+                retry_counts[f] += 1
+            elif k in last_status:
+                return None, "its history repeats a primary attempt without retry authority at " + version
+            attempts[k], last_status[k], attempt_at[k] = row[1], statuses[k], i
+        # The same version may dispose after a successful score or a genuinely exhausted technical retry;
+        # a terminal-first stop cannot authorize a retry, nor can a still-budgeted retry claim exhaustion.
+        for f in FAMS:
+            if statuses.get("DISP." + f) == OPERATIONAL and any(row[0] and primary_families[k] == f
+                                                                  for k,row in h["primary_attempts"].items()):
+                if retry_counts[f] < policies[f][0]:
+                    return None, "its history disposes a still-authorized retry as exhausted at " + version
+        disposed.update(f for f in FAMS if statuses.get("DISP." + f) in ("SCIENTIFIC", OPERATIONAL))
         for field,allowed in (("awards",{"T4","T8"}),("candidates",set(later_candidates)),
                               ("primary_recipes",{"A5.lfm2.conv","A5.lfm3.conv"}),
                               ("stage_checkpoints",set(CONTINUES))):
@@ -4284,7 +4423,8 @@ def issued_status_ok(G, k, v):
 
 
 def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, terminal_first=None, registrations=None,
-             selected=None, predecessors=None, prior=None, awards=None, primary_retries=None, start_fixtures=None):
+             selected=None, predecessors=None, prior=None, awards=None, primary_retries=None, start_fixtures=None,
+             primary_retry_policies=None, primary_faults=None):
     """Decisions come only from fixtures (default PASS). Other nodes run when their dependencies are met and
     PASS unless forced: FAIL or INCONCLUSIVE (a valid scientific record), TECH (no valid record), BLOCKED
     (never runs), UNAVAILABLE (a registered optional step's own disposition event; any other node is an
@@ -4317,7 +4457,13 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     registered reason of an authorized control that comes before any score: once the request is registered the
     disposition is OPERATIONAL and its source never runs. registrations name the one kind each H claim registration takes (default: H_R); its other
     kind is never produced. An exhaustion event (forced OPERATIONAL) closes a
-    request only after its source attempted and ended technically (TECH). A fixture naming an unknown node, a
+    request only after its source attempted and ended technically (TECH); for a primary request no registered
+    retry permit may remain. An immutable primary request keeps every issued family stage and admission across
+    schedules. A primary retry policy (family to (finite nonnegative permit count, tuple of
+    (exact job template, named fault) pairs)) is frozen on that request's first issue; omission gives zero retry capacity in this synthetic harness.
+    primary_faults names the verified fault of an actual TECH primary job attempt, and primary_retries names an
+    authorized retry of that exact earlier attempt. Every actual retry consumes a permit in the issued history.
+    A fixture naming an unknown node, a
     value outside its enumeration, a decision on a non-decision, NOT_APPLICABLE on an unconditional decision, a
     status other than BLOCKED on an input, an unregistered or diverging objective, a terminal event without a
     registered reason, a fabricated, altered or stale earlier schedule, or two conflicting events is an error,
@@ -4339,7 +4485,8 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
         raise PlanningRefusal("SCHEMA", bad_keys[0])
     for name, val in (("forced", forced), ("decisions", decisions), ("variants", variants),
                       ("terminal_first", terminal_first), ("registrations", registrations), ("selected", selected),
-                      ("predecessors", predecessors), ("awards", awards), ("primary_retries", primary_retries), ("start_fixtures", start_fixtures)):
+                      ("predecessors", predecessors), ("awards", awards), ("primary_retries", primary_retries), ("start_fixtures", start_fixtures),
+                      ("primary_faults", primary_faults)):
         if val is None:
             continue
         if not isinstance(val, dict):
@@ -4353,6 +4500,10 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
             if not isinstance(k, str) or not (isinstance(v, str) or recipe):
                 raise PlanningRefusal("FIXTURE_TYPE", "the %s fixture maps a %s to a %s; both must be strings (a recipe consumer's "
                                  "recipe a tuple of strings)" % (name, type(k).__name__, type(v).__name__))
+    if primary_retry_policies is not None and (not isinstance(primary_retry_policies, dict)
+            or not all(isinstance(f, str) and f in FAMS and retry_policy_ok(p, f, primary_task_families(G))
+                       for f, p in primary_retry_policies.items())):
+        raise PlanningRefusal("BAD_RETRY", "a primary retry policy must name a family, a finite nonnegative permit count and exact authorized job/fault pairs")
     if gid is None:
         gid = graph_identity(G, ct)
     if gid not in _PREFLIGHT_CACHE:
@@ -4491,22 +4642,49 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                                  "and its own selector %s issued its selection" % (c, sel, sel, SELECTORS[c][sel]))
             later[c] = (n, history[n - 1]["candidates"][sel])
     inherited = {}
+    task_families = primary_task_families(G)
+    primary_retry_policies = dict(primary_retry_policies or {})
+    primary_faults = dict(primary_faults or {})
+    for k, fault in primary_faults.items():
+        if k not in task_families or not fault.strip() or forced.get(k) != TECH:
+            raise PlanningRefusal("BAD_RETRY", "a primary technical fault must name a TECH attempt of its own registered job: " + k)
     primary_retries = dict(primary_retries or {})
     for k, permit in primary_retries.items():
-        if k not in {x for f in FAMS for x in ("A5." + f + ".conv", "A5." + f + ".score")} or permit != "registered_remaining_attempt":
+        if k not in task_families or permit != "registered_remaining_attempt":
             raise PlanningRefusal("BAD_RETRY", "invalid primary retry authorization for %s" % k)
     saved_primary_recipes = {}
-    for ver in history:
+    issued_policies, issued_faults = {}, {}
+    request_at, attempt_at = {}, {}
+    remaining = {f: 0 for f in FAMS}
+    for i, ver in enumerate(history):
+        for f, policy in ver["primary_retry_policies"].items():
+            issued_policies[f], request_at[f] = policy, i
+            remaining[f] = policy[0]
+        for k, (is_retry, fault) in ver["primary_attempts"].items():
+            issued_faults[k], attempt_at[k] = fault, i
+            if is_retry:
+                remaining[task_families[k]] -= 1
         saved_primary_recipes.update((k, (r, ver["version"])) for k, r in ver["primary_recipes"].items()
                                      if ver["statuses"].get(k) == "PASS")
         for f, nodes in PRIMARY_RECORDS.items():
-            for k in nodes:
+            for k in nodes + PRIMARY_SHARED_STATIC[f]:
                 if k in ver["statuses"]:
                     inherited[k] = ver["statuses"][k]
+    for f in primary_retry_policies:
+        if f in issued_policies:
+            raise PlanningRefusal("BAD_RETRY", "a later version cannot amend the issued retry policy of REQ." + f)
+    # Reserve at most the remaining authorized capacity of the same family, before any job runs. A
+    # reserved but undisbursed permit is not spent; the history only counts actual attempted jobs.
+    requested_retries = {f: sum(task_families[k] == f for k in primary_retries) for f in FAMS}
     for k in primary_retries:
-        f = k.split(".")[1]
-        if inherited.get(k) != TECH or "DISP." + f in inherited:
+        f = task_families[k]
+        policy = issued_policies.get(f, (0, ()))
+        if (inherited.get(k) != TECH or "DISP." + f in inherited or remaining[f] < requested_retries[f]
+                or (k, issued_faults.get(k)) not in policy[1] or "REQ." + f not in inherited
+                or attempt_at.get(k, -1) < request_at.get(f, len(history))):
             raise PlanningRefusal("BAD_RETRY", "primary retry %s has no live exhausted-technical attempt with remaining authority" % k)
+        if "DISP." + f in terminal_first:
+            raise PlanningRefusal("TERMINAL_CONFLICT", "a primary retry cannot be requested beside a terminal-first control: " + k)
         inherited.pop(k)
     for k in terminal_first or {}:
         if k in inherited:
@@ -4519,17 +4697,6 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
         inherited["RECIPE_SEL"] = "PASS"   # the earlier selector's issued selection handle
     for t in award_from:
         inherited["REPL_TARGET." + t] = "PASS"   # the earlier award's issued replication handle
-    for f, nodes in PRIMARY_SHARED_STATIC.items():
-        if "DISP." + f in inherited:
-            for k in nodes:
-                # These were already admitted under this exact parent/recipe identity and are shared by the
-                # isolated replica data contexts. Do not reissue or inherit a failed or unstarted data job.
-                vals = [h["statuses"][k] for h in history if k in h["statuses"]]
-                if vals and vals[-1] == "PASS":
-                    inherited[k] = "PASS"
-    for k in inherited:
-        if k in forced or k in decisions:
-            raise PlanningRefusal("INHERITED_REWRITE", "a later version rewrites the inherited record of %s" % k)
     closed_primary = set()
     for f in FAMS:
         if "DISP." + f in inherited:
@@ -4540,6 +4707,9 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     if conflict:
         raise PlanningRefusal("CLOSED_REQUEST", "a later version attempts work for an already disposed primary request: " +
                          ", ".join(sorted(conflict)))
+    for k in inherited:
+        if k in forced or k in decisions:
+            raise PlanningRefusal("INHERITED_REWRITE", "a later version rewrites the inherited record of %s" % k)
     chosen = {}   # a producer of exclusive alternatives emits exactly one of them: its registered kind
     for p, pick in (registrations or {}).items():
         if p not in EXCLUSIVE or pick not in EXCLUSIVE[p]:
@@ -4674,6 +4844,9 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                 continue
             if not all(edge_ok(G, k, d, st, ct, variants) for d in v["deps"] if not is_component(d["on"]) and START_CALIB_PORTS.get(k) != d["on"]):
                 continue
+            # Accounting a failed construction of the required P0cov start is not a matched comparison.
+            if k == "T3" and st.get("A4.1cov") != "PASS":
+                continue
             if not bind(k):
                 continue
             if k in START_ROUTE_NODES:
@@ -4704,7 +4877,13 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                 preds[k] = x
             if v["kind"] == "input":
                 okset = VALID if k in EVIDENCE_INPUTS else {"PASS"}
-                if not any(st.get(p) in okset and chosen.get(p, k) == k for p in v.get("producers", [])):
+                # A cumulative later-stage checkpoint can be issued in a verified prior schedule. A named
+                # continuation on that exact checkpoint is eligible for its own new V-dependent cut; a freshly
+                # repeated first arm is not a prerequisite. The previous checkpoint does not bypass this cut,
+                # unlock any other typed input, or turn an old completed stage into a current PASS record.
+                prior_checkpoint = (k == "ARM_CKPT" and named_preds.get("A4.4armN") == "A4.4armN"
+                                    and "A4.4armN" in earlier_stages and "A4.4armN" in v["producers"])
+                if not prior_checkpoint and not any(st.get(p) in okset and chosen.get(p, k) == k for p in v.get("producers", [])):
                     continue
             st[k] = "PASS" if v["kind"] == "receipt" else forced.get(k, "PASS")
             changed = True
@@ -4718,7 +4897,12 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                               for d in G[src]["deps"])
                 # exhausted means the source actually attempted and ended without a valid record (TECH);
                 # a pending prerequisite, approval or training, or a pending receipt, is never exhaustion
-                if st.get(req) == "PASS" and st.get(src) == TECH and not waiting:
+                f = task_families.get(src)
+                # For a primary request, the initial attempt costs no retry permit, and every actually
+                # dispatched retry costs one. A bare TECH outcome with remaining capacity is not exhaustion.
+                capacity = ((remaining[f] if f in issued_policies else primary_retry_policies.get(f, (0, ()))[0])
+                            - sum(task_families[x] == f and x in st for x in primary_retries)) if f else 0
+                if st.get(req) == "PASS" and st.get(src) == TECH and not waiting and capacity == 0:
                     st[k] = OPERATIONAL
                     changed = True
     for k, v in forced.items():   # an exhaustion event never coexists with a valid record, even a default one
@@ -4821,7 +5005,14 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                                  k, "while %s is unmet" % ", ".join(other) if other else
                                  "while %s is only waiting" % ", ".join(waiting) if waiting else
                                  "with no terminal evidence (every prerequisite of its own scope is met)"))
+    # A retry blocked before dispatch did not consume a permit or replace its earlier technical record.
+    for k in primary_retries:
+        if k not in st:
+            inherited[k] = st[k] = TECH
     out = Schedule({k: v for k, v in st.items() if k not in inherited})
+    for k in primary_faults:
+        if out.get(k) != TECH:
+            raise PlanningRefusal("BAD_RETRY", "no actual technical attempt exists for the declared primary fault: " + k)
     out.inherited = dict(inherited)
     ran = {k for k, x in st.items() if k not in inherited and x not in (UNAVAILABLE,)}
     resolved = {k: (variants[k] if k in RECIPE_CONSUMERS else recipe_of(k)) for k in variants
@@ -4847,6 +5038,10 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                           "stage_checkpoints": MappingProxyType({k: out.recipes[k] for k in CONTINUES if k in out.recipes and out.get(k) == "PASS"}),
                           "start_kinds": MappingProxyType({**{k: start_of(k) for k in out.recipes},
                                  **({"A4.startsel": starts["A4.startsel"]} if st.get("A4.startsel") == "PASS" else {})}),
+                          "primary_retry_policies": MappingProxyType({f: primary_retry_policies.get(f, (0, ()))
+                                                            for f in FAMS if out.get("REQ." + f) == "PASS"}),
+                          "primary_attempts": MappingProxyType({k: (k in primary_retries, primary_faults.get(k))
+                                                    for k in out if k in task_families}),
                           "FIRST_QUAL_start": starts.get("A4.5train") if issued_fq is not None else None,
                           "F2_start": (history[fq_issued[0]]["FIRST_QUAL_start"] if fq_issued is not None else starts.get("A4.5train"))
                           if issued_f2 is not None else None,
@@ -5680,6 +5875,13 @@ if __name__ == "__main__":
         report("The crosswalk is exactly the canonical rendering of the reviewed catalogue, all of its sections, byte "
                "for byte",
                crosswalk_diff(shipped, canon) is None, "first differing %s" % crosswalk_diff(shipped, canon))
+    # P2: a family calibration input is start-conditional, not objective-conditional.
+    calib_rows = [next(l for l in canon.splitlines() if l.startswith("| CALIB_T." + f + " |"))
+                  for f in ("lfm2", "lfm3")]
+    report("P2: all six family calibration readers name their frozen start P0cov/P1/P2/P5; ordinary objective ports remain objective-conditional",
+           all(l.count("under its frozen start P0cov/P1/P2/P5") == 3 and "under its objective" not in l
+               and l.count("; always)") == 1 for l in calib_rows)
+           and "under its objective" in next(l for l in canon.splitlines() if l.startswith("| TDATA.conf.raw |")))
     row = found("the canonical crosswalk: the row TDATA.conf.raw",
                 lambda: next(l for l in canon.splitlines() if l.startswith("| TDATA.conf.raw |")))
     sec2 = found("the canonical crosswalk: the section 2 heading", lambda: canon.index("## 2."))
@@ -6615,6 +6817,14 @@ if __name__ == "__main__":
         REBOUND_CASES.append(("the table %s rebound to None" % name, name, lambda t: None,
                               "schema: the oracle table %s must be a %s, not NoneType"
                               % (name, type(globals()[name]).__name__)))
+    for name in ("FORCED_VALUES", "TERMINAL_REASONS", "RECEIPT_FIELDS"):
+        REBOUND_CASES.append(("the table %s rebound to None" % name, name, lambda t: None,
+                              "schema: the oracle table %s must be a %s, not NoneType"
+                              % (name, type(globals()[name]).__name__)))
+    for name in ("FORCED_VALUES", "TERMINAL_REASONS", "RECEIPT_FIELDS"):
+        REBOUND_CASES.append(("an unregistered value in %s" % name, name,
+                              lambda t: t | {"fabricated"} if isinstance(t, set) else t + ["fabricated"],
+                              "schema: %s disagrees with its exact reviewed domain" % name))
     for what, name, make, want in REBOUND_CASES:
         report("A malformed oracle or contract row is exactly one named schema error, never read: %s" % what,
                *guarded([], lambda name=name, make=make, want=want: rebound(name, make, want)))
@@ -6742,8 +6952,10 @@ if __name__ == "__main__":
             return dict(G=g, ct=c)
         return built(make)
     PRIOR_T4FAIL = built(lambda: simulate(forced={"T4": "FAIL"}))   # a version that issued no T4 award
-    # LFM2's primary score technically exhausted: still live (its conversion passed), or operationally disposed
-    PRIOR_LIVE_TECH = built(lambda: simulate(forced={"A5.lfm2.score": TECH}))
+    # LFM2's primary score has a technical fault: still live with an eligible permit, or operationally disposed
+    PRIOR_LIVE_TECH = built(lambda: simulate(forced={"A5.lfm2.score": TECH},
+                                     primary_retry_policies={"lfm2": (1, (("A5.lfm2.score","technical_fixture"),))},
+                                     primary_faults={"A5.lfm2.score": "technical_fixture"}))
     PRIOR_DISPOSED_TECH = built(lambda: simulate(forced={"A5.lfm2.score": TECH, "DISP.lfm2": OPERATIONAL}))
     UNCONDITIONAL_DECISION = built(lambda: next(k for k in sorted(N) if N[k]["kind"] == "decision"
                                                 and k not in CONDITIONAL))
@@ -7589,8 +7801,8 @@ if __name__ == "__main__":
         s = sv(NO_TEACHER, {"A4.4arm0": "verified_ce"}, selected={"A4.5train": "A4.4arm0"})
         S.append(("F1c: one schedule: the frozen transfer version is this confirmation's own recipe",
                   ran("A5.lfm2.conv", s) and s.recipes["A5.lfm2.conv"] == ("verified_ce",)))
-        # the bounded version witnesses: each later version inherits only issued certificates (the first F2, an
-        # earlier award, an earlier selector's issued selection), never an earlier attempt's statuses
+        # bounded version witnesses: earlier issued selections, awards and first F2 are retained; primary
+        # family attempt and completed-stage records are inherited under the separately tested P6 rule
         v1 = simulate(variants={"A4.4arm0": "kl", "A4.4armN": "onpol", "A4.7": "verified_ce"},
                       selected={"A4.5train": "A4.4armN"})
         S.append(("P1-08 3A1: a staged race candidate carries its whole recipe: KL then on-policy",
@@ -7960,6 +8172,36 @@ if __name__ == "__main__":
         report("FR-319: %s with %s is refused by name until it is deliberately re-recorded" % (fn, name),
                *guarded([], lambda fn=fn, edit=edit: register_edited(fn, edit)))
 
+    def warmed_record_identity():
+        # Warm the actual schedule cache; each edit exercises the same byte reader as on disk.
+        # Restore it before the next control. This does not modify the submitted repository.
+        control = simulate()
+        base_id = graph_identity(N, CT)
+        original = globals()["_plan_bytes"]
+        changes = (
+            ("research-citation-register.json", lambda b: b + b"\n", "reviewed register research-citation-register.json changed"),
+            ("research-amendments.json", lambda b: b + b"\n", "reviewed register research-amendments.json changed"),
+            ("contract.sha256", lambda b: b"0" * 64 + b[64:], "contract changed without a recorded amendment"),
+            ("contract.py", lambda b: b + b"\n", "contract changed without a recorded amendment"),
+            ("catalogue.py", lambda b: b + b"\n", "loaded catalogue.py differs"),
+        )
+        got = []
+        for fn, edit, expected in changes:
+            globals()["_plan_bytes"] = lambda f: edit(original(f)) if f == fn else original(f)
+            try:
+                moved = graph_identity(N, CT) != base_id
+                try:
+                    simulate()
+                    got.append((fn, moved, False, "accepted"))
+                except PlanningRefusal as e:
+                    got.append((fn, moved, e.code == "DECLARATION" and expected in str(e), str(e)))
+            finally:
+                globals()["_plan_bytes"] = original
+        return (all(moved and refused for _, moved, refused, _ in got)
+                and graph_identity(N, CT) == base_id and simulate() == control), got
+    case("FR-319", "a warmed simulator refuses both stale research registers and changed contract record, contract or catalogue; restoration returns the exact baseline",
+         [], warmed_record_identity)
+
     def through_checker(fn, edit):   # full_check on the plan files as read, one file edited in memory
         orig = globals()["_plan_bytes"]
         globals()["_plan_bytes"] = lambda f: edit(orig(f)) if f == fn else orig(f)
@@ -8028,26 +8270,108 @@ if __name__ == "__main__":
     case("N20-02", "an unregistered SELECTORS candidate that is given a profile is one named schema refusal in the checker and "
         "the simulator", [SELECTORS, TEMPLATE_PROFILES], selector_candidate_with_profile)
 
-    def closed_primary():   # FR-332: disposed family work never reruns in a later version; live work does
+    def closed_primary():   # FR-332: earlier completed work never reruns, whether disposed or still live
         later = simulate(prior=PRIOR_DEFAULT)
         live = simulate(prior=simulate(forced={"A5.lfm2.score": TECH}))
         family = ({"A5.lfm2" + s for s in (".conv", ".score", ".gen", ".desc")}
                   | {x + "lfm2" for x in ("RAW_ASM.", "VA_DESC.", "INIT.", "CKPT.", "ONGEN.", "ONDESC.")}
                   | {"TDATA.lfm2." + c for c in COMPONENTS_V})
         rerun = sorted(k for k in family if k in later)
-        return (PRIOR_DEFAULT.get("DISP.lfm2") == "SCIENTIFIC" and not rerun and "INIT.lfm2" in live
-                and later.inherited.get("A5.lfm2.score") == "PASS"), "rerun %s; live control %s" % (
-                    rerun[:4], live.get("INIT.lfm2"))
-    case("N20-02", "a later version reruns none of a disposed primary request's family work, while a live (undisposed) request's "
-        "work runs again (the control)", [], closed_primary)
+        # An owner can stop a still-live request even with unstarted preparation. The next schedule
+        # cannot launch those missing jobs; testing only previously passed work would test inheritance,
+        # not the separate closed-request dispatch guard (historical p10 edit 6).
+        unstarted = ("A5.lfm2.gen", "A5.lfm2.conv", "INIT.lfm2")
+        stopped = simulate(forced={k:BLOCKED for k in unstarted}, terminal_first={"DISP.lfm2":"owner_stop"})
+        resumed = simulate(prior=stopped)
+        return (PRIOR_DEFAULT.get("DISP.lfm2") == "SCIENTIFIC" and not rerun and "INIT.lfm2" not in live and live.inherited.get("INIT.lfm2") == "PASS"
+                and later.inherited.get("A5.lfm2.score") == "PASS"
+                and stopped.get("DISP.lfm2") == OPERATIONAL and stopped.get("RECEIPT.lfm2") == "PASS"
+                and all(k not in stopped and k not in resumed for k in unstarted)), (
+                    "rerun %s; live control %s; unstarted closed %s" % (rerun[:4], live.get("INIT.lfm2"),
+                    {k:resumed.get(k) for k in unstarted}))
+    case("N20-02", "a later version reruns none of a disposed primary request's family work, and preserves a live request's "
+        "exact completed stages (the control)", [], closed_primary)
 
-    def live_retry():   # BAD_RETRY's control: a live, technically exhausted primary attempt is retried and reruns
+    def live_retry():   # BAD_RETRY control: an eligible technical fault on a live request consumes its retry permit
         sched = simulate(prior=PRIOR_LIVE_TECH, primary_retries={"A5.lfm2.score": "registered_remaining_attempt"})
         return (PRIOR_LIVE_TECH.get("A5.lfm2.score") == TECH and PRIOR_LIVE_TECH.get("DISP.lfm2") is None
                 and sched.get("A5.lfm2.score") == "PASS"), (PRIOR_LIVE_TECH.get("A5.lfm2.score"),
                                                             sched.get("A5.lfm2.score"))
     case("N20-02", "a retry of a live primary attempt that was technically exhausted (its request undisposed) is "
          "accepted and the score runs again (the control of FX-N20-02-01 and FX-N20-02-11)", [], live_retry)
+
+    # Jointly approved P2, P5, P6, P7: named independent controls, not derived from a claimed coverage count.
+    def independent_start_checks():
+        s = simulate(forced={"B3": BLOCKED})
+        p4 = simulate(forced={"RA_race": BLOCKED})
+        parity = simulate(forced={"RA_ref": BLOCKED})
+        teacher = simulate(forced={"TDATA.static.teacher": BLOCKED})
+        cal = simulate(forced={"CALIB_T": BLOCKED})
+        return (all(s.get(k) == "PASS" for k in ("INIT.A4.startP6", "A4.startgen.weight", "A4.startgen", "A4.startP6"))
+                and all(s.get(k) is None for k in ("A4.1cov", "A4.2", "A4.4rawsel"))
+                and p4.get("A4.startgen.weight") is None and parity.get("A4.startgen.weight") is None
+                and teacher.get("A4.startP6") is None and cal.get("A4.startgen") is None
+                and cal.get("A4.startgen.weight") == "PASS"), (
+                    {k:s.get(k) for k in ("INIT.A4.startP6","A4.startgen.weight","A4.startgen","A4.startP6","A4.1cov","A4.2")},
+                    p4.get("A4.startgen.weight"), parity.get("A4.startgen.weight"), teacher.get("A4.startP6"),
+                    cal.get("A4.startgen"), cal.get("A4.startgen.weight"))
+    case("P2-P5", "non-screen starts run without B3 but P4 still needs both campaign approvals, P5 calibration and P6 teacher targets remain exact", [], independent_start_checks)
+
+    def finite_primary_retries():
+        k = "A5.lfm2.score"
+        fault = {k:"fixture_crash"}
+        permit = {k:"registered_remaining_attempt"}
+        live = simulate(forced={k:TECH}, primary_retry_policies={"lfm2":(2,((k,"fixture_crash"),))}, primary_faults=fault)
+        done = simulate(prior=live)
+        t = simulate(prior=live, primary_retries=permit, forced={k:TECH}, primary_faults=fault)
+        u = simulate(prior=t, primary_retries=permit, forced={k:TECH}, primary_faults=fault)
+        def refused(**kw):
+            try:
+                simulate(**kw)
+            except PlanningRefusal as e:
+                return "remaining authority" in str(e) or "retry policy" in str(e)
+            return False
+        exhausted = simulate(prior=u, forced={"DISP.lfm2":OPERATIONAL})
+        premature = simulate(prior=t, forced={"DISP.lfm2":OPERATIONAL})
+        no_policy = simulate(forced={k:TECH})
+        wrong_fault = simulate(forced={k:TECH}, primary_retry_policies={"lfm2":(2,((k,"other_fault"),))}, primary_faults=fault)
+        passed = simulate()
+        admitted = ("INIT.lfm2","A5.lfm2.gen","A5.lfm2.desc","TDATA.lfm2.raw","TDATA.lfm2.teacher","CKPT.lfm2")
+        return (all(x not in done and done.inherited.get(x) == live.get(x) == "PASS" for x in admitted)
+                and all(x not in t and t.inherited.get(x) == "PASS" for x in admitted)
+                and u.history[0]["primary_attempts"][k] == (False,"fixture_crash")
+                and u.history[1]["primary_attempts"][k] == u.history[2]["primary_attempts"][k] == (True,"fixture_crash")
+                and u.history[0]["primary_retry_policies"]["lfm2"] == (2,((k,"fixture_crash"),))
+                and not u.history[1]["primary_retry_policies"] and not u.history[2]["primary_retry_policies"]
+                and refused(prior=u, primary_retries=permit)
+                and refused(prior=no_policy, primary_retries=permit)
+                and refused(prior=wrong_fault, primary_retries=permit)
+                and refused(prior=passed, primary_retries=permit)
+                and refused(prior=t, primary_retry_policies={"lfm2":(10,((k,"fixture_crash"),))})
+                and premature.get("DISP.lfm2") is None and premature.get("RECEIPT.lfm2") is None
+                and exhausted.get("DISP.lfm2") == OPERATIONAL and exhausted.get("RECEIPT.lfm2") == "PASS"
+                and exhausted.get("A5.lfm3.score") == "PASS"), (
+                    [h["primary_attempts"].get(k) for h in u.history], done.inherited.get("INIT.lfm2"),
+                    premature.get("DISP.lfm2"), exhausted.get("DISP.lfm2"), exhausted.get("A5.lfm3.score"))
+    case("P6", "two finite authorized retries consume two exact job attempts; third, unbudgeted, wrong-fault, passed, and policy rewrite refused; earlier records and receipt order preserved", [], finite_primary_retries)
+
+    def cov_design_checks():
+        s = simulate(forced={"A4.1cov":BLOCKED})
+        # A valid failing construction can close its own accounting; dependent starts/ladder have their
+        # lawful terminal records, but that still supplies no actual required P0cov comparison.
+        failed = simulate(forced={"A4.1cov":"FAIL", "A4.2":UNAVAILABLE,
+                                  "A4.startP2":UNAVAILABLE, "A4.1Lf.cov":UNAVAILABLE})
+        control = simulate()
+        edge = CT["EDGE_POLICY"].get(("RACE_COMPLETE","A4.1cov"))
+        return (edge == {"reason":"DESIGN_MEMBER","statuses":["FAIL","INCONCLUSIVE","PASS"]}
+                and any(d["on"] == "A4.1cov" and d["need"] == D for d in N["RACE_COMPLETE"]["deps"])
+                and s.get("RACE_COMPLETE") is None and s.get("T3") is None
+                and s.get("A4.4armReduced") == s.get("A4.4rawsel") == "PASS"
+                and failed.get("RACE_COMPLETE") == "PASS" and failed.get("T3") is None
+                and failed.get("A4.4armReduced") == failed.get("A4.4rawsel") == "PASS"
+                and control.get("T3") == "PASS"), (
+                    edge,s.get("A4.4rawsel"),failed.get("RACE_COMPLETE"),failed.get("T3"),control.get("T3"))
+    case("P7-race", "the required P0cov record is directly accounted in RACE_COMPLETE; a pending construction keeps full race open, an accounted failed construction cannot earn T3, and neither blocks the reduced raw-only route", [], cov_design_checks)
 
     def common_start():   # the START_SEL repair: A4.6 and A4.7 bind the one issued START_SEL certificate
         sk = simulate(start_fixtures={"A4.6": "P1"}).history[-1]["start_kinds"]
@@ -8082,6 +8406,29 @@ if __name__ == "__main__":
                                              "strictly earlier certified stage below the four-stage limit"), (lens, got)
     case("N20-02", "a self-continuation chain reaches its fourth cumulative stage and a fifth is refused (CONTINUATION_CHAIN)", [],
         four_stages)
+
+    def prior_checkpoint_only():
+        first = simulate(variants={"A4.4armN": "onpol"}, selected={"A4.5train": "A4.4armN"})
+        common = dict(prior=first, predecessors={"A4.4armN": "A4.4armN"}, variants={"A4.4armN": "raw"})
+        blocked = {"A4.4arm0": BLOCKED, "A4.4armRaw": BLOCKED}
+        failed = {"A4.4arm0": "FAIL", "A4.4armRaw": "FAIL"}
+        got = simulate(**common, forced=blocked)
+        terminal = simulate(**common, forced=failed)
+        no_cut = simulate(**common, forced=dict(failed, **{"A4.4cut": BLOCKED}))
+        fresh_arms = simulate(**common)
+        unavailable = refusal(**common, forced=dict(failed, **{"A4.4cut": UNAVAILABLE}))
+        keys = ("ARM_CKPT", "A4.4cut", "STAGE_CERT", "A4.4armN")
+        observed = tuple(got.get(k) for k in keys)
+        control = tuple(no_cut.get(k) for k in keys)
+        exact = tuple((x.bindings["prior_stages"].get("A4.4armN"), x.recipes.get("A4.4armN"))
+                      for x in (got, terminal, fresh_arms))
+        return (observed == ("PASS",) * 4 and tuple(terminal.get(k) for k in keys) == observed
+                and control == ("PASS", None, None, None) and unavailable[0] == "NO_CHECKPOINT"
+                and exact == (( ("A4.4armN", "v1"), ("kl", "onpol", "raw")),) * 3
+                and got.get("RACE_COMPLETE") is None and terminal.get("T3") is None), (
+                    observed, control, exact, unavailable, got.get("RACE_COMPLETE"), terminal.get("T3"))
+    case("P1-08", "a named verified earlier cumulative stage reaches its new cut and continuation without repeating either "
+        "first arm, never without that cut or by falsely awarding T3", [], prior_checkpoint_only)
 
     def stage_records():   # binding_records: an issued prior-stage binding of more than four stages is refused
         s = simulate(variants={"A4.4armN": "kl"}, selected={"A4.5train": "A4.4armN"})
@@ -8508,6 +8855,69 @@ if __name__ == "__main__":
            "1A) declares no dictionary fit and no labelling model, and reads no label tool",
            len(native) == 8 and not [k for k in native if DECL[k]["ops"] & {"dict", "labelModel"}
                                      or any(d["on"] == "LABEL_TOOL" for d in N[k]["deps"])], str(native))
+    def opportunistic_map_pending():
+        pending = {x: BLOCKED for x in ("B4p", "B7cov", "B7sem")}
+        s = simulate(forced=pending)
+        readers = ("B8.first", "B8.site", "B13freeze")
+        return all(s.get(x) == "PASS" for x in readers), {x: s.get(x) for x in readers + tuple(pending)}
+    case("P1-map", "native discovery and the family freeze proceed with all optional discovery evidence pending", [],
+         opportunistic_map_pending)
+
+    def bad_optional_map_edges():
+        missed = []
+        for reader, ports in OPPORTUNISTIC_MAP_READS.items():
+            for producer, _, _ in ports:
+                for need in (P, D):
+                    g = copy.deepcopy(N)
+                    g[reader]["deps"].append({"on": producer, "need": need})
+                    # Exercise the independence rule itself, not a stale snapshot, a missing done policy or a register mismatch.
+                    got = extra_rules(g, DECL, CT)
+                    msg = "oracle: nonblocking mapping reader %s must not depend on %s" % (reader, producer)
+                    if msg not in got:
+                        missed.append((reader, producer, need))
+        return not missed, missed
+    case("P1-map", "all fourteen pass/done additions onto nonblocking ports fail their own mapping oracle", [],
+         bad_optional_map_edges)
+
+    def bad_optional_port_shape():
+        OPPORTUNISTIC_MAP_READS["B13freeze"] = (("B4p", "parent_measurement_qwen", "evidence"),)
+        got = full_check(N, DECL)
+        return any("OPPORTUNISTIC_MAP_READS disagrees with the reviewed domain for B13freeze" in x for x in got), got[:3]
+    case("P1-map", "B13freeze's status-only read cannot be promoted to a measurement-byte port",
+         [OPPORTUNISTIC_MAP_READS], bad_optional_port_shape)
+
+    def independent_audit():
+        s = simulate(decisions={x: BLOCKED for x in ("D3", "D5", "D15")})
+        yes = ("F0parent", "RTN", "X2_FILE", "RULER_INTEGRITY_CORE", "AUDITSCORE.qwen", "X5",
+               "B10model.qwen", "MAP-CHILD.qwen")
+        no = ("F0", "T2", "T4", "AUDITSCORE.lfm2", "AUDITSCORE.lfm3")
+        refused = simulate(decisions={x: BLOCKED for x in ("D3", "D5", "D15", "AUDIT_ONLY_AUTH")})
+        return (all(s.get(x) == "PASS" for x in yes) and all(s.get(x) != "PASS" for x in no)
+                and refused.get("AUDITSCORE.qwen") != "PASS" and refused.get("MAP-CHILD.qwen") != "PASS",
+                {x: s.get(x) for x in yes + no})
+    case("P4-map", "an independent uncounted Qwen file can build its sealed audit archive on F0parent while counted "
+         "conversion decisions are pending; absent exact audit authority blocks it", [], independent_audit)
+
+    def both_path_floors():
+        pairs = {"qwen": "B3", "relboole": "B3", "relprism": "B3",
+                 "lfm2": "B13.lfm2.struct", "lfm3": "B13.lfm3.struct"}
+        failures = []
+        for child, parent_floor in pairs.items():
+            k, own_floor = "B10model." + child, "CHILD." + child + ".struct"
+            if DECL[k]["floor"] != own_floor or not {own_floor, parent_floor} <= set(CAT["TASK_ASSETS"][k][0]):
+                failures.append((k, "wrong binding"))
+            for floor in (own_floor, parent_floor):
+                g, dl, c = copy.deepcopy(N), copy.deepcopy(DECL), copy.deepcopy(CT)
+                drop(g, k, floor)
+                c.update(derive(g, dl, c))
+                got = full_check(g, dl, c, None)
+                msg = "catalogue: %s must read %s through its own direct pass edge" % (k, floor)
+                if msg not in got:
+                    failures.append((k, floor, got[:3]))
+        return not failures, failures
+    case("P7-map", "every child path binds two distinct floors directly; all ten individual edge deletions are "
+         "refused by name even with the graph snapshot regenerated", [], both_path_floors)
+
     inits = sorted((k, x) for k, row in CAT["TASK_ASSETS"].items() if k in DECL for x in row[0]
                    if x.startswith("INIT.") and x in DECL)
     report("FR-319: every verified initializer has its training consumer's family and lineage (%d bindings, the "

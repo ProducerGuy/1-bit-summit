@@ -1,0 +1,10 @@
+PASS control ACCEPTED expected ACCEPTED
+citation's heading changes citing line states [('PENDING', ['docs/research/batch-1-findings.md'], '')]
+PASS citation's heading changes FR330_UNREVIEWED expected FR330_UNREVIEWED
+bibliographic route changes citing line states [('PENDING', ['docs/research/batch-2-findings.md'], '')]
+PASS bibliographic route changes FR330_UNREVIEWED expected FR330_UNREVIEWED
+PASS unchanged cited line, adjacent context flips FR330_UNREVIEWED expected FR330_UNREVIEWED
+PASS unchanged candidate carries review ACCEPTED expected ACCEPTED
+two registered blocks, collapsed citation pairs 2 1
+PASS duplicate amendment identity FR330_DUPLICATE_AMENDMENT expected FR330_DUPLICATE_AMENDMENT
+FAILURES: []

@@ -1,0 +1,8 @@
+== p10_make_mutant.py:2
+applied 1 edit(s)
+1008 checks, 1007 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL Rejected fixture: FX-N20-02-02 the frozen reduced raw lane started from P1 (accepted; got None, expected BAD_START)
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

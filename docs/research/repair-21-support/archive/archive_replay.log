@@ -1,0 +1,7 @@
+PASS N20-05 historical 64e1945 coverage sha256 76d2f1c902a383edfe16b0c454cf7dce083ca179011475afc240ec3579eb0d93
+PASS N20-05 historical 8ba2b07 coverage sha256 6c216e4af4cd4c6a72a0d5795e2b9f91a79ecb0ac58b96d909f6716cdfcd5037
+PASS N20-06 archived 98-case judge sha256 7ec910a40018b7993a8502b55c885faa45a5646c67fd7348717881b01c5f30db
+PASS N20-06 archived 106-case judge sha256 64041a48d55d2bcf3d604abfd0cbf3c60286de704e5ddb4d01cbf3f8ed53f2b0
+PASS FR319 Repair19 annotation witness sha256 7c870747d0d68165864bcbcfde7989b8846af800c7ee904ed25d4c0fcaebeb61
+PASS N20-07 filing digests and 1032 CRLF lines
+PASS archival replays

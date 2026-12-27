@@ -1,0 +1,16 @@
+PASS baseline incorrectly blocked four non-screen start/initializer tasks on X1
+PASS repaired independent starts run with X1 pending
+PASS P0cov, P1 D screen and reduced selector still await required X1
+PASS blocking calibration holds calibrated P5 but not P4 or P6
+PASS blocking teacher targets holds P6 training, not its initializer or P4
+PASS drop direct RA_ref from P4, including declaration and regenerate snapshot, rejected
+PASS wrong RA_race scope cannot authorize the retained fwdFix operation
+ named reasons: oracle: A4.startgen.weight does fwdFix under ['RA_race'], allowed ['RA_ref', 'RA_transfer']; catalogue: the signature of A4.startgen.weight differs in run authorizations: graph ('task', 'dev', 'qwen', 'formula', ('fwdFix', 'pack'), ('RA_race',), None, ('start_candidate', 'strict_file')), catalogued ('task', 'dev', 'qwen', 'formula', ('fwdFix', 'pack'), ('RA_race', 'RA_ref'), None, ('start_candidate', 'strict_file')); reviewed dependency: ('A4.startgen.weight', 'RA_ref', 'pass') expected ('passed certificate', 'qwen/formula'), got None
+PASS drop direct RA_race from P4, including declaration and regenerate snapshot, rejected
+ named reasons: catalogue: the signature of A4.startgen.weight differs in run authorizations: graph ('task', 'dev', 'qwen', 'formula', ('fwdFix', 'pack'), ('RA_ref',), None, ('start_candidate', 'strict_file')), catalogued ('task', 'dev', 'qwen', 'formula', ('fwdFix', 'pack'), ('RA_race', 'RA_ref'), None, ('start_candidate', 'strict_file')); reviewed dependency: ('A4.startgen.weight', 'RA_race', 'pass') expected ('passed certificate', 'qwen/formula'), got None
+PASS P4 composite scope and file-only pack remain distinct
+PASS baseline awarded T3 with no valid required P0cov start
+PASS valid negative construction is accounted but cannot replace required start comparison
+PASS P0cov pending blocks full design and T3 but not reduced raw-only route
+PASS complete synthetic positive control retains T3
+ALL CONVERSION RACE WITNESSES PASSED

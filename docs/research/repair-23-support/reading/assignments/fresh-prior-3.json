@@ -1,0 +1,493 @@
+[
+  {
+    "path": "docs/plans/reviewed-dependencies.tsv",
+    "bytes": 262586,
+    "lines": 2662,
+    "sha256": "543321dfd1decd92ed942f2312641522856e9c4e6ce6c1c804afdf3d03d795b0",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/plans/reviewed-dependencies.tsv",
+    "id": 1,
+    "aliases": []
+  },
+  {
+    "path": "docs/plans/catalogue.py",
+    "bytes": 201742,
+    "lines": 3681,
+    "sha256": "1d28e29b277ec1aba9c5131f6e99c57c4cd5a0859a34193e8d6978a320b0377b",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/plans/catalogue.py",
+    "id": 2,
+    "aliases": []
+  },
+  {
+    "path": "docs/plans/register_grounding.py",
+    "bytes": 64824,
+    "lines": 1192,
+    "sha256": "8c13e0c95ca6e92d00239cb7f662b223979661d4e1e175c5036d7eac08777d68",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/plans/register_grounding.py",
+    "id": 3,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/batch-3-findings.md",
+    "bytes": 37966,
+    "lines": 291,
+    "sha256": "dcf082b051940386eb18d6d6babffb7c6f6ed8ccd93ff5fc0a180eb84739437d",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/batch-3-findings.md",
+    "id": 4,
+    "aliases": []
+  },
+  {
+    "path": "docs/specs/s4-damage-map.md",
+    "bytes": 32452,
+    "lines": 198,
+    "sha256": "2b405cb8fdee7a3bef3849b98facbf473de514931a84094d4619f6c8f5990dd3",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/specs/s4-damage-map.md",
+    "id": 5,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/consensus-20.md",
+    "bytes": 30396,
+    "lines": 134,
+    "sha256": "8249d63206124f8474ebbb7541418a4f1bdbd771cbf2dc3f07eb7d0fbb22ac12",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/consensus-20.md",
+    "id": 6,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/grounding/undirected_groups.tsv",
+    "bytes": 27842,
+    "lines": 331,
+    "sha256": "7401dc40d12e52d1da34b7ad4365a941d574c9f1c4029ab7b4a34991612c0563",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/grounding/undirected_groups.tsv",
+    "id": 7,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/wiring_rulings.md",
+    "bytes": 23916,
+    "lines": 106,
+    "sha256": "ec4fb76d18909ec3e71dbb46455acd3cadfa9621d82ee327e4afeb007a891bc5",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/wiring_rulings.md",
+    "id": 8,
+    "aliases": [
+      "docs/research/repair-21-support/grounding/wiring_rulings.md"
+    ]
+  },
+  {
+    "path": "docs/specs/s1-tool-data-screen.md",
+    "bytes": 19233,
+    "lines": 149,
+    "sha256": "267a82a7985f731166d56abbf9e646ce3509bd6574753fe3f1d503ff64ee2930",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/specs/s1-tool-data-screen.md",
+    "id": 9,
+    "aliases": []
+  },
+  {
+    "path": "docs/ruler-spec.md",
+    "bytes": 18657,
+    "lines": 167,
+    "sha256": "6aec81d3bf32d7ebbd0d108f64e004c9d6223990e87089a3c62508e11b483ce9",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/ruler-spec.md",
+    "id": 10,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-19-support/whole_suite_mutants_repair19.py",
+    "bytes": 16405,
+    "lines": 228,
+    "sha256": "6ee57ab38c9f520bbe8f262944be5292661039b1cc4bc4cbbab1257b3fa551f2",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-19-support/whole_suite_mutants_repair19.py",
+    "id": 11,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/consensus-20-replay/ground_register.py",
+    "bytes": 13290,
+    "lines": 234,
+    "sha256": "c3bedf695f47845d589233e5106f1142a7e61bcf997cbaa1cfd1355b5232333b",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/consensus-20-replay/ground_register.py",
+    "id": 12,
+    "aliases": []
+  },
+  {
+    "path": "docs/ranked-work.md",
+    "bytes": 13046,
+    "lines": 50,
+    "sha256": "b698e5d96b4482c3d53b661b2121340f2b70cafee6407cd93c779896e2627d7d",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/ranked-work.md",
+    "id": 13,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/plan-contest-comparison.md",
+    "bytes": 9850,
+    "lines": 73,
+    "sha256": "79e00355266b8acadf6f7e7ed70653b0d2e49bbe9f892eef9d5c42f45870e6f4",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/plan-contest-comparison.md",
+    "id": 14,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/checker20-report.md",
+    "bytes": 8543,
+    "lines": 39,
+    "sha256": "ad089f3460f17c0a503bec70900ba674da23e977eb44a1c1ed9385723519485f",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/checker/checker20-report.md",
+    "id": 15,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/consensus-1.md",
+    "bytes": 7647,
+    "lines": 70,
+    "sha256": "88f25f5245bd529fd0a9b76444cea5a8f007795c9f604999de13ef8e6b5adc27",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/consensus-1.md",
+    "id": 16,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/science/scientific_verdicts.md",
+    "bytes": 6282,
+    "lines": 28,
+    "sha256": "6c16d9a600c87e6c59320dbfc9250ff6cfd576debc9fdec50de09899d8b3c97e",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/science/scientific_verdicts.md",
+    "id": 17,
+    "aliases": []
+  },
+  {
+    "path": "docs/plans/reviewed-source-claims.tsv",
+    "bytes": 6244,
+    "lines": 51,
+    "sha256": "571870066c7d963529ddb0bc9469cb9969213a467c23d7a59d6f2163517846b8",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/plans/reviewed-source-claims.tsv",
+    "id": 18,
+    "aliases": []
+  },
+  {
+    "path": "scripts/tools/strict_safetensors_header.py",
+    "bytes": 4977,
+    "lines": 118,
+    "sha256": "617c7b7f4e0914e42bf969e0e018d921f041070e3961f268df57d380608809c4",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "scripts/tools/strict_safetensors_header.py",
+    "id": 19,
+    "aliases": []
+  },
+  {
+    "path": "docs/reviewer-prompt.md",
+    "bytes": 4595,
+    "lines": 97,
+    "sha256": "0e1582fb5253a1bd29a2b9b96c0da5af1199ea83a755636b298ee6c16c4db359",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/reviewer-prompt.md",
+    "id": 20,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/science/fr330_fresh.py",
+    "bytes": 3852,
+    "lines": 66,
+    "sha256": "dce252f3627b3c8619af595580e32941a34729784363b86d4acc0a842b7ada75",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/science/fr330_fresh.py",
+    "id": 21,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/consensus-20-replay/p09_mutants.py",
+    "bytes": 3633,
+    "lines": 78,
+    "sha256": "dedcac25d74e81ba7eff559aedb292fb7d6780daf3bb0fd60c7da511380a30d0",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/consensus-20-replay/p09_mutants.py",
+    "id": 22,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/batch-13-second-reviewer-support/read_header.py",
+    "bytes": 3171,
+    "lines": 53,
+    "sha256": "e1c9808191d9701235c52cd98c15d3ea75044e9b0204a21166c8cd038a77e2fc",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/batch-13-second-reviewer-support/read_header.py",
+    "id": 23,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/consensus-20-replay/p10_make_mutant2.py",
+    "bytes": 2972,
+    "lines": 44,
+    "sha256": "1fc4aa51143fb36a5e21abb7103263a042f975fb281f2c554065ee3490787392",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/consensus-20-replay/p10_make_mutant2.py",
+    "id": 24,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/science/final_archive_witness.py",
+    "bytes": 2708,
+    "lines": 44,
+    "sha256": "6a18af7ccfc0f51d2b54b2d3ab88d1177a5eb0f0db3560cdbb1e5971967aae8e",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/science/final_archive_witness.py",
+    "id": 25,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/science/prepare_followup.py",
+    "bytes": 2534,
+    "lines": 37,
+    "sha256": "77a57cbd30cd7ac9b918cfed5e227d909a464262d88e571dfcffcc7e4dd9e4a0",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/science/prepare_followup.py",
+    "id": 26,
+    "aliases": []
+  },
+  {
+    "path": "scripts/kurtosis_replicate_check.py",
+    "bytes": 2251,
+    "lines": 45,
+    "sha256": "e3153271e3c427c3c093c7a9a22ea3d4fa7625972fdbf407d3c09c65d9c5ca69",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "scripts/kurtosis_replicate_check.py",
+    "id": 27,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/fresh_schedule.log",
+    "bytes": 2097,
+    "lines": 15,
+    "sha256": "4e690538f796580eb5d68f0b3d2c6614ec123bb54fd303db1c712a8616e7b870",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/checker/fresh_schedule.log",
+    "id": 28,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/science/prepare_final_archive.py",
+    "bytes": 2036,
+    "lines": 35,
+    "sha256": "202a658b5a89e9b085d44b34ddac72a23b73481ae8a8948b3cea0c94671195a0",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/science/prepare_final_archive.py",
+    "id": 29,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/fresh_schedule.py",
+    "bytes": 1652,
+    "lines": 29,
+    "sha256": "4a653d30cb567559ef2ca3f4443c896c5245a86cec5ce1555b35ae83895a9f6e",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/checker/fresh_schedule.py",
+    "id": 30,
+    "aliases": []
+  },
+  {
+    "path": "scripts/plateau_check.py",
+    "bytes": 1598,
+    "lines": 30,
+    "sha256": "b5b0eb6fc74349de07556a3e22c789e05e80b45375e89311f8e0d7c28b9dbace",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "scripts/plateau_check.py",
+    "id": 31,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/grounding/grounding_scope_after.log",
+    "bytes": 1086,
+    "lines": 20,
+    "sha256": "1fec077420d52906e4b31e3d8105ecaafdad9223cdaaf65878247e4e060d9fb0",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/grounding/grounding_scope_after.log",
+    "id": 32,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/interaction_prior.log",
+    "bytes": 1029,
+    "lines": 6,
+    "sha256": "1124f4cdb21bdecaffac32b1a44a94dd475f17292d68377c41bd2e0cd806ba1d",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/checker/interaction_prior.log",
+    "id": 33,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/fresh_policy.py",
+    "bytes": 962,
+    "lines": 13,
+    "sha256": "c7594fe420ce0d93557d686e6779d9504a9a83c74f856a1dff3f8ea83e10f557",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/checker/fresh_policy.py",
+    "id": 34,
+    "aliases": []
+  },
+  {
+    "path": "scripts/r2_check.py",
+    "bytes": 941,
+    "lines": 14,
+    "sha256": "1fe275210b757e60ba176ad1d6ea9ca69e3bc48e176f33ce0d17bd90c588a1e1",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "scripts/r2_check.py",
+    "id": 35,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/fresh_policy.log",
+    "bytes": 923,
+    "lines": 8,
+    "sha256": "05ba2e7c8302e355dc45da03fc934dc0c0e673e89cf53766db9d40b14d72e5fd",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/checker/fresh_policy.log",
+    "id": 36,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/science/fr330_context_old.log",
+    "bytes": 756,
+    "lines": 10,
+    "sha256": "61fa2d4713da0e0af3e821fd8c13118fbac0bcaad1b3d8a46e7006d54ba8b84e",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/science/fr330_context_old.log",
+    "id": 37,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/science/fr330_fresh.log",
+    "bytes": 751,
+    "lines": 9,
+    "sha256": "41fc4f15d3ba7faaca828299541e5dd1f7fc310278d956e4a76bf87a3d632c80",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/science/fr330_fresh.log",
+    "id": 38,
+    "aliases": []
+  },
+  {
+    "path": "scripts/b11_markers.py",
+    "bytes": 733,
+    "lines": 19,
+    "sha256": "246c088772cf542e7c1b57ad270741aafb052170df31701607e75a0fc61cc17f",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "scripts/b11_markers.py",
+    "id": 39,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/fresh_status_repaired.log",
+    "bytes": 629,
+    "lines": 4,
+    "sha256": "ef92b3febc11cbb47a3bf8ad5319614e0d315d313bb336a863eeab08d33e9d50",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/checker/fresh_status_repaired.log",
+    "id": 40,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/science/fr330_fresh_fixed.log",
+    "bytes": 625,
+    "lines": 9,
+    "sha256": "c3c7ad04461bfc37e85c1348e9ca6de4d33b3b9d6c2c8d88962c9810c4a437e5",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/science/fr330_fresh_fixed.log",
+    "id": 41,
+    "aliases": [
+      "docs/research/repair-22-support/grounding/final_scope_fr330_historical_fresh.log"
+    ]
+  },
+  {
+    "path": "scripts/b11_ticks.py",
+    "bytes": 494,
+    "lines": 13,
+    "sha256": "c74e2c32780e2578b5ec88a88b6a3d346a12e10218f150c4f89dbde099eb2c87",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "scripts/b11_ticks.py",
+    "id": 42,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/repaired_RECEIPT_FIELDS_cli.log",
+    "bytes": 383,
+    "lines": 4,
+    "sha256": "d4e1a07b13e530f6b6a38b292ce8ae73ffac087cb2c980fc6ee7605a19f6cbf1",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/checker/repaired_RECEIPT_FIELDS_cli.log",
+    "id": 43,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-21-support/science/header11_fresh.log",
+    "bytes": 174,
+    "lines": 5,
+    "sha256": "ba7c1ef72240becc16deb9af5b0158478ac82681cfced1715cad09c52cc5c191",
+    "previous_exact": true,
+    "read_basis": "previous literal exact",
+    "representative": "docs/research/repair-21-support/science/header11_fresh.log",
+    "id": 44,
+    "aliases": [
+      "docs/research/repair-21-support/science/header11_fresh_repair21.log",
+      "docs/research/repair-22-support/grounding/frozen_header11_fresh.log"
+    ]
+  }
+]

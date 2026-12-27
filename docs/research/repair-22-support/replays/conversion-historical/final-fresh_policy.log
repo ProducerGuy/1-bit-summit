@@ -1,0 +1,8 @@
+baseline []
+TERMINAL_REASONS None -> ['schema: the oracle table TERMINAL_REASONS must be a set, not NoneType']
+TERMINAL_REASONS {'cancellation', 'fabricated', 'owner_stop', 'registered_operational'} -> ['schema: TERMINAL_REASONS disagrees with its exact reviewed domain']
+FORCED_VALUES None -> ['schema: the oracle table FORCED_VALUES must be a set, not NoneType']
+FORCED_VALUES {'BLOCKED', 'UNAVAILABLE', 'INCONCLUSIVE', 'TECH', 'fabricated', 'OPERATIONAL', 'FAIL', 'PASS'} -> ['schema: FORCED_VALUES disagrees with its exact reviewed domain']
+RECEIPT_FIELDS None -> ['schema: the oracle table RECEIPT_FIELDS must be a list, not NoneType']
+remove RA_ref from A4.startgen.weight errors matching campaign ["oracle: A4.startgen.weight does fwdFix under ['RA_race'], allowed ['RA_ref', 'RA_transfer']"] total 3
+remove RA_race from A4.startgen.weight errors matching campaign [] total 2

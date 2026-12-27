@@ -1,0 +1,9 @@
+== p10_make_mutant.py:0
+applied 1 edit(s)
+990 checks, 988 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL Rejected fixture: FX-N20-02-01 a primary retry after its exhausted technical attempt's request was operationally disposed (accepted; got None, expected BAD_RETRY)
+FAIL Rejected fixture: FX-N20-02-11 a primary retry of a conversion attempt that passed, its request still live (accepted; got None, expected BAD_RETRY)
+own cases failed: 2 of 2
+MUTANT REFUSED
+SPECS BAD: 0 

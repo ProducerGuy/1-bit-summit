@@ -1,0 +1,13 @@
+# Literal re-reading follow-up
+
+Additional historical sources were read in complete sequential sections on the exact 4b5c211 extraction: the findings in batches 1, 2, 3 and 4; the comparisons in batches 3, 4, 5, 7, 8 and 14. Exact source hashes and the boundaries of the reads are in `read_file_manifest-final.tsv`. The complete register remains much larger; its entries marked partial are not claimed fully read. This is not a full-repository reading certificate.
+
+N16-02: the endpoint causal inference recurred in batch 1 findings lines 207, 228; batch 2 findings line 126; batch 3 findings lines 73, 75, 77, 246 and comparison line 36; batch 4 findings lines 109, 236, 246, 254, 271, 272; batch 5 comparison lines 33 and 38. The historical records now carry append-only errata and the original benchmark values are unchanged. I20's inherited universal BF16 representability statement is corrected to 99.997%, as reported, and expressly qualifies computation precision as unidentified.
+
+N20-05: batch 2 findings line 23 contradicts its own PrismML rows; lines 35 and 209 contradict the on-policy row (88% nine-task QA vs 64% GSM8K); line 184 asserts BitDistill head and embedding precision that line 163 records as unstated; line 214 misnames V rather than the routed output projection as a residual writer. These are archival scope and computational graph corrections. The on-policy comparison refutes the universal wording, not the proposition that knowledge loss is important.
+
+No new group: these are residual cases of already returned N16-02 and N20-05. The patch does not decide P1-P8, change scientific measurements or train/evaluate a model.
+
+The six errata plus the I20 correction yield 146 newly pending/reopened pairs. All were individually reviewed in the context of the specific claim and correction by the explicit dispositions in `review_followup.py`: 22 CORRECTED and 124 NOT_AFFECTED. The integrated register validates to 457 citations, 142 errata, 2,495 pairs, 151 corrected and 2,344 unaffected, 19 bindings. All seven contract hashes verify. The script makes no blanket inference that a newly cited or historically indexed result is fully accepted; it records why each correction changes or does not change that specific reuse.
+
+Limits: no new primary documents retrieved, no fresh model measurement, and no evidence added for P1-P8. Other archival records previously listed as partially read remain partial. No new defects found in the completed comparisons for batches 7, 8 or 14 beyond the already recorded corrections; historical policy statements are treated as dated records, not current rules.

@@ -209,7 +209,6 @@ A4.startP6	A1.1	reference teacher	qwen/none	conversion-track.md#A4.4	register; o
 A4.startP6	INIT.A4.startP6	initializer	qwen/formula	conversion-track.md#A4.4	register; operand contract
 A4.startP6	TDATA.static.teacher	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
 A4.startgen	A1.1	reference teacher	qwen/none	conversion-track.md#A1.1	register; operand contract
-A4.startgen	B3	atlas or floor	qwen/none	conversion-track.md#A4.4	register; operand contract
 A4.startgen	CALIB_T	admitted data	qwen/none	conversion-track.md#A4.4	register; operand contract
 A4.startgen.weight	A1.1	subject	qwen/none	conversion-track.md#A4.4	register; operand contract
 A4.startgen.weight	FIXTURE	admitted data	shared/none	conversion-track.md#A4.4	register; operand contract
@@ -319,28 +318,33 @@ A6.replayscore.T8	A6.replay.T8	subject	qwen/formula	conversion-track.md#A6	regis
 AUDITSCORE.lfm2	X2_FILE.lfm2	subject	lfm2/none	map-track.md#B10	register; operand contract
 AUDITSCORE.lfm3	X2_FILE.lfm3	subject	lfm3/none	map-track.md#B10	register; operand contract
 AUDITSCORE.qwen	X2_FILE	subject	qwen/none	map-track.md#B10	register; operand contract
+B10model.lfm2	B13.lfm2.struct	atlas or floor	lfm2/none	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.lfm2	CHILD.lfm2.role	atlas or floor	lfm2/none	map-track.md#B10	register; operand contract
-B10model.lfm2	CHILD.lfm2.struct	atlas or floor	lfm2/none	map-track.md#B10	register; operand contract
+B10model.lfm2	CHILD.lfm2.struct	atlas or floor	lfm2/none	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.lfm2	PARENT_ATLAS.lfm2	atlas or floor	lfm2/none	map-track.md#B10	register; operand contract
 B10model.lfm2	PARENT_PATHS.lfm2	teacher output	lfm2/none	map-track.md#B10	register; operand contract
 B10model.lfm2	X5.lfm2	subject	lfm2/none	map-track.md#B10	register; operand contract
+B10model.lfm3	B13.lfm3.struct	atlas or floor	lfm3/none	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.lfm3	CHILD.lfm3.role	atlas or floor	lfm3/none	map-track.md#B10	register; operand contract
-B10model.lfm3	CHILD.lfm3.struct	atlas or floor	lfm3/none	map-track.md#B10	register; operand contract
+B10model.lfm3	CHILD.lfm3.struct	atlas or floor	lfm3/none	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.lfm3	PARENT_ATLAS.lfm3	atlas or floor	lfm3/none	map-track.md#B10	register; operand contract
 B10model.lfm3	PARENT_PATHS.lfm3	teacher output	lfm3/none	map-track.md#B10	register; operand contract
 B10model.lfm3	X5.lfm3	subject	lfm3/none	map-track.md#B10	register; operand contract
+B10model.qwen	B3	atlas or floor	qwen/none	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.qwen	CHILD.qwen.role	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
-B10model.qwen	CHILD.qwen.struct	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
+B10model.qwen	CHILD.qwen.struct	atlas or floor	qwen/none	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.qwen	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
 B10model.qwen	PARENT_PATHS	teacher output	qwen/none	map-track.md#B10	register; operand contract
 B10model.qwen	X5	subject	qwen/none	map-track.md#B10	register; operand contract
+B10model.relboole	B3	atlas or floor	qwen/none	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.relboole	CHILD.relboole.role	atlas or floor	qwen/boole	map-track.md#B10	register; operand contract
-B10model.relboole	CHILD.relboole.struct	atlas or floor	qwen/boole	map-track.md#B10	register; operand contract
+B10model.relboole	CHILD.relboole.struct	atlas or floor	qwen/boole	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.relboole	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
 B10model.relboole	PARENT_PATHS	teacher output	qwen/none	map-track.md#B10	register; operand contract
 B10model.relboole	X5.relboole	subject	qwen/boole	map-track.md#B10	register; operand contract
+B10model.relprism	B3	atlas or floor	qwen/none	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.relprism	CHILD.relprism.role	atlas or floor	qwen/prism	map-track.md#B10	register; operand contract
-B10model.relprism	CHILD.relprism.struct	atlas or floor	qwen/prism	map-track.md#B10	register; operand contract
+B10model.relprism	CHILD.relprism.struct	atlas or floor	qwen/prism	map-track.md#B10	register; operand contract; direct operand; comparison subject
 B10model.relprism	PARENT_ATLAS	atlas or floor	qwen/none	map-track.md#B10	register; operand contract
 B10model.relprism	PARENT_PATHS	teacher output	qwen/none	map-track.md#B10	register; operand contract
 B10model.relprism	X5.relprism	subject	qwen/prism	map-track.md#B10	register; operand contract

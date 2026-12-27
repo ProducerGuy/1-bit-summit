@@ -1,0 +1,56 @@
+path	bytes	lines	sha256	status
+docs/research/consensus-20.md	30396	134	8249d63206124f8474ebbb7541418a4f1bdbd771cbf2dc3f07eb7d0fbb22ac12	fresh full read
+docs/plans/closure-ledger.md	84226	157	7bb7a352ed00c3c54ed0aa62f510d44a7cc317a5d299deb2cedca37001017f39	fresh full read
+docs/research/consensus-20-replay/README.md	17910	57	9cd3044d44c50d52568228711e26759047931c8b3ddedaf52bda91ccbe89e836	fresh full read
+docs/plans/workflow.py	614167	8533	83d0354b6cc856c060cba7aa60106e87c4247016b90804165b1ab414889bc3c0	fresh full read
+docs/research/consensus-20-replay/run_earlier_replay.py	2448	45	aa98e643cd4acfd2fd877c59a4f5dfb837d3b9a486b26954b10f216d86688628	fresh full read
+docs/research/consensus-18-replay/whole_suite_mutants_v13.py	13278	186	90cd38f2c7e1b4738f790a2e1df792367681c4cb25da96560088e580fb2bde45	fresh full read
+docs/research/repair-19-support/whole_suite_mutants_repair19.py	16405	228	6ee57ab38c9f520bbe8f262944be5292661039b1cc4bc4cbbab1257b3fa551f2	fresh full read
+docs/research/consensus-20-replay/p10_mutant_runner.py	6246	112	c0cdc10f4a6507cb4cd2ee0d9fc389036a3e768a879d7e9f249efebcd50da42b	fresh full read
+docs/research/consensus-20-replay/p09_m1.py	3926	44	f9400da8c7b1ea18b70db45c93211ee24f77dd0b76f72c205138fed8da5f843b	fresh full read
+docs/research/consensus-20-replay/p09_m2.py	811	16	04e804a48166ff36affbf6e4ac3f26d9d5aec8b536dc31f07c7059661c281367	fresh full read
+docs/research/consensus-20-replay/p09_m3.py	1606	32	925c09c0e8b60e8a29984883794db556eb7a8d05bcb5c3f6796902adabce926d	fresh full read
+docs/research/consensus-20-replay/p09_m4.py	2341	47	39f15588635cc92009e92cdd3dbb55a5b1459722964879d95ead75f185ea5bd4	fresh full read
+docs/research/consensus-20-replay/p09_mutants.py	3633	78	dedcac25d74e81ba7eff559aedb292fb7d6780daf3bb0fd60c7da511380a30d0	fresh full read
+docs/research/consensus-20-replay/cli_vocab_mutant.py	3820	60	b35137c9fe806abd2c59bacd72a5eaa45c5683fd0b660d22d174ffea68cf741f	fresh full read
+docs/research/consensus-20-replay/header_source_mutants.py	3458	56	6dad94b8c82b3c1f717ead65800c3aecbf3f0b76cc36cb7449ca94bbd6f89f48	fresh full read
+docs/research/consensus-20-replay/b13_mutant.py	1698	33	78c2013231056bb57efd7ab00e88c2d188b82ef867a3c283e3b6841cc0c5ea68	fresh full read
+docs/research/consensus-20-replay/p10_make_mutant.py	3423	52	57eeb8ab975ddeb92609840e04bea2464679dd4f6c6871a65e33548b35570361	fresh full read
+docs/research/consensus-20-replay/p10_make_mutant2.py	2972	44	1fc4aa51143fb36a5e21abb7103263a042f975fb281f2c554065ee3490787392	fresh full read
+docs/research/consensus-20-replay/p10_make_mutant3.py	1859	31	d3fdc9f0730cb3aaea2809cad401728b23f22c94e620e294dd558a0e35265fa8	fresh full read
+docs/research/consensus-20-replay/p10_redundant_probe.py	2886	54	64af6b5f5eca22f5bc2458542dcae7410266d3be9ec567cc34908caaf493d9f2	fresh full read
+docs/research/consensus-20-replay/history_branch_probe.py	1448	19	c65db5e260558c8af634eaf5736909c5d2b7d77df8ad074910d8c5d495737bd9	fresh full read
+docs/plans/shared-rules.md	135718	336	a8b195d911e4f77d6efb2dd6bebd73152e1c5601931b99996577794bf6363735	relevant section 2C 9 with exact start/recipe/history obligations
+docs/plans/conversion-track.md	180561	694	5f71f2ad590d78e9135c411f3e714daf1f33db63e3fcd89b2692869d4b6f113f	A4.4 lines 499–566 full and relevant A5 lines, not entire
+docs/plans/catalogue.py	201588	3680	045456f2a2f951196e79f2eb81521db5818fdf7d8844cdccf6a1a9d1688ee6d8	fresh full read (all 3680 lines); machine equality of all rows; changed source rows cross-checked, not blanket semantic proof
+docs/plans/contract.py	373963	8732	f8c6fb4ea4fb8b6881040ce5d7c5a0eded71bf862a64dcb2d0a30ce60b4d3177	generated exact bytes verified
+docs/research/consensus-20-replay/fr330_witness.py	29110	337	858d79b64ea473d68ffc03eabc912b0274cb2049aa5b9ac67fbba48c2488024e	fresh full read
+docs/research/consensus-20-replay/header_cases.py	8296	161	675353492f154418690f15077a2f725ac40e527c6a2e3a1ae7bae88910731825	fresh full read
+docs/research/consensus-20-replay/recompute_figures.py	17340	280	33862712c302cdfdb9ff13ef3b0ad1ad168e60f248f3db778142539602b6d1eb	fresh full read
+docs/research/consensus-20-replay/repair19_annotation_attack.py	7752	135	a0580eb14a466dd3f0461da7b2fef751ce9fcc1a0eebd40f70529c1898589061	fresh full read
+docs/research/consensus-20-replay/ground_register.py	13290	234	c3bedf695f47845d589233e5106f1142a7e61bcf997cbaa1cfd1355b5232333b	fresh full read
+docs/research/consensus-20-replay/cage_rule_removals.py	12974	215	27b0df4b8751f63ab041e3e0a53ad13692e07c18f3930b5b5fa5942fa7271ef2	fresh full read
+docs/research/consensus-20-replay/register_mutants.py	7842	116	55ba00cdd2ef794ea37f976df0c0e526959a5f28ef610a9b5e8172c105b95a93	fresh full read
+docs/plans/crosswalk.md	106076	538	7c708a576f5eeaa4be8c0e1b25d45cbd7e43beab3efc3f69979ef3654e3f0bf4	generated exact bytes verified
+docs/plans/workflow.json	369291	22619	2547f1f1e1a8a142f8ffc4784aaff471d8bf0c1e7877d20b24030c9a4a3c4686	generated exact bytes verified
+docs/plans/workflow_check.txt	100918	996	52f823e09a8fdf0f8d213d614ddc8c2bddf72ac2d1093abe1472ac35c0d22725	generated exact bytes verified
+docs/research/consensus-20-replay/b13_mutant.log	605	11	f4bf08fbb2752a5fe8deb3c1fd42d3e3dee98b58732ecb96832c2a35c3d8274d	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/cage_rule_removals.log	9517	58	a1162094795bb2d1262af040cacd5ba18c265f7799c74dfb7a21f09770a3e17d	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/cli_vocab_mutant.log	1871	5	82b8d16819db5f704ad08697b75155798d37ec11840ea9c688f3ef4ac96914be	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/fr330_witness.log	14847	109	40168993b5a9b1d26d8300c5503307898051e8f123c77bfb0ee06360f578b58a	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/ground_register.log	985327	4028	8bccbc704b7f2dd8824278334b362ee69700db305df17df85c01e2e64131c798	generated grounding log; not literally reread all 4028 lines in checker lane
+docs/research/consensus-20-replay/ground_register_mutants.log	3385	53	1adc1018bbdde037995add6662e94f453496c9ab00a5e813d80d7e9d296d3125	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/header_cases.log	7308	77	824396a46fcee2e10c14e68a409fad50acb70bfbfbba8f217272d3c2aee137be	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/header_source_mutants.log	887	3	1dc21d60b04b40ae071d407db3c7fb828f1d38f06ae0077a4be2a74058738658	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/history_branch_probe.log	89	1	ed1706055da7453952fa213c24993f09fb9fdcbbffb19c7d097f91a12ac20158	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/p09_m1.log	7360	32	ea99500615cfa8799ff1451e97ae8fb39518d860dbf8c5dddd33beafedb0524b	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/p09_m2.log	1869	6	5e1a19cc4d608258d5bf406187de07f23ce245625cb786a244593b1889fabbdf	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/p09_m3.log	2691	13	53abc3ce6c4c140a5630e188559c2004d8be0f494c7883dc477dd7feaa65ca47	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/p09_m4.log	2882	23	c8d9ecb57521bfe18ef4985c86045998d58de3652688a1aa9919255f85ec9d24	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/p10_mutant_runner.log	21707	216	d60a4b9c3389b5f9d92cc746619fdd7eed7049e616eda067e9e566ee98220007	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/p10_redundant_probe.log	914	13	95bfb5f631f19bed9902c799dea4b9d4d829bf8569fb7d418af349f562156474	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/recompute_figures.log	6085	38	2f1e3a8bffeb23a0cba14cb28d4f22c41677bf66b7af789fdb5e94fbaa30733c	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/register_mutants.log	6126	22	8e9543f61f1284d0257316f689514e86ce4269f39eb6e6a295503674f8767635	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/repair19_annotation_attack.log	2724	25	7c870747d0d68165864bcbcfde7989b8846af800c7ee904ed25d4c0fcaebeb61	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/whole_suite_mutants_repair19_on_repair20.log	48089	109	1cd7e04a7d95409968a5802a726fba5dd1c619cebfa9a1308267cb578af27aee	archived log read in full; fresh and historical execution distinguished in report
+docs/research/consensus-20-replay/whole_suite_mutants_v13_on_repair20.log	39034	88	8c5ebfbd3b26d0bc52d2e4db68a89a6cd1a18e1c7f2f859c0ab1bc708e8a94a9	archived log read in full; fresh and historical execution distinguished in report

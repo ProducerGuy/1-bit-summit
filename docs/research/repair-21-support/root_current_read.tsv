@@ -1,0 +1,8 @@
+path	sha256	lines	status
+docs/research/repair-19-support/repair-matrix.tsv	9604ec4fd4acf986bfc1204f44c29471d94a62eee6cd2ffb7779e9d85fb3ce2b	46	fresh full read
+docs/research/repair-19-support/support-source-read.tsv	d12e6e1f535de9a326e20a1c884e444b51358e00c9e79caa09ff919be0c145e1	50	fresh full read
+docs/research/repair-19-support/final-mutant-provenance.tsv	3bde259099fdebc7e8e63a23c0d13fbbc8beed3b22993dabebab2371012c8b51	107	fresh full read
+docs/research/consensus-19-replay/science-source-manifest.tsv	449ad8047c24339078b33b55e81b771737bcede3bd3203a22a8e6a64f940a374	22	fresh full read
+docs/research/consensus-19-replay/final-peer/source_reads.tsv	ea78e72598e9dd2479dc2426ecd69292cb751ca660a196504bfb9e0c6c12c8eb	17	fresh full read
+docs/research/consensus-19-replay/peer-readme.md	eecee09e2826b64eb4efb3c52247fecaec1e6aacabb5a8eb7c92eb94613d2c39	64	fresh full read
+docs/research/second-reviewer-repair-19.md	d522a771f9104c194b52d6a925c735b2e3aa8266ec26a597a078970329af8674	136	fresh full read

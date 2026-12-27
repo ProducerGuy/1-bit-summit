@@ -1,0 +1,27 @@
+old code sha256: 98f3ab9f7a410e3f6c5aba71fccbd84e33d444bda82b282175686c6e713a67ef
+old unchanged genuine positive {'citations': 458, 'errata': 154, 'pairs': 2787, 'outcomes': {'CORRECTED': 167, 'NOT_AFFECTED': 2620}, 'bindings': 32}
+old route batch-10-findings.md lines 128, 168 and 256, tied embedding precision lost 49 added 18 ACCEPTED mutant
+old route restored genuine positive
+old place batch-10-findings.md lines 128, 168 and 256, tied embedding precision lost 0 added 0 ACCEPTED mutant
+old place restored genuine positive
+old route batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales lost 9 added 18 ACCEPTED mutant
+old route restored genuine positive
+old place batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales lost 0 added 0 ACCEPTED mutant
+old place restored genuine positive
+old route batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions lost 18 added 18 ACCEPTED mutant
+old route restored genuine positive
+old place batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions lost 0 added 0 ACCEPTED mutant
+old place restored genuine positive
+old route batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement lost 30 added 16 ACCEPTED mutant
+old route restored genuine positive
+old place batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement lost 0 added 0 ACCEPTED mutant
+old place restored genuine positive
+old route fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model lost 3 added 19 ACCEPTED mutant
+old route restored genuine positive
+old place fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model lost 0 added 0 ACCEPTED mutant
+old place restored genuine positive
+old route pipette-quality-rows.md lines 3, 40 and 76, between-file differences lost 4 added 18 ACCEPTED mutant
+old route restored genuine positive
+old place pipette-quality-rows.md lines 3, 40 and 76, between-file differences lost 0 added 0 ACCEPTED mutant
+old place restored genuine positive
+old 24 expected observations; exact reviewed inputs unchanged

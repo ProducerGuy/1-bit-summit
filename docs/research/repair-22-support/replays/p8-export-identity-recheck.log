@@ -1,0 +1,21 @@
+PASS mode dependencies grounded clause-undirected
+PASS mode operands grounded clause-undirected
+PASS mode dependencies patchable clause-undirected
+PASS mode dependencies grounded clause
+PASS mode dependencies grounded depends
+PASS mode dependencies grounded blocks
+PASS mode dependencies grounded class:X5_SCORE
+PASS mode dependencies grounded list:X2_FILE.qwen
+PASS mode dependencies grounded claim:FR023-a
+PASS mode scopes grounded names
+PASS mode scopes grounded own step
+PASS mode dependencies ungrounded none
+PASS scope cannot be given dependency co-mention
+PASS unknown mode refuses
+PASS unsupported cannot receive a positive mode
+PASS complete paired export
+PASS missing row refuses
+PASS duplicate row refuses
+PASS misanchored row refuses
+PASS misstated grounded source refuses
+PASS actual complete export and unmodified raw-mode distinction 4036

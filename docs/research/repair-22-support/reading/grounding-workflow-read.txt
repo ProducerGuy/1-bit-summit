@@ -1,0 +1,16 @@
+# Supporting reviewer literal source review
+
+Snapshot: final replay v2, frozen operative source.
+File: `docs/plans/workflow.py`
+SHA-256: `c8e5824c1a74f4be31e27b5dfde3e29657fe1e1055d5594f48a6a03314d1c84a`
+Size: 641313 bytes; 8889 lines.
+
+Fresh literal read: lines 1–2250 inclusive, with numbered source text presented in ordered contiguous ranges. The attempted 1261–1440 display was truncated and not credited; 1261–1350 and 1351–1440 were subsequently displayed in full and read, followed by 1441–1550, 1551–1660, 1661–1770, 1771–1880, 1881–1990, 1991–2100, and 2101–2250. Coverage is a partial file read, not a completed-file read. The hash was checked again after the range was completed.
+
+## Findings
+
+One stale descriptive comment, not a demonstrated operative bug: line 1137 describes B3 as a prerequisite for every conversion start generator, inconsistent with P2, the reviewed graph declarations at 346–347 and 500–511, and the calibrated-start and conditional calibration contracts at 1703–1707. Narrow the comment to starts whose source text requires the numerical floor. The actual dependencies were retained for starts that require that floor; other initializers need not read it. No new ledger defect group recommended for this wording.
+
+No additional concrete operative defect or demonstrated test failure identified in the assigned range. This statement is limited to the assigned range; later checker/simulator bodies are not claimed read here. No frozen file was edited; no model jobs run.
+
+Review observations: graph family/role boundaries, actual P2 and P7 start declarations, map/audit P1/P4/P7 declarations, explicit child and same-family parent operand contracts, composite groups, role-separated ports, operation and campaign declarations, exact profile/key domains, optional dispositions and evidence classes, floor bindings, historical capability and independence obligations, nonblocking map evidence declarations, and graph traversals through line 2250 were inspected literally. This is not a claim that all their execution enforcement has been independently proved.

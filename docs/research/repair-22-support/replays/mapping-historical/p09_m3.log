@@ -1,0 +1,13 @@
+baseline []
+refused   INV: B11.qwen drops B3 operand, edge kept :: ['catalogue: B11.qwen must bind B3 as its atlas or floor (its reviewed operand contract)', 'catalogue: B11.qwen names B3 as its atlas or floor, but B3 is not among its operands']
+refused   INV: B11.relprism drops B3 operand, edge kept :: ['catalogue: B11.relprism must bind B3 as its atlas or floor (its reviewed operand contract)', 'catalogue: B11.relprism names B3 as its atlas or floor, but B3 is not among its operands']
+refused   INV: B11.relboole drops B3 operand, edge kept :: ['catalogue: B11.relboole must bind B3 as its atlas or floor (its reviewed operand contract)', 'catalogue: B11.relboole names B3 as its atlas or floor, but B3 is not among its operands']
+refused   INV: A1.7 drops SYNTH_FIX :: ['catalogue: A1.7 must bind SYNTH_FIX as its admitted data (its reviewed operand contract)', "reviewed operand: ('A1.7', 'SYNTH_FIX') expected ('admitted data', 'shared/none'), got None"]
+refused   INV: A4.6 drops X4_READY :: ['catalogue: A4.6 must bind X4_READY as its atlas or floor (its reviewed operand contract)', 'catalogue: A4.6 names X4_READY as its atlas or floor, but X4_READY is not among its operands']
+refused   INV: A4.6einit drops X4_READY :: ['catalogue: A4.6einit must bind X4_READY as its atlas or floor (its reviewed operand contract)', 'catalogue: A4.6einit names X4_READY as its atlas or floor, but X4_READY is not among its operands']
+refused   FR-316: A4.startP2 drops A4.2 :: ['catalogue: A4.startP2 must bind A4.2 as its subject (its reviewed operand contract)', "catalogue: A4.startP2 must bind every comparison subject ['A1.1', 'A4.2']; missing ['A4.2']"]
+refused   FR-317: A4.2 drops ADMIT_D :: ['catalogue: A4.2 must bind ADMIT_D as its admitted data (its reviewed operand contract)', "reviewed operand: ('A4.2', 'ADMIT_D') expected ('admitted data', 'qwen/none'), got None"]
+refused   FR-326: B4p drops B3 :: ['catalogue: B4p must bind B3 as its atlas or floor (its reviewed operand contract)', "reviewed operand: ('B4p', 'B3') expected ('atlas or floor', 'qwen/none'), got None"]
+refused   FR-320: A5.lfm2.conv needs CALIB_T.lfm2 always (graph only) :: ['conformance: dependencies of A5.lfm2.conv differ from the contract', 'oracle: A5.lfm2.conv requires exactly its family calibration port conditionally by frozen start']
+refused   FR-307: optional target given VALID_RECORD in contract :: ["policy RACE_COMPLETE -> A4.startgen allows ['FAIL', 'INCONCLUSIVE', 'PASS', 'UNAVAILABLE'], its reason VALID_RECORD admits exactly ['FAIL', 'INCONCLUSIVE', 'PASS']", "policy RACE_COMPLETE -> A4.startgen: an optional step's result, and only that, has reason OPTIONAL_RESULT"]
+PROBES BAD: 0 

@@ -1,0 +1,232 @@
+{
+  "0": {
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 refers to ternary mirror maps, DiscQuant, S35, one-shot low-rank updates and NanoQuant block retraining; it does not characterize Liquid AI's tied embedding precision or training.",
+    "quote": ""
+  },
+  "1": {
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 proposes full-precision latent migration followed by snapping and measures proximity; it does not state a forced sign flip, generalized k/n displacement, or guaranteed optimizer progress. The final empirical test is explicitly falsifiable.",
+    "quote": ""
+  },
+  "2": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C137 describes checking the unconstrained flip-pricing equation, with the nonnegative-scale clipping caveat, and the zero-support projection correction; it does not reproduce the capped sign-movement guarantee or the 35,000/11,200 illustrative flip counts.",
+    "quote": ""
+  },
+  "3": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S41 concerns numerical binary-perceptron capacity bounds and correction of the margin at 0.847, not Liquid AI's embedding.",
+    "quote": ""
+  },
+  "4": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C143 cites the batch-10 transfer statistical proposal and its subsequent decision history, not the precision or update status of the tied embedding.",
+    "quote": ""
+  },
+  "5": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C141 uses Liquid AI's labels-only 4-bit control and the reported BF16 latent-write issue; it makes no claim about Triolet's vocabulary or exception classification.",
+    "quote": ""
+  },
+  "6": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C139 specifies the reference converter's six-bit default for a tied embedding, not the separate workshop forward quantizer or training code. It contains no general assertion that the tied matrix was excluded from all low-bit work.",
+    "quote": ""
+  },
+  "7": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C139 states nonnegative stored scale, group layout and the tied import check, not an optimization result in a fixed-sign arm or an assertion that negative optima must be rescued by reversing signs.",
+    "quote": ""
+  },
+  "8": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C37 addresses the S33/S34 algorithms, deterministic cap ties and held-out separation; it does not discuss the Triolet engine or GGUF embedding.",
+    "quote": ""
+  },
+  "9": {
+    "outcome": "NOT_AFFECTED",
+    "note": "H11 describes the tied embedding's exclusion from its own column-factor absorption, and cites batch-12 Ternix and RoleQ, not an embedding inclusion or gain/kernel/attention exception claim for Triolet.",
+    "quote": ""
+  },
+  "10": {
+    "outcome": "NOT_AFFECTED",
+    "note": "H11 addresses exact gauges, weight-error trials and the limits of tied-matrix rotations; no capped-flip movement formula or forced update is asserted.",
+    "quote": ""
+  },
+  "11": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154 cites section 4B's development-measure contract; it makes no claim about who inspected S9's figures, and does not depend on the historical filing-path or role edits.",
+    "quote": ""
+  },
+  "12": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154 invokes the recovery addendum for exclusion manifests and L/G metrics; it quotes neither the incorrect file length, line numbers nor section-2 table and is unaffected by the archival filing names.",
+    "quote": ""
+  },
+  "13": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154's batch-13 citations support development ranking and the QDA generation screen; it does not recommend the archived header parser or list it as C9 evidence.",
+    "quote": ""
+  },
+  "14": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154 gives the observed QAOPD value, K2P result and QDA screen without assigning discovery priority, claiming a reviewer missed all cheap-measure papers, or identifying the S34 cap runs as same-model comparisons.",
+    "quote": ""
+  },
+  "15": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154 does not repeat the other-four count, the unrecorded Gaussian clipping/error experiment, or the disputed S34 cap-model attribution.",
+    "quote": ""
+  },
+  "16": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154 contains no reference to the batch-13 historical header parser or its rejection matrix. The erratum's validation details govern B1/C9, not the development-selector claims.",
+    "quote": ""
+  },
+  "17": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154 does not adopt the historical read_header.py or make a claim about rejection of malformed headers; the strict parser correction does not revise its selection protocol.",
+    "quote": ""
+  },
+  "18": {
+    "outcome": "CORRECTED",
+    "note": "The strict-under-two-point result is already corrected to the erratum's 69% and 67%; C154 does not use the inadmissible 99%-of-BF16 band or the 1,963 simplified count.",
+    "quote": "pairs under 2 points apart 69% and 67%"
+  },
+  "19": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154 gives selected numeric agreement bands and says no distribution-free guarantee. It does not assert 13 table rows or use the broken section 2C cross-reference.",
+    "quote": ""
+  },
+  "20": {
+    "outcome": "CORRECTED",
+    "note": "The corrected Qwen 85% and 57% appear in the current combined outside-zone bands; Devstral's values are retained.",
+    "quote": "outside the silent zone it orders pairs 2 to 5 points apart 98% to 100%, 1 to 2 points 85%, under 1 point 56% to 57%"
+  },
+  "21": {
+    "outcome": "CORRECTED",
+    "note": "C154 explicitly differentiates Pipette cross-packing variation from S191 repeat measurement, limits the Gaussian simulation to sensitivity, and requires actual paired-run calibration.",
+    "quote": "A pooled between-packing standard deviation of 0.37 points was observed on the separate Pipette configuration, between packings PrismML presents as the same weights (not verified here); used as a hypothetical independent Gaussian noise in a sensitivity simulation it gives 66% to 88% agreement in S191's silent-zone subset. That assumption is not calibrated to S191's repeated scores or to the project's ruler, and S191's true measurement variability is not known from these rows. Paired repeated runs on the project's preregistered development panel, with the actual settings and candidate families, calibrate noise and any selector threshold, and no threshold from this cross-study hypothetical enters the selection lock."
+  },
+  "22": {
+    "outcome": "CORRECTED",
+    "note": "The outside-silent-zone numbers are the corrected exact-decimal gap bands; the current line does not retain the erroneous Qwen 86% or 60%.",
+    "quote": "outside the silent zone it orders pairs 2 to 5 points apart 98% to 100%, 1 to 2 points 85%, under 1 point 56% to 57%"
+  },
+  "23": {
+    "outcome": "CORRECTED",
+    "note": "C154 includes the correction that Pipette represents a separate configuration and the assumed noise is not calibrated to S191 or the ruler.",
+    "quote": "A pooled between-packing standard deviation of 0.37 points was observed on the separate Pipette configuration, between packings PrismML presents as the same weights (not verified here); used as a hypothetical independent Gaussian noise in a sensitivity simulation it gives 66% to 88% agreement in S191's silent-zone subset. That assumption is not calibrated to S191's repeated scores or to the project's ruler, and S191's true measurement variability is not known from these rows. Paired repeated runs on the project's preregistered development panel, with the actual settings and candidate families, calibrate noise and any selector threshold, and no threshold from this cross-study hypothetical enters the selection lock."
+  },
+  "24": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154 is a development-screen register; it does not adopt model_bytes_audit.py or claim offsets, dimensions and widths are fully validated.",
+    "quote": ""
+  },
+  "25": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical model_bytes_audit.py adoption restrictions concern B1/C9; C154 neither cites the reader by name nor relies on its validation for its selector metrics.",
+    "quote": ""
+  },
+  "26": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C154's batch-12 examples are agreement coupling, KL-tail checks, CAT-Q, parser fixtures, and S207 held-out performance; it does not characterize Triolet's embedding or exception tracks.",
+    "quote": ""
+  },
+  "27": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 specifies runtime, tokenizer, ruler, parser and KL arithmetic. Its 128,000-token LFM3 tokenizer log is not a claim that Triolet retains the same engine embedding vocabulary.",
+    "quote": ""
+  },
+  "28": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140's Liquid AI references concern its scoring harness and sampled-repeat noise, with its tokenizer and parser requirements; no embedding precision or embedding-update claim is made.",
+    "quote": ""
+  },
+  "29": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C124 cites batch-9 capacity-trial design critiques and controls, including several loads, tied/untied controls and checkpoint plateau. It has no sign-budget displacement or guaranteed step assertion.",
+    "quote": ""
+  },
+  "30": {
+    "outcome": "NOT_AFFECTED",
+    "note": "U3 cites inter-recipe proxy rankings and the LFQ distribution counterexample; nothing in the row claims Triolet's engine or GGUF embedding or exception scope.",
+    "quote": ""
+  },
+  "31": {
+    "outcome": "NOT_AFFECTED",
+    "note": "U3 is about the evidence for KL as a screen, not constrained least squares, permissible sign reversals or grid verification of scales.",
+    "quote": ""
+  },
+  "32": {
+    "outcome": "NOT_AFFECTED",
+    "note": "This table row reports S35's Qwen2.5 1.125-bit local reconstruction perplexity ratio, not Liquid AI's matrix precision.",
+    "quote": ""
+  },
+  "33": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C136 is a source reading/coverage inventory. It does not quote the capped-movement theorem or imply a positive lower bound on updates.",
+    "quote": ""
+  },
+  "34": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S35's clipped start, differentiated squashing function and two perplexity figures concern the Noda paper; the other work's workshop embedding correction does not alter this citation.",
+    "quote": ""
+  },
+  "35": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C151 records the workshop and related patent text being read and compared, with unseen drawings and no ruling changed. The tied-matrix factual correction does not overturn those historical coverage or decision statements.",
+    "quote": ""
+  },
+  "36": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C147's original comparison coverage includes checks of the community tables, S35/S41, seed arithmetic and plain retention, not any assertion of embedding exclusion or updates.",
+    "quote": ""
+  },
+  "37": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 logit-distillation ratio is an independent Qwen2.5 experiment, not Liquid AI's tied matrix.",
+    "quote": ""
+  },
+  "38": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C146 inventories the first review's topics and known unread materials; it neither reproduces nor endorses the erroneous tied-matrix precision wording and makes no precision inference.",
+    "quote": ""
+  },
+  "39": {
+    "outcome": "CORRECTED",
+    "note": "The Triolet table row now expressly scopes three-level embedding to the reduced engine vocabulary and states the GGUF embedding is BF16. It lists floating kernels and attention gates as observed comparator properties, not authorized gain-track exceptions; it labels this comparator nonbinary/non-ruler.",
+    "quote": "the tied embedding three-level in its engine file (which retains 80,000 of 128,000 vocabulary rows, with a reported 0.2% of probability mass dropped; BF16 embedding in its GGUF exports); norms, short-convolution kernels and attention gates kept in floating point."
+  },
+  "40": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S188 lists six published repositories read; none of that list asserts the workshop embedding precision or update status.",
+    "quote": ""
+  },
+  "41": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C38 records reading S35, a separate extreme-low-bit quantization method; it does not make a claim about the Liquid AI embedding.",
+    "quote": ""
+  },
+  "42": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 cross-layer compensation perplexity ratio 9.56 is unrelated to Liquid AI tied embedding precision.",
+    "quote": ""
+  },
+  "43": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C142's S177 claims concern relative recipe ranking, cross-format retention, learning-rate variation, and preregistration; its own-layout training requirement does not assert the workshop's embedding precision or tensor update status.",
+    "quote": ""
+  },
+  "44": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C63 records historical unscored community builds and explicitly unrun weights-only proposed comparisons. It does not state that the adapted model's tied embedding was untouched by all low-bit conversion.",
+    "quote": ""
+  },
+  "45": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C111 calls for a sign-change budget to be specified and describes latent/scale/backward-rule alternatives; no positive flip guarantee or global generalized displacement is restated.",
+    "quote": ""
+  }
+}

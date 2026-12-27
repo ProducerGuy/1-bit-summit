@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "amendments": [
     {
       "research": "docs/research/batch-1-comparison.md",
@@ -45,6 +45,22 @@
         "has been trained end to end",
         "proven to sit in trained weights"
       ]
+    },
+    {
+      "research": "docs/research/batch-1-findings.md",
+      "line": 267,
+      "end": 269,
+      "sha256": "b6093ad027a698b10b807910a14cf11fc3d96f4e77ea5bb8b29857b3fe3919d2",
+      "context_sha256": "b6093ad027a698b10b807910a14cf11fc3d96f4e77ea5bb8b29857b3fe3919d2",
+      "text": "## Erratum (Repair 21 follow-up): lines 207 and 228\n\nThe 71.6% sign agreement in line 207 is an endpoint statistic. It does not demonstrate that scratch training was excluded; the same endpoint can be reached by different histories. The claim in line 228 that residual writers can grow without changing the function is false in general: for residual $x$ and branch $v$, replacing $x+v$ by $x+2v$ is not a common rescaling unless the vectors have a special relation. Even common positive rescaling need not preserve RMS normalization with nonzero epsilon. The norm-growth mechanism is a hypothesis for I8, not an identified recipe. The original scale and sign statistics are unchanged.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-1-findings.md",
+          "place": "lines 207, 228",
+          "statement": "Endpoint sign agreement does not exclude scratch training; residual branch scaling is not a general function-preserving symmetry."
+        }
+      ],
+      "stale": []
     },
     {
       "research": "docs/research/batch-10-comparison.md",
@@ -194,6 +210,22 @@
       ]
     },
     {
+      "research": "docs/research/batch-10-second-reviewer.md",
+      "line": 631,
+      "end": 633,
+      "sha256": "8621f199050583da94c289feb40bac1b58c03868bb85841a75c4aab2d2dc3317",
+      "context_sha256": "8621f199050583da94c289feb40bac1b58c03868bb85841a75c4aab2d2dc3317",
+      "text": "## Erratum (Repair 21 final archival pass): lines 158 and 275\n\nThe divisibility statements have their operands reversed. 128 divides the dense matrix input widths exactly, not the reverse. For the proposed tail pool, if its total number of entries is not divisible by 128, reject the strict layout until a padding policy is frozen. The grouping proposal and its evidence are otherwise unchanged.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-10-second-reviewer.md",
+          "place": "lines 158, 275",
+          "statement": "128 divides the matrix width and the proposed pooled tail count; not the converse."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/batch-11-comparison.md",
       "line": 173,
       "end": 176,
@@ -268,6 +300,22 @@
           "record": "docs/research/batch-11-second-reviewer.md",
           "place": "lines 361, 406, 412",
           "statement": "831 and 2468 use the alternative-specific d - delta^2; the conservative bound d gives 841 and 2479 (delta .05 and .02912, 90% power), half-width .02 gives 1921; these are planning assumptions, not sufficient counts for the clustered item/seed design, which D3, the frozen alpha, task weights and seed design govern"
+        }
+      ],
+      "stale": []
+    },
+    {
+      "research": "docs/research/batch-11-second-reviewer.md",
+      "line": 580,
+      "end": 582,
+      "sha256": "a77430a33a2c2da7625299f5d9b6f3be2a42d4474681873cd8f93868aee53729",
+      "context_sha256": "a77430a33a2c2da7625299f5d9b6f3be2a42d4474681873cd8f93868aee53729",
+      "text": "## Erratum (repair after consensus 20): historical range-reader\n\nThe range-reader linked at line 494 checks HTTP response identity, interval, length and basic tensor geometry, but is not a strict Safetensors header validator. A synthetic comparison on its unchanged parse_header() and the current strict B1 parser found that the former accepts a tensor with an unknown field, an LF after the JSON header object, an escaped unpaired surrogate tensor name, and leading whitespace. The strict reference accepts the valid control and refuses all four. This is a validation gap in the historical acquisition sketch, not evidence of corruption in any published model. PLAN C9 uses the strict B1 parser, not this historical helper.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-11-second-reviewer.md",
+          "place": "line 494 (script link and acquisition guidance)",
+          "statement": "Strict header validation not provided by the historical range-reader; four synthetic invalid cases accepted"
         }
       ],
       "stale": []
@@ -667,6 +715,22 @@
       ]
     },
     {
+      "research": "docs/research/batch-15-findings.md",
+      "line": 332,
+      "end": 334,
+      "sha256": "5132b2177a8314744fa6e89493ca82e58866ffcf3b6b516ce820537081dd4041",
+      "context_sha256": "5132b2177a8314744fa6e89493ca82e58866ffcf3b6b516ce820537081dd4041",
+      "text": "## Erratum (Repair 21 final archival pass): line 249\n\nThe gated short-convolution has two elementwise products, so it is nonlinear. It has no separate pointwise nonlinear activation function in the stated bias-free polynomial sublayer. Its degree-three expression is for the sublayer as a function of the normalized inputs; it does not make the entire residual block or input normalization polynomial.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-15-findings.md",
+          "place": "lines 249",
+          "statement": "Shortconv uses two elementwise products and is nonlinear; its polynomial expression takes normalized inputs."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/batch-2-comparison.md",
       "line": 69,
       "end": 72,
@@ -736,6 +800,22 @@
       "stale": []
     },
     {
+      "research": "docs/research/batch-2-findings.md",
+      "line": 262,
+      "end": 264,
+      "sha256": "79d6b684b080c806146fb23c390fef48c0191aea352d30090d44044b3cc97d58",
+      "context_sha256": "79d6b684b080c806146fb23c390fef48c0191aea352d30090d44044b3cc97d58",
+      "text": "## Erratum (Repair 21 follow-up): lines 23, 35, 126, 184, 209 and 214\n\nThe statement before the table in line 23 does not apply to its two PrismML rows: their training procedure is unknown and their embedding/output uses the stated one-bit format. The universal comparisons in lines 35 and 209 do not follow even from that table: its on-policy row gives 88% on question answering against 64% on GSM8K. Treat a differential knowledge loss as a measured observation in specified matched tasks, not a law over bit widths. Line 126 measures discordant endpoint signs or ternary codes; it does not identify training as the mechanism of their difference. Replacing the 8% differing codes was an intervention on a released file, not reversal of a known training history. Line 184 cannot state that all three methods retain full-precision embedding and output when the BitDistill entry at line 163 says \"Not stated\". For BitDistill the precision remains unverified in this record. Line 214 confuses the attention value projection and attention output projection: in the usual attention graph the value projection reads the residual, and the output projection writes to it after routing, not the value projection alone. A measured value-matrix sensitivity is not a direct residual-writer sensitivity. Keep the numerical findings and experimental motivation, not these categorical interpretations.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-2-findings.md",
+          "place": "lines 23, 35, 126, 184, 209, 214",
+          "statement": "PrismML has unknown history and binary embedding; table does not show universal knowledge loss; differing codes do not prove training; BitDistill head precision unknown here; V reads, O writes."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/batch-3-comparison.md",
       "line": 79,
       "end": 81,
@@ -752,6 +832,22 @@
       "stale": [
         "untrained part of the released model"
       ]
+    },
+    {
+      "research": "docs/research/batch-3-comparison.md",
+      "line": 84,
+      "end": 86,
+      "sha256": "864a61229279c7571e4c2b42e9d5ede194008ff1687e755a28e3c1b48c5dd099",
+      "context_sha256": "864a61229279c7571e4c2b42e9d5ede194008ff1687e755a28e3c1b48c5dd099",
+      "text": "## Erratum (Repair 21 follow-up): line 36\n\nThe cosine argument summarized here preserves the assumptions in the findings: Gaussian-like weights and scales proportional to group mean. It does not establish bell-shaped group distributions or an exactly measured 18% flipped weight mass. The amplitude estimates likewise depend on the stated approximation. A direct test would require the groups' bytes and explicit weighting; no new observation is inserted here.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-3-comparison.md",
+          "place": "lines 36",
+          "statement": "Gaussian flip-mass and amplitude estimates depend on explicit assumptions; no group distributions inferred."
+        }
+      ],
+      "stale": []
     },
     {
       "research": "docs/research/batch-3-findings.md",
@@ -797,6 +893,22 @@
         "was never trained",
         "PrismML did not train"
       ]
+    },
+    {
+      "research": "docs/research/batch-3-findings.md",
+      "line": 289,
+      "end": 291,
+      "sha256": "e7c898fa698e9c72a6fd121c5dbc18d216bce92a0247d39aac721585020524ef",
+      "context_sha256": "e7c898fa698e9c72a6fd121c5dbc18d216bce92a0247d39aac721585020524ef",
+      "text": "## Erratum (Repair 21 follow-up): lines 73, 75, 77 and 246\n\nThe cosine-based 18% flip-mass and amplitude estimates at line 73 are conditional on the scale-proportional and bell-shaped approximations. A global cosine near the Gaussian value does not identify the group distributions. The statement that the released scales were trained freely (lines 75 and 77), and line 246's binary choice between the three tested closed rules and free training, are not identifiable from the endpoints. A mismatch rules out those rules at their tested tolerance only; other deterministic constructions and training trajectories remain possible. The proposed S2 comparisons are informative fingerprint tests, not a reconstruction of the scale production procedure. Preserve all the stated estimates with their conditional interpretation.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-3-findings.md",
+          "place": "lines 73, 75, 77, 246",
+          "statement": "Cosine and tested scale rules do not identify group distributions or the producer’s procedure."
+        }
+      ],
+      "stale": []
     },
     {
       "research": "docs/research/batch-4-comparison.md",
@@ -928,6 +1040,22 @@
       ]
     },
     {
+      "research": "docs/research/batch-4-findings.md",
+      "line": 476,
+      "end": 478,
+      "sha256": "3f5eae4776e10d6d1967a8f220e2c671450ea145dbc76c5861ed3b383cc6feb2",
+      "context_sha256": "3f5eae4776e10d6d1967a8f220e2c671450ea145dbc76c5861ed3b383cc6feb2",
+      "text": "## Erratum (Repair 21 follow-up): lines 109, 236, 246, 254, 271 and 272\n\nLine 109 calls the released 1.7B a model trained after conversion, and lines 246 and 271 assume a rebuild already took place. Its producer's history remains unidentified, so scope these as hypotheses about an unknown endpoint, not prerequisites for all recovery methods. Line 236's concluding assertion of consensus on one scale construction is false: the preceding table describes ParetoQ's learned output-row scale initialized by a statistic, QuEST's statistic recomputed without learning, and BinaryLLM's product of a computed value and a learned factor. The product form is a candidate informed by these distinct recipes, not their common implemented recipe. Line 254's measured fingerprint of one known ParetoQ pair would describe that pair, not every ordinary training procedure. The 73% and 70.2% scores in line 272 are from different suites and protocols and do not order the models on a matched ruler; use them as motivation to test, not proof that one route cannot provide the next step. No historical benchmark number is changed.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-4-findings.md",
+          "place": "lines 109, 236, 246, 254, 271, 272",
+          "statement": "Unknown released training history; three scale recipes differ; one known pair fingerprints itself; unmatched ruler percentages do not rank competing conversion routes."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/batch-4-pair-search-comparison.md",
       "line": 88,
       "end": 90,
@@ -986,6 +1114,38 @@
       ]
     },
     {
+      "research": "docs/research/batch-5-comparison.md",
+      "line": 144,
+      "end": 146,
+      "sha256": "1ae1b34acdfffaffe30b98b904a7a5ba39612c6c0622bc9cd824d508304f09ce",
+      "context_sha256": "1ae1b34acdfffaffe30b98b904a7a5ba39612c6c0622bc9cd824d508304f09ce",
+      "text": "## Erratum (Repair 21): the rank 2 forecast and the historical combined forecast\n\nThe consensus 20 erratum withdraws the asserted history underlying line 110. The two-point increase from 53% to 55% is therefore not retained in the current forecast; 53% was the earlier dated judgment in `batch-5-findings.md`, retained without a fresh update. The old combined probability was a historical judgment, not an inference from the marginal probabilities; no new joint probability is established. These are corrections to the forecast record, not measured conversion outcomes. See `../ranked-work.md`, sections 1 and 2.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-5-comparison.md",
+          "place": "section 7, lines 107-110",
+          "statement": "Withdraw unsupported 53%-to-55% rank 2 forecast increase; 53% is the earlier dated forecast, not a fresh estimate or a joint probability"
+        }
+      ],
+      "stale": []
+    },
+    {
+      "research": "docs/research/batch-5-comparison.md",
+      "line": 149,
+      "end": 151,
+      "sha256": "cbf3429c67dd11efd815a75138eae5bc5f54e35d1b578a3ca17798052f570f46",
+      "context_sha256": "cbf3429c67dd11efd815a75138eae5bc5f54e35d1b578a3ca17798052f570f46",
+      "text": "## Erratum (Repair 21 follow-up): lines 33 and 38\n\nLine 33's observation is that 99.997% of the 1-bit scales are exactly representable in BF16. This is not evidence that every scale is BF16-exact, or that the producer computed the scales in BF16 rather than rounding or casting at some later stage. Line 38's shared-start/shared-objective control shows one mechanism compatible with the observed conditional sign-reversal rates; it does not identify the shared objective or start as the actual generating procedure. These are forensic constraints, not determined training history.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-5-comparison.md",
+          "place": "lines 33, 38",
+          "statement": "99.997% BF16 exact scale values not entire file or computation provenance; shared-start and objective control compatible, not identified history."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/batch-5-findings.md",
       "line": 460,
       "end": 462,
@@ -1002,6 +1162,22 @@
       "stale": [
         "is contradicted by the same project's measurements"
       ]
+    },
+    {
+      "research": "docs/research/batch-5-findings.md",
+      "line": 465,
+      "end": 467,
+      "sha256": "5323681fff567d07adf3e83d6f7c546dd0645347a40031846b6ec2e3978a0274",
+      "context_sha256": "5323681fff567d07adf3e83d6f7c546dd0645347a40031846b6ec2e3978a0274",
+      "text": "## Erratum (Repair 21 final archival pass): line 40\n\nThe MATH-500 score of 90.80 does not identify thinking mode. That setting must be established from the actual ScaleQ harness; the difference from PrismML's reported 74.0 is not proof of which mode was used. Retain the score pair and mark this comparison's thinking mode unverified.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-5-findings.md",
+          "place": "lines 40",
+          "statement": "MATH-500 score does not identify thinking mode."
+        }
+      ],
+      "stale": []
     },
     {
       "research": "docs/research/batch-5-prism-comparison.md",
@@ -1328,6 +1504,22 @@
       ]
     },
     {
+      "research": "docs/research/batch-8-findings.md",
+      "line": 324,
+      "end": 326,
+      "sha256": "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424",
+      "context_sha256": "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424",
+      "text": "## Erratum (Repair 21 final archival pass): lines 27 and 235\n\nA signed stored scale proves that it is not literally a nonnegative magnitude statistic at that byte location; it does not establish unconstrained gradient training. A sign-flipped encoding of the same group is another explanation, as batch 9 findings section 3C notes (line 230). The loader's floor does not identify the method that chose the scale. Line 235 compares training-free binary BWLA at 32B against PrismML ternary at 1.7B, not equal-sized models or equally precise models. Preserve the reported GSM8K retention observations at their stated sizes and protocols; they do not constitute a same-size test of a training effect.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-8-findings.md",
+          "place": "lines 27, 235",
+          "statement": "Signed-scale encoding does not identify unconstrained gradient training; 32B W1 and 1.7B ternary are not equal-size comparisons."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/batch-9-comparison.md",
       "line": 64,
       "end": 64,
@@ -1500,6 +1692,22 @@
       "stale": [
         "recovered most of what the first left"
       ]
+    },
+    {
+      "research": "docs/research/bonsai-2-5-whitepaper-notes.md",
+      "line": 142,
+      "end": 144,
+      "sha256": "5a2f685b838ade53d1299e30ea774cfd0ea8fd2038c8fff59ff390ec75812321",
+      "context_sha256": "5a2f685b838ade53d1299e30ea774cfd0ea8fd2038c8fff59ff390ec75812321",
+      "text": "## Erratum (repair after consensus 20): lines 105 and 114\n\nThe statement that PrismML tried converting the 27B hybrid convolution, recurrence and normalization tensors and went back, and the binary-kernel odds change from 40% to 30% attributed to that event, are beyond the evidence. The reported first and second generations differ in stored types for these tensor kinds. Different published configurations do not identify the development sequence, a failed conversion, the reason for that choice or the isolated cost of binarizing those kernels. The measured storage statements stand. The 40%-to-30% change rested only on this historical reading and is withdrawn, leaving the earlier dated 40% judgment, not a newly measured or re-estimated probability. The current operative I29 rule still requires strict binary kernels, with 16-bit kernels a separately labelled arm.",
+      "corrects": [
+        {
+          "record": "docs/research/bonsai-2-5-whitepaper-notes.md",
+          "place": "lines 105 and 114",
+          "statement": "Different stored tensor formats do not identify a controlled conversion or development sequence; withdraw the kernel odds change, keep earlier dated 40% judgment"
+        }
+      ],
+      "stale": []
     },
     {
       "research": "docs/research/consensus-11.md",
@@ -2300,6 +2508,22 @@
       "stale": []
     },
     {
+      "research": "docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md",
+      "line": 16,
+      "end": 18,
+      "sha256": "8b365d818ae6b1bec24801e60c354388628097db642b6b2b4505ccf8d7726d74",
+      "context_sha256": "8b365d818ae6b1bec24801e60c354388628097db642b6b2b4505ccf8d7726d74",
+      "text": "## Erratum (Repair 21 final archival pass): line 5\n\nThe original README's consensus 18 erratum (../../consensus-13-replay/README.md, line 9) also applies to this historical copy. F22 was replaced by E36 in v8: the copied first_reviewer_fresh_attacks_v8.py has E36 at line 139. Thus the list is F01 to F21, F23 to F27 and E36, not all F01 to F27.",
+      "corrects": [
+        {
+          "record": "docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md",
+          "place": "lines 5",
+          "statement": "F22 replaced by E36 in the copied v8 replay case list."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/integration-review-e4632b6-second-reviewer.md",
       "line": 358,
       "end": 361,
@@ -2496,6 +2720,102 @@
       ]
     },
     {
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "line": 5,
+      "end": 7,
+      "sha256": "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94",
+      "context_sha256": "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94",
+      "text": "## Erratum (Repair 23): batch-10-findings.md lines 128, 168 and 256, tied embedding precision\n\nThe dated record overstates the exclusion of the tied vocabulary matrix from Liquid AI's low-precision work. The workshop paper describes a six-bit tied embedding in its forward quantizer and released file (batch-10-findings.md line 134; batch-10-followup-comparison.md section 3D), whereas its public training code leaves the tied matrix floating point and exports it in 16 bits. Neither establishes a strict one-bit tied matrix, or whether that tensor was updated in training. The precise limitation concerns strict binary conversion, not all low-bit conversion. This correction changes no strict-format requirement or diagnostic arm.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-10-findings.md",
+          "place": "lines 128, 168, 256",
+          "statement": "Workshop tied embedding quantized to six bits; public training code and 16-bit export differ; neither establishes strict one-bit embedding or observed training updates."
+        }
+      ],
+      "stale": []
+    },
+    {
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "line": 13,
+      "end": 15,
+      "sha256": "7e23d168c41f74f52e22841a2340bd758e4bdddcaa332ae744a747871240003e",
+      "context_sha256": "7e23d168c41f74f52e22841a2340bd758e4bdddcaa332ae744a747871240003e",
+      "text": "## Erratum (Repair 23): batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales\n\nThe comparison rejects clipping a negative continuous optimum to zero on the assumption that group sign reversal is allowed. Under the addendum's explicit fixed-sign nonnegative-scale problem (batch-11-recovery-second-reviewer.md, section 1B), clipping is correct, followed by selection on the legal scale grid. For scalar target -1 and fixed sign +1, minimizing the squared residual over nonnegative scale gives zero; changing the sign leaves that arm. Sign reversal with a positive magnitude is equivalent to a negative scale only when changing signs is allowed. A joint linear solve attains the continuous unconstrained optimum under its stated matrix conditions, not an automatically legal FP16 constrained optimum; the coupled legal choices need their specified verification. PLAN.md section 2M states the fixed-sign nonnegative-scale and PSD-null requirements. No design change.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-11-recovery-comparison.md",
+          "place": "lines 38, 72",
+          "statement": "Fixed-sign nonnegative continuous optimum clips at zero when negative; discrete FP16 verification is separate; sign flip changes fixed-sign arm."
+        }
+      ],
+      "stale": []
+    },
+    {
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "line": 17,
+      "end": 19,
+      "sha256": "1cf62d2a4b1f994b2ccf33852cdaeb3614d3157417e43268fca59650aabcee42",
+      "context_sha256": "1cf62d2a4b1f994b2ccf33852cdaeb3614d3157417e43268fca59650aabcee42",
+      "text": "## Erratum (Repair 23): batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions\n\nEmbedding inclusion means the reduced engine vocabulary, 80,000 of the original 128,000 rows (reported probability mass dropped 0.2%), not the full original coordinates. Its GGUF embedding is BF16. Only the floating-point normalization gains match the project's named gain-exception track; a kernel exception is a separated diagnostic arm and the floating attention gate is not authorized by the gain exception. PLAN.md section 2F now identifies the vocabulary reduction explicitly. Triolet remains a ternary, non-ruler comparator rather than an achieved strict conversion.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-12-findings.md",
+          "place": "lines 36, 68, 70",
+          "statement": "Triolet engine uses reduced vocabulary 80,000/128,000; only norms align with gain exception, not shortconv kernel or attention gates."
+        }
+      ],
+      "stale": []
+    },
+    {
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "line": 21,
+      "end": 23,
+      "sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+      "context_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+      "text": "## Erratum (Repair 23): batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement\n\nThe sign budget removes a latent-crossing prerequisite; it permits zero accepted flips and cannot guarantee an update or score improvement. The record itself describes warm-up steps with no flips; zero gradients, rejected proposals or unchanged legal FP16 cells can leave a deployed model unchanged. The fixed common nonzero magnitude formula at line 105, 2 sqrt(k/n), is conditional, so the illustrative 35,000 and 11,200 body flips are not general grouped-model guarantees. With unchanged but group-dependent scales a_i and a nonzero denominator, the exact relative Frobenius displacement is 2 sqrt(sum_flipped a_i^2 / sum_all a_i^2); if scales change, evaluate the full coefficient differences. A nontrivial sharpening schedule can move the smooth representation, but an exactly stationary objective does not compel an optimizer step. The existing cap, acceptance test and legal grid are unchanged (PLAN.md and docs/ideas.md I13; batch-9-second-reviewer.md lines 84, 187 and 198).",
+      "corrects": [
+        {
+          "record": "docs/research/batch-9-findings.md",
+          "place": "lines 13, 104-105, 107, 131-132, 147, 151",
+          "statement": "Capped flips may be zero; equal-common-scale displacement formula is not a general grouped-scale guarantee."
+        }
+      ],
+      "stale": []
+    },
+    {
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "line": 25,
+      "end": 27,
+      "sha256": "ea5b38b1968dd11e852755537978131e1823787f000953d74e703b0edf32c487",
+      "context_sha256": "ea5b38b1968dd11e852755537978131e1823787f000953d74e703b0edf32c487",
+      "text": "## Erratum (Repair 23): fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model\n\nA cosine close to the Gaussian benchmark does not establish Gaussian group distributions. The formula and the reported ParetoQ movement comparison are conditional fits; the published movement definition and coordinates need verification before comparing them. Let Gaussian parent and independent displacement variances in group g be v_g and d_g. The expected RMS-scale square is v_g+d_g; slope one with positive intercept is the common absolute displacement-variance case. With constant relative r, d_g=r^2 v_g, so the expected slope is 1+r^2 and the intercept zero. The large-group mean-absolute-scale limit multiplies this prediction by 2/pi. Straight, curved or scattered plots do not identify a unique training history. Compare the fitted alternatives, nulls and verified coordinates under S2; nonbinary states need separate handling. A fitted r is not an additive movement budget: independent Gaussian increments combine in variance, and correlated movements can cancel. S2's interpretive rows are narrowed accordingly; no trial or scientific threshold changed.",
+      "corrects": [
+        {
+          "record": "docs/research/fingerprint-displacement-reading.md",
+          "place": "lines 14–55 and 69–75",
+          "statement": "Conditional Gaussian displacement fit, group variance model and scale statistic; no unique history or additive movement budget."
+        }
+      ],
+      "stale": []
+    },
+    {
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "line": 30,
+      "end": 32,
+      "sha256": "7374c1e5fc8661ab3cae0eb3fc18430005bc921ccf23db0ba05ad01f6a50efab",
+      "context_sha256": "7374c1e5fc8661ab3cae0eb3fc18430005bc921ccf23db0ba05ad01f6a50efab",
+      "text": "## Erratum (Repair 23): pipette-quality-rows.md lines 3, 31–33, 37, 40 and 76, between-file differences and format scope\n\nThe selected device and engine define the recorded slice; device invariance was not verified. Q8_0 differs from unquantized full precision. Quantized-versus-full-precision and between-packing score differences do not isolate or bound pure sampling noise, even if two packings contain the same decoded weights. Retain the observed differences as descriptive comparisons, not repeat-noise estimates. The current C140 now says so; the project's existing matched repeat measurements remain the noise calibration. Pipette's Q1_0 label and the 128-sign/16-bit-scale layout (pipette-quality-rows.md, line 37) do not establish an all-learned-tensor strict artifact, its tied aliases, or parity under T1c and D3. Its tabulated Ternary-Bonsai-4B is the sole non-thinking row in that first slice (lines 31–33); the 27B comparison remains reasoning-on. C156 now states both distinctions.",
+      "corrects": [
+        {
+          "record": "docs/research/pipette-quality-rows.md",
+          "place": "lines 3, 31–33, 37, 40, 76",
+          "statement": "Observed between-file score differences do not measure or bound repeat stochastic noise; device invariance is not established; Q1_0 group encoding does not verify an all-learned-tensor strict artifact; Ternary-Bonsai-4B is the non-thinking exception."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/second-reviewer-repair-19.md",
       "line": 92,
       "end": 95,
@@ -2632,6 +2952,24 @@
         }
       ],
       "stale": []
+    },
+    {
+      "research": "docs/research/second-reviewer-repair-22.md",
+      "line": 35,
+      "end": 37,
+      "sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+      "context_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+      "text": "## Erratum (Repair 22): batch-3-findings.md line 244, embedding/output precision\n\nThe historical three-paper summary's categorical statement that none had a converted embedding or output matrix is overbroad. The earlier on-policy study was described in batch-2-findings.md, section 2E, lines 111 and 121: the reported 1.88- and 2.79-bit settings used 4-bit embedding and output matrices. The precise limitation is absence of a demonstrated **1-bit** embedding or output matrix in that study, not absence of conversion. The sentence's no-1-bit and no-tool-calling limitations remain as recorded; this correction does not infer a training recipe or revise any performance result. It makes no amendment to the operative strict-format requirement, which already distinguishes the precision of all stored tensors.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-3-findings.md",
+          "place": "line 244",
+          "statement": "The earlier on-policy study reported 1.88- and 2.79-bit settings with 4-bit embedding and output matrices; the limitation was no demonstrated 1-bit embedding/output, not no conversion."
+        }
+      ],
+      "stale": [
+        "none has a converted embedding or output matrix"
+      ]
     }
   ],
   "notice": "Reviewed erratum registry: each dated erratum block with its reviewed extent, the records and places it corrects and the corrected statement; stale lists wording that restates a withdrawn claim. Old findings are preserved; the erratum governs the corrected place.",
@@ -2723,17 +3061,17 @@
         },
         {
           "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
           "sha256": "814d3ea3c9a09ae898d32e9080dfce1563d68aa4a882326b61eb9edd11288232",
           "occurrence": 1
         },
         {
           "file": "docs/ranked-work.md",
           "sha256": "9a861c462f890f473a88a79c803b35881cfbad7118cbdfd234d38c2952714435",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ranked-work.md",
-          "sha256": "d74c5574b65a80aeda185792992471f3ce60960171f5f6fda6f32f6bdf53968e",
           "occurrence": 1
         },
         {
@@ -2816,12 +3154,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "b6c78d7f305196f5442f4a7bfef6ef6399060aa5ce12cd512927df672726495f",
+          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
           "occurrence": 1
         },
         {
@@ -2836,12 +3174,12 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "a4fb8f159f22508a8a51a5ca4f5bd9466d8fe66de3722ae90655480723a947e9",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
           "occurrence": 1
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "d74c5574b65a80aeda185792992471f3ce60960171f5f6fda6f32f6bdf53968e",
+          "sha256": "a4fb8f159f22508a8a51a5ca4f5bd9466d8fe66de3722ae90655480723a947e9",
           "occurrence": 1
         },
         {
@@ -2909,7 +3247,7 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "374ad57660ae408564bdb20aca891e13a0fce5181a2ceaab46ea59b745a50348",
+          "sha256": "354db050eb8e61fae92f6e95cc23728c17184961fe8a14d69a10fff989824a80",
           "occurrence": 1
         },
         {
@@ -2924,12 +3262,12 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "837a0ec888320fbb1809ea2d2b9b73a52c6db62f593582968ed18c805930bccb",
+          "sha256": "ab3d72ed5e3fa53877e2802aab070371c0de6797735fe57ed09893942a2c8dfa",
           "occurrence": 1
         },
         {
           "file": "PLAN.md",
-          "sha256": "85c616e22a37f3b7b070fc0b08f49d96609affc8ae27408bf332345665146070",
+          "sha256": "b6c197e4bf7b4e1417e677f7806041790658943d4b4e45a5ef519c5fdfb3e8c0",
           "occurrence": 1
         },
         {
@@ -3012,7 +3350,7 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "374ad57660ae408564bdb20aca891e13a0fce5181a2ceaab46ea59b745a50348",
+          "sha256": "354db050eb8e61fae92f6e95cc23728c17184961fe8a14d69a10fff989824a80",
           "occurrence": 1
         },
         {
@@ -3022,17 +3360,17 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "837a0ec888320fbb1809ea2d2b9b73a52c6db62f593582968ed18c805930bccb",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
-          "sha256": "85c616e22a37f3b7b070fc0b08f49d96609affc8ae27408bf332345665146070",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
           "sha256": "a68215c3d791db74d6109381b7c5792ca94acbd5fcb4cd2649a5a8d9cc788072",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ab3d72ed5e3fa53877e2802aab070371c0de6797735fe57ed09893942a2c8dfa",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b6c197e4bf7b4e1417e677f7806041790658943d4b4e45a5ef519c5fdfb3e8c0",
           "occurrence": 1
         },
         {
@@ -3248,7 +3586,7 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "837a0ec888320fbb1809ea2d2b9b73a52c6db62f593582968ed18c805930bccb",
+          "sha256": "b6c197e4bf7b4e1417e677f7806041790658943d4b4e45a5ef519c5fdfb3e8c0",
           "occurrence": 1
         },
         {
@@ -3376,17 +3714,17 @@
         },
         {
           "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
           "sha256": "814d3ea3c9a09ae898d32e9080dfce1563d68aa4a882326b61eb9edd11288232",
           "occurrence": 1
         },
         {
           "file": "docs/ranked-work.md",
           "sha256": "9a861c462f890f473a88a79c803b35881cfbad7118cbdfd234d38c2952714435",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ranked-work.md",
-          "sha256": "d74c5574b65a80aeda185792992471f3ce60960171f5f6fda6f32f6bdf53968e",
           "occurrence": 1
         },
         {
@@ -3469,12 +3807,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "b6c78d7f305196f5442f4a7bfef6ef6399060aa5ce12cd512927df672726495f",
+          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
           "occurrence": 1
         },
         {
@@ -3489,12 +3827,12 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "a4fb8f159f22508a8a51a5ca4f5bd9466d8fe66de3722ae90655480723a947e9",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
           "occurrence": 1
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "d74c5574b65a80aeda185792992471f3ce60960171f5f6fda6f32f6bdf53968e",
+          "sha256": "a4fb8f159f22508a8a51a5ca4f5bd9466d8fe66de3722ae90655480723a947e9",
           "occurrence": 1
         },
         {
@@ -3562,11 +3900,2794 @@
         },
         {
           "file": "docs/trials.md",
-          "sha256": "872900e4138e913392cd00b24301dcdbf2f2c38096043564af79a740d78dbab4",
+          "sha256": "7d9ab4edd68a4fa5f0af1a6514471c1ec16588944d1a70150abbc4cb9952116d",
           "occurrence": 1
         }
       ],
       "scope": "every indexed live reuse of the corrected record (file-level routing)"
+    },
+    {
+      "id": "N18-02",
+      "research": "docs/research/batch-11-second-reviewer.md",
+      "erratum_sha256": "a77430a33a2c2da7625299f5d9b6f3be2a42d4474681873cd8f93868aee53729",
+      "scope": "Historical range reader is not a validator",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "2cc0c07dc3b19dc88034b4a8a63bf93fbacc1c9b6fa2a2545bfb69168b921a5a",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3c7b3bce4ec53e77c1e59fcf799a1cb6f5729f8e5d05c4f7e79abad686dea0fe",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b6c197e4bf7b4e1417e677f7806041790658943d4b4e45a5ef519c5fdfb3e8c0",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f35b5d248b4c536571c81158e90a039f6a9e6087bf78a92b2862585c70405744",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "aaacebc5f86697691bcdada4526a322083894f561ca1ec81fbffe8c9dd047149",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "b86859fdedf42931f3af413e6c3f3a100d0e2e850078b33bc2ad3dda56d58fec",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "dd9d089665e84dcc7fdc417023dc2a7dd05a2e2ff1bec5c1f847d4826c1c6752",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "3e656cba90a2d7311dcb99c31c99823da2986cf74085f0fbac5db124788adfd9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/bonsai-2-5-whitepaper-notes.md",
+      "erratum_sha256": "5a2f685b838ade53d1299e30ea774cfd0ea8fd2038c8fff59ff390ec75812321",
+      "scope": "Training-history and kernel-forecast scope",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "4dd0e6aa86709d14c99ea28d4f84699a4a4923fbd550b4a4b9786ed435b5dd71",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "743f430fe7d456a7617f43cce4e1904f83047579944beecda8a40deb0cfd13f9",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8df542e48852173ea14938468ec62aa3f3d5e26cf2005c07921fefed65e96df6",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "987d0e9f44fa5aa29597e094fb4bc6a6e094a8e5fa3a18fe4afe440d6a56df01",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "4972f0131440c1998582f6efa01ebce1732c5da96cb6e72677127e3d5d555429",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/batch-5-comparison.md",
+      "erratum_sha256": "1ae1b34acdfffaffe30b98b904a7a5ba39612c6c0622bc9cd824d508304f09ce",
+      "scope": "Rank 2 forecast rollback and historical joint estimate",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "034e16b0dc71b792ceb07b690846d7cd4cab98a457d85835eea313b0eba1e3d2",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "068e2738ef9846d3deb8889bded2f3f41a5870f124ff01aabd20abb8534a91b7",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "15d2e3967f689853300664648fbe3668e9a5bdf54aa1d487dbbd872d2b73a2d1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "37134b750dc2a128523c3ab5a71155dd7bc39e6b854fec283fc4b9acde31948d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "4d10b18b614502f23dc553ff77f7ae0170d1ba84b66ebff3917ea610ebdc91cb",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "a26bdc5510596d5aac9b73683bc2e3c50dff608586fdf04998d77f8daba38bd3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b23b04e861566af4b3b739d39ba0f430c90c5491c4649befcb54ccfabc5d3ea9",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c57faa91e5e153eefb2b024c26a0821b760dc0f4fa49b29227789eed0c840fc1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f90815f993ef33cd62f5402f9ad628c453316710efd376549741d1e94ebd50e9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "170e7953936af6be0ef9a984f2aa7b104db4c3e5e4b59f3fedd53fa1e4eef43d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "1fe9868f275644452ecb60b88d4b04cea2fff6a0b9b87d7d42d9ccb0922852b9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "455dba64fbf31b240aebe5a942afc6ad7b4f07991dbc28701762d29d909f8ed7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "473717297a84c5b87e9ca56555207a9b01eaa7b65bc5eb0b5e1a04a9f999e727",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "948418bc5f649b9cb7745320ef4cc5d48331372c74207042fcde49439f116b36",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c5a0586e58070138833328ab7d6e663abb4ee0217787e25a7069eaa8b5bc4ccd",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "00eeb2b2e79f04ae33428194bb65d55a8262fabb9cc53a349b1d3fc6e015fe94",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "698281008b1c20fc3008a4bf362ba3f36f2e0f2c4d1271c8181c49ded6e8b7fe",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "88036c83ce4cc43b76b2573a31888facc206170479239090e316364f44bacccc",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "e45c7188be85bb2324b61e60fc49d1d3d2bd3ab9d9b202a1b3f103b2dd45e5bb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0c7ec65e59a2d60f2512542647d75236e88ccb61022f5b7d7413502444794f16",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "6a031cb05619011f2e24e8039ee45e8b4859e19c8ad033542635d3c15ab70ab3",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "82c0515691aafd9d0d80abeac5ab1dd55f9d477cb9d3bf5938af8c327f040d50",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/specs/s4-damage-map.md",
+          "sha256": "c493e308bb074d3cb9ca3a30a59ced90fae92e2629a5620842364d3de66f0825",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "422e4421ad073d0e66d44a318db9177813f8a78a23d2ffbb088a2325d0c41035",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "4d98cfbf8724640cccddd4464841ebc37461e5ce215f02914d8f2754c1d841f4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "5dcf8a2b11ee1a8b00db5ed263654f1515fe0c3c6abdb37fa6335454393db679",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "74e37c9bc5198ab7649adb9efff815f6b5b0b97a7e6f84072feb4afcc6a5fec7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "8983f27322be772b4c1ffa7efbd1e56efc2c34805aceedb29719b0fa5e15623a",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/batch-1-findings.md",
+      "erratum_sha256": "b6093ad027a698b10b807910a14cf11fc3d96f4e77ea5bb8b29857b3fe3919d2",
+      "scope": "Endpoint sign agreement does not exclude scratch training; residual branch scaling is not a general function-preserving symmetry.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "ba88090500b903e21c99f84ee49517eba993fa8628ceba79e9d9e7d4d333da0b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c57faa91e5e153eefb2b024c26a0821b760dc0f4fa49b29227789eed0c840fc1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "e17f6929b63f8db8bd991e2a5854e74d70546e8f3e6f7b4bd42d449e50ece95e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2f7ceb7c889aa71ac35134667bdf3ec3d31e6ec8722e9a86d1707bad760a3eae",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "46d7da0c2a5a19a1fbab2dfcdd146f149a7dd8dda25503aadd000d5c916244da",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "56bb7c3e651fb2c3b20e612e2ec48ffa8952e9db0d14f0b2c88ac4a42796cb9b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "c95042f85954ceac08c5932d0fcc6b3d606d068ffd607228bf3df5b7affa24e9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "e63287a854b403c6a8ad6dc896f0d15f06b1cea7053cca6a7ece5955a3751d10",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "fc2cd39dcab456778035be34fe0f9db75e5efffa407a565db9a3889c4659d54f",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "ed706d5089b3cf96000720b9da78c6d1cddbe51a3a292ba2ef6ca85d4434ac95",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "698281008b1c20fc3008a4bf362ba3f36f2e0f2c4d1271c8181c49ded6e8b7fe",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "88036c83ce4cc43b76b2573a31888facc206170479239090e316364f44bacccc",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "c948f11801bc60ec0f251e67a0a1b35813d73d26a3c8bafccec6165e9df558de",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0c7ec65e59a2d60f2512542647d75236e88ccb61022f5b7d7413502444794f16",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "1f67dc8a1b22b262f5a2ed0aa4e56f85933ec8af76ceeb3b97475d1da02c17ac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/specs/s1-tool-data-screen.md",
+          "sha256": "3fd8cf73c52808a8a311a40a7f75d03b78242ab7a1973a49b40f7c5ee9d80ba7",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/batch-2-findings.md",
+      "erratum_sha256": "79d6b684b080c806146fb23c390fef48c0191aea352d30090d44044b3cc97d58",
+      "scope": "PrismML has unknown history and binary embedding; table does not show universal knowledge loss; differing codes do not prove training; BitDistill head precision unknown here; V reads, O writes.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "32220f29b5afb331023bf09bfafa5769c06b2ed107981323b8d6038c6b903f4d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "67060b8be78759eb5a7e0373edfb56e8c4e6da4f9d30de46fee18cfd58a4dd0c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "810b3c9ae68060ec6ddd902ae618e34ecbc07a3d5989ddddb1f4136beb9b57ac",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ba88090500b903e21c99f84ee49517eba993fa8628ceba79e9d9e7d4d333da0b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c57faa91e5e153eefb2b024c26a0821b760dc0f4fa49b29227789eed0c840fc1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "dadb7f29f5f400d9f5104f4e5646df7b4790f9d5b59e934dc667fa8523063310",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2f7ceb7c889aa71ac35134667bdf3ec3d31e6ec8722e9a86d1707bad760a3eae",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "677de75e6a2ee723d5fac9d1820d4dc3ed1ada76d7e9b24b7a726aae89c1f32c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "6f332c5283a8850db10cd1995ea7c31d011b85f4b4ea74ef2c3fe5a3f416388d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "7956b5eecaa4387a1b4f525c2056f6d7cbe370bb150a54c63c7173b12a6ca29a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "a20a386c9bfb88c960859e175a6736d4199db8e2a5ccecf160658c73de4a9e0a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "d7d1af0d285395f8b7f99261e2d3e95d1cfc4766c3e86d523583ae4b090bb993",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "27239f6b98d0bdccad5443970c7a830d402978aa93bf858caaba0d0a4f5fec60",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "814d3ea3c9a09ae898d32e9080dfce1563d68aa4a882326b61eb9edd11288232",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "9a861c462f890f473a88a79c803b35881cfbad7118cbdfd234d38c2952714435",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0c7ec65e59a2d60f2512542647d75236e88ccb61022f5b7d7413502444794f16",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "67efc0be9ca8606c82cd7e839ef32d99d6fcba7451d631ef70170e974f6d1f4c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "ab87aecc334208b5917b1492ec2a99a6edeb11fb8e3fab41ec036753015f0c6b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "422e4421ad073d0e66d44a318db9177813f8a78a23d2ffbb088a2325d0c41035",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/batch-2-findings.md",
+      "erratum_sha256": "79d6b684b080c806146fb23c390fef48c0191aea352d30090d44044b3cc97d58",
+      "scope": "BitDistill embedding precision and B2 categorical/computational claim corrections",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "32220f29b5afb331023bf09bfafa5769c06b2ed107981323b8d6038c6b903f4d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "67060b8be78759eb5a7e0373edfb56e8c4e6da4f9d30de46fee18cfd58a4dd0c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "810b3c9ae68060ec6ddd902ae618e34ecbc07a3d5989ddddb1f4136beb9b57ac",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ba88090500b903e21c99f84ee49517eba993fa8628ceba79e9d9e7d4d333da0b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c57faa91e5e153eefb2b024c26a0821b760dc0f4fa49b29227789eed0c840fc1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "dadb7f29f5f400d9f5104f4e5646df7b4790f9d5b59e934dc667fa8523063310",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2f7ceb7c889aa71ac35134667bdf3ec3d31e6ec8722e9a86d1707bad760a3eae",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "677de75e6a2ee723d5fac9d1820d4dc3ed1ada76d7e9b24b7a726aae89c1f32c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "6f332c5283a8850db10cd1995ea7c31d011b85f4b4ea74ef2c3fe5a3f416388d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "7956b5eecaa4387a1b4f525c2056f6d7cbe370bb150a54c63c7173b12a6ca29a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "a20a386c9bfb88c960859e175a6736d4199db8e2a5ccecf160658c73de4a9e0a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "d7d1af0d285395f8b7f99261e2d3e95d1cfc4766c3e86d523583ae4b090bb993",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "27239f6b98d0bdccad5443970c7a830d402978aa93bf858caaba0d0a4f5fec60",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "814d3ea3c9a09ae898d32e9080dfce1563d68aa4a882326b61eb9edd11288232",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "9a861c462f890f473a88a79c803b35881cfbad7118cbdfd234d38c2952714435",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0c7ec65e59a2d60f2512542647d75236e88ccb61022f5b7d7413502444794f16",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "67efc0be9ca8606c82cd7e839ef32d99d6fcba7451d631ef70170e974f6d1f4c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "ab87aecc334208b5917b1492ec2a99a6edeb11fb8e3fab41ec036753015f0c6b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "422e4421ad073d0e66d44a318db9177813f8a78a23d2ffbb088a2325d0c41035",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/batch-3-comparison.md",
+      "erratum_sha256": "864a61229279c7571e4c2b42e9d5ede194008ff1687e755a28e3c1b48c5dd099",
+      "scope": "Gaussian flip-mass and amplitude estimates depend on explicit assumptions; no group distributions inferred.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "13331ba4b96f79f7fbd2505efad510b3f7340ddb5dacc4cd6dad96dd13c2d716",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "204bb2ceb7e5c43a936bf5806c55a37928056db579be0d19f220f21efa42f8f7",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "a676a34616c2085c11fa3859cc3a6ced853d0b89dde1f4421f84c76241673f61",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c233985dffb7276b5780afdb1452e6d0e16937ea1549e116ee564f6529057624",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d3e49cb78b50c4e3181cc152f7848d4ae13bcc429744dd2d2af91661c6d9b492",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "59d17b1553f9808dbfdc9468e8fcdbaa43bd10764cfc5102181b4d2c141b49e1",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "d7d1af0d285395f8b7f99261e2d3e95d1cfc4766c3e86d523583ae4b090bb993",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "def98e074721533fc6c950811dd22f8b85e9589dca8649faaa6294d4ebeca81d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "f6c32de655bae670bd94f1fdb6fc9930e6f081ca610d9083a29feb2ec7cd3b79",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0327dbb98ca63a7924c192e7d13f73454703c33c8b013782c4ef9f0b74d59624",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "323344a3fc9e02e1bae746326a9ec0fc0e6384a709b221e647a46faf5dde6fcf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "36bb0d995f66a7ea1bbf32df16033c5514a3b4db9da0542644b176402c12209a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "67efc0be9ca8606c82cd7e839ef32d99d6fcba7451d631ef70170e974f6d1f4c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/batch-3-findings.md",
+      "erratum_sha256": "e7c898fa698e9c72a6fd121c5dbc18d216bce92a0247d39aac721585020524ef",
+      "scope": "Cosine and tested scale rules do not identify group distributions or the producer’s procedure.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "13331ba4b96f79f7fbd2505efad510b3f7340ddb5dacc4cd6dad96dd13c2d716",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "204bb2ceb7e5c43a936bf5806c55a37928056db579be0d19f220f21efa42f8f7",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "a676a34616c2085c11fa3859cc3a6ced853d0b89dde1f4421f84c76241673f61",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c233985dffb7276b5780afdb1452e6d0e16937ea1549e116ee564f6529057624",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d3e49cb78b50c4e3181cc152f7848d4ae13bcc429744dd2d2af91661c6d9b492",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "59d17b1553f9808dbfdc9468e8fcdbaa43bd10764cfc5102181b4d2c141b49e1",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "d7d1af0d285395f8b7f99261e2d3e95d1cfc4766c3e86d523583ae4b090bb993",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "def98e074721533fc6c950811dd22f8b85e9589dca8649faaa6294d4ebeca81d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "f6c32de655bae670bd94f1fdb6fc9930e6f081ca610d9083a29feb2ec7cd3b79",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0327dbb98ca63a7924c192e7d13f73454703c33c8b013782c4ef9f0b74d59624",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "323344a3fc9e02e1bae746326a9ec0fc0e6384a709b221e647a46faf5dde6fcf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "36bb0d995f66a7ea1bbf32df16033c5514a3b4db9da0542644b176402c12209a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "67efc0be9ca8606c82cd7e839ef32d99d6fcba7451d631ef70170e974f6d1f4c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/batch-4-findings.md",
+      "erratum_sha256": "3f5eae4776e10d6d1967a8f220e2c671450ea145dbc76c5861ed3b383cc6feb2",
+      "scope": "Unknown released training history; three scale recipes differ; one known pair fingerprints itself; unmatched ruler percentages do not rank competing conversion routes.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "394fa841edd87e5310fb6fecc921be180e6b3d115255e286b58d3f1c04552318",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "5080a672dfc0d1c4de52656c2dedb6f89ff0e5def265eee2ec79472b0ab5b2de",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8308918d2a3efedaaaf88bd9e02764aaa40415f6105b9da5cdc8dd15d7d63079",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "87009fc4aa557f1706a27041c8c96cd023e2910177d1d78897f9737454abe7c4",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b3b17b86ef4b43b14620f7df0f59fdae1ab9fd816bb296c40a920c65e1d1c2f5",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "23ee17c1bdda6b502c04dbea925312471a2e21ee40bf74b95e3d3fade30db88d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "677de75e6a2ee723d5fac9d1820d4dc3ed1ada76d7e9b24b7a726aae89c1f32c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "c823868ccd96352f7f54acd7c6298ea7d0635af63c5aae04d53188b4b56fcc5c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "cb6d24d6a5575078ce381569f4df32b183be1c06d0523ffcc186770321bb303d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "ce82b53aa01163e69a8b836e1d3bd104e9e7655c86f506e2866709bd1482a2c0",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "a4fb8f159f22508a8a51a5ca4f5bd9466d8fe66de3722ae90655480723a947e9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "fd3907804744e66d78117f75ea323da852c7aa057c42e6e910b4097e0ffdb62b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0b0a42606b38be5770f1deec20472c72169f32d5718cf0ab439448342b6c6a7b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "4a724bd6681041f02d438fee67def4903b48751e3e10ddaf53f105720f59249a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "8d563a632ddde46e84ffa5f89f0926227ec7154af53ed627ba6f9da2340cb60c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "b2f17d7fb30fe630e342df5194087bbf4844110885a4823b8ed7e08f462cb417",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "422e4421ad073d0e66d44a318db9177813f8a78a23d2ffbb088a2325d0c41035",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "4d98cfbf8724640cccddd4464841ebc37461e5ce215f02914d8f2754c1d841f4",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/batch-5-comparison.md",
+      "erratum_sha256": "cbf3429c67dd11efd815a75138eae5bc5f54e35d1b578a3ca17798052f570f46",
+      "scope": "99.997% BF16 exact scale values not entire file or computation provenance; shared-start and objective control compatible, not identified history.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "034e16b0dc71b792ceb07b690846d7cd4cab98a457d85835eea313b0eba1e3d2",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "068e2738ef9846d3deb8889bded2f3f41a5870f124ff01aabd20abb8534a91b7",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "15d2e3967f689853300664648fbe3668e9a5bdf54aa1d487dbbd872d2b73a2d1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "37134b750dc2a128523c3ab5a71155dd7bc39e6b854fec283fc4b9acde31948d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "4d10b18b614502f23dc553ff77f7ae0170d1ba84b66ebff3917ea610ebdc91cb",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "a26bdc5510596d5aac9b73683bc2e3c50dff608586fdf04998d77f8daba38bd3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b23b04e861566af4b3b739d39ba0f430c90c5491c4649befcb54ccfabc5d3ea9",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c57faa91e5e153eefb2b024c26a0821b760dc0f4fa49b29227789eed0c840fc1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f90815f993ef33cd62f5402f9ad628c453316710efd376549741d1e94ebd50e9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "170e7953936af6be0ef9a984f2aa7b104db4c3e5e4b59f3fedd53fa1e4eef43d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "1fe9868f275644452ecb60b88d4b04cea2fff6a0b9b87d7d42d9ccb0922852b9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "455dba64fbf31b240aebe5a942afc6ad7b4f07991dbc28701762d29d909f8ed7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "473717297a84c5b87e9ca56555207a9b01eaa7b65bc5eb0b5e1a04a9f999e727",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "948418bc5f649b9cb7745320ef4cc5d48331372c74207042fcde49439f116b36",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c5a0586e58070138833328ab7d6e663abb4ee0217787e25a7069eaa8b5bc4ccd",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "00eeb2b2e79f04ae33428194bb65d55a8262fabb9cc53a349b1d3fc6e015fe94",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "698281008b1c20fc3008a4bf362ba3f36f2e0f2c4d1271c8181c49ded6e8b7fe",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "88036c83ce4cc43b76b2573a31888facc206170479239090e316364f44bacccc",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "e45c7188be85bb2324b61e60fc49d1d3d2bd3ab9d9b202a1b3f103b2dd45e5bb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0c7ec65e59a2d60f2512542647d75236e88ccb61022f5b7d7413502444794f16",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "6a031cb05619011f2e24e8039ee45e8b4859e19c8ad033542635d3c15ab70ab3",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "82c0515691aafd9d0d80abeac5ab1dd55f9d477cb9d3bf5938af8c327f040d50",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/specs/s4-damage-map.md",
+          "sha256": "c493e308bb074d3cb9ca3a30a59ced90fae92e2629a5620842364d3de66f0825",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "422e4421ad073d0e66d44a318db9177813f8a78a23d2ffbb088a2325d0c41035",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "4d98cfbf8724640cccddd4464841ebc37461e5ce215f02914d8f2754c1d841f4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "5dcf8a2b11ee1a8b00db5ed263654f1515fe0c3c6abdb37fa6335454393db679",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "74e37c9bc5198ab7649adb9efff815f6b5b0b97a7e6f84072feb4afcc6a5fec7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "8983f27322be772b4c1ffa7efbd1e56efc2c34805aceedb29719b0fa5e15623a",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/batch-10-second-reviewer.md",
+      "erratum_sha256": "8621f199050583da94c289feb40bac1b58c03868bb85841a75c4aab2d2dc3317",
+      "scope": "128 divides the matrix width and the proposed pooled tail count; not the converse.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "003578ea2e9f4033553b98d0388887a3839c6d82846ad1585617dec6532e2732",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "0c7a06d0cb263ba2308975733020171892329ac69ee8939af621cc2e816196f9",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "0d8b7ef05b77743f46baafee92eda5cf30d8d469ea7542a0179c502ac7d07ffc",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "2cc0c07dc3b19dc88034b4a8a63bf93fbacc1c9b6fa2a2545bfb69168b921a5a",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3fe347c3efe3928e07dd1fe132f2a5de766f505fa7c0e2226834da84d98fa611",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "43b623eadc8232d9ef37f8f8a093de9f4ba3a806d870141a91fbd6e432033bcd",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "51126d28b9a7a4d567630f2d91aa7bd1ed529a093ab0f59f8ca4a9704fa85ab9",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "523031b11c7c59c7195e3e2d0c197a64e9b0178b3e251eec5cade53ecead5c54",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "535db0556e77d9508ebee917f24b0bc67a66a49963bce90fbef19222ebeef8c3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "5d1b211898997e4942ebda2b27f89d94d7fd974cdd043fe843a552d9aacda888",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "6fce0ce34997065eb5d14e201f5106017c57f10541dfcfab48b34ad516a221ed",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "7489b6f7278ef088d68b97093090c6fb5fe74a8317dcc535c8bafa85dcd5437f",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "7b3b098f15b770cc6d17695017d6e94ac489d1652d6263492434c13433ed664f",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "7e3fae586f28a526a34a8a5fd57d6bbacdff7d5b0953731d7348eaa4649e95fb",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "807c5b38dfdcf53e42d73abb9d0a9e62a2e5fc21d9bdd6902b37fe54aec984a5",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "89e022b9fb06e5184bb238f6ae08e576467b14242f1acbdc4cd4905f34b13f55",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8bec67b32486eab038523dd14e0b686512ed7bdb2f755d4fed5ac551cc1dacf3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "a76a1e46d882a42c9f9a9f515e3213b9a4de49c8b19897b66e9c21bce8721dad",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ab3d72ed5e3fa53877e2802aab070371c0de6797735fe57ed09893942a2c8dfa",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b6c197e4bf7b4e1417e677f7806041790658943d4b4e45a5ef519c5fdfb3e8c0",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "cceb96197042ac965167977e33f2b8a0ffd0734a2cdc6fb09dd2baa1e8b48066",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "cdd05f6f3e906e3320ad6638077f96a5e1d8523522dddf598383113e464fe0a8",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d8f5166df6b88646d2af67800c2f6aae28fc8f4c99a0000d08105fe8bcc7c6f3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "e5b6d7ef1ad1045ec6deda443beb621e0d076023cd3893f8c34d97ef143d3b96",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "fc194b181b02cec6cca73ebd85645d71e206c40bc24ee11c15fa1247396f4b3e",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ff686c8e44127719a1bd2f1940ed4c336e46b65fbafe8f48d1aad5ceacb4e90b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2f7a85386096b09c717223e5514685a153903ceabac8f58f45bf926972aad554",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "3175d467ebbef4a037c629344003cdd33b3c7d9d43042b0b7fd5cbd7140b850b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "f1e3589da00aa343d1eb317a5ea0db74c9b14cf5393fab94a9a3b1002abfb2a9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "1e5697fe4e72495f2235f929607aaf7820515a7d86f2bb3a97662282bf80d3de",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "304f77e4d3424b389faa1c9faf8b85f28f5c13ac3c73dafa9b5d3b3accc7436a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "3cd1bcd8a2e075ab069e9402dfe864886109c4c85272bb6d42aca43700d084eb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "4972f0131440c1998582f6efa01ebce1732c5da96cb6e72677127e3d5d555429",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "73886d00a69e1463fb5f5090f9cac66bae5b513b69a9c7a7016253637f2e105e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "9803e967b7cf95b9316153aaa69e1e6359c040db32a54cf9c04672213491aa6c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b9ad011408f9e68a5cc5e4d39187c492868310076623ade6741c1b6be4e456f4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "ceaaa27e86116cc8d2c6207dd55ecf153fe4d62fc99280fca961369227552ebf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "3e656cba90a2d7311dcb99c31c99823da2986cf74085f0fbac5db124788adfd9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/inventory.md",
+          "sha256": "5fc941d7d1c9455fa16395ec0af446637cd858ef9c9318591d9a2d859106d236",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/inventory.md",
+          "sha256": "9faf729bf3531e95bb0460c28e181b0f16385db4b43ec3b0385200893fb4447c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "436a78c7f1e03ec746d14de5c9103d76041635463f9336cba1df4632337f57d3",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "e3df92f45cdfeaae700c87dc9e1f3fcf36fa22f9f49ea865a081429fca3704a3",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/batch-15-findings.md",
+      "erratum_sha256": "5132b2177a8314744fa6e89493ca82e58866ffcf3b6b516ce820537081dd4041",
+      "scope": "Shortconv uses two elementwise products and is nonlinear; its polynomial expression takes normalized inputs.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "48a7d106e334194c9d04ef8a18827c537836bf317208cb597044ebacd61d25b1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "85cd47951b6888d61f190c2cb2d76eaef50393f6180cbe4da2abc36d6df11507",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "cdd05f6f3e906e3320ad6638077f96a5e1d8523522dddf598383113e464fe0a8",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ce1a1e43e0569f6e1c756486af88c06c176073b4bb54b0f49d54f22c01f3717c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f01cbd3bf7f2e2d1308787b64b9aed853b25fe53e95dc55889c65df7fe89ea3d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "89720593df04f99cae8f7f3fdbec7df9345dffe6ed101c093d849419d9a01e12",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "d790b59075c4f167de018dfa4145fe9d871097263b4a9546829aec4fb1b36f29",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "82375eb6fdf910486b15523ada2c15cbc15ce1e53154f2948e1d8dacca82a9f6",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "99f8bc6ac854b3e5057bfe9db426c19ab0cded476566c3efbbc6deee33af9757",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "1199f3727a68b16a9d03f953450933a1f29da4947914548f627ad7e5983f9387",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "163b40de498f17c755828384bd9f9fcde16b836e7a13e029c37c4aa3788c29bb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "17c15f5f1f40b9cd6deb2e89d3f57780f4502bacdd26979cbe402245b4b72680",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "39d1e9f124428d299a4ff6f0521ad0d5e01dd6aaf716a392b47a4a6c449ade42",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "47b69e666f7dac71d4284914ac809d6a46ea355556b8308a2bd2fbaef7fc1c52",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "4ba0b88af2dd7f20ad41da393c52b8d3a1edf4d78b0592f223e31f105586006c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "5d68787416fa7b6726e91fde87452fc326ee8e0d9de86da292c2b973b8befdc9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "602951b2f292e01d88a718211a06fa5b952df8b7313e85c828290ba5da9ec9a0",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "acb2371719fcf53f26b6bb5c31c2569a776b1b6f4fd47d1ce923492d4adc3c15",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "b0a621fb1debebc24b7e90d9922b8e680b17e3a13df10d1ce4ddc1a7075c4de7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "b77d84a3f34482fa3198944b1df0fdff08ac91b034cded66ef65f13eaff29841",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "d95ccad87970235fc28ff667a709907543db06a0e4d74fc16ee7d2fc11687ef3",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/map-track.md",
+          "sha256": "e9760eebb09c3dfbb7052c2f91e1b6f8cd7c995fb30d3e95b0ec8c6c7d056112",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "cabf5aee2655802c5ef3ad5b10b876b67ffa00c2f0136f7d98810ca3f1cbff56",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "8efd37bd44482a5f869330bef18858af2198e263a13786f5002fbf6deb505970",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/batch-5-findings.md",
+      "erratum_sha256": "5323681fff567d07adf3e83d6f7c546dd0645347a40031846b6ec2e3978a0274",
+      "scope": "MATH-500 score does not identify thinking mode.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "034e16b0dc71b792ceb07b690846d7cd4cab98a457d85835eea313b0eba1e3d2",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "068e2738ef9846d3deb8889bded2f3f41a5870f124ff01aabd20abb8534a91b7",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "10ceecf1e378ab81e7cd24db5c375d58afa9fa710253cf2b7b94e8e281609375",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "15d2e3967f689853300664648fbe3668e9a5bdf54aa1d487dbbd872d2b73a2d1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "37134b750dc2a128523c3ab5a71155dd7bc39e6b854fec283fc4b9acde31948d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "4d10b18b614502f23dc553ff77f7ae0170d1ba84b66ebff3917ea610ebdc91cb",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "a26bdc5510596d5aac9b73683bc2e3c50dff608586fdf04998d77f8daba38bd3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b23b04e861566af4b3b739d39ba0f430c90c5491c4649befcb54ccfabc5d3ea9",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c57faa91e5e153eefb2b024c26a0821b760dc0f4fa49b29227789eed0c840fc1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f90815f993ef33cd62f5402f9ad628c453316710efd376549741d1e94ebd50e9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "170e7953936af6be0ef9a984f2aa7b104db4c3e5e4b59f3fedd53fa1e4eef43d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "1fe9868f275644452ecb60b88d4b04cea2fff6a0b9b87d7d42d9ccb0922852b9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "455dba64fbf31b240aebe5a942afc6ad7b4f07991dbc28701762d29d909f8ed7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "473717297a84c5b87e9ca56555207a9b01eaa7b65bc5eb0b5e1a04a9f999e727",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "3cd1bcd8a2e075ab069e9402dfe864886109c4c85272bb6d42aca43700d084eb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "6a0a6d67a5953b680f3f22257df6153f2b934c73d650c20474299c9746032511",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "a377cebede0b47d8dae598412176949aae915796c5c76b454efe5ed8563e5746",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "00eeb2b2e79f04ae33428194bb65d55a8262fabb9cc53a349b1d3fc6e015fe94",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "698281008b1c20fc3008a4bf362ba3f36f2e0f2c4d1271c8181c49ded6e8b7fe",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "88036c83ce4cc43b76b2573a31888facc206170479239090e316364f44bacccc",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "e45c7188be85bb2324b61e60fc49d1d3d2bd3ab9d9b202a1b3f103b2dd45e5bb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0c7ec65e59a2d60f2512542647d75236e88ccb61022f5b7d7413502444794f16",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "6a031cb05619011f2e24e8039ee45e8b4859e19c8ad033542635d3c15ab70ab3",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "82c0515691aafd9d0d80abeac5ab1dd55f9d477cb9d3bf5938af8c327f040d50",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ruler-spec.md",
+          "sha256": "42411099abe7c716b643725cd4b29a10e681e71f1dec7530f6bfdeac70d2c3eb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ruler-spec.md",
+          "sha256": "9b7ae83c04e1fcd4b099acd147e99e0b5e145cca1973f3949663ecd2fe49f770",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/specs/s4-damage-map.md",
+          "sha256": "bc5489e1ac33f74c0c2b390564310d97e69fc20949efecdf2523446055efc7ee",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "422e4421ad073d0e66d44a318db9177813f8a78a23d2ffbb088a2325d0c41035",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "4d98cfbf8724640cccddd4464841ebc37461e5ce215f02914d8f2754c1d841f4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "5dcf8a2b11ee1a8b00db5ed263654f1515fe0c3c6abdb37fa6335454393db679",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "74e37c9bc5198ab7649adb9efff815f6b5b0b97a7e6f84072feb4afcc6a5fec7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "8983f27322be772b4c1ffa7efbd1e56efc2c34805aceedb29719b0fa5e15623a",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/batch-8-findings.md",
+      "erratum_sha256": "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424",
+      "scope": "Signed-scale encoding does not identify unconstrained gradient training; 32B W1 and 1.7B ternary are not equal-size comparisons.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "003578ea2e9f4033553b98d0388887a3839c6d82846ad1585617dec6532e2732",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "07c0e8a17a4e344aa497349aba3d236c94528fb13e8a8f802baa9be84b14dca2",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "34fb04ed22a1bd421b35d0814a4279c0884e44177c97e7dbcc25c1ecb2934ea3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "4c021d89f7c6ad528e9b51932d7faf1b5630e95a17b9429e8330ec90a75cb2e5",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "4dbbc9b55c6002fe4e17dacef2669c30d8f0af1ba8a393ad5423e535e1d556b4",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8b8657c497a48c1d9fae44d1352ac1a772f6ab09721b0a12b65b857a4a06d576",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "9b7d36e1b119ec2467dc235402e323959b9893a6c9797145c8c8053897db657e",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "af683c8c4c637932397d898c3366355a4c1fcc739bbffd4523a04cd401c2af44",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d6a097659f54651f9f63e69dc00f1ee48d1d08eeb50c7902b45bcad556d00557",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "dadb7f29f5f400d9f5104f4e5646df7b4790f9d5b59e934dc667fa8523063310",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "eabb85dd7413ac82a100ff1b5b8c3644eae6177b5bac0c9a19326a8fa54e7c62",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f400abfd30c32fc80b2e89bf14f1b788b705ace9130216c7e5148ebf182488af",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "8a98f1179e7a4c3093f2748e653bcfe3df6482a376d2a2b904855c562080fc52",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "9aee21e956e96ade177e7d998982a04c6f84652fbf2336af343029b3f5b0703b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "a776ca078e7f8b0937415e322291bf7ea971be5c0d3874bd0908ed40314fc8a9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "b344e3b46444c46eaaba4f5f76840d85058c0c2827ac150de5294d53ec057bc5",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "f32d8ae88d9ea1b959226a35e5e5e057e1f525ec20919b0b7b89e7e9e5f0d498",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "6a0a6d67a5953b680f3f22257df6153f2b934c73d650c20474299c9746032511",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "a377cebede0b47d8dae598412176949aae915796c5c76b454efe5ed8563e5746",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "c948f11801bc60ec0f251e67a0a1b35813d73d26a3c8bafccec6165e9df558de",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "5b67014f92af804d9672d764ead3fb0db3b15179da7da60b0847782dbe757405",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "c47657ba6bdf3152b1833a574e0ec65380e9f45e9945f10b340d9cd4f627fa32",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ruler-spec.md",
+          "sha256": "42411099abe7c716b643725cd4b29a10e681e71f1dec7530f6bfdeac70d2c3eb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ruler-spec.md",
+          "sha256": "9b7ae83c04e1fcd4b099acd147e99e0b5e145cca1973f3949663ecd2fe49f770",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "7d9ab4edd68a4fa5f0af1a6514471c1ec16588944d1a70150abbc4cb9952116d",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N16-02",
+      "research": "docs/research/batch-8-findings.md",
+      "erratum_sha256": "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424",
+      "scope": "Signed-scale encoding does not identify unconstrained gradient training; 32B W1 and 1.7B ternary are not equal-size comparisons.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "003578ea2e9f4033553b98d0388887a3839c6d82846ad1585617dec6532e2732",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "07c0e8a17a4e344aa497349aba3d236c94528fb13e8a8f802baa9be84b14dca2",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "34fb04ed22a1bd421b35d0814a4279c0884e44177c97e7dbcc25c1ecb2934ea3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "4c021d89f7c6ad528e9b51932d7faf1b5630e95a17b9429e8330ec90a75cb2e5",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "4dbbc9b55c6002fe4e17dacef2669c30d8f0af1ba8a393ad5423e535e1d556b4",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8b8657c497a48c1d9fae44d1352ac1a772f6ab09721b0a12b65b857a4a06d576",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "9b7d36e1b119ec2467dc235402e323959b9893a6c9797145c8c8053897db657e",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "af683c8c4c637932397d898c3366355a4c1fcc739bbffd4523a04cd401c2af44",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d6a097659f54651f9f63e69dc00f1ee48d1d08eeb50c7902b45bcad556d00557",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "dadb7f29f5f400d9f5104f4e5646df7b4790f9d5b59e934dc667fa8523063310",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "eabb85dd7413ac82a100ff1b5b8c3644eae6177b5bac0c9a19326a8fa54e7c62",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f400abfd30c32fc80b2e89bf14f1b788b705ace9130216c7e5148ebf182488af",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "8a98f1179e7a4c3093f2748e653bcfe3df6482a376d2a2b904855c562080fc52",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "9aee21e956e96ade177e7d998982a04c6f84652fbf2336af343029b3f5b0703b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "a776ca078e7f8b0937415e322291bf7ea971be5c0d3874bd0908ed40314fc8a9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "b344e3b46444c46eaaba4f5f76840d85058c0c2827ac150de5294d53ec057bc5",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "f32d8ae88d9ea1b959226a35e5e5e057e1f525ec20919b0b7b89e7e9e5f0d498",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "6a0a6d67a5953b680f3f22257df6153f2b934c73d650c20474299c9746032511",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "a377cebede0b47d8dae598412176949aae915796c5c76b454efe5ed8563e5746",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "c948f11801bc60ec0f251e67a0a1b35813d73d26a3c8bafccec6165e9df558de",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "5b67014f92af804d9672d764ead3fb0db3b15179da7da60b0847782dbe757405",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "c47657ba6bdf3152b1833a574e0ec65380e9f45e9945f10b340d9cd4f627fa32",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ruler-spec.md",
+          "sha256": "42411099abe7c716b643725cd4b29a10e681e71f1dec7530f6bfdeac70d2c3eb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ruler-spec.md",
+          "sha256": "9b7ae83c04e1fcd4b099acd147e99e0b5e145cca1973f3949663ecd2fe49f770",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "7d9ab4edd68a4fa5f0af1a6514471c1ec16588944d1a70150abbc4cb9952116d",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md",
+      "erratum_sha256": "8b365d818ae6b1bec24801e60c354388628097db642b6b2b4505ccf8d7726d74",
+      "scope": "F22 replaced by E36 in the copied v8 replay case list.",
+      "reuses": []
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/second-reviewer-repair-22.md",
+      "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+      "scope": "Batch3 historical embedding/output precision overstatement; earlier Batch2 recorded 4-bit embeddings/output, not a demonstrated 1-bit result.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "13331ba4b96f79f7fbd2505efad510b3f7340ddb5dacc4cd6dad96dd13c2d716",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "204bb2ceb7e5c43a936bf5806c55a37928056db579be0d19f220f21efa42f8f7",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "a676a34616c2085c11fa3859cc3a6ced853d0b89dde1f4421f84c76241673f61",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "c233985dffb7276b5780afdb1452e6d0e16937ea1549e116ee564f6529057624",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d3e49cb78b50c4e3181cc152f7848d4ae13bcc429744dd2d2af91661c6d9b492",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "59d17b1553f9808dbfdc9468e8fcdbaa43bd10764cfc5102181b4d2c141b49e1",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "c3e77a1ad2fc0a0c747af32aad34b1a09615a85dce71633eddffef58500d4bae",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "d7d1af0d285395f8b7f99261e2d3e95d1cfc4766c3e86d523583ae4b090bb993",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "def98e074721533fc6c950811dd22f8b85e9589dca8649faaa6294d4ebeca81d",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "f6c32de655bae670bd94f1fdb6fc9930e6f081ca610d9083a29feb2ec7cd3b79",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "0327dbb98ca63a7924c192e7d13f73454703c33c8b013782c4ef9f0b74d59624",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "323344a3fc9e02e1bae746326a9ec0fc0e6384a709b221e647a46faf5dde6fcf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "36bb0d995f66a7ea1bbf32df16033c5514a3b4db9da0542644b176402c12209a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "67efc0be9ca8606c82cd7e839ef32d99d6fcba7451d631ef70170e974f6d1f4c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_sha256": "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94",
+      "scope": "Workshop tied embedding quantized to six bits; public training code and 16-bit export differ; neither establishes strict one-bit embedding or observed training updates.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "003578ea2e9f4033553b98d0388887a3839c6d82846ad1585617dec6532e2732",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "0c7a06d0cb263ba2308975733020171892329ac69ee8939af621cc2e816196f9",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "0d8b7ef05b77743f46baafee92eda5cf30d8d469ea7542a0179c502ac7d07ffc",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "2cc0c07dc3b19dc88034b4a8a63bf93fbacc1c9b6fa2a2545bfb69168b921a5a",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3fe347c3efe3928e07dd1fe132f2a5de766f505fa7c0e2226834da84d98fa611",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "43b623eadc8232d9ef37f8f8a093de9f4ba3a806d870141a91fbd6e432033bcd",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "51126d28b9a7a4d567630f2d91aa7bd1ed529a093ab0f59f8ca4a9704fa85ab9",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "523031b11c7c59c7195e3e2d0c197a64e9b0178b3e251eec5cade53ecead5c54",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "535db0556e77d9508ebee917f24b0bc67a66a49963bce90fbef19222ebeef8c3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "5d1b211898997e4942ebda2b27f89d94d7fd974cdd043fe843a552d9aacda888",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "6fce0ce34997065eb5d14e201f5106017c57f10541dfcfab48b34ad516a221ed",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "7489b6f7278ef088d68b97093090c6fb5fe74a8317dcc535c8bafa85dcd5437f",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "7b3b098f15b770cc6d17695017d6e94ac489d1652d6263492434c13433ed664f",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "7e3fae586f28a526a34a8a5fd57d6bbacdff7d5b0953731d7348eaa4649e95fb",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "807c5b38dfdcf53e42d73abb9d0a9e62a2e5fc21d9bdd6902b37fe54aec984a5",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "89e022b9fb06e5184bb238f6ae08e576467b14242f1acbdc4cd4905f34b13f55",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8bec67b32486eab038523dd14e0b686512ed7bdb2f755d4fed5ac551cc1dacf3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "a76a1e46d882a42c9f9a9f515e3213b9a4de49c8b19897b66e9c21bce8721dad",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ab3d72ed5e3fa53877e2802aab070371c0de6797735fe57ed09893942a2c8dfa",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b6c197e4bf7b4e1417e677f7806041790658943d4b4e45a5ef519c5fdfb3e8c0",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "cceb96197042ac965167977e33f2b8a0ffd0734a2cdc6fb09dd2baa1e8b48066",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "cdd05f6f3e906e3320ad6638077f96a5e1d8523522dddf598383113e464fe0a8",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d8f5166df6b88646d2af67800c2f6aae28fc8f4c99a0000d08105fe8bcc7c6f3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "e5b6d7ef1ad1045ec6deda443beb621e0d076023cd3893f8c34d97ef143d3b96",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "fc194b181b02cec6cca73ebd85645d71e206c40bc24ee11c15fa1247396f4b3e",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ff686c8e44127719a1bd2f1940ed4c336e46b65fbafe8f48d1aad5ceacb4e90b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2f7a85386096b09c717223e5514685a153903ceabac8f58f45bf926972aad554",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "3175d467ebbef4a037c629344003cdd33b3c7d9d43042b0b7fd5cbd7140b850b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "f1e3589da00aa343d1eb317a5ea0db74c9b14cf5393fab94a9a3b1002abfb2a9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "1e5697fe4e72495f2235f929607aaf7820515a7d86f2bb3a97662282bf80d3de",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "304f77e4d3424b389faa1c9faf8b85f28f5c13ac3c73dafa9b5d3b3accc7436a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "3cd1bcd8a2e075ab069e9402dfe864886109c4c85272bb6d42aca43700d084eb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "4972f0131440c1998582f6efa01ebce1732c5da96cb6e72677127e3d5d555429",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "73886d00a69e1463fb5f5090f9cac66bae5b513b69a9c7a7016253637f2e105e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "9803e967b7cf95b9316153aaa69e1e6359c040db32a54cf9c04672213491aa6c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b9ad011408f9e68a5cc5e4d39187c492868310076623ade6741c1b6be4e456f4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "ceaaa27e86116cc8d2c6207dd55ecf153fe4d62fc99280fca961369227552ebf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "3e656cba90a2d7311dcb99c31c99823da2986cf74085f0fbac5db124788adfd9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "462c296cee5317c9992fbfe01a62c3ee8a1598b6f6dcaf4889a8834148443635",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/inventory.md",
+          "sha256": "5fc941d7d1c9455fa16395ec0af446637cd858ef9c9318591d9a2d859106d236",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/inventory.md",
+          "sha256": "9faf729bf3531e95bb0460c28e181b0f16385db4b43ec3b0385200893fb4447c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/inventory.md",
+          "sha256": "ebe6c3417039c0574817eade5463c2eac6c209b6d9c55658264361eba701340c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "01b41e73a35225e4c5339c20703344f06ee5e260621a53327828212a27ebae5f",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "436a78c7f1e03ec746d14de5c9103d76041635463f9336cba1df4632337f57d3",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "b22fe138220e03027fa50a6c88a4f5bbf4f7960661f3b089bc341977143f8339",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "d812b9788a3cdf27ebb6ca6f8cfadabcd75ef073af65eb71d2b7951d18216e21",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "e3df92f45cdfeaae700c87dc9e1f3fcf36fa22f9f49ea865a081429fca3704a3",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_sha256": "7e23d168c41f74f52e22841a2340bd758e4bdddcaa332ae744a747871240003e",
+      "scope": "Fixed-sign nonnegative continuous optimum clips at zero when negative; discrete FP16 verification is separate; sign flip changes fixed-sign arm.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "2cc0c07dc3b19dc88034b4a8a63bf93fbacc1c9b6fa2a2545bfb69168b921a5a",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3c7b3bce4ec53e77c1e59fcf799a1cb6f5729f8e5d05c4f7e79abad686dea0fe",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b6c197e4bf7b4e1417e677f7806041790658943d4b4e45a5ef519c5fdfb3e8c0",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "f35b5d248b4c536571c81158e90a039f6a9e6087bf78a92b2862585c70405744",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "aaacebc5f86697691bcdada4526a322083894f561ca1ec81fbffe8c9dd047149",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "b86859fdedf42931f3af413e6c3f3a100d0e2e850078b33bc2ad3dda56d58fec",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "dd9d089665e84dcc7fdc417023dc2a7dd05a2e2ff1bec5c1f847d4826c1c6752",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "3e656cba90a2d7311dcb99c31c99823da2986cf74085f0fbac5db124788adfd9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_sha256": "1cf62d2a4b1f994b2ccf33852cdaeb3614d3157417e43268fca59650aabcee42",
+      "scope": "Triolet engine uses reduced vocabulary 80,000/128,000; only norms align with gain exception, not shortconv kernel or attention gates.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "1466d95c41319911fde5e5b361f0e07e27b9625a8a558256d366a5dba91c1794",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "32220f29b5afb331023bf09bfafa5769c06b2ed107981323b8d6038c6b903f4d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "354db050eb8e61fae92f6e95cc23728c17184961fe8a14d69a10fff989824a80",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3c7b3bce4ec53e77c1e59fcf799a1cb6f5729f8e5d05c4f7e79abad686dea0fe",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "6f68eeea26b9cf4f05ad1a3df92165b82d68818a111e2e4c2ecec5425ebb8445",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ab3d72ed5e3fa53877e2802aab070371c0de6797735fe57ed09893942a2c8dfa",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "d739a6f1a5db1c994b59d59a3788a89dd5db707e8436a4b2811553c0b833d078",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "63f16c18667d5e80bb36fe63a130c77830ee0900605df553b87f24be24150649",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "71f8d90ba267a437514279410072012a136560778d5d74c80652ee41c07faf2b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "b710a7830100e0d9ae3178166a80402e9aa4494b454f9e99c3c3309428227988",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "3e656cba90a2d7311dcb99c31c99823da2986cf74085f0fbac5db124788adfd9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/repair-candidates.md",
+          "sha256": "789537a30d749441ad116716cc179a8d4d00ffc66389c7925591a72f4fb44293",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "31bd9fc29687c7c090ffcfa2697c7400d50cb3769f011594e95cb07d62f23ae4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "45b7bc64f6bf09f15ebb2d98d72c08b5b8d9731e17f8a8e0b0e6fe2d09ff4087",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "a63ab7a877e9ec90c725d5ef289852fa8e45f4593aa37e7ea4da7e0cb7c1f976",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+      "scope": "Capped flips may be zero; equal-common-scale displacement formula is not a general grouped-scale guarantee.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "003578ea2e9f4033553b98d0388887a3839c6d82846ad1585617dec6532e2732",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "06a78f6856998bc3c1c1776883476a0f93eb693e297a45598f86f2ea90465b01",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "415e388407e3b159fc5d5a076753ecc0ebd0e1bf28b3c369b7b37357523e4232",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "891f1ce582974ae596a26664e5d0726ffb5501b35057b66fdb706f68182b996c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8b8657c497a48c1d9fae44d1352ac1a772f6ab09721b0a12b65b857a4a06d576",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "9f9facb87191bc1ca758cde16dd97a0fbc9c13a5e95995d68a68d9dc0c778a5b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "aafeb1edd5d6725a809ee2828e91d461055d37b0c4ac8477b3c6f10b2a827af7",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b3360fd9b6425cb7c20ded11c0b20e8e588c5b75c417375871c69bed4d7ce1a1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "dae955091a8cb8c5cdda2d84de6828c511e9832baeebe96a33a479c056dfd19f",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "eabb85dd7413ac82a100ff1b5b8c3644eae6177b5bac0c9a19326a8fa54e7c62",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "0300d2202f2bdbaa85f9bf6cd18f7e1f95c9dcbda1f2347ad7cfe7fa6bfaeedc",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2b9d8ee654e6e2ce621c985828d065fdec54295a661c168c05d88603fe458934",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "6b31e73e0bb2d33d20d4861b996881391a6963260aae95c7693ee922ab1fcb5e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "9ca8abb5b0e67098409bee5d44501d45ca5d763c6dcb86f8098f674ba198c4c0",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "baafda7d2b7f7552002f4358bedcd20957b852f1f036e8ed0f206eebb527f419",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "192370cf0f880b94d6e872bcc92656a2c54d86267144d56432b8881c6d21ae79",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "3c69e17ab208597299dcac8bab09c4e03a6c98181a82feda51cde022b6ac84b5",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b9ad011408f9e68a5cc5e4d39187c492868310076623ade6741c1b6be4e456f4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "efd5e0773056e7c3857ce50a14ee567af73ce1cb59b1b6f8fafe53b9954b54c8",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "2719accbbf2558da56d552883a3e5604bb431cda17f32f63344f1cb0365bce93",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "2d89e716412f141630f2c9e513813de4735fc309db0f1670d4c40967de96810e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "c47657ba6bdf3152b1833a574e0ec65380e9f45e9945f10b340d9cd4f627fa32",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "dafd3cdcbe89b94553d78a08b5acf10d90e6f85f9b0c292172d4b48dc45753f4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "f91c9b91113d7913a18bc8af4ad6c9779111645be5b0e0c06cf32629a683790c",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_sha256": "ea5b38b1968dd11e852755537978131e1823787f000953d74e703b0edf32c487",
+      "scope": "Conditional Gaussian displacement fit, group variance model and scale statistic; no unique history or additive movement budget.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "62390b36decd86d1a7cea6d602ed3a78715c73e3545e69c4cd6a6d6f67eaa317",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/specs/s2-fingerprint.md",
+          "sha256": "959ad216f1f15f7a23e6a935b14faa270ab1e1f419e24bf6b613be0d808ca1ef",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "74e37c9bc5198ab7649adb9efff815f6b5b0b97a7e6f84072feb4afcc6a5fec7",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_sha256": "7374c1e5fc8661ab3cae0eb3fc18430005bc921ccf23db0ba05ad01f6a50efab",
+      "scope": "Observed between-file score differences do not measure or bound repeat stochastic noise; device invariance is not established; Q1_0 group encoding does not verify an all-learned-tensor strict artifact; Ternary-Bonsai-4B is the non-thinking exception.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "2e42082ec01c25e028b7affc15301f17aa9673cdd56b2be785d05a7a0f19ad49",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "5d1b211898997e4942ebda2b27f89d94d7fd974cdd043fe843a552d9aacda888",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8018ce7676ca3afcaf255dda747ff7cbcbbc7fa7fc7638ebaaedbf55dc856f0c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ab3d72ed5e3fa53877e2802aab070371c0de6797735fe57ed09893942a2c8dfa",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        }
+      ]
     }
   ]
 }

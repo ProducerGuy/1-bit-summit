@@ -26,7 +26,7 @@ Three parts, two of them reviewed records:
 - The disposition register `research-citation-register.json` (reviewed): one
   row per (citing line, erratum) pair with the review outcome:
   NOT_AFFECTED (the note says why), CORRECTED (the quote, taken from the line,
-  states the corrected claim) or OPEN (the line still states the corrected
+  states the corrected claim) or OPEN (the line still states the superseded
   claim; the note gives the wording needed; validation fails while any pair is
   OPEN).
 
@@ -53,7 +53,7 @@ import re
 INDEX = "docs/plans/research-citation-register.json"
 AMENDMENTS = "docs/plans/research-amendments.json"
 LEDGER = "docs/plans/closure-ledger.md"
-SCHEMA = 2
+SCHEMA = 3
 # The closure ledger, generated crosswalk and reviewer prompt are not evidence
 # claims. They have their own checks.
 EXCLUDE = {"docs/plans/closure-ledger.md", "docs/plans/crosswalk.md", "docs/reviewer-prompt.md"}
@@ -68,6 +68,47 @@ REQUIRED = {
     "N18-03": {"batch-15-findings.md"},
 }
 REQUIRED_LABEL = "(consensus 19)"
+# The newly accepted corrections in Repair 21 must remain connected to
+# their closure-ledger obligations as well. Keep this independently reviewed
+# identity list, not a value inferred from a regenerated binding table.
+REQUIRED_REPAIR21 = {
+    ("N18-02", "batch-11-second-reviewer.md"): "(repair after consensus 20): historical range-reader",
+    ("N16-02", "bonsai-2-5-whitepaper-notes.md"): "(repair after consensus 20): lines 105 and 114",
+    ("N16-02", "batch-5-comparison.md"): "(Repair 21): the rank 2 forecast",
+}
+
+# Seven follow-up and six final archival corrections were also explicitly
+# bound in Repair 21. Their reviewed identities are obligations even when a
+# candidate ledger-binding table has omitted one. Use exact relative paths
+# because a final archival correction sits inside a support/replay directory.
+REQUIRED_REPAIR21_LATER = {
+    ("N16-02", "batch-1-findings.md", "follow-up"),
+    ("N16-02", "batch-2-findings.md", "follow-up"),
+    ("N20-05", "batch-2-findings.md", "follow-up"),
+    ("N16-02", "batch-3-comparison.md", "follow-up"),
+    ("N16-02", "batch-3-findings.md", "follow-up"),
+    ("N16-02", "batch-4-findings.md", "follow-up"),
+    ("N16-02", "batch-5-comparison.md", "follow-up"),
+    ("N20-05", "batch-10-second-reviewer.md", "final archival pass"),
+    ("N20-05", "batch-15-findings.md", "final archival pass"),
+    ("N20-05", "batch-5-findings.md", "final archival pass"),
+    ("N20-05", "batch-8-findings.md", "final archival pass"),
+    ("N16-02", "batch-8-findings.md", "final archival pass"),
+    ("N20-05", "integration-review-e4632b6-second-reviewer-support/replay/README.md",
+     "final archival pass"),
+}
+
+# Repair 23's append-only cross-record errata remain mandatory even if a
+# regenerated index or ledger omits a corrected record.
+REQUIRED_REPAIR23 = {
+    'batch-10-findings.md lines 128, 168 and 256, tied embedding precision': ('docs/research/batch-10-findings.md', 'lines 128, 168, 256'),
+    'batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales': ('docs/research/batch-11-recovery-comparison.md', 'lines 38, 72'),
+    'batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions': ('docs/research/batch-12-findings.md', 'lines 36, 68, 70'),
+    'batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement': ('docs/research/batch-9-findings.md', 'lines 13, 104-105, 107, 131-132, 147, 151'),
+    'fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model': ('docs/research/fingerprint-displacement-reading.md', 'lines 14–55 and 69–75'),
+    'pipette-quality-rows.md lines 3, 31–33, 37, 40 and 76, between-file differences and format scope': ('docs/research/pipette-quality-rows.md', 'lines 3, 31–33, 37, 40, 76'),
+}
+
 
 FILE_REF = re.compile(r"(?<![\w-])(?P<path>(?:[\w.-]+/)*[\w-]+\.md)\b")
 FILE_RANGE = re.compile(r"(?<![\w-])(?P<a>(?:[\w.-]+/)*(?P<fam>[a-z][\w]*(?:-[a-z][\w]*)*)-(?P<n>\d+)(?P<suf>(?:-[\w-]+)?)\.md)`?\s+to\s+`?(?P<b>(?:[\w.-]+/)*(?P=fam)-(?P<m>\d+)(?P=suf)\.md)")
@@ -253,6 +294,29 @@ def refs(text, record, map_convention=False):
     return sorted(out)
 
 
+def claim_context(content, index):
+    """Bounded local context; this is a revision guard, not a semantic proof.
+
+    Table rows use their column headings and preamble, not other independent
+    rows. Other lines use their closest non-blank predecessor and successor.
+    The nearest section heading and the resolved source routing are tracked
+    separately. A reviewer still checks meaning, including farther context.
+    """
+    row = content[index]
+    if row.startswith("|"):
+        start = index
+        while start and content[start-1].startswith("|"):
+            start -= 1
+        before = next((x for x in reversed(content[:start]) if x.strip()), "")
+        context = [before, content[start]]
+    else:
+        context = [
+            next((x for x in reversed(content[:index]) if x.strip()), ""),
+            next((x for x in content[index+1:] if x.strip()), ""),
+        ]
+    return digest(encode(json.dumps(context, ensure_ascii=False)))
+
+
 def census(root):
     r = records(root)
     # Numbered research sources resolve through PLAN's bibliography, a range
@@ -266,8 +330,8 @@ def census(root):
     result = []
     for p in operative(root):
         rel = p.relative_to(root).as_posix()
-        counts = Counter(); heading = ""
-        for no, line in enumerate(lines(p), 1):
+        counts = Counter(); heading = ""; content = lines(p)
+        for no, line in enumerate(content, 1):
             if line.startswith("#"): heading = line
             targets = set(refs(line, r, rel == "docs/plans/map-track.md"))
             cited = {int(x) for x in SOURCE.findall(line)}
@@ -279,7 +343,7 @@ def census(root):
             if not targets: continue
             h = digest(encode(line)); counts[h] += 1
             result.append({"file": rel, "line": no, "heading": heading, "sha256": h,
-                           "occurrence": counts[h], "text": line, "research": sorted(targets),
+                           "occurrence": counts[h], "text": line, "context_sha256": claim_context(content, no-1), "research": sorted(targets),
                            "source_numbers": nums})
     return result
 
@@ -395,7 +459,7 @@ def is_str(x): return type(x) is str
 def is_strs(x): return type(x) is list and all(type(v) is str for v in x)
 
 
-CITATION_KEYS = {"file", "line", "heading", "sha256", "occurrence", "text", "research", "source_numbers"}
+CITATION_KEYS = {"file", "line", "heading", "sha256", "occurrence", "text", "context_sha256", "research", "source_numbers"}
 AMENDMENT_KEYS = {"research", "line", "end", "sha256", "context_sha256", "text", "corrects", "stale"}
 CORRECTS_KEYS = {"record", "place", "statement"}
 PAIR_KEYS = {"file", "line", "citation_sha256", "occurrence", "research", "erratum_line", "erratum_sha256",
@@ -436,6 +500,7 @@ def check_amendments(root, amendments):
             raise FR330Error("FR330_ERRATUM_CHANGED", f"{where} text differs from the reviewed block")
         raise FR330Error("FR330_ERRATUM_MISSING", f"registered erratum {where} is not in the archive")
     seen = {}
+    identities = set()  # pair keys address errata by record and text digest
     for a in rows:
         key = (a["research"], a["line"])
         if key in seen: raise FR330Error("FR330_DUPLICATE_AMENDMENT", f"{key[0]}:{key[1]}")
@@ -445,6 +510,11 @@ def check_amendments(root, amendments):
         text, ctx = block(content, a["line"], a["end"])
         if a["sha256"] != digest(encode(text)):
             raise FR330Error("FR330_ERRATUM_CHANGED", f"{key[0]}:{key[1]} sha256 differs from the reviewed block")
+        identity = (a["research"], a["sha256"])
+        if identity in identities:
+            raise FR330Error("FR330_DUPLICATE_AMENDMENT",
+                             f"{key[0]}:{key[1]}: repeated text identity; combine related corrected places in one block")
+        identities.add(identity)
         if a["context_sha256"] != digest(encode(ctx)):
             raise FR330Error("FR330_ERRATUM_CONTEXT_CHANGED", f"{key[0]}:{key[1]}")
         if not a["corrects"]:
@@ -494,7 +564,7 @@ def validate(root, register, amendments, required=None):
         if type(row) is not dict or set(row) != CITATION_KEYS:
             raise FR330Error("FR330_CITATION_SCHEMA", f"citation row {i+1}: keys")
         if not (is_str(row["file"]) and is_int(row["line"]) and is_str(row["heading"]) and is_str(row["sha256"])
-                and is_int(row["occurrence"]) and is_str(row["text"]) and is_strs(row["research"])
+                and is_int(row["occurrence"]) and is_str(row["text"]) and is_str(row["context_sha256"]) and is_strs(row["research"])
                 and type(row["source_numbers"]) is list and all(is_int(n) for n in row["source_numbers"])):
             raise FR330Error("FR330_CITATION_SCHEMA", f"citation row {i+1}: types")
     current = census(root)
@@ -580,6 +650,49 @@ def check_bindings(root, bindings, errata, expected, required):
                 raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {name}")
 
 
+    if required is REQUIRED:
+        for (i, name), marker in sorted(REQUIRED_REPAIR21.items()):
+            selected = {(i, e["research"], e["sha256"]) for e in errata
+                        if Path(e["research"]).name == name and marker in e["text"].splitlines()[0]}
+            if not selected or not selected <= got:
+                raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {name}: {marker}")
+
+        for i, rel, stage in sorted(REQUIRED_REPAIR21_LATER):
+            record = "docs/research/" + rel
+            marker = f"## Erratum (Repair 21 {stage}):"
+            selected = {(i, e["research"], e["sha256"]) for e in errata
+                        if e["research"] == record and e["text"].startswith(marker)}
+            if not selected or not selected <= got:
+                raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+
+
+        # The Repair 22 archival precision correction is another reviewed,
+        # mandatory N20-05 binding; removing it must not be made to look valid.
+        record = "docs/research/second-reviewer-repair-22.md"
+        marker = "## Erratum (Repair 22): batch-3-findings.md line 244, embedding/output precision"
+        matches = [e for e in errata
+                   if e["research"] == record and e["text"].startswith(marker)]
+        selected = {("N20-05", e["research"], e["sha256"]) for e in matches}
+        if not selected or not selected <= got:
+            raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
+        if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [("docs/research/batch-3-findings.md", "line 244")]:
+            raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
+
+        record = "docs/research/second-reviewer-completion-23.md"
+        for subject, scope in sorted(REQUIRED_REPAIR23.items()):
+            marker = "## Erratum (Repair 23): " + subject
+            matches = [e for e in errata
+                       if e["research"] == record and e["text"].startswith(marker)]
+            selected = {("N20-05", e["research"], e["sha256"]) for e in matches}
+            if not selected or not selected <= got:
+                raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
+            # The reviewed source and place are obligations too. Rebuilding
+            # the census and binding reuses around a different target does
+            # not demonstrate that the actual corrected source was reviewed.
+            if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [scope]:
+                raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
+
+
 def check(root):
     """Suite entry point: validate the repository's own registers."""
     root = Path(root)
@@ -597,7 +710,7 @@ def candidate(root, prior_register=None, prior_amendments=None):
     cites = census(root)
     olds = defaultdict(list)
     for o in (prior_amendments or {}).get("amendments", []): olds[o["research"]].append(o)
-    used = set(); errata = []
+    used = set(); errata = []; unchanged_reviewed_errata = set()
     for a in amendment_census(root):
         content = lines(root/a["research"])
         for o in olds[a["research"]]:
@@ -612,6 +725,8 @@ def candidate(root, prior_register=None, prior_amendments=None):
                     # names it until a reviewer re-records it.
                     if digest(encode(ctx)) == o.get("context_sha256"):
                         a = dict(o, line=a["line"], end=end)
+                        if o["corrects"]:
+                            unchanged_reviewed_errata.add((a["research"], a["sha256"]))
                     else:
                         a = dict(o, line=a["line"], end=end, context_sha256=digest(encode(ctx)),
                                  corrects=[], stale=[])
@@ -622,9 +737,24 @@ def candidate(root, prior_register=None, prior_amendments=None):
     errata += [o for rec in olds.values() for o in rec if id(o) not in used]
     old_pairs = {(r["file"], r["citation_sha256"], r["occurrence"], r["research"], r["erratum_sha256"]): r
                  for r in (prior_register or {}).get("disposition", [])}
+    # A citation's text hash is not its full reviewed meaning: headings
+    # qualify the claim and source-number resolution can change independently
+    # of the line. Require the reviewed routing and heading as well.
+    citation_key = lambda r: (r["file"], r["sha256"], r["occurrence"])
+    citation_scope = lambda r: (r["heading"], r["research"], r["source_numbers"], r.get("context_sha256"))
+    old_scopes = {citation_key(r): citation_scope(r)
+                  for r in (prior_register or {}).get("citations", [])}
+    new_scopes = {citation_key(r): citation_scope(r) for r in cites}
     rows = []
     for key, exp in sorted(expected_pairs(cites, errata).items()):
         o = old_pairs.get(key)
+        # Review of a citation/erratum pair also depends on the reviewed
+        # correction's unchanged context. A re-reviewed amendment cannot
+        # silently reauthorize its stale citation dispositions.
+        if o and (old_scopes.get(key[:3]) != new_scopes[key[:3]]
+                  or o["via"] != exp["via"]
+                  or key[3:] not in unchanged_reviewed_errata):
+            o = None
         rows.append({"file": key[0], "line": exp["line"], "citation_sha256": key[1], "occurrence": key[2],
                      "research": key[3], "erratum_line": exp["erratum_line"], "erratum_sha256": key[4],
                      "via": exp["via"], "outcome": o["outcome"] if o else PENDING,

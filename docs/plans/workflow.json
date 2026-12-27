@@ -3034,7 +3034,9 @@
     "readD",
     "teacherQ"
    ],
-   "out": [],
+   "out": [
+    "parent_measurement_qwen"
+   ],
    "ra": [
     "RA_map"
    ],
@@ -10753,10 +10755,6 @@
     },
     {
      "need": "pass",
-     "on": "B3"
-    },
-    {
-     "need": "pass",
      "on": "A4.4spec"
     },
     {
@@ -10795,10 +10793,6 @@
     },
     {
      "need": "pass",
-     "on": "B3"
-    },
-    {
-     "need": "pass",
      "on": "CALIB_T"
     },
     {
@@ -10822,10 +10816,6 @@
     {
      "need": "pass",
      "on": "A1.2layout"
-    },
-    {
-     "need": "pass",
-     "on": "B3"
     },
     {
      "need": "pass",
@@ -12575,7 +12565,7 @@
     },
     {
      "need": "pass",
-     "on": "F0"
+     "on": "F0parent"
     },
     {
      "need": "pass",
@@ -12638,6 +12628,14 @@
     },
     {
      "need": "pass",
+     "on": "CHILD.lfm2.struct"
+    },
+    {
+     "need": "pass",
+     "on": "B13.lfm2.struct"
+    },
+    {
+     "need": "pass",
      "on": "AUDIT_AUTH_LFM"
     },
     {
@@ -12677,6 +12675,14 @@
     {
      "need": "pass",
      "on": "CHILD.lfm3.locks"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.lfm3.struct"
+    },
+    {
+     "need": "pass",
+     "on": "B13.lfm3.struct"
     },
     {
      "need": "pass",
@@ -12722,6 +12728,14 @@
     },
     {
      "need": "pass",
+     "on": "CHILD.qwen.struct"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
      "on": "AUDIT_AUTH"
     },
     {
@@ -12764,6 +12778,14 @@
     },
     {
      "need": "pass",
+     "on": "CHILD.relboole.struct"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
+    },
+    {
+     "need": "pass",
      "on": "AUDIT_AUTH"
     },
     {
@@ -12803,6 +12825,14 @@
     {
      "need": "pass",
      "on": "CHILD.relprism.locks"
+    },
+    {
+     "need": "pass",
+     "on": "CHILD.relprism.struct"
+    },
+    {
+     "need": "pass",
+     "on": "B3"
     },
     {
      "need": "pass",
@@ -17740,10 +17770,6 @@
     },
     {
      "need": "pass",
-     "on": "B3"
-    },
-    {
-     "need": "pass",
      "on": "PLAN_CLOSED"
     }
    ],
@@ -19706,6 +19732,10 @@
     },
     {
      "need": "done",
+     "on": "A4.1cov"
+    },
+    {
+     "need": "done",
      "on": "A4.4arm0"
     },
     {
@@ -20076,7 +20106,7 @@
     }
    ],
    "kind": "receipt",
-   "what": "fixed-schema status-free receipt of lfm3 (to the next family's primary score and this family's comparator, floor and audit scores)"
+   "what": "fixed-schema status-free receipt of lfm3 (to this family's comparator, floor and audit scores)"
   },
   "RECIPE_SEL": {
    "deps": [

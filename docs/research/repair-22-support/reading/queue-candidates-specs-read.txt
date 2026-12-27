@@ -1,0 +1,24 @@
+# Supporting reviewer: literal read of queue, candidates and specifications
+
+All six exact final replay v2 frozen files below were read line by line in ordered contiguous chunks; hashes checked before and after. No frozen edits, no model jobs.
+
+| Source | Full line coverage | Bytes | SHA-256 |
+|---|---|---:|---|
+| `docs/research-queue.md` | 1–120 | 23220 | `28b6674a446a0a11d6543792cfc000743a909dcc08d2aa70ffc5a139553496a8` |
+| `docs/repair-candidates.md` | 1–103 | 19165 | `853c2347e5b630c0c9ccf818493a1cfeed0f2b1878c112c3397ddbd1db41f438` |
+| `docs/specs/s1-tool-data-screen.md` | 1–149 | 19233 | `267a82a7985f731166d56abbf9e646ce3509bd6574753fe3f1d503ff64ee2930` |
+| `docs/specs/s2-fingerprint.md` | 1–148 | 19724 | `6932b508fe6ec43b62703dae7bc7c61890008f1ea660ef0c8f10e8c904cadbcd` |
+| `docs/specs/s3-grouping-ceiling.md` | 1–109 | 11731 | `10b53ee4f24cc61f38d2d0389f71210afcceb4046d0b04ad6aa4a574b0405b9d` |
+| `docs/specs/s4-damage-map.md` | 1–198 | 32452 | `2b405cb8fdee7a3bef3849b98facbf473de514931a84094d4619f6c8f5990dd3` |
+
+
+## Adjudications
+
+- Queue: line 79's C111 'is settled on paper inside the A3 specifications' describes where it is to be done, not a completed paper decision. PLAN.md line 1101 actually says Open and names five settings; conversion-track.md 389 says each specification is written and reviewed before its run and C111 settled inside it, 409–415 names alternatives and future settings. Queue line 96 Open is correct, and 117 includes it in open rows. Optional clarity only: 'is to be settled on paper'. Queue l11 delegates execution to track plans and l79/96 say S4 adds a later arm, gates nothing.
+- Repair candidates: the memo is explicitly historical and nonoperational (3, 42, 86), no protected ruler results drive current selection. The historical proof sequence (92–94) is not operative.
+- S1: all-ten exclusion and exact restricted port (9, 105, 109, 123–127, 135, 142), independent controls and campaign-specific permissions preserve the current plan. BFCL-specific numerical thresholds are conservative escalation diagnostics, never a waiver.
+- S2: independent package domains, actual coordinates, dtype distinction and separate ratios; no training-history inference from fingerprint alone (29–39, 53, 100, 105, 130). Narrow stale reference: line 110 names current ranked-work rank 2 as 55%, while ranked-work 12/45 explicitly withdraw 55% to 53%; line 111 also uses the obsolete baseline as the hypothetical forecast. Because the two conditional numbers are historical judgments, do not reprice them from 53%; label them historical at that older reference, without changing the scientific priority or acceptance rule. Conversion-track.md 394 has the same 55% stale cross-reference; either remove the number or reference 53%. No new experiment, ledger group, or forecast implied by the correction.
+- S3: finite search and original-coordinate weighting, exact legal vs relaxed transforms, synthetic null and counterexample, and no functional result inferred from weight error (9, 47–50, 65–77, 85–92, 107). No demonstrated live conflict.
+- S4: own release/parent and shared strict RTN control, D-only split and exclusions, explicit effect vs source localization, balanced rotated letter-score null, frozen positive and negative controls, optional science stratum without waiving all-ten protection (19–39, 70–73, 145, 157, 186). No demonstrated live conflict.
+
+This is source-reading coverage, not independent external reconstruction of historical references.

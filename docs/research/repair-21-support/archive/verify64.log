@@ -1,0 +1,11 @@
+code 7 / 7 files 37212 lines 1341689 bytes
+history_a 131 / 131 files 15086 lines 2002168 bytes
+history_b 126 / 126 files 16500 lines 1999195 bytes
+history_c 158 / 158 files 17346 lines 2003331 bytes
+research_a 150 / 150 files 14506 lines 1752223 bytes
+research_b 79 / 79 files 11874 lines 1687430 bytes
+root 31 / 31 files 5540 lines 1105467 bytes
+Archive files assigned 682 of 682
+Total 118064 lines; 11891503 bytes
+Complete 682 / 682
+PASS: exact source bytes and complete nonoverlapping declared ranges.

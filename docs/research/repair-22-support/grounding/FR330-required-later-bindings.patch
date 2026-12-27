@@ -1,0 +1,46 @@
+--- a/docs/plans/research_citations.py
++++ b/docs/plans/research_citations.py
+@@ -77,6 +77,28 @@
+     ("N16-02", "batch-5-comparison.md"): "(Repair 21): the rank 2 forecast",
+ }
+ 
++# Seven follow-up and six final archival corrections were also explicitly
++# bound in Repair 21. Their reviewed identities are obligations even when a
++# candidate ledger-binding table has omitted one. Use exact relative paths
++# because a final archival correction sits inside a support/replay directory.
++REQUIRED_REPAIR21_LATER = {
++    ("N16-02", "batch-1-findings.md", "follow-up"),
++    ("N16-02", "batch-2-findings.md", "follow-up"),
++    ("N20-05", "batch-2-findings.md", "follow-up"),
++    ("N16-02", "batch-3-comparison.md", "follow-up"),
++    ("N16-02", "batch-3-findings.md", "follow-up"),
++    ("N16-02", "batch-4-findings.md", "follow-up"),
++    ("N16-02", "batch-5-comparison.md", "follow-up"),
++    ("N20-05", "batch-10-second-reviewer.md", "final archival pass"),
++    ("N20-05", "batch-15-findings.md", "final archival pass"),
++    ("N20-05", "batch-5-findings.md", "final archival pass"),
++    ("N20-05", "batch-8-findings.md", "final archival pass"),
++    ("N16-02", "batch-8-findings.md", "final archival pass"),
++    ("N20-05", "integration-review-e4632b6-second-reviewer-support/replay/README.md",
++     "final archival pass"),
++}
++
++
+ FILE_REF = re.compile(r"(?<![\w-])(?P<path>(?:[\w.-]+/)*[\w-]+\.md)\b")
+ FILE_RANGE = re.compile(r"(?<![\w-])(?P<a>(?:[\w.-]+/)*(?P<fam>[a-z][\w]*(?:-[a-z][\w]*)*)-(?P<n>\d+)(?P<suf>(?:-[\w-]+)?)\.md)`?\s+to\s+`?(?P<b>(?:[\w.-]+/)*(?P=fam)-(?P<m>\d+)(?P=suf)\.md)")
+ # Numbers after a batch, consensus or rulings name: one number or a range
+@@ -624,6 +646,14 @@
+             if not selected or not selected <= got:
+                 raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {name}: {marker}")
+ 
++        for i, rel, stage in sorted(REQUIRED_REPAIR21_LATER):
++            record = "docs/research/" + rel
++            marker = f"## Erratum (Repair 21 {stage}):"
++            selected = {(i, e["research"], e["sha256"]) for e in errata
++                        if e["research"] == record and e["text"].startswith(marker)}
++            if not selected or not selected <= got:
++                raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
++
+ 
+ def check(root):
+     """Suite entry point: validate the repository's own registers."""

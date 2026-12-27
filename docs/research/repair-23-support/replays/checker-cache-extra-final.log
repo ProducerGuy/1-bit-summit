@@ -1,0 +1,17 @@
+REFUSED reviewed-dependencies.tsv whitespace drift : schema: reviewed register reviewed-dependencies.tsv: empty field or wrong field count
+RESTORED reviewed-dependencies.tsv whitespace drift entire issued fields match
+REFUSED reviewed-operands.tsv whitespace drift : schema: reviewed register reviewed-operands.tsv: empty field or wrong field count
+RESTORED reviewed-operands.tsv whitespace drift entire issued fields match
+REFUSED reviewed-scopes.tsv whitespace drift : schema: reviewed register reviewed-scopes.tsv: empty field or wrong field count
+RESTORED reviewed-scopes.tsv whitespace drift entire issued fields match
+REFUSED reviewed-source-claims.tsv whitespace drift : reviewed register reviewed-source-claims.tsv changed without a recorded amendment (contract.sha256)
+RESTORED reviewed-source-claims.tsv whitespace drift entire issued fields match
+REFUSED catalogue.py removed : schema: catalogue.py is missing
+RESTORED catalogue.py removed entire issued fields match
+REFUSED contract.py removed : schema: contract.py is missing
+RESTORED contract.py removed entire issued fields match
+REFUSED contract.sha256 removed : schema: contract.sha256 is missing
+RESTORED contract.sha256 removed entire issued fields match
+REFUSED contract edit plus matching freshly recorded digest : loaded contract.py differs from its current bytes; reload the checker
+RESTORED contract edit plus matching freshly recorded digest entire issued fields match
+TOTAL 16 expected observations

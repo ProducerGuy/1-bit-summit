@@ -1,0 +1,21 @@
+# P8 remaining co-mention inventory: supporting reviewer literal review
+
+## Exact scope and method
+
+The supporting reviewer literally read all 326 remaining records carrying the tool-emitted `co_mention_only` classification, including every returned excerpt, from the Repair 22 evidence export (not the 330-row Repair 20 starting set). Export snapshot: `docs/research/repair-22-support/grounding/evidence-modes-final.tsv`, SHA-256 `6dae4a0bf30ee671ecad569cf262c5e42d9fb54adeee638a9c662bb855f3c32d`, 4,037 lines including header, 1,079,997 bytes. The mechanical selection only retained the rows with the tool's emitted classification; it did not infer or change any class, dependency, or direction. The selected inventory retained all row fields plus original export line number, in original order. Its SHA-256 is `1f3af3fd66c183665bc270e095ed6bdc8f2dda962921b20f74e4b2fb2d89d716`, 326 lines, 112,235 bytes. All inventory ranges were displayed and read without truncation: 1–30, 31–60, 61–90, 91–120, 121–150, 151–180, 181–210, 211–240, 241–270, 271–300, 301–326. Export data total 4,036 records: 3,017 directed clause/rule, 693 declared scope, 326 co-mention. These are tool-evidence categories, not a scientific correctness score.
+
+## Review result
+
+No concrete unsupported or reversed relation was demonstrated during this inventory review, and none was manually relabelled. This is not a claim that every remaining graph edge has separately received exhaustive source-level proof. Especially the compressed generic-template excerpts are weak in isolation; the distinction is preserved. The reviewer checked each displayed relation for source plausibility, stage/family identity, role, floor, and operand type, and followed concerning or generic excerpts back to surrounding source text. Examples:
+
+- Map B11 lines 445–449 (read as full paragraphs) establish the per-child/family exact bytes, admitted D, child's own floor, separate same-family parent floor, role locks, hypothesis/discovery, test results, role inventory and complete set, closed site universe, site closures, joint closure, native structure, held-out D, wiring model task, and complete wiring/site/joint/path/gauge join. The common generic-template pointer explains repeated excerpts in child dependencies (inventory rows 56–175) and child operands (251–325); it does not independently establish direction from every short excerpt. No cross-family or substituted floor use was found in these rows.
+- Conversion A1.3 line 231 explicitly states F0tern rests on F0parent with the corresponding configuration check and runtime preflight; the excerpt mainly discusses import, but the full paragraph supports the F0tern check/preflight links (rows 178–179). Line 244 makes the distinct ternary scoring lock and released comparator locks explicit.
+- Conversion A5 lines 639–647, read in full, state the F2 frozen recipe and per-family pin, layout, independently typed family initializer and component-port requirements, conditional calibrated start, and family-specific integrity/receipt scope. The generic port listing at line 639 is a weak excerpt, not evidence of unrelated family dependencies; rows 194–195 and 224–233 follow this same-family contract.
+- Conversion A4.7 lines 607–619 include line 614's explicit selector dependency on that candidate's valid terminal record and separate fresh panel/lock, floor and authorization. This supplies the actual relationship behind row 222's shared-rules excerpt.
+- The final inventory retains conversion, map and shared-rules co-mention rows; none was elevated to a directed category based on this narrative. No new constraint, graph correction or model execution was introduced.
+
+Separate from this P8 inventory, previously reported stale historical rank-2 forecast crossreferences have been addressed by the implementing reviewer; the exact changed conversion citation/erratum context received its own NOT_AFFECTED disposition. That prose-only change does not itself authorize changing the P8 evidence classifications.
+
+## Limits
+
+Complete literal read of this 326-record selected inventory and each tool-returned excerpt, not fresh full read of the entire 4,036-record export and not a substitute for source reading or independent audit of each edge. No convergence claim and no edits to frozen repository.

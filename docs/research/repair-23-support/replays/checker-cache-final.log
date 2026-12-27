@@ -1,0 +1,14 @@
+Repair23 green baseline schedule 687
+Repair23 green research-amendments.json changed DECLARATION: reviewed register research-amendments.json changed without a recorded amendment (contract.sha256)
+Repair23 green research-amendments.json restored positive control
+Repair23 green research-citation-register.json changed DECLARATION: reviewed register research-citation-register.json changed without a recorded amendment (contract.sha256)
+Repair23 green research-citation-register.json restored positive control
+Repair23 green contract.sha256 changed DECLARATION: contract changed without a recorded amendment (contract.sha256)
+Repair23 green contract.sha256 restored positive control
+Repair23 green contract.py changed DECLARATION: contract changed without a recorded amendment (contract.sha256)
+Repair23 green contract.py restored positive control
+Repair23 green catalogue.py changed DECLARATION: loaded catalogue.py differs from its current bytes; reload the checker
+Repair23 green catalogue.py restored positive control
+Repair23 green research-amendments.json removed DECLARATION: schema: reviewed register research-amendments.json is missing
+Repair23 green research-amendments.json restored positive control
+new 12 expected observations

@@ -1,0 +1,9 @@
+15 read-manifest exact hashes, bytes and lines reconcile
+batch-5-findings.md 40 append-only correction verified
+batch-8-findings.md 27 append-only correction verified
+batch-8-findings.md 235 append-only correction verified
+batch-15-findings.md 249 append-only correction verified
+batch-10-second-reviewer.md 158 append-only correction verified
+batch-10-second-reviewer.md 275 append-only correction verified
+integration-review-e4632b6-second-reviewer-support/replay/README.md 5 append-only correction verified
+polynomial, signed-encoding, divisor and mismatched-size witnesses pass; I25 distinction explicit

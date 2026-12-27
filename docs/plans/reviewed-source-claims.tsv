@@ -37,3 +37,15 @@ FR318-arm	conversion-track.md	from a stage certificate (STAGE_CERT) issued by A4
 FR317-optional-parent-prism	map-track.md	neither first view reads or waits for B4p's parent measurement	B4d	no-ancestor	B4p
 FR317-optional-parent-boole	map-track.md	neither first view reads or waits for B4p's parent measurement	B4d.boole	no-ancestor	B4p
 FR317-optional-parent-freeze	map-track.md	it neither reads nor waits for B4p	B13freeze	no-ancestor	B4p
+P7-path-lfm2-child	map-track.md	B10model.lfm2 reads CHILD.lfm2.struct and B13.lfm2.struct	B10model.lfm2	pass	CHILD.lfm2.struct
+P7-path-lfm2-parent	map-track.md	B10model.lfm2 reads CHILD.lfm2.struct and B13.lfm2.struct	B10model.lfm2	pass	B13.lfm2.struct
+P7-path-lfm3-child	map-track.md	B10model.lfm3 reads CHILD.lfm3.struct and B13.lfm3.struct	B10model.lfm3	pass	CHILD.lfm3.struct
+P7-path-lfm3-parent	map-track.md	B10model.lfm3 reads CHILD.lfm3.struct and B13.lfm3.struct	B10model.lfm3	pass	B13.lfm3.struct
+P7-path-qwen-child	map-track.md	B10model.qwen reads CHILD.qwen.struct and B3	B10model.qwen	pass	CHILD.qwen.struct
+P7-path-qwen-parent	map-track.md	B10model.qwen reads CHILD.qwen.struct and B3	B10model.qwen	pass	B3
+P7-path-relboole-child	map-track.md	B10model.relboole reads CHILD.relboole.struct and B3	B10model.relboole	pass	CHILD.relboole.struct
+P7-path-relboole-parent	map-track.md	B10model.relboole reads CHILD.relboole.struct and B3	B10model.relboole	pass	B3
+P7-path-relprism-child	map-track.md	B10model.relprism reads CHILD.relprism.struct and B3	B10model.relprism	pass	CHILD.relprism.struct
+P7-path-relprism-parent	map-track.md	B10model.relprism reads CHILD.relprism.struct and B3	B10model.relprism	pass	B3
+P4-audit-lock	map-track.md	AUDITSCORE.qwen rests on F0parent	AUDITSCORE.qwen	pass	F0parent
+P7-P0cov-account	conversion-track.md	the required covariance start P0cov (A4.1cov)	RACE_COMPLETE	done	A4.1cov

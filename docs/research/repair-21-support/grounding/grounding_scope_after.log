@@ -1,0 +1,20 @@
+baseline positive controls: 4025 of 4025 grounded; 0 ungrounded
+X5.lfm3 A1.3parent REFUSED None
+X5.lfm2 A5.lfm3.score REFUSED None
+X5.relboole A1.3rel.prism REFUSED None
+X5 A6.freshscore.T4 REFUSED None
+X5 A1.3parent REFUSED None
+INIT.race.arm0 ENG_PIN REFUSED None
+INIT.race.arm0 PROXY_PIN REFUSED None
+INIT.lfm2 A1.1 REFUSED None
+INIT.A3.1 F2 REFUSED None
+INIT.race.arm0 REPL_TARGET.T5b REFUSED None
+INIT.lfm2 REC_SEL.prism REFUSED None
+INIT.early X4_READY REFUSED None
+INIT.race.einit START_SEL REFUSED None
+INIT.conf FAM_LOCK.lfm3 REFUSED None
+CHILD.qwen.struct CHILD.qwen.struct REFUSED None
+INIT.early A1.1 WEAK CO-MENTION (P8 only; not directional evidence) ('conversion-track.md#A3.3', ('clause-undirected', 'conversion-track.md:429', "figuration check (A2.1cfg.prism), its verified initializer (INIT.early, from PrismML's verified import under that lock), the pinned effective teacher that scores each prefix (A1.1) and its admitted on-policy batches (graph node A3.3early);"))
+A4.4armRaw TDATA.race.teacher REFUSED None
+STRONG FALSE ACCEPTS: 0 of 17
+WEAK CO-MENTIONS: 1 of 17

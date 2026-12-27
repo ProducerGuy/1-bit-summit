@@ -1,0 +1,15 @@
+REFUSED source ## Erratum (Repair 23): batch-10-findings.md lines 128, 168 and 256, tied embedding precision FR330_LEDGER_CORRECTION_SCOPE
+REFUSED place ## Erratum (Repair 23): batch-10-findings.md lines 128, 168 and 256, tied embedding precision FR330_LEDGER_CORRECTION_SCOPE
+REFUSED source ## Erratum (Repair 23): batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales FR330_LEDGER_CORRECTION_SCOPE
+REFUSED place ## Erratum (Repair 23): batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales FR330_LEDGER_CORRECTION_SCOPE
+REFUSED source ## Erratum (Repair 23): batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions FR330_LEDGER_CORRECTION_SCOPE
+REFUSED place ## Erratum (Repair 23): batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions FR330_LEDGER_CORRECTION_SCOPE
+REFUSED source ## Erratum (Repair 23): batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement FR330_LEDGER_CORRECTION_SCOPE
+REFUSED place ## Erratum (Repair 23): batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement FR330_LEDGER_CORRECTION_SCOPE
+REFUSED source ## Erratum (Repair 23): fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model FR330_LEDGER_CORRECTION_SCOPE
+REFUSED place ## Erratum (Repair 23): fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model FR330_LEDGER_CORRECTION_SCOPE
+REFUSED source ## Erratum (Repair 23): pipette-quality-rows.md lines 3, 31–33, 37, 40 and 76, between-file differences and format scope FR330_LEDGER_CORRECTION_SCOPE
+REFUSED place ## Erratum (Repair 23): pipette-quality-rows.md lines 3, 31–33, 37, 40 and 76, between-file differences and format scope FR330_LEDGER_CORRECTION_SCOPE
+REFUSED source ## Erratum (Repair 22): batch-3-findings.md line 244, embedding/output precision FR330_LEDGER_CORRECTION_SCOPE
+REFUSED place ## Erratum (Repair 22): batch-3-findings.md line 244, embedding/output precision FR330_LEDGER_CORRECTION_SCOPE
+TOTAL 14 expected redirected-source/place binding refusals

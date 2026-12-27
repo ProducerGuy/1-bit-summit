@@ -1,0 +1,4 @@
+TERMINAL_REASONS None refused TypeError None argument of type 'NoneType' is not iterable
+TERMINAL_REASONS {'fabricated', 'registered_operational', 'owner_stop', 'cancellation'} accepted [('DISP.lfm2', 'OPERATIONAL')]
+FORCED_VALUES None refused TypeError None argument of type 'NoneType' is not iterable
+FORCED_VALUES {'OPERATIONAL', 'INCONCLUSIVE', 'UNAVAILABLE', 'fabricated', 'TECH', 'FAIL', 'BLOCKED', 'PASS'} refused RuntimeError None the simulator issued a malformed schedule: its statuses are not graph nodes mapped to the status words their kinds issue

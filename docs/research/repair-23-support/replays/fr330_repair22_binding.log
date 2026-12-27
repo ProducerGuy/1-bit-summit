@@ -1,0 +1,5 @@
+positive {'citations': 458, 'errata': 154, 'pairs': 2787, 'outcomes': {'CORRECTED': 168, 'NOT_AFFECTED': 2619}, 'bindings': 32}
+PASS delete new correction binding only FR330_LEDGER_CORRECTION_MISSING
+PASS delete one reviewed reuse from binding only FR330_LEDGER_REUSE_MISSING
+PASS remove one source-pair review FR330_UNREVIEWED
+3/3 new archival correction attacks refused

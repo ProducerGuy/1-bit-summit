@@ -1,0 +1,4 @@
+ID 0 | docs/trials.md:63
+- By the reviewers' rulings of round 1 (26 November 2026), M2's original single arm, which trained group scales and normalization gains together, mixed two causes. M2 is therefore split into three drafts: scales alone with gains frozen, gains alone, and both (`research/rulings-1-comparison.md`).
+docs/research/rulings-1-comparison.md:152
+**Erratum (consensus 18).** Line 73: the GSM8K threshold is above -1.2, not -1.3.

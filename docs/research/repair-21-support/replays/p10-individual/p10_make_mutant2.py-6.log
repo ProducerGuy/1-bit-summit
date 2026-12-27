@@ -1,0 +1,6 @@
+== p10_make_mutant2.py:6
+applied 1 edit(s)
+990 checks, 990 passed. Static and synthetic only; no model was run.
+exit 0; traceback: none
+MUTANT EQUIVALENT (survives alone, as recorded)
+SPECS BAD: 0 

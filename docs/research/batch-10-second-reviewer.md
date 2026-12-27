@@ -626,3 +626,8 @@ Section 5A (lines 565 to 609) presents its snippet as a header acquisition proto
 ## Erratum (consensus 20): DF-SSM gross bits per weight
 
 Line 539's "effective 16/9.67~1.66 gross bpw" should be 1.65: 16 / 9.67 = 1.6546, and 16 x 278 / 2688 = 1.6548.
+
+
+## Erratum (Repair 21 final archival pass): lines 158 and 275
+
+The divisibility statements have their operands reversed. 128 divides the dense matrix input widths exactly, not the reverse. For the proposed tail pool, if its total number of entries is not divisible by 128, reject the strict layout until a padding policy is frozen. The grouping proposal and its evidence are otherwise unchanged.

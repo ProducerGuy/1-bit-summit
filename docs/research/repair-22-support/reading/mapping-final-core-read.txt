@@ -1,0 +1,43 @@
+# Supporting reviewer: final core literal-read note
+
+Scope: exact files in the frozen Repair 22 v2 replay tree. This is a role-only supporting review; no edits were made to the frozen tree and no model jobs were executed.
+
+| File (under docs/plans) | Fresh ordered literal lines | SHA-256 (same before and after the read) | Finding |
+| --- | --- | --- | --- |
+| workflow.py | 2251–4500 inclusive (2,250 lines; assigned interval only) | c8e5824c1a74f4be31e27b5dfde3e29657fe1e1055d5594f48a6a03314d1c84a | No new concrete defect established in the assigned interval. |
+| catalogue.py | 1–3681 inclusive (entire file; all eight tables) | 1d28e29b277ec1aba9c5131f6e99c57c4cd5a0859a34193e8d6978a320b0377b | No new concrete defect established. |
+| reviewed-operands.tsv | 1–683 inclusive (entire file: header and 682 operands) | a4dde8a5df7b90f05252088e0c4adbcb01852f98c3c953da82341f2b2b32e69b | No new concrete defect established by role, scope and operand-direction review. |
+
+Methods: ordered line-numbered literal displays in manageable contiguous chunks. Every reported line was visible and read. The first unavailable display of the workflow interval was restarted from line 2251. Hashing supplements the content reading; it is not a substitute. No parsing or search was substituted for any reported line.
+
+Checks: catalogue signatures and scope, typed interfaces and releases, starts, asset classes, task operands, composites and recipe bindings; all operand rows including the distinct family-parent and child floor bindings (operand register 321–350), nonblocking optional map evidence excluded from the ordinary required operand rows (482–493), own-family transfer/replication calibration and assets (222–307), separate student context checkpoints and screening/teacher operations (599–682). Mapping scopes and role distinctions were compared with the source plan previously read in full. No new defect was established.
+
+Limits: this is direct textual coverage, not a claim of fresh complete source adjudication of each relation in every table or of the entire project. Catalogue/register equality and grounding classification cannot replace scientific interpretation. The independent direction check for the broader dependency register and full independent convergence remain separate obligations. The rest of workflow.py is outside the supporting reviewer's assigned interval.
+
+## Additional complete scope-register read
+
+- File: `reviewed-scopes.tsv`, literal lines 1–694 inclusive (header and 693 scope records), fresh ordered chunks, all visible.
+- SHA-256 before/after: `f724460fa2d4fff53c57d75e6198d375546df1ea943d4e0e8eec820fe8b74e1b`.
+- Checked family and lineage separation, Qwen and released comparator identities, isolated family map/audit roles, primary and replication training-context labels, stewardship, decisions and typed artifacts. No new concrete family, lineage or role classification defect was established.
+- One concrete scope-record description defect: line 532, RECEIPT.lfm3, describes a release to "the next family's primary score and this family's comparator, floor and audit scores". The cited source contract (conversion-track.md lines 643, 645 and 647) makes only LFM3's primary score wait on the LFM2 receipt and binds each family's auxiliary scores to its own receipt. The actual catalogue.py lines 2858–2861 correctly list the LFM2 receipt's extra A5.lfm3.score recipient and only the three own-family score recipients for LFM3. The description's next-family clause is therefore false for LFM3. This is a record-description mismatch, not a demonstrated wrong executable edge or permission; correct the graph description and its exact scope-register mirror together in the next authorized amendment. No recipient or scientific criterion should change.
+- No frozen file modified. Scope is fresh literal reading plus concrete classification/description review; it is not an exhaustive re-grounding of every source claim.
+
+### Generated contract, final v2 freeze
+
+Fresh literal sequential read of `docs/plans/contract.py`, lines 1–8741 inclusive (complete file; ordered visible chunks without truncation). SHA-256 `d9d39f6f0a42b5a89e6efc839df6b9a1d3d5a403dbef3f1548b75a801706b591`, verified again after reading. NODES, DEPS, INPUTS, KIND_OWNER, EDGE_POLICY, DECLASSIFY, and RECEIPTS sections read. No additional concrete defect established by this pass. In particular, DEPS lines 6323–6345 retain each own-family audit dependency and Qwen parent freeze; lines 6350–6404 retain child archives and distinct parent-floor source nodes; lines 6598–6640 retain mandatory native work without optional overlay/model labels as completeness prerequisites; lines 7336–7349 include required covariance start in race accounting and 8069 excludes UNAVAILABLE for that design member; lines 8445–8456 and 8735–8741 retain actual receipt destinations. Qwen's own applicable receipt test is the separately implemented runtime condition, not an invented unconditional receipt edge in this generated table. This reading confirms the generated representation at the reviewed conceptual level; it does not replace separately recorded exact generated-byte verification, exhaustive semantic comparison, or adversarial tests. The earlier reviewed-scopes.tsv wording discrepancy remains the separately reported note; its operative receipt destinations here are correct. No frozen source edited and no model jobs were run.
+
+### Retained planning-rationale records, final v2 freeze
+
+Fresh complete literal read (ordered visible lines, no truncation) of each retained file under `docs/research/`:
+
+| File | Complete lines | SHA-256 |
+|---|---:|---|
+| plan-review-comparison.md | 1–186 | b01154af8ad7c832f3eedd9f15af18a8561caf6bf673a3c5d7a09201cfb12ef0 |
+| plan-review-second-look.md | 1–159 | 0ea8d04fb3389a8883b7009385648f23df0fd6df6cc5cb718ac388af2bd7b87e |
+| plan-contest-comparison.md | 1–73 | 79e00355266b8acadf6f7e7ed70653b0d2e49bbe9f892eef9d5c42f45870e6f4 |
+| consensus-1.md | 1–70 | 88f25f5245bd529fd0a9b76444cea5a8f007795c9f604999de13ef8e6b5adc27 |
+| consensus-2.md | 1–63 | f56118739149bfaef65c204a75a926c0b3be968495483bdc2d8a85fb0772219f |
+| consensus-3.md | 1–50 | f912fa80a58315c60a39ade2fa971c665defec09f91d52b68c4ec307c0658a14 |
+| consensus-4.md | 1–66 | 7b3e7fbad5f694fb948772aa22280f3a09f59ec155db932df053785c786357bf |
+
+Total seven files, 667 lines. Read for historical rationale and authority: three current plan files govern over older registers (comparison lines 22–33); parallel native skeleton and optional dictionary overlay, joint closure rather than replacing the trophy (second-look lines 97–134); separate paths, transfer independence and appropriate margins (contest lines 39–47); permanent protection of ruler results and native evidence (consensus 1 lines 15–35); independent sealed evaluator and absolute closure tolerance frozen before confirmation (consensus 2 lines 14–27); run approvals and task/trophy separation (consensus 3 lines 20–26 and consensus 4 lines 10–36); early LFM audit independent of conversion (consensus 4 lines 53–58). No new concrete inconsistency with final resolved policy established. Historic false statements, rejected proposals, and disagreements are retained as evidence, not operative instructions. This is a literal narrative review only; the historical scripts, calculations, archives and cited literature were not rerun or independently verified in this subtask. No execution, model jobs, or source edits.

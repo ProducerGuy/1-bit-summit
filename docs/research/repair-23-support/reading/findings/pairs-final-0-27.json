@@ -1,0 +1,142 @@
+{
+  "0": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The citation does not contain the role-replaced name or a claim about filing.",
+    "quote": ""
+  },
+  "1": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 contains no distribution-width or quantile claim about weights.",
+    "quote": ""
+  },
+  "2": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 contains no equation 31 gradient or layer-size error claim.",
+    "quote": ""
+  },
+  "3": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 reports evaluation protocol and selected repeat spreads, not PrismML retention or Liquid AI distillation range or gap closure.",
+    "quote": ""
+  },
+  "4": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 does not quote the dual-bound plateau calculation or changed identity.",
+    "quote": ""
+  },
+  "5": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The cited ruler does not use the erroneous 20.85-point teacher-relative improvement.",
+    "quote": ""
+  },
+  "6": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 names Q1_0 runtime arithmetic and strict output, not the dense input or tail-pool divisibility statement.",
+    "quote": ""
+  },
+  "7": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 does not adopt the archived header-acquisition snippet or claim it validates headers.",
+    "quote": ""
+  },
+  "8": {
+    "outcome": "NOT_AFFECTED",
+    "note": "No DF-SSM gross-bits calculation appears in C140.",
+    "quote": ""
+  },
+  "9": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140's LFM3 parser fixtures neither rely on the incorrect blanket number-check claim nor repeat the renamed filing paths.",
+    "quote": ""
+  },
+  "10": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140's runtime and loader revision requirements do not recommend the archived header reader.",
+    "quote": ""
+  },
+  "11": {
+    "outcome": "NOT_AFFECTED",
+    "note": "No S5 cap comparison, duplicate-QAOPD attribution, or missed-paper claim occurs in C140.",
+    "quote": ""
+  },
+  "12": {
+    "outcome": "NOT_AFFECTED",
+    "note": "No item count from the corrected six-item list, clipped proportion or Gaussian error figure occurs in C140.",
+    "quote": ""
+  },
+  "13": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 neither cites the archived header reader as valid nor repeats its specific failure list.",
+    "quote": ""
+  },
+  "14": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 does not adopt the historical read_header.py or assert particular header-validation coverage.",
+    "quote": ""
+  },
+  "15": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140's KL FP32 computation requirement is not the S191 near-zone ranking claim, BitState listing, or distribution-free count.",
+    "quote": ""
+  },
+  "16": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 states neither the S191 close-pair table row count nor the incorrect section reference.",
+    "quote": ""
+  },
+  "17": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 gives no S191 gap-band ranking percentages.",
+    "quote": ""
+  },
+  "18": {
+    "outcome": "CORRECTED",
+    "note": "Pipette now describes between-file comparisons of unverified packing parity; C140 explicitly excludes measurement or bounding of repeat-run noise, rather than borrowing a between-packing spread as an S191 or ruler noise estimate.",
+    "quote": "they do not measure or bound repeat-run noise"
+  },
+  "19": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140's FP32 KL implementation requirement does not reproduce the erroneous S191 decimal gap-band results.",
+    "quote": ""
+  },
+  "20": {
+    "outcome": "CORRECTED",
+    "note": "The source's between-packing sensitivity input is not a ruler noise calibration; C140 explicitly limits the comparison's interpretation and makes no simulation claim.",
+    "quote": "These descriptive comparisons may combine quantization, runtime and sampling effects; they do not measure or bound repeat-run noise."
+  },
+  "21": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 does not adopt the historical model_bytes_audit.py or state that it validates header properties.",
+    "quote": ""
+  },
+  "22": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The ruler does not make a historical model_bytes_audit.py validation claim.",
+    "quote": ""
+  },
+  "23": {
+    "outcome": "CORRECTED",
+    "note": "C140 now explicitly credits packing equality to PrismML's presentation and marks it unverified. The individual-benchmark maximum of 2.8 is not the corrected across-benchmark mean packing difference. The LFM2-350M role is not misstated here.",
+    "quote": "PrismML's three packings of what PrismML presents as the same weights (not verified here)"
+  },
+  "24": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 refers to the fixed test form in D3, D5 and D6 without repeating an erroneous GSM8K numeric threshold.",
+    "quote": ""
+  },
+  "25": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140 mentions a three-point lineage/predecessor margin and paired resampling, not the corrected 90%-power constant, QK scale check, or run-count wording.",
+    "quote": ""
+  },
+  "26": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C140's Q1_0 strict output and parser/runtime rules contain no Triolet vocabulary or exception claim.",
+    "quote": ""
+  },
+  "27": {
+    "outcome": "NOT_AFFECTED",
+    "note": "No six-bit tied-matrix, FP training-code/export, or update-history claim occurs in C140.",
+    "quote": ""
+  }
+}

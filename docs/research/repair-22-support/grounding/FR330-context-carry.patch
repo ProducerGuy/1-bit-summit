@@ -1,0 +1,34 @@
+--- a/docs/plans/research_citations.py
++++ b/docs/plans/research_citations.py
+@@ -642,7 +642,7 @@
+     cites = census(root)
+     olds = defaultdict(list)
+     for o in (prior_amendments or {}).get("amendments", []): olds[o["research"]].append(o)
+-    used = set(); errata = []
++    used = set(); errata = []; unchanged_reviewed_errata = set()
+     for a in amendment_census(root):
+         content = lines(root/a["research"])
+         for o in olds[a["research"]]:
+@@ -657,6 +657,8 @@
+                     # names it until a reviewer re-records it.
+                     if digest(encode(ctx)) == o.get("context_sha256"):
+                         a = dict(o, line=a["line"], end=end)
++                        if o["corrects"]:
++                            unchanged_reviewed_errata.add((a["research"], a["sha256"]))
+                     else:
+                         a = dict(o, line=a["line"], end=end, context_sha256=digest(encode(ctx)),
+                                  corrects=[], stale=[])
+@@ -678,8 +680,12 @@
+     rows = []
+     for key, exp in sorted(expected_pairs(cites, errata).items()):
+         o = old_pairs.get(key)
++        # Review of a citation/erratum pair also depends on the reviewed
++        # correction's unchanged context. A re-reviewed amendment cannot
++        # silently reauthorize its stale citation dispositions.
+         if o and (old_scopes.get(key[:3]) != new_scopes[key[:3]]
+-                  or o["via"] != exp["via"]):
++                  or o["via"] != exp["via"]
++                  or key[3:] not in unchanged_reviewed_errata):
+             o = None
+         rows.append({"file": key[0], "line": exp["line"], "citation_sha256": key[1], "occurrence": key[2],
+                      "research": key[3], "erratum_line": exp["erratum_line"], "erratum_sha256": key[4],

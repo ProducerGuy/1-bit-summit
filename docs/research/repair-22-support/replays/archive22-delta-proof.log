@@ -1,0 +1,5 @@
+PASS V4 and V5 graph, plans, source of historic overstatement, and prior scientific evidence byte-identical
+PASS append-only correction in Repair22 record; original historical source unchanged
+PASS all 2633 previously reviewed pair rows unchanged; 20 new exact independently reviewed pairs
+PASS 147 earlier amendments and 25 bindings identical; one additional amendment, 26th binding and 20 exact reuses
+PASS validator source differs only by explicit N20-05 mandatory-correction guard; final full-check and fresh attacks are separate

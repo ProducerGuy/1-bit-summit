@@ -1,0 +1,26 @@
+# Repair 22 final replay V5: supporting reviewer source check
+
+Exact immutable snapshot: `final-replay-v5/repair22-frozen`. Literal complete read with all ordered output visible:
+
+| Path | Covered lines | Bytes | SHA-256 |
+|---|---|---:|---|
+| docs/plans/research_citations.py | 1–771 | 42,421 | 0aab47c178fd59ae53f982c8635b2f26a47cfe135aa105a16b82af869b6a760d |
+| docs/research/second-reviewer-repair-22.md | 1–37 | 9,689 | 24d3d433492371ce47b741a3b32c83112e06a5706db58e4b9cab7145ada6c6de |
+
+Code chunks 1–130, 131–260, 261–390, 391–520, 521–650, 651–771; full 37-line report in one visible chunk. Total 808 lines and 52,110 bytes. This is an exact-snapshot reread of the two changed source files, not a new whole-tree review.
+
+## FR330 binding guard
+
+- `validate` at l545 and 606 passes the canonical `REQUIRED` object if no explicit fixture override is supplied; ordinary `check` l668–673 and CLI l762–767 use that default.
+- `check_bindings` l619–631 checks valid ledger and amendment identities, duplicate refusal, and exact expected citation-reuse set. L634–639 demands the baseline required bindings; l642–665 applies the extra reviewed obligations only for the canonical default object. Therefore l658–665 also refuses a missing exact Repair 22 erratum identity or missing mandatory N20-05 binding. The actual erratum marker and full correction appear at report l35–37, correcting the historical categorical statement, not adding a model restriction.
+- Explicit fixture-only `required={}` remains possible for static fixtures, not via the production-default repository check or CLI. The check is a reviewed-record consistency check; it does not claim scientific truth if a reviewer changes the correction's own meaning and approves different text.
+- The two prior FR330 repairs are retained: amendment context coherence l693–705 and pair disposition carry l723–733; l649–655 demands all 13 mandatory later archive bindings.
+
+## Fresh test, exact frozen V5 (in-memory changed registry or temporary synthetic fixture only)
+
+1. Canonical full `validate`: 458 citations, 148 errata, 2,653 pairs, 155 CORRECTED, 2,498 NOT_AFFECTED, 26 ledger bindings. PASS.
+2. Remove only the new currently registered N20-05 / second-reviewer-repair-22.md binding, with same root, register, remaining amendments and default requirements. REFUSED `FR330_LEDGER_CORRECTION_MISSING: N20-05 docs/research/second-reviewer-repair-22.md: ## Erratum (Repair 22): batch-3-findings.md line 244, embedding/output precision`.
+3. Empty synthetic fixture with explicit `required={}`, internally valid empty citation/amendment tables and fixture ledger file. PASS, all counts zero.
+4. Same synthetic fixture without override. REFUSED `FR330_LEDGER_CORRECTION_MISSING: N16-02 batch-2-findings.md`.
+
+No frozen edits, no model jobs. No new defect demonstrated by these tests or this narrow source reread.

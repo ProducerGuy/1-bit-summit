@@ -1,0 +1,8 @@
+== p10_make_mutant.py:5
+applied 1 edit(s)
+990 checks, 989 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL Rejected fixture: FX-N20-02-06 a later version forces work for an already disposed primary request (accepted; got None, expected CLOSED_REQUEST)
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

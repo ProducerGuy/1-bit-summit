@@ -1,0 +1,26 @@
+REPAIR 22 | FINAL SCOREBOARD | 2026-12-27
+Roles: second reviewer (implementation); first reviewer (independent confirmation); supporting reviewers (conversion/mapping/grounding); project owner (authority).
+Recovered source: exact Repair21 ZIP SHA-256 4cc0181902faeef040fc9cf4a3659e21b36c4806e4a7068669af12f481315929, based on 4b5c211. No model jobs. Planning remains OPEN.
+
+CLOSURE LEDGER
+Repair20 independent review (historical): 21 prior groups; 11 confirmed; 10 returned; 3 further regressions; 0 newly discovered separate groups; 13 outstanding.
+Repair21: 9 FIXED, 4 OPEN pending approved rulings.
+Repair22: 4 formerly OPEN repaired, 9 prior FIXED re-examined and retested. 13 FIXED awaiting independent confirmation; 0 OPEN implementation groups in targeted ledger; 0 independently confirmed this round; 114 earlier CONFIRMED.
+New regression within existing tracked FR-330: two independently reproduced failure modes, corrected. Further self-attacks and source corrections remain within the existing FR-332/N20-02, N20-03, N20-04 and N20-05 group scopes. Zero new independent group IDs; not an assertion of zero undiscovered defects. The 13 are not subtracted from the outstanding independent-review balance.
+
+VERIFICATION (test versions matter)
+Original Repair21 reproduced baseline 1000/1000.
+Frozen exact final V5 checker 1008/1008 PASS; V2, V3, V4 also 1008/1008 each on their separate snapshots.
+Historical whole-checker attacks on V2: 85/85 + 106/106 = 191/191 rejected, zero unexpected outcomes.
+Historical individual code-removal tests on V2: 18/18 expected outcomes, 16 refused and 2 equivalent as recorded. One mutation ported to agreed finite retry contract; old test intent preserved.
+V5 targeted mapping 54/54, adversarial 37/37, full/reduced race 13/13; separate closed-primary positive/deletion controls 2/2; retry-removal 7/7 named observations.
+V5 FR330 historical focused mutations 103 expected outcomes, 13 later-binding deletions plus 3 original binding deletions refused, changed-amendment context refuses stale carry, 3 new archive correction attacks refused. Scientific correction predicates 10/10 and figure checks 34/34.
+V5 citation validator 458 citation lines, 148 errata, 2,653 exact reviewed pairs (155 CORRECTED, 2,498 NOT_AFFECTED), 26 mandatory/registered bindings. Exact V4-to-V5 audit: 2,633 prior pair rows unchanged, 20 new reviewed pairs.
+V5 graph 693 nodes, 2,370 dependencies; exact grounding export 4,036 rows (3,017 clause/rule, 326 co-mention only, 693 scope-only). All 326 co-mention rows and cited excerpts read literally. Co-mention traceability is not a proof of direction or applicability.
+V5 all 7 manifest entries correct, 3 generated artifacts byte-identical, no static or grounding error; repeated on delivery source. V2->V3 description/comments only, V3->V4 historical forecast references/citation context, V4->V5 append-only archival precision correction and mandatory validator binding. Delta proofs and per-version raw logs retained. The 191 and 18 historical replays are NOT represented as runs on byte-identical V5.
+
+READING COVERAGE
+All 1228 original paths retained, hash-accounted separately from reading. Literal exact full fresh reads: 132; complete content plus explicitly reviewed final deltas: 8; generated validation without fresh full literal read: 5; not freshly reread this repair: 1083. This denominator is the incoming archive, not the additional support outputs. New governing narrative and implementation source have their own explicit reading records. The complete scientific plan, operative workflow, catalogue, contract, source claims and dependency/operand/scope registers were read literally (with clearly recorded final deltas). Full fresh reading of the entire repository is INCOMPLETE. Earlier records and exact identity reconciliation are not new full reads. See reading/inherited-file-coverage.tsv and explicit-read-record.tsv.
+
+HANDOFF
+No additional owner policy decision required by these repairs. First reviewer independently attacks exact V5 returned candidate, checks the thirteen ledger IDs and the same source citations, performs the full-read requirement and reports their own closure ledger. Remaining weak source directness and unbuilt production instance/gate enforcement are explicitly not certified. No execution authorization, no PLAN_CLOSED, no scientific convergence claim.

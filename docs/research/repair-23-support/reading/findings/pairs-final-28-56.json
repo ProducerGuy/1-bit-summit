@@ -1,0 +1,147 @@
+{
+  "28": {
+    "outcome": "NOT_AFFECTED",
+    "note": "I30 records the BinaryRelax forward blend, not the fixed-sign quadratic scale minimizer, the clipped flip-price formula or its boundary tests. The erratum therefore does not change the displayed blend formula or its ImageNet observation.",
+    "quote": ""
+  },
+  "29": {
+    "outcome": "NOT_AFFECTED",
+    "note": "I30 neither states a first-order sign-flip price nor a cage-projection/distance bound, nor quotes the oversampling or tied-matrix figures. The filing changes have no bearing on the blend; its separate movement correction is handled in pair 34.",
+    "quote": ""
+  },
+  "30": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The row's 35% is the BinaryRelax research judgment, not the withdrawn rank-one 76-to-78% raise. The observed ResNet result and proposed step-zero test do not infer PrismML's generating process or extrapolate the one-neuron connected-cluster theorem.",
+    "quote": ""
+  },
+  "31": {
+    "outcome": "NOT_AFFECTED",
+    "note": "I30 has no bit-load calculation and does not cite the 90%/99% resource illustration; the 63.2 versus 60.8 numbers are a distinct BinaryRelax experiment.",
+    "quote": ""
+  },
+  "32": {
+    "outcome": "NOT_AFFECTED",
+    "note": "I30 cites BinaryRelax's ResNet result from section 2B, not Spectra's cross-size binary/ternary differences or the timing of the other readings.",
+    "quote": ""
+  },
+  "33": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The cited BinaryRelax vision comparison does not contain the Gemma3-4B-it AF1 calculation and its 35% research judgment is independent of that ratio.",
+    "quote": ""
+  },
+  "34": {
+    "outcome": "CORRECTED",
+    "note": "The current I30 cell now explicitly qualifies the as-dated claim about every blend step moving the model, consistent with the capped-movement erratum. A change in lambda alone need not move equal latent and rounded coefficients, and stationarity never guarantees an optimizer step. The historical claim is retained adjacent to its correction, not accepted as operative.",
+    "quote": "Qualification (Repair 23): a nontrivial change in lam can move the blended forward weight if its latent differs from its rounding; an exactly stationary objective or an unchanged blend need not move the model. A non-exact blend leaves the format."
+  },
+  "35": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Research rank 3 records the chronology of the reproduction and forensics readings plus a qualified training-history probability; it gives neither QuIP-style holdout perplexity nor an S20 ratio. The filed companion-name correction is separate.",
+    "quote": ""
+  },
+  "36": {
+    "outcome": "CORRECTED",
+    "note": "The cited training-history erratum explicitly designates this ranked-work row as the corrected current interpretation. The row's 90% is a forecast, not evidence identifying the actual release process.",
+    "quote": "the judged odds of end-to-end training stood at 90%, a forecast, not an identified history"
+  },
+  "37": {
+    "outcome": "CORRECTED",
+    "note": "The released sign agreement and norm observations remain evidence only, not a sufficient test of actual training; the row expressly treats end-to-end training as a dated judgment. It does not endorse the false residual-writer symmetry.",
+    "quote": "the judged odds of end-to-end training stood at 90%, a forecast, not an identified history"
+  },
+  "38": {
+    "outcome": "NOT_AFFECTED",
+    "note": "This rank 3 research row's 90% is a historical estimate of the release's generating mechanism, not the rank 2 run's 53-to-55% forecast or a joint conversion-success forecast. Sections 1 and 2 separately withdraw that rank 2 raise.",
+    "quote": ""
+  },
+  "39": {
+    "outcome": "CORRECTED",
+    "note": "The research rank 3 historical training-method judgment is explicitly qualified; the full document also distinguishes the measured outside forensics from the inference in section 2 research rank 11. 'Recipe settings were taken' is a record of experiment settings, not a verified identity of how the published model was trained.",
+    "quote": "the judged odds of end-to-end training stood at 90%, a forecast, not an identified history"
+  },
+  "40": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The rank 3 row records the retrieval of the outside forensics and reproduction studies and an explicitly dated judgment, not a number sourced only from the unfiled earlier plan. The punctuation filing changes do not alter that row.",
+    "quote": ""
+  },
+  "41": {
+    "outcome": "CORRECTED",
+    "note": "The row says explicitly that training history is not identified; its research judgment is compatible with snapshot BF16 precision and conditional sign-reversal evidence without equating the proposed mechanisms to the real procedure.",
+    "quote": "the judged odds of end-to-end training stood at 90%, a forecast, not an identified history"
+  },
+  "42": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The rank 3 row states no MATH-500 comparison or inferred reasoning mode, and its historical 90% is a training-method forecast rather than a measured benchmark score.",
+    "quote": ""
+  },
+  "43": {
+    "outcome": "CORRECTED",
+    "note": "The current rank 3 line explicitly declares the method estimate to be a forecast. It neither states that no-retraining was contradicted nor interprets movement under attempts as identifying the actual source of loss.",
+    "quote": "the judged odds of end-to-end training stood at 90%, a forecast, not an identified history"
+  },
+  "44": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Research rank 3 gives no 7B third-outcome rate and does not rely on the Q3 inequality; its separate release-training-history judgment is already explicitly qualified.",
+    "quote": ""
+  },
+  "45": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Research rank 2 lists completed ScaleQ/CAT-Q readings, ThinkBit scale-only evidence and historical forecast movement; it does not assert the QuIP/S20 perplexity ratio or any result from the renamed companion file.",
+    "quote": ""
+  },
+  "46": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Research rank 2 describes ThinkBit's published scale-only training on the target teacher; that is not an inference about PrismML's training from released weights. Historical forecast movements are contextualized in section 1, not reported as achieved runs.",
+    "quote": ""
+  },
+  "47": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The ScaleQ/CAT-Q/ThinkBit reading chronology neither cites 71.6% sign agreement nor adopts residual-writer norm growth as an exact symmetry. The historical forecast movement does not establish a checkpoint's procedure.",
+    "quote": ""
+  },
+  "48": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The vague 'Runs 1 and 2 rose' is an explicitly historical reading result (batch 1 and batch 5), not a current numeric forecast. Section 1 rank 2 expressly retains 53% rather than 55%, and section 2 rank 11 explicitly states the withdrawal. No joint probability is inferred here.",
+    "quote": ""
+  },
+  "49": {
+    "outcome": "NOT_AFFECTED",
+    "note": "This research row attributes the measured scale-only training to ThinkBit and says that reading changed dated judgments; it neither calls PrismML's tied matrix/gains untrained nor identifies its procedure. The rank 2 run's unsupported raise is withdrawn elsewhere in this same document.",
+    "quote": ""
+  },
+  "50": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The row attributes reading status to batch 1 and batch 5 C62 and published ThinkBit scale-only work; no numerical claim relies only on the unfiled plan and no filing punctuation changes its meaning.",
+    "quote": ""
+  },
+  "51": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Research rank 2 does not assert BF16-exact scales or infer a shared start/objective from sign reversals. Its cited evidence is the ThinkBit scale-only experiment, distinct from the forensic mechanism comparison.",
+    "quote": ""
+  },
+  "52": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Research rank 2 identifies ThinkBit's teacher and scale-only method, not the ScaleQ MATH-500 reasoning mode or inferred mode from a score pair.",
+    "quote": ""
+  },
+  "53": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The row does not adjudicate the outside first-generation no-retraining label or locate the cause of the losses. Its stated output is proposed text, token budget and loss for experiments; those remain to be tested.",
+    "quote": ""
+  },
+  "54": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The research rank 2 row quotes no 7B third-outcome result or Q3 rate. The proposed runs' text recipe and loss remain independent of that corrected inequality.",
+    "quote": ""
+  },
+  "55": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Research rank 9 qualifies the linear theorem under its conditions and nonlinear analysis as local/approximate; neither the stated 8%/5% opinions nor the MagR near-chance observation uses the oversampling calculation, and no 3.16-bit number is carried over.",
+    "quote": ""
+  },
+  "56": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The mirror-descent row states a qualified theorem and first-order approximation, not the relative magnitudes of layer-local versus final-state/logit fitting or the 16-bit vector overhead. It does not quote the corrected 150x/99x or 0.0098-bit quantities.",
+    "quote": ""
+  }
+}

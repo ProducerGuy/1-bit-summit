@@ -1,0 +1,63 @@
+# FR-330 changed-context review method (supporting reviewer)
+
+The candidate writer is an inventory of pending work, never an approval.
+For each PENDING pair, read the exact citing line **and nearby operative
+paragraph/heading context** from the final integrated file, and the complete
+applicable erratum block from its archive. Read the erratum's reviewed
+`corrects` statements and `stale` markers; if scope or wording remains
+ambiguous, read the exact original place(s) cited by the erratum. Verify
+the candidate's identity against those sources, using the full key (file,
+citation SHA-256, occurrence, erratum record, erratum SHA-256); a changed
+line number alone is not proof of changed content or review status.
+Distinguish heading/traceability references from claims and distinguish
+the scientific claim from the plan's operational threshold. Review each
+pair even if several share a line or erratum.
+
+Record a specific note and outcome per pair. NOT_AFFECTED means the
+citing line/context does not use the superseded claim, with an explanation.
+CORRECTED requires the exact corrected claim to appear in the citing
+line and an exact quote. OPEN means the superseded claim still operates;
+note the correction needed, change the operative text only under the
+authorized repair, regenerate the candidate, and re-review. An amendment
+whose surrounding context changed must be independently re-reviewed
+before relying on any prior citation dispositions linked to it, even
+where the citing line and via records did not change. Do not set outcomes
+by blanket rule or by absence of a substring alone.
+
+Seven partial candidate pairs were directly reviewed against integrated
+`shared-rules.md` lines 48–64, 75–78, 188–240; archive
+`batch-10-findings.md` 549–565, `rulings-1-comparison.md` 145–152,
+`rulings-2-comparison.md` 217–229, `consensus-4.md` 60–66 and
+`consensus-3.md` 44–50. The `corrects`/stale markers were read for
+all seven. Historical prior notes were checked only after the actual
+source reads. The results in candidate_partial_reviewed_dispositions.json
+are NOT_AFFECTED with individual reasons; the candidate was partial, so
+never install a result whose full key and scope differ on final merge.
+The partial candidate lacks unreviewed errata. A final candidate must
+confirm this again.
+
+Merged candidate: seven prior reviewed pairs have the same full keys,
+via list, citation context digest and complete amendment data; their
+specific review notes remain valid. Two additional pairs at
+`map-track.md` 357 were read directly (map lines 346–368 and archive
+`batch-15-comparison.md` 109–120, `plan-review-comparison.md` 174–186;
+the cited method in `plan-review-second-look.md` 95–123).
+Both are NOT_AFFECTED: no erroneous numerical result, odds, tool
+comparison or identifying detail is carried by the causal-method
+cross-reference. The exact nine row decisions are in
+candidate_merged_reviewed_dispositions.json; no integrated register
+was modified, and final source/identity checks remain necessary.
+
+Final own-subject numerical-control scope clarification: six pending
+pairs arise because shared-rules 2D item 2's changed neighboring context
+affects KL arithmetic item 1 (five pairs) and remainder reporting item 3
+(one pair). Directly read final shared-rules 79–84, batch-14-comparison
+25–39 and 159–176, batch-14-findings 253–262, batch-15-comparison 116–120,
+and each amendment's full reviewed corrects/stale data. Each is
+NOT_AFFECTED, with a distinct note: the difference between conversion
+candidate-to-parent KL and per-subject rounding/equivalence controls
+does not restate superseded gap-band agreement, the 99%-BF16 test,
+sample count arithmetic, noise assumptions, convolution-window counts,
+filing edits, or individual gauge residuals. The exact six decisions
+are in final_scope_reviewed_dispositions.json; the separate reviewed
+register and registry validated 458/147/2633/25 before installation.

@@ -1,0 +1,92 @@
+[
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 81,
+    "citation_sha256": "93d85dfcae8a606056ab8e1e4034bf7c013082ca327c99e288f289ff84a7290d",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-comparison.md",
+    "erratum_line": 159,
+    "erratum_sha256": "5ca25e9718dc91bab8752808d4d611d049435114d12cbfed10a2dcda1041da6e",
+    "via": [
+      "docs/research/batch-14-comparison.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The preceding FP32 KL arithmetic rule and amended neighboring reference-scope rule concern precision and the identity of the comparison reference. The reported half-probability implementation error is not the S191 strict-gap agreement, sample-size derivation, BitState listing, or BF16-band testability corrected here.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 81,
+    "citation_sha256": "93d85dfcae8a606056ab8e1e4034bf7c013082ca327c99e288f289ff84a7290d",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-comparison.md",
+    "erratum_line": 168,
+    "erratum_sha256": "75e7c00b8bc3f14a89552bee6a8eb52e80bb3700a80ad7ae08a05bcdbab9c09c",
+    "via": [
+      "docs/research/batch-14-comparison.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The KL implementation rule and amended scope for candidate versus same-subject controls do not cite a count of S191 close-pair table rows or claim that the distribution-free figure appears in nonexistent section 2C.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 81,
+    "citation_sha256": "93d85dfcae8a606056ab8e1e4034bf7c013082ca327c99e288f289ff84a7290d",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-comparison.md",
+    "erratum_line": 174,
+    "erratum_sha256": "a77f0e5a505294df8f0130a4361d6b368bb7973162657c84652e2dd4f1b69792",
+    "via": [
+      "docs/research/batch-14-comparison.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "FP32 logit arithmetic and choosing the appropriate reference are distinct from binning observed score gaps. The amended neighboring rule retains the 6/6 versus 3/6 parent-reference finding, but neither asserts the archived Qwen 86% or 60% gap-band figures nor any replacement band statistic.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 81,
+    "citation_sha256": "93d85dfcae8a606056ab8e1e4034bf7c013082ca327c99e288f289ff84a7290d",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-comparison.md",
+    "erratum_line": 36,
+    "erratum_sha256": "c322f490bc0d68d2f0c54e5db03e55493b5398efcda7e1aab92b94c867d0593e",
+    "via": [
+      "docs/research/batch-14-comparison.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The half-precision negative-KL implementation observation is not a cross-packing variance or a noise simulation. The amended reference scope prescribes matched reference outputs, without treating 0.37 points or 66–88% agreement as a calibrated noise floor, ceiling, or causal explanation.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 81,
+    "citation_sha256": "93d85dfcae8a606056ab8e1e4034bf7c013082ca327c99e288f289ff84a7290d",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-findings.md",
+    "erratum_line": 253,
+    "erratum_sha256": "03840e2de2701756aa172c6c7058ff093523b8a4a8045d34d698fe328c49cfa2",
+    "via": [
+      "docs/research/batch-14-comparison.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The operative KL arithmetic and distinct reference uses do not assert any S191 gap-band pair counts or agreement percentages. The adjacent 6-of-6 versus 3-of-6 comparison concerns Liquid AI's 350M arms, a separate source experiment unaffected by exact decimal gap binning.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 83,
+    "citation_sha256": "d72c147781650cf77c2a29f6b6daa85117b5a32c44e7b3fcaef471575a49fd22",
+    "occurrence": 1,
+    "research": "docs/research/batch-15-comparison.md",
+    "erratum_line": 116,
+    "erratum_sha256": "bf258c7079179d415bd56e03b2ddb2207ea30dd1b84ef59deb2e7ce6afd4e060",
+    "via": [
+      "docs/research/batch-15-second-reviewer.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Unclipped remainder percentiles and maxima are a reporting requirement, not the corrected convolution-window length or individual gauge residual. The adjacent same-subject equivalence-control clarification introduces no lookback count, map-math rerun rounding value, or superseded identifying text.",
+    "quote": ""
+  }
+]

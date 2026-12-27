@@ -17,7 +17,7 @@ A1.2import.prism	A1.2build	pass	conversion-track.md#A1.2	passed certificate	qwen
 A1.2import.prism	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/prism	register
 A1.2import.tern	A1.2build	pass	conversion-track.md#A1.2	passed certificate	qwen/none	register
 A1.2import.tern	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/none	register
-A1.2layout	A1.2build	pass	conversion-track.md#A1.6	passed certificate	qwen/none	register; requirement G2
+A1.2layout	A1.2build	pass	conversion-track.md#A1.2	passed certificate	qwen/none	register; requirement G2
 A1.2layout	B1	pass	conversion-track.md#A1.2	passed certificate	qwen/none	register; requirement G2
 A1.2layout	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/none	register
 A1.3build	D4	pass	shared-rules.md#D4	passed certificate	shared/none	register
@@ -460,7 +460,6 @@ A4.startP2	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/formula	r
 A4.startP2	RA_race	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startP6	A1.2layout	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startP6	A4.4spec	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
-A4.startP6	B3	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startP6	F0	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startP6	INIT.A4.startP6	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startP6	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/formula	register
@@ -468,14 +467,12 @@ A4.startP6	RACE_DESIGN	pass	conversion-track.md#A4.4	passed certificate	qwen/for
 A4.startP6	RA_race	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startP6	TDATA.static.teacher	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register; catalogue interface
 A4.startgen	A1.2layout	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
-A4.startgen	B3	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startgen	CALIB_T	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register; catalogue interface; claim FR320-cal
 A4.startgen	F0	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startgen	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/formula	register
 A4.startgen	RA_race	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startgen.weight	A1.1	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startgen.weight	A1.2layout	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
-A4.startgen.weight	B3	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startgen.weight	F0	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register
 A4.startgen.weight	FIXTURE	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register; catalogue interface
 A4.startgen.weight	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/formula	register
@@ -835,7 +832,7 @@ AUDITSCORE.lfm3	RECEIPT.lfm3	receipt	map-track.md#B10	status-free receipt	lfm3/n
 AUDITSCORE.lfm3	X2_FILE.lfm3	pass	map-track.md#B10	passed certificate	lfm3/none	register; catalogue interface
 AUDITSCORE.qwen	AUDIT_ONLY_AUTH	pass	map-track.md#B10	passed certificate	qwen/none	register
 AUDITSCORE.qwen	EVALUATOR	pass	shared-rules.md#2C	passed certificate	qwen/none	register
-AUDITSCORE.qwen	F0	pass	shared-rules.md#2C	passed certificate	qwen/none	register
+AUDITSCORE.qwen	F0parent	pass	map-track.md#B10	passed certificate	qwen/none	register; claim P4-audit-lock
 AUDITSCORE.qwen	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/none	register
 AUDITSCORE.qwen	RA_eval	pass	shared-rules.md#2C	passed certificate	qwen/none	register
 AUDITSCORE.qwen	RULER_INTEGRITY_CORE	pass	shared-rules.md#2C	passed certificate	qwen/none	register
@@ -843,8 +840,10 @@ AUDITSCORE.qwen	X2_FILE	pass	map-track.md#B10	passed certificate	qwen/none	regis
 B1	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/none	register; requirement E091
 B10model.lfm2	AUDITOR_READY	pass	map-track.md#B10	passed certificate	lfm2/none	register
 B10model.lfm2	AUDIT_AUTH_LFM	pass	map-track.md#B10	passed certificate	lfm2/none	register
+B10model.lfm2	B13.lfm2.struct	pass	map-track.md#B10	passed certificate	lfm2/none	register; claim P7-path-lfm2-parent
 B10model.lfm2	CHILD.lfm2.locks	pass	map-track.md#B10	passed certificate	lfm2/none	register
 B10model.lfm2	CHILD.lfm2.role	pass	map-track.md#B10	passed certificate	lfm2/none	register; requirement E074
+B10model.lfm2	CHILD.lfm2.struct	pass	map-track.md#B10	passed certificate	lfm2/none	register; claim P7-path-lfm2-child
 B10model.lfm2	PARENT_ATLAS.lfm2	pass	map-track.md#B10	passed certificate	lfm2/none	register; catalogue interface
 B10model.lfm2	PARENT_PATHS.lfm2	pass	map-track.md#B10	passed certificate	lfm2/none	register; catalogue interface
 B10model.lfm2	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	lfm2/none	register
@@ -852,8 +851,10 @@ B10model.lfm2	RA_map	pass	shared-rules.md#2C	passed certificate	lfm2/none	regist
 B10model.lfm2	X5.lfm2	pass	map-track.md#B10	passed certificate	lfm2/none	register; catalogue interface
 B10model.lfm3	AUDITOR_READY	pass	map-track.md#B10	passed certificate	lfm3/none	register
 B10model.lfm3	AUDIT_AUTH_LFM	pass	map-track.md#B10	passed certificate	lfm3/none	register
+B10model.lfm3	B13.lfm3.struct	pass	map-track.md#B10	passed certificate	lfm3/none	register; claim P7-path-lfm3-parent
 B10model.lfm3	CHILD.lfm3.locks	pass	map-track.md#B10	passed certificate	lfm3/none	register
 B10model.lfm3	CHILD.lfm3.role	pass	map-track.md#B10	passed certificate	lfm3/none	register
+B10model.lfm3	CHILD.lfm3.struct	pass	map-track.md#B10	passed certificate	lfm3/none	register; claim P7-path-lfm3-child
 B10model.lfm3	PARENT_ATLAS.lfm3	pass	map-track.md#B10	passed certificate	lfm3/none	register; catalogue interface
 B10model.lfm3	PARENT_PATHS.lfm3	pass	map-track.md#B10	passed certificate	lfm3/none	register; catalogue interface
 B10model.lfm3	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	lfm3/none	register
@@ -861,8 +862,10 @@ B10model.lfm3	RA_map	pass	shared-rules.md#2C	passed certificate	lfm3/none	regist
 B10model.lfm3	X5.lfm3	pass	map-track.md#B10	passed certificate	lfm3/none	register; catalogue interface
 B10model.qwen	AUDITOR_READY	pass	map-track.md#B10	passed certificate	qwen/none	register
 B10model.qwen	AUDIT_AUTH	pass	map-track.md#B10	passed certificate	qwen/none	register
+B10model.qwen	B3	pass	map-track.md#B10	passed certificate	qwen/none	register; claim P7-path-qwen-parent
 B10model.qwen	CHILD.qwen.locks	pass	map-track.md#B10	passed certificate	qwen/none	register
 B10model.qwen	CHILD.qwen.role	pass	map-track.md#B10	passed certificate	qwen/none	register; requirement E073
+B10model.qwen	CHILD.qwen.struct	pass	map-track.md#B10	passed certificate	qwen/none	register; claim P7-path-qwen-child
 B10model.qwen	PARENT_ATLAS	pass	map-track.md#B10	passed certificate	qwen/none	register; catalogue interface
 B10model.qwen	PARENT_PATHS	pass	map-track.md#B10	passed certificate	qwen/none	register; catalogue interface; requirement E068
 B10model.qwen	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/none	register
@@ -870,8 +873,10 @@ B10model.qwen	RA_map	pass	shared-rules.md#2C	passed certificate	qwen/none	regist
 B10model.qwen	X5	pass	map-track.md#B10	passed certificate	qwen/none	register; catalogue interface
 B10model.relboole	AUDITOR_READY	pass	map-track.md#B10	passed certificate	qwen/boole	register
 B10model.relboole	AUDIT_AUTH	pass	map-track.md#B10	passed certificate	qwen/boole	register
+B10model.relboole	B3	pass	map-track.md#B10	passed certificate	qwen/boole	register; claim P7-path-relboole-parent
 B10model.relboole	CHILD.relboole.locks	pass	map-track.md#B10	passed certificate	qwen/boole	register
 B10model.relboole	CHILD.relboole.role	pass	map-track.md#B10	passed certificate	qwen/boole	register
+B10model.relboole	CHILD.relboole.struct	pass	map-track.md#B10	passed certificate	qwen/boole	register; claim P7-path-relboole-child
 B10model.relboole	PARENT_ATLAS	pass	map-track.md#B10	passed certificate	qwen/boole	register; catalogue interface
 B10model.relboole	PARENT_PATHS	pass	map-track.md#B10	passed certificate	qwen/boole	register; catalogue interface
 B10model.relboole	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/boole	register
@@ -879,8 +884,10 @@ B10model.relboole	RA_map	pass	shared-rules.md#2C	passed certificate	qwen/boole	r
 B10model.relboole	X5.relboole	pass	map-track.md#B10	passed certificate	qwen/boole	register; catalogue interface
 B10model.relprism	AUDITOR_READY	pass	map-track.md#B10	passed certificate	qwen/prism	register
 B10model.relprism	AUDIT_AUTH	pass	map-track.md#B10	passed certificate	qwen/prism	register
+B10model.relprism	B3	pass	map-track.md#B10	passed certificate	qwen/prism	register; claim P7-path-relprism-parent
 B10model.relprism	CHILD.relprism.locks	pass	map-track.md#B10	passed certificate	qwen/prism	register
 B10model.relprism	CHILD.relprism.role	pass	map-track.md#B10	passed certificate	qwen/prism	register
+B10model.relprism	CHILD.relprism.struct	pass	map-track.md#B10	passed certificate	qwen/prism	register; claim P7-path-relprism-child
 B10model.relprism	PARENT_ATLAS	pass	map-track.md#B10	passed certificate	qwen/prism	register; catalogue interface
 B10model.relprism	PARENT_PATHS	pass	map-track.md#B10	passed certificate	qwen/prism	register; catalogue interface
 B10model.relprism	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/prism	register
@@ -1774,7 +1781,6 @@ INIT.A4.4pilot	A4.4spec	pass	conversion-track.md#A4.4	passed certificate	qwen/fo
 INIT.A4.4pilot	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/formula	register
 INIT.A4.4pilot	START_CAND	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register; catalogue interface; catalogue start
 INIT.A4.startP6	A1.1	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register; catalogue start
-INIT.A4.startP6	B3	pass	conversion-track.md#A4.4	passed certificate	qwen/formula	register; catalogue start
 INIT.A4.startP6	PLAN_CLOSED	pass	shared-rules.md#2C	passed certificate	qwen/formula	register
 INIT.A5.check350	ENG_PIN	pass	conversion-track.md#A5	passed certificate	lfm2/none	register; catalogue start
 INIT.A5.check350	F2	pass	conversion-track.md#A5	passed certificate	lfm2/none	register; catalogue start
@@ -2124,6 +2130,7 @@ R-rungs.prism	D6	pass	shared-rules.md#D6	passed certificate	qwen/prism	register;
 R-rungs.prism	PRED_R.prism	pass	conversion-track.md#2B	passed certificate	qwen/prism	register; catalogue interface; requirement RR.prism
 RACE_COMPLETE	A4.1Lf.cov	done	conversion-track.md#A4.4	OPTIONAL_RESULT:FAIL,INCONCLUSIVE,PASS,UNAVAILABLE	qwen/formula	register; requirement RACEe
 RACE_COMPLETE	A4.1Lf.rtn	done	conversion-track.md#A4.4	OPTIONAL_RESULT:FAIL,INCONCLUSIVE,PASS,UNAVAILABLE	qwen/formula	register; requirement RACEe
+RACE_COMPLETE	A4.1cov	done	conversion-track.md#A4.4	DESIGN_MEMBER:FAIL,INCONCLUSIVE,PASS	qwen/formula	register; claim P7-P0cov-account
 RACE_COMPLETE	A4.2	done	conversion-track.md#A4.4	OPTIONAL_RESULT:FAIL,INCONCLUSIVE,PASS,UNAVAILABLE	qwen/formula	register
 RACE_COMPLETE	A4.4arm0	done	conversion-track.md#A4.4	OPTIONAL_RESULT:FAIL,INCONCLUSIVE,PASS,UNAVAILABLE	qwen/formula	register; requirement RACEe
 RACE_COMPLETE	A4.4armN	done	conversion-track.md#A4.4	OPTIONAL_RESULT:FAIL,INCONCLUSIVE,PASS,UNAVAILABLE	qwen/formula	register; requirement RACEe

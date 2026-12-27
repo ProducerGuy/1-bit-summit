@@ -1,0 +1,27 @@
+{
+  "0": {
+    "outcome": "CORRECTED",
+    "note": "C156 now explicitly excludes the first slice's sole non-thinking row, identifies the Q1_0 label as group encoding rather than a proven all-learned-tensor strict artifact, and reports between-file differences descriptively, without asserting device invariance or treating them as repeat noise. The 27B comparison remains reasoning-on. The separate consensus-18 weights qualification also remains.",
+    "quote": "all with reasoning on except the Ternary-Bonsai-4B row. PrismML's Bonsai-27B at Q1_0 (the project's group encoding, not a verified strict all-learned-tensor artifact)"
+  },
+  "1": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C146 records the then-unopened S179 results table and batch-10 scope, but neither claims the Pipette slice is device-invariant nor characterizes Q8, noise, a Q1_0 strict artifact, or the slice's reasoning modes.",
+    "quote": ""
+  },
+  "2": {
+    "outcome": "NOT_AFFECTED",
+    "note": "S179 identifies the scorer and explicitly records partial reading of rendered results, with incomplete underlying data; it makes no device-invariance, repeat-noise, Q1_0 artifact-wide strictness or universal reasoning-on claim.",
+    "quote": ""
+  },
+  "3": {
+    "outcome": "CORRECTED",
+    "note": "C140 explicitly distinguishes the source's between-file comparisons from measured repeat noise. It identifies potential quantization, runtime and sampling contributions and attributes the purported weight parity rather than independently accepting it. It makes no strict-artifact or universal reasoning-mode claim for the Pipette slice.",
+    "quote": "These descriptive comparisons may combine quantization, runtime and sampling effects; they do not measure or bound repeat-run noise."
+  },
+  "4": {
+    "outcome": "NOT_AFFECTED",
+    "note": "This shared-rules paragraph inventories the evidence and promises checkable references; it asserts no Pipette device invariance, noise estimate, Q1_0 strict-format evidence or reasoning-mode classification.",
+    "quote": ""
+  }
+}

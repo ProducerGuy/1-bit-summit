@@ -1,0 +1,6 @@
+first ('kl', 'onpol') ('kl', 'onpol')
+both BLOCKED [('A4.4arm0', None), ('A4.4armRaw', None), ('ARM_CKPT', None), ('A4.4cut', None), ('STAGE_CERT', None), ('A4.4armN', None), ('RACE_COMPLETE', None)] recipe None exact None
+both FAIL [('A4.4arm0', 'FAIL'), ('A4.4armRaw', 'FAIL'), ('ARM_CKPT', None), ('A4.4cut', None), ('STAGE_CERT', None), ('A4.4armN', None), ('RACE_COMPLETE', None)] recipe None exact None
+terminal cut [('A4.4arm0', 'FAIL'), ('A4.4armRaw', 'FAIL'), ('ARM_CKPT', None), ('A4.4cut', 'UNAVAILABLE'), ('STAGE_CERT', None), ('A4.4armN', None), ('RACE_COMPLETE', None)] recipe None exact None
+no cut [('A4.4arm0', 'FAIL'), ('A4.4armRaw', 'FAIL'), ('ARM_CKPT', None), ('A4.4cut', None), ('STAGE_CERT', None), ('A4.4armN', None), ('RACE_COMPLETE', None)] recipe None exact None
+fresh arms also pass [('A4.4arm0', 'PASS'), ('A4.4armRaw', 'PASS'), ('ARM_CKPT', 'PASS'), ('A4.4cut', 'PASS'), ('STAGE_CERT', 'PASS'), ('A4.4armN', 'PASS'), ('RACE_COMPLETE', 'PASS')] recipe ('kl', 'onpol', 'raw') exact ('A4.4armN', 'v1')

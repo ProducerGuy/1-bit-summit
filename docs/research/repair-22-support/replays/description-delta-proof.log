@@ -1,0 +1,8 @@
+PASS executable AST identical after reversing only the RECEIPT.lfm3 description expression
+PASS graph/declarations equal except LFM3 receipt description; all 2370 edges identical
+PASS RECEIPT.lfm2 exact unchanged recipients: ['A5.lfm2.floorscore', 'A5.lfm3.score', 'AUDITSCORE.lfm2', 'T6_CMP.lfm2']
+PASS RECEIPT.lfm3 exact unchanged recipients: ['A5.lfm3.floorscore', 'AUDITSCORE.lfm3', 'T6_CMP.lfm3']
+PASS one scope-purpose field modified; all 692 other scope records, source and roles unchanged
+PASS governing scientific plans, catalogue, contract and other registers byte-identical
+PASS all 18 historical individual mutation anchors remain applicable exactly once
+This does not claim a fresh rerun of historical whole-checker mutations on V3.

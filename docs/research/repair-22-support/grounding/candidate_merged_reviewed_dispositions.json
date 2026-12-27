@@ -1,0 +1,141 @@
+[
+  {
+    "file": "docs/plans/map-track.md",
+    "line": 357,
+    "citation_sha256": "bd92451256bd998096a82b452c165c08d20ae64a1803d41fec1bdc4d5f18192b",
+    "occurrence": 1,
+    "research": "docs/research/batch-15-comparison.md",
+    "erratum_line": 116,
+    "erratum_sha256": "bf258c7079179d415bd56e03b2ddb2207ea30dd1b84ef59deb2e7ce6afd4e060",
+    "via": [
+      "docs/research/batch-15-second-reviewer.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "B8's cross-reference supports the per-site causal discovery method; the amended adjacent native-first and optional evidence-port clauses concern dispatch and evidence identity. Neither the citation nor this operative context repeats the convolution window or lookback counts, the four rounding-level map-math differences, or superseded filing identifiers.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/map-track.md",
+    "line": 357,
+    "citation_sha256": "bd92451256bd998096a82b452c165c08d20ae64a1803d41fec1bdc4d5f18192b",
+    "occurrence": 1,
+    "research": "docs/research/plan-review-comparison.md",
+    "erratum_line": 182,
+    "erratum_sha256": "591c57a41647d495de04be16ad2add3e37e93b5e560058b9ab36d3ec6f3eb67a",
+    "via": [
+      "docs/research/plan-review-second-look.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The cited second-look sections 4B and 4C prescribe residual-driven causal discovery, tractable and contrasting hard sites, frozen predicates, complete site inventory and joint tests. The adjacent amended optional-evidence clause changes discovery scheduling without changing closure. No unqualified odds, disputed MAP-M2/T1/MAP-LFM figure, or claim about source-manifest comparison is asserted; the second-look filing edits do not change the cited method.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 59,
+    "citation_sha256": "4771df6394c9c87f6bd3a5ac3ccd7a2acb79fadfeb032b0f18f40b758ba604cd",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-findings.md",
+    "erratum_line": 562,
+    "erratum_sha256": "093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6",
+    "via": [
+      "docs/research/rulings-prompt-2.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The amended paragraph confines the planning checker to validating declared obligations and the gate to actual execution enforcement. Neither it nor the surrounding scope/retry text states a PrismML benchmark ratio or either Liquid AI distillation range.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 59,
+    "citation_sha256": "4771df6394c9c87f6bd3a5ac3ccd7a2acb79fadfeb032b0f18f40b758ba604cd",
+    "occurrence": 1,
+    "research": "docs/research/rulings-1-comparison.md",
+    "erratum_line": 152,
+    "erratum_sha256": "b28348bfbf9ff9a0ddbbe82ebccc52bd18890ba3c0f35b87a3b7c6e978be5627",
+    "via": [
+      "docs/research/rulings-1-comparison.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The changed checker-versus-gate boundary introduces no numerical benchmark threshold; neither the GSM8K -1.2 correction nor its superseded -1.3 is stated.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 59,
+    "citation_sha256": "4771df6394c9c87f6bd3a5ac3ccd7a2acb79fadfeb032b0f18f40b758ba604cd",
+    "occurrence": 1,
+    "research": "docs/research/rulings-2-comparison.md",
+    "erratum_line": 225,
+    "erratum_sha256": "c6f8d0dbd8a8848008ae9df77d39031a2a1b06278673b172fb6853d230ce5936",
+    "via": [
+      "docs/research/rulings-2-comparison.md",
+      "docs/research/rulings-2-first-reviewer.md",
+      "docs/research/rulings-2-second-reviewer.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The amended checker-versus-gate paragraph addresses declaration consistency and execution enforcement, not the 0.683 rounding, qk scale numerical noise, or 90% power constant. Its new wording does not reproduce any of the three corrected numerical claims.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 217,
+    "citation_sha256": "47b9e726700653a16460d07e0db72cb6df216ba61bcbfdc1b0c0f5dd12634968",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-findings.md",
+    "erratum_line": 562,
+    "erratum_sha256": "093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6",
+    "via": [
+      "docs/research/rulings-prompt-2.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "D3's unchanged heading now has amended blocking context at line 219. Its subsequent five decisions specify 70%/65% project target thresholds, not the corrected empirically measured PrismML retention or Liquid AI's two distinct reported distillation ranges.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 217,
+    "citation_sha256": "47b9e726700653a16460d07e0db72cb6df216ba61bcbfdc1b0c0f5dd12634968",
+    "occurrence": 1,
+    "research": "docs/research/rulings-2-comparison.md",
+    "erratum_line": 225,
+    "erratum_sha256": "c6f8d0dbd8a8848008ae9df77d39031a2a1b06278673b172fb6853d230ce5936",
+    "via": [
+      "docs/research/rulings-2-comparison.md",
+      "docs/research/rulings-2-first-reviewer.md",
+      "docs/research/rulings-2-second-reviewer.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "D3's heading and amended dependency paragraph identify affected plan gates and independent audit routes, not a numerical calculation. D3 items 4 and its ruling at lines 224 and 227 retain 90% power and 10.5 d/delta^2; no obsolete power frequency, 0.684 rounding or qk-scale precision claim is asserted.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 198,
+    "citation_sha256": "8e78779a35a8f0aecb4acc621361b069cb2a2ef8a3e4048edb16ceeacb2b9245",
+    "occurrence": 1,
+    "research": "docs/research/consensus-4.md",
+    "erratum_line": 66,
+    "erratum_sha256": "6be70db25e908a037ad1d3973a050d24fe26671c1046852a7eb337f2ec07f1ba",
+    "via": [
+      "docs/research/consensus-4.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The amendment history identifies the joint decision dates and accepted decision revisions, and its changed adjacent approval paragraph scopes AUDIT_ONLY_AUTH; it states no quantile operands or recomputed numerical values from the decision review.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 77,
+    "citation_sha256": "ca24cc21b233b26df64d5cb8730aa7b54d4fc40f79aba7f840591c37550d5bb7",
+    "occurrence": 1,
+    "research": "docs/research/consensus-3.md",
+    "erratum_line": 50,
+    "erratum_sha256": "4e085c708243e9f33089661eaf97957bd2c4c6f7df540504e14ca8a7da57ef80",
+    "via": [
+      "docs/research/readiness-review-second-reviewer.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The changed gate acceptance paragraph describes evidence, typed artifacts, scoped retries and static negative tests. The filed readiness review's role-only editorial substitution makes no scientific claim change and the gate paragraph does not repeat or depend on the substituted identifying text.",
+    "quote": ""
+  }
+]

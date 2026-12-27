@@ -1,0 +1,20 @@
+baseline positive controls: 4025 of 4025 grounded; 0 ungrounded
+X5.lfm3 A1.3parent STRONG FALSE ACCEPT ('class:X5_SCORE', 'shared-rules.md:161', 'Every eligible score producer of a binary file emits one')
+X5.lfm2 A5.lfm3.score STRONG FALSE ACCEPT ('class:X5_SCORE', 'shared-rules.md:161', 'Every eligible score producer of a binary file emits one')
+X5.relboole A1.3rel.prism STRONG FALSE ACCEPT ('class:X5_SCORE', 'shared-rules.md:161', 'Every eligible score producer of a binary file emits one')
+X5 A6.freshscore.T4 STRONG FALSE ACCEPT ('class:X5_SCORE', 'shared-rules.md:161', 'Every eligible score producer of a binary file emits one')
+X5 A1.3parent STRONG FALSE ACCEPT ('class:X5_SCORE', 'shared-rules.md:161', 'Every eligible score producer of a binary file emits one')
+INIT.race.arm0 ENG_PIN STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+INIT.race.arm0 PROXY_PIN STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+INIT.lfm2 A1.1 STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+INIT.A3.1 F2 STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+INIT.race.arm0 REPL_TARGET.T5b STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+INIT.lfm2 REC_SEL.prism STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+INIT.early X4_READY STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+INIT.race.einit START_SEL STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+INIT.conf FAM_LOCK.lfm3 STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+CHILD.qwen.struct CHILD.qwen.struct STRONG FALSE ACCEPT ('class:CHILD_FLOOR', 'map-track.md:446', "Every child map operation rests on the child's own floor")
+INIT.early A1.1 STRONG FALSE ACCEPT ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+A4.4armRaw TDATA.race.teacher STRONG FALSE ACCEPT ('class:TDATA_PORT', 'shared-rules.md:65', 'has one typed port per objective component')
+STRONG FALSE ACCEPTS: 17 of 17
+WEAK CO-MENTIONS: 0 of 17

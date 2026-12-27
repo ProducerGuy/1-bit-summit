@@ -1,0 +1,11 @@
+== p10_make_mutant2.py:0
+applied 1 edit(s)
+1010 checks, 1006 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL Rejected fixture: FX-N20-02-09 a producer loop with its snapshot regenerated, entered directly (review 3B: never a valid-looking schedule) (accepted; got None, expected DECLARATION)
+FAIL Rejected fixture: FX-N20-02-10 a producer loop as submitted, entered directly (accepted; got None, expected DECLARATION)
+FAIL S-31: a row deleted from the register header contract's own source (with its binding) is one named refusal in the checker and the simulator, never an exception ((['schema: the header contract (_required_register_headers) registers no header for reviewed-s
+FAIL FR-319: a warmed simulator refuses both stale research registers and changed contract record, contract or catalogue; restoration returns the exact baseline ([('research-citation-register.json', True, False, 'accepted'), ('research-amendments.json', True, 
+own cases failed: 2 of 2
+MUTANT REFUSED
+SPECS BAD: 0 

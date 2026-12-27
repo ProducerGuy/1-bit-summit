@@ -1,0 +1,7 @@
+{
+  "0": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The M2 passage divides the historical joint scale/gain arm into separately controlled drafts. It states no GSM8K loss threshold and does not depend on the corrected threshold of -1.2.",
+    "quote": ""
+  }
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "path": "docs/plans/closure-ledger.md",
+    "aliases": [],
+    "bytes": 91207,
+    "lines": 160,
+    "sha256": "0f91888f4a3a974205ce1358ac60e49f68a968ff307d53b54bd30151ec2c6e03",
+    "id": 1
+  },
+  {
+    "path": "docs/plans/conversion-track.md",
+    "aliases": [],
+    "bytes": 181409,
+    "lines": 694,
+    "sha256": "1700129e849ef3fd2881f75b25b474aeb1ceaee31c172e1151c586cf43510cb3",
+    "id": 2
+  },
+  {
+    "path": "docs/plans/crosswalk.md",
+    "aliases": [],
+    "bytes": 106961,
+    "lines": 552,
+    "sha256": "8bfe2cf724a7e24ce7a8d6e4e0766fe5123afae93be767dc6218220a87f67c79",
+    "id": 3
+  },
+  {
+    "path": "docs/plans/map-track.md",
+    "aliases": [],
+    "bytes": 101893,
+    "lines": 522,
+    "sha256": "7c6d39c95babb48a7377e4d70de7d583a5c06111a74c9c2d643af30e8b98a60d",
+    "id": 4
+  },
+  {
+    "path": "docs/plans/shared-rules.md",
+    "aliases": [],
+    "bytes": 142596,
+    "lines": 336,
+    "sha256": "7ac99f671d9a35055ac6ae503a441cc36f301952d6f5b02e5b837f672304da85",
+    "id": 5
+  },
+  {
+    "path": "docs/plans/workflow.py",
+    "aliases": [],
+    "bytes": 641412,
+    "lines": 8889,
+    "sha256": "7852c4cb903c16725583e214aeb9c1679cd3f4f75140ecbd604f5e3ee19cb67e",
+    "id": 6
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/adversarial.py",
+    "aliases": [],
+    "bytes": 6365,
+    "lines": 83,
+    "sha256": "f18f2f42d2d8bb0dcbb75735f0d3dc68a2991eb4f546ac4784ae09586a5d66f7",
+    "id": 7
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/closed_primary_witness.py",
+    "aliases": [],
+    "bytes": 1343,
+    "lines": 28,
+    "sha256": "f7865ab04d68a25a886c42d6c58afab4553e2012667995025743b7f7c93c80f0",
+    "id": 8
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/fr330_changed_amendment_context.py",
+    "aliases": [],
+    "bytes": 2905,
+    "lines": 57,
+    "sha256": "6c598e5db635e69871edf8cb888b7268f5aed3c13a43c31419e3e4dc16c07f11",
+    "id": 9
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/fr330_followup_binding_removals.py",
+    "aliases": [],
+    "bytes": 2448,
+    "lines": 51,
+    "sha256": "9da6dff84e22540f4abdf29e9595066ae99a61a78029367d340e75af3715a1f2",
+    "id": 10
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/fr330_repair22_binding.py",
+    "aliases": [],
+    "bytes": 1917,
+    "lines": 24,
+    "sha256": "3df87380637bf2acbb82f366a10b9a57d0e54fda2584e47b45de8174b1b78bbb",
+    "id": 11
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/mapping_witness.py",
+    "aliases": [],
+    "bytes": 7215,
+    "lines": 125,
+    "sha256": "8d3c4e55a8928ecbf7ce4139df2cb0450f8d59f59c5a164a13548412ee62fc81",
+    "id": 12
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/p10_parallel_replay.py",
+    "aliases": [],
+    "bytes": 1385,
+    "lines": 17,
+    "sha256": "acd85d4778f5a65aa45a838e1d2071103765a5fe24716ba2d39fef0c9fa4313b",
+    "id": 13
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/p10_retry_port.py",
+    "aliases": [],
+    "bytes": 912,
+    "lines": 14,
+    "sha256": "fa4dd2f06fd1e482d00dfb88376116eb80e7ea2c969092e5e42fee4099240244",
+    "id": 14
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/race_witness.py",
+    "aliases": [],
+    "bytes": 3025,
+    "lines": 44,
+    "sha256": "0876d25cd35b206f837c967e53656b234c429dbf62834ed4c98ee5d2a1000bc7",
+    "id": 15
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/retry_removal_witness.py",
+    "aliases": [],
+    "bytes": 4380,
+    "lines": 69,
+    "sha256": "336173c129da838414fd451422558439c7d90052a635d475741c22e0896ebc5e",
+    "id": 16
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/verify_archive22_delta.py",
+    "aliases": [],
+    "bytes": 3257,
+    "lines": 31,
+    "sha256": "b22d76ba6a0825db0b796c354c5b18d790619008a4a9adf9e381c6dc47458eed",
+    "id": 17
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/verify_description_delta.py",
+    "aliases": [],
+    "bytes": 4498,
+    "lines": 51,
+    "sha256": "fbaba072fa9cd3f183be74f572fa4dc7de8d15e979a0ad37af3c1eaf3f4c592c",
+    "id": 18
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/verify_forecast_delta.py",
+    "aliases": [],
+    "bytes": 2953,
+    "lines": 30,
+    "sha256": "07e71a2345b262f6abfea6d8c44a5cda8ac61f264f7591719987ee9c01a46511",
+    "id": 19
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/FR330-context-carry.patch",
+    "aliases": [],
+    "bytes": 1804,
+    "lines": 34,
+    "sha256": "36ab63d002f6a7ae709d0adc8883b3d490c0231d069aa6fa1092e740fedfea79",
+    "id": 20
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/FR330-required-later-bindings.patch",
+    "aliases": [],
+    "bytes": 2417,
+    "lines": 46,
+    "sha256": "732701de0beaa913e1fd41679ad30142c66b997944d35958f8e5ab78750c05ca",
+    "id": 21
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/export_grounding_evidence.py",
+    "aliases": [],
+    "bytes": 4824,
+    "lines": 109,
+    "sha256": "50f30774afd55a72ed4067c21738a8cf519e354e6abc0a4efab049426583a883",
+    "id": 22
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/test_p8_evidence_export.py",
+    "aliases": [],
+    "bytes": 4079,
+    "lines": 79,
+    "sha256": "4a65b3b26a79cc470e406a2f12d074147df08227946a8ec1ee5f7811bc886a3e",
+    "id": 23
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/build_inherited_coverage.py",
+    "aliases": [],
+    "bytes": 11030,
+    "lines": 85,
+    "sha256": "1023300f4eb76b586f0d2cc0dcc2de56ba81d641337fa46487ad3d830a6bb2f0",
+    "id": 24
+  },
+  {
+    "path": "docs/specs/s2-fingerprint.md",
+    "aliases": [],
+    "bytes": 19905,
+    "lines": 148,
+    "sha256": "28c8e5a55654698f57bde9e828926046c21ee2a49c77a1263105e56fbb970654",
+    "id": 25
+  },
+  {
+    "path": "docs/plans/research-amendments.json",
+    "aliases": [],
+    "bytes": 345217,
+    "lines": 5919,
+    "sha256": "e6998f1d00910295152db6fe5040eefd932b74eb0ce6dcc2e67ff4b38ce668c1",
+    "id": 26
+  },
+  {
+    "path": "docs/plans/reviewed-scopes.tsv",
+    "aliases": [],
+    "bytes": 94498,
+    "lines": 694,
+    "sha256": "3cca156007336ef1e3ea8f9fc13e9763f5c705c99bf283b944526b3550b85bec",
+    "id": 28
+  },
+  {
+    "path": "docs/plans/workflow.json",
+    "aliases": [],
+    "bytes": 369759,
+    "lines": 22649,
+    "sha256": "d8a661b6abaf1df121d48ff3fc8dc9e9987da2b75daaf6b4e4e7a1c8de0df58b",
+    "id": 29
+  }
+]

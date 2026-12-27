@@ -83,7 +83,7 @@ PASS invalid mode flag
 PASS total count hidden by rounding
 PASS overflow count
 PASS nonintegral count hidden by rounding
-/workspace/scratch/e6822e6016f3/repair_5a4a999/1-bit-summit-5a4a999/scripts/tools/paired_evidence.py:84: RuntimeWarning: overflow encountered in scalar multiply
+<run>/scripts/tools/paired_evidence.py:84: RuntimeWarning: overflow encountered in scalar multiply
   nn[i,j]=float(r['n']);ref[i,j]=float(r['reference_sum']);stu[i,j]=float(r['student_sum']);x[i,j]=stu[i,j]-ratio*ref[i,j]+margin*nn[i,j]
 PASS overflow contrast
 PASS explicit one-sided 0.05 independent t formula

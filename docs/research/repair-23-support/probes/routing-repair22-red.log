@@ -1,0 +1,7 @@
+unfixed code sha256: 03687031373992717af9aaf9fe938221871ffb8ab08ade7b161a43ae019d29f1
+unfixed unchanged genuine positive {'citations': 458, 'errata': 154, 'pairs': 2787, 'outcomes': {'CORRECTED': 167, 'NOT_AFFECTED': 2620}, 'bindings': 32}
+unfixed route batch-3-findings.md line 244, embedding/output precision lost 16 added 16 ACCEPTED mutant
+unfixed route restored genuine positive
+unfixed place batch-3-findings.md line 244, embedding/output precision lost 0 added 0 ACCEPTED mutant
+unfixed place restored genuine positive
+unfixed 4 expected observations; exact reviewed inputs unchanged

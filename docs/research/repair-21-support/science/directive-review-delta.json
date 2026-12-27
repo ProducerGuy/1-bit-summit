@@ -1,0 +1,228 @@
+[
+  {
+    "id": 1204,
+    "row": {
+      "file": "docs/directive-ledger.md",
+      "line": 102,
+      "citation_sha256": "e2924c0d4acca7fde912e76c2d8f3b5ada72b41223c6d8a14f284f3302e81ce7",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 118,
+      "erratum_sha256": "1f5712105dc92e96a1c56a78b1d03ec77e74f2057990237a687b05f723ecc018",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "outcome": "PENDING",
+      "note": "",
+      "quote": ""
+    },
+    "statement": "| 2026-12-26 | Second reviewer | Repair the 45 open entries of the review of 5a4a999 himself, rather than only investigate them, and hand the repaired snapshot to the first reviewer for an independent full review (the project owner's direction) | Repaired snapshot with its repair record, support folder, replays and logs; read in full by the first reviewer (`research/consensus-20.md`) | Returned 2026-12-26, filed as commit 02d1fb8 with `research/second-reviewer-repair-19.md`. By its own statement all 45 entries fixed and tested, 791 of 791 checks and 106 of 106 whole-process mutations refused; the first reviewer confirmed 31, returned 14, found three regressions (two within the returned entries) and six further new groups (`research/consensus-20.md`, sections 2 and 3) |",
+    "heading": "# Directive ledger",
+    "correction": [
+      {
+        "record": "docs/research/second-reviewer-repair-19.md",
+        "place": "support tests",
+        "statement": "operand_scope_semantic_review.py needs its folder on the import path; under -I it stops with ModuleNotFoundError"
+      },
+      {
+        "record": "docs/research/repair-19-support/architecture-evidence.md",
+        "place": "support-test invocation",
+        "statement": "the given python3 -I -B invocation cannot import the sibling modules; add repair-19-support/ to the path"
+      }
+    ]
+  },
+  {
+    "id": 1205,
+    "row": {
+      "file": "docs/directive-ledger.md",
+      "line": 102,
+      "citation_sha256": "e2924c0d4acca7fde912e76c2d8f3b5ada72b41223c6d8a14f284f3302e81ce7",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 122,
+      "erratum_sha256": "43a0351ea0f097665afb713bf14cd40d5b827d6015fe563b3ec8fb295a442e24",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "outcome": "PENDING",
+      "note": "",
+      "quote": ""
+    },
+    "statement": "| 2026-12-26 | Second reviewer | Repair the 45 open entries of the review of 5a4a999 himself, rather than only investigate them, and hand the repaired snapshot to the first reviewer for an independent full review (the project owner's direction) | Repaired snapshot with its repair record, support folder, replays and logs; read in full by the first reviewer (`research/consensus-20.md`) | Returned 2026-12-26, filed as commit 02d1fb8 with `research/second-reviewer-repair-19.md`. By its own statement all 45 entries fixed and tested, 791 of 791 checks and 106 of 106 whole-process mutations refused; the first reviewer confirmed 31, returned 14, found three regressions (two within the returned entries) and six further new groups (`research/consensus-20.md`, sections 2 and 3) |",
+    "heading": "# Directive ledger",
+    "correction": [
+      {
+        "record": "docs/research/second-reviewer-repair-19.md",
+        "place": "coverage inventory",
+        "statement": "coverage_manifest.py classes five authored files as generated, support-source-read.tsv certifies an older coverage_manifest.py, and the manifest walks .git in a checkout"
+      }
+    ]
+  },
+  {
+    "id": 1206,
+    "row": {
+      "file": "docs/directive-ledger.md",
+      "line": 102,
+      "citation_sha256": "e2924c0d4acca7fde912e76c2d8f3b5ada72b41223c6d8a14f284f3302e81ce7",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 97,
+      "erratum_sha256": "893594ad8ca1a2a06cb008fec04b91ca74235ac764708fd6bc770bb6ca99ed30",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "outcome": "PENDING",
+      "note": "",
+      "quote": ""
+    },
+    "statement": "| 2026-12-26 | Second reviewer | Repair the 45 open entries of the review of 5a4a999 himself, rather than only investigate them, and hand the repaired snapshot to the first reviewer for an independent full review (the project owner's direction) | Repaired snapshot with its repair record, support folder, replays and logs; read in full by the first reviewer (`research/consensus-20.md`) | Returned 2026-12-26, filed as commit 02d1fb8 with `research/second-reviewer-repair-19.md`. By its own statement all 45 entries fixed and tested, 791 of 791 checks and 106 of 106 whole-process mutations refused; the first reviewer confirmed 31, returned 14, found three regressions (two within the returned entries) and six further new groups (`research/consensus-20.md`, sections 2 and 3) |",
+    "heading": "# Directive ledger",
+    "correction": [
+      {
+        "record": "docs/research/second-reviewer-repair-19.md",
+        "place": "sections 5, 6",
+        "statement": "the final prose patches replace five lines, not four"
+      },
+      {
+        "record": "docs/research/repair-19-support/final-narrative-wiring-read.md",
+        "place": "lines 3, 30",
+        "statement": "five final line replacements, not four; its findings do not name shared-rules.md line 70"
+      }
+    ]
+  },
+  {
+    "id": 1207,
+    "row": {
+      "file": "docs/directive-ledger.md",
+      "line": 102,
+      "citation_sha256": "e2924c0d4acca7fde912e76c2d8f3b5ada72b41223c6d8a14f284f3302e81ce7",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 133,
+      "erratum_sha256": "92b799f0169b1fbd30685bd69642ef61ca2ffd876921a0d0748cf898dd6b570e",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "outcome": "PENDING",
+      "note": "",
+      "quote": ""
+    },
+    "statement": "| 2026-12-26 | Second reviewer | Repair the 45 open entries of the review of 5a4a999 himself, rather than only investigate them, and hand the repaired snapshot to the first reviewer for an independent full review (the project owner's direction) | Repaired snapshot with its repair record, support folder, replays and logs; read in full by the first reviewer (`research/consensus-20.md`) | Returned 2026-12-26, filed as commit 02d1fb8 with `research/second-reviewer-repair-19.md`. By its own statement all 45 entries fixed and tested, 791 of 791 checks and 106 of 106 whole-process mutations refused; the first reviewer confirmed 31, returned 14, found three regressions (two within the returned entries) and six further new groups (`research/consensus-20.md`, sections 2 and 3) |",
+    "heading": "# Directive ledger",
+    "correction": [
+      {
+        "record": "docs/research/second-reviewer-repair-19.md",
+        "place": "FR-023 evidence and section 5",
+        "statement": "wiring_cases.py has no FR-023 case (the evidence is FR023-a to c and the listed architecture tests); schema_clause_removals_v19.log is truncated and the completed evidence is the targeted replay logs"
+      }
+    ]
+  },
+  {
+    "id": 1208,
+    "row": {
+      "file": "docs/directive-ledger.md",
+      "line": 102,
+      "citation_sha256": "e2924c0d4acca7fde912e76c2d8f3b5ada72b41223c6d8a14f284f3302e81ce7",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 101,
+      "erratum_sha256": "d370dc547068ae13c60bb3734ad7233013d2ffe21f7759294e01bde688b945ad",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "outcome": "PENDING",
+      "note": "",
+      "quote": ""
+    },
+    "statement": "| 2026-12-26 | Second reviewer | Repair the 45 open entries of the review of 5a4a999 himself, rather than only investigate them, and hand the repaired snapshot to the first reviewer for an independent full review (the project owner's direction) | Repaired snapshot with its repair record, support folder, replays and logs; read in full by the first reviewer (`research/consensus-20.md`) | Returned 2026-12-26, filed as commit 02d1fb8 with `research/second-reviewer-repair-19.md`. By its own statement all 45 entries fixed and tested, 791 of 791 checks and 106 of 106 whole-process mutations refused; the first reviewer confirmed 31, returned 14, found three regressions (two within the returned entries) and six further new groups (`research/consensus-20.md`, sections 2 and 3) |",
+    "heading": "# Directive ledger",
+    "correction": [
+      {
+        "record": "docs/research/second-reviewer-repair-19.md",
+        "place": "section 5 table (replays/)",
+        "statement": "the replays/ logs name no script, arguments or tree; at least two come from an intermediate tree and four do not reproduce exactly on the delivered tree (toy_means: 0.28 not 0.27, per-seed rows differ by up to 0.4 points, rounded rows equal PLAN's table), though the conclusions hold"
+      }
+    ]
+  },
+  {
+    "id": 1209,
+    "row": {
+      "file": "docs/directive-ledger.md",
+      "line": 102,
+      "citation_sha256": "e2924c0d4acca7fde912e76c2d8f3b5ada72b41223c6d8a14f284f3302e81ce7",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 128,
+      "erratum_sha256": "ec46016a496aa1404408fe0c7b1df2f212b72a8b071f83046bd57c4416c19f26",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "outcome": "PENDING",
+      "note": "",
+      "quote": ""
+    },
+    "statement": "| 2026-12-26 | Second reviewer | Repair the 45 open entries of the review of 5a4a999 himself, rather than only investigate them, and hand the repaired snapshot to the first reviewer for an independent full review (the project owner's direction) | Repaired snapshot with its repair record, support folder, replays and logs; read in full by the first reviewer (`research/consensus-20.md`) | Returned 2026-12-26, filed as commit 02d1fb8 with `research/second-reviewer-repair-19.md`. By its own statement all 45 entries fixed and tested, 791 of 791 checks and 106 of 106 whole-process mutations refused; the first reviewer confirmed 31, returned 14, found three regressions (two within the returned entries) and six further new groups (`research/consensus-20.md`, sections 2 and 3) |",
+    "heading": "# Directive ledger",
+    "correction": [
+      {
+        "record": "docs/research/second-reviewer-repair-19.md",
+        "place": "section 3 item 13",
+        "statement": "scenario_cases.py never reads live (02d1fb8's suite does check reachability) and selected_start_cases.py checks less than it prints"
+      }
+    ]
+  },
+  {
+    "id": 1210,
+    "row": {
+      "file": "docs/directive-ledger.md",
+      "line": 102,
+      "citation_sha256": "e2924c0d4acca7fde912e76c2d8f3b5ada72b41223c6d8a14f284f3302e81ce7",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 92,
+      "erratum_sha256": "f87474aa5aea4dff11d4833c8a7a96e5c1aa1b247719d593f8a7c6f19eccd85a",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "outcome": "PENDING",
+      "note": "",
+      "quote": ""
+    },
+    "statement": "| 2026-12-26 | Second reviewer | Repair the 45 open entries of the review of 5a4a999 himself, rather than only investigate them, and hand the repaired snapshot to the first reviewer for an independent full review (the project owner's direction) | Repaired snapshot with its repair record, support folder, replays and logs; read in full by the first reviewer (`research/consensus-20.md`) | Returned 2026-12-26, filed as commit 02d1fb8 with `research/second-reviewer-repair-19.md`. By its own statement all 45 entries fixed and tested, 791 of 791 checks and 106 of 106 whole-process mutations refused; the first reviewer confirmed 31, returned 14, found three regressions (two within the returned entries) and six further new groups (`research/consensus-20.md`, sections 2 and 3) |",
+    "heading": "# Directive ledger",
+    "correction": [
+      {
+        "record": "docs/research/second-reviewer-repair-19.md",
+        "place": "section 3 item 4 (and baseline-label-diff.txt line 3)",
+        "statement": "obligations were removed: EARLIER_INDEPENDENT lost (B13freeze, B4p) with no recorded reason, NO_WAIT lost two pairs under ruling C; three done edges onto B4p were removed, not two"
+      }
+    ]
+  },
+  {
+    "id": 1211,
+    "row": {
+      "file": "docs/directive-ledger.md",
+      "line": 102,
+      "citation_sha256": "e2924c0d4acca7fde912e76c2d8f3b5ada72b41223c6d8a14f284f3302e81ce7",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 112,
+      "erratum_sha256": "f9c4731738bd0c9580f4ef4b3d4ec7b2d541fd310c540ad22c6cc2b7b41fcacd",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "outcome": "PENDING",
+      "note": "",
+      "quote": ""
+    },
+    "statement": "| 2026-12-26 | Second reviewer | Repair the 45 open entries of the review of 5a4a999 himself, rather than only investigate them, and hand the repaired snapshot to the first reviewer for an independent full review (the project owner's direction) | Repaired snapshot with its repair record, support folder, replays and logs; read in full by the first reviewer (`research/consensus-20.md`) | Returned 2026-12-26, filed as commit 02d1fb8 with `research/second-reviewer-repair-19.md`. By its own statement all 45 entries fixed and tested, 791 of 791 checks and 106 of 106 whole-process mutations refused; the first reviewer confirmed 31, returned 14, found three regressions (two within the returned entries) and six further new groups (`research/consensus-20.md`, sections 2 and 3) |",
+    "heading": "# Directive ledger",
+    "correction": [
+      {
+        "record": "docs/research/second-reviewer-repair-19.md",
+        "place": "mutant judges and runners",
+        "statement": "the judges and runners name unfiled files (the filed ones are the final-* files); two runners write baseline logs into the repository under test, so run them on a copy"
+      }
+    ]
+  }
+]

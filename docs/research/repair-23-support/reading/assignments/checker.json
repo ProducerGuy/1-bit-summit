@@ -1,0 +1,1739 @@
+[
+  {
+    "path": "docs/research/consensus-20-replay/README.md",
+    "aliases": [],
+    "bytes": 17910,
+    "lines": 57,
+    "sha256": "9cd3044d44c50d52568228711e26759047931c8b3ddedaf52bda91ccbe89e836",
+    "id": 1
+  },
+  {
+    "path": "docs/research/consensus-20-replay/cage_rule_removals.py",
+    "aliases": [],
+    "bytes": 12974,
+    "lines": 215,
+    "sha256": "27b0df4b8751f63ab041e3e0a53ad13692e07c18f3930b5b5fa5942fa7271ef2",
+    "id": 2
+  },
+  {
+    "path": "docs/research/consensus-20-replay/cli_vocab_mutant.py",
+    "aliases": [],
+    "bytes": 3820,
+    "lines": 60,
+    "sha256": "b35137c9fe806abd2c59bacd72a5eaa45c5683fd0b660d22d174ffea68cf741f",
+    "id": 3
+  },
+  {
+    "path": "docs/research/consensus-20-replay/history_branch_probe.py",
+    "aliases": [],
+    "bytes": 1448,
+    "lines": 19,
+    "sha256": "c65db5e260558c8af634eaf5736909c5d2b7d77df8ad074910d8c5d495737bd9",
+    "id": 4
+  },
+  {
+    "path": "docs/research/consensus-20-replay/p10_redundant_probe.py",
+    "aliases": [],
+    "bytes": 2886,
+    "lines": 54,
+    "sha256": "64af6b5f5eca22f5bc2458542dcae7410266d3be9ec567cc34908caaf493d9f2",
+    "id": 5
+  },
+  {
+    "path": "docs/research/consensus-20-replay/repair19_annotation_attack.py",
+    "aliases": [],
+    "bytes": 7752,
+    "lines": 135,
+    "sha256": "a0580eb14a466dd3f0461da7b2fef751ce9fcc1a0eebd40f70529c1898589061",
+    "id": 6
+  },
+  {
+    "path": "docs/research/repair-19-support/architecture-evidence.md",
+    "aliases": [],
+    "bytes": 4756,
+    "lines": 62,
+    "sha256": "8ad61dba238649114123e41e0e09b4edf5f7dd4dfff04390ccbc3b51c2af9213",
+    "id": 7
+  },
+  {
+    "path": "docs/research/repair-19-support/archive_proof.py",
+    "aliases": [],
+    "bytes": 3326,
+    "lines": 63,
+    "sha256": "3fa2a2224c256f32d161db479f839bb33b66c1089cc145c527e3ea2766367d9c",
+    "id": 8
+  },
+  {
+    "path": "docs/research/repair-19-support/citation_attacks.py",
+    "aliases": [],
+    "bytes": 5497,
+    "lines": 83,
+    "sha256": "80c9b3558477843622619d85f887b7eb695f3e481fbe1d75e96a0db8e166eb15",
+    "id": 9
+  },
+  {
+    "path": "docs/research/repair-19-support/coverage_manifest.py",
+    "aliases": [],
+    "bytes": 5344,
+    "lines": 55,
+    "sha256": "624507335eecf8e9e55d3316acebaea0a5a107a91b1bb43bd0fda24f9e759fbc",
+    "id": 10
+  },
+  {
+    "path": "docs/research/repair-19-support/decision_blocks.py",
+    "aliases": [],
+    "bytes": 2428,
+    "lines": 39,
+    "sha256": "dbf90fa4fbc5a95a18e782ccfb4f66567f13241112da712cd7cbf0f20c4fc6ac",
+    "id": 11
+  },
+  {
+    "path": "docs/research/repair-19-support/dependency_attacks.py",
+    "aliases": [],
+    "bytes": 4641,
+    "lines": 88,
+    "sha256": "7ac7b2f6e2cb02f4aacd50cdc31293f265deb36ba3e55ca30f2d7e6e372fb5b0",
+    "id": 12
+  },
+  {
+    "path": "docs/research/repair-19-support/explicit_operands.py",
+    "aliases": [],
+    "bytes": 1969,
+    "lines": 34,
+    "sha256": "5822bba6188c6911eda2752bb81885c1c728c2bb49ad0ab795ef37f7f2ce3e43",
+    "id": 13
+  },
+  {
+    "path": "docs/research/repair-19-support/final-execution-provenance.md",
+    "aliases": [],
+    "bytes": 2331,
+    "lines": 8,
+    "sha256": "ac5491bbcb5fdaf513e2f8feb227c9fa07f4e1d67bfa6f7d2aaa5b9444a27054",
+    "id": 14
+  },
+  {
+    "path": "docs/research/repair-19-support/final-inventory-prose-delta.patch",
+    "aliases": [],
+    "bytes": 5528,
+    "lines": 20,
+    "sha256": "f0e78ff1b0a30d4c92ed0eee4d69f30a2b11cd59e35776c4cb137ff44115659e",
+    "id": 15
+  },
+  {
+    "path": "docs/research/repair-19-support/final-narrative-wiring-read.md",
+    "aliases": [],
+    "bytes": 4389,
+    "lines": 30,
+    "sha256": "a5818c6a36607475969e6bf8c51b27a374ed20ba6139dc9a81e99177748f2d4c",
+    "id": 16
+  },
+  {
+    "path": "docs/research/repair-19-support/final-shared-prose-delta.patch",
+    "aliases": [],
+    "bytes": 39572,
+    "lines": 27,
+    "sha256": "78890ffa144097ca69e19e5410a7dfcc57985a3c63742621d5f332f1fce15803",
+    "id": 17
+  },
+  {
+    "path": "docs/research/repair-19-support/fixture_reason_cases.py",
+    "aliases": [],
+    "bytes": 1117,
+    "lines": 23,
+    "sha256": "114fc7608e217d4adca5b4284729bed9a63d1bd331d5a43c004d41a66f7e493f",
+    "id": 18
+  },
+  {
+    "path": "docs/research/repair-19-support/historical/PLAN-911ad9d.md",
+    "aliases": [],
+    "bytes": 317196,
+    "lines": 1466,
+    "sha256": "e7e90a05c6da5e406fddb33f005902dfcb0a18d98534b3add8735ea8160679bc",
+    "id": 19
+  },
+  {
+    "path": "docs/research/repair-19-support/history_shape_cases.py",
+    "aliases": [],
+    "bytes": 1391,
+    "lines": 29,
+    "sha256": "fd0b8695c9c61423088c9b12acfb7c2df163124f97698dc5044981e90d86f124",
+    "id": 20
+  },
+  {
+    "path": "docs/research/repair-19-support/independent_science_attacks.py",
+    "aliases": [],
+    "bytes": 3500,
+    "lines": 73,
+    "sha256": "1df125dcc80a36f804c2080816d9f79dc4865b76a5c484f39f4b86e0c571cfe7",
+    "id": 21
+  },
+  {
+    "path": "docs/research/repair-19-support/integration_attacks.py",
+    "aliases": [],
+    "bytes": 5967,
+    "lines": 126,
+    "sha256": "2179c7ce21a6cb105c79b2a62bc374372d7c2c33c02b8ae991a7f95979e6fd12",
+    "id": 22
+  },
+  {
+    "path": "docs/research/repair-19-support/judge_parallel_replay.py",
+    "aliases": [],
+    "bytes": 2467,
+    "lines": 39,
+    "sha256": "4e65d7e2b83943850c048112239f65ecb5cfc28e343714602c3a96a6698859e6",
+    "id": 23
+  },
+  {
+    "path": "docs/research/repair-19-support/judge_static_mutants.py",
+    "aliases": [],
+    "bytes": 1745,
+    "lines": 21,
+    "sha256": "f3733395ce3d7344da74c911e60dcc45e2ab6e40d24e49cc7353c48ab7208394",
+    "id": 24
+  },
+  {
+    "path": "docs/research/repair-19-support/operand_scope_semantic_review.py",
+    "aliases": [],
+    "bytes": 14949,
+    "lines": 204,
+    "sha256": "5c7f75c6025556d50da3ed5d19b191593cb4eef74e7e6aa8af88fc199b42376a",
+    "id": 25
+  },
+  {
+    "path": "docs/research/repair-19-support/parallel_extra_dynamic.py",
+    "aliases": [],
+    "bytes": 1016,
+    "lines": 13,
+    "sha256": "8ffd0fa6e8116795422b3ca69122439c1c3426f8333e97b2a36a48f71bf363de",
+    "id": 26
+  },
+  {
+    "path": "docs/research/repair-19-support/parallel_whole_suite_raw.py",
+    "aliases": [],
+    "bytes": 1453,
+    "lines": 28,
+    "sha256": "98095ed56c7efb7721aa6b0b026fe4786738e4738a8619dea11a08b761e213a0",
+    "id": 27
+  },
+  {
+    "path": "docs/research/repair-19-support/plan_blocks_depends.py",
+    "aliases": [],
+    "bytes": 16387,
+    "lines": 251,
+    "sha256": "fe27535711a7c09a0871ceb4d80532c37de72f14b49aec914d0f247e511dc121",
+    "id": 28
+  },
+  {
+    "path": "docs/research/repair-19-support/plan_text_attacks.py",
+    "aliases": [],
+    "bytes": 3052,
+    "lines": 30,
+    "sha256": "5691644f659f810822a450a3a25cb10ff5966db848997c8e3bb225c0190f8ccd",
+    "id": 29
+  },
+  {
+    "path": "docs/research/repair-19-support/primary_history_cases.py",
+    "aliases": [],
+    "bytes": 3490,
+    "lines": 66,
+    "sha256": "540fb54951565ea041db9b4297ff47b1bdab0ecdf3aa1c5d3b4ecbd204310a47",
+    "id": 30
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/README.md",
+    "aliases": [],
+    "bytes": 2338,
+    "lines": 9,
+    "sha256": "66f450c06534862bec3045f38f753812603dc10b72da23b8c48d50c67f942302",
+    "id": 31
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/additional_plain.py",
+    "aliases": [],
+    "bytes": 2165,
+    "lines": 39,
+    "sha256": "789229dc32aa385af94d092810b0d6c6ce2b59438ad3a6b0fb08ba2e78f9a40d",
+    "id": 32
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/archive_moved_blocks_original.py",
+    "aliases": [],
+    "bytes": 1761,
+    "lines": 42,
+    "sha256": "8839f88d8c7613fe2f3c496eb5cb86a3a8e5a9c3033ee46abce505c7f892e34d",
+    "id": 33
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/code_guard_attack.py",
+    "aliases": [],
+    "bytes": 1874,
+    "lines": 40,
+    "sha256": "c76f05c80c89b1a6cbae15c2ce20226ffdfb50246ca00f46a55ad61e007da4b4",
+    "id": 34
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/code_notes.md",
+    "aliases": [],
+    "bytes": 10656,
+    "lines": 39,
+    "sha256": "ac9e825def7affc0688299b57b44952839b10921158a808f0f6eb89052ad4660",
+    "id": 35
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/code_obligations.py",
+    "aliases": [],
+    "bytes": 819,
+    "lines": 11,
+    "sha256": "f67cfcc189d46065e3f4f147557a9ec49e4d62bc276d8f200257f08cf9d08626",
+    "id": 36
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/code_recursive_cli.py",
+    "aliases": [],
+    "bytes": 831,
+    "lines": 18,
+    "sha256": "3abd8409cb44d9e27c609cee55ac25cd421d1a38f0501a2e570147ae25b23886",
+    "id": 37
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/code_schema_attack.py",
+    "aliases": [],
+    "bytes": 2524,
+    "lines": 46,
+    "sha256": "65fbada020192e3de291d1828a2a52a9187aaa68b441bc57d683a5e9c85fad88",
+    "id": 38
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/history_a_header.py",
+    "aliases": [],
+    "bytes": 1531,
+    "lines": 23,
+    "sha256": "6ff50f2b4352a3d82749f22a4a56ce33fd46b87d5b524979c0d318e84e01a155",
+    "id": 39
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/history_a_math.py",
+    "aliases": [],
+    "bytes": 1498,
+    "lines": 32,
+    "sha256": "35661d2f115fc3678d40fd969089a0a6adcc99805364a83ebaf02e76934c16f4",
+    "id": 40
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/history_a_notes.md",
+    "aliases": [],
+    "bytes": 11807,
+    "lines": 52,
+    "sha256": "adefac345feafcb8db44c58986e628ef9e13b2e73dfe0f3793b66e155941d41c",
+    "id": 41
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/history_a_s191.py",
+    "aliases": [],
+    "bytes": 921,
+    "lines": 14,
+    "sha256": "4b91bbeb588dedce63b8350d711d11adc752103a4ec11055f1c2d0987dd5b078",
+    "id": 42
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/history_b_cage.py",
+    "aliases": [],
+    "bytes": 683,
+    "lines": 14,
+    "sha256": "daca52bc1f02ac1167e95beb3da26bdce5f455b64ca0dc21f567dd757f93a102",
+    "id": 43
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/history_b_flip.py",
+    "aliases": [],
+    "bytes": 595,
+    "lines": 12,
+    "sha256": "12542040f7257042eddc80d03afa94b507f5b1da0ca4e76b86160cdc47d9fc52",
+    "id": 44
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/history_b_notes.md",
+    "aliases": [],
+    "bytes": 4393,
+    "lines": 23,
+    "sha256": "ed492faee7906d13e2000c139a18d9076a3e3d3b6f46c407554e55a292c5b066",
+    "id": 45
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/history_b_schedule.py",
+    "aliases": [],
+    "bytes": 1309,
+    "lines": 22,
+    "sha256": "4071578a2bdfb66b24f4b283afa0c95b4391c0b1094e32ab9083bb336a3b7444",
+    "id": 46
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/history_b_science.py",
+    "aliases": [],
+    "bytes": 750,
+    "lines": 17,
+    "sha256": "57bb0e0c845584c83f2b4eaf2586a94e9adbfe8cb521d2d21fc83b00c35b104f",
+    "id": 47
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/numeric_attacks.py",
+    "aliases": [],
+    "bytes": 1687,
+    "lines": 33,
+    "sha256": "75c06b158f590ef3eb7868635c59c40842dddc18c97a707812504fb4fa356eaf",
+    "id": 48
+  },
+  {
+    "path": "docs/research/repair-19-support/register-header-final-delta.patch",
+    "aliases": [],
+    "bytes": 5541,
+    "lines": 95,
+    "sha256": "96a352a1a011543b64273eb3008617049fc0ba664ac34ef64c18aa604148c524",
+    "id": 49
+  },
+  {
+    "path": "docs/research/repair-19-support/register_header_cases.py",
+    "aliases": [],
+    "bytes": 2162,
+    "lines": 34,
+    "sha256": "60081120b4b6641af9a434aef6f3c79938a3778015cea5e754184372a5339f31",
+    "id": 50
+  },
+  {
+    "path": "docs/research/repair-19-support/scenario_cases.py",
+    "aliases": [],
+    "bytes": 924,
+    "lines": 22,
+    "sha256": "30e95cdd8a43aa6d809bbcea57325ce87574b8f69d2a593d664ec25038aaf96e",
+    "id": 51
+  },
+  {
+    "path": "docs/research/repair-19-support/scenario_harness_attacks.py",
+    "aliases": [],
+    "bytes": 891,
+    "lines": 18,
+    "sha256": "646265f94b00aa3b306fb69c6828d59b64b98e96538c920ae8297579dc20c057",
+    "id": 52
+  },
+  {
+    "path": "docs/research/repair-19-support/selected_start_cases.py",
+    "aliases": [],
+    "bytes": 1494,
+    "lines": 25,
+    "sha256": "c2c15b73ee200fef21691ca243e08c922eee485e162f70c230dbe77e2aa7f1c0",
+    "id": 53
+  },
+  {
+    "path": "docs/research/repair-19-support/source-register-coverage.md",
+    "aliases": [],
+    "bytes": 9578,
+    "lines": 48,
+    "sha256": "f64d6ceaa67eebef14a58fea616765f6bd6b23fbf1e55347dd6e733af96cd8ca",
+    "id": 54
+  },
+  {
+    "path": "docs/research/repair-19-support/source_register_coverage.py",
+    "aliases": [],
+    "bytes": 3356,
+    "lines": 54,
+    "sha256": "27e4b31c944a4d29abb1107c8a9ab5bd95e8573ff3ebf6712e40796c05cd1b25",
+    "id": 55
+  },
+  {
+    "path": "docs/research/repair-19-support/source_register_semantic_review.py",
+    "aliases": [],
+    "bytes": 13404,
+    "lines": 154,
+    "sha256": "81871412ec1b72745799301d2e12b3ef56d429e7a735199df08e0eef7bb74e82",
+    "id": 56
+  },
+  {
+    "path": "docs/research/repair-19-support/structured_refusals.py",
+    "aliases": [],
+    "bytes": 3212,
+    "lines": 49,
+    "sha256": "06984b4703e94488ff6d16118dc010233c54982158890abc0315eccac851352d",
+    "id": 57
+  },
+  {
+    "path": "docs/research/repair-19-support/warm_cache_cases.py",
+    "aliases": [],
+    "bytes": 1760,
+    "lines": 36,
+    "sha256": "c7c9014f18beb4a5b09badae4df96b75dff467ceda941c7401b9a494cfe3a58f",
+    "id": 58
+  },
+  {
+    "path": "docs/research/repair-19-support/whole_suite_mutants_pre_header.py",
+    "aliases": [],
+    "bytes": 15709,
+    "lines": 219,
+    "sha256": "fcdbca1089613e0a8423c7a23be2f0a6aeb0cd73ba7cbb9bd04a0699cce92f9f",
+    "id": 59
+  },
+  {
+    "path": "docs/research/repair-19-support/wiring_cases.py",
+    "aliases": [],
+    "bytes": 5604,
+    "lines": 89,
+    "sha256": "57457fb971237c74a384d284bf1295a44c2a1bb5386952c800d86e98df240ef3",
+    "id": 60
+  },
+  {
+    "path": "docs/research/repair-19-support/wiring_notes.md",
+    "aliases": [],
+    "bytes": 7994,
+    "lines": 41,
+    "sha256": "740a7af2b293e563b0eeb05bae98a0abe0520631c5dd67babe774bbe2961f550",
+    "id": 61
+  },
+  {
+    "path": "docs/research/repair-19-support/wiring_source_claims.py",
+    "aliases": [],
+    "bytes": 1728,
+    "lines": 45,
+    "sha256": "17e72f9fcdf252ebb7da2ab88f150e232b1af4ba1f114d601b6824dc73f478e6",
+    "id": 62
+  },
+  {
+    "path": "docs/research/repair-21-support/build_coverage.py",
+    "aliases": [],
+    "bytes": 4049,
+    "lines": 57,
+    "sha256": "c77f883b4fb59c5edf3704c073a9fe95340a7685b28b5abe54f37eaa6e370e92",
+    "id": 63
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/workflow_independent.patch",
+    "aliases": [],
+    "bytes": 6751,
+    "lines": 86,
+    "sha256": "5d0d127d3770c66c42bd4a17203d7583bd31330a73929d9c9e1f625812f8ab99",
+    "id": 64
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/workflow_independent_labelcorrected.patch",
+    "aliases": [],
+    "bytes": 6747,
+    "lines": 86,
+    "sha256": "f996ae70d5d3848da6c65ff68f038f5053924e8b50e0556223f72b60b745efb6",
+    "id": 65
+  },
+  {
+    "path": "docs/research/repair-21-support/grounding/FR-319-class-scope.patch",
+    "aliases": [],
+    "bytes": 7293,
+    "lines": 132,
+    "sha256": "a5d1693f7e8c88d84236beee17f913fafa74ff2976585a530fda8ea3f7d139f6",
+    "id": 66
+  },
+  {
+    "path": "docs/research/repair-21-support/grounding/integrated-independent-review.md",
+    "aliases": [],
+    "bytes": 1121,
+    "lines": 8,
+    "sha256": "81c5791241fa00b8788730a419b02e56b4681e119099cb23ed4fbe8c1d5c89b5",
+    "id": 67
+  },
+  {
+    "path": "docs/research/repair-21-support/science/archive_followup.patch",
+    "aliases": [],
+    "bytes": 25808,
+    "lines": 77,
+    "sha256": "36f259aae55c81c4498689be3bdeb20e7d74110b3d004b212ca012a3d95bf3bd",
+    "id": 68
+  },
+  {
+    "path": "docs/research/repair-21-support/science/archive_followup.py",
+    "aliases": [],
+    "bytes": 5870,
+    "lines": 39,
+    "sha256": "aca9ac9518e6f4b8bee1b771c7b9725f71c2f8fd7074dec67e09d8e99144cb4e",
+    "id": 69
+  },
+  {
+    "path": "docs/research/repair-21-support/science/final_archive.py",
+    "aliases": [],
+    "bytes": 4061,
+    "lines": 34,
+    "sha256": "d294a4c2e6de91e2b7d923b0b28a2c217035f40da72170d8690c55b3909fbfef",
+    "id": 70
+  },
+  {
+    "path": "docs/research/repair-21-support/science/prepare_fr330.py",
+    "aliases": [],
+    "bytes": 2756,
+    "lines": 41,
+    "sha256": "3311b5511bd9cdde4f19630e021fdeecf6c9b655c06e52282c6720bfa83d16f1",
+    "id": 71
+  },
+  {
+    "path": "docs/research/repair-21-support/science/review_pending3.py",
+    "aliases": [],
+    "bytes": 15705,
+    "lines": 128,
+    "sha256": "526bdf35336fe67544055040cdc2079622f2d68d692e4d0427bfa680e56a6f86",
+    "id": 72
+  },
+  {
+    "path": "docs/research/repair-21-support/science/second_delta.py",
+    "aliases": [],
+    "bytes": 1431,
+    "lines": 27,
+    "sha256": "c3289a4aea5ca6952aa0adc4e2f5311dd3211a213860f896ff669295f396ed17",
+    "id": 73
+  },
+  {
+    "path": "docs/research/consensus-20-replay/b13_mutant.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/b13_mutant.log"
+    ],
+    "bytes": 605,
+    "lines": 11,
+    "sha256": "f4bf08fbb2752a5fe8deb3c1fd42d3e3dee98b58732ecb96832c2a35c3d8274d",
+    "id": 74
+  },
+  {
+    "path": "docs/research/consensus-20-replay/cage_rule_removals.log",
+    "aliases": [
+      "docs/research/repair-21-support/science/cage_rule_removals.log"
+    ],
+    "bytes": 9517,
+    "lines": 58,
+    "sha256": "a1162094795bb2d1262af040cacd5ba18c265f7799c74dfb7a21f09770a3e17d",
+    "id": 75
+  },
+  {
+    "path": "docs/research/consensus-20-replay/cli_vocab_mutant.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/cli_vocab_mutant.log"
+    ],
+    "bytes": 1871,
+    "lines": 5,
+    "sha256": "82b8d16819db5f704ad08697b75155798d37ec11840ea9c688f3ef4ac96914be",
+    "id": 76
+  },
+  {
+    "path": "docs/research/consensus-20-replay/fr330_witness.log",
+    "aliases": [
+      "docs/research/repair-21-support/science/fr330_witness.log"
+    ],
+    "bytes": 14847,
+    "lines": 109,
+    "sha256": "40168993b5a9b1d26d8300c5503307898051e8f123c77bfb0ee06360f578b58a",
+    "id": 77
+  },
+  {
+    "path": "docs/research/consensus-20-replay/ground_register.log",
+    "aliases": [
+      "docs/research/repair-21-support/grounding/ground_register_replay.log"
+    ],
+    "bytes": 985327,
+    "lines": 4028,
+    "sha256": "8bccbc704b7f2dd8824278334b362ee69700db305df17df85c01e2e64131c798",
+    "id": 78
+  },
+  {
+    "path": "docs/research/consensus-20-replay/ground_register_mutants.log",
+    "aliases": [
+      "docs/research/repair-21-support/grounding/grounding_mutants.log"
+    ],
+    "bytes": 3385,
+    "lines": 53,
+    "sha256": "1adc1018bbdde037995add6662e94f453496c9ab00a5e813d80d7e9d296d3125",
+    "id": 79
+  },
+  {
+    "path": "docs/research/consensus-20-replay/header_cases.log",
+    "aliases": [],
+    "bytes": 7308,
+    "lines": 77,
+    "sha256": "824396a46fcee2e10c14e68a409fad50acb70bfbfbba8f217272d3c2aee137be",
+    "id": 80
+  },
+  {
+    "path": "docs/research/consensus-20-replay/header_source_mutants.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/header_source_mutants.log"
+    ],
+    "bytes": 887,
+    "lines": 3,
+    "sha256": "1dc21d60b04b40ae071d407db3c7fb828f1d38f06ae0077a4be2a74058738658",
+    "id": 81
+  },
+  {
+    "path": "docs/research/consensus-20-replay/history_branch_probe.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/history_branch_probe.log"
+    ],
+    "bytes": 89,
+    "lines": 1,
+    "sha256": "ed1706055da7453952fa213c24993f09fb9fdcbbffb19c7d097f91a12ac20158",
+    "id": 82
+  },
+  {
+    "path": "docs/research/consensus-20-replay/p09_m1.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/p09_m1.log",
+      "docs/research/repair-22-support/replays/mapping-historical/p09_m1.log"
+    ],
+    "bytes": 7360,
+    "lines": 32,
+    "sha256": "ea99500615cfa8799ff1451e97ae8fb39518d860dbf8c5dddd33beafedb0524b",
+    "id": 83
+  },
+  {
+    "path": "docs/research/consensus-20-replay/p09_m2.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/p09_m2.log",
+      "docs/research/repair-22-support/replays/mapping-historical/p09_m2.log"
+    ],
+    "bytes": 1869,
+    "lines": 6,
+    "sha256": "5e1a19cc4d608258d5bf406187de07f23ce245625cb786a244593b1889fabbdf",
+    "id": 84
+  },
+  {
+    "path": "docs/research/consensus-20-replay/p09_m3.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/p09_m3.log",
+      "docs/research/repair-22-support/replays/mapping-historical/p09_m3.log"
+    ],
+    "bytes": 2691,
+    "lines": 13,
+    "sha256": "53abc3ce6c4c140a5630e188559c2004d8be0f494c7883dc477dd7feaa65ca47",
+    "id": 85
+  },
+  {
+    "path": "docs/research/consensus-20-replay/p09_m4.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/p09_m4.log"
+    ],
+    "bytes": 2882,
+    "lines": 23,
+    "sha256": "c8d9ecb57521bfe18ef4985c86045998d58de3652688a1aa9919255f85ec9d24",
+    "id": 86
+  },
+  {
+    "path": "docs/research/consensus-20-replay/p10_mutant_runner.log",
+    "aliases": [],
+    "bytes": 21707,
+    "lines": 216,
+    "sha256": "d60a4b9c3389b5f9d92cc746619fdd7eed7049e616eda067e9e566ee98220007",
+    "id": 87
+  },
+  {
+    "path": "docs/research/consensus-20-replay/p10_redundant_probe.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/p10_redundant_probe.log"
+    ],
+    "bytes": 914,
+    "lines": 13,
+    "sha256": "95bfb5f631f19bed9902c799dea4b9d4d829bf8569fb7d418af349f562156474",
+    "id": 88
+  },
+  {
+    "path": "docs/research/consensus-20-replay/recompute_figures.log",
+    "aliases": [
+      "docs/research/repair-21-support/science/recompute_figures.log",
+      "docs/research/repair-21-support/science/recompute_figures_repair21.log",
+      "docs/research/repair-22-support/grounding/final_scope_recompute_figures.log",
+      "docs/research/repair-22-support/replays/recompute-figures-v4.log",
+      "docs/research/repair-22-support/replays/recompute-figures-v5.log"
+    ],
+    "bytes": 6085,
+    "lines": 38,
+    "sha256": "2f1e3a8bffeb23a0cba14cb28d4f22c41677bf66b7af789fdb5e94fbaa30733c",
+    "id": 89
+  },
+  {
+    "path": "docs/research/consensus-20-replay/register_mutants.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/register_mutants.log",
+      "docs/research/repair-22-support/grounding/frozen_register_mutants.log",
+      "docs/research/repair-22-support/replays/mapping-historical/register_mutants.log"
+    ],
+    "bytes": 6126,
+    "lines": 22,
+    "sha256": "8e9543f61f1284d0257316f689514e86ce4269f39eb6e6a295503674f8767635",
+    "id": 90
+  },
+  {
+    "path": "docs/research/consensus-20-replay/repair19_annotation_attack.log",
+    "aliases": [
+      "docs/research/repair-21-support/archive/repair19_annotation_attack.log"
+    ],
+    "bytes": 2724,
+    "lines": 25,
+    "sha256": "7c870747d0d68165864bcbcfde7989b8846af800c7ee904ed25d4c0fcaebeb61",
+    "id": 91
+  },
+  {
+    "path": "docs/research/consensus-20-replay/whole_suite_mutants_repair19_on_repair20.log",
+    "aliases": [],
+    "bytes": 48089,
+    "lines": 109,
+    "sha256": "1cd7e04a7d95409968a5802a726fba5dd1c619cebfa9a1308267cb578af27aee",
+    "id": 92
+  },
+  {
+    "path": "docs/research/consensus-20-replay/whole_suite_mutants_v13_on_repair20.log",
+    "aliases": [],
+    "bytes": 39034,
+    "lines": 88,
+    "sha256": "8c5ebfbd3b26d0bc52d2e4db68a89a6cd1a18e1c7f2f859c0ab1bc708e8a94a9",
+    "id": 93
+  },
+  {
+    "path": "docs/research/repair-19-support/archive_moved_blocks_replay.log",
+    "aliases": [
+      "docs/research/repair-19-support/archive_proof.log"
+    ],
+    "bytes": 656,
+    "lines": 8,
+    "sha256": "be210226fec3204db9575251c93f0b7b9208eed07cc312a96a201b3f60a6bd2f",
+    "id": 94
+  },
+  {
+    "path": "docs/research/repair-19-support/baseline-label-diff.txt",
+    "aliases": [],
+    "bytes": 3442,
+    "lines": 34,
+    "sha256": "63b219d230a21462785543221651912440cb5adc6298df905cf916770cde56ce",
+    "id": 95
+  },
+  {
+    "path": "docs/research/repair-19-support/citation_attacks.log",
+    "aliases": [],
+    "bytes": 1572,
+    "lines": 24,
+    "sha256": "2e9792179bec980c3c1e9470d76d7027c7b71ac127a33a4f6d72fb07d64a51da",
+    "id": 96
+  },
+  {
+    "path": "docs/research/repair-19-support/coverage.tsv",
+    "aliases": [],
+    "bytes": 306594,
+    "lines": 1032,
+    "sha256": "ada5a5e29e5dd05e5ebd26f2efb12c751f57f16e4f70f893dda2db0cf1fce52d",
+    "id": 97
+  },
+  {
+    "path": "docs/research/repair-19-support/decision_blocks.log",
+    "aliases": [],
+    "bytes": 1675,
+    "lines": 16,
+    "sha256": "9653810e3a13def4a32a86021973bcd2301081bb9e5e7c3d998ecd5c30f2a42e",
+    "id": 98
+  },
+  {
+    "path": "docs/research/repair-19-support/dependency_attacks.log",
+    "aliases": [],
+    "bytes": 4676,
+    "lines": 19,
+    "sha256": "964101f00bed994ca0ede53114dd762d5a7768097cbe0ebf8def3658673233b8",
+    "id": 99
+  },
+  {
+    "path": "docs/research/repair-19-support/early-mutants-combined.log",
+    "aliases": [],
+    "bytes": 41421,
+    "lines": 94,
+    "sha256": "697589c9d1e74a087ebb96700cf0a6a4ed963bd8bd40637eb05d5a9cc0d40b3f",
+    "id": 100
+  },
+  {
+    "path": "docs/research/repair-19-support/early-static-mutants-raw.jsonl",
+    "aliases": [],
+    "bytes": 15364,
+    "lines": 37,
+    "sha256": "231fbf8d3c6ae1a11c7a027afbca4272b28ef623e2e7ed6ddbbeda72b04ab0ec",
+    "id": 101
+  },
+  {
+    "path": "docs/research/repair-19-support/explicit_operands.log",
+    "aliases": [],
+    "bytes": 449,
+    "lines": 8,
+    "sha256": "153d251f304da236c0443370b20cd51c24db60718e5ec8dc09337dab2273e40a",
+    "id": 102
+  },
+  {
+    "path": "docs/research/repair-19-support/final-early-static-parallel-raw.jsonl",
+    "aliases": [],
+    "bytes": 22069,
+    "lines": 53,
+    "sha256": "9631b1f8e302d862ff5b904c5a3491e487cd3d77aebc2bc82d71e94ee7c56093",
+    "id": 103
+  },
+  {
+    "path": "docs/research/repair-19-support/final-exact-baseline-runner.log",
+    "aliases": [],
+    "bytes": 131,
+    "lines": 1,
+    "sha256": "b417041acf6a6071d926f938583d6eea04ec2cde872e618fd2a6bf92c21a5783",
+    "id": 104
+  },
+  {
+    "path": "docs/research/repair-19-support/final-exact-baseline.log",
+    "aliases": [],
+    "bytes": 75106,
+    "lines": 797,
+    "sha256": "15501386b27674efba88850d257656ae1fce7ce292a7992ccfbb6d12212c8696",
+    "id": 105
+  },
+  {
+    "path": "docs/research/repair-19-support/final-extra-dynamic-parallel-raw.jsonl",
+    "aliases": [],
+    "bytes": 1361,
+    "lines": 2,
+    "sha256": "8a3f6ae47c78dfa63b90ff381b873197c2bd61530dfc03bd6666a242bf719d60",
+    "id": 106
+  },
+  {
+    "path": "docs/research/repair-19-support/final-header-label-diff.txt",
+    "aliases": [],
+    "bytes": 706,
+    "lines": 15,
+    "sha256": "0c4790831ca4191ff9c9dd6d69d0304c52e9b999d010ef283e30b263e2b0341e",
+    "id": 107
+  },
+  {
+    "path": "docs/research/repair-19-support/final-headers-frozen-sha.txt",
+    "aliases": [],
+    "bytes": 1161,
+    "lines": 14,
+    "sha256": "acca99dd0ef1c3f2a1ba44c901945c3090a3c0c7bcb0117c36e3829d519c771e",
+    "id": 108
+  },
+  {
+    "path": "docs/research/repair-19-support/final-main-parallel-raw.jsonl",
+    "aliases": [],
+    "bytes": 47652,
+    "lines": 104,
+    "sha256": "44197c10b1f4851f5fcc605a1479564b051030ce6c3584fc152af1a6ea7dfa0f",
+    "id": 109
+  },
+  {
+    "path": "docs/research/repair-19-support/final-mutant-provenance.tsv",
+    "aliases": [],
+    "bytes": 3917,
+    "lines": 107,
+    "sha256": "3bde259099fdebc7e8e63a23c0d13fbbc8beed3b22993dabebab2371012c8b51",
+    "id": 110
+  },
+  {
+    "path": "docs/research/repair-19-support/final-static-mutants.log",
+    "aliases": [
+      "docs/research/repair-21-support/archive/judge_static.log"
+    ],
+    "bytes": 42325,
+    "lines": 99,
+    "sha256": "7ec910a40018b7993a8502b55c885faa45a5646c67fd7348717881b01c5f30db",
+    "id": 111
+  },
+  {
+    "path": "docs/research/repair-19-support/fixture_reason_cases.log",
+    "aliases": [],
+    "bytes": 8,
+    "lines": 1,
+    "sha256": "e3b0701d7cab045c6ff99567cd0311f2457e2365748ae048bf1cd9bd89b50020",
+    "id": 112
+  },
+  {
+    "path": "docs/research/repair-19-support/header-cli-results.log",
+    "aliases": [],
+    "bytes": 2642,
+    "lines": 9,
+    "sha256": "756f11610caf1098fedf0d182b030678f369d12a7dcae354556cb2acb52771f3",
+    "id": 113
+  },
+  {
+    "path": "docs/research/repair-19-support/history_shape_cases.log",
+    "aliases": [],
+    "bytes": 589,
+    "lines": 13,
+    "sha256": "ddf68494f47109d6cc041b2c7f63be147ac7d754857373818a1641bda4641b34",
+    "id": 114
+  },
+  {
+    "path": "docs/research/repair-19-support/independent_science_attacks.log",
+    "aliases": [],
+    "bytes": 1274,
+    "lines": 22,
+    "sha256": "aee821106ea9ec21fdc5d060faeba7a75445eaebfc6529c811e5c8ee2f37389b",
+    "id": 115
+  },
+  {
+    "path": "docs/research/repair-19-support/integration_attacks.log",
+    "aliases": [],
+    "bytes": 648,
+    "lines": 14,
+    "sha256": "b9e78f2f2821142caf30a8e17dcb78135cfe35b06588a21d15efc77debfb7d41",
+    "id": 116
+  },
+  {
+    "path": "docs/research/repair-19-support/operand_scope_semantic_review.log",
+    "aliases": [],
+    "bytes": 2206,
+    "lines": 14,
+    "sha256": "fe65d560a923b218bc46cb90f27334121ea0fb04257f90a6f53b4f9128961d6e",
+    "id": 117
+  },
+  {
+    "path": "docs/research/repair-19-support/plan_blocks_depends.log",
+    "aliases": [
+      "docs/research/repair-21-support/grounding/plan_blocks_depends.log"
+    ],
+    "bytes": 820,
+    "lines": 7,
+    "sha256": "24f83de120114331338868cf94f1f9c5dc0501d6698754fcdb24d76d025f3d17",
+    "id": 118
+  },
+  {
+    "path": "docs/research/repair-19-support/plan_text_attacks.log",
+    "aliases": [],
+    "bytes": 838,
+    "lines": 19,
+    "sha256": "04938e9de71beaa83a6e4f581f40d018aaca6deedf55436b573f010469ef3dbc",
+    "id": 119
+  },
+  {
+    "path": "docs/research/repair-19-support/pre-final-prose-baseline-runner.log",
+    "aliases": [],
+    "bytes": 11141,
+    "lines": 23,
+    "sha256": "b78abb9a4c6c2fa28a38419203421f60af2d3904d2217a0ca7d5b1d310f12b7b",
+    "id": 120
+  },
+  {
+    "path": "docs/research/repair-19-support/pre-final-prose-baseline.log",
+    "aliases": [
+      "docs/research/repair-19-support/pre-header-latest-prose-baseline.log"
+    ],
+    "bytes": 74546,
+    "lines": 791,
+    "sha256": "faef2fc475eecd20c6c778c8c66b051c128791af691f7697d960801d63060d33",
+    "id": 121
+  },
+  {
+    "path": "docs/research/repair-19-support/pre-header-source-sha.txt",
+    "aliases": [],
+    "bytes": 341,
+    "lines": 3,
+    "sha256": "146a01534ab307d5a2561d5402df1be8b3d298025fb25bf828b6ec306ac0614e",
+    "id": 122
+  },
+  {
+    "path": "docs/research/repair-19-support/prior-review/full_coverage.tsv",
+    "aliases": [],
+    "bytes": 193750,
+    "lines": 820,
+    "sha256": "83c1e8ef953c3921d51e545951461bd55ec10b60e1f7b2d6d618b5926901fd17",
+    "id": 123
+  },
+  {
+    "path": "docs/research/repair-19-support/register_header_cases.log",
+    "aliases": [],
+    "bytes": 835,
+    "lines": 11,
+    "sha256": "aeb547ddcf82d4918e4907ab22dbd5e21b306c5415d3cea15936fd01bd48545b",
+    "id": 124
+  },
+  {
+    "path": "docs/research/repair-19-support/repair-matrix.tsv",
+    "aliases": [],
+    "bytes": 14222,
+    "lines": 46,
+    "sha256": "9604ec4fd4acf986bfc1204f44c29471d94a62eee6cd2ffb7779e9d85fb3ce2b",
+    "id": 125
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/archive_moved_blocks.log",
+    "aliases": [],
+    "bytes": 594,
+    "lines": 7,
+    "sha256": "da811d1dce0a520e54faa8a7ca370fdc6d54b1206004c31523e233158187d3b8",
+    "id": 126
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/blocks_lines.log",
+    "aliases": [],
+    "bytes": 7160,
+    "lines": 31,
+    "sha256": "6fa2eed9d7759f03834cb6ec3b53de7539010fa9ad6df895618e96dffaed469a",
+    "id": 127
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/exclusion_lock_reach.log",
+    "aliases": [],
+    "bytes": 601,
+    "lines": 4,
+    "sha256": "ecab382839273c3184e9ea05f4dc1de64040b7b9b0b022f78e388c2be7a4bf67",
+    "id": 128
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/flip_sets.log",
+    "aliases": [],
+    "bytes": 311,
+    "lines": 6,
+    "sha256": "ef0ae0c93ee7cb75bc0c0e4bad7cfd256bb9b82ada1556e4e92279f0a3051f8d",
+    "id": 129
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/fr308_twins.log",
+    "aliases": [],
+    "bytes": 86,
+    "lines": 2,
+    "sha256": "9ef735e1512206779cd4df080323540dfd0c0b483447d251898c58633b4b4759",
+    "id": 130
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/plan_numbers.log",
+    "aliases": [],
+    "bytes": 904,
+    "lines": 19,
+    "sha256": "83686f43e29f96ba81d57c0412aae864c321d299cae636da4623c11c414829db",
+    "id": 131
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/plan_text_tests.log",
+    "aliases": [],
+    "bytes": 2461,
+    "lines": 69,
+    "sha256": "4ad867b47edc8b7892a9c6f3e8f1ca62bd0fbaa260cdc569c50a2a1c17805c59",
+    "id": 132
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/plan_text_tests_correction.log",
+    "aliases": [],
+    "bytes": 227,
+    "lines": 12,
+    "sha256": "8cbd152ed2dcb2ac1f2aff44f9de42cd9a59cb6d276a00fee82c22afab320357",
+    "id": 133
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/plan_text_tests_round2.log",
+    "aliases": [],
+    "bytes": 428,
+    "lines": 9,
+    "sha256": "38819cf260c53981b20000c61b80a1a054db07ccaff2892b56df68bbcd50e91a",
+    "id": 134
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/plans_numbers.log",
+    "aliases": [],
+    "bytes": 579,
+    "lines": 7,
+    "sha256": "df70e5e475f9a8d34ccb8599e5241040f290fddde79b0fd7e66652f5f4aa2166",
+    "id": 135
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/queue_rows.log",
+    "aliases": [],
+    "bytes": 92,
+    "lines": 4,
+    "sha256": "8a593a8d368572536bbb2f9abf7958a04b418a1cc8233f96917252252f51bab3",
+    "id": 136
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/register_numbers.log",
+    "aliases": [],
+    "bytes": 519,
+    "lines": 17,
+    "sha256": "6c29e207121f24f4ec4dd90c635ce05267b8c8057d1112dc87c2730dc26e9cb0",
+    "id": 137
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/register_paths.log",
+    "aliases": [],
+    "bytes": 10119,
+    "lines": 141,
+    "sha256": "e7ffea6678a97f341d2952b5138d943e65e1fae94fab1a631ca3dfcedfabff8c",
+    "id": 138
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/seed_counts.log",
+    "aliases": [],
+    "bytes": 242,
+    "lines": 4,
+    "sha256": "3179fc0c2ae15ce265c6c300b9fd13e9017409d6cbb119dccea929d1631edf75",
+    "id": 139
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/toy_means.log",
+    "aliases": [],
+    "bytes": 1777,
+    "lines": 26,
+    "sha256": "24308fb49e9946b53ff0fb845dac15fa74944321e676c450ebb8e474c4f67fe0",
+    "id": 140
+  },
+  {
+    "path": "docs/research/repair-19-support/replays/u3_table.log",
+    "aliases": [],
+    "bytes": 543,
+    "lines": 6,
+    "sha256": "134c5c5204005d2c11820affd61140ec80d590fb50761f43dd511aa4cc4ce7de",
+    "id": 141
+  },
+  {
+    "path": "docs/research/repair-19-support/scenario_cases.log",
+    "aliases": [],
+    "bytes": 23,
+    "lines": 1,
+    "sha256": "0e794e3ecf64f85f3fc9845e16801eab876d5af94b461fadbb227aafb8b849fa",
+    "id": 142
+  },
+  {
+    "path": "docs/research/repair-19-support/scenario_harness_attacks.log",
+    "aliases": [],
+    "bytes": 86,
+    "lines": 4,
+    "sha256": "5b2917d9004d10d0f03aa1bce1e57c8e323d1c77ae740cbf20b9f1d55752f55a",
+    "id": 143
+  },
+  {
+    "path": "docs/research/repair-19-support/selected_start_cases.log",
+    "aliases": [],
+    "bytes": 504,
+    "lines": 9,
+    "sha256": "56b0d58720ca0cdd1ea6c8199fec5e0dce84c4409db46edc3492e09652cdc489",
+    "id": 144
+  },
+  {
+    "path": "docs/research/repair-19-support/source-register-operands-reviewed.tsv",
+    "aliases": [],
+    "bytes": 208857,
+    "lines": 678,
+    "sha256": "f2c1e089feeef99251b6bad337e2acb2051b0fd2dc60baba3ffd79e8a74d7852",
+    "id": 145
+  },
+  {
+    "path": "docs/research/repair-19-support/source-register-scopes-reviewed.tsv",
+    "aliases": [],
+    "bytes": 268131,
+    "lines": 694,
+    "sha256": "0f1037e716b5e5231ace27dceef95c1603448a7433faa009c3cfd9d9013ecf0f",
+    "id": 146
+  },
+  {
+    "path": "docs/research/repair-19-support/source-register-semantic-review.log",
+    "aliases": [],
+    "bytes": 556,
+    "lines": 4,
+    "sha256": "323a06acba297ae423a8c34a315ade967fe5f7763d4f7f6265241b52fe87892e",
+    "id": 147
+  },
+  {
+    "path": "docs/research/repair-19-support/source-register-semantic-review.tsv",
+    "aliases": [],
+    "bytes": 644728,
+    "lines": 2654,
+    "sha256": "b9e87b3523da9e1c96cd4b7c5aabdf4c4950c9c2fe8f4a71eff680b1a74c3dca",
+    "id": 148
+  },
+  {
+    "path": "docs/research/repair-19-support/source_register_coverage.log",
+    "aliases": [],
+    "bytes": 2470,
+    "lines": 31,
+    "sha256": "7979ea205170c748688feff5e256574f4bcecdd3f4d62e8859c1576a20d8ea0e",
+    "id": 149
+  },
+  {
+    "path": "docs/research/repair-19-support/support-source-read.tsv",
+    "aliases": [],
+    "bytes": 13146,
+    "lines": 50,
+    "sha256": "d12e6e1f535de9a326e20a1c884e444b51358e00c9e79caa09ff919be0c145e1",
+    "id": 150
+  },
+  {
+    "path": "docs/research/repair-19-support/warm_cache_cases.log",
+    "aliases": [],
+    "bytes": 326,
+    "lines": 7,
+    "sha256": "221cb7cf9075c83fa2e2035dfc72a9cf2dccfc24b113911442b1843670c73f04",
+    "id": 151
+  },
+  {
+    "path": "docs/research/repair-19-support/whole-suite-mutants-final.log",
+    "aliases": [
+      "docs/research/repair-21-support/archive/judge_parallel.log"
+    ],
+    "bytes": 46753,
+    "lines": 108,
+    "sha256": "64041a48d55d2bcf3d604abfd0cbf3c60286de704e5ddb4d01cbf3f8ed53f2b0",
+    "id": 152
+  },
+  {
+    "path": "docs/research/repair-19-support/whole-suite-mutants-pre-header-raw.jsonl",
+    "aliases": [],
+    "bytes": 46222,
+    "lines": 98,
+    "sha256": "c173ff1702b081752b4c4828fda2d9c441d72b329c37dc7a6de021d4dda0691e",
+    "id": 153
+  },
+  {
+    "path": "docs/research/repair-19-support/whole-suite-mutants-pre-header.log",
+    "aliases": [],
+    "bytes": 44145,
+    "lines": 100,
+    "sha256": "cd088e4f267dfbc9b8fff9d93a0da7bbc70408c2e0cbbfb98bff9ad3705aa6da",
+    "id": 154
+  },
+  {
+    "path": "docs/research/repair-19-support/whole-suite-mutants-raw.jsonl",
+    "aliases": [],
+    "bytes": 49013,
+    "lines": 106,
+    "sha256": "9ae647ea82ad56cd41cac08020f361feb88613f6b7b720cca3ff398a9f1acb4b",
+    "id": 155
+  },
+  {
+    "path": "docs/research/repair-19-support/wiring_cases.log",
+    "aliases": [],
+    "bytes": 1434,
+    "lines": 17,
+    "sha256": "e169177d63ad4f16d7a70035bc7fd988447cd65a2d0d7d7a21465516e892ed9d",
+    "id": 156
+  },
+  {
+    "path": "docs/research/repair-19-support/wiring_source_claims.log",
+    "aliases": [],
+    "bytes": 2578,
+    "lines": 38,
+    "sha256": "de355bccac70ab2af760e977531b40852da022753dc9454d4fb3e962708efec5",
+    "id": 157
+  },
+  {
+    "path": "docs/research/repair-21-support/archive/archive_replay.log",
+    "aliases": [],
+    "bytes": 619,
+    "lines": 7,
+    "sha256": "188801eed960a2ba8339d0a45ebbeb712088c0db0326e03296349a3bc61f2dd0",
+    "id": 158
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/baseline.log",
+    "aliases": [],
+    "bytes": 100918,
+    "lines": 996,
+    "sha256": "52f823e09a8fdf0f8d213d614ddc8c2bddf72ac2d1093abe1472ac35c0d22725",
+    "id": 159
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/coverage_checker20.tsv",
+    "aliases": [],
+    "bytes": 9269,
+    "lines": 56,
+    "sha256": "e6453e2d2ab9b18d267b583947ed3a5062720884aa59892a4ff19b602fb59b64",
+    "id": 160
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/coverage_prior_reviews_followup.tsv",
+    "aliases": [],
+    "bytes": 2647,
+    "lines": 9,
+    "sha256": "e34ead0053c5608c9bdbf02b234ecd5ba398a8b74bee2f03650979b623c4ac08",
+    "id": 161
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/frozen_FORCED_VALUES_cli.log",
+    "aliases": [],
+    "bytes": 2091,
+    "lines": 4,
+    "sha256": "29c36d74f402565ebbbf23b8772bfd1517381341f9117a79177f9cac8b3216a1",
+    "id": 162
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/frozen_RECEIPT_FIELDS_cli.log",
+    "aliases": [],
+    "bytes": 557,
+    "lines": 4,
+    "sha256": "a71dfd6b77ed5cdd69506ddcda30c9f231dd0ebca5645e09cb70b9c4ebf1e73d",
+    "id": 163
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/frozen_TERMINAL_REASONS_cli.log",
+    "aliases": [],
+    "bytes": 315,
+    "lines": 9,
+    "sha256": "67de658379330fec1af35a6056798e44f22d5a269db74540cabbcb0d4ec76355",
+    "id": 164
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/p10_make_mutant2_whole.log",
+    "aliases": [],
+    "bytes": 1555,
+    "lines": 14,
+    "sha256": "6104f1812cf9b2d0ead39fba71800c3357657d6dbea61dcfe247834b5ac148f1",
+    "id": 165
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/p10_make_mutant3_whole.log",
+    "aliases": [],
+    "bytes": 714,
+    "lines": 9,
+    "sha256": "cfb88e8b9c2a7620028f66fbccdd87f492d8d20fa51af2e7ff724a80ddb27a72",
+    "id": 166
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/p10_make_mutant_whole.log",
+    "aliases": [],
+    "bytes": 2053,
+    "lines": 17,
+    "sha256": "9d1862f68e6cc29406a971b096b14bde07c22dfe7f2cd265ca3007aad9a975b0",
+    "id": 167
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/prior_whole_mutant.log",
+    "aliases": [],
+    "bytes": 16528,
+    "lines": 4,
+    "sha256": "889d57fbb48141a696618d57e37516015359830813fc25b1cdb18b462759a7c7",
+    "id": 168
+  },
+  {
+    "path": "docs/research/repair-21-support/checker/repaired2_baseline.log",
+    "aliases": [],
+    "bytes": 102253,
+    "lines": 1006,
+    "sha256": "bfc8aa5f96fef9e8c934b080aaf816f2646c2c2bc3525a1a0217e95af5f29342",
+    "id": 169
+  },
+  {
+    "path": "docs/research/repair-21-support/coverage.tsv",
+    "aliases": [],
+    "bytes": 374493,
+    "lines": 1078,
+    "sha256": "d36adb7d17d359dc5103f8af23ead596c9d15099cb9c422f4df03391c95df8f9",
+    "id": 170
+  },
+  {
+    "path": "docs/research/repair-21-support/grounding/full_read_scope.tsv",
+    "aliases": [],
+    "bytes": 2338,
+    "lines": 21,
+    "sha256": "6fc7afeec3de80040236a7a55b08f2d232a0ad945af58869eb7386f7b3ee2b8b",
+    "id": 171
+  },
+  {
+    "path": "docs/research/repair-21-support/grounding/grounding_scope_before.log",
+    "aliases": [],
+    "bytes": 2916,
+    "lines": 20,
+    "sha256": "9339ed4f1b38ebfff7b3e759354ea6de5b9d92b16846261c914559c087fbcd58",
+    "id": 172
+  },
+  {
+    "path": "docs/research/repair-21-support/grounding/historical_followup_read.tsv",
+    "aliases": [],
+    "bytes": 5043,
+    "lines": 21,
+    "sha256": "8b57b7edf029cdb107e59708a6aea331ec9a48e5b6db053bd34a301d183f4869",
+    "id": 173
+  },
+  {
+    "path": "docs/research/repair-21-support/grounding/wiring_audit.log",
+    "aliases": [],
+    "bytes": 1352,
+    "lines": 16,
+    "sha256": "28fcce26a074e5fefe1a9c5e31b20df4ea2dca8dc77fdb8d1192d4e2f63e7c06",
+    "id": 174
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/final-contract-hashes.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/final_hashes.log",
+      "docs/research/repair-22-support/replays/register-manifest-delivery.log",
+      "docs/research/repair-22-support/replays/register-manifest-final.log",
+      "docs/research/repair-22-support/replays/register-manifest-v5.log",
+      "docs/research/repair-22-support/replays/register-manifest-verification.log"
+    ],
+    "bytes": 192,
+    "lines": 7,
+    "sha256": "f352a002a0f88560d127221689e3235f4db00edda248d4ea23a700db01186bd1",
+    "id": 175
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/final_integrated_suite.log",
+    "aliases": [
+      "docs/research/repair-21-support/replays/frozen_final_suite.log",
+      "docs/research/repair-21-support/replays/integrated_prearchive_suite.log",
+      "docs/research/repair-22-support/replays/repair21-baseline.log"
+    ],
+    "bytes": 102249,
+    "lines": 1006,
+    "sha256": "b306ba1c5b67bebd20c1888b38f5aaa6833022fdd7b329feb350f644e8523b0e",
+    "id": 176
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant.py-0.log",
+    "aliases": [],
+    "bytes": 510,
+    "lines": 9,
+    "sha256": "df3b85004f415a003afb9932539138fdb81ff76d16fb11cf1974e95788cb9303",
+    "id": 177
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant.py-1.log",
+    "aliases": [],
+    "bytes": 327,
+    "lines": 8,
+    "sha256": "475e3dd2ef0f9bd9cb889bc3e830e05c3d1599e3240974912cae1d27d2e39dd6",
+    "id": 178
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant.py-2.log",
+    "aliases": [],
+    "bytes": 310,
+    "lines": 8,
+    "sha256": "80a69f7181714c0d5268de1e30fd433a8df9a4c3250c8203680092ffa9685692",
+    "id": 179
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant.py-3.log",
+    "aliases": [],
+    "bytes": 430,
+    "lines": 8,
+    "sha256": "87af2a21e3b3fd3eccdebf654405c36515136aa9b4629f74e87f30c9ab792ccb",
+    "id": 180
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant.py-4.log",
+    "aliases": [],
+    "bytes": 321,
+    "lines": 8,
+    "sha256": "93de2273ae0f2cfaa23df4f13afdcd8f1f4599e745e89826bb3a42b6b9ba5c2c",
+    "id": 181
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant.py-5.log",
+    "aliases": [],
+    "bytes": 339,
+    "lines": 8,
+    "sha256": "cf93e5bc5287d01a0c119175c1a837042fb24fbe33889278f338ddf7ecd9a4ab",
+    "id": 182
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant.py-6.log",
+    "aliases": [],
+    "bytes": 424,
+    "lines": 8,
+    "sha256": "396fd4d10c84fb869cf2828c7781eb27f404b4859da7b8d007fb0c869a053825",
+    "id": 183
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant.py-7.log",
+    "aliases": [],
+    "bytes": 10432,
+    "lines": 52,
+    "sha256": "3ae69812b53fb767913444f0fb333943fa3d5ce703b0f302018f2044a38ee8a7",
+    "id": 184
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant.py-8.log",
+    "aliases": [],
+    "bytes": 450,
+    "lines": 8,
+    "sha256": "7620a1ce8be0525fd02a257acd54a8b64dbd31c3e25d8366c9001ccaff74394c",
+    "id": 185
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant2.py-0.log",
+    "aliases": [],
+    "bytes": 764,
+    "lines": 10,
+    "sha256": "48422f7d64da1eeb6104ca3ed929a9589a5432c9bbd7e8de9c7c52a88c86f638",
+    "id": 186
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant2.py-1.log",
+    "aliases": [],
+    "bytes": 408,
+    "lines": 8,
+    "sha256": "153bdeecf67a8246795638111a02990be745ee63962de87c6093b50946fb409a",
+    "id": 187
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant2.py-2.log",
+    "aliases": [],
+    "bytes": 198,
+    "lines": 6,
+    "sha256": "0e1a684104e78eac1327ab698f3c4f02625fa98a59c65c0740ebcb35023ae9d6",
+    "id": 188
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant2.py-3.log",
+    "aliases": [],
+    "bytes": 345,
+    "lines": 8,
+    "sha256": "ef2b5d8c8fe8d3630ece3d88da6a9b5a4cad2c5e464d8e007fe3ca4983746c7c",
+    "id": 189
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant2.py-4.log",
+    "aliases": [],
+    "bytes": 352,
+    "lines": 8,
+    "sha256": "bbe4af35b8617a4c331ab95d3c88de5a824700257fa86419ba92b9a69e1b5a18",
+    "id": 190
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant2.py-5.log",
+    "aliases": [],
+    "bytes": 334,
+    "lines": 8,
+    "sha256": "25415add8584d99d0a9db114d120eb712b33c4b2937a779172250466b0ee95f1",
+    "id": 191
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant2.py-6.log",
+    "aliases": [],
+    "bytes": 198,
+    "lines": 6,
+    "sha256": "43cbac9d456b7b76329ded4b8186c648e2a25cc50d31a387a409ded4c00e8b40",
+    "id": 192
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant3.py-0.log",
+    "aliases": [],
+    "bytes": 451,
+    "lines": 8,
+    "sha256": "d8ac352f77e3763cb43a9cc4146bcc7090cd4d16d6a96c01faf67a0720fe8ef1",
+    "id": 193
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/p10-individual/p10_make_mutant3.py-1.log",
+    "aliases": [],
+    "bytes": 712,
+    "lines": 9,
+    "sha256": "e810da620092c88e50d378f76ba83c7d7c619b4e4ffdbbc22c6f00288e7ebd88",
+    "id": 194
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/whole_suite_repair19.log",
+    "aliases": [],
+    "bytes": 48097,
+    "lines": 109,
+    "sha256": "bfa8060ff0ad44041c4607307834cd49103cb48c5cd86ce9a448a4fd8f983cbe",
+    "id": 195
+  },
+  {
+    "path": "docs/research/repair-21-support/replays/whole_suite_v13.log",
+    "aliases": [],
+    "bytes": 39042,
+    "lines": 88,
+    "sha256": "5067f4f8ac1696deac9ff3fa8cac220e76e11aa3cbbc5dd987fe1d98b4163a6c",
+    "id": 196
+  },
+  {
+    "path": "docs/research/repair-21-support/root_current_read.tsv",
+    "aliases": [],
+    "bytes": 1005,
+    "lines": 8,
+    "sha256": "a1e4500538d48b4b1abaedbd485f28fa9016288c33a416383b1bf1134108de2d",
+    "id": 197
+  },
+  {
+    "path": "docs/research/repair-21-support/science/context-review-delta.tsv",
+    "aliases": [],
+    "bytes": 301020,
+    "lines": 130,
+    "sha256": "e43a60ada094ff3ede44639c13022ad2d4a5f3edafcaa80239f6c0d30ecad694",
+    "id": 198
+  },
+  {
+    "path": "docs/research/repair-21-support/science/directive-review-delta.json",
+    "aliases": [],
+    "bytes": 14271,
+    "lines": 228,
+    "sha256": "a468382a5bbfe405c29651c598b435a8bb02c6301c863c4ac16cbc01a4ab61ce",
+    "id": 199
+  },
+  {
+    "path": "docs/research/repair-21-support/science/final_archive_pending.json",
+    "aliases": [],
+    "bytes": 284059,
+    "lines": 3961,
+    "sha256": "ffdf173155cba014a6aa56fb6785bf79e9201c33552d8607230fa87f84266794",
+    "id": 200
+  },
+  {
+    "path": "docs/research/repair-21-support/science/followup_pending.json",
+    "aliases": [],
+    "bytes": 299361,
+    "lines": 4012,
+    "sha256": "eb015e836591c156a6af6a83c9155d83a300053a21ea5f2ab82fc539c704bb3c",
+    "id": 201
+  },
+  {
+    "path": "docs/research/repair-21-support/science/fr330_final.log",
+    "aliases": [],
+    "bytes": 163,
+    "lines": 1,
+    "sha256": "e309511b3aec1dd6e67faef7eef902218418a416ba990956a86dc6cda0d7b4ff",
+    "id": 202
+  },
+  {
+    "path": "docs/research/repair-21-support/science/fr330_repair21.log",
+    "aliases": [],
+    "bytes": 14848,
+    "lines": 109,
+    "sha256": "7227854a3d6ebcb4a3e831ee0dcd8fa0bb2c42595455f0f4d51ec72a9b445f0e",
+    "id": 203
+  },
+  {
+    "path": "docs/research/repair-21-support/science/header_cases.log",
+    "aliases": [
+      "docs/research/repair-22-support/grounding/frozen_header_cases.log"
+    ],
+    "bytes": 3579,
+    "lines": 36,
+    "sha256": "880d8c69042b2ac79b2866b4824f1be95d5e04c18990f764100bfb49592b9ec1",
+    "id": 204
+  },
+  {
+    "path": "docs/research/repair-21-support/science/header_cases_O.log",
+    "aliases": [
+      "docs/research/repair-22-support/grounding/frozen_header_cases_O.log"
+    ],
+    "bytes": 3635,
+    "lines": 36,
+    "sha256": "88e662e2d8cd2d358977347ccdfd60a4b0e77c3bad39781697c816a67717b69f",
+    "id": 205
+  },
+  {
+    "path": "docs/research/repair-21-support/science/read_file_manifest-final.tsv",
+    "aliases": [],
+    "bytes": 8264,
+    "lines": 50,
+    "sha256": "9f6de2be64ce8f4a38c395fa8d2713f421bcf95ca6ae369983ffd698d00a9c81",
+    "id": 206
+  },
+  {
+    "path": "docs/research/repair-21-support/science/read_file_manifest.tsv",
+    "aliases": [],
+    "bytes": 8850,
+    "lines": 50,
+    "sha256": "6153711038a1e31891789cab54455de89761177904768ee3b46dd482b8b04b37",
+    "id": 207
+  },
+  {
+    "path": "docs/research/repair-21-support/science/third_pass_manifest.tsv",
+    "aliases": [],
+    "bytes": 2817,
+    "lines": 16,
+    "sha256": "775a467e481281efa72cd3bb6738ee6607553b406c711c518d114fe88b89eab4",
+    "id": 208
+  },
+  {
+    "path": "docs/research/repair-21-support/snapshot-changes.tsv",
+    "aliases": [],
+    "bytes": 24983,
+    "lines": 177,
+    "sha256": "36b9fb9b7f62adc7897f7722fbbdd2a7ef48f6862cc87e8ea47586cbbad0872b",
+    "id": 209
+  }
+]

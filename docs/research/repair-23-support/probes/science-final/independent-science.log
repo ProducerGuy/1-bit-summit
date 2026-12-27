@@ -1,0 +1,22 @@
+PASS all 31744 finite scale codes case 0
+PASS all 31744 finite scale codes case 1
+PASS all 31744 finite scale codes case 2
+PASS all 31744 finite scale codes case 3
+PASS all 31744 finite scale codes case 4
+PASS all 31744 finite scale codes case 5
+PASS all 31744 finite scale codes case 6
+PASS reject cage exact sign/zero [0.25] : certificate: a nonzero coordinate of y changed sign
+PASS reject cage exact sign/zero [-1e-10] : certificate: a nonzero coordinate of y changed sign
+PASS reject cage exact sign/zero [1e+150, -5e-324] : certificate: a zero coordinate of y must take sign + (the tie rule)
+PASS reject cage exact sign/zero [1e+150, 5e-324] : certificate: no prescribed remainder for a zero coordinate
+PASS reject cage exact sign/zero [1e+150, 0.0, 5e-324] : certificate: zero coordinates must be filled in index order
+PASS cage positive [-0.25]
+PASS cage positive [1.e+150 0.e+000]
+PASS cage positive [1.e+150 0.e+000 0.e+000]
+PASS reject one seed : too few independent seeds: 1 recorded, 2 required
+PASS one-seed labelled descriptive mode
+PASS seed count SD=0.2
+PASS seed count SD=0.5
+PASS seed count SD=1.0
+PASS reject cannot power at null : power at or below the null boundary cannot justify a confirmation
+Independent synthetic checks complete; no model opened.

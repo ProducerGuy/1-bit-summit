@@ -1,0 +1,5 @@
+unmodified {'citations': 458, 'errata': 148, 'pairs': 2653, 'outcomes': {'CORRECTED': 155, 'NOT_AFFECTED': 2498}, 'bindings': 26}
+PASS N18-02 batch-11-second-reviewer.md FR330_LEDGER_CORRECTION_MISSING
+PASS N16-02 bonsai-2-5-whitepaper-notes.md FR330_LEDGER_CORRECTION_MISSING
+PASS N16-02 batch-5-comparison.md FR330_LEDGER_CORRECTION_MISSING
+all three required correction bindings survive deletion attacks

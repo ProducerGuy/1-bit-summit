@@ -1,0 +1,38 @@
+PASS C154 under 2 points, Qwen :: docs/research/batch-14-second-reviewer-support/s191_transcription.csv, 28 files, pairs with exact gap < 2 points: 175.5/256 = 68.55%, stated 69%
+PASS C154 under 2 points, Devstral :: docs/research/batch-14-second-reviewer-support/s191_transcription.csv, 41 files, pairs with exact gap < 2 points: 217.5/327 = 66.51%, stated 67%
+PASS C154 states the strict figures :: PLAN.md:1140 states 'pairs under 2 points apart 69% and 67%'
+PASS C154 exact-gap bands outside the silent zone, Qwen :: 11 files outside the silent zone; [0,1) points: 14 pairs 57.1%; [1,2) points: 13 pairs 84.6%; [2,5) points: 19 pairs 100.0%
+PASS C154 exact-gap bands outside the silent zone, Devstral :: 25 files outside the silent zone; [0,1) points: 43 pairs 55.8%; [1,2) points: 26 pairs 84.6%; [2,5) points: 65 pairs 98.5%
+PASS C154 bands as stated (rounded to whole percent) :: under 1 point 55.8% to 57.1%, 1 to 2 points 84.6% to 84.6%, 2 to 5 points 98.5% to 100.0%
+PASS C154 states the exact-gap bands :: PLAN.md:1140 states '2 to 5 points apart 98% to 100%, 1 to 2 points 85%, under 1 point 56% to 57%'
+PASS C154 float binning is the artifact (Qwen) :: pairs whose band differs between float and exact gaps: 3 (rows and exact gap: 20-26 2, 22-26 2, 23-26 1); archived rule with float gaps: [0,1) 15 pairs 60%, [1,2) 14 pairs 86%, [2,5) 17 pairs 100%
+PASS T4 margin and T8 loss inputs :: T4: 95% interval above -1.4 raw points (conversion-track.md:34); T8: 99% of 58.24 allows 0.5824 (PLAN.md:969)
+PASS T8 evidence ratios :: 90% power: T4 two-sided SE 0.4319, T4 one-sided SE 0.4784, T8 one-sided SE 0.1990; ratios 4.7096 and 5.7785 (as printed: (0.432/0.199)^2 = 4.7126, (0.478/0.199)^2 = 5.7697)
+PASS 6B states the T8 ratios :: PLAN.md:969 states "That is 4.7 times the evidence of T4's two-sided rule ((0.432/0.199)^2), or 5.8 times at the same sidedness"
+PASS 6B power correlations :: unpaired SE 0.98, paired SE^2 = unpaired SE^2 (1 - rho): two-sided 0.432 needs rho >= 0.8058; one-sided 0.478 needs rho >= 0.7617; 80% power 0.50 needs rho >= 0.7397
+PASS 6B states the correlations :: PLAN.md:970 states 'the paired standard error of 0.432 (two-sided 95%) needs a question-level correlation of at least 0.81, and 0.478 (one-sided 95%) at least 0.76, where the historical 80%-power figure of 0.50 needed 0.74'
+PASS directive ledger: four of the ten :: docs/research/batch-7-second-reviewer.md:224-233, 10 rows: not verified ['MMLU-Redux', 'MBPP+', 'HumanEval+', 'MuSR']; provenance for 1.2B not established ['BFCL v3']; 4 and 5 with BFCL v3
+PASS directive ledger states the count :: docs/directive-ledger.md:45 states 'four of the ten benchmarks as lacking a verified LFM2 score (MMLU-Redux, MBPP+, HumanEval+ and MuSR; five with BFCL v3 for 1.2B)'
+PASS I29 bytes saved :: docs/research/batch-7-findings.md table 2C: 8 kinds, total 1170340608 weights, kernels 61440, gains 68352; at 1.125 bits these save 241332 bytes (0.24 MB) of a 164.8 MB file
+PASS I29 inputs as stated :: PLAN.md:97 states 1.125 bits per weight; batch-15-findings.md:250 confirms the total 1,170,340,608
+PASS I29 states the saving :: docs/ideas.md:37 states 'about 0.24 MB of 165 MB on LFM2-1.2B (its 61,440 kernel values and 68,352 gains)'
+PASS ruler-spec averages :: docs/research/batch-8-findings.md:96-105: PrismML average 40.88, outside rerun average 44.97; outside teacher 58.83 (docs/research/batch-8-findings.md:53); teacher 58.24 (ruler-spec.md:19)
+PASS ruler-spec retentions :: 40.88 / 58.24 = 70.192% (stated 70.2%); 44.97 / 58.83 = 76.441% (stated 76.4%); 44.97 / 58.24 = 77.215% (stated 77.2%)
+PASS ruler-spec states them :: docs/ruler-spec.md:58 states "Its retention, 76.4%, is over the outside run's own teacher score of 58.83; PrismML's 70.2% is over 58.24, and the outside average over 58.24 would be 77.2%"
+PASS H20 bounds :: n 128, a = 1 + 2^-11, c = a + 1e-10, nearest FP16 of a 1.0 and of c 1.0009765625: continuous squared-distance bound 2.56125e-08, strict squared distance 3.05176e-05, triangle bound 3.23114e-05
+PASS H20 states them :: PLAN.md:889 states 'the continuous squared-distance bound is about 2.6e-8, the strict squared distance 3.05e-5, the triangle bound 3.23e-5'
+     2B: Knowledge and reasoning 82.9 < Vision 89.0 < Agentic and tool calling 95.5 < Math 107.8 < Coding 115.0 < Instruction following 121.5
+     4B: Agentic and tool calling 90.0 < Knowledge and reasoning 90.9 < Vision 91.3 < Math 99.3 < Coding 100.7 < Instruction following 106.0
+     9B: Agentic and tool calling 92.4 < Vision 92.5 < Knowledge and reasoning 93.0 < Math 98.2 < Instruction following 100.0 < Coding 100.1
+PASS table 7: mathematics 98% or more at every size :: Math [107.8, 99.3, 98.2]
+PASS table 7: knowledge lowest at 2B, agentic and tool calling lowest at 4B and 9B :: lowest: 2B Knowledge and reasoning, 4B Agentic and tool calling, 9B Agentic and tool calling
+PASS table 7: at 4B and 9B knowledge within a point of agentic and tool calling :: knowledge minus agentic: 4B 0.9, 9B 0.6
+PASS damage table states the orderings :: docs/damage-table.md:90 states 'Knowledge is the lowest category at 2B (82.9%, against 95.5% for agentic and tool calling), but at 4B and 9B agentic and tool calling is the lowest (90.0% and 92.4%, against 90.9% and 93.0% for knowledge)'
+PASS damage table states the 4B and 9B gap :: docs/damage-table.md:96 states 'in the 4B and 9B ternary releases it is within a point of agentic and tool calling, the lowest category there'
+PASS D12 1A: z.95 + z.90 :: z.95 1.644854 + z.90 1.281552 = 2.926405
+PASS shared-rules states delta/2.926 :: docs/plans/shared-rules.md:309 states 'the standard error must be at most δ/2.926'
+PASS T5 run counts at s = 4 :: ruled 2*3.29^2*(1.56 s)^2/25 = 33.72 -> 34; not-worse size 26.68 -> 27
+PASS conversion-track states the ruled count :: docs/plans/conversion-track.md:75 states 'The ruled count of the first bullet (34 runs at s = 4)'
+PASS rank 1 forecast without withdrawn raises :: 72 + 0 + 0 + 0 = 72
+PASS ranked-work states the arithmetic :: docs/ranked-work.md:11 states '72% + 0 + 0 + 0 = 72%'
+FAILURES: none

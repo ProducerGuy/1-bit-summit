@@ -1,0 +1,14 @@
+== p10_make_mutant2.py:all
+applied 7 edit(s)
+990 checks, 983 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL Rejected fixture: FX-N20-02-07 a later version's terminal-first control on an inherited primary disposition (accepted; got None, expected INHERITED_REWRITE)
+FAIL Rejected fixture: FX-N20-02-08 the award of an existing version that never issued it (PlanningRefusal: the resolved recipe None is not approved for A6.fresh.T4; got 'BAD_RECIPE', expected AWARD_NOT_ISSUED)
+FAIL Rejected fixture: FX-N20-02-09 a producer loop with its snapshot regenerated, entered directly (review 3B: never a valid-looking schedule) (accepted; got None, expected DECLARATION)
+FAIL Rejected fixture: FX-N20-02-10 a producer loop as submitted, entered directly (accepted; got None, expected DECLARATION)
+FAIL S-31: a row deleted from the register header contract's own source (with its binding) is one named refusal in the checker and the simulator, never an exception ((['schema: the header contract (_required_register_headers) registers no header for reviewed-s
+FAIL N20-02: a self-continuation chain reaches its fourth cumulative stage and a fifth is refused (CONTINUATION_CHAIN) (([2, 3, 4], ('accepted', {'PLAN_CLOSED': 'PASS', 'D1': 'PASS', 'D2': 'PASS', 'D3': 'PASS', 'D4': 'PASS', 'D5': 'PASS', 'D6': 'PASS', 'D7': '
+FAIL N20-02: an issued binding of a fourth stage on its exact earlier checkpoint holds, and a fifth stage is refused by the issued-record check (([], []))
+own cases failed: 6 of 6
+MUTANT REFUSED
+SPECS BAD: 0 

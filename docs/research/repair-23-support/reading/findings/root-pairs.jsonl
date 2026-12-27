@@ -1,0 +1,58 @@
+{"id":91,"outcome":"NOT_AFFECTED","note":"I32 distinguishes separately trained scale and latent margin; no assertion that a sign cap guarantees deployment movement or equal-magnitude norm conversion.","quote":""}
+{"id":92,"outcome":"NOT_AFFECTED","note":"I27 compares adapted-twin 4-bit geometry, weight error and divergence; it makes no claim that the tied vocabulary matrix stayed floating in every source.","quote":""}
+{"id":93,"outcome":"NOT_AFFECTED","note":"I34 concerns folding residual gains and separate row/column scales, not the workshop tied-embedding quantizer.","quote":""}
+{"id":94,"outcome":"NOT_AFFECTED","note":"I37 concerns the invertible value/output map and shared heads, not a guaranteed sign-budget update.","quote":""}
+{"id":95,"outcome":"NOT_AFFECTED","note":"I5 concerns rigid-cage dual initialization and Caltech mirror descent, not Liquid AI tied-embedding storage.","quote":""}
+{"id":96,"outcome":"NOT_AFFECTED","note":"I29's negative claim is explicitly about binary embeddings, kernels or gains; six-bit workshop embedding is not binary and is no counterexample.","quote":""}
+{"id":103,"outcome":"NOT_AFFECTED","note":"I13 concerns Sigma-Delta and group sign-flip cost, not the Triolet vocabulary or gain-exception claim.","quote":""}
+{"id":104,"outcome":"NOT_AFFECTED","note":"I13 treats the sign budget as a cap and explicitly checks group loss, cross terms and legal grid; no unconditional movement or body-wide equal-scale norm claim.","quote":""}
+{"id":137,"outcome":"NOT_AFFECTED","note":"C117 does not repeat the numerical r=1.3 column or the four predictions corrected in the historical erratum.","quote":""}
+{"id":138,"outcome":"CORRECTED","note":"C117 now labels the fit conditional and rules out observed or additive movement.","quote":"not observed or additive movement"}
+{"id":139,"outcome":"CORRECTED","note":"Curve-test fitting now handles endpoint counts, alternative models and conditional interpretation; population-line claim narrowed to common relative independent Gaussian displacement.","quote":"Only a conditional bell-shaped displacement fit justifies reading the slope as r"}
+{"id":140,"outcome":"NOT_AFFECTED","note":"Trial S2 reports descriptive fingerprint work, not any numeric rank-2 or joint forecast.","quote":""}
+{"id":141,"outcome":"CORRECTED","note":"Trial S2 explicitly says the conditional fitted parameter is not observed movement or a training history, and that no pattern identifies the history.","quote":"none identifies how the file was trained"}
+{"id":142,"outcome":"NOT_AFFECTED","note":"Trial S2 does not rely on figures from the unfurnished earlier plan or any filing dash typography.","quote":""}
+{"id":143,"outcome":"CORRECTED","note":"Trial S2 separates the storage dtype and BF16 representability tests, and states that no observed pattern identifies a history.","quote":"FP16 storage and BF16 representability measured as separate predicates"}
+{"id":144,"outcome":"NOT_AFFECTED","note":"Trial S2 contains no 90.80 MATH score or inferred thinking mode.","quote":""}
+{"id":145,"outcome":"CORRECTED","note":"Trial S2 treats the patterns as descriptive controlled-repair hypotheses and not an identified history or cause.","quote":"Every pattern is descriptive"}
+{"id":146,"outcome":"NOT_AFFECTED","note":"Trial S2 does not state the 7B third-outcome rate for Q3 or the sweep.","quote":""}
+{"id":147,"outcome":"NOT_AFFECTED","note":"Trial S2 calls for a curve-fit but does not reproduce the corrected numerical r=1.3 predictions.","quote":""}
+{"id":148,"outcome":"CORRECTED","note":"Trial S2 explicitly distinguishes the fitted descriptor from measured movement or training history and compares conditional scale-statistic/variance fits.","quote":"reporting a conditional fitted displacement parameter r rather than observed movement or a training history"}
+{"id":97,"outcome":"NOT_AFFECTED","note":"I26 concerns LFM3 post-sublayer gains under strict versus named track, not the tied-matrix bit width.","quote":""}
+{"id":98,"outcome":"NOT_AFFECTED","note":"I28's reference is to the channel/tap grouping of depthwise kernels, not the embedding's workshop precision.","quote":""}
+{"id":99,"outcome":"NOT_AFFECTED","note":"I1 describes exact algebra, finite precision parity and group permutation evidence; no denied embedding quantization claim.","quote":""}
+{"id":100,"outcome":"NOT_AFFECTED","note":"I31 describes sequential conversion and remaining full-precision absorption, not a sign movement cap or norm guarantee.","quote":""}
+{"id":101,"outcome":"NOT_AFFECTED","note":"I24 references CEWT and LFM tensor group geometry, not the tied-vocabulary precision or training participation.","quote":""}
+{"id":102,"outcome":"NOT_AFFECTED","note":"I24's fixed-norm closing identity is a static feasible-set equality; its fixed-corner limitation does not rely on the capped sign-budget movement guarantee.","quote":""}
+{"id":105,"outcome":"NOT_AFFECTED","note":"I25's branch symmetry involves kernel coefficients and projection factors, not embedding storage.","quote":""}
+{"id":106,"outcome":"NOT_AFFECTED","note":"Conversion row specifies a required check when the constraint first binds, after identifying the stationary teacher KL objective; it does not assume a nonzero sign-budget step.","quote":""}
+{"id":107,"outcome":"NOT_AFFECTED","note":"C140 routing to batches 10–14 is a work-list citation, not a claim that Triolet retains an unchanged vocabulary or qualifies as the gain track.","quote":""}
+{"id":108,"outcome":"NOT_AFFECTED","note":"Same C140 routing line asserts no embedding bit-width or training history.","quote":""}
+{"id":109,"outcome":"NOT_AFFECTED","note":"Same C140 routing line asserts no fixed-sign scale minimizer; the active solver contract governs.","quote":""}
+{"id":110,"outcome":"NOT_AFFECTED","note":"Transfer rests-on list invokes near-chance, reasoning and diagnostic rulings; it neither asserts absence of low-bit embeddings nor authorizes them as strict binary.","quote":""}
+{"id":111,"outcome":"NOT_AFFECTED","note":"LFM3 base inventory entry identifies optional admission and unverified bytes, not workshop embedding training.","quote":""}
+{"id":112,"outcome":"NOT_AFFECTED","note":"Optional LFM2.5 entry is a documented but unverified original control, not a claim of tied-matrix storage.","quote":""}
+{"id":113,"outcome":"NOT_AFFECTED","note":"Comparator leads explicitly claim neither tensor parity nor strict quality; the entry does not assert workshop embedding precision.","quote":""}
+{"id":114,"outcome":"NOT_AFFECTED","note":"Shared intro routes readers to research documents; it makes no claim about Triolet vocabulary or format exceptions.","quote":""}
+{"id":115,"outcome":"NOT_AFFECTED","note":"Shared intro routes readers to research documents and makes no embedding bit-width or training claim.","quote":""}
+{"id":116,"outcome":"NOT_AFFECTED","note":"Shared intro identifies source registers rather than any scale optimization rule.","quote":""}
+{"id":117,"outcome":"NOT_AFFECTED","note":"Shared intro makes no claim about sign-cap movement or its magnitude.","quote":""}
+{"id":118,"outcome":"NOT_AFFECTED","note":"Rank 1 retains the dated forecast while withdrawing the unsupported raises and treats the existence of a trainer as evidence, not guaranteed movement.","quote":""}
+{"id":119,"outcome":"NOT_AFFECTED","note":"Forecast narrative treats the sign search as a hypothesis, distinguishes latent-margin settings and does not guarantee an update or use an equal-scale displacement conversion.","quote":""}
+{"id":120,"outcome":"NOT_AFFECTED","note":"Repair-candidate entry describes RoleQ and explicitly qualifies ternary, rotated-basis perplexity; not Triolet.","quote":""}
+{"id":121,"outcome":"NOT_AFFECTED","note":"Batch 10 queue records reading coverage and scope, not a tied-embedding precision finding.","quote":""}
+{"id":122,"outcome":"NOT_AFFECTED","note":"Batch 9 queue records capacity reading completion, not unconditional budgeted movement.","quote":""}
+{"id":123,"outcome":"NOT_AFFECTED","note":"Batch 12 reading backlog enumerates materials and completion, not Triolet's vocabulary or exceptions.","quote":""}
+{"id":124,"outcome":"NOT_AFFECTED","note":"Compensation/factorization reading row reports S35/S36 coverage, not Liquid AI tied embedding.","quote":""}
+{"id":125,"outcome":"NOT_AFFECTED","note":"Batch 12 literature search entry reports coverage, not the Triolet embedding or authorized format.","quote":""}
+{"id":126,"outcome":"NOT_AFFECTED","note":"Queue heading lists agreed batch order and dates; no vocabulary or gain-exception claim.","quote":""}
+{"id":127,"outcome":"NOT_AFFECTED","note":"Queue heading states the agreed dates; nothing about tied embeddings.","quote":""}
+{"id":128,"outcome":"NOT_AFFECTED","note":"Queue heading states the agreed dates; no claim about scale minimizers.","quote":""}
+{"id":129,"outcome":"NOT_AFFECTED","note":"Queue heading states the agreed dates; no sign-movement inference.","quote":""}
+{"id":130,"outcome":"NOT_AFFECTED","note":"Batch 12 shortcuts entry inventories benchmark and dataset reading; it does not assert Triolet's vocabulary or format compliance.","quote":""}
+{"id":131,"outcome":"NOT_AFFECTED","note":"Batch 10 source-recovery queue records the two reviewers' reading limits; no qualitative embedding claim.","quote":""}
+{"id":132,"outcome":"NOT_AFFECTED","note":"Batch 9 factorization and rotation entry gives a reading list, not movement or norm conclusions.","quote":""}
+{"id":133,"outcome":"NOT_AFFECTED","note":"Batch 10 transfer-rule task describes items to be read and their coverage, no tied-embedding finding.","quote":""}
+{"id":134,"outcome":"NOT_AFFECTED","note":"Batch 9 queue asks whether first steps move and endpoints fit; it does not answer that question unconditionally.","quote":""}
+{"id":135,"outcome":"NOT_AFFECTED","note":"Asset discovery entry lists missing actual bytes and hints, not an embedding precision/history assertion.","quote":""}
+{"id":136,"outcome":"OPEN","note":"The trial line treats an illustrative crossing count scale/rate as an unconditional latency and says scales move. Actual latents can have arbitrary increments and even no movement; qualify the estimate and preserve predeclared margin and legal scale controls.","quote":""}

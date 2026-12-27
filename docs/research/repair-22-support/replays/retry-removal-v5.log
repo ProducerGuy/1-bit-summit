@@ -1,0 +1,7 @@
+PASS removal detected ported historical p10:0 historical-01
+PASS removal detected ported historical p10:0 historical-11
+PASS removal detected finite retry count guard finite-budget
+PASS removal detected exact job/fault guard exact-job-fault
+PASS removal detected no retroactive first-REQ grant pre-REQ
+PASS removal detected undispatched retry record preservation pending-no-dispatch
+PASS removal detected policy immutable on later issue immutable-policy

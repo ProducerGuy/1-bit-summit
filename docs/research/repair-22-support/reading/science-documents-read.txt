@@ -1,0 +1,24 @@
+# Supporting reviewer: literal science-document review
+
+Snapshot: Repair 22 final replay v2 frozen, exact bytes checked before and after reading. All five listed documents were presented line by line in ordered contiguous chunks and read, not inferred from parsing or a prior read. No source in the frozen repository was edited. No model jobs ran.
+
+| Document | Complete source coverage | Bytes | SHA256 |
+|---|---|---:|---|
+| `docs/ruler-spec.md` | 1–167 | 18657 | `6aec81d3bf32d7ebbd0d108f64e004c9d6223990e87089a3c62508e11b483ce9` |
+| `docs/trials.md` | 1–64 | 25817 | `ec7da9370cba4050d5c10c80dd1872721f201ef41bb0e219b783eca57768c023` |
+| `docs/ranked-work.md` | 1–50 | 13046 | `b698e5d96b4482c3d53b661b2121340f2b70cafee6407cd93c779896e2627d7d` |
+| `docs/ideas.md` | 1–112 | 70791 | `c2dfb50e10d5553e58b0c2faa302e79ee0ddafab903b50599b37185bfa420442` |
+| `docs/damage-table.md` | 1–103 | 8423 | `e7b95c7c07998dcb9b90d012c579a10e53f935617f05274ee7ba09f06f66234a` |
+
+
+## Findings and adjudication
+
+**No additional demonstrated operative defect** in these five documents. This literal check is not an independent external-source reconstruction of every historical scientific result.
+
+- ruler-spec.md: sections 1–10 are explicitly identified as the historical draft subject to the governing rules (line 5 and line 149). The separate single-turn historical bridge is not the primary BFCL protocol (line 159); D9 discrepancies are descriptive (68–75), and R is never a development screen (101, 118). Actual inference uses the paired cluster/run estimator (167), not the illustrative item-count calculations. The distinction is explicit, not a live competing criterion.
+- trials.md: the historical routing and numerical criteria are non-operational where inconsistent (line 5); the current table/route uses D-only diagnostics, R descriptive, prospective V selection, D6 fresh cohorts. M3's historical mention of three seeds (line 37) is expressly not a sufficient counted result, and the operative authority appears again at lines 42–48. Historical causal interpretations are qualified as hypotheses.
+- ranked-work.md: dated judgments are not calibrated odds and grant no scheduling authority (lines 3, 7 and 50). Withdrawn raises are recorded explicitly in the 72% and 53% rows (11–12), and combined success probability is not assumed from marginals (19). No protected failure split chooses training.
+- damage-table.md: tables across different benchmarks, settings and releases are qualified; line 56 explicitly computes the hypothetical 4.984-point gain rather than claiming a step. Separate checkpoints cannot establish a causal third-level effect (57); the later-generation gains identify no recipe (88–90, 95), and LFM2 parent scores do not measure its binary damage (97).
+- ideas.md: historical I6 (14), I10 (18), I14 (22), I18 (26) were initially flagged for potentially stale directions, but the complete literal reading resolves them: line 59 explicitly makes section 1 historical and non-operative, subordinate to section 3 and the plans. Section 3 line 64 names current routes; I6 (73) D-only margins and a registered arm, I10 (77) separate inference rotation vs strict offline exact symmetry, I14 (81) separately screened student batches and V-selected hyperparameters, I18 (85) admitted D and independent T generation, permitted V aggregates only and never M1's R failure split. Shared-rules.md line 111 independently explicitly forbids R failure split choosing anything. The I45 historical row is qualified by the active PSD/local-scale correction (112), and the I1 and I35 exact-real versus finite-precision qualifications also govern (68, 102). Retain the historical rows as provenance; no edit recommended on these facts.
+
+Read coverage only, not full repository closure or a fresh independent audit of every source citation.

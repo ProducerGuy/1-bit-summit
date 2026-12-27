@@ -1,0 +1,50 @@
+path	coverage	sha256	bytes	lines	notes
+docs/research/consensus-20.md	full	8249d63206124f8474ebbb7541418a4f1bdbd771cbf2dc3f07eb7d0fbb22ac12	30396	134	read in this round
+docs/plans/closure-ledger.md	full	7bb7a352ed00c3c54ed0aa62f510d44a7cc317a5d299deb2cedca37001017f39	84226	157	read in this round
+docs/research/consensus-20-replay/README.md	full	9cd3044d44c50d52568228711e26759047931c8b3ddedaf52bda91ccbe89e836	17910	57	read in this round
+docs/ranked-work.md	full	bb4fe7ab022c05f70db839b4c3a4bfb897daeb82389726921f152d546df01d94	12138	50	read in this round
+docs/research/bonsai-2-5-whitepaper-notes.md	full	b8b7448ac21867340b9d2ba01359b9bab6a7d3e715ea4bf4928a65e9c02e9957	10813	139	read in this round
+docs/plans/research_citations.py	full	d4fa56d2fc53653f5b79a99adefd049e5d7990adaad8c337bae3e3b70a620542	36649	669	read in this round
+docs/research/consensus-20-replay/fr330_witness.py	full	858d79b64ea473d68ffc03eabc912b0274cb2049aa5b9ac67fbba48c2488024e	29110	337	read in this round
+docs/research/consensus-20-replay/header_cases.py	full	675353492f154418690f15077a2f725ac40e527c6a2e3a1ae7bae88910731825	8296	161	read in this round
+docs/research/consensus-20-replay/cage_rule_removals.py	full	27b0df4b8751f63ab041e3e0a53ad13692e07c18f3930b5b5fa5942fa7271ef2	12974	215	read in this round
+scripts/cage_projection_check.py	full	c920606546e7eb85e23b409f704a4f8804663ad09b5e69b411cc0dfea000fd2e	27654	472	read in this round
+scripts/tools/strict_safetensors_header.py	full	617c7b7f4e0914e42bf969e0e018d921f041070e3961f268df57d380608809c4	4977	118	read in this round
+docs/research/batch-11-second-reviewer-support/read_safetensors_header.py	full	ec1b4e15f773b256740662b2fe2a17feb5880545aceb832000f6735b26f0dfaa	4953	114	read in this round
+docs/research/consensus-20-replay/recompute_figures.py	full	33862712c302cdfdb9ff13ef3b0ad1ad168e60f248f3db778142539602b6d1eb	17340	280	read in this round
+docs/repair-candidates.md	full	603490bd8b029a0055fc06ee95e0f835c7104ca4a17f4fed81edf44fb5fe6e69	18990	103	read in this round
+PLAN.md	part	14631d42a55be23d349ad1d4ec58ba3e7d6f276374e383c70f4c871a879efc5d	332208	1437	U3 U4 6B C9 C18 C154 H20 C6 register; scientific clauses and changed diff
+docs/ideas.md	part	2886eeb2d61cf12d19b2b0d9dc738ecf5842a5e8075784d2990ba48f62f60f49	70335	112	changed hypotheses, I14 I16 I20 I22 I23 I29 and context
+docs/research-queue.md	part	28b6674a446a0a11d6543792cfc000743a909dcc08d2aa70ffc5a139553496a8	23220	120	changed open/closed items and queue rows
+docs/damage-table.md	part	e7b95c7c07998dcb9b90d012c579a10e53f935617f05274ee7ba09f06f66234a	8423	103	section 5 corrected category ordering
+docs/trials.md	part	ec7da9370cba4050d5c10c80dd1872721f201ef41bb0e219b783eca57768c023	25817	64	M2 M4 and related revised claim lines
+docs/plans/map-track.md	part	78791a7c30bb084b588dd010928748ef5f45bf68a2529773cc65642f38510c56	97512	521	B1 B12 relevant source clauses
+docs/plans/conversion-track.md	part	5f71f2ad590d78e9135c411f3e714daf1f33db63e3fcd89b2692869d4b6f113f	180561	694	A4.6 and B1-linked clauses, changed citations
+docs/plans/shared-rules.md	part	a8b195d911e4f77d6efb2dd6bebd73152e1c5601931b99996577794bf6363735	135718	336	relevant D3/D12/D1 and correction scope
+docs/plans/research-citation-register.json	part	a3359c8077b41af47e935639745ae00f1d07d929a8956d4082ccfcd75d698bdc	2125846	42834	changed pair identities and actual correction context; previous table reconciled mechanically, not full semantic reread
+docs/plans/research-amendments.json	part	105676b6b2700395549a5c64e2bf59d962539d7a3140cf76dfdb87672af61bf6	251671	3572	corrections reaching changed claim lines; no full semantic reread
+docs/research/batch-9-findings.md	part	e61028419d2997563af08147e354562019679f8e53b38658e52773e798df6c24	56042	390	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-15-findings.md	part	af41c7ffb44b83595e161034a63cbe1edac8466a8a4b7b468eb202ac137b34d3	42688	329	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-4-comparison.md	part	c3e7c88b041c22073a32a4106c8b38ed1516a891c5c5d18a360477708695320a	17028	111	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-14-comparison.md	part	36c8af24b7c9568157a04a09dd9b86f6712a525a9dc5c388fa01c1f77bd03edf	15354	176	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-4-pair-search-comparison.md	part	e18fe24fc3364745f4f6c2b04c982b6dd2d34ed3828a72bf07b4af2d432c5948	10545	90	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-9-second-reviewer.md	part	c2cd776fb1712d3d74509f99ee9faba6487dcc0b16686c504ef63635b844e383	136123	650	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-10-second-reviewer.md	part	ffdd288f7423f8aad5a2af80b2b40592009f6fa8d80b64798f0bec79400493a2	142899	628	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-14-findings.md	part	452347977881103c50a79a00086308d9f961d4b63195cc1df7ed29589e6ee00f	24249	262	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-13-comparison.md	part	c5a5bb639c8f5223cafb5c9641dab6a7122dd3a1588d11f5a7849486c7b3f35c	19398	214	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-4-findings.md	part	cbd0df3f4058a49874298b7b88c3bf3c41f364858f9100349e0151b525770f06	55314	473	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-14-second-reviewer.md	part	4e1bc74a5e05bb3e1f9006b84b0f9b972bf0acc123dfaa1efff9ab686a0dde6c	80157	378	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-1-findings.md	part	bf6278cb8652723c703ca3db833587e8ec151eabb31ee3c3d98f217a302b5f50	30894	264	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-7-findings.md	part	d9a05e27b0958257384f75bb5c92ddfaa508082e90993b9411da89c31ada2f56	48416	404	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-3-findings.md	part	553c72bacc4a0952e97011195978fcbfe84b11b843243f078be81611f740a1fb	37142	286	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-8-comparison.md	part	d977f15ba96e66a17e8eab34bf699268003ff0f3388c6664e0c71afae01993e1	16874	157	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-5-findings.md	part	1569c256bacf8d702097ac92d9280248edecda6b441c77e1abb0703276a5c29d	55790	462	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-2-findings.md	part	e7ed4c38261fdcb91c4b0edfe4250e862564961394bf6e69ddcaab1e3bc61b03	33160	259	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-7-second-reviewer.md	part	206ffb51c171206c8b217ce3970880f53cc593a9177a58ec9e8edfabdec58328	124533	774	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-15-comparison.md	part	72a83e1141bca4fa2b7b9c258ab40c8055f9e262348354a2b6c25e54393e305e	16496	125	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-3-comparison.md	part	95056ee4463eaf46eb3ea0b55f17649a32b409fdbf3605a1120e4f5573c7e872	11436	81	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-13-second-reviewer.md	part	013b5adeb555a2a6cc8bda7bd4e5b0e17780a569858abaed14ddbcb6f457e690	70716	334	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-7-comparison.md	part	0e46294a79a0a6d17482466b7552e91ce4ef231753503f68d355d711cf6822d4	17781	150	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-5-comparison.md	part	92d5fed0e815b094022789be01fd7b738c3a483fbdf8d17c6b6de8c7b9cbe7bd	17910	142	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-10-followup-second-reviewer.md	part	b4fbfb4dced5dd2267ac005a4d12a3eb0acc9cdad1d365d225d3dcc43c206607	19081	167	consensus 20 appended corrections and their cited earlier passages, not all historical text
+docs/research/batch-8-findings.md	part	7590a64f13ea3f08eaade3e90257667f507ae4775665c2a5f68573f7c47ae8d4	30581	321	consensus 20 appended corrections and their cited earlier passages, not all historical text

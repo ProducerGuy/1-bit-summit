@@ -1,0 +1,20 @@
+binding positive {'citations': 458, 'errata': 154, 'pairs': 2787, 'outcomes': {'CORRECTED': 168, 'NOT_AFFECTED': 2619}, 'bindings': 32}
+PASS batch-10-findings.md lines 128, 168 and 256, tied embedding precision binding deleted FR330_LEDGER_CORRECTION_MISSING
+PASS batch-10-findings.md lines 128, 168 and 256, tied embedding precision one reuse removed FR330_LEDGER_REUSE_MISSING
+PASS batch-10-findings.md lines 128, 168 and 256, tied embedding precision one review removed FR330_UNREVIEWED
+PASS batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales binding deleted FR330_LEDGER_CORRECTION_MISSING
+PASS batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales one reuse removed FR330_LEDGER_REUSE_MISSING
+PASS batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales one review removed FR330_UNREVIEWED
+PASS batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions binding deleted FR330_LEDGER_CORRECTION_MISSING
+PASS batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions one reuse removed FR330_LEDGER_REUSE_MISSING
+PASS batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions one review removed FR330_UNREVIEWED
+PASS batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement binding deleted FR330_LEDGER_CORRECTION_MISSING
+PASS batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement one reuse removed FR330_LEDGER_REUSE_MISSING
+PASS batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement one review removed FR330_UNREVIEWED
+PASS fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model binding deleted FR330_LEDGER_CORRECTION_MISSING
+PASS fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model one reuse removed FR330_LEDGER_REUSE_MISSING
+PASS fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model one review removed FR330_UNREVIEWED
+PASS pipette-quality-rows.md lines 3, 31–33, 37, 40 and 76, between-file differences and format scope binding deleted FR330_LEDGER_CORRECTION_MISSING
+PASS pipette-quality-rows.md lines 3, 31–33, 37, 40 and 76, between-file differences and format scope one reuse removed FR330_LEDGER_REUSE_MISSING
+PASS pipette-quality-rows.md lines 3, 31–33, 37, 40 and 76, between-file differences and format scope one review removed FR330_UNREVIEWED
+bindings 18 expected observations

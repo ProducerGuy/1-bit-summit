@@ -1,0 +1,183 @@
+path	sha256	role	coverage	evidence	line_count
+README.md	90f213804b8216cc60667f2dcc318cd1892aa066db8bd6a7c9e4a20b0ec9c31b	second reviewer	FULL_FRESH	literal full original source	44
+docs/reviewer-prompt.md	0e1582fb5253a1bd29a2b9b96c0da5af1199ea83a755636b298ee6c16c4db359	second reviewer	FULL_FRESH	literal full original source	97
+docs/directive-ledger.md	f9fddce5e914b8afeb69a065391ef30dd49c90fd2e6d1d40772bf2fee843e991	second reviewer	FULL_FRESH	literal full original source	102
+docs/plans/closure-ledger.md	aa95a381696ac9f421000fc0eef28298ec5dd81befd8c767d755d76d1109179a	second reviewer	FULL_FRESH	literal full original source	159
+docs/plans/shared-rules.md	a8b195d911e4f77d6efb2dd6bebd73152e1c5601931b99996577794bf6363735	second reviewer	FULL_FRESH	literal full original source	336
+docs/plans/inventory.md	595f2c75db1a8d0856804b303fb498d2b7d5c50d9376ce2b9c381aa1f56b81db	second reviewer	FULL_FRESH	literal full original source	296
+docs/plans/reviewed-source-claims.tsv	3f82f035c8a27a234b4334b34ba0d76bba6b17ba5481ca9344416b450b12e22a	second reviewer	FULL_FRESH	literal full original source	39
+docs/plans/research_citations.py	085de820d51c7e253d2cef7f28e3eb7d45a7a8430c952b2b5c96a55cb5591b6d	second reviewer	FULL_FRESH	literal full original source	725
+docs/research/second-reviewer-repair-21.md	7f4e1c5f269051f2f672f6075d4aeb66ddcc6c12e1c9f0ace2408ee33d26c009	second reviewer	FULL_FRESH	literal full original source	115
+docs/research/consensus-20.md	8249d63206124f8474ebbb7541418a4f1bdbd771cbf2dc3f07eb7d0fbb22ac12	second reviewer	FULL_FRESH	literal full original source	134
+docs/research/repair-21-support/wiring_rulings.md	ec4fb76d18909ec3e71dbb46455acd3cadfa9621d82ee327e4afeb007a891bc5	second reviewer	FULL_FRESH	literal full original source	106
+docs/research/repair-21-support/README.md	6d5805afb285274f728cc625695f7f0b19e34f1e59c7bf30539c53ad886d351c	second reviewer	FULL_FRESH	literal full original source	32
+docs/research/consensus-20-replay/run_earlier_replay.py	aa98e643cd4acfd2fd877c59a4f5dfb837d3b9a486b26954b10f216d86688628	second reviewer	FULL_FRESH	literal full original source	45
+docs/research/consensus-18-replay/whole_suite_mutants_v13.py	90cd38f2c7e1b4738f790a2e1df792367681c4cb25da96560088e580fb2bde45	second reviewer	FULL_FRESH	literal full original source	186
+docs/research/repair-19-support/whole_suite_mutants_repair19.py	6ee57ab38c9f520bbe8f262944be5292661039b1cc4bc4cbbab1257b3fa551f2	second reviewer	FULL_FRESH	literal full original source	228
+docs/research/repair-21-support/package.py	452efa8269c208fc484535c37080e2ee97a5e28d3d4c5764c436e24a3f393868	second reviewer	FULL_FRESH	literal full original source	30
+docs/research/repair-21-support/checker/verify_generated.py	921ddc9c1ea0afb96d1f3560b7ba3ecfd595b2b95622f182e5a43cf1fd8ac9c6	second reviewer	FULL_FRESH	literal full original source	10
+docs/research/consensus-20-replay/p10_mutant_runner.py	c0cdc10f4a6507cb4cd2ee0d9fc389036a3e768a879d7e9f249efebcd50da42b	second reviewer	FULL_FRESH	literal full original source	112
+docs/research/consensus-20-replay/p10_make_mutant.py	57eeb8ab975ddeb92609840e04bea2464679dd4f6c6871a65e33548b35570361	second reviewer	FULL_FRESH	literal full original source	52
+docs/research/consensus-20-replay/p10_make_mutant2.py	1fc4aa51143fb36a5e21abb7103263a042f975fb281f2c554065ee3490787392	second reviewer	FULL_FRESH	literal full original source	44
+docs/research/consensus-20-replay/p10_make_mutant3.py	d3fdc9f0730cb3aaea2809cad401728b23f22c94e620e294dd558a0e35265fa8	second reviewer	FULL_FRESH	literal full original source	31
+docs/plans/conversion-track.md	5f71f2ad590d78e9135c411f3e714daf1f33db63e3fcd89b2692869d4b6f113f	supporting reviewer (conversion)	FULL_FRESH	conversion-review.txt original read statement	694
+docs/plans/shared-rules.md	a8b195d911e4f77d6efb2dd6bebd73152e1c5601931b99996577794bf6363735	supporting reviewer (conversion)	FULL_FRESH	conversion-review.txt original read statement	336
+docs/research/second-reviewer-repair-21.md	7f4e1c5f269051f2f672f6075d4aeb66ddcc6c12e1c9f0ace2408ee33d26c009	supporting reviewer (conversion)	FULL_FRESH	conversion-review.txt original read statement	115
+docs/research/repair-21-support/wiring_rulings.md	ec4fb76d18909ec3e71dbb46455acd3cadfa9621d82ee327e4afeb007a891bc5	supporting reviewer (conversion)	FULL_FRESH	conversion-review.txt original read statement	106
+docs/research/repair-21-support/checker/fresh_schedule.py	4a653d30cb567559ef2ca3f4443c896c5245a86cec5ce1555b35ae83895a9f6e	supporting reviewer (conversion)	FULL_FRESH	conversion-review.txt original read statement	29
+docs/research/repair-21-support/checker/interaction_prior.py	0ea5a626321c24957e8677f540a4b649f44c3adf3b186189266535eecbdb598c	supporting reviewer (conversion)	FULL_FRESH	conversion-review.txt original read statement	8
+docs/plans/inventory.md	23544326f2634d35e96388e795f6f8237d086078afcd3b64749314d8d0083ea7	second reviewer	FULL_FRESH	literal full final source	300
+docs/plans/reviewed-source-claims.tsv	571870066c7d963529ddb0bc9469cb9969213a467c23d7a59d6f2163517846b8	second reviewer	FULL_FRESH	literal full final source	51
+docs/directive-ledger.md	ba9bf9f0d520a96d1505062ba596133556ba591d1ed0f1ab44613cc4be91c9a5	second reviewer	FULL_CONTENT_PLUS_DELTA	full original literal read; modified current rows read; unchanged rows reconciled; not a final fresh reread	104
+docs/plans/closure-ledger.md	0f91888f4a3a974205ce1358ac60e49f68a968ff307d53b54bd30151ec2c6e03	second reviewer	FULL_CONTENT_PLUS_DELTA	full original literal read; modified current rows read; unchanged rows reconciled; not a final fresh reread	160
+docs/plans/reviewed-dependencies.tsv	543321dfd1decd92ed942f2312641522856e9c4e6ce6c1c804afdf3d03d795b0	second reviewer	CHANGED_ROWS_ONLY	all actual modified/added/deleted rows read literally; not full table	2662
+docs/plans/reviewed-operands.tsv	a4dde8a5df7b90f05252088e0c4adbcb01852f98c3c953da82341f2b2b32e69b	second reviewer	CHANGED_ROWS_ONLY	all actual modified/added/deleted rows read literally; not full table	683
+docs/plans/workflow.py	7852c4cb903c16725583e214aeb9c1679cd3f4f75140ecbd604f5e3ee19cb67e	second reviewer and three supporting reviewers	FULL_CONTENT_PLUS_DELTA	v2 lines 1–2250 grounding, 2251–4500 mapping, 4501–6700 conversion, 6701–8889 second reviewer, then final lines 672,1137,6931,7780–7781,8241 reread; exact delta proof; not whole final byte-identical reread	8889
+docs/plans/catalogue.py	1d28e29b277ec1aba9c5131f6e99c57c4cd5a0859a34193e8d6978a320b0377b	supporting reviewer (mapping)	FULL_FRESH	1–3681 literal in order; exact final digest	3681
+docs/plans/conversion-track.md	1700129e849ef3fd2881f75b25b474aeb1ceaee31c172e1151c586cf43510cb3	supporting reviewer (conversion), supporting reviewer (grounding), second reviewer	FULL_CONTENT_PLUS_DELTA	v2 1–694 full literal; final changed line 394 plus context freshly read and reviewed; exact delta; not full final reread	694
+docs/plans/map-track.md	7c6d39c95babb48a7377e4d70de7d583a5c06111a74c9c2d643af30e8b98a60d	supporting reviewer (mapping)	FULL_CONTENT_PLUS_DELTA	1–522; last changed lines 379,495 read literally; earlier full read same unchanged bytes	522
+docs/plans/shared-rules.md	7ac99f671d9a35055ac6ae503a441cc36f301952d6f5b02e5b837f672304da85	supporting reviewer (mapping)	FULL_CONTENT_PLUS_DELTA	1–336; line 82 last amendment read literally; earlier full read same unchanged bytes	336
+docs/plans/contract.py	d9d39f6f0a42b5a89e6efc839df6b9a1d3d5a403dbef3f1548b75a801706b591	supporting reviewer (mapping) and second reviewer	FULL_FRESH	v2 full literal 1–8741, exact unchanged digest through final; also separately regenerated and byte-verified	8741
+docs/plans/crosswalk.md	8bfe2cf724a7e24ce7a8d6e4e0766fe5123afae93be767dc6218220a87f67c79	second reviewer	GENERATED_VERIFIED	regenerated and compared every byte; no full literal read of this generated artifact	552
+docs/plans/workflow.json	d8a661b6abaf1df121d48ff3fc8dc9e9987da2b75daaf6b4e4e7a1c8de0df58b	second reviewer	GENERATED_VERIFIED	regenerated and compared every byte; no full literal read of this generated artifact	22649
+docs/plans/research-citation-register.json	3ce1d7e69450165def66cd76241a9d62c1ca7bade845e51141531f0f1e0d4505	second reviewer and supporting reviewer (grounding)	GENERATED_VALIDATED	fresh census and reviewed affected dispositions; 2653 pairs, 148 errata and 26 binding identities validated; not all register rows read literally	48470
+docs/plans/research-amendments.json	e6998f1d00910295152db6fe5040eefd932b74eb0ce6dcc2e67ff4b38ce668c1	supporting reviewer (grounding)	GENERATED_VALIDATED	fresh citation/erratum validation; not all JSON lines read literally	5919
+docs/plans/contract.sha256	0ab58552958c8397dd1be55c2b60a68297a81f26e5899e3968d51c2847a6f549	second reviewer	FULL_FRESH	all seven final lines read literally and verified	7
+docs/plans/reviewed-dependencies.tsv	543321dfd1decd92ed942f2312641522856e9c4e6ce6c1c804afdf3d03d795b0	supporting reviewers (conversion and grounding)	FULL_FRESH_PARTITIONED	v2 1–1186 conversion and 1187–2662 grounding exact content unchanged in final	2662
+docs/plans/reviewed-operands.tsv	a4dde8a5df7b90f05252088e0c4adbcb01852f98c3c953da82341f2b2b32e69b	supporting reviewer (mapping)	FULL_FRESH	v2 1–683 literal full read, exact unchanged final content	683
+docs/plans/reviewed-scopes.tsv	3cca156007336ef1e3ea8f9fc13e9763f5c705c99bf283b944526b3550b85bec	supporting reviewer (mapping) and second reviewer	FULL_CONTENT_PLUS_DELTA	v2 1–694 full literal; final single changed purpose row 532 reread; exact delta proof	694
+docs/specs/s2-fingerprint.md	28c8e5a55654698f57bde9e828926046c21ee2a49c77a1263105e56fbb970654	supporting reviewer (grounding) and second reviewer	FULL_CONTENT_PLUS_DELTA	v2 1–148 entire file, final changed lines 110–111 and context reread; exact delta proof	148
+PLAN.md	d00f7c0b853b15cb974cf21b34cc6436735122c9e04cb3089e17ff08c56abb8a	supporting reviewer (conversion)	FULL_FRESH	v2 exact unchanged 1–1437 literal full read including bibliography; external references not freshly fetched	1437
+docs/plans/register_grounding.py	4159fc316ace633ecb9b8cc19214b02de71f0f7b80a548ca1fa67945e4712263	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–1192	1192
+docs/plans/research_citations.py	085de820d51c7e253d2cef7f28e3eb7d45a7a8430c952b2b5c96a55cb5591b6d	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–725	725
+docs/research/consensus-20-replay/ground_register.py	c3bedf695f47845d589233e5106f1142a7e61bcf997cbaa1cfd1355b5232333b	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–234	234
+docs/research/repair-21-support/README.md	6d5805afb285274f728cc625695f7f0b19e34f1e59c7bf30539c53ad886d351c	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–32	32
+docs/research/repair-21-support/archive/archive_replay.py	c298ef7fb5dd18e11223f5c4984039a871393911a75767829597bf9a5b91f455	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–92	92
+docs/research/repair-21-support/checker/checker20-report.md	ad089f3460f17c0a503bec70900ba674da23e977eb44a1c1ed9385723519485f	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–39	39
+docs/research/repair-21-support/checker/fresh_policy.log	05ba2e7c8302e355dc45da03fc934dc0c0e673e89cf53766db9d40b14d72e5fd	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–8	8
+docs/research/repair-21-support/checker/fresh_policy.py	c7594fe420ce0d93557d686e6779d9504a9a83c74f856a1dff3f8ea83e10f557	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–13	13
+docs/research/repair-21-support/checker/fresh_policy_repaired.log	499c29ddcc8802afd9eb6630a1e29e1bf53cd6d33466489d69eb417eda9e0c71	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–8	8
+docs/research/repair-21-support/checker/fresh_schedule.log	4e690538f796580eb5d68f0b3d2c6614ec123bb54fd303db1c712a8616e7b870	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–15	15
+docs/research/repair-21-support/checker/fresh_schedule.py	4a653d30cb567559ef2ca3f4443c896c5245a86cec5ce1555b35ae83895a9f6e	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–29	29
+docs/research/repair-21-support/checker/fresh_schedule_repaired.log	267b921e82f6f6a83191341637bd0d068e636d805b376ba0ade6518b592e2e0a	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–15	15
+docs/research/repair-21-support/checker/fresh_status.log	d802538997fe52c6366565a93a0ad334e96fcc7cb71bbe77fedde182bb7da1ae	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–4	4
+docs/research/repair-21-support/checker/fresh_status.py	2de9eb09d665c3f2e8257ab108738a1e3910ef82fb61b960ac5f1e9f4b922399	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–8	8
+docs/research/repair-21-support/checker/fresh_status_repaired.log	ef92b3febc11cbb47a3bf8ad5319614e0d315d313bb336a863eeab08d33e9d50	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–4	4
+docs/research/repair-21-support/checker/full_policy_mutants.py	0c328baf972883316be9b174fd65312387581a10a1ec064e5ba7e8b3194e20ab	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–12	12
+docs/research/repair-21-support/checker/interaction_prior.log	1124f4cdb21bdecaffac32b1a44a94dd475f17292d68377c41bd2e0cd806ba1d	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–6	6
+docs/research/repair-21-support/checker/interaction_prior.py	0ea5a626321c24957e8677f540a4b649f44c3adf3b186189266535eecbdb598c	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–8	8
+docs/research/repair-21-support/checker/interaction_prior_repaired2.log	34f409b348be5b917088b81f50051fab75d3d7d77cad24175cf2db159ccef0bb	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–6	6
+docs/research/repair-21-support/checker/prior_whole_mutant.py	3de3e2c61303b93456efd29e87af573e4e6fe8bbd19449c61c45942de8a67d1a	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–10	10
+docs/research/repair-21-support/checker/repaired_FORCED_VALUES_cli.log	31bcd6727bb64c719a3c3c7e86c445e53c2dbbf2c558356dcf5117a9f2844874	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–4	4
+docs/research/repair-21-support/checker/repaired_RECEIPT_FIELDS_cli.log	d4e1a07b13e530f6b6a38b292ce8ae73ffac087cb2c980fc6ee7605a19f6cbf1	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–4	4
+docs/research/repair-21-support/checker/repaired_TERMINAL_REASONS_cli.log	0bdea13ac21ad1c53c9411394127288ef4d9f7e6356cff199f70cd9e2dfbb60d	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–4	4
+docs/research/repair-21-support/checker/verify_generated.log	92afc3e65653de7cce25ed1c7d91d2c1acc549ea3bd0457f0f2fd64cb7fcefd8	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–3	3
+docs/research/repair-21-support/checker/verify_generated.py	921ddc9c1ea0afb96d1f3560b7ba3ecfd595b2b95622f182e5a43cf1fd8ac9c6	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–10	10
+docs/research/repair-21-support/grounding/grounding_scope_after.log	1fec077420d52906e4b31e3d8105ecaafdad9223cdaaf65878247e4e060d9fb0	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–20	20
+docs/research/repair-21-support/grounding/grounding_scope_regression.py	b77dceb272ea21fb6ef6324c29ec5955d07a4b5f4b61a93e7844355014113eda	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–61	61
+docs/research/repair-21-support/grounding/undirected_groups.tsv	7401dc40d12e52d1da34b7ad4365a941d574c9f1c4029ab7b4a34991612c0563	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–331	331
+docs/research/repair-21-support/science/archive_followup_witness.log	1d1ec5412b14ac938f3e3e9a026820657d4800562ed4937e7ed86c756bf5b123	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–10	10
+docs/research/repair-21-support/science/archive_followup_witness.py	a83e49b6b1340a63186b8812c0cda6a552bd7201006fa71f1a6bc2a7567a32aa	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–36	36
+docs/research/repair-21-support/science/final_archive_witness.log	d3abac8b401107894f3a4fe4df7d9eda6ad83088daff8a908d7164e25e36d33d	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–9	9
+docs/research/repair-21-support/science/final_archive_witness.py	6a18af7ccfc0f51d2b54b2d3ab88d1177a5eb0f0db3560cdbb1e5971967aae8e	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–44	44
+docs/research/repair-21-support/science/followup-summary.md	a9641849a6e2cf0b3281f1c8f581bba32534a7a976e09a1478c417cddcb1bccf	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–13	13
+docs/research/repair-21-support/science/fr330_context_fresh.py	f0108fe9e47d36ed58802dd50e7846fef2303e3bf8663657f6715e5fb5576be4	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–75	75
+docs/research/repair-21-support/science/fr330_context_new.log	6fca75ae231b0a12eff3bad2a13b19fd0b7ed5b9d6d255ac0c058a85a8e68fd8	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–10	10
+docs/research/repair-21-support/science/fr330_context_old.log	61fa2d4713da0e0af3e821fd8c13118fbac0bcaad1b3d8a46e7006d54ba8b84e	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–10	10
+docs/research/repair-21-support/science/fr330_final_archival.log	79524b9cfa2a02b5f580b33de9ed60f361bda3a4aa56df8c314bd97105b5b0bc	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–1	1
+docs/research/repair-21-support/science/fr330_fresh.log	41fc4f15d3ba7faaca828299541e5dd1f7fc310278d956e4a76bf87a3d632c80	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–9	9
+docs/research/repair-21-support/science/fr330_fresh.py	dce252f3627b3c8619af595580e32941a34729784363b86d4acc0a842b7ada75	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–66	66
+docs/research/repair-21-support/science/fr330_fresh_fixed.log	c3c7ad04461bfc37e85c1348e9ca6de4d33b3b9d6c2c8d88962c9810c4a437e5	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–9	9
+docs/research/repair-21-support/science/fr330_new_bindings.log	ff221fb21fe3eb88280dc766f8aaf93173596a02dafa51230d737b93f40ed71e	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–5	5
+docs/research/repair-21-support/science/fr330_new_bindings.py	0f5e41bba55e25e07ee20065e3dba2ce0653b0d02671deee12895e59a7440b22	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–24	24
+docs/research/repair-21-support/science/header11_fresh.log	ba7c1ef72240becc16deb9af5b0158478ac82681cfced1715cad09c52cc5c191	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–5	5
+docs/research/repair-21-support/science/header11_fresh.py	797aff6008ddc4533a722c1ea529bc4cb2061ce41a26f410184bb54a2435e778	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–26	26
+docs/research/repair-21-support/science/header11_fresh_repair21.log	ba7c1ef72240becc16deb9af5b0158478ac82681cfced1715cad09c52cc5c191	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–5	5
+docs/research/repair-21-support/science/prepare_final_archive.py	202a658b5a89e9b085d44b34ddac72a23b73481ae8a8948b3cea0c94671195a0	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–35	35
+docs/research/repair-21-support/science/prepare_followup.py	77a57cbd30cd7ac9b918cfed5e227d909a464262d88e571dfcffcc7e4dd9e4a0	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–37	37
+docs/research/repair-21-support/science/review_final_archive.py	8b83c1812a684c359d0a7dd8b75765bb07e8d0aa013140886a07da53884221c3	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–157	157
+docs/research/repair-21-support/science/review_followup.py	32bd45dcbb7486d04c5b4d4126e155efdb5143aba891708bcb540238eb644b27	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–143	143
+docs/research/repair-21-support/science/scientific_corrections.log	11e9b2e64e3b80ab931fa913eacb16279cc0bfd796874260909ec0bff0f66b05	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–12	12
+docs/research/repair-21-support/science/scientific_corrections.py	0cecad0ab8210ba16496808ec74e4987243add5199183f05739ca1e977df8773	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–35	35
+docs/research/repair-21-support/science/scientific_verdicts.md	6c16d9a600c87e6c59320dbfc9250ff6cfd576debc9fdec50de09899d8b3c97e	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–28	28
+docs/research/repair-21-support/wiring_rulings.md	ec4fb76d18909ec3e71dbb46455acd3cadfa9621d82ee327e4afeb007a891bc5	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–106	106
+docs/research/second-reviewer-repair-21.md	7f4e1c5f269051f2f672f6075d4aeb66ddcc6c12e1c9f0ace2408ee33d26c009	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–115	115
+docs/research/consensus-20-replay/recompute_figures.py	33862712c302cdfdb9ff13ef3b0ad1ad168e60f248f3db778142539602b6d1eb	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–280	280
+docs/research/consensus-20-replay/header_cases.py	675353492f154418690f15077a2f725ac40e527c6a2e3a1ae7bae88910731825	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–161	161
+docs/research/consensus-20-replay/register_mutants.py	55ba00cdd2ef794ea37f976df0c0e526959a5f28ef610a9b5e8172c105b95a93	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–116	116
+docs/research/consensus-20-replay/header_source_mutants.py	6dad94b8c82b3c1f717ead65800c3aecbf3f0b76cc36cb7449ca94bbd6f89f48	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–56	56
+docs/research/consensus-20-replay/fr330_witness.py	858d79b64ea473d68ffc03eabc912b0274cb2049aa5b9ac67fbba48c2488024e	supporting reviewer (grounding)	FULL_FRESH	Repair21 frozen 1–337	337
+docs/plans/research_citations.py	f81af2d607b6d0b6096c82451774c548b7f3576eb753420eb4286f987bef16cf	supporting reviewer (grounding)	FULL_FRESH	Repair22 operative frozen 1–761	761
+docs/research/batch-13-second-reviewer-support/read_header.py	e1c9808191d9701235c52cd98c15d3ea75044e9b0204a21166c8cd038a77e2fc	supporting reviewer (grounding)	FULL_FRESH	Repair22 operative frozen 1–53	53
+docs/research/batch-14-second-reviewer-support/model_bytes_audit.py	d8a1103079d4516432963679a9649cd2cb8497d7fb05f60dfd6c6347d1ca0f03	supporting reviewer (grounding)	FULL_FRESH	Repair22 operative frozen 1–67	67
+docs/research/batch-11-second-reviewer-support/read_safetensors_header.py	ec1b4e15f773b256740662b2fe2a17feb5880545aceb832000f6735b26f0dfaa	supporting reviewer (grounding)	FULL_FRESH	Repair22 operative frozen 1–114	114
+scripts/tools/strict_safetensors_header.py	617c7b7f4e0914e42bf969e0e018d921f041070e3961f268df57d380608809c4	supporting reviewer (grounding)	FULL_FRESH	Repair22 operative frozen 1–118	118
+docs/plans/register_grounding.py	8c13e0c95ca6e92d00239cb7f662b223979661d4e1e175c5036d7eac08777d68	supporting reviewer (grounding)	FULL_FRESH	Repair22 operative frozen 1–1192	1192
+docs/ruler-spec.md	6aec81d3bf32d7ebbd0d108f64e004c9d6223990e87089a3c62508e11b483ce9	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–167	167
+docs/trials.md	ec7da9370cba4050d5c10c80dd1872721f201ef41bb0e219b783eca57768c023	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–64	64
+docs/ranked-work.md	b698e5d96b4482c3d53b661b2121340f2b70cafee6407cd93c779896e2627d7d	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–50	50
+docs/ideas.md	c2dfb50e10d5553e58b0c2faa302e79ee0ddafab903b50599b37185bfa420442	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–112	112
+docs/damage-table.md	e7b95c7c07998dcb9b90d012c579a10e53f935617f05274ee7ba09f06f66234a	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–103	103
+docs/research-queue.md	28b6674a446a0a11d6543792cfc000743a909dcc08d2aa70ffc5a139553496a8	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–120	120
+docs/repair-candidates.md	853c2347e5b630c0c9ccf818493a1cfeed0f2b1878c112c3397ddbd1db41f438	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–103	103
+docs/specs/s1-tool-data-screen.md	267a82a7985f731166d56abbf9e646ce3509bd6574753fe3f1d503ff64ee2930	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–149	149
+docs/specs/s2-fingerprint.md	6932b508fe6ec43b62703dae7bc7c61890008f1ea660ef0c8f10e8c904cadbcd	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–148	148
+docs/specs/s3-grouping-ceiling.md	10b53ee4f24cc61f38d2d0389f71210afcceb4046d0b04ad6aa4a574b0405b9d	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–109	109
+docs/specs/s4-damage-map.md	2b405cb8fdee7a3bef3849b98facbf473de514931a84094d4619f6c8f5990dd3	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v2 frozen 1–198	198
+docs/research/batch-1-findings.md	42b67c6f8db62da866d8ace8ede85775c950465dbece2eef60b75a65a1c833e9	supporting reviewer (grounding)	FULL_FRESH	Repair22 final operative integration retained records 1–269	269
+docs/research/batch-2-findings.md	c2d30dbeae798e3bd1f21774c0939b7857d99b75462e445426c840a764f57dfc	supporting reviewer (grounding)	FULL_FRESH	Repair22 final operative integration retained records 1–264	264
+docs/research/batch-3-findings.md	dcf082b051940386eb18d6d6babffb7c6f6ed8ccd93ff5fc0a180eb84739437d	supporting reviewer (grounding)	FULL_FRESH	Repair22 final operative integration retained records 1–291	291
+docs/research/batch-5-comparison.md	6df5eb076df2f67720a763384f6934f3657169deb2c59f7f1ceafb94e2d3048f	supporting reviewer (grounding)	FULL_FRESH	Repair22 final operative integration retained records 1–151	151
+docs/plans/research_citations.py	0aab47c178fd59ae53f982c8635b2f26a47cfe135aa105a16b82af869b6a760d	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v5 frozen 1–771	771
+docs/research/second-reviewer-repair-22.md	24d3d433492371ce47b741a3b32c83112e06a5706db58e4b9cab7145ada6c6de	supporting reviewer (grounding)	FULL_FRESH	Repair22 final replay v5 frozen 1–37	37
+docs/research/second-reviewer-repair-21.md	7f4e1c5f269051f2f672f6075d4aeb66ddcc6c12e1c9f0ace2408ee33d26c009	supporting reviewer (mapping)	FULL_FRESH	Repair 21 frozen 1–115	115
+docs/research/repair-21-support/wiring_rulings.md	ec4fb76d18909ec3e71dbb46455acd3cadfa9621d82ee327e4afeb007a891bc5	supporting reviewer (mapping)	FULL_FRESH	Repair 21 frozen 1–106	106
+docs/research/repair-21-support/grounding/wiring_audit.py	5c61e495f0b5076baa2ed4e5ee65fd23c51c852cc21fe9e179874a3d5155ae5f	supporting reviewer (mapping)	FULL_FRESH	Repair 21 frozen 1–43	43
+docs/plans/map-track.md	78791a7c30bb084b588dd010928748ef5f45bf68a2529773cc65642f38510c56	supporting reviewer (mapping)	FULL_FRESH	Repair 21 frozen 1–521	521
+docs/plans/shared-rules.md	a8b195d911e4f77d6efb2dd6bebd73152e1c5601931b99996577794bf6363735	supporting reviewer (mapping)	FULL_FRESH	Repair 21 frozen 1–336	336
+docs/plans/reviewed-source-claims.tsv	3f82f035c8a27a234b4334b34ba0d76bba6b17ba5481ca9344416b450b12e22a	supporting reviewer (mapping)	FULL_FRESH	Repair 21 frozen all rows	39
+docs/plans/map-track.md	3b9d99c0f811006e92afe2bc508735cd22515a2435762dfdbfa81fba0ad22222	supporting reviewer (mapping)	FULL_FRESH	pre-clarity integrated copy 1–522	521
+docs/research/consensus-20-replay/b13_mutant.py	78c2013231056bb57efd7ab00e88c2d188b82ef867a3c283e3b6841cc0c5ea68	supporting reviewer (mapping)	FULL_FRESH	operative integrated historical test source 1–33	33
+docs/research/consensus-20-replay/p09_m1.py	f9400da8c7b1ea18b70db45c93211ee24f77dd0b76f72c205138fed8da5f843b	supporting reviewer (mapping)	FULL_FRESH	operative integrated historical test source 1–44	44
+docs/research/consensus-20-replay/p09_m2.py	04e804a48166ff36affbf6e4ac3f26d9d5aec8b536dc31f07c7059661c281367	supporting reviewer (mapping)	FULL_FRESH	operative integrated historical test source 1–16	16
+docs/research/consensus-20-replay/p09_m3.py	925c09c0e8b60e8a29984883794db556eb7a8d05bcb5c3f6796902adabce926d	supporting reviewer (mapping)	FULL_FRESH	operative integrated historical test source 1–32	32
+docs/research/consensus-20-replay/p09_m4.py	39f15588635cc92009e92cdd3dbb55a5b1459722964879d95ead75f185ea5bd4	supporting reviewer (mapping)	FULL_FRESH	operative integrated historical test source 1–47	47
+docs/research/consensus-20-replay/p09_mutants.py	dedcac25d74e81ba7eff559aedb292fb7d6780daf3bb0fd60c7da511380a30d0	supporting reviewer (mapping)	FULL_FRESH	operative integrated historical test source 1–78	78
+docs/research/consensus-20-replay/register_mutants.py	55ba00cdd2ef794ea37f976df0c0e526959a5f28ef610a9b5e8172c105b95a93	supporting reviewer (mapping)	FULL_FRESH	operative integrated historical test source 1–116	116
+docs/research/consensus-20-replay/ground_register.py	c3bedf695f47845d589233e5106f1142a7e61bcf997cbaa1cfd1355b5232333b	supporting reviewer (mapping)	FULL_FRESH	operative integrated historical test source 1–234	234
+docs/research/repair-21-support/grounding/wiring_audit.py	5c61e495f0b5076baa2ed4e5ee65fd23c51c852cc21fe9e179874a3d5155ae5f	supporting reviewer (mapping)	FULL_FRESH	operative integrated historical test source 1–43	43
+docs/plans/workflow.py	c8e5824c1a74f4be31e27b5dfde3e29657fe1e1055d5594f48a6a03314d1c84a	second reviewer and three supporting reviewers	FULL_FRESH_PARTITIONED	1–8889 combined complete v2 literal	8889
+docs/plans/conversion-track.md	8d14bc433d5cf5b9a119e973957f471a52c6d3e1203dd84e6c3ce49da53c5f37	supporting reviewer (conversion)	FULL_FRESH	1–694 literal v2	694
+docs/plans/reviewed-scopes.tsv	f724460fa2d4fff53c57d75e6198d375546df1ea943d4e0e8eec820fe8b74e1b	supporting reviewer (mapping)	FULL_FRESH	1–694 literal v2	694
+docs/specs/s2-fingerprint.md	6932b508fe6ec43b62703dae7bc7c61890008f1ea660ef0c8f10e8c904cadbcd	supporting reviewer (grounding)	FULL_FRESH	1–148 literal v2	148
+scripts/b10_bits.py	2039e4272d020f1c8ea15f53f6b6f45f67ae7c121fdf856944a1066aa865a1a8	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–46; source unchanged from Repair21, not executed	46
+scripts/b11_grid.py	17f168a4829bdbc135e353933a2cd53ec4a6af59e676c3090b147ca5c27a3487	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–17; source unchanged from Repair21, not executed	17
+scripts/b11_markers.py	246c088772cf542e7c1b57ad270741aafb052170df31701607e75a0fc61cc17f	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–19; source unchanged from Repair21, not executed	19
+scripts/b11_series.py	3332b60fb36bbaa09eb5fdeae9d940bce5ed855d05c6b64b437dd4b35a420f59	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–23; source unchanged from Repair21, not executed	23
+scripts/b11_sizes.py	3e75ad6cf9482649b44cb847282119957e1ba82551e57719e8fb0c977be9ad8d	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–19; source unchanged from Repair21, not executed	19
+scripts/b11_ticks.py	c74e2c32780e2578b5ec88a88b6a3d346a12e10218f150c4f89dbde099eb2c87	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–13; source unchanged from Repair21, not executed	13
+scripts/cage_inverse_check.py	3c5dfec998df4fc671d4a6008f15ebdc3438a98fcbb62edad49bc8ce7602f796	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–41; source unchanged from Repair21, not executed	41
+scripts/cage_projection_check.py	c920606546e7eb85e23b409f704a4f8804663ad09b5e69b411cc0dfea000fd2e	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–472; source unchanged from Repair21, not executed	472
+scripts/cage_zero_check.py	20c34e768d2bd490c08313134c4a83773a4d8264e7d0c8327750037d8853d857	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–96; source unchanged from Repair21, not executed	96
+scripts/fig_hist.py	287c7187ab43dcfb64b01276561258c68128d370881244cc6096a9dcde8a3f62	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–55; source unchanged from Repair21, not executed	55
+scripts/fig_measure.py	2ca775dabc0b0ea83295744e708952a7c2ca778edea0fed09bc978887ad9b451	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–46; source unchanged from Repair21, not executed	46
+scripts/flip_price_check.py	749121d5ceba12a002ed6876c3d56964694f22b7a303490ea91de34725b3f7ce	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–273; source unchanged from Repair21, not executed	273
+scripts/kurtosis_grad_check.py	adb5866f402c0a35375a4a9f7270cebb48a8db2375716aaadfe45369df454bd8	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–12; source unchanged from Repair21, not executed	12
+scripts/kurtosis_replicate_check.py	e3153271e3c427c3c093c7a9a22ea3d4fa7625972fdbf407d3c09c65d9c5ca69	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–45; source unchanged from Repair21, not executed	45
+scripts/lfm_counts.py	a90cb78bbfaf2fb8d582154ddc74f1d0dacb50b37086b2cffa2b0ce1ebb8d27a	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–35; source unchanged from Repair21, not executed	35
+scripts/plateau_check.py	b5b0eb6fc74349de07556a3e22c789e05e80b45375e89311f8e0d7c28b9dbace	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–30; source unchanged from Repair21, not executed	30
+scripts/qk_scale_check.py	150bf2cefab5f5cde958b8cec246223686139d7cfddaf444e875eea02f4d98c7	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–20; source unchanged from Repair21, not executed	20
+scripts/r2_check.py	1fe275210b757e60ba176ad1d6ea9ca69e3bc48e176f33ce0d17bd90c588a1e1	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–14; source unchanged from Repair21, not executed	14
+scripts/se.py	3195a17abd9d0363fa0720f79019ee7b88519e2e5a43914557d5e05593b12d6d	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–18; source unchanged from Repair21, not executed	18
+docs/research/plan-review-comparison.md	b01154af8ad7c832f3eedd9f15af18a8561caf6bf673a3c5d7a09201cfb12ef0	supporting reviewer (mapping)	FULL_FRESH	complete literal source 1–186; retained historical record	186
+docs/research/plan-review-second-look.md	0ea8d04fb3389a8883b7009385648f23df0fd6df6cc5cb718ac388af2bd7b87e	supporting reviewer (mapping)	FULL_FRESH	complete literal source 1–159; retained historical record	159
+docs/research/plan-contest-comparison.md	79e00355266b8acadf6f7e7ed70653b0d2e49bbe9f892eef9d5c42f45870e6f4	supporting reviewer (mapping)	FULL_FRESH	complete literal source 1–73; retained historical record	73
+docs/research/consensus-1.md	88f25f5245bd529fd0a9b76444cea5a8f007795c9f604999de13ef8e6b5adc27	supporting reviewer (mapping)	FULL_FRESH	complete literal source 1–70; retained historical record	70
+docs/research/consensus-2.md	f56118739149bfaef65c204a75a926c0b3be968495483bdc2d8a85fb0772219f	supporting reviewer (mapping)	FULL_FRESH	complete literal source 1–63; retained historical record	63
+docs/research/consensus-3.md	f912fa80a58315c60a39ade2fa971c665defec09f91d52b68c4ec307c0658a14	supporting reviewer (mapping)	FULL_FRESH	complete literal source 1–50; retained historical record	50
+docs/research/consensus-4.md	7b3e7fbad5f694fb948772aa22280f3a09f59ec155db932df053785c786357bf	supporting reviewer (mapping)	FULL_FRESH	complete literal source 1–66; retained historical record	66
+docs/research/consensus-18.md	602922753e890afef6141885d6db1d30118835bc0ae469bf2104a4e0bf5cd4f3	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–638; retained historical record	638
+docs/research/second-reviewer-repair-19.md	d522a771f9104c194b52d6a925c735b2e3aa8266ec26a597a078970329af8674	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–136; retained historical record	136
+docs/research/consensus-20.md	8249d63206124f8474ebbb7541418a4f1bdbd771cbf2dc3f07eb7d0fbb22ac12	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–134; retained historical record	134
+docs/research/integration-review-5a4a999-second-reviewer.md	e4d623920d875a79d16a3e179ce24e7e6a187d3dcd57e2ca2875819de5711df0	supporting reviewer (conversion)	FULL_FRESH	complete literal source 1–261; retained historical record	261
+docs/plans/workflow_check.txt	e53fbab495d94a470f1a7a72c7ea2d50c97d0209b4f9cf802c646f6b36e7bcd5	second reviewer	GENERATED_VALIDATED	exact complete frozen checker run; machine output, not literal full reread	1014

@@ -1,0 +1,14 @@
+Repair22 red baseline schedule 687
+Repair22 red research-amendments.json changed accepted
+Repair22 red research-amendments.json restored positive control
+Repair22 red research-citation-register.json changed accepted
+Repair22 red research-citation-register.json restored positive control
+Repair22 red contract.sha256 changed accepted
+Repair22 red contract.sha256 restored positive control
+Repair22 red contract.py changed accepted
+Repair22 red contract.py restored positive control
+Repair22 red catalogue.py changed accepted
+Repair22 red catalogue.py restored positive control
+Repair22 red research-amendments.json removed accepted
+Repair22 red research-amendments.json restored positive control
+old 12 expected observations

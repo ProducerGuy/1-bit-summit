@@ -1,0 +1,12 @@
+# Supporting reviewer: dependency register literal read
+
+Snapshot: final replay v2 frozen operative source
+File: `docs/plans/reviewed-dependencies.tsv`
+SHA-256: `543321dfd1decd92ed942f2312641522856e9c4e6ce6c1c804afdf3d03d795b0`
+Size: 262586 bytes; 2662 total lines.
+
+Fresh literal read of lines 1187–2662 inclusive (1,476 rows), in ordered contiguous chunks: 1187–1220; 1221–1320; 1321–1450; 1451–1580; 1581–1710; 1711–1840; 1841–1970; 1971–2100; 2101–2220; 2221–2350; 2351–2480; 2481–2600; 2601–2662. Hash reverified at EOF. Header also read to interpret relation, consumer, prerequisite, source, meaning, scope and test. No claim of reading lines 2–1186 in this task.
+
+Inspected consumer/prerequisite direction, apparent family and lineage mismatch, pass/done/producer/receipt/disp distinctions, and source anchor/meaning consistency. Child map chains, role hypotheses and tests, own-family map producers, explicit calibration and initializers, protected H claims, scorer locks, each family receipt, campaign authorizations, race membership, train-data and archive admissions, and output alternatives were read in the register. Notably the canonical P0cov membership is present at line 2133, and own-family receipts/dispositions at 2197–2199. Initialization entries at 1759–1861 reflect the absence of generic B3 edges for tasks where P2 does not require it.
+
+No concrete wrong direction, role crossing or source contradiction demonstrated in this assigned literal range. Individual row evidence classification and its limitations are recorded in the separate P8 export; the register itself does not label co-mentions. This read is not an individual re-adjudication of each cited scientific claim, nor does name correspondence establish direction. No baseline/frozen edits and no model jobs.

@@ -1,0 +1,12 @@
+PASS C9 explicitly historic reader and strict B1 adoption
+PASS batch 11 added erratum documents malformed cases
+archived lifts: rank 1 (67, 71) (71, 72) rank 2 (53, 55) kernel (40, 30)
+PASS rank1 baseline 67 -> 71 -> 72
+PASS rank1 provenance split
+PASS rank2 53 -> 55 historical; 53 retained
+PASS rank2 erratum present
+PASS kernel 40 -> 30 historical; 40 retained
+PASS C18 open in all current rank-10 summary
+PASS no new joint probability from the marginal forecasts
+PASS one-neuron boundary is explicit
+all scientific correction predicates pass

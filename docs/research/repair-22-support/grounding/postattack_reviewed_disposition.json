@@ -1,0 +1,15 @@
+{
+  "file": "docs/plans/shared-rules.md",
+  "line": 198,
+  "citation_sha256": "8e78779a35a8f0aecb4acc621361b069cb2a2ef8a3e4048edb16ceeacb2b9245",
+  "occurrence": 1,
+  "research": "docs/research/consensus-4.md",
+  "erratum_line": 66,
+  "erratum_sha256": "6be70db25e908a037ad1d3973a050d24fe26671c1046852a7eb337f2ec07f1ba",
+  "via": [
+    "docs/research/consensus-4.md"
+  ],
+  "outcome": "NOT_AFFECTED",
+  "note": "The decision-history paragraph names accepted joint rulings and the amended adjacent approval clause explicitly limits applicable receipts to the artifact's own registered request rather than mere lineage membership. Neither asserts a decision-review numerical value or interprets its rounded operands as exact quantiles.",
+  "quote": ""
+}

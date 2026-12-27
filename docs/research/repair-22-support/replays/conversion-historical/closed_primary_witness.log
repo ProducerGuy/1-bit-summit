@@ -1,0 +1,2 @@
+PASS original integrated guard preserves unstarted closed work {'A5.lfm2.gen': None, 'A5.lfm2.conv': None, 'INIT.lfm2': None}
+PASS p10 deletion provably reissues closed, previously unstarted work {'A5.lfm2.gen': 'PASS', 'A5.lfm2.conv': 'PASS', 'INIT.lfm2': 'PASS'}

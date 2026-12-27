@@ -1,0 +1,4 @@
+MUTANT RECEIPT_FIELDS exit 1 output_created False traceback False
+SUMMARY ['1 checks, 0 passed. Static failure: no output written. Static and synthetic only; no model was run.']
+FAILS ["FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (receipt a45 releases ['request_id', 'slot'], the fixed schema is None; receipt lfm2 releases ['request_id', 'slot'], the fixed schema is None; receipt lfm3 releases ['request_id', 'slot'], the fixed schema is None; catalogue: receipt RECEIPT.a"]
+STDERR 

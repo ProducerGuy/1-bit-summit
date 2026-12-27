@@ -1,0 +1,302 @@
+[
+  {
+    "file": "PLAN.md",
+    "line": 1042,
+    "citation_sha256": "13331ba4b96f79f7fbd2505efad510b3f7340ddb5dacc4cd6dad96dd13c2d716",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C51 records the WinQ reading and asks whether its reset/noise steps apply at one bit with group scales. This is the sign-training section of Batch 3, not the on-policy study embedding/output precision claim corrected at Batch 3 line 244.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1154,
+    "citation_sha256": "204bb2ceb7e5c43a936bf5806c55a37928056db579be0d19f220f21efa42f8f7",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C114 indexes the three Batch 3 reading items and resulting I17/I18 and S2/S4 tasks. It neither states the format of the on-policy study nor carries the superseded assertion into an experiment.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 38,
+    "citation_sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "U4 concerns PrismML endpoint forensics, unknown procedure, and the precision/sign/scale evidence of released files and other named methods. It says the released tied matrix\u2019s training history cannot be inferred. The new correction addresses an external on-policy training study\u2019s 4-bit embedding/output, not the U4 endpoint observations.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1013,
+    "citation_sha256": "a676a34616c2085c11fa3859cc3a6ced853d0b89dde1f4421f84c76241673f61",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C7 records completion of the separate outside Bonsai reproduction study reading and forensic scripts, Batch 3 section 1. It contains no claim about the three on-policy studies or their embedding/output precision.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1026,
+    "citation_sha256": "c233985dffb7276b5780afdb1452e6d0e16937ea1549e116ee564f6529057624",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C34 records reading completion for S28, S29 and S30. A completed research reading is not a claim that all studies left embedding/output unconverted or that their methods meet strict format; the scope qualification changes none of this status.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1098,
+    "citation_sha256": "d3e49cb78b50c4e3181cc152f7848d4ae13bcc429744dd2d2af91661c6d9b492",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C108 lists the second fingerprint analysis, 27B discussion and released model configurations consulted for Batch 3 part A. The correction is to the distinct on-policy study\u2019s embedding/output precision, not these three forensic sources or their coverage.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 26,
+    "citation_sha256": "59d17b1553f9808dbfdc9468e8fcdbaa43bd10764cfc5102181b4d2c141b49e1",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This historical directive grade reports the prompt pool mismatch, incomplete reading route and attribution error in the returned review for Right On Q and DiscQuant; it neither asserts a common unconverted embedding nor establishes strict-format applicability.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 104,
+    "citation_sha256": "c3e77a1ad2fc0a0c747af32aad34b1a09615a85dce71633eddffef58500d4bae",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/second-reviewer-repair-22.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This handoff row cites Repair 22 as an implementation and evidence record and expressly withholds independent full-read closure. It does not use the archived Batch 3 summary to claim any source format or experimental result.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 28,
+    "citation_sha256": "d7d1af0d285395f8b7f99261e2d3e95d1cfc4766c3e86d523583ae4b090bb993",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This historical directive grade concerns the Batch 3 submission format, declared reading routes/limits and placement of proposals. It states no scientific precision claim.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 27,
+    "citation_sha256": "def98e074721533fc6c950811dd22f8b85e9589dca8649faaa6294d4ebeca81d",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This historical directive records the WinQ/reset-code reading and the result on the teacher at one bit; it asks about sign training and code movement. It does not claim that the distinct on-policy comparator left embedding/output unconverted.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 25,
+    "citation_sha256": "f6c32de655bae670bd94f1fdb6fc9930e6f081ca610d9083a29feb2ec7cd3b79",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This historical directive grade describes the fingerprint/script/config reading and one unopened source; the requirement was measured differences in weights and settings. It neither asserts the on-policy study\u2019s tensor precision nor approves it as a strict result.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 22,
+    "citation_sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "CORRECTED",
+    "note": "I14 already explicitly gives the 4-bit embedding and output format for the 1.88-bit study in its limitations column, which agrees with Batch 2 lines 111 and 121 and the Repair 22 cross-record correction. It preserves that no tool-calling result or bare-sign-training result was established and treats the distinct on-policy study\u2019s prompt mismatch as a limit.",
+    "quote": "Embedding and output matrix at 4 bits."
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 14,
+    "citation_sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This is a research/index and traceability pointer, identifying the batches and registers. Neighboring line 12 declares the three operative plans as authority, not the archived idea. It makes no claim about any on-policy paper\u2019s embedding/output precision.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 11,
+    "citation_sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Rank 1\u2019s 72% dated forecast explains withdrawal of later increases based on training-history and small-sign assumptions and cites the older Batch 3 training-history erratum. It does not derive the forecast from any claim that the on-policy study left embedding/output unconverted.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This paragraph withholds a fresh joint probability, refers to the historical I14 on-policy judgment, and distinguishes sign endpoint hypotheses from an identified history. It does not assign the on-policy study unconverted embedding/output or treat it as a strict-format result; its dated forecasts are not changed by the new precision correction.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 26,
+    "citation_sha256": "0327dbb98ca63a7924c192e7d13f73454703c33c8b013782c4ef9f0b74d59624",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This completed-reading index links Batch 3 A\u2013C to checklist and later study tasks. It does not state precision of the on-policy study or convert a reading-completion record into proof of strict applicability.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 37,
+    "citation_sha256": "323344a3fc9e02e1bae746326a9ec0fc0e6384a709b221e647a46faf5dde6fcf",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Part C tracks WinQ\u2019s reset/noise and sign-movement budget evidence. The mixed-precision on-policy study is part B, and the corrected historical l244 summary is not an asserted conclusion of part C.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 35,
+    "citation_sha256": "36bb0d995f66a7ea1bbf32df16033c5514a3b4db9da0542644b176402c12209a",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Part A is fingerprint sources; it describes S2 storage-scale hypotheses, coordinate checks and the reproduction/forensic reading. It makes no claim about on-policy study embedding/output precision.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 36,
+    "citation_sha256": "67efc0be9ca8606c82cd7e839ef32d99d6fcba7451d631ef70170e974f6d1f4c",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Part B records which papers were read and what they can inform (M2/M3, I14, M4), including that S30 was read in Batch 2. This is a research queue linkage, not a claim that the papers all left embedding/output unconverted or establish strict-format effectiveness; I14 states the 4-bit limit.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 31,
+    "citation_sha256": "cf11ab05ba3e4a60170341b89e04c7858a880a77fdbd379ca6b3bf78d46c73ec",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This section summary counts completed reading parts, states one outstanding kernel reading, and describes research-queue ordering. It states no tensor-precision claim and does not alter authorization of model tasks.",
+    "quote": ""
+  }
+]

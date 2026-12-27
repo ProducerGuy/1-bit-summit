@@ -1,0 +1,15 @@
+positive control {'citations': 457, 'errata': 147, 'pairs': 2633, 'outcomes': {'CORRECTED': 154, 'NOT_AFFECTED': 2479}, 'bindings': 25}
+FAIL deletion accepted N16-02 batch-1-findings.md follow-up
+FAIL deletion accepted N16-02 batch-2-findings.md follow-up
+FAIL deletion accepted N20-05 batch-2-findings.md follow-up
+FAIL deletion accepted N16-02 batch-3-comparison.md follow-up
+FAIL deletion accepted N16-02 batch-3-findings.md follow-up
+FAIL deletion accepted N16-02 batch-4-findings.md follow-up
+FAIL deletion accepted N16-02 batch-5-comparison.md follow-up
+FAIL deletion accepted N20-05 batch-10-second-reviewer.md final archival pass
+FAIL deletion accepted N20-05 batch-15-findings.md final archival pass
+FAIL deletion accepted N20-05 batch-5-findings.md final archival pass
+FAIL deletion accepted N20-05 batch-8-findings.md final archival pass
+FAIL deletion accepted N16-02 batch-8-findings.md final archival pass
+FAIL deletion accepted N20-05 integration-review-e4632b6-second-reviewer-support/replay/README.md final archival pass
+accepted binding deletions 13 of 13

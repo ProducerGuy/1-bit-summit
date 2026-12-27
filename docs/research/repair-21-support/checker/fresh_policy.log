@@ -1,0 +1,8 @@
+baseline []
+TERMINAL_REASONS None -> []
+TERMINAL_REASONS {'registered_operational', 'fabricated', 'owner_stop', 'cancellation'} -> []
+FORCED_VALUES None -> []
+FORCED_VALUES {'PASS', 'TECH', 'OPERATIONAL', 'FAIL', 'INCONCLUSIVE', 'fabricated', 'UNAVAILABLE', 'BLOCKED'} -> []
+RECEIPT_FIELDS None -> ["receipt a45 releases ['request_id', 'slot'], the fixed schema is None", "receipt lfm2 releases ['request_id', 'slot'], the fixed schema is None", "receipt lfm3 releases ['request_id', 'slot'], the fixed schema is None", 'catalogue: receipt RECEIPT.a45 and its declassifier disagree on the envelope', 'catalogue: receipt RECEIPT.lfm2 and its declassifier disagree on the envelope']
+remove RA_ref from A4.startgen.weight errors matching campaign ["oracle: A4.startgen.weight does fwdFix under ['RA_race'], allowed ['RA_ref', 'RA_transfer']"] total 3
+remove RA_race from A4.startgen.weight errors matching campaign [] total 2

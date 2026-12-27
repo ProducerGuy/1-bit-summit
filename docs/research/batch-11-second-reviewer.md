@@ -575,3 +575,8 @@ The unchanged probabilities are intentional. They are subjective judgments under
 ## Erratum (consensus 19): two planning variance calculations
 
 Original lines 361 and 406 use alternative-specific `d-delta^2`, not the conservative upper bound `d`, to obtain 831 and 2468. With d=.20, the conservative independent-item two-sided normal approximation using exact quantiles and 90% power gives ceilings 841 and 2479 for delta=.05 and .02912 respectively. The alternative-specific calculation gives 831 and 2468. The half-width .02 gives 1921 from the conservative variance. Those are separate planning assumptions, not a sufficient count for the current clustered item/seed design. At original line 412 the 831-item example is the alternative-specific one, not the conservative bound. D3 and the frozen allocated alpha, actual task weights and seed design govern current inference.
+
+
+## Erratum (repair after consensus 20): historical range-reader
+
+The range-reader linked at line 494 checks HTTP response identity, interval, length and basic tensor geometry, but is not a strict Safetensors header validator. A synthetic comparison on its unchanged parse_header() and the current strict B1 parser found that the former accepts a tensor with an unknown field, an LF after the JSON header object, an escaped unpaired surrogate tensor name, and leading whitespace. The strict reference accepts the valid control and refuses all four. This is a validation gap in the historical acquisition sketch, not evidence of corruption in any published model. PLAN C9 uses the strict B1 parser, not this historical helper.

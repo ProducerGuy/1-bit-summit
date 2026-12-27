@@ -1,0 +1,86 @@
+--- frozen/docs/plans/workflow.py
++++ repaired2/docs/plans/workflow.py
+@@ -2246,6 +2246,10 @@
+         ("REQUIREMENT_MODES", REQUIREMENT_MODES, set, "a requirement mode", lambda r: isinstance(r, str)),
+         ("VALID", VALID, set, "a valid record's status", lambda r: isinstance(r, str)),
+         ("DECISION_VALUES", DECISION_VALUES, set, "a decision value", lambda r: isinstance(r, str)),
++        ("FORCED_VALUES", FORCED_VALUES, set, "a forced fixture status", lambda r: isinstance(r, str)),
++        ("TERMINAL_REASONS", TERMINAL_REASONS, set, "a terminal disposition reason", lambda r: isinstance(r, str)),
++        ("RECEIPT_FIELDS", RECEIPT_FIELDS, list, "a released receipt field",
++         lambda r: isinstance(r, str) and RECEIPT_FIELDS.count(r) == 1),
+         ("TEMPLATE_PROFILES", TEMPLATE_PROFILES, dict, "a template with a nonempty tuple of distinct objective names",
+          lambda r: _strs(r[1]) and bool(r[1]) and len(set(r[1])) == len(r[1])),
+         ("SELECTORS", SELECTORS, dict, "a selector with a nonempty mapping of its candidates to their own selectors",
+@@ -2641,7 +2645,11 @@
+         # DECISION_VALUES: the simulator's ruling values, PASS, FAIL, NOT_APPLICABLE (item 8, conditional decisions
+         # only) and BLOCKED for a decision not yet ruled (item 8's BLOCKED_OWNER)
+         ("VALID", VALID, {"PASS", "FAIL", "INCONCLUSIVE"}),
+-        ("DECISION_VALUES", DECISION_VALUES, {"PASS", "FAIL", "NOT_APPLICABLE", "BLOCKED"}))
++        ("DECISION_VALUES", DECISION_VALUES, {"PASS", "FAIL", "NOT_APPLICABLE", "BLOCKED"}),
++        # shared 2C item 9: the simulator's explicit fixture and terminal-event vocabularies, and the receipt envelope.
++        ("FORCED_VALUES", FORCED_VALUES, {"PASS", "FAIL", "INCONCLUSIVE", "TECH", "BLOCKED", "UNAVAILABLE", "OPERATIONAL"}),
++        ("TERMINAL_REASONS", TERMINAL_REASONS, {"owner_stop", "cancellation", "registered_operational"}),
++        ("RECEIPT_FIELDS", RECEIPT_FIELDS, ["request_id", "slot"]))
+     for name, actual, expected in comparisons:
+         if actual != expected:
+             if isinstance(actual,dict):
+@@ -4704,7 +4712,13 @@
+                 preds[k] = x
+             if v["kind"] == "input":
+                 okset = VALID if k in EVIDENCE_INPUTS else {"PASS"}
+-                if not any(st.get(p) in okset and chosen.get(p, k) == k for p in v.get("producers", [])):
++                # A cumulative later-stage checkpoint can be issued in a verified prior schedule. A named
++                # continuation on that exact checkpoint is eligible for its own new V-dependent cut; a freshly
++                # repeated first arm is not a prerequisite. The previous checkpoint does not bypass this cut,
++                # unlock any other typed input, or turn an old completed stage into a current PASS record.
++                prior_checkpoint = (k == "ARM_CKPT" and named_preds.get("A4.4armN") == "A4.4armN"
++                                    and "A4.4armN" in earlier_stages and "A4.4armN" in v["producers"])
++                if not prior_checkpoint and not any(st.get(p) in okset and chosen.get(p, k) == k for p in v.get("producers", [])):
+                     continue
+             st[k] = "PASS" if v["kind"] == "receipt" else forced.get(k, "PASS")
+             changed = True
+@@ -6615,6 +6629,14 @@
+         REBOUND_CASES.append(("the table %s rebound to None" % name, name, lambda t: None,
+                               "schema: the oracle table %s must be a %s, not NoneType"
+                               % (name, type(globals()[name]).__name__)))
++    for name in ("FORCED_VALUES", "TERMINAL_REASONS", "RECEIPT_FIELDS"):
++        REBOUND_CASES.append(("the table %s rebound to None" % name, name, lambda t: None,
++                              "schema: the oracle table %s must be a %s, not NoneType"
++                              % (name, type(globals()[name]).__name__)))
++    for name in ("FORCED_VALUES", "TERMINAL_REASONS", "RECEIPT_FIELDS"):
++        REBOUND_CASES.append(("an unregistered value in %s" % name, name,
++                              lambda t: t | {"fabricated"} if isinstance(t, set) else t + ["fabricated"],
++                              "schema: %s disagrees with its exact reviewed domain" % name))
+     for what, name, make, want in REBOUND_CASES:
+         report("A malformed oracle or contract row is exactly one named schema error, never read: %s" % what,
+                *guarded([], lambda name=name, make=make, want=want: rebound(name, make, want)))
+@@ -8083,6 +8105,29 @@
+     case("N20-02", "a self-continuation chain reaches its fourth cumulative stage and a fifth is refused (CONTINUATION_CHAIN)", [],
+         four_stages)
+ 
++    def prior_checkpoint_only():
++        first = simulate(variants={"A4.4armN": "onpol"}, selected={"A4.5train": "A4.4armN"})
++        common = dict(prior=first, predecessors={"A4.4armN": "A4.4armN"}, variants={"A4.4armN": "raw"})
++        blocked = {"A4.4arm0": BLOCKED, "A4.4armRaw": BLOCKED}
++        failed = {"A4.4arm0": "FAIL", "A4.4armRaw": "FAIL"}
++        got = simulate(**common, forced=blocked)
++        terminal = simulate(**common, forced=failed)
++        no_cut = simulate(**common, forced=dict(failed, **{"A4.4cut": BLOCKED}))
++        fresh_arms = simulate(**common)
++        unavailable = refusal(**common, forced=dict(failed, **{"A4.4cut": UNAVAILABLE}))
++        keys = ("ARM_CKPT", "A4.4cut", "STAGE_CERT", "A4.4armN")
++        observed = tuple(got.get(k) for k in keys)
++        control = tuple(no_cut.get(k) for k in keys)
++        exact = tuple((x.bindings["prior_stages"].get("A4.4armN"), x.recipes.get("A4.4armN"))
++                      for x in (got, terminal, fresh_arms))
++        return (observed == ("PASS",) * 4 and tuple(terminal.get(k) for k in keys) == observed
++                and control == ("PASS", None, None, None) and unavailable[0] == "NO_CHECKPOINT"
++                and exact == (( ("A4.4armN", "v1"), ("kl", "onpol", "raw")),) * 3
++                and got.get("RACE_COMPLETE") is None and terminal.get("T3") is None), (
++                    observed, control, exact, unavailable, got.get("RACE_COMPLETE"), terminal.get("T3"))
++    case("P1-08", "a named verified earlier cumulative stage reaches its new cut and continuation without repeating either "
++        "first arm, never without that cut or with a completed full race", [], prior_checkpoint_only)
++
+     def stage_records():   # binding_records: an issued prior-stage binding of more than four stages is refused
+         s = simulate(variants={"A4.4armN": "kl"}, selected={"A4.5train": "A4.4armN"})
+         s = simulate(prior=s, predecessors={"A4.4armN": "A4.4armN"}, variants={"A4.4armN": "kl"})

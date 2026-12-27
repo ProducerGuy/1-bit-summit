@@ -1,0 +1,10 @@
+PASS P1 original native discovery independent but no declared port ''
+PASS P3 original contradiction: mandatory family dictionary instruction, native routes cannot fit ''
+PASS P4 original unrelated lock blocks audit-only route {'F0parent': 'PASS', 'RTN': 'PASS', 'X2_FILE': 'PASS', 'RULER_INTEGRITY_CORE': 'PASS', 'AUDITSCORE.qwen': None, 'X5': None, 'B10model.qwen': None, 'MAP-CHILD.qwen': None}
+PASS P7 original missing direct floor bindings qwen ''
+PASS P7 original missing direct floor bindings relboole ''
+PASS P7 original missing direct floor bindings relprism ''
+PASS P7 original missing direct floor bindings lfm2 ''
+PASS P7 original missing direct floor bindings lfm3 ''
+8/8 checks. Frozen baseline defect reproduction. No model run.
+No artifact-instance receipt admission, frozen-manifest access, archive-prefix replay, or production gate is simulated here.

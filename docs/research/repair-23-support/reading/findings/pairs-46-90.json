@@ -1,0 +1,227 @@
+{
+  "46": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The S41\u2013S42 capacity row concerns random-pattern storage in a binary versus continuous neuron, not Liquid AI's embedding quantizer or training.",
+    "quote": ""
+  },
+  "47": {
+    "outcome": "NOT_AFFECTED",
+    "note": "U2 reports measured early sign changes and published saturation/isolated-solutions observations, not a guaranteed update from capped sign movement or a generalized fixed-magnitude displacement.",
+    "quote": ""
+  },
+  "48": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C145 records the scope of a research brief, including the adapted 4-bit checkpoint as a control; it does not make a tied-vocabulary precision claim.",
+    "quote": ""
+  },
+  "49": {
+    "outcome": "NOT_AFFECTED",
+    "note": "U4 concerns snapshot sign agreement, hypotheses about PrismML's unknown training history, and Boole's scale conventions. Its measured sign-change percentages are not cap-based predicted displacements, and it states no guaranteed update.",
+    "quote": ""
+  },
+  "50": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C125 is a reading-status record for factorization, relaxation, and constraint papers; no claim of guaranteed sign movement or k/n-based grouped displacement is made.",
+    "quote": ""
+  },
+  "51": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The local-reconstruction critique cites S35 perplexity and S20 local-statistics fit; neither asserts Liquid AI's tied-embedding precision.",
+    "quote": ""
+  },
+  "52": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C135 records the three-part batch-9 brief, not a numerical or optimizer conclusion about capped movement.",
+    "quote": ""
+  },
+  "53": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C132 reports RaBiT two-path training and NanoQuant block reconstruction, with Boole's unknown procedure explicitly qualified. Its reported ablations are measurements, not guaranteed cap-driven flips or grouped-model displacement predictions.",
+    "quote": ""
+  },
+  "54": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C9 distinguishes stored tensor inventories of LFM2, LFM3, and Qwen3, and calls for the strict B1 inventory/loader audit. It makes no claim about the six-bit adapted workshop embedding.",
+    "quote": ""
+  },
+  "55": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C9 is a header and effective-teacher inventory plan. It neither optimizes a scale at fixed sign nor claims that a joint unconstrained solve is legally representable.",
+    "quote": ""
+  },
+  "56": {
+    "outcome": "NOT_AFFECTED",
+    "note": "CH5 attributes Quamba2 embedding and controlled DA comparisons. It does not make a universal claim about Liquid AI vocabulary precision.",
+    "quote": ""
+  },
+  "57": {
+    "outcome": "NOT_AFFECTED",
+    "note": "U6 states transfer-family conditions, odds and S189 no-training collapse. Its DF-SSM 8-bit embedding discussion is separate from the workshop embedding.",
+    "quote": ""
+  },
+  "58": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Batch12/recovery filing and research-brief status, no substantive Triolet vocabulary claim.",
+    "quote": ""
+  },
+  "59": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The outside comparison concerns ParetoQ, dwq, S35, S52 and vertex penalties, not Liquid AI embedding precision.",
+    "quote": ""
+  },
+  "60": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The cage plan states teacher loss and gradient initially zero and exact constrained geometry. The check at first binding is a synthetic fixture, not a promise of accepted optimizer flips; it makes no general sign-budget movement guarantee.",
+    "quote": ""
+  },
+  "61": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Rule11 defines text and hidden-state arms, isolation, S9/S35 and score definitions, not Liquid AI embedding precision.",
+    "quote": ""
+  },
+  "62": {
+    "outcome": "NOT_AFFECTED",
+    "note": "P3 defines a cap on sign crossings, scale-only first stage and lack of proof transfer. A cap is not a promise that signs move.",
+    "quote": ""
+  },
+  "63": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Batch11 review filing/status, not a scale-range claim or constrained solve.",
+    "quote": ""
+  },
+  "64": {
+    "outcome": "NOT_AFFECTED",
+    "note": "R2 decisions are separate from Liquid AI tied-matrix precision.",
+    "quote": ""
+  },
+  "65": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Gain-folding exact real identity and S177 weight-error divergence are separate from batch10 comparison line226's filing attribution.",
+    "quote": ""
+  },
+  "66": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C144 proposes measuring within-group spread but cites no 15% bound or specific percentile claim.",
+    "quote": ""
+  },
+  "67": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C144's gain-fold and distillation comparisons make no assertion that the equation 31 gradient error shrinks with layer size.",
+    "quote": ""
+  },
+  "68": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The row reports S177 weight-error and benchmark changes, not the corrected mixed distillation range or five/six/ten-item retention ratios.",
+    "quote": ""
+  },
+  "69": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The proposed gain fold and S177 comparison assert nothing about the plateau's dual 5% overshoot; filing attribution is irrelevant.",
+    "quote": ""
+  },
+  "70": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The row does not report the teacher-relative retention figure 20.85.",
+    "quote": ""
+  },
+  "71": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The row says groups of 128 and reports a nonstrict bit count; it does not reverse operands in a divisibility test or approve a tail-padding policy.",
+    "quote": ""
+  },
+  "72": {
+    "outcome": "NOT_AFFECTED",
+    "note": "C144 calls for parent weight measurements, not use of the historical header acquisition snippet as a validator.",
+    "quote": ""
+  },
+  "73": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The reported 1.12500469 is Qwen's remaining-gain scenario, not DF-SSM gross bpw.",
+    "quote": ""
+  },
+  "74": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The row describes fold treatment arms and gain counts, not the equivalence standard error, QK platform variance or power constant.",
+    "quote": ""
+  },
+  "75": {
+    "outcome": "NOT_AFFECTED",
+    "note": "The gain-fold and S177 evidence row does not claim Liquid AI's tied matrix was always excluded from lower-precision methods.",
+    "quote": ""
+  },
+  "76": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger describes questions asked and checks actually performed (including zero first teacher gradient); it does not affirm guaranteed capped movement.",
+    "quote": ""
+  },
+  "77": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger tracks document, synthetic checks and authorization compliance, not sign movement results.",
+    "quote": ""
+  },
+  "78": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger tracks partial patent versus full workshop reading, inverse-map slips and master/checkpoint discrepancy, not a universal tied-precision exclusion.",
+    "quote": ""
+  },
+  "79": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger tracks submission channels and source/code-reading compliance, not tied embedding precision.",
+    "quote": ""
+  },
+  "80": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger tracks Batch12 recovery reading and transcription mistakes; it does not assert a full Triolet vocabulary or approve exceptions.",
+    "quote": ""
+  },
+  "81": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger tracks paper-read completeness, source confirmations and retying algebra; no sign-budget movement guarantee.",
+    "quote": ""
+  },
+  "82": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger reports what the reviewer found/missed and says Triolet was missed; no Triolet coordinate or format claim.",
+    "quote": ""
+  },
+  "83": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger reports historical probability and counting-bound review, distinct from capped sign movement or displacement.",
+    "quote": ""
+  },
+  "84": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger refers to reading conduct, transcribed values and improper task handoff, not fixed-sign optimization claims.",
+    "quote": ""
+  },
+  "85": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger records route disclosure, no model execution and unmet reading standard, no Triolet vocabulary/exception claim.",
+    "quote": ""
+  },
+  "86": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger describes source-route recovery and CEWT reading shortcomings; no negative-continuous-scale or FP16 joint optimum statement.",
+    "quote": ""
+  },
+  "87": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger reports the failed source-reading directive, not any optimizer movement or displacement guarantee.",
+    "quote": ""
+  },
+  "88": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger addresses Batch11 source and figure review; checked proofs refer to that return, not the later recovery comparison's fixed-sign clipping error.",
+    "quote": ""
+  },
+  "89": {
+    "outcome": "NOT_AFFECTED",
+    "note": "Ledger describes LFM3 reading scope and returned-work compliance; it does not exclude tied embeddings from all low-bit work.",
+    "quote": ""
+  },
+  "90": {
+    "outcome": "CORRECTED",
+    "note": "Preserved the as-dated I30 claim and added an adjacent explicit qualification that rejects the movement guarantee, distinguishes scheduled blend changes from optimizer movement, and limits format departure to non-exact blends.",
+    "quote": "Every step then moves the model whatever the method, at the price of leaving the format until the blend ends. Qualification (Repair 23): a nontrivial change in lam can move the blended forward weight if its latent differs from its rounding; an exactly stationary objective or an unchanged blend need not move the model. A non-exact blend leaves the format."
+  }
+}

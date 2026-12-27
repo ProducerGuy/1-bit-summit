@@ -1,0 +1,16 @@
+FR-312
+PASS exact map-guided exception membership; no second map classification
+FR-317
+PASS ['B6native', 'B13.lfm2.disc', 'B13.lfm3.disc', 'CHILD.lfm2.disc', 'CHILD.lfm3.disc', 'CHILD.qwen.disc', 'CHILD.relboole.disc', 'CHILD.relprism.disc']
+FR-320
+PASS ('P0rtn', 'PASS', 'PASS')
+PASS ('P0cov', None, 'PASS')
+PASS ('P1', None, 'PASS')
+PASS ('P6', 'PASS', 'PASS')
+FR-319 false directional/class grounding controls
+witness X5.lfm3 A1.3parent producer actual edge? False grounding ('class:X5_SCORE', 'shared-rules.md:161', 'Every eligible score producer of a binary file emits one')
+witness X5.lfm2 A5.lfm3.score producer actual edge? False grounding ('class:X5_SCORE', 'shared-rules.md:161', 'Every eligible score producer of a binary file emits one')
+witness X5.relboole A1.3rel.prism producer actual edge? False grounding ('class:X5_SCORE', 'shared-rules.md:161', 'Every eligible score producer of a binary file emits one')
+ABSENT X5 A6.score.T4
+witness INIT.race.arm0 ENG_PIN pass actual edge? False grounding ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')
+witness INIT.race.arm0 PROXY_PIN pass actual edge? False grounding ('class:INIT_BINDS', 'shared-rules.md:67', 'binding its registered context, artifact hash, parent, lineage, arm, seed, start procedure')

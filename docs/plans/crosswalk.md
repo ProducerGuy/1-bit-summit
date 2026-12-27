@@ -1,6 +1,6 @@
 # Asset and port crosswalk
 
-One row per typed interface of the execution graph, with its asset class (`inventory.md`, section 1A), its permitted producers, its exact readers with their operations and whether each needs it always or only under its registered objective, the roles on each side, its scope, and whether it is required. Section 2 gives each model-executing task's requirements outside the graph's ports. The file is the canonical rendering of the reviewed catalogue (`catalogue.py`): `workflow.py` checks the catalogue against the graph exactly and both ways, and this file against the rendering byte for byte. A missing, extra or wrongly classified row is a planning defect.
+One row per typed interface of the execution graph, with its asset class (`inventory.md`, section 1A), its permitted producers, its exact readers with their operations and whether each needs it always or only under its registered objective or calibrated start, the roles on each side, its scope, and whether it is required. Section 2 gives each model-executing task's requirements outside the graph's ports. The file is the canonical rendering of the reviewed catalogue (`catalogue.py`): `workflow.py` checks the catalogue against the graph exactly and both ways, and this file against the rendering byte for byte. A missing, extra or wrongly classified row is a planning defect.
 
 Admission and identity, for every row: an instance enters a reader only under its own admission or certificate for that exact purpose and scope, with its immutable content identity, producer instance, family and lineage checked by the production gate (`shared-rules.md`, section 2E, item 7). Invalidation, for every row: a revoked admission, a changed producer artifact or lock, or a changed item universe invalidates every unexecuted reader of that instance and needs explicit adjudication of evidence already produced (`inventory.md`, section 1A, independent states).
 
@@ -29,8 +29,8 @@ Admission and identity, for every row: an instance enters a reader only under it
 | ARM_CKPT | Packed file or checkpoint: arm checkpoint | A4.4arm0, A4.4armN, A4.4armRaw | A4.4 (fwd, kl, selV, teacherQ; always); A4.4cut (fwd, kl, selV, teacherQ; always); A4.Qscreen (fwd, kl, readD, teacherQ; always); INIT.race.armN (always) | dev to dev | qwen, formula | required by every reader |
 | BASIS | Dictionary, feature or transcoder asset: per-site basis certificate | B4.basis | B4d (fwd, readD, teacherQ; always); B4d.boole (fwd, readD, teacherQ; always); B4p (dict, fwd, readD, teacherQ; always); B5overlay (dict, fwd, readD; always) | dev to dev | qwen | required by every reader |
 | CALIB_T | Calibration T: admitted calibration text, per family | SCREEN, SCREEN.static | A4.1cov (calT, fwd, pack, teacherQ; always); A4.2 (calT, fwd, kl, pack, readD, teacherQ; always); A4.startP2 (calT, fwd, pack, teacherQ; always); A4.startgen (calT, fwd, pack, teacherQ; always) | steward_priv to dev | qwen | required by every reader |
-| CALIB_T.lfm2 | Calibration T: admitted calibration text, per family | SCREEN, SCREEN.static | A5.lfm2.conv (calT_lfm2, pack, readTD, teacher_lfm2, trainF; under its objective); A5.lfm2.floor (calT_lfm2, fwd, pack, teacher_lfm2; always); A6.fresh.T5a (calT_lfm2, pack, readTD, teacher_lfm2, trainF; under its objective); A6.replay.T5a (calT_lfm2, pack, readTD, teacher_lfm2, trainF; under its objective) | steward_priv to dev, replicator | lfm2 | mixed: as each reader states |
-| CALIB_T.lfm3 | Calibration T: admitted calibration text, per family | SCREEN, SCREEN.static | A5.lfm3.conv (calT_lfm3, pack, readTD, teacher_lfm3, trainF; under its objective); A5.lfm3.floor (calT_lfm3, fwd, pack, teacher_lfm3; always); A6.fresh.T5b (calT_lfm3, pack, readTD, teacher_lfm3, trainF; under its objective); A6.replay.T5b (calT_lfm3, pack, readTD, teacher_lfm3, trainF; under its objective) | steward_priv to dev, replicator | lfm3 | mixed: as each reader states |
+| CALIB_T.lfm2 | Calibration T: admitted calibration text, per family | SCREEN, SCREEN.static | A5.lfm2.conv (calT_lfm2, pack, readTD, teacher_lfm2, trainF; under its frozen start P0cov/P1/P2/P5); A5.lfm2.floor (calT_lfm2, fwd, pack, teacher_lfm2; always); A6.fresh.T5a (calT_lfm2, pack, readTD, teacher_lfm2, trainF; under its frozen start P0cov/P1/P2/P5); A6.replay.T5a (calT_lfm2, pack, readTD, teacher_lfm2, trainF; under its frozen start P0cov/P1/P2/P5) | steward_priv to dev, replicator | lfm2 | mixed: as each reader states |
+| CALIB_T.lfm3 | Calibration T: admitted calibration text, per family | SCREEN, SCREEN.static | A5.lfm3.conv (calT_lfm3, pack, readTD, teacher_lfm3, trainF; under its frozen start P0cov/P1/P2/P5); A5.lfm3.floor (calT_lfm3, fwd, pack, teacher_lfm3; always); A6.fresh.T5b (calT_lfm3, pack, readTD, teacher_lfm3, trainF; under its frozen start P0cov/P1/P2/P5); A6.replay.T5b (calT_lfm3, pack, readTD, teacher_lfm3, trainF; under its frozen start P0cov/P1/P2/P5) | steward_priv to dev, replicator | lfm3 | mixed: as each reader states |
 | CHILD_ROLE_HYP.lfm2 | Native rebuild: child role hypothesis | CHILD.lfm2.disc, CHILD.lfm2.discmodel | CHILD.lfm2.roletest (fwd, interv, readD_lfm2; always) | fmap_lfm2 to fmap_lfm2 | lfm2 | required by every reader |
 | CHILD_ROLE_HYP.lfm3 | Native rebuild: child role hypothesis | CHILD.lfm3.disc, CHILD.lfm3.discmodel | CHILD.lfm3.roletest (fwd, interv, readD_lfm3; always) | fmap_lfm3 to fmap_lfm3 | lfm3 | required by every reader |
 | CHILD_ROLE_HYP.qwen | Native rebuild: child role hypothesis | CHILD.qwen.disc, CHILD.qwen.discmodel | CHILD.qwen.roletest (fwd, interv, readD; always) | dev to dev | qwen | required by every reader |
@@ -253,7 +253,7 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | A4.Qscreen | dev | qwen, formula | fwd, kl, readD, teacherQ | RA_diag | none | A1.1 (reference teacher), ADMIT_D (admitted data), ARM_CKPT (subject), B3 (atlas or floor) | none | development evidence |
 | A4.startP2 | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_race | none | A1.1 (reference teacher), A4.2 (subject), CALIB_T (admitted data) | none | development evidence |
 | A4.startP6 | dev | qwen, formula | pack, readTD, teacherQ, train | RA_race | none | A1.1 (reference teacher), INIT.A4.startP6 (initializer), TDATA.static.teacher (admitted data) | kept with the run | development evidence |
-| A4.startgen | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_race | none | A1.1 (reference teacher), B3 (atlas or floor), CALIB_T (admitted data) | none | development evidence |
+| A4.startgen | dev | qwen, formula | calT, fwd, pack, teacherQ | RA_race | none | A1.1 (reference teacher), CALIB_T (admitted data) | none | development evidence |
 | A4.startgen.weight | dev | qwen, formula | fwdFix, pack | RA_race, RA_ref | none | A1.1 (subject), FIXTURE (admitted data) | none | development evidence |
 | A4.startsel | dev | qwen, formula | fwd, kl, selV, teacherQ | RA_race | none | A1.1 (reference teacher), ADMIT_VSELECT.1 (admitted data), B3 (atlas or floor), START_CAND (subject) | none | development evidence |
 | A5.check350 | dev | lfm2 | fwdFix, trainE | RA_transfer | none | ADMIT_ENG (admitted data), FIXTURE (admitted data), INIT.A5.check350 (initializer) | kept with the run | development evidence |
@@ -292,11 +292,11 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | AUDITSCORE.lfm2 | evaluator | lfm2 | score_lfm2 | RA_eval | none | X2_FILE.lfm2 (subject) | none | restricted evidence |
 | AUDITSCORE.lfm3 | evaluator | lfm3 | score_lfm3 | RA_eval | none | X2_FILE.lfm3 (subject) | none | restricted evidence |
 | AUDITSCORE.qwen | evaluator | qwen | score | RA_eval | none | X2_FILE (subject) | none | restricted evidence |
-| B10model.lfm2 | auditor | lfm2 | audit_lfm2, fwd, interv | RA_map | CHILD.lfm2.struct | CHILD.lfm2.role (atlas or floor), CHILD.lfm2.struct (atlas or floor), PARENT_ATLAS.lfm2 (atlas or floor), PARENT_PATHS.lfm2 (teacher output), X5.lfm2 (subject) | none | restricted evidence |
-| B10model.lfm3 | auditor | lfm3 | audit_lfm3, fwd, interv | RA_map | CHILD.lfm3.struct | CHILD.lfm3.role (atlas or floor), CHILD.lfm3.struct (atlas or floor), PARENT_ATLAS.lfm3 (atlas or floor), PARENT_PATHS.lfm3 (teacher output), X5.lfm3 (subject) | none | restricted evidence |
-| B10model.qwen | auditor | qwen | auditQ, fwd, interv | RA_map | CHILD.qwen.struct | CHILD.qwen.role (atlas or floor), CHILD.qwen.struct (atlas or floor), PARENT_ATLAS (atlas or floor), PARENT_PATHS (teacher output), X5 (subject) | none | restricted evidence |
-| B10model.relboole | auditor | qwen, boole | auditQ, fwd, interv | RA_map | CHILD.relboole.struct | CHILD.relboole.role (atlas or floor), CHILD.relboole.struct (atlas or floor), PARENT_ATLAS (atlas or floor), PARENT_PATHS (teacher output), X5.relboole (subject) | none | restricted evidence |
-| B10model.relprism | auditor | qwen, prism | auditQ, fwd, interv | RA_map | CHILD.relprism.struct | CHILD.relprism.role (atlas or floor), CHILD.relprism.struct (atlas or floor), PARENT_ATLAS (atlas or floor), PARENT_PATHS (teacher output), X5.relprism (subject) | none | restricted evidence |
+| B10model.lfm2 | auditor | lfm2 | audit_lfm2, fwd, interv | RA_map | CHILD.lfm2.struct | B13.lfm2.struct (atlas or floor), CHILD.lfm2.role (atlas or floor), CHILD.lfm2.struct (atlas or floor), PARENT_ATLAS.lfm2 (atlas or floor), PARENT_PATHS.lfm2 (teacher output), X5.lfm2 (subject) | none | restricted evidence |
+| B10model.lfm3 | auditor | lfm3 | audit_lfm3, fwd, interv | RA_map | CHILD.lfm3.struct | B13.lfm3.struct (atlas or floor), CHILD.lfm3.role (atlas or floor), CHILD.lfm3.struct (atlas or floor), PARENT_ATLAS.lfm3 (atlas or floor), PARENT_PATHS.lfm3 (teacher output), X5.lfm3 (subject) | none | restricted evidence |
+| B10model.qwen | auditor | qwen | auditQ, fwd, interv | RA_map | CHILD.qwen.struct | B3 (atlas or floor), CHILD.qwen.role (atlas or floor), CHILD.qwen.struct (atlas or floor), PARENT_ATLAS (atlas or floor), PARENT_PATHS (teacher output), X5 (subject) | none | restricted evidence |
+| B10model.relboole | auditor | qwen, boole | auditQ, fwd, interv | RA_map | CHILD.relboole.struct | B3 (atlas or floor), CHILD.relboole.role (atlas or floor), CHILD.relboole.struct (atlas or floor), PARENT_ATLAS (atlas or floor), PARENT_PATHS (teacher output), X5.relboole (subject) | none | restricted evidence |
+| B10model.relprism | auditor | qwen, prism | auditQ, fwd, interv | RA_map | CHILD.relprism.struct | B3 (atlas or floor), CHILD.relprism.role (atlas or floor), CHILD.relprism.struct (atlas or floor), PARENT_ATLAS (atlas or floor), PARENT_PATHS (teacher output), X5.relprism (subject) | none | restricted evidence |
 | B10parent | auditor | qwen | auditQ, fwd, interv | RA_map | B3 | B3 (atlas or floor), B8.role (atlas or floor), PARENT_ARCHIVE.qwen (teacher output) | none | restricted evidence |
 | B11.lfm2 | fmap_lfm2 | lfm2 | dict, fwd, interv, readD_lfm2 | RA_map | CHILD.lfm2.struct | ADMIT_D.lfm2 (admitted data), B13.lfm2.struct (atlas or floor), CHILD.lfm2.struct (subject), PARENT_ATLAS.lfm2 (atlas or floor), X2_FILE.lfm2 (subject) | none | restricted evidence |
 | B11.lfm3 | fmap_lfm3 | lfm3 | dict, fwd, interv, readD_lfm3 | RA_map | CHILD.lfm3.struct | ADMIT_D.lfm3 (admitted data), B13.lfm3.struct (atlas or floor), CHILD.lfm3.struct (subject), PARENT_ATLAS.lfm3 (atlas or floor), X2_FILE.lfm3 (subject) | none | restricted evidence |
@@ -428,6 +428,20 @@ Every task below also needs: the pinned executable stack of its operations (runt
 | VA_DESC | steward_priv | shared | embed | RA_data | none | VA_GEN (subject), screen embedding model (admitted tool) | none | steward record |
 | VA_DESC.lfm2 | steward_priv | lfm2 | embed | RA_data | none | VA_GEN (subject), screen embedding model (admitted tool) | none | steward record |
 | VA_DESC.lfm3 | steward_priv | lfm3 | embed | RA_data | none | VA_GEN (subject), screen embedding model (admitted tool) | none | steward record |
+
+### 2A. Nonblocking mapping observation ports
+
+Resolve the exact available compatible evidence once at dispatch, never as a prerequisite. The manifest may be empty; its members and actual reads are recorded. B13freeze observes only a scoped status receipt (PENDING when absent), never measurement bytes. See map-track B8 and B13.
+
+| Reader | Producer | Certificate | Access |
+|---|---|---|---|
+| B13freeze | B4p | status_receipt | status-only |
+| B8.first | B4p | parent_measurement_qwen | evidence |
+| B8.first | B7cov | wiring_coverage_qwen | evidence |
+| B8.first | B7sem | semantic_wiring_qwen | evidence |
+| B8.site | B4p | parent_measurement_qwen | evidence |
+| B8.site | B7cov | wiring_coverage_qwen | evidence |
+| B8.site | B7sem | semantic_wiring_qwen | evidence |
 
 ## 3. Composite subjects and objective profiles
 

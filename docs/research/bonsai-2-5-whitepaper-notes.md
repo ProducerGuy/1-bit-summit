@@ -137,3 +137,8 @@ Four community files of the same base model at 2.27 to 3.00 bits per weight, mad
 ## Erratum (consensus 20): lines 100 and 111
 
 The consensus 18 erratum covers lines 7, 11, 101 and 102. Line 100 ("It does say what moved between two releases of one format: the training target") and line 111 ("The maker's own second pass on a fixed format recovered most of what the first left on a hard skill") carry the same reading. The whitepaper states two releases of one format at different stated focus, with no method (line 10); it does not say that the training target moved, nor that the second release is a second pass on the first. Line 111's reason is withdrawn, and with it the change from 72% to 74% on that row, which rests only on that reason. `../ranked-work.md`, which cites this file, states the release fact without the retraining reading.
+
+
+## Erratum (repair after consensus 20): lines 105 and 114
+
+The statement that PrismML tried converting the 27B hybrid convolution, recurrence and normalization tensors and went back, and the binary-kernel odds change from 40% to 30% attributed to that event, are beyond the evidence. The reported first and second generations differ in stored types for these tensor kinds. Different published configurations do not identify the development sequence, a failed conversion, the reason for that choice or the isolated cost of binarizing those kernels. The measured storage statements stand. The 40%-to-30% change rested only on this historical reading and is withdrawn, leaving the earlier dated 40% judgment, not a newly measured or re-estimated probability. The current operative I29 rule still requires strict binary kernels, with 16-bit kernels a separately labelled arm.

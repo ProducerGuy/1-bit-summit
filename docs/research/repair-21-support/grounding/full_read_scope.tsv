@@ -1,0 +1,21 @@
+path	lines	sha256	scope
+docs/research/consensus-20.md	134	8249d63206124f8474ebbb7541418a4f1bdbd771cbf2dc3f07eb7d0fbb22ac12	full source read
+docs/plans/closure-ledger.md	157	7bb7a352ed00c3c54ed0aa62f510d44a7cc317a5d299deb2cedca37001017f39	full source read
+docs/research/consensus-20-replay/README.md	57	9cd3044d44c50d52568228711e26759047931c8b3ddedaf52bda91ccbe89e836	full source read
+docs/plans/shared-rules.md	336	a8b195d911e4f77d6efb2dd6bebd73152e1c5601931b99996577794bf6363735	full source read
+docs/plans/conversion-track.md	694	5f71f2ad590d78e9135c411f3e714daf1f33db63e3fcd89b2692869d4b6f113f	full source read
+docs/plans/map-track.md	521	78791a7c30bb084b588dd010928748ef5f45bf68a2529773cc65642f38510c56	full source read
+docs/plans/inventory.md	296	595f2c75db1a8d0856804b303fb498d2b7d5c50d9376ce2b9c381aa1f56b81db	full source read
+docs/ruler-spec.md	167	6aec81d3bf32d7ebbd0d108f64e004c9d6223990e87089a3c62508e11b483ce9	full source read
+docs/plans/register_grounding.py	1125	991a0c280437d48dc5b0eb3275846482680ee37c45d4ba377438bed4e1cbb0eb	full source read
+docs/research/consensus-20-replay/ground_register.py	234	c3bedf695f47845d589233e5106f1142a7e61bcf997cbaa1cfd1355b5232333b	full source read
+docs/plans/reviewed-source-claims.tsv	39	3f82f035c8a27a234b4334b34ba0d76bba6b17ba5481ca9344416b450b12e22a	full source read
+README.md	44	90f213804b8216cc60667f2dcc318cd1892aa066db8bd6a7c9e4a20b0ec9c31b	full source read
+docs/damage-table.md	103	e7b95c7c07998dcb9b90d012c579a10e53f935617f05274ee7ba09f06f66234a	full source read
+docs/specs/s1-tool-data-screen.md	149	267a82a7985f731166d56abbf9e646ce3509bd6574753fe3f1d503ff64ee2930	full source read
+docs/specs/s2-fingerprint.md	148	6932b508fe6ec43b62703dae7bc7c61890008f1ea660ef0c8f10e8c904cadbcd	full source read
+docs/ideas.md	112	2886eeb2d61cf12d19b2b0d9dc738ecf5842a5e8075784d2990ba48f62f60f49	full source read
+docs/trials.md	64	ec7da9370cba4050d5c10c80dd1872721f201ef41bb0e219b783eca57768c023	full source read
+docs/research-queue.md	120	28b6674a446a0a11d6543792cfc000743a909dcc08d2aa70ffc5a139553496a8	full source read
+docs/directive-ledger.md	102	97993a9ad9a1c6eccc831627712a8fdc8305ef7f654366ccc2c8fcee725e12e2	full source read
+PLAN.md	1437	14631d42a55be23d349ad1d4ec58ba3e7d6f276374e383c70f4c871a879efc5d	full source read (all lines in chunks; 1127–1146 reread after truncated output)

@@ -1,0 +1,986 @@
+[
+  {
+    "path": "docs/plans/closure-ledger.md",
+    "aliases": [],
+    "bytes": 91207,
+    "lines": 160,
+    "sha256": "0f91888f4a3a974205ce1358ac60e49f68a968ff307d53b54bd30151ec2c6e03",
+    "id": 1
+  },
+  {
+    "path": "docs/plans/conversion-track.md",
+    "aliases": [],
+    "bytes": 181409,
+    "lines": 694,
+    "sha256": "1700129e849ef3fd2881f75b25b474aeb1ceaee31c172e1151c586cf43510cb3",
+    "id": 2
+  },
+  {
+    "path": "docs/plans/crosswalk.md",
+    "aliases": [],
+    "bytes": 106961,
+    "lines": 552,
+    "sha256": "8bfe2cf724a7e24ce7a8d6e4e0766fe5123afae93be767dc6218220a87f67c79",
+    "id": 3
+  },
+  {
+    "path": "docs/plans/map-track.md",
+    "aliases": [],
+    "bytes": 101893,
+    "lines": 522,
+    "sha256": "7c6d39c95babb48a7377e4d70de7d583a5c06111a74c9c2d643af30e8b98a60d",
+    "id": 4
+  },
+  {
+    "path": "docs/plans/shared-rules.md",
+    "aliases": [],
+    "bytes": 142596,
+    "lines": 336,
+    "sha256": "7ac99f671d9a35055ac6ae503a441cc36f301952d6f5b02e5b837f672304da85",
+    "id": 5
+  },
+  {
+    "path": "docs/plans/workflow.py",
+    "aliases": [],
+    "bytes": 641412,
+    "lines": 8889,
+    "sha256": "7852c4cb903c16725583e214aeb9c1679cd3f4f75140ecbd604f5e3ee19cb67e",
+    "id": 6
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/adversarial.py",
+    "aliases": [],
+    "bytes": 6365,
+    "lines": 83,
+    "sha256": "f18f2f42d2d8bb0dcbb75735f0d3dc68a2991eb4f546ac4784ae09586a5d66f7",
+    "id": 7
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/closed_primary_witness.py",
+    "aliases": [],
+    "bytes": 1343,
+    "lines": 28,
+    "sha256": "f7865ab04d68a25a886c42d6c58afab4553e2012667995025743b7f7c93c80f0",
+    "id": 8
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/fr330_changed_amendment_context.py",
+    "aliases": [],
+    "bytes": 2905,
+    "lines": 57,
+    "sha256": "6c598e5db635e69871edf8cb888b7268f5aed3c13a43c31419e3e4dc16c07f11",
+    "id": 9
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/fr330_followup_binding_removals.py",
+    "aliases": [],
+    "bytes": 2448,
+    "lines": 51,
+    "sha256": "9da6dff84e22540f4abdf29e9595066ae99a61a78029367d340e75af3715a1f2",
+    "id": 10
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/fr330_repair22_binding.py",
+    "aliases": [],
+    "bytes": 1917,
+    "lines": 24,
+    "sha256": "3df87380637bf2acbb82f366a10b9a57d0e54fda2584e47b45de8174b1b78bbb",
+    "id": 11
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/mapping_witness.py",
+    "aliases": [],
+    "bytes": 7215,
+    "lines": 125,
+    "sha256": "8d3c4e55a8928ecbf7ce4139df2cb0450f8d59f59c5a164a13548412ee62fc81",
+    "id": 12
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/p10_parallel_replay.py",
+    "aliases": [],
+    "bytes": 1385,
+    "lines": 17,
+    "sha256": "acd85d4778f5a65aa45a838e1d2071103765a5fe24716ba2d39fef0c9fa4313b",
+    "id": 13
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/p10_retry_port.py",
+    "aliases": [],
+    "bytes": 912,
+    "lines": 14,
+    "sha256": "fa4dd2f06fd1e482d00dfb88376116eb80e7ea2c969092e5e42fee4099240244",
+    "id": 14
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/race_witness.py",
+    "aliases": [],
+    "bytes": 3025,
+    "lines": 44,
+    "sha256": "0876d25cd35b206f837c967e53656b234c429dbf62834ed4c98ee5d2a1000bc7",
+    "id": 15
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/retry_removal_witness.py",
+    "aliases": [],
+    "bytes": 4380,
+    "lines": 69,
+    "sha256": "336173c129da838414fd451422558439c7d90052a635d475741c22e0896ebc5e",
+    "id": 16
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/verify_archive22_delta.py",
+    "aliases": [],
+    "bytes": 3257,
+    "lines": 31,
+    "sha256": "b22d76ba6a0825db0b796c354c5b18d790619008a4a9adf9e381c6dc47458eed",
+    "id": 17
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/verify_description_delta.py",
+    "aliases": [],
+    "bytes": 4498,
+    "lines": 51,
+    "sha256": "fbaba072fa9cd3f183be74f572fa4dc7de8d15e979a0ad37af3c1eaf3f4c592c",
+    "id": 18
+  },
+  {
+    "path": "docs/research/repair-22-support/checker/verify_forecast_delta.py",
+    "aliases": [],
+    "bytes": 2953,
+    "lines": 30,
+    "sha256": "07e71a2345b262f6abfea6d8c44a5cda8ac61f264f7591719987ee9c01a46511",
+    "id": 19
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/FR330-context-carry.patch",
+    "aliases": [],
+    "bytes": 1804,
+    "lines": 34,
+    "sha256": "36ab63d002f6a7ae709d0adc8883b3d490c0231d069aa6fa1092e740fedfea79",
+    "id": 20
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/FR330-required-later-bindings.patch",
+    "aliases": [],
+    "bytes": 2417,
+    "lines": 46,
+    "sha256": "732701de0beaa913e1fd41679ad30142c66b997944d35958f8e5ab78750c05ca",
+    "id": 21
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/export_grounding_evidence.py",
+    "aliases": [],
+    "bytes": 4824,
+    "lines": 109,
+    "sha256": "50f30774afd55a72ed4067c21738a8cf519e354e6abc0a4efab049426583a883",
+    "id": 22
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/test_p8_evidence_export.py",
+    "aliases": [],
+    "bytes": 4079,
+    "lines": 79,
+    "sha256": "4a65b3b26a79cc470e406a2f12d074147df08227946a8ec1ee5f7811bc886a3e",
+    "id": 23
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/build_inherited_coverage.py",
+    "aliases": [],
+    "bytes": 11030,
+    "lines": 85,
+    "sha256": "1023300f4eb76b586f0d2cc0dcc2de56ba81d641337fa46487ad3d830a6bb2f0",
+    "id": 24
+  },
+  {
+    "path": "docs/specs/s2-fingerprint.md",
+    "aliases": [],
+    "bytes": 19905,
+    "lines": 148,
+    "sha256": "28c8e5a55654698f57bde9e828926046c21ee2a49c77a1263105e56fbb970654",
+    "id": 25
+  },
+  {
+    "path": "docs/plans/research-amendments.json",
+    "aliases": [],
+    "bytes": 345217,
+    "lines": 5919,
+    "sha256": "e6998f1d00910295152db6fe5040eefd932b74eb0ce6dcc2e67ff4b38ce668c1",
+    "id": 26
+  },
+  {
+    "path": "docs/plans/research-citation-register.json",
+    "aliases": [],
+    "bytes": 2387403,
+    "lines": 48470,
+    "sha256": "3ce1d7e69450165def66cd76241a9d62c1ca7bade845e51141531f0f1e0d4505",
+    "id": 27
+  },
+  {
+    "path": "docs/plans/reviewed-scopes.tsv",
+    "aliases": [],
+    "bytes": 94498,
+    "lines": 694,
+    "sha256": "3cca156007336ef1e3ea8f9fc13e9763f5c705c99bf283b944526b3550b85bec",
+    "id": 28
+  },
+  {
+    "path": "docs/plans/workflow.json",
+    "aliases": [],
+    "bytes": 369759,
+    "lines": 22649,
+    "sha256": "d8a661b6abaf1df121d48ff3fc8dc9e9987da2b75daaf6b4e4e7a1c8de0df58b",
+    "id": 29
+  },
+  {
+    "path": "docs/plans/workflow_check.txt",
+    "aliases": [
+      "docs/research/repair-22-support/replays/v2-final-suite.log",
+      "docs/research/repair-22-support/replays/v3-final-suite.log",
+      "docs/research/repair-22-support/replays/v4-final-suite.log",
+      "docs/research/repair-22-support/replays/v5-final-suite.log"
+    ],
+    "bytes": 103429,
+    "lines": 1014,
+    "sha256": "e53fbab495d94a470f1a7a72c7ea2d50c97d0209b4f9cf802c646f6b36e7bcd5",
+    "id": 30
+  },
+  {
+    "path": "docs/research/repair-22-support/README.txt",
+    "aliases": [],
+    "bytes": 8996,
+    "lines": 25,
+    "sha256": "ec983ddf48f5116ae2f25dcf577c5b2f4232336c98572f2fcceaaa4b1223e18c",
+    "id": 31
+  },
+  {
+    "path": "docs/research/repair-22-support/closure-review-matrix.tsv",
+    "aliases": [],
+    "bytes": 5303,
+    "lines": 14,
+    "sha256": "2f8a5d1b02668ef9e594898dfb73d731cb392541f442d1b738b3b8cb0cd5a74f",
+    "id": 32
+  },
+  {
+    "path": "docs/research/repair-22-support/file-manifest.sha256",
+    "aliases": [],
+    "bytes": 186061,
+    "lines": 1413,
+    "sha256": "2844430122b81b496d3c1e68b96d2f20a459d1168abd81d67816e9531c6aed8a",
+    "id": 33
+  },
+  {
+    "path": "docs/research/repair-22-support/final-scoreboard.txt",
+    "aliases": [],
+    "bytes": 4377,
+    "lines": 26,
+    "sha256": "ea8e5f4f4847318c9729e15bc6094bcb9cb7ca9388b6a174a5e660b6eb79e0cf",
+    "id": 34
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/candidate_inventory_reviewed_dispositions.json",
+    "aliases": [
+      "docs/research/repair-22-support/grounding/candidate_merged_reviewed_dispositions.json"
+    ],
+    "bytes": 7078,
+    "lines": 141,
+    "sha256": "2b78fe2530f7e2964eaf1c12268240d893d5276f9911445f4167cf6af7dfbc60",
+    "id": 35
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/candidate_partial_reviewed_dispositions.json",
+    "aliases": [],
+    "bytes": 5304,
+    "lines": 111,
+    "sha256": "dd6d29a14db0061c4b544f3cf618f1c726d6ace1f0a7be31092a09b757b54398",
+    "id": 36
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/evidence-modes-final.log",
+    "aliases": [
+      "docs/research/repair-22-support/grounding/evidence-modes-v4.log",
+      "docs/research/repair-22-support/grounding/evidence-modes-v5.log",
+      "docs/research/repair-22-support/grounding/final_scope_grounding_export.log"
+    ],
+    "bytes": 112,
+    "lines": 4,
+    "sha256": "9cb3624173c63df2b6a877e3078e68d35feafb9d16603e270b732c8a5cea39a0",
+    "id": 37
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/final_archive22_reviewed_dispositions.json",
+    "aliases": [],
+    "bytes": 14515,
+    "lines": 302,
+    "sha256": "d35f9bcba5c6f3ca8002f369fc0b1db017d81066cdd7ee6b4e4393d161baf203",
+    "id": 38
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/final_rank_reviewed_disposition.json",
+    "aliases": [],
+    "bytes": 1044,
+    "lines": 17,
+    "sha256": "a61d9946037772dacf6001f5461a0e9fde957872e6a44ff997bbcb0ab2c6232b",
+    "id": 39
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/final_scope_fr330_changed_amendment.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/fr330-context-v4.log",
+      "docs/research/repair-22-support/replays/fr330-context-v5.log"
+    ],
+    "bytes": 313,
+    "lines": 5,
+    "sha256": "0884414129592f475105664ac318ca0490ae1bcb1212a5859cb7716f82206a51",
+    "id": 40
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/final_scope_fr330_full_historical_replay.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/fr330-historical-v4.log"
+    ],
+    "bytes": 14848,
+    "lines": 109,
+    "sha256": "ed0b09c021b6c38bdb0aad8a4d26c4c2fb07e46c4f129bd3cc3682995778494a",
+    "id": 41
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/final_scope_fr330_initial_bindings.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/fr330-original-bindings-v4.log"
+    ],
+    "bytes": 407,
+    "lines": 5,
+    "sha256": "b50ff144faa2e562b53f77c31b8bcaa213cf7ccb279dff24aec4101a0dc17807",
+    "id": 42
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/final_scope_fr330_later_bindings.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/fr330-bindings-v4.log"
+    ],
+    "bytes": 1059,
+    "lines": 15,
+    "sha256": "f03381f98032882c7de0366b4452628ee778374df2e8a3a53943ce96b0bb818b",
+    "id": 43
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/final_scope_fr330_positive.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/citation-validation-final.log",
+      "docs/research/repair-22-support/replays/citation-validation.log"
+    ],
+    "bytes": 163,
+    "lines": 1,
+    "sha256": "fd72d45bc1485dd9405598d3b50a2e44ec1eed1834ac43249ae43d262e09b1cf",
+    "id": 44
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/final_scope_grounding_export_tests.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/p8-export-final.log",
+      "docs/research/repair-22-support/replays/p8-export-identity-recheck.log",
+      "docs/research/repair-22-support/replays/p8-export-v4.log",
+      "docs/research/repair-22-support/replays/p8-export-v5.log"
+    ],
+    "bytes": 854,
+    "lines": 21,
+    "sha256": "033a9599c2eb55f166c1254deae289e468de444b192f6489af5b7819bb0b0bdb",
+    "id": 45
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/final_scope_reviewed_dispositions.json",
+    "aliases": [
+      "docs/research/repair-22-support/grounding/reviewed-dispositions.json"
+    ],
+    "bytes": 4557,
+    "lines": 92,
+    "sha256": "568ac84792f7e7a9940a4a760eab1c98833f4461596dc7537bfa539ce7aff2b2",
+    "id": 46
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/fr330_followup_bindings.baseline.log",
+    "aliases": [],
+    "bytes": 1073,
+    "lines": 15,
+    "sha256": "f5c466ee59efe4f5c139dbb8fceea02ea911a60def5df1e71adfb19b7b4d4718",
+    "id": 47
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/postattack_reviewed_disposition.json",
+    "aliases": [],
+    "bytes": 752,
+    "lines": 15,
+    "sha256": "114e9feab26143c01979ef19c76d84f07611e520f4f422314d4e0ba180a38a20",
+    "id": 48
+  },
+  {
+    "path": "docs/research/repair-22-support/grounding/repair21-evidence-modes.tsv",
+    "aliases": [],
+    "bytes": 1077230,
+    "lines": 4026,
+    "sha256": "025f21e39385902a94073bcfa4f01d525f912c4cf091605b22ba6e77fc31275e",
+    "id": 49
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/citation-review-method.txt",
+    "aliases": [],
+    "bytes": 3957,
+    "lines": 63,
+    "sha256": "5e96d14e11fe8aba85486614b5eeb647f21e581ea808b3190f1927e55ba4b680",
+    "id": 50
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/conversion-final-core-read.txt",
+    "aliases": [],
+    "bytes": 10116,
+    "lines": 68,
+    "sha256": "e351dbea5d63fbe9ef9f0c5ae06514bd38a14d46d8fa2b1b381ea2457f6f9878",
+    "id": 51
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/conversion-review.txt",
+    "aliases": [],
+    "bytes": 13727,
+    "lines": 52,
+    "sha256": "fc740c6f3cd20c21575631ae46e18fd2e456cba441ce7d170952926646b9e177",
+    "id": 52
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/explicit-read-record.tsv",
+    "aliases": [],
+    "bytes": 36264,
+    "lines": 183,
+    "sha256": "53fc81cb1b38920a3d920a8ccf6c8f6ad432248534aa597d40cae2960ece8569",
+    "id": 53
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/grounding-co-mention-read.txt",
+    "aliases": [],
+    "bytes": 4360,
+    "lines": 21,
+    "sha256": "9beee960d3baff965779acc7325870d9d4ac18e048d7366eba8e9ba370d7d594",
+    "id": 54
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/grounding-dependency-read.txt",
+    "aliases": [],
+    "bytes": 1828,
+    "lines": 12,
+    "sha256": "7d8ff8f200260b50cc53c4d5e2798ed63be2e0ce35aff9c45f06ddfcf6e69774",
+    "id": 55
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/grounding-findings.txt",
+    "aliases": [],
+    "bytes": 13628,
+    "lines": 199,
+    "sha256": "1d4c06a6164653cdd58cab50ea7139f3512bad2584f5898c791611795539f733",
+    "id": 56
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/grounding-policy-review.txt",
+    "aliases": [],
+    "bytes": 8956,
+    "lines": 67,
+    "sha256": "ee40ac55cd1ebc37467a1eca07d3ded288d80e6cd8ee750edb1d14c4fcb0b8a9",
+    "id": 57
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/grounding-read-record.tsv",
+    "aliases": [],
+    "bytes": 16294,
+    "lines": 85,
+    "sha256": "980ef52f356857fa3bdd8a88370ed1c7f8f1ce9d9368855e2096e1d3c2afa33f",
+    "id": 58
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/grounding-v5-source-check.txt",
+    "aliases": [],
+    "bytes": 2911,
+    "lines": 26,
+    "sha256": "10fe2571355aa0c0a0d5b718b8847edd311d86d9b19b14275efaf07276955c13",
+    "id": 59
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/grounding-workflow-read.txt",
+    "aliases": [],
+    "bytes": 2122,
+    "lines": 16,
+    "sha256": "8b58b006b6d99cca6c6774df8a5edf9d3ff6f899412db6ad836730cc66907a94",
+    "id": 60
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/mapping-final-core-read.txt",
+    "aliases": [],
+    "bytes": 7540,
+    "lines": 43,
+    "sha256": "f79a1c25afcade3605665ca3b8b256a292401af99784788a4f6df57a4790b877",
+    "id": 61
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/mapping-read-record.tsv",
+    "aliases": [],
+    "bytes": 6149,
+    "lines": 28,
+    "sha256": "8b81ea4f7a26f15e4159b5de94072c34f76aeb3063bf3cd0812b1943c976e892",
+    "id": 62
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/mapping-review.txt",
+    "aliases": [],
+    "bytes": 18274,
+    "lines": 80,
+    "sha256": "30cdbe4a30e3f02c5b67b6ec10f6e4b57f1114fb41c27979e6042e35329c8d43",
+    "id": 63
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/queue-candidates-specs-read.txt",
+    "aliases": [],
+    "bytes": 3532,
+    "lines": 24,
+    "sha256": "32282be5c5aa86d0db1da760acbd89b411487cf4bd066daf079551c45abcbd4d",
+    "id": 64
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/retained-batches-read.txt",
+    "aliases": [],
+    "bytes": 3825,
+    "lines": 21,
+    "sha256": "d3e0e36094590427db86d8415d6df740bf3a710a77d74dad3ff8c2f5a9e9ca3a",
+    "id": 65
+  },
+  {
+    "path": "docs/research/repair-22-support/reading/science-documents-read.txt",
+    "aliases": [],
+    "bytes": 3858,
+    "lines": 24,
+    "sha256": "b3ef96f416f7cff78e1ff3c7045fba6d02d425cf1e0f7cc0703049fc2e8374dd",
+    "id": 66
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/adversarial-final-frozen.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/adversarial-v4.log",
+      "docs/research/repair-22-support/replays/adversarial-v5.log",
+      "docs/research/repair-22-support/replays/conversion-historical/adversarial-final.log"
+    ],
+    "bytes": 2202,
+    "lines": 38,
+    "sha256": "435c4bbdbac0f5ad53ec18a0dbcba5f9bf6fa957eaf0d847bbb35a421a0b14ef",
+    "id": 67
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/archive22-delta-proof.log",
+    "aliases": [],
+    "bytes": 534,
+    "lines": 5,
+    "sha256": "9e2a8b11431eb7694557fb17bc2a3608d8caa51df27e6025739b292253b9d920",
+    "id": 68
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/baseline_mapping_witness.log",
+    "aliases": [],
+    "bytes": 869,
+    "lines": 10,
+    "sha256": "d302e6940bbd402a5fb3d18ccbc60e61d52e4d8670d837bc66d47783af30f6a1",
+    "id": 69
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/citation-validation-delivery.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/citation-validation-v5.log"
+    ],
+    "bytes": 163,
+    "lines": 1,
+    "sha256": "a9c5ad6956e0b2f8723bcdb7eaa526672c24bf0f662f3ba23119b61726acbeff",
+    "id": 70
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/closed-primary-v4.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/closed-primary-v5.log",
+      "docs/research/repair-22-support/replays/closed_primary_witness-final-frozen.log",
+      "docs/research/repair-22-support/replays/conversion-historical/closed_primary_witness.log"
+    ],
+    "bytes": 265,
+    "lines": 2,
+    "sha256": "0382cecf04ee520bcb6c3e44c626b034c6a4cf7bf91578b74ae4611ab459ac5a",
+    "id": 71
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/conversion-historical/final-fresh_policy.log",
+    "aliases": [],
+    "bytes": 883,
+    "lines": 8,
+    "sha256": "c89fcba0464a8be2b06915a729f18fa812aa7998676e8bfbc2832b717b6d1c10",
+    "id": 72
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/conversion-historical/final-fresh_schedule.log",
+    "aliases": [],
+    "bytes": 2105,
+    "lines": 15,
+    "sha256": "378eabee27bbf840108d5705882de74b39dfbbed1b9a9af6ab0caa9157e19b18",
+    "id": 73
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/conversion-historical/final-fresh_status.log",
+    "aliases": [],
+    "bytes": 629,
+    "lines": 4,
+    "sha256": "af673eb8c0c00e798930ce1d7ae9492e63396f375ee4344969bfb0c8b3b95c95",
+    "id": 74
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/conversion-historical/prior-whole-final.log",
+    "aliases": [],
+    "bytes": 16525,
+    "lines": 4,
+    "sha256": "fe507096d39698ef98eb1692f78fa336936a756f7cd29e1089828e7713eb27e7",
+    "id": 75
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/conversion-historical/race_witness_final.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/race-v4.log",
+      "docs/research/repair-22-support/replays/race-v5.log",
+      "docs/research/repair-22-support/replays/race_witness-final-frozen.log"
+    ],
+    "bytes": 1987,
+    "lines": 16,
+    "sha256": "714ffb892356e17557e7c50082221c65c3d306f6516301ad192be6f7bb2a113d",
+    "id": 76
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/conversion-historical/retry_removal_witness.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/retry-removal-v4.log",
+      "docs/research/repair-22-support/replays/retry-removal-v5.log",
+      "docs/research/repair-22-support/replays/retry_removal_witness-final-frozen.log"
+    ],
+    "bytes": 454,
+    "lines": 7,
+    "sha256": "8afdb2a00473f9d16a67bb42d521c132c3f3a5d6d3fc6d9d13b27313e3c9e3bc",
+    "id": 77
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/description-delta-proof.log",
+    "aliases": [],
+    "bytes": 746,
+    "lines": 8,
+    "sha256": "cb36aada38f35f2a6246ff862def4e9035a07d9af8b88e788864db476b0357d4",
+    "id": 78
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/forecast-delta-proof.log",
+    "aliases": [],
+    "bytes": 463,
+    "lines": 5,
+    "sha256": "9972aa4121911c52422285864897155fdda5df1d43b3f46bc6038f2553803867",
+    "id": 79
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/fr330-bindings-v5.log",
+    "aliases": [],
+    "bytes": 1059,
+    "lines": 15,
+    "sha256": "ce54048af968cf94c6f28b96ac3b1c4441a36b142604c93645cdc6499b5892a3",
+    "id": 80
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/fr330-historical-v5.log",
+    "aliases": [],
+    "bytes": 14848,
+    "lines": 109,
+    "sha256": "6d116e152f4dfa7f7fc2afeaef6015012538a740f7450970641f06403022f912",
+    "id": 81
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/fr330-original-bindings-v5.log",
+    "aliases": [],
+    "bytes": 407,
+    "lines": 5,
+    "sha256": "82f9ebefe1f933c073c592b19b7d4decdf30741989566f1b7ac5c5f0e56cb71a",
+    "id": 82
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/fr330-repair22-binding-v5.log",
+    "aliases": [],
+    "bytes": 372,
+    "lines": 5,
+    "sha256": "412bfbf5c85435eba6138fef156e551e28213545e349d2ec52eb7f1270b735b0",
+    "id": 83
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/freeze-hashes.tsv",
+    "aliases": [],
+    "bytes": 5821,
+    "lines": 21,
+    "sha256": "3675cc0ab2a8bb647d1079863ce29988b56aa257625d9a20566e333834633e7a",
+    "id": 84
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/generated-verification-delivery.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/generated-verification-final.log",
+      "docs/research/repair-22-support/replays/generated-verification-v5.log"
+    ],
+    "bytes": 291,
+    "lines": 3,
+    "sha256": "6a775c4e5d9583e6df8db0bcd70b9849f72733a355f6bea5e1ba0423aa1b8264",
+    "id": 85
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/generated-verification.log",
+    "aliases": [],
+    "bytes": 291,
+    "lines": 3,
+    "sha256": "941c16fcdde9ff1667e65274d7274fbc036d9dd203895ddab7f20a91faaa3a5b",
+    "id": 86
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/mapping-historical/b13_mutant.log",
+    "aliases": [],
+    "bytes": 745,
+    "lines": 13,
+    "sha256": "f7f21e3294d50cad03beb85d0242cbab0a348a414b40d2525398ef3ae4bc5ada",
+    "id": 87
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/mapping-historical/exit_status.tsv",
+    "aliases": [],
+    "bytes": 109,
+    "lines": 8,
+    "sha256": "7c0f061aec77773c96de95f503cf824f08b798675ca0a558e6d1ceef905b29b1",
+    "id": 88
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/mapping-historical/ground_register_mutants.log",
+    "aliases": [],
+    "bytes": 3217,
+    "lines": 50,
+    "sha256": "03d9746d259bcc1b3a9101d3d27a654385b2af8b1debda68a7f0054835e7335d",
+    "id": 89
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/mapping-historical/p09_m4.log",
+    "aliases": [],
+    "bytes": 2807,
+    "lines": 23,
+    "sha256": "bacf1b1d93ab9eae66c0af1bd2458d3873ba10212eb212edee32a41ea4def99d",
+    "id": 90
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/mapping-historical/wiring_audit.log",
+    "aliases": [],
+    "bytes": 797,
+    "lines": 16,
+    "sha256": "95da0663bf1de1d412890011b8a86e835fd1badae9450423707fe866f2f0e3be",
+    "id": 91
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/mapping-v4.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/mapping-v5.log",
+      "docs/research/repair-22-support/replays/post_kl_scope_mapping_witness.log"
+    ],
+    "bytes": 8078,
+    "lines": 56,
+    "sha256": "894d070b4d97207d2d58bbb166d8b984b056722d2427732d430cebe2acc79f8b",
+    "id": 92
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant-1.log",
+    "aliases": [],
+    "bytes": 329,
+    "lines": 8,
+    "sha256": "a46f7d165239b63701dd25d2325e2d26e5ca290795d2a62d379c31594d81b385",
+    "id": 93
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant-2.log",
+    "aliases": [],
+    "bytes": 312,
+    "lines": 8,
+    "sha256": "8f4daeb95cbc9e74653fde03a3e785a1cdae2573bc9eadaa09e27a364ca5a5fd",
+    "id": 94
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant-3.log",
+    "aliases": [],
+    "bytes": 432,
+    "lines": 8,
+    "sha256": "58d0778946d8726e0aeb3ba1d5d75666021484320cde1f871f6c8d82c368d642",
+    "id": 95
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant-4.log",
+    "aliases": [],
+    "bytes": 323,
+    "lines": 8,
+    "sha256": "e44372274ea06a3d55621e2beba094396ba9da0fcc0ca507543d8e6dee352a14",
+    "id": 96
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant-5.log",
+    "aliases": [],
+    "bytes": 423,
+    "lines": 8,
+    "sha256": "661004b05867e12706f8295a1bd324a706d8f3000de5f8b9156f6525d2b4849e",
+    "id": 97
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant-6.log",
+    "aliases": [],
+    "bytes": 452,
+    "lines": 8,
+    "sha256": "2c28d39708743b74dc8a94ac69a092bd293461855e63e5f1fe36d525e24d3eb8",
+    "id": 98
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant-7.log",
+    "aliases": [],
+    "bytes": 11737,
+    "lines": 57,
+    "sha256": "26f01ecbf5d86ab3fff508305a5d98f4aaeebddcdfbd60148baddbfb91ccef88",
+    "id": 99
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant-8.log",
+    "aliases": [],
+    "bytes": 452,
+    "lines": 8,
+    "sha256": "7c5bd830b2196fbb0e11f559b9f9b47a38ee1778ab3d4e20c8db1c08770cbf55",
+    "id": 100
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant2-0.log",
+    "aliases": [],
+    "bytes": 766,
+    "lines": 10,
+    "sha256": "e2ee81b436570e1e4a5e587f53ccbad9de0926dee3d98cda848ce47564961696",
+    "id": 101
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant2-1.log",
+    "aliases": [],
+    "bytes": 410,
+    "lines": 8,
+    "sha256": "4b94a36de55ae4de7e1121418dd9c4964e5876db8a1c8a70eeca637c733eff3b",
+    "id": 102
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant2-2.log",
+    "aliases": [],
+    "bytes": 200,
+    "lines": 6,
+    "sha256": "71852f5edc6e6402a429b23a5d6d2748999b203f5773a51ca377c9a5d276c514",
+    "id": 103
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant2-3.log",
+    "aliases": [],
+    "bytes": 347,
+    "lines": 8,
+    "sha256": "06dd45a9bb9188eabad55ddd4c6445eda7be793fbd9a9b4c1415d23cb5203619",
+    "id": 104
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant2-4.log",
+    "aliases": [],
+    "bytes": 354,
+    "lines": 8,
+    "sha256": "86da6037f41860671c73d1a49e7e2bec69ff696f1534bac520a9b434d25e9927",
+    "id": 105
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant2-5.log",
+    "aliases": [],
+    "bytes": 336,
+    "lines": 8,
+    "sha256": "fbf0c6c156310ab220f113da77dc99a19320519e64234362e9aa3834121711a0",
+    "id": 106
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant2-6.log",
+    "aliases": [],
+    "bytes": 200,
+    "lines": 6,
+    "sha256": "983e6eb998075d299e099dc121c68057fa15ae013acf9bc98a2154d68882bb8b",
+    "id": 107
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant3-0.log",
+    "aliases": [],
+    "bytes": 453,
+    "lines": 8,
+    "sha256": "6e974834d8394e45ebbde1e99e2cb57855b5b9282cec62b1662817c568bdc52a",
+    "id": 108
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_make_mutant3-1.log",
+    "aliases": [],
+    "bytes": 714,
+    "lines": 9,
+    "sha256": "f1d5495b0b9c478788dc7b22fda20cc23e0b304e8d73898dcc2a15c4b5bf5591",
+    "id": 109
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-individual/p10_retry_port-0.log",
+    "aliases": [],
+    "bytes": 901,
+    "lines": 10,
+    "sha256": "93ec734a853e37a10483d4a88ee6468c4a6ae22d21471776bf8129b5cb68b512",
+    "id": 110
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-results.tsv",
+    "aliases": [],
+    "bytes": 378,
+    "lines": 19,
+    "sha256": "71eaa22a126aea5d2de399fcf051b511606dfcac0502b11c6257e594d65989bc",
+    "id": 111
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/p10-run.log",
+    "aliases": [],
+    "bytes": 398,
+    "lines": 19,
+    "sha256": "6dc338a4ddbdb540ffc12ab3937c85ee1d3c4325dabc658ddd897b5d827603b8",
+    "id": 112
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/static-and-grounding-delivery.log",
+    "aliases": [
+      "docs/research/repair-22-support/replays/static-and-grounding-final.log"
+    ],
+    "bytes": 39,
+    "lines": 2,
+    "sha256": "81141f7b9af462e750c0b0428eb8c2dccda099d76413e8eac8db8f473297d485",
+    "id": 113
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/v2-whole_suite_repair19.log",
+    "aliases": [],
+    "bytes": 47914,
+    "lines": 109,
+    "sha256": "f2ce0d115d1bd90a859019486c72d066b628afec073befc972067868e6b1fdfd",
+    "id": 114
+  },
+  {
+    "path": "docs/research/repair-22-support/replays/v2-whole_suite_v13.log",
+    "aliases": [],
+    "bytes": 38858,
+    "lines": 88,
+    "sha256": "5efaa5cc3ced167aa9fc2f58c95842f70167d76e9c4907578bde7185c7fe54c2",
+    "id": 115
+  },
+  {
+    "path": "docs/research/repair-22-support/snapshot-changes.tsv",
+    "aliases": [],
+    "bytes": 279348,
+    "lines": 1413,
+    "sha256": "cbe62081c8268e18025c20b7596d2d52ef83083621fb1f901253ea7f788f431f",
+    "id": 116
+  }
+]
