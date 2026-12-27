@@ -4123,14 +4123,64 @@
     },
     {
       "file": "docs/directive-ledger.md",
+      "line": 103,
+      "heading": "# Directive ledger",
+      "sha256": "a52e66540779705e5123d389fc444748939c6a26d381508ff722039a80297486",
+      "occurrence": 1,
+      "text": "| 2026-12-26 | Second reviewer | Review of commit 4b5c211, the first reviewer's Repair 20: confirm or return each of the 21 FIXED entries with a witness, challenge the 14 returns of Repair 19, rerun the suite, both whole-suite replays, the replay folder, the citation audit and the grounding, repair every genuine defect himself, and vote on the proposed rulings P1 to P9 (`research/consensus-20.md`, sections 2B and 9) | Review, repairs and votes with support folder, replays and logs (`research/consensus-21.md`) | Returned 2026-12-27 as Repair 21 (`research/second-reviewer-repair-21.md`, `research/repair-21-support/`): confirmed 11 of 21, returned 10, found three regressions; voted on P1 to P9, which the owner and both reviewers then adopted |",
+      "context_sha256": "ef2a758e9bb5942866c7f2e47fe5604c68eb4a86d99d9a33b3219a0202e0addc",
+      "research": [
+        "docs/research/consensus-20.md",
+        "docs/research/consensus-21.md",
+        "docs/research/repair-21-support/README.md",
+        "docs/research/repair-21-support/checker/checker20-report.md",
+        "docs/research/repair-21-support/grounding/integrated-independent-review.md",
+        "docs/research/repair-21-support/grounding/wiring_rulings.md",
+        "docs/research/repair-21-support/science/followup-summary.md",
+        "docs/research/repair-21-support/science/scientific_verdicts.md",
+        "docs/research/repair-21-support/wiring_rulings.md",
+        "docs/research/second-reviewer-repair-21.md"
+      ],
+      "source_numbers": []
+    },
+    {
+      "file": "docs/directive-ledger.md",
       "line": 104,
       "heading": "# Directive ledger",
       "sha256": "c3e77a1ad2fc0a0c747af32aad34b1a09615a85dce71633eddffef58500d4bae",
       "occurrence": 1,
       "text": "| 2026-12-27 | Second reviewer | Project owner directs completion of the jointly approved P1–P9 design resolution from the exact recovered Repair 21 archive, full reads with supporting reviewers, implementation, internal adversarial tests and complete ZIP handoff for independent review | Local repaired snapshot and static/synthetic evidence; role-only records, no model execution, original files retained | Repair 22: joint design resolution, repairs and verification recorded in `research/second-reviewer-repair-22.md` and `research/repair-22-support/`; first-reviewer confirmation and full fresh-commit review not asserted |",
-      "context_sha256": "84d5671e4467e6739f38acb9a16dc20d912cf9220dafbb699b7bc854598c5cad",
+      "context_sha256": "ef2a758e9bb5942866c7f2e47fe5604c68eb4a86d99d9a33b3219a0202e0addc",
       "research": [
         "docs/research/second-reviewer-repair-22.md"
+      ],
+      "source_numbers": []
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 105,
+      "heading": "# Directive ledger",
+      "sha256": "57b52fa15c68ac30b831a372d0588d92c2694131b9b03baede04ba595439224b",
+      "occurrence": 1,
+      "text": "| 2026-12-27 | Second reviewer | Complete the Repair 22 checkpoint: keep the 13 FIXED groups, repair what remains, fresh full reading and replays on the frozen tree, complete snapshot for the first reviewer | Repaired snapshot with completion record and support folder (`research/consensus-21.md`) | Returned 2026-12-27 as Repair 23 (`research/second-reviewer-completion-23.md`, `research/repair-23-support/`), filed with Repairs 21 and 22 as commit b118aa0: 14 FIXED, 113 CONFIRMED by its own statement; the first reviewer's review is `research/consensus-21.md` |",
+      "context_sha256": "ef2a758e9bb5942866c7f2e47fe5604c68eb4a86d99d9a33b3219a0202e0addc",
+      "research": [
+        "docs/research/consensus-21.md",
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "source_numbers": []
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 106,
+      "heading": "# Directive ledger",
+      "sha256": "a0df65fda122ceaea69c0db5dcd2f71cc17a866f95ce0fa91ce2264b44de053a",
+      "occurrence": 1,
+      "text": "| 2026-12-27 | First reviewer | Review the Repair 23 snapshot (Repairs 21 to 23 on 4b5c211) with rigor and efficiency, using supporting reviewers in parallel: confirm or return each of the 14 FIXED entries, check the P1 to P9 implementation against the adopted rulings, rerun the suite and replays once on the frozen tree, and repair every defect found (the project owner's direction) | Review and repairs with replay logs (`research/consensus-21.md`, `research/consensus-21-replay/`) | Filed as Repair 24: 10 of 14 confirmed; P1-08, N20-03, FR-332 and N20-05 returned and repaired; one regression and three new groups (N21-01 to N21-04) repaired; awaiting the second reviewer |",
+      "context_sha256": "ef2a758e9bb5942866c7f2e47fe5604c68eb4a86d99d9a33b3219a0202e0addc",
+      "research": [
+        "docs/research/consensus-21-replay/README.md",
+        "docs/research/consensus-21.md"
       ],
       "source_numbers": []
     },
@@ -4483,9 +4533,9 @@
       "file": "docs/ideas.md",
       "line": 38,
       "heading": "## 1. Open ideas",
-      "sha256": "efd5e0773056e7c3857ce50a14ee567af73ce1cb59b1b6f8fafe53b9954b54c8",
+      "sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
       "occurrence": 1,
-      "text": "| I30 | Blend the forward weight between its rounding and its latent | First reviewer, from BinaryRelax | Use `(lam * round(L) + L) / (lam + 1)` as the forward weight and raise `lam`. Every step then moves the model whatever the method, at the price of leaving the format until the blend ends. Qualification (Repair 23): a nontrivial change in lam can move the blended forward weight if its latent differs from its rounding; an exactly stationary objective or an unchanged blend need not move the model. A non-exact blend leaves the format. | Batch 9: BinaryRelax, from pretrained, ImageNet ResNet-18 63.2 against 60.8 for hard rounding throughout (`research/batch-9-findings.md`, section 2B) | No language-model result; no proof for the blended phase; from a released model the blend is exact only if the latent equals the stored weight | 35% | Paper: write the blend for a group scale and check step zero from each start |",
+      "text": "| I30 | Blend the forward weight between its rounding and its latent | First reviewer, from BinaryRelax | Use `(lam * round(L) + L) / (lam + 1)` as the forward weight and raise `lam`. A change in `lam` moves the forward weight wherever the latent differs from its rounding, so the model can move before any sign flips; an exactly stationary objective or an unchanged blend need not move it. A non-exact blend leaves the format until the blend ends. | Batch 9: BinaryRelax, from pretrained, ImageNet ResNet-18 63.2 against 60.8 for hard rounding throughout (`research/batch-9-findings.md`, section 2B) | No language-model result; no proof for the blended phase; from a released model the blend is exact only if the latent equals the stored weight | 35% | Paper: write the blend for a group scale and check step zero from each start |",
       "context_sha256": "7ff03d2e606b320693ccd1a837118098b70613c838b7ce3773694e653b572e8e",
       "research": [
         "docs/research/batch-9-comparison.md",
@@ -5003,9 +5053,9 @@
       "file": "docs/plans/conversion-track.md",
       "line": 394,
       "heading": "#### A3.1 Scales and gains, three drafts and a control",
-      "sha256": "b255e8438b4d027bd94d5ba5eb6378b8668c6c95a54c04d6aa47c2ad5b8156bc",
+      "sha256": "6b9b50502d1b4335e659a67778df46727ef04c668b68f6cf82214ab47d4e48b3",
       "occurrence": 1,
-      "text": "- **Rests on:** trial M2 as split by round 1 of the rulings (scales alone with gains frozen; gains alone; both); row C141; the label-only control added on 26 November 2026; ideas I4, I9 and I17; rank 2 of `../ranked-work.md` (53%; the later 55% judgment was withdrawn).",
+      "text": "- **Rests on:** trial M2 as split by round 1 of the rulings (scales alone with gains frozen; gains alone; both); row C141; the label-only control added on 26 November 2026; ideas I4, I9 and I17; rank 2 of `../ranked-work.md` (53%).",
       "context_sha256": "c038508eaede9ef1850b792f2836fd4830cce8be90e853d5e16145c790501c73",
       "research": [
         "docs/research/rulings-1-comparison.md",
@@ -8266,6 +8316,21 @@
       "citation_sha256": "003578ea2e9f4033553b98d0388887a3839c6d82846ad1585617dec6532e2732",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 878,
+      "citation_sha256": "003578ea2e9f4033553b98d0388887a3839c6d82846ad1585617dec6532e2732",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -8624,6 +8689,21 @@
       "outcome": "CORRECTED",
       "note": "C137 records the projection identity as checked by algebra and missing the zero-support branch corrected under N15-06 (exact projection in H20), and gives the counting bound's 1.21 and 2.10 at the format's 1.1168 bits, as the erratum corrects; it states no first-order flip condition or distance bound.",
       "quote": "it missed the zero-support branch, corrected under N15-06"
+    },
+    {
+      "file": "PLAN.md",
+      "line": 1123,
+      "citation_sha256": "06a78f6856998bc3c1c1776883476a0f93eb693e297a45598f86f2ea90465b01",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
     },
     {
       "file": "PLAN.md",
@@ -10541,6 +10621,21 @@
       "citation_sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 881,
+      "citation_sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -11244,6 +11339,21 @@
       "citation_sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 1110,
+      "citation_sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -11908,6 +12018,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 1122,
+      "citation_sha256": "415e388407e3b159fc5d5a076753ecc0ebd0e1bf28b3c369b7b37357523e4232",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -13643,6 +13768,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "C146 records the then-unopened S179 results table and batch-10 scope, but neither claims the Pipette slice is device-invariant nor characterizes Q8, noise, a Q1_0 strict artifact, or the slice's reasoning modes.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 1103,
+      "citation_sha256": "62390b36decd86d1a7cea6d602ed3a78715c73e3545e69c4cd6a6d6f67eaa317",
+      "occurrence": 1,
+      "research": "docs/research/fingerprint-displacement-reading.md",
+      "erratum_line": 88,
+      "erratum_sha256": "8c3063b0ff630fd633ff205f255bb8bbe8cb8eb6d87cd4113cc32717126853a1",
+      "via": [
+        "docs/research/fingerprint-displacement-reading.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not infer bell-shaped groups from the plain conversion's sign cosine; it cites the reading for its conditional displacement fit.",
       "quote": ""
     },
     {
@@ -16286,6 +16426,21 @@
       "citation_sha256": "891f1ce582974ae596a26664e5d0726ffb5501b35057b66fdb706f68182b996c",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 1101,
+      "citation_sha256": "891f1ce582974ae596a26664e5d0726ffb5501b35057b66fdb706f68182b996c",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -16629,6 +16784,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 36,
+      "citation_sha256": "8b8657c497a48c1d9fae44d1352ac1a772f6ab09721b0a12b65b857a4a06d576",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -17413,6 +17583,21 @@
       "citation_sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 38,
+      "citation_sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -17664,6 +17849,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 1111,
+      "citation_sha256": "9f9facb87191bc1ca758cde16dd97a0fbc9c13a5e95995d68a68d9dc0c778a5b",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -18410,6 +18610,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 1121,
+      "citation_sha256": "aafeb1edd5d6725a809ee2828e91d461055d37b0c4ac8477b3c6f10b2a827af7",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -19207,6 +19422,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 1118,
+      "citation_sha256": "b3360fd9b6425cb7c20ded11c0b20e8e588c5b75c417375871c69bed4d7ce1a1",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -22243,6 +22473,21 @@
       "citation_sha256": "dae955091a8cb8c5cdda2d84de6828c511e9832baeebe96a33a479c056dfd19f",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 889,
+      "citation_sha256": "dae955091a8cb8c5cdda2d84de6828c511e9832baeebe96a33a479c056dfd19f",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -22677,6 +22922,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 27,
+      "citation_sha256": "eabb85dd7413ac82a100ff1b5b8c3644eae6177b5bac0c9a19326a8fa54e7c62",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -24048,6 +24308,21 @@
       "citation_sha256": "0300d2202f2bdbaa85f9bf6cd18f7e1f95c9dcbda1f2347ad7cfe7fa6bfaeedc",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 55,
+      "citation_sha256": "0300d2202f2bdbaa85f9bf6cd18f7e1f95c9dcbda1f2347ad7cfe7fa6bfaeedc",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -24806,6 +25081,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 59,
+      "citation_sha256": "2b9d8ee654e6e2ce621c985828d065fdec54295a661c168c05d88603fe458934",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
       "quote": ""
     },
     {
@@ -25938,6 +26228,96 @@
     },
     {
       "file": "docs/directive-ledger.md",
+      "line": 105,
+      "citation_sha256": "57b52fa15c68ac30b831a372d0588d92c2694131b9b03baede04ba595439224b",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 17,
+      "erratum_sha256": "1cf62d2a4b1f994b2ccf33852cdaeb3614d3157417e43268fca59650aabcee42",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 105,
+      "citation_sha256": "57b52fa15c68ac30b831a372d0588d92c2694131b9b03baede04ba595439224b",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 5,
+      "erratum_sha256": "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 105,
+      "citation_sha256": "57b52fa15c68ac30b831a372d0588d92c2694131b9b03baede04ba595439224b",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 30,
+      "erratum_sha256": "7374c1e5fc8661ab3cae0eb3fc18430005bc921ccf23db0ba05ad01f6a50efab",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 105,
+      "citation_sha256": "57b52fa15c68ac30b831a372d0588d92c2694131b9b03baede04ba595439224b",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 13,
+      "erratum_sha256": "7e23d168c41f74f52e22841a2340bd758e4bdddcaa332ae744a747871240003e",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 105,
+      "citation_sha256": "57b52fa15c68ac30b831a372d0588d92c2694131b9b03baede04ba595439224b",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 21,
+      "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 105,
+      "citation_sha256": "57b52fa15c68ac30b831a372d0588d92c2694131b9b03baede04ba595439224b",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 25,
+      "erratum_sha256": "ea5b38b1968dd11e852755537978131e1823787f000953d74e703b0edf32c487",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
       "line": 26,
       "citation_sha256": "59d17b1553f9808dbfdc9468e8fcdbaa43bd10764cfc5102181b4d2c141b49e1",
       "occurrence": 1,
@@ -26406,6 +26786,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "The row says the return's rotation and re-tying algebra was checked; it states none of the comparison's corrected items (flip condition, projection, distance bound, 1.22/2.12, the tied-matrix wording's place).",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 56,
+      "citation_sha256": "6b31e73e0bb2d33d20d4861b996881391a6963260aae95c7693ee922ab1fcb5e",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
       "quote": ""
     },
     {
@@ -27458,6 +27853,21 @@
       "citation_sha256": "9ca8abb5b0e67098409bee5d44501d45ca5d763c6dcb86f8098f674ba198c4c0",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 57,
+      "citation_sha256": "9ca8abb5b0e67098409bee5d44501d45ca5d763c6dcb86f8098f674ba198c4c0",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -28353,6 +28763,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 58,
+      "citation_sha256": "baafda7d2b7f7552002f4358bedcd20957b852f1f036e8ed0f206eebb527f419",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The row records a directive and its outcome; it states none of the claims this erratum corrects (the smooth map or the blend moving the model at every step, sign cosine as proof of bell-shaped groups, or the corrected batch 9, 10, 11, 12, fingerprint, Pipette and batch 3 statements).",
       "quote": ""
     },
     {
@@ -30389,6 +30814,21 @@
       "citation_sha256": "192370cf0f880b94d6e872bcc92656a2c54d86267144d56432b8881c6d21ae79",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 40,
+      "citation_sha256": "192370cf0f880b94d6e872bcc92656a2c54d86267144d56432b8881c6d21ae79",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -30612,6 +31052,127 @@
     },
     {
       "file": "docs/ideas.md",
+      "line": 38,
+      "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-comparison.md",
+      "erratum_line": 64,
+      "erratum_sha256": "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072",
+      "via": [
+        "docs/research/batch-9-comparison.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "Read against this erratum: the line does not state the unclipped flip price as the legal-scale cost.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 38,
+      "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-comparison.md",
+      "erratum_line": 178,
+      "erratum_sha256": "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b",
+      "via": [
+        "docs/research/batch-9-comparison.md",
+        "docs/research/batch-9-second-reviewer.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 38,
+      "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "CORRECTED",
+      "note": "I30 now states the corrected claim in its own words: a change in the blend weight can move the model before a sign flips, and an exactly stationary objective or an unchanged blend need not move it; it no longer says that every step moves the model.",
+      "quote": "A change in `lam` moves the forward weight wherever the latent differs from its rounding, so the model can move before any sign flips; an exactly stationary objective or an unchanged blend need not move it."
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 38,
+      "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 387,
+      "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "Read against this erratum: the line does not state the one-neuron isolated-solutions result as a finding about many-layer models, the released file as a trained sign pattern, or the 76%-to-78% raise resting on it.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 38,
+      "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 381,
+      "erratum_sha256": "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "Read against this erratum: the line does not state 0.46 bits or 89% in the section 4D counting argument.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 38,
+      "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 375,
+      "erratum_sha256": "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "Read against this erratum: the line does not state that Spectra's two-to-three-level gap shrinks with size, or the opening timing of RaBiT v3, PBBQ and arXiv 2611.01564.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 38,
+      "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-second-reviewer.md",
+      "erratum_line": 648,
+      "erratum_sha256": "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920",
+      "via": [
+        "docs/research/batch-9-second-reviewer.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "Read against this erratum: the line does not state AF1's Gemma3-4B-it ratio.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 38,
+      "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 21,
+      "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "CORRECTED",
+      "note": "I30 now states the corrected claim in its own words: a change in the blend weight can move the model before a sign flips, and an exactly stationary objective or an unchanged blend need not move it; it no longer says that every step moves the model.",
+      "quote": "A change in `lam` moves the forward weight wherever the latent differs from its rounding, so the model can move before any sign flips; an exactly stationary objective or an unchanged blend need not move it."
+    },
+    {
+      "file": "docs/ideas.md",
       "line": 42,
       "citation_sha256": "304f77e4d3424b389faa1c9faf8b85f28f5c13ac3c73dafa9b5d3b3accc7436a",
       "occurrence": 1,
@@ -30806,6 +31367,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 45,
+      "citation_sha256": "3c69e17ab208597299dcac8bab09c4e03a6c98181a82feda51cde022b6ac84b5",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -32551,6 +33127,21 @@
       "citation_sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 39,
+      "citation_sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -33198,6 +33789,21 @@
       "outcome": "CORRECTED",
       "note": "I24 points to the exact projection of N15-06 (PLAN H20, cage_projection_check.py) and a certificate on the squared distance, as the erratum corrects.",
       "quote": "a closing certificate on the squared distance"
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 32,
+      "citation_sha256": "b9ad011408f9e68a5cc5e4d39187c492868310076623ade6741c1b6be4e456f4",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
     },
     {
       "file": "docs/ideas.md",
@@ -34055,6 +34661,21 @@
       "citation_sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ideas.md",
+      "line": 21,
+      "citation_sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -34368,112 +34989,6 @@
       "quote": ""
     },
     {
-      "file": "docs/ideas.md",
-      "line": 38,
-      "citation_sha256": "efd5e0773056e7c3857ce50a14ee567af73ce1cb59b1b6f8fafe53b9954b54c8",
-      "occurrence": 1,
-      "research": "docs/research/batch-9-comparison.md",
-      "erratum_line": 64,
-      "erratum_sha256": "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072",
-      "via": [
-        "docs/research/batch-9-comparison.md"
-      ],
-      "outcome": "NOT_AFFECTED",
-      "note": "I30 records the BinaryRelax forward blend, not the fixed-sign quadratic scale minimizer, the clipped flip-price formula or its boundary tests. The erratum therefore does not change the displayed blend formula or its ImageNet observation.",
-      "quote": ""
-    },
-    {
-      "file": "docs/ideas.md",
-      "line": 38,
-      "citation_sha256": "efd5e0773056e7c3857ce50a14ee567af73ce1cb59b1b6f8fafe53b9954b54c8",
-      "occurrence": 1,
-      "research": "docs/research/batch-9-comparison.md",
-      "erratum_line": 178,
-      "erratum_sha256": "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b",
-      "via": [
-        "docs/research/batch-9-comparison.md",
-        "docs/research/batch-9-second-reviewer.md"
-      ],
-      "outcome": "NOT_AFFECTED",
-      "note": "I30 neither states a first-order sign-flip price nor a cage-projection/distance bound, nor quotes the oversampling or tied-matrix figures. The filing changes have no bearing on the blend; its separate movement correction is handled in pair 34.",
-      "quote": ""
-    },
-    {
-      "file": "docs/ideas.md",
-      "line": 38,
-      "citation_sha256": "efd5e0773056e7c3857ce50a14ee567af73ce1cb59b1b6f8fafe53b9954b54c8",
-      "occurrence": 1,
-      "research": "docs/research/batch-9-findings.md",
-      "erratum_line": 387,
-      "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
-      "via": [
-        "docs/research/batch-9-findings.md"
-      ],
-      "outcome": "NOT_AFFECTED",
-      "note": "The row's 35% is the BinaryRelax research judgment, not the withdrawn rank-one 76-to-78% raise. The observed ResNet result and proposed step-zero test do not infer PrismML's generating process or extrapolate the one-neuron connected-cluster theorem.",
-      "quote": ""
-    },
-    {
-      "file": "docs/ideas.md",
-      "line": 38,
-      "citation_sha256": "efd5e0773056e7c3857ce50a14ee567af73ce1cb59b1b6f8fafe53b9954b54c8",
-      "occurrence": 1,
-      "research": "docs/research/batch-9-findings.md",
-      "erratum_line": 381,
-      "erratum_sha256": "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301",
-      "via": [
-        "docs/research/batch-9-findings.md"
-      ],
-      "outcome": "NOT_AFFECTED",
-      "note": "I30 has no bit-load calculation and does not cite the 90%/99% resource illustration; the 63.2 versus 60.8 numbers are a distinct BinaryRelax experiment.",
-      "quote": ""
-    },
-    {
-      "file": "docs/ideas.md",
-      "line": 38,
-      "citation_sha256": "efd5e0773056e7c3857ce50a14ee567af73ce1cb59b1b6f8fafe53b9954b54c8",
-      "occurrence": 1,
-      "research": "docs/research/batch-9-findings.md",
-      "erratum_line": 375,
-      "erratum_sha256": "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920",
-      "via": [
-        "docs/research/batch-9-findings.md"
-      ],
-      "outcome": "NOT_AFFECTED",
-      "note": "I30 cites BinaryRelax's ResNet result from section 2B, not Spectra's cross-size binary/ternary differences or the timing of the other readings.",
-      "quote": ""
-    },
-    {
-      "file": "docs/ideas.md",
-      "line": 38,
-      "citation_sha256": "efd5e0773056e7c3857ce50a14ee567af73ce1cb59b1b6f8fafe53b9954b54c8",
-      "occurrence": 1,
-      "research": "docs/research/batch-9-second-reviewer.md",
-      "erratum_line": 648,
-      "erratum_sha256": "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920",
-      "via": [
-        "docs/research/batch-9-second-reviewer.md"
-      ],
-      "outcome": "NOT_AFFECTED",
-      "note": "The cited BinaryRelax vision comparison does not contain the Gemma3-4B-it AF1 calculation and its 35% research judgment is independent of that ratio.",
-      "quote": ""
-    },
-    {
-      "file": "docs/ideas.md",
-      "line": 38,
-      "citation_sha256": "efd5e0773056e7c3857ce50a14ee567af73ce1cb59b1b6f8fafe53b9954b54c8",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-completion-23.md",
-      "erratum_line": 21,
-      "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
-      "via": [
-        "docs/research/batch-9-findings.md"
-      ],
-      "outcome": "CORRECTED",
-      "note": "The current I30 cell now explicitly qualifies the as-dated claim about every blend step moving the model, consistent with the capped-movement erratum. A change in lambda alone need not move equal latent and rounded coefficients, and stationarity never guarantees an optimizer step. The historical claim is retained adjacent to its correction, not accepted as operative.",
-      "quote": "Qualification (Repair 23): a nontrivial change in lam can move the blended forward weight if its latent differs from its rounding; an exactly stationary objective or an unchanged blend need not move the model. A non-exact blend leaves the format."
-    },
-    {
       "file": "docs/plans/conversion-track.md",
       "line": 547,
       "citation_sha256": "2719accbbf2558da56d552883a3e5604bb431cda17f32f63344f1cb0365bce93",
@@ -34502,6 +35017,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/conversion-track.md",
+      "line": 547,
+      "citation_sha256": "2719accbbf2558da56d552883a3e5604bb431cda17f32f63344f1cb0365bce93",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -35438,6 +35968,21 @@
     },
     {
       "file": "docs/plans/conversion-track.md",
+      "line": 394,
+      "citation_sha256": "6b9b50502d1b4335e659a67778df46727ef04c668b68f6cf82214ab47d4e48b3",
+      "occurrence": 1,
+      "research": "docs/research/rulings-1-comparison.md",
+      "erratum_line": 152,
+      "erratum_sha256": "b28348bfbf9ff9a0ddbbe82ebccc52bd18890ba3c0f35b87a3b7c6e978be5627",
+      "via": [
+        "docs/research/rulings-1-comparison.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "Conversion A3.1 line 394 uses round 1 of the rulings to split scales alone with gains frozen, gains alone, and both, matching rulings-1-comparison line 142, and reports rank 2 of ranked-work at 53%. It states nothing of that comparison's corrected filing note.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/conversion-track.md",
       "line": 111,
       "citation_sha256": "6f3184d8f371d65d6cbcf5416165738d956255c155c4977bfec1c4c5de90fe0e",
       "occurrence": 1,
@@ -35939,21 +36484,6 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Pointer line: C154, which it rests on in full, gives the exact-gap bands of the erratum and U3 cites only the standing 2-to-5 band; the line itself states no figure.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/conversion-track.md",
-      "line": 394,
-      "citation_sha256": "b255e8438b4d027bd94d5ba5eb6378b8668c6c95a54c04d6aa47c2ad5b8156bc",
-      "occurrence": 1,
-      "research": "docs/research/rulings-1-comparison.md",
-      "erratum_line": 152,
-      "erratum_sha256": "b28348bfbf9ff9a0ddbbe82ebccc52bd18890ba3c0f35b87a3b7c6e978be5627",
-      "via": [
-        "docs/research/rulings-1-comparison.md"
-      ],
-      "outcome": "NOT_AFFECTED",
-      "note": "Conversion A3.1 line 394 uses round-1 rulings to split scales alone with gains frozen, gains alone, and both, matching rulings-1-comparison line 142; it reports the current dated rank-2 research forecast of 53% with the later 55% judgment withdrawn, as ranked-work line 12 records. Neither this citation nor A3.1 goal/work context states the GSM8K paired-change threshold. The erratum at line 152 changes the line 73 threshold from above -1.3 to above -1.2 under the historical 15%-discordance assumption only. It does not amend the split arms or forecast.",
       "quote": ""
     },
     {
@@ -40485,6 +41015,21 @@
       "citation_sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 14,
+      "citation_sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -42289,6 +42834,21 @@
       "citation_sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ranked-work.md",
+      "line": 11,
+      "citation_sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -42858,6 +43418,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "No flip-price sign, cage projection distance, or tied bit-budget figure is stated.",
+      "quote": ""
+    },
+    {
+      "file": "docs/ranked-work.md",
+      "line": 19,
+      "citation_sha256": "3684e4508b016cbcf280f73b15c37f1f7f7854317c92a93c9bf3d7923e047be9",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -44788,6 +45363,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "docs/research-queue.md",
+      "line": 58,
+      "citation_sha256": "2d89e716412f141630f2c9e513813de4735fc309db0f1670d4c40967de96810e",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -46880,6 +47470,21 @@
       "citation_sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "docs/research-queue.md",
+      "line": 47,
+      "citation_sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -47747,6 +48352,21 @@
       "citation_sha256": "c47657ba6bdf3152b1833a574e0ec65380e9f45e9945f10b340d9cd4f627fa32",
       "occurrence": 1,
       "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+      "quote": ""
+    },
+    {
+      "file": "docs/research-queue.md",
+      "line": 57,
+      "citation_sha256": "c47657ba6bdf3152b1833a574e0ec65380e9f45e9945f10b340d9cd4f627fa32",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
       "erratum_line": 387,
       "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
       "via": [
@@ -48391,6 +49011,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+      "quote": ""
+    },
+    {
+      "file": "docs/research-queue.md",
+      "line": 56,
+      "citation_sha256": "dafd3cdcbe89b94553d78a08b5acf10d90e6f85f9b0c292172d4b48dc45753f4",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {
@@ -49090,6 +49725,21 @@
       "outcome": "NOT_AFFECTED",
       "note": "S1 cites tool overlap measurement and names the query threshold analogy, not sign agreement or residual scaling.",
       "quote": ""
+    },
+    {
+      "file": "docs/specs/s2-fingerprint.md",
+      "line": 53,
+      "citation_sha256": "959ad216f1f15f7a23e6a935b14faa270ab1e1f419e24bf6b613be0d808ca1ef",
+      "occurrence": 1,
+      "research": "docs/research/fingerprint-displacement-reading.md",
+      "erratum_line": 88,
+      "erratum_sha256": "8c3063b0ff630fd633ff205f255bb8bbe8cb8eb6d87cd4113cc32717126853a1",
+      "via": [
+        "docs/research/fingerprint-displacement-reading.md"
+      ],
+      "outcome": "CORRECTED",
+      "note": "The curve test does not take bell-shaped groups as shown; it states that real groups need not be normal and fits other models beside the bell-shaped one.",
+      "quote": "real groups need not be normal"
     },
     {
       "file": "docs/specs/s2-fingerprint.md",
@@ -50179,6 +50829,21 @@
       "citation_sha256": "74e37c9bc5198ab7649adb9efff815f6b5b0b97a7e6f84072feb4afcc6a5fec7",
       "occurrence": 1,
       "research": "docs/research/fingerprint-displacement-reading.md",
+      "erratum_line": 88,
+      "erratum_sha256": "8c3063b0ff630fd633ff205f255bb8bbe8cb8eb6d87cd4113cc32717126853a1",
+      "via": [
+        "docs/research/fingerprint-displacement-reading.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not infer bell-shaped groups from the plain conversion's sign cosine; it cites the reading for its conditional displacement fit.",
+      "quote": ""
+    },
+    {
+      "file": "docs/trials.md",
+      "line": 26,
+      "citation_sha256": "74e37c9bc5198ab7649adb9efff815f6b5b0b97a7e6f84072feb4afcc6a5fec7",
+      "occurrence": 1,
+      "research": "docs/research/fingerprint-displacement-reading.md",
       "erratum_line": 86,
       "erratum_sha256": "8e244b4b9057eb4909b7f1cb2c7d19d277d1b062b060339771644a2ad725eb84",
       "via": [
@@ -50431,6 +51096,21 @@
       ],
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the 7B third-outcome rate as <0.08 over the sweep.",
+      "quote": ""
+    },
+    {
+      "file": "docs/trials.md",
+      "line": 59,
+      "citation_sha256": "f91c9b91113d7913a18bc8af4ad6c9779111645be5b0e0c06cf32629a683790c",
+      "occurrence": 1,
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_line": 393,
+      "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+      "via": [
+        "docs/research/batch-9-findings.md"
+      ],
+      "outcome": "NOT_AFFECTED",
+      "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
       "quote": ""
     },
     {

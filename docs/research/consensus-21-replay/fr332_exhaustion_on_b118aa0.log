@@ -1,0 +1,6 @@
+OK  zero permits: same-version exhaustion ('OPERATIONAL', 'PASS', 'PASS', 'TECH'); later retry BAD_RETRY; later exhaustion ('OPERATIONAL', 'PASS', 'PASS', None)
+BAD permits only for fault 'oom': same-version exhaustion (None, None, None, 'TECH'); later retry BAD_RETRY; later exhaustion (None, None, None, None)
+BAD a permit only for another job: same-version exhaustion (None, None, None, 'TECH'); later retry BAD_RETRY; later exhaustion (None, None, None, None)
+OK  a permit for (score, 'crash'): same-version exhaustion (None, None, None, 'TECH'); later retry ('SCIENTIFIC', 'PASS', 'PASS', 'PASS'); later exhaustion (None, None, None, None)
+CASES BAD: 2
+exit 1

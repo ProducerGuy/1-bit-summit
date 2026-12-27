@@ -4269,6 +4269,18 @@ def retry_policy_ok(value, family, task_families):
             and len(value[1]) == len(set(value[1])) and (not value[0] or bool(value[1])))
 
 
+def retry_permit_applies(job, fault, attempted, policy, issued):
+    """Whether any permit of a request's frozen policy can apply to one actual TECH attempt of its job (shared-rules
+    2C item 9, conversion-track A5: a retry is only of the named job for a registered eligible fault). An attempt
+    made before the request was issued has none. A verified fault needs its exact (job, fault) pair; an attempt
+    whose fault is not yet verified keeps the permits that name its job. With none, its attempts have ended."""
+    if attempted < issued:
+        return False
+    if fault is None:
+        return any(row[0] == job for row in policy[1])
+    return (job, fault) in policy[1]
+
+
 
 VERSION_RE = re.compile(r"(current|v[1-9][0-9]*)", re.ASCII)   # an issued version tag; fullmatch only
 
@@ -4361,12 +4373,17 @@ def _issued_shape(sch, G):
             elif k in last_status:
                 return None, "its history repeats a primary attempt without retry authority at " + version
             attempts[k], last_status[k], attempt_at[k] = row[1], statuses[k], i
-        # The same version may dispose after a successful score or a genuinely exhausted technical retry;
+        # The same version may dispose after a successful score or a genuinely exhausted technical attempt;
         # a terminal-first stop cannot authorize a retry, nor can a still-budgeted retry claim exhaustion.
+        # A source that attempted in this version is never under a terminal-first control, so its operational
+        # disposition is an exhaustion: refused while a permit that applies to its last attempt remains.
         for f in FAMS:
-            if statuses.get("DISP." + f) == OPERATIONAL and any(row[0] and primary_families[k] == f
-                                                                  for k,row in h["primary_attempts"].items()):
-                if retry_counts[f] < policies[f][0]:
+            src = next((d["on"] for d in G.get("DISP." + f, {}).get("deps", ()) if d["need"] == OBS), None)
+            if statuses.get("DISP." + f) == OPERATIONAL and (src in h["primary_attempts"] or any(
+                    row[0] and primary_families[k] == f for k,row in h["primary_attempts"].items())):
+                policy = policies.get(f, (0, ()))
+                if retry_counts[f] < policy[0] and (last_status.get(src) != TECH or retry_permit_applies(
+                        src, attempts.get(src), attempt_at.get(src, -1), policy, issued_at.get(f, i))):
                     return None, "its history disposes a still-authorized retry as exhausted at " + version
         disposed.update(f for f in FAMS if statuses.get("DISP." + f) in ("SCIENTIFIC", OPERATIONAL))
         for field,allowed in (("awards",{"T4","T8"}),("candidates",set(later_candidates)),
@@ -4458,8 +4475,8 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     disposition is OPERATIONAL and its source never runs. registrations name the one kind each H claim registration takes (default: H_R); its other
     kind is never produced. An exhaustion event (forced OPERATIONAL) closes a
     request only after its source attempted and ended technically (TECH); for a primary request no registered
-    retry permit may remain. An immutable primary request keeps every issued family stage and admission across
-    schedules. A primary retry policy (family to (finite nonnegative permit count, tuple of
+    retry permit that applies to that attempt's job and verified fault may remain. An immutable primary request
+    keeps every issued family stage and admission across schedules. A primary retry policy (family to (finite nonnegative permit count, tuple of
     (exact job template, named fault) pairs)) is frozen on that request's first issue; omission gives zero retry capacity in this synthetic harness.
     primary_faults names the verified fault of an actual TECH primary job attempt, and primary_retries names an
     authorized retry of that exact earlier attempt. Every actual retry consumes a permit in the issued history.
@@ -4900,8 +4917,17 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                 f = task_families.get(src)
                 # For a primary request, the initial attempt costs no retry permit, and every actually
                 # dispatched retry costs one. A bare TECH outcome with remaining capacity is not exhaustion.
-                capacity = ((remaining[f] if f in issued_policies else primary_retry_policies.get(f, (0, ()))[0])
-                            - sum(task_families[x] == f and x in st for x in primary_retries)) if f else 0
+                # Only permits that apply to the source's own last attempt count: its fault verified in this
+                # version, or the one issued with an inherited attempt, and never an attempt before the request.
+                capacity = 0
+                if f:
+                    policy = issued_policies[f] if f in issued_policies else primary_retry_policies.get(f, (0, ()))
+                    now = src not in inherited
+                    if retry_permit_applies(src, primary_faults.get(src) if now else issued_faults.get(src),
+                                            len(history) if now else attempt_at.get(src, -1), policy,
+                                            request_at.get(f, len(history))):
+                        capacity = ((remaining[f] if f in issued_policies else policy[0])
+                                    - sum(task_families[x] == f and x in st for x in primary_retries))
                 if st.get(req) == "PASS" and st.get(src) == TECH and not waiting and capacity == 0:
                     st[k] = OPERATIONAL
                     changed = True
@@ -8199,7 +8225,7 @@ if __name__ == "__main__":
                 globals()["_plan_bytes"] = original
         return (all(moved and refused for _, moved, refused, _ in got)
                 and graph_identity(N, CT) == base_id and simulate() == control), got
-    case("FR-319", "a warmed simulator refuses both stale research registers and changed contract record, contract or catalogue; restoration returns the exact baseline",
+    case("S-12", "a warmed simulator refuses both stale research registers and changed contract record, contract or catalogue; restoration returns the exact baseline",
          [], warmed_record_identity)
 
     def through_checker(fn, edit):   # full_check on the plan files as read, one file edited in memory
@@ -8355,6 +8381,123 @@ if __name__ == "__main__":
                     premature.get("DISP.lfm2"), exhausted.get("DISP.lfm2"), exhausted.get("A5.lfm3.score"))
     case("P6", "two finite authorized retries consume two exact job attempts; third, unbudgeted, wrong-fault, passed, and policy rewrite refused; earlier records and receipt order preserved", [], finite_primary_retries)
 
+    # FR-332 (P6, shared-rules 2C item 9, conversion-track A5): the request's permitted attempts end when no permit
+    # of its frozen policy applies to the failed job and its verified fault; only such permits keep it live.
+    def exhausted_without_permit(policy, faults):
+        S = "A5.lfm2.score"
+        same = simulate(forced={S: TECH, "DISP.lfm2": OPERATIONAL}, primary_retry_policies=policy, primary_faults=faults)
+        v1 = simulate(forced={S: TECH}, primary_retry_policies=policy, primary_faults=faults)
+        later = simulate(prior=v1, forced={"DISP.lfm2": OPERATIONAL})
+        retry = refusal(prior=v1, primary_retries={S: "registered_remaining_attempt"})[0]
+        got = [(x.get("DISP.lfm2"), x.get("RECEIPT.lfm2"), x.get("A5.lfm3.score")) for x in (same, later)]
+        return (got == [(OPERATIONAL, "PASS", "PASS")] * 2 and v1.get("DISP.lfm2") is None and retry == "BAD_RETRY"
+                and refusal(prior=same)[0] == refusal(prior=later)[0] == "accepted"), (got, retry)
+
+    def ineligible_fault_exhausts():
+        return exhausted_without_permit({"lfm2": (2, (("A5.lfm2.score", "oom"),))}, {"A5.lfm2.score": "crash"})
+    case("FR-332", "a verified fault with no approved (job, fault) pair (two permits, approved only for fault 'oom'; "
+         "the fault is 'crash') cannot be retried, so its exhaustion issues the operational disposition and receipt, in the same or a later "
+         "version, and releases LFM3's primary score", [], ineligible_fault_exhausts)
+
+    def unnamed_job_exhausts():
+        named_other = {"lfm2": (1, (("A5.lfm2.conv", "crash"),))}
+        a = exhausted_without_permit(named_other, {"A5.lfm2.score": "crash"})
+        b = exhausted_without_permit(named_other, {})
+        return a[0] and b[0], (a[1], b[1])
+    case("FR-332", "a failed score that no permit of its request names (the only permit is for A5.lfm2.conv) is exhausted "
+         "with its fault verified or not yet verified: disposition, receipt and LFM3's score are issued", [],
+         unnamed_job_exhausts)
+
+    def permitted_attempt_stays_live():
+        S = "A5.lfm2.score"
+        policy = {"lfm2": (1, ((S, "crash"),))}
+        out = []
+        for faults in ({S: "crash"}, {}):   # an eligible verified fault, and a fault not yet verified
+            same = simulate(forced={S: TECH, "DISP.lfm2": OPERATIONAL}, primary_retry_policies=policy,
+                            primary_faults=faults)
+            v1 = simulate(forced={S: TECH}, primary_retry_policies=policy, primary_faults=faults)
+            later = simulate(prior=v1, forced={"DISP.lfm2": OPERATIONAL})
+            out.append(tuple(x.get(k) for x in (same, later) for k in ("DISP.lfm2", "RECEIPT.lfm2", "A5.lfm3.score")))
+        return out == [(None,) * 6] * 2, out
+    case("FR-332", "a failed score whose permit still applies (an eligible verified fault, or a fault not yet verified, "
+         "with one remaining permit) is not exhausted: no disposition, receipt or LFM3 score", [],
+         permitted_attempt_stays_live)
+
+    def exhaustion_claim_checked():   # the history validator applies the same rule to an issued exhaustion
+        S = "A5.lfm2.score"
+        s = simulate(forced={S: TECH, "DISP.lfm2": OPERATIONAL},
+                     primary_retry_policies={"lfm2": (2, ((S, "oom"),))}, primary_faults={S: "crash"})
+        control = refusal(prior=s)[0]
+        h = s.history
+
+        def edited(policy=None, fault="crash"):
+            rec = dict(h[0])
+            if policy is not None:
+                rec["primary_retry_policies"] = MappingProxyType(dict(h[0]["primary_retry_policies"], lfm2=policy))
+            rec["primary_attempts"] = MappingProxyType(dict(h[0]["primary_attempts"], **{S: (False, fault)}))
+            s.history = (MappingProxyType(rec),)
+            try:
+                return refusal(prior=s)
+            finally:
+                s.history = h
+        want = ("PRIOR_MALFORMED", "the prior fixture is malformed: its history disposes a still-authorized retry "
+                "as exhausted at v1")
+        eligible = edited(policy=(2, ((S, "crash"),)))
+        unverified = edited(fault=None)
+        other_fault = edited(fault="disk")   # still ineligible: the validator accepts it, then the alteration is named
+        return (control == "accepted" and eligible == want and unverified == want
+                and other_fault[0] == "PRIOR_ALTERED"), (control, eligible, unverified, other_fault)
+    case("FR-332", "an issued history that disposes a failed score as exhausted while a permit applies to it (an eligible "
+         "fault, or a fault not yet verified for a named job) is refused by name; the ineligible exhaustion continues", [],
+         exhaustion_claim_checked)
+
+    def pre_request_fault():   # a fault from before the request's issue: a named refusal, never the self-check
+        C = "A5.lfm2.conv"
+        permit = {C: "registered_remaining_attempt"}
+        v1 = simulate(forced={C: TECH, "REQ.lfm2": BLOCKED}, primary_faults={C: "crash"})
+        v2 = simulate(prior=v1, primary_retry_policies={"lfm2": (1, ((C, "crash"),))})
+        got = refusal(prior=v2, primary_retries=permit)
+        c1 = simulate(forced={C: TECH}, primary_retry_policies={"lfm2": (1, ((C, "crash"),))}, primary_faults={C: "crash"})
+        control = refusal(prior=c1, primary_retries=permit)
+        return (got == ("BAD_RETRY", "primary retry %s has no live exhausted-technical attempt with remaining authority" % C)
+                and control[0] == "accepted" and control[1].get(C) == "PASS"
+                and not retry_permit_applies(C, "crash", 0, (1, ((C, "crash"),)), 1)
+                and simulate(forced={"REQ.lfm2": BLOCKED}).get("A5.lfm2.score") is None), (got, control[0])
+    case("FR-332", "a conversion fault recorded before its request was issued is refused a retry under the later policy by "
+         "a named BAD_RETRY (the post-issue control retries); the request's scored source never runs before it", [],
+         pre_request_fault)
+
+    def retry_beside_stop():
+        S = "A5.lfm2.score"
+        v1 = simulate(forced={S: TECH}, primary_retry_policies={"lfm2": (1, ((S, "crash"),))}, primary_faults={S: "crash"})
+        got = refusal(prior=v1, primary_retries={S: "registered_remaining_attempt"},
+                      terminal_first={"DISP.lfm2": "owner_stop"})
+        stop = refusal(prior=v1, terminal_first={"DISP.lfm2": "owner_stop"})
+        return (got == ("TERMINAL_CONFLICT", "a primary retry cannot be requested beside a terminal-first control: " + S)
+                and stop[0] == "accepted" and stop[1].get("DISP.lfm2") == OPERATIONAL), (got, stop[0])
+    case("FR-332", "a primary retry requested in the same version as an owner stop of its request is refused "
+         "(TERMINAL_CONFLICT); the owner stop alone closes the live request", [], retry_beside_stop)
+
+    def fault_without_attempt():
+        S = "A5.lfm2.score"
+        got = refusal(forced={S: TECH, "A5.lfm2.conv": BLOCKED}, primary_faults={S: "crash"})
+        control = refusal(forced={S: TECH}, primary_faults={S: "crash"})
+        return (got == ("BAD_RETRY", "no actual technical attempt exists for the declared primary fault: " + S)
+                and control[0] == "accepted" and control[1].history[-1]["primary_attempts"][S] == (False, "crash")), (
+                    got, control[0])
+    case("FR-332", "a fault declared on a TECH score that never ran (its conversion blocked) is refused by name, never "
+         "silently dropped; the attempted control records it", [], fault_without_attempt)
+
+    def policy_rows():
+        cross = refusal(primary_retry_policies={"lfm2": (1, (("A5.lfm3.score", "crash"),))})
+        empty = refusal(primary_retry_policies={"lfm2": (3, ())})
+        own = refusal(primary_retry_policies={"lfm3": (1, (("A5.lfm3.score", "crash"),))})
+        zero = refusal(primary_retry_policies={"lfm2": (0, ())})
+        return (cross[0] == empty[0] == "BAD_RETRY" and own[0] == zero[0] == "accepted"), (
+            cross[0], empty[0], own[0], zero[0])
+    case("FR-332", "an LFM2 policy naming LFM3's job, and a positive permit count with no approved pair, are each refused "
+         "(BAD_RETRY); the own-family and zero-permit controls are accepted", [], policy_rows)
+
     def cov_design_checks():
         s = simulate(forced={"A4.1cov":BLOCKED})
         # A valid failing construction can close its own accounting; dependent starts/ladder have their
@@ -8429,6 +8572,17 @@ if __name__ == "__main__":
                     observed, control, exact, unavailable, got.get("RACE_COMPLETE"), terminal.get("T3"))
     case("P1-08", "a named verified earlier cumulative stage reaches its new cut and continuation without repeating either "
         "first arm, never without that cut or by falsely awarding T3", [], prior_checkpoint_only)
+
+    def unnamed_prior_checkpoint():   # only the named self-continuation reads the earlier checkpoint
+        first = simulate(variants={"A4.4armN": "onpol"}, selected={"A4.5train": "A4.4armN"})
+        blocked = {"A4.4arm0": BLOCKED, "A4.4armRaw": BLOCKED}
+        keys = ("ARM_CKPT", "A4.4cut", "STAGE_CERT", "A4.4armN")
+        unnamed = simulate(prior=first, variants={"A4.4armN": "raw"}, forced=blocked)
+        named = simulate(prior=first, predecessors={"A4.4armN": "A4.4armN"}, variants={"A4.4armN": "raw"}, forced=blocked)
+        got = (tuple(unnamed.get(k) for k in keys), tuple(named.get(k) for k in keys))
+        return got == ((None,) * 4, ("PASS",) * 4), got
+    case("P1-08", "an unnamed later stage with both fresh first arms blocked never reaches the earlier checkpoint, its cut "
+        "or its stage certificate; the named self-continuation (the control) does", [], unnamed_prior_checkpoint)
 
     def stage_records():   # binding_records: an issued prior-stage binding of more than four stages is refused
         s = simulate(variants={"A4.4armN": "kl"}, selected={"A4.5train": "A4.4armN"})
@@ -8885,6 +9039,18 @@ if __name__ == "__main__":
         return any("OPPORTUNISTIC_MAP_READS disagrees with the reviewed domain for B13freeze" in x for x in got), got[:3]
     case("P1-map", "B13freeze's status-only read cannot be promoted to a measurement-byte port",
          [OPPORTUNISTIC_MAP_READS], bad_optional_port_shape)
+
+    def map_kind_undeclared():   # the evidence kind must stay a declared output of its producer
+        DECL["B4p"]["out"].discard("parent_measurement_qwen")
+        row = CAT["SIGNATURES"]["B4p"]
+        CAT["SIGNATURES"]["B4p"] = row[:-1] + (tuple(x for x in row[-1] if x != "parent_measurement_qwen"),)
+        CAT["OUTPUT_CLASSES"].pop("parent_measurement_qwen")
+        got = full_check(N, DECL)
+        want = ["oracle: nonblocking mapping port %s lacks the producer B4p certificate parent_measurement_qwen" % r
+                for r in ("B8.first", "B8.site")]
+        return all(x in got for x in want) and not any(x.startswith("EXCEPTION") for x in got), got[:4]
+    case("N20-03", "B4p's map evidence kind removed from both its declaration and the catalogue leaves the B8.first and "
+         "B8.site ports each refused by name", [DECL, CAT], map_kind_undeclared)
 
     def independent_audit():
         s = simulate(decisions={x: BLOCKED for x in ("D3", "D5", "D15")})

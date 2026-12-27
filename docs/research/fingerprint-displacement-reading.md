@@ -84,3 +84,5 @@ For sign and scale training: the budget on sign changes (idea I13) gets a unit. 
 | S5 on open pairs changes how PrismML's fingerprint is read | 45%, from 30% | The curve test makes pairs of different formats comparable |
 
 **Erratum (consensus 18).** The column labelled r = 1.3 (lines 24 to 30) was computed at r = 1.29; at r = 1.3 the predictions are 29.1%, 6.3%, 1.64 and 2.06 where the table shows 29.0%, 6.1%, 1.63 and 2.05. The conclusions do not change.
+
+**Erratum (consensus 21).** Line 13 ("the plain conversion's cosine of 0.79 against the theoretical 0.798 shows it"): the cosine between a group's weights and their signs is the ratio of their mean absolute value to their root mean square, which is the square root of 2/pi (0.798) for a bell-shaped group, 0.707 for a Laplace group and 0.866 for a uniform one. A value near 0.798 is compatible with bell-shaped groups but does not establish them, since other distributions give the same ratio; the Repair 23 erratum in `second-reviewer-completion-23.md` states the same limit for lines 14 to 55 and 69 to 75.

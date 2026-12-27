@@ -1,0 +1,4 @@
+exit 0; 1020 checks, 1020 passed. Static and synthetic only; no model was run.
+workflow_check.txt is the run's output: True
+workflow.json is the run's output: True
+exit 0
