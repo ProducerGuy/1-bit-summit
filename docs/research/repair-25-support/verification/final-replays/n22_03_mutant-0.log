@@ -1,0 +1,8 @@
+== ../repair-25-support/n22_03_mutant.py:0
+applied 1 edit(s)
+1030 checks, 1029 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL N22-03: a request policy issued after its own same-version preparation fault grants no retroactive retry; both families' post-issue conversion and score controls retry (the test cannot run on the tables as they stand: RuntimeError: the simulator issued a 
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

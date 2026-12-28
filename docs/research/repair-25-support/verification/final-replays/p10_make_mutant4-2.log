@@ -1,0 +1,8 @@
+== p10_make_mutant4.py:2
+applied 1 edit(s)
+1030 checks, 1029 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL FR-332: a conversion fault recorded before its request was issued is refused a retry under the later policy by a named BAD_RETRY (the post-issue control retries); the request's scored source never runs before it (the test cannot run on the tables as they 
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

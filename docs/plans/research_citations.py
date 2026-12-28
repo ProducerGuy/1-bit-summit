@@ -24,7 +24,7 @@ Three parts, two of them reviewed records:
   correction written in another record (a consensus record, a comparison)
   reaches the uses of the corrected record.
 - The disposition register `research-citation-register.json` (reviewed): one
-  row per (citing line, erratum) pair with the review outcome:
+  row per (citing line, erratum) pair with the recorded review scope and outcome:
   NOT_AFFECTED (the note says why), CORRECTED (the quote, taken from the line,
   states the corrected claim) or OPEN (the line still states the superseded
   claim; the note gives the wording needed; validation fails while any pair is
@@ -53,7 +53,7 @@ import re
 INDEX = "docs/plans/research-citation-register.json"
 AMENDMENTS = "docs/plans/research-amendments.json"
 LEDGER = "docs/plans/closure-ledger.md"
-SCHEMA = 3
+SCHEMA = 4
 # The closure ledger, generated crosswalk and reviewer prompt are not evidence
 # claims. They have their own checks.
 EXCLUDE = {"docs/plans/closure-ledger.md", "docs/plans/crosswalk.md", "docs/reviewer-prompt.md"}
@@ -114,6 +114,276 @@ REQUIRED_REPAIR23 = {
 REQUIRED_CONSENSUS21 = {
     ('docs/research/batch-9-findings.md', '## Erratum (consensus 21): the smooth map and the blend do not move the model at every step'): 'lines 130, 143, 153',
     ('docs/research/fingerprint-displacement-reading.md', '**Erratum (consensus 21).** Line 13'): 'line 13',
+}
+
+
+# Repair 25: these pre-existing reviewed cross-record targets and places are
+# independently pinned against the Repair 23 and Repair 24 registers and
+# their erratum text. A coordinated rewrite of the candidate pair table
+# cannot divert a correction away from the source that it actually corrects.
+# Identity is exact archived block text and record, not its movable line.
+# Legitimate later changes to the reviewed scopes require explicit review.
+REQUIRED_OLDER_CORRECTION_SCOPES = {
+    ('docs/research/batch-1-comparison.md',
+     '0579559482799459a0d0e2ee98c30929961888a314e97af7305dfb883b87e955'): (
+        ('docs/research/batch-1-second-reviewer.md', 'line 232'),
+        ('docs/research/batch-1-second-reviewer.md', 'line 255 and line 282 (filing)'),
+        ('docs/research/batch-1-comparison.md', 'erratum'),
+    ),
+    ('docs/research/batch-10-comparison.md',
+     '38252179f1e95c626839e42f799904d53207d2e4ac913b69fdf55138404acbc9'): (
+        ('docs/research/batch-10-second-reviewer.md', 'line 556 (filing)'),
+    ),
+    ('docs/research/batch-10-findings.md',
+     '093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6'): (
+        ('docs/research/batch-10-findings.md', 'lines 389, 398, 475'),
+        ('docs/research/batch-10-findings.md', 'lines 121, 285'),
+        ('docs/research/rulings-prompt-2.md', 'line 67'),
+    ),
+    ('docs/research/batch-10-followup-comparison.md',
+     'b882d96bef611795a1a7684901e0332e23becd647cd192324759005d746d58d9'): (
+        ('docs/research/batch-10-followup-comparison.md', 'line 44'),
+        ('docs/research/batch-10-followup-second-reviewer.md', 'line 162 (filing)'),
+    ),
+    ('docs/research/batch-11-comparison.md',
+     'dd8fb2b919ba995083591a3317fe55e31dcabad5c2cc073caaa3b872486b356b'): (
+        ('docs/research/batch-11-comparison.md', 'line 128'),
+        ('docs/research/batch-11-second-reviewer.md', 'lines 13, 58, 170, 262, 494, 498, 536 (filing)'),
+    ),
+    ('docs/research/batch-11-recovery-comparison.md',
+     'dc34729ad32d8e23aa0301b1a2cc197b64ae0351b38f2ddd7f1a78c9b0ae2916'): (
+        ('docs/research/batch-11-recovery-comparison.md', 'line 3'),
+        ('docs/research/batch-11-recovery-second-reviewer.md', 'line 3 (filing)'),
+    ),
+    ('docs/research/batch-12-recovery-comparison.md',
+     'ce2f2dd525b2c33b55758cae380c36c89717ef9708fca0f6a0d147fd13f6b481'): (
+        ('docs/research/batch-12-recovery-comparison.md', 'line 85'),
+        ('docs/research/batch-12-recovery-second-reviewer.md', 'lines 3, 7, 132, 295, 330 (filing)'),
+    ),
+    ('docs/research/batch-13-comparison.md',
+     'ba0c79a83b83b8acdbc0cb7660ed02665f0011a174a9e8eee27ab93b4cd2696a'): (
+        ('docs/research/batch-13-comparison.md', 'line 83'),
+        ('docs/research/batch-13-findings.md', 'lines 31, 32, 76 to 78, 279'),
+        ('docs/research/batch-13-comparison.md', 'lines 145, 155'),
+        ('docs/research/batch-13-second-reviewer.md', 'lines 11, 101, 147, 161, 219, 284, 318 (filing)'),
+    ),
+    ('docs/research/batch-14-comparison.md',
+     '5ca25e9718dc91bab8752808d4d611d049435114d12cbfed10a2dcda1041da6e'): (
+        ('docs/research/batch-14-comparison.md', 'line 25'),
+        ('docs/research/batch-14-comparison.md', 'line 57'),
+        ('docs/research/batch-14-comparison.md', 'lines 115, 125'),
+        ('docs/research/batch-14-second-reviewer.md', 'lines 13, 49, 108, 124 (filing)'),
+    ),
+    ('docs/research/batch-14-findings.md',
+     '03840e2de2701756aa172c6c7058ff093523b8a4a8045d34d698fe328c49cfa2'): (
+        ('docs/research/batch-14-findings.md', 'lines 23 to 25, the Qwen rows of the table at lines 97 to 99, and line 215'),
+        ('docs/research/batch-14-comparison.md', 'lines 29, 30'),
+    ),
+    ('docs/research/batch-15-comparison.md',
+     'bf258c7079179d415bd56e03b2ddb2207ea30dd1b84ef59deb2e7ce6afd4e060'): (
+        ('docs/research/batch-15-comparison.md', 'line 46'),
+        ('docs/research/batch-15-findings.md', 'line 255'),
+        ('docs/research/batch-15-comparison.md', 'line 3'),
+        ('docs/research/batch-15-second-reviewer.md', 'lines 13, 25, 82, 86, 112, 461 (filing)'),
+    ),
+    ('docs/research/batch-2-comparison.md',
+     'dbd36e500cee8fc1f73459e93060263551bfb39d4262afbe7ada6884e3ae15fb'): (
+        ('docs/research/batch-2-comparison.md', 'line 9'),
+        ('docs/research/batch-2-second-reviewer.md', 'line 10 (filing)'),
+    ),
+    ('docs/research/batch-4-comparison.md',
+     'db6b752c1d9effcfd83eb899935e9b99970759f331a303b9de5d495dc62161a2'): (
+        ('docs/research/batch-4-comparison.md', 'line 12'),
+        ('docs/research/batch-4-findings.md', 'lines 219, 236'),
+    ),
+    ('docs/research/batch-4-findings.md',
+     'e4cc2a8c967a9d85265a9d7cd8ed0975677cbe3027ce28f3489221f92c9775d5'): (
+        ('docs/research/batch-4-findings.md', 'lines 372, 375'),
+        ('docs/research/batch-4-comparison.md', 'lines 15, 50'),
+    ),
+    ('docs/research/batch-5-comparison.md',
+     'aea03acfc11db957cc899a82add80c18209a0026cae8e9c050d8966d9890e995'): (
+        ('docs/research/batch-5-comparison.md', 'line 12'),
+        ('docs/research/batch-5-second-reviewer.md', 'secondary source and number ranges (filing)'),
+    ),
+    ('docs/research/batch-5-prism-comparison.md',
+     '31df8223b6c5823cfeed65807eed0ab923c9e7cfc6a2c44f76c6c460310c2519'): (
+        ('docs/research/batch-5-prism-comparison.md', 'line 14'),
+        ('docs/research/batch-5-prism-second-reviewer.md', 'lines 86 to 89'),
+    ),
+    ('docs/research/batch-6-comparison.md',
+     'c4eef7b9f8f11996b042d01db68207f191fce649849bfa57c61b676fe3319bb4'): (
+        ('docs/research/batch-6-comparison.md', 'lines 87, 131'),
+        ('docs/research/batch-6-second-reviewer.md', 'lines 449, 457, 458, 592, 616 (filing)'),
+    ),
+    ('docs/research/batch-7-comparison.md',
+     'ff5f04aa317506325e7f30ba6bd4319c874084a995e738af2181ada78d9cdd1e'): (
+        ('docs/research/batch-7-comparison.md', 'line 79'),
+        ('docs/research/batch-7-findings.md', 'lines 15, 216, 219'),
+        ('docs/research/batch-7-findings.md', 'section 4E (line 294)'),
+        ('docs/research/batch-7-comparison.md', 'lines 7, 68, 120'),
+        ('docs/research/batch-7-comparison.md', 'lines 82, 111'),
+        ('docs/research/batch-7-second-reviewer.md', 'lines 58, 177, 629, 748, 750, 762 (filing)'),
+    ),
+    ('docs/research/batch-8-comparison.md',
+     '307fbd327e7822a4a4e5507295c30c65d060c139b7bc97fac5cf135e818c6ed1'): (
+        ('docs/research/batch-8-comparison.md', 'lines 84, 144'),
+        ('docs/research/batch-8-findings.md', 'line 108'),
+    ),
+    ('docs/research/batch-8-comparison.md',
+     '5d0c732af3b717260ca935695ccd2bc59db7f00a37b6adc5f48740cd68735d49'): (
+        ('docs/research/batch-8-comparison.md', 'line 84'),
+        ('docs/research/batch-8-findings.md', 'line 108'),
+        ('docs/research/batch-8-comparison.md', 'line 87'),
+        ('docs/research/batch-8-findings.md', 'line 201'),
+        ('docs/research/batch-8-comparison.md', 'line 60'),
+        ('docs/research/batch-8-findings.md', 'line 173'),
+        ('docs/research/batch-8-second-reviewer.md', 'lines 3, 189, 581, 583, 600 (filing)'),
+    ),
+    ('docs/research/batch-9-comparison.md',
+     'e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b'): (
+        ('docs/research/batch-9-comparison.md', 'line 65'),
+        ('docs/research/batch-9-comparison.md', 'line 69 (section 4C)'),
+        ('docs/research/batch-9-comparison.md', 'line 71'),
+        ('docs/research/batch-9-comparison.md', 'line 85'),
+        ('docs/research/batch-9-comparison.md', 'line 79'),
+        ('docs/research/batch-9-second-reviewer.md', 'lines 7, 50, 634 (filing)'),
+    ),
+    ('docs/research/consensus-11.md',
+     '56cdea1c02295cd5ec03b11e2cefec94a06893171d5a6afc0901f640a9a02105'): (
+        ('docs/research/consensus-11.md', 'line 5'),
+        ('docs/research/integration-review-bfb09c9-second-reviewer.md', 'support folder'),
+    ),
+    ('docs/research/consensus-11.md',
+     'dfe1a1c01b7eb381a0ce0f33c2c6a6e46cf14b60b58835868205097cdd83e26e'): (
+        ('docs/research/integration-review-bfb09c9-second-reviewer.md', 'support paths (filing)'),
+        ('docs/research/integration-review-bfb09c9-second-reviewer.md', 'line 33'),
+    ),
+    ('docs/research/consensus-12.md',
+     '75be7ffe5d67858bd9b3ae48d23152f74725fbc0156dabf9f1b34ab0ecbb5f18'): (
+        ('docs/research/integration-review-2f69277-second-reviewer.md', 'support paths and guide (filing)'),
+        ('docs/research/consensus-12.md', 'line 15'),
+        ('docs/research/integration-review-2f69277-second-reviewer-support/README.md', 'line 3'),
+    ),
+    ('docs/research/consensus-13.md',
+     'de80d8044e734dc7b98808622e6a024f55a38021c579950ade24f1dabc618eee'): (
+        ('docs/research/integration-review-eb08246-second-reviewer.md', 'support paths, guide and line 173'),
+        ('docs/research/consensus-13.md', 'replay counts'),
+    ),
+    ('docs/research/consensus-14.md',
+     '0a89e44e2a96ccafe11fb92f4bb8a0be5d9266ff5ed448807648de14db83b120'): (
+        ('docs/research/consensus-14.md', 'line 5'),
+        ('docs/research/integration-review-e4632b6-second-reviewer.md', 'support folder'),
+    ),
+    ('docs/research/consensus-14.md',
+     '227bbd39ea836b379dbe21b7daf0b8e12521b2fd2db238e8651b6dc82ae533c9'): (
+        ('docs/research/integration-review-e4632b6-second-reviewer.md', 'support paths (filing)'),
+        ('docs/research/consensus-14.md', 'line 18 and replay counts'),
+    ),
+    ('docs/research/consensus-15.md',
+     '7db74c7714017db33c6626027c26f428e9a9d077bb125fc2619199334ddb635f'): (
+        ('docs/research/integration-review-2b435e9-second-reviewer.md', 'support paths (filing)'),
+        ('docs/research/consensus-15.md', 'replay counts'),
+    ),
+    ('docs/research/consensus-16.md',
+     'f0c7de7eb4badaa3b0fa65aeb36bbc8c0cf6168b49fd0a74a863a749b9440bfc'): (
+        ('docs/research/integration-review-8ba2b07-second-reviewer.md', 'support paths (filing)'),
+        ('docs/research/consensus-16.md', 'verification claims'),
+    ),
+    ('docs/research/consensus-17.md',
+     '9e915f6765cbe843c886303a73586b08457c0a76838001d2923bbe0b9e76a4a7'): (
+        ('docs/research/integration-review-64e1945-second-reviewer.md', 'support paths, lines 22, 229, 297'),
+        ('docs/research/integration-review-64e1945-second-reviewer-support/full_read/full_read_findings.md', 'line 67'),
+        ('docs/research/consensus-17.md', 'line 79 and verification claims'),
+    ),
+    ('docs/research/consensus-2.md',
+     '6aaf4188cebb7026518dd5f5a2e5509e59da8079f2f179255aef45260a5a5d82'): (
+        ('docs/research/contest-response-second-reviewer.md', 'line 37'),
+        ('docs/research/contest-response-second-reviewer.md', 'line 140'),
+        ('docs/research/contest-response-second-reviewer.md', 'line 165'),
+        ('docs/research/contest-response-second-reviewer.md', 'lines 15 to 169 (filing)'),
+    ),
+    ('docs/research/consensus-3.md',
+     '4e085c708243e9f33089661eaf97957bd2c4c6f7df540504e14ca8a7da57ef80'): (
+        ('docs/research/readiness-review-second-reviewer.md', 'line 156 (filing)'),
+    ),
+    ('docs/research/consensus-4.md',
+     '6be70db25e908a037ad1d3973a050d24fe26671c1046852a7eb337f2ec07f1ba'): (
+        ('docs/research/decision-review-second-reviewer.md', 'line 45'),
+    ),
+    ('docs/research/consensus-6.md',
+     '2836e20877ef698f7e7bdf3e9d0387b3541d4421b985b692c81da0de12614017'): (
+        ('docs/research/consensus-5-review-second-reviewer.md', 'lines 35, 121 (filing)'),
+    ),
+    ('docs/research/consensus-7.md',
+     '93603b92b656598eb57a63bddb8835ffa4dc65f88f0bc25ebab50dc1cc9c5452'): (
+        ('docs/research/adversarial-audit-second-reviewer.md', 'lines 11, 35, 37, 342, 344, 353, 506 to 512'),
+    ),
+    ('docs/research/consensus-8.md',
+     'dca76d751f9e2d58237cda0b4327c4afa9bf0c4729a831456459b5eb6bfb5839'): (
+        ('docs/research/integration-review-74d9b2c-second-reviewer.md', 'support files (filing)'),
+    ),
+    ('docs/research/consensus-9.md',
+     'a597696f1a614b67cf5be0354b87fbcbb310793095814ab2b7db2997154885aa'): (
+        ('docs/research/consensus-9.md', 'lines 5, 18'),
+        ('docs/research/integration-review-d47cbc8-second-reviewer.md', 'support folder'),
+    ),
+    ('docs/research/integration-review-2b435e9-second-reviewer-support/replay/README.md',
+     '1fdb28f429b7b44ed7c365e5dc667bb6b0b6ea3245e3b67457ce7e016353a730'): (
+        ('docs/research/integration-review-2b435e9-second-reviewer-support/replay/README.md', 'lines 5, 9'),
+        ('docs/research/consensus-15.md', 'line 77'),
+    ),
+    ('docs/research/integration-review-64e1945-second-reviewer.md',
+     'ed352c0a934303c1fa80412a957c8194eea6953399bbabcb1646b2291c465674'): (
+        ('docs/research/integration-review-64e1945-second-reviewer.md', 'line 297'),
+        ('docs/research/integration-review-64e1945-second-reviewer-support/full_read/full_read_findings.md', 'line 67'),
+    ),
+    ('docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md',
+     '7fe9aac2faa2e0483c77b37bc71473892643fe3be5466c14a437079acfe61084'): (
+        ('docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md', 'line 7'),
+        ('docs/research/consensus-14.md', 'line 89'),
+    ),
+    ('docs/research/plan-review-comparison.md',
+     '591c57a41647d495de04be16ad2add3e37e93b5e560058b9ab36d3ec6f3eb67a'): (
+        ('docs/research/plan-review-comparison.md', 'section 6'),
+        ('docs/research/plan-review-second-reviewer.md', 'lines 9, 549, 581, 582'),
+        ('docs/research/revised-plan-review-second-reviewer.md', 'line 292'),
+        ('docs/research/contest-response-second-reviewer.md', 'line 165'),
+        ('docs/research/plan-review-second-look.md', 'lines 5, 15, 72, 159 (filing)'),
+    ),
+    ('docs/research/repair-19-support/prior-review/README.md',
+     '182cb9af4cb4f21a5dc20d04d3a18efdc11877f889b0c3fcdb9349370093bf7f'): (
+        ('docs/research/repair-19-support/prior-review/README.md', 'cited logs and code_obligations.py'),
+        ('docs/research/integration-review-5a4a999-second-reviewer.md', 'line 33'),
+    ),
+    ('docs/research/rulings-2-comparison.md',
+     'c6f8d0dbd8a8848008ae9df77d39031a2a1b06278673b172fb6853d230ce5936'): (
+        ('docs/research/rulings-2-second-reviewer.md', 'line 340'),
+        ('docs/research/rulings-2-comparison.md', 'line 58'),
+        ('docs/research/rulings-2-comparison.md', 'lines 75, 160'),
+        ('docs/research/rulings-2-first-reviewer.md', 'lines 151, 152'),
+    ),
+    ('docs/research/second-reviewer-repair-19.md',
+     '1f5712105dc92e96a1c56a78b1d03ec77e74f2057990237a687b05f723ecc018'): (
+        ('docs/research/second-reviewer-repair-19.md', 'support tests'),
+        ('docs/research/repair-19-support/architecture-evidence.md', 'support-test invocation'),
+    ),
+    ('docs/research/second-reviewer-repair-19.md',
+     '893594ad8ca1a2a06cb008fec04b91ca74235ac764708fd6bc770bb6ca99ed30'): (
+        ('docs/research/second-reviewer-repair-19.md', 'sections 5, 6'),
+        ('docs/research/repair-19-support/final-narrative-wiring-read.md', 'lines 3, 30'),
+    ),
+}
+
+REQUIRED_REPAIR25 = {
+    ('docs/research/batch-9-findings.md', '## Erratum (Repair 25): further omitted first-update claims'):
+        'lines 11, 77, 79, 81, 82, 86, 90, 95, 114, 127, 128, 148, 149, 150, 342, 353',
+    ('docs/research/batch-5-prism-comparison.md',
+     '## Erratum (Repair 25): the PRISM comparison does not identify a training history'):
+        'lines 41, 276, 295, 299, 308, 312',
+    ('docs/research/plan-sections-1a-1b-2026-12-26.md',
+     '## Erratum (Repair 25): line 14, the parent starts'):
+        'line 14',
 }
 
 
@@ -470,7 +740,7 @@ CITATION_KEYS = {"file", "line", "heading", "sha256", "occurrence", "text", "con
 AMENDMENT_KEYS = {"research", "line", "end", "sha256", "context_sha256", "text", "corrects", "stale"}
 CORRECTS_KEYS = {"record", "place", "statement"}
 PAIR_KEYS = {"file", "line", "citation_sha256", "occurrence", "research", "erratum_line", "erratum_sha256",
-             "via", "outcome", "note", "quote"}
+             "via", "review_scope_sha256", "outcome", "note", "quote"}
 BINDING_KEYS = {"id", "research", "erratum_sha256", "reuses", "scope"}
 
 
@@ -542,6 +812,113 @@ def check_amendments(root, amendments):
     return list(seen.values())
 
 
+def reviewed_pair_scope(citation, erratum):
+    """The approval's recorded semantic context, distinct from line identity.
+
+    Position-only changes may carry review only when the surrounding context,
+    heading, source routing and reviewed correction scope all remain identical.
+    This guards accidental stale carry, not deliberately fabricated reviews.
+    """
+    scope = {"citation_heading": citation["heading"],
+             "citation_context": citation["context_sha256"],
+             "citation_targets": citation["research"],
+             "source_numbers": citation["source_numbers"],
+             "erratum_context": erratum["context_sha256"],
+             "corrects": erratum["corrects"], "stale": erratum["stale"]}
+    return digest(encode(json.dumps(scope, ensure_ascii=False, sort_keys=True,
+                                    separators=(",", ":"))))
+
+
+def check_correction_scopes(errata):
+    """Canonical reviewed scopes, checked before jointly regenerated pairs.
+
+    Existing named scope refusals retain their original code; the older
+    corrections have their own name because they need not be ledger-bound.
+    """
+    lookup = {(e["research"], e["sha256"]): e for e in errata}
+    for identity, scope in sorted(REQUIRED_OLDER_CORRECTION_SCOPES.items()):
+        entry = lookup.get(identity)
+        if entry is None or tuple((c["record"], c["place"]) for c in entry["corrects"]) != scope:
+            raise FR330Error("FR330_REVIEWED_CORRECTION_SCOPE", f"{identity[0]}:{identity[1]}")
+    pinned = {
+        ("docs/research/second-reviewer-repair-22.md",
+         "## Erratum (Repair 22): batch-3-findings.md line 244, embedding/output precision"):
+            ("docs/research/batch-3-findings.md", "line 244"),
+        **{("docs/research/second-reviewer-completion-23.md", "## Erratum (Repair 23): " + subject): scope
+           for subject, scope in REQUIRED_REPAIR23.items()},
+        **{(record, marker): (record, place)
+           for (record, marker), place in (REQUIRED_CONSENSUS21 | REQUIRED_REPAIR25).items()},
+    }
+    for (record, marker), scope in sorted(pinned.items()):
+        matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+        if not matches:
+            raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
+        if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [scope]:
+            raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
+
+    i, record, marker, place = REQUIRED_REPAIR25_NODA
+    matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+    if not matches:
+        raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+    if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place), REQUIRED_REPAIR25_NODA_COMPARISON]:
+        raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
+
+    i, record, marker, scope = REQUIRED_REPAIR25_MIRROR
+    matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+    if not matches:
+        raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+    if len(matches) != 1 or tuple((c["record"], c["place"]) for c in matches[0]["corrects"]) != scope:
+        raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
+
+
+    i, record, marker, place = REQUIRED_REPAIR25_DISCQUANT
+    matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+    if not matches:
+        raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+    if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place)]:
+        raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
+
+
+    i, record, marker, place = REQUIRED_REPAIR25_BATCH3_COMPARISON
+    matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+    if not matches:
+        raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+    if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place)]:
+        raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
+
+
+# N22-02 also corrects the related H8 theorem extrapolation and its actual
+# historical source: a fractional-coordinate bound is not a flip bound.
+REQUIRED_REPAIR25_DISCQUANT = (
+    "N22-02", "docs/research/batch-3-findings.md",
+    "## Erratum (Repair 25): line 161, DiscQuant fractional-coordinate bound", "line 161"
+)
+
+
+# N22-04 binds the missed parallel comparison claim, without duplicating the
+# already mandatory Repair 22 correction to the findings line 244.
+REQUIRED_REPAIR25_BATCH3_COMPARISON = (
+    "N22-04", "docs/research/batch-3-comparison.md",
+    "## Erratum (Repair 25): line 65, on-policy matrix precision", "line 65"
+)
+
+# The N22-02 repair of S35's optimizer, scope and inconsistent tables is a
+# separate closure-ledger obligation, bound to every routed reuse.
+REQUIRED_REPAIR25_NODA = (
+    "N22-02", "docs/research/batch-6-findings.md",
+    "## Erratum (Repair 25): compensation optimizer and table scope",
+    "lines 13, 16, 95, 126, 173, 174, 181, 183, 184, 188, 214, 226"
+)
+REQUIRED_REPAIR25_NODA_COMPARISON = ("docs/research/batch-6-comparison.md", "lines 34, 133")
+
+REQUIRED_REPAIR25_MIRROR = (
+    "N22-02", "docs/research/batch-6-findings.md",
+    "## Erratum (Repair 25): mirror theorem and local-step scope",
+    (("docs/research/batch-6-findings.md", "lines 12, 48, 136, 137, 138, 139, 140, 151, 376, 377"),
+     ("docs/research/batch-6-comparison.md", "lines 7, 29, 104, 116, 134, 149"))
+)
+
+
 def expected_pairs(citations, errata):
     by_record = defaultdict(list)
     for e in errata:
@@ -556,7 +933,8 @@ def expected_pairs(citations, errata):
         for (er, eh), via in hits.items():
             e = next(x for x in by_record[next(iter(via))] if x["research"] == er and x["sha256"] == eh)
             pairs[(row["file"], row["sha256"], row["occurrence"], er, eh)] = {
-                "line": row["line"], "erratum_line": e["line"], "via": sorted(via), "text": row["text"], "erratum": e}
+                "line": row["line"], "erratum_line": e["line"], "via": sorted(via), "text": row["text"],
+                "erratum": e, "review_scope_sha256": reviewed_pair_scope(row, e)}
     return pairs
 
 
@@ -581,6 +959,8 @@ def validate(root, register, amendments, required=None):
         diff = sorted(now ^ have)[:8]
         raise FR330Error("FR330_CITATION_DRIFT", f"review the candidate index, do not auto-approve; first differences {diff}")
     errata = check_amendments(root, amendments)
+    if required is None or required is REQUIRED:
+        check_correction_scopes(errata)
     expected = expected_pairs(current, errata)
     got = {}
     for row in register["disposition"]:
@@ -589,7 +969,7 @@ def validate(root, register, amendments, required=None):
         if not (is_str(row["file"]) and is_int(row["line"]) and is_str(row["citation_sha256"]) and is_int(row["occurrence"])
                 and row["occurrence"] >= 1 and is_str(row["research"]) and is_int(row["erratum_line"])
                 and is_str(row["erratum_sha256"]) and is_strs(row["via"]) and is_str(row["outcome"])
-                and is_str(row["note"]) and is_str(row["quote"])):
+                and is_str(row["review_scope_sha256"]) and is_str(row["note"]) and is_str(row["quote"])):
             raise FR330Error("FR330_DISPOSITION_TYPE", f"{row.get('file')}:{row.get('line')}")
         key = (row["file"], row["citation_sha256"], row["occurrence"], row["research"], row["erratum_sha256"])
         if key in got: raise FR330Error("FR330_PAIR_DUPLICATE", f"{row['file']}:{row['line']} x {row['research']}:{row['erratum_line']}")
@@ -609,6 +989,8 @@ def validate(root, register, amendments, required=None):
         where = f"{row['file']}:{row['line']} x {row['research']}:{row['erratum_line']}"
         if row["outcome"] not in OUTCOMES or not row["note"].strip():
             raise FR330Error("FR330_UNREVIEWED", f"{where} outcome {row['outcome']!r}")
+        if row["review_scope_sha256"] != exp["review_scope_sha256"]:
+            raise FR330Error("FR330_DISPOSITION_CONTEXT", f"{where}: reviewed scope changed")
         if row["outcome"] == "NOT_AFFECTED":
             if row["quote"]: raise FR330Error("FR330_QUOTE", f"{where}: NOT_AFFECTED carries no quote")
         elif not row["quote"] or row["quote"] not in exp["text"]:
@@ -699,13 +1081,48 @@ def check_bindings(root, bindings, errata, expected, required):
             if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [scope]:
                 raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
 
-        for (record, marker), place in sorted(REQUIRED_CONSENSUS21.items()):
+        for (record, marker), place in sorted((REQUIRED_CONSENSUS21 | REQUIRED_REPAIR25).items()):
             matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
             selected = {("N20-05", e["research"], e["sha256"]) for e in matches}
             if not selected or not selected <= got:
                 raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
             if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place)]:
                 raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
+
+
+        i, record, marker, place = REQUIRED_REPAIR25_NODA
+        matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+        selected = {(i, e["research"], e["sha256"]) for e in matches}
+        if not selected or not selected <= got:
+            raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+        if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place), REQUIRED_REPAIR25_NODA_COMPARISON]:
+            raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
+
+        i, record, marker, scope = REQUIRED_REPAIR25_MIRROR
+        matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+        selected = {(i, e["research"], e["sha256"]) for e in matches}
+        if not selected or not selected <= got:
+            raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+        if len(matches) != 1 or tuple((c["record"], c["place"]) for c in matches[0]["corrects"]) != scope:
+            raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
+
+
+        i, record, marker, place = REQUIRED_REPAIR25_DISCQUANT
+        matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+        selected = {(i, e["research"], e["sha256"]) for e in matches}
+        if not selected or not selected <= got:
+            raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+        if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place)]:
+            raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
+
+
+        i, record, marker, place = REQUIRED_REPAIR25_BATCH3_COMPARISON
+        matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+        selected = {(i, e["research"], e["sha256"]) for e in matches}
+        if not selected or not selected <= got:
+            raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+        if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place)]:
+            raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
 
 
 def check(root):
@@ -768,11 +1185,13 @@ def candidate(root, prior_register=None, prior_amendments=None):
         # silently reauthorize its stale citation dispositions.
         if o and (old_scopes.get(key[:3]) != new_scopes[key[:3]]
                   or o["via"] != exp["via"]
-                  or key[3:] not in unchanged_reviewed_errata):
+                  or key[3:] not in unchanged_reviewed_errata
+                  or o.get("review_scope_sha256") != exp["review_scope_sha256"]):
             o = None
         rows.append({"file": key[0], "line": exp["line"], "citation_sha256": key[1], "occurrence": key[2],
                      "research": key[3], "erratum_line": exp["erratum_line"], "erratum_sha256": key[4],
-                     "via": exp["via"], "outcome": o["outcome"] if o else PENDING,
+                     "via": exp["via"], "review_scope_sha256": exp["review_scope_sha256"],
+                     "outcome": o["outcome"] if o else PENDING,
                      "note": o["note"] if o else "", "quote": o["quote"] if o else ""})
     reg = {"schema": SCHEMA, "citations": cites, "disposition": rows,
            "notice": (prior_register or {}).get("notice", "UNREVIEWED candidate")}

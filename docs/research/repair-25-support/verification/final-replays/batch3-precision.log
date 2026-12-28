@@ -1,0 +1,8 @@
+authentic control {'citations': 463, 'errata': 163, 'pairs': 3050, 'outcomes': {'CORRECTED': 199, 'NOT_AFFECTED': 2851}, 'bindings': 41}
+source witnesses: batch 2 lines 111/121; historical claims at findings 244 and comparison 65 retained; prior correction intact
+I14 routes to both corrected records and retains explicit 4-bit scope
+new binding removed while prior one stays FR330_LEDGER_CORRECTION_MISSING expected FR330_LEDGER_CORRECTION_MISSING
+scope shifted away from line 65 FR330_LEDGER_CORRECTION_SCOPE expected FR330_LEDGER_CORRECTION_SCOPE
+one required route removed FR330_LEDGER_REUSE_MISSING expected FR330_LEDGER_REUSE_MISSING
+reintroduced comparison claim with false approvals FR330_STALE_CLAIM expected FR330_STALE_CLAIM
+N22-04 CASES BAD: 0

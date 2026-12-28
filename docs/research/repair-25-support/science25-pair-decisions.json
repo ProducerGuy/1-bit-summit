@@ -1,0 +1,849 @@
+[
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-8-comparison.md",
+      "307fbd327e7822a4a4e5507295c30c65d060c139b7bc97fac5cf135e818c6ed1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the two-harness gap as three benchmarks, or only BFCL and HumanEval+ as open.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-8-comparison.md",
+      "5d0c732af3b717260ca935695ccd2bc59db7f00a37b6adc5f48740cd68735d49"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state six benchmarks agreeing within 1.5 points, a displacement growth other than 13.4% to 29.4%, the 0.8B study's 14% as sign reversals, or the batch-8 filing notes.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-8-findings.md",
+      "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "P3 records a measured compensating-start proxy and planned comparison; it does not claim the BWLA/ternary 32B versus 1.7B contrast holds size fixed.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-8-findings.md",
+      "b2dc5cc6ba9ae1db2e8d984adc4c0836d96a489554c78fce63d79e51f7510586"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the two-harness gap as BFCL, IFEval and HumanEval+ alone.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-8-findings.md",
+      "c8ac362e7ca6086688fbc3de2023ad07c75b10bade0bffc5ccb3a0d5e44c9868"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the released file's small-weight signs as re-chosen by training or free to re-choose, or the 74%-to-76% raise resting on that reading.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-8-findings.md",
+      "e480e3c98291bc6b3a98f3d7bb43fa1fba3b5ff0ff6843bad13ea72f3bde1400"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state six benchmarks agreeing within 1.5 points or a displacement growth other than 13.4% to 29.4%.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-9-comparison.md",
+      "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the unclipped flip price as the legal-scale cost.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-9-comparison.md",
+      "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-9-findings.md",
+      "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-9-findings.md",
+      "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the one-neuron isolated-solutions result as a finding about many-layer models, the released file as a trained sign pattern, or the 76%-to-78% raise resting on it.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-9-findings.md",
+      "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state 0.46 bits or 89% in the section 4D counting argument.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-9-findings.md",
+      "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state that Spectra's two-to-three-level gap shrinks with size, or the opening timing of RaBiT v3, PBBQ and arXiv 2611.01564.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-9-second-reviewer.md",
+      "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state AF1's Gemma3-4B-it ratio.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/second-reviewer-completion-23.md",
+      "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "P3 defines a cap on sign crossings, scale-only first stage and lack of proof transfer. A cap is not a promise that signs move.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-6-comparison.md",
+      "c4eef7b9f8f11996b042d01db68207f191fce649849bfa57c61b676fe3319bb4"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state 3.16 bits for three levels at oversampling 2 (it is 3.17), or the batch-6 filing note.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-6-findings.md",
+      "072689ece1704c00ed20fcba079de9ddd78af5c70f234d90822b41a53f7bdc6a"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state layer-by-layer fitting as three orders of magnitude worse, or 0.012 bits for the three vectors.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-9-comparison.md",
+      "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the unclipped flip price as the legal-scale cost.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-9-comparison.md",
+      "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b"
+    ],
+    "outcome": "CORRECTED",
+    "note": "H20 states the bound as a squared distance and uses the exact projection and certificate the erratum names; no flip direction or 1.22/2.12 figure.",
+    "quote": "the squared distance to c sign(w) in the continuous-scale relaxation is at most 128 c^2 minus r^2"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-9-findings.md",
+      "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-9-findings.md",
+      "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the one-neuron isolated-solutions result as a finding about many-layer models, the released file as a trained sign pattern, or the 76%-to-78% raise resting on it.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-9-findings.md",
+      "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state 0.46 bits or 89% in the section 4D counting argument.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-9-findings.md",
+      "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state that Spectra's two-to-three-level gap shrinks with size, or the opening timing of RaBiT v3, PBBQ and arXiv 2611.01564.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-9-second-reviewer.md",
+      "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state AF1's Gemma3-4B-it ratio.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/consensus-17.md",
+      "9e915f6765cbe843c886303a73586b08457c0a76838001d2923bbe0b9e76a4a7"
+    ],
+    "outcome": "CORRECTED",
+    "note": "H20 cites the FP16 cage witness at its filed path under full_read/research_b_support/, as the erratum corrects.",
+    "quote": "full_read/research_b_support/cage_certificate_fp16.py"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/integration-review-64e1945-second-reviewer.md",
+      "ed352c0a934303c1fa80412a957c8194eea6953399bbabcb1646b2291c465674"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state PLAN line 17 as the single-place sentence.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/second-reviewer-completion-23.md",
+      "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The cage plan states teacher loss and gradient initially zero and exact constrained geometry. The check at first binding is a synthetic fixture, not a promise of accepted optimizer flips; it makes no general sign-budget movement guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-10-comparison.md",
+      "38252179f1e95c626839e42f799904d53207d2e4ac913b69fdf55138404acbc9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state anything of the batch-10 return's filing note (a name replaced by a role).",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-10-figures-comparison.md",
+      "40f3a9c2e49a31a246a56f0cacae8d99f5ee0c571dbb4c748e27c47659ecde46"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state line 136's 'within 15%' as a bound (it is a spread).",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-10-figures-comparison.md",
+      "4a072725010677ab0df34d570eedec85d863bc8026d4bd5817a3117631a9d015"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the equation 31 row's withdrawn last clause (that the printed gradient's error shrinks with layer size, or that the 0.07% measures a real checkpoint).",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-10-findings.md",
+      "093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the 74.5% six-benchmark retention as a ten-benchmark figure or the mixed Liquid AI distillation ranges.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-10-followup-comparison.md",
+      "b882d96bef611795a1a7684901e0332e23becd647cd192324759005d746d58d9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the 0.6% weight change (corrected to 0.54%) or the follow-up's filing note.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-10-followup-second-reviewer.md",
+      "1b11e3b31b08c51c4a1fb2c248d1eccbb7561862dd940d159ecc9539fe6921ad"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the 20.85-point retention figure (it is 20.84).",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-10-second-reviewer.md",
+      "8621f199050583da94c289feb40bac1b58c03868bb85841a75c4aab2d2dc3317"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "I24's norm/cap closure holds at group size 128; it does not assert every width divides 128.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-10-second-reviewer.md",
+      "8f9538f0408c521104165fb89741750eb04f46472de48d8687c5fb9d76c23ca9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the section 5A header snippet as a validator or adoptable unmodified.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-10-second-reviewer.md",
+      "a85054d3faee7d73a669292cd5ba99e8e302e8182214b869c7ccef93cb21d5f3"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state DF-SSM's gross bits per weight as 1.66 (it is 1.65).",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-9-comparison.md",
+      "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the unclipped flip price as the legal-scale cost.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-9-comparison.md",
+      "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b"
+    ],
+    "outcome": "CORRECTED",
+    "note": "I24 points to the exact projection of N15-06 (PLAN H20, cage_projection_check.py) and a certificate on the squared distance, as the erratum corrects.",
+    "quote": "a closing certificate on the squared distance"
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-9-findings.md",
+      "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-9-findings.md",
+      "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the one-neuron isolated-solutions result as a finding about many-layer models, the released file as a trained sign pattern, or the 76%-to-78% raise resting on it.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-9-findings.md",
+      "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state 0.46 bits or 89% in the section 4D counting argument.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-9-findings.md",
+      "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state that Spectra's two-to-three-level gap shrinks with size, or the opening timing of RaBiT v3, PBBQ and arXiv 2611.01564.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-9-second-reviewer.md",
+      "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state AF1's Gemma3-4B-it ratio.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/second-reviewer-completion-23.md",
+      "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "I24 references CEWT and LFM tensor group geometry, not the tied-vocabulary precision or training participation.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/second-reviewer-completion-23.md",
+      "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "I24's fixed-norm closing identity is a static feasible-set equality; its fixed-corner limitation does not rely on the capped sign-budget movement guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-1-findings.md",
+      "30c195368dd345050c13db60009598d59a9690bad743d025d6cc31c68b4fd6b9"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The premise required to extrapolate the binary start result is expressly unknown.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-1-findings.md",
+      "b6093ad027a698b10b807910a14cf11fc3d96f4e77ea5bb8b29857b3fe3919d2"
+    ],
+    "outcome": "CORRECTED",
+    "note": "Combined discussion qualifies the many-layer hypothesis and training history and keeps the joint odds open; no group distribution, universal knowledge or unique scale recipe asserted.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-2-findings.md",
+      "0aae93f0547ecee2f62d89c27d409c7b2b285dbe856ec2f449e97fe025dcff3a"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The combined historical forecast paragraph describes sign training and the stated supports, not M1/S4 failure categories or the compensating-start node.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-2-findings.md",
+      "79d6b684b080c806146fb23c390fef48c0191aea352d30090d44044b3cc97d58"
+    ],
+    "outcome": "CORRECTED",
+    "note": "Combined discussion qualifies the many-layer hypothesis and training history and keeps the joint odds open; no group distribution, universal knowledge or unique scale recipe asserted.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-2-findings.md",
+      "80d07073b70399451caaa7910c0b3d9bd2abe11abcbf0b4b5aaa6b8563eb9f02"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No MBPP retention ratio is quoted in this paragraph.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-2-findings.md",
+      "c5a628fe1e045311f542331c4953fe500c201cad2bdd3e08e67cf3345771a60c"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The paragraph does not assign invalidity from below-chance scores or identify a repair from a margin.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-3-findings.md",
+      "5a597b8bc42249e2e132f07948ac25764e5ac56fc4512b739f99e13034370092"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The paragraph does not state the flip-mass scale ratios or use the disputed 65/67 forecast as a newly inferred estimate.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-3-findings.md",
+      "c148dbae096c2a17cb468f549578b8730b8b19f75f560b0ca10b4c7dbd4f784a"
+    ],
+    "outcome": "CORRECTED",
+    "note": "A matching snapshot is not an observed training trajectory.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-3-findings.md",
+      "e7c898fa698e9c72a6fd121c5dbc18d216bce92a0247d39aac721585020524ef"
+    ],
+    "outcome": "CORRECTED",
+    "note": "Combined discussion qualifies the many-layer hypothesis and training history and keeps the joint odds open; no group distribution, universal knowledge or unique scale recipe asserted.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-4-comparison.md",
+      "bf84694f9ecdd7a2225fb7282475c6ef55c4c5a6d47ec045bf1ddea963dd9b3d"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No block substitution is interpreted causally, and no algebraic folding is used here.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-4-comparison.md",
+      "db6b752c1d9effcfd83eb899935e9b99970759f331a303b9de5d495dc62161a2"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No QuEST spread is quoted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-4-findings.md",
+      "219576c215c59b9faba3746b64ec664d22f303b51d3cde68968bac9793a81bed"
+    ],
+    "outcome": "CORRECTED",
+    "note": "This adopts the fingerprint's hypothesis status instead of identifying an original cause.",
+    "quote": "motivating a controlled sign-search hypothesis, not a free-choice guarantee"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-4-findings.md",
+      "3f5eae4776e10d6d1967a8f220e2c671450ea145dbc76c5861ed3b383cc6feb2"
+    ],
+    "outcome": "CORRECTED",
+    "note": "Combined discussion qualifies the many-layer hypothesis and training history and keeps the joint odds open; no group distribution, universal knowledge or unique scale recipe asserted.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-4-findings.md",
+      "50d81f9fd93fc821ed3411ccee5a2521f450b6bc61283fd07159981dc6757e7f"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No larger-teacher trend or QuEST spread is stated.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-4-findings.md",
+      "cb67df62db9dbe6ff5a93815bc5fe627264ce9b1947506a86f7c3d3ca16a931e"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The extrapolation remains a hypothesis; no folding exactness or uniquely required repair asserted.",
+    "quote": "which motivates, but does not establish, the many-layer hypothesis"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-4-findings.md",
+      "e4cc2a8c967a9d85265a9d7cd8ed0975677cbe3027ce28f3489221f92c9775d5"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The paragraph does not establish bit-identical symmetry from real arithmetic.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-4-pair-search-comparison.md",
+      "34d681f5026a55010765f38899a3b539dc4188ff7df481fadd78a899438a6a4f"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No block-location result or cause of Boole's score difference is claimed.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-8-comparison.md",
+      "307fbd327e7822a4a4e5507295c30c65d060c139b7bc97fac5cf135e818c6ed1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No list or number of differing benchmark outcomes is quoted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-8-comparison.md",
+      "5d0c732af3b717260ca935695ccd2bc59db7f00a37b6adc5f48740cd68735d49"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No count of agreeing benchmark scores, displacement growth or sign-reversal rate from the ternary 0.8B study is quoted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-8-findings.md",
+      "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The retained and withdrawn forecast supports explicitly concern endpoint sign agreement and PV-Tuning, not the extra signed-scale optimizer identification or unmatched-size BWLA comparison.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-8-findings.md",
+      "b2dc5cc6ba9ae1db2e8d984adc4c0836d96a489554c78fce63d79e51f7510586"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No taskwise share of the 4.09 point gap is claimed.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-8-findings.md",
+      "c8ac362e7ca6086688fbc3de2023ad07c75b10bade0bffc5ccb3a0d5e44c9868"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The near-coin signs motivate a controlled hypothesis without identifying free signs or a procedure.",
+    "quote": "motivating a controlled sign-search hypothesis, not a free-choice guarantee"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-8-findings.md",
+      "e480e3c98291bc6b3a98f3d7bb43fa1fba3b5ff0ff6843bad13ea72f3bde1400"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No benchmark agreement count or displacement magnitude rate is used.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-9-comparison.md",
+      "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No covariance projection formula is stated.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-9-comparison.md",
+      "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No flip-price sign, cage projection distance, or tied bit-budget figure is stated.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-9-findings.md",
+      "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-9-findings.md",
+      "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The next clause explicitly calls the many-layer extrapolation a hypothesis and does not identify the released pattern as trained.",
+    "quote": "for one neuron with sign weights almost every solution is isolated and training finds rare connected ones"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-9-findings.md",
+      "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No information-bound or raw-bit information fraction is quoted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-9-findings.md",
+      "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No Spectra ratios or paper acquisition order claimed.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-9-second-reviewer.md",
+      "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No AF1 Gemma teacher-relative retention is quoted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/second-reviewer-completion-23.md",
+      "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Forecast narrative treats the sign search as a hypothesis, distinguishes latent-margin settings and does not guarantee an update or use an equal-scale displacement conversion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/second-reviewer-repair-22.md",
+      "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This paragraph withholds a fresh joint probability, refers to the historical I14 on-policy judgment, and distinguishes sign endpoint hypotheses from an identified history. It does not assign the on-policy study unconverted embedding/output or treat it as a strict-format result; its dated forecasts are not changed by the new precision correction.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      21,
+      "docs/research/batch-4-pair-search-comparison.md",
+      "34d681f5026a55010765f38899a3b539dc4188ff7df481fadd78a899438a6a4f"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The Boole and PrismML published percentages are attributed to their maker's own run, not a causal block damage diagnosis.",
+    "quote": ""
+  }
+]

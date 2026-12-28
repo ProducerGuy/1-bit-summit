@@ -65,3 +65,7 @@ Nothing blocks the current research. The owner's decisions are recorded in `docs
 5. Proof tests, only for candidates the document ranks, each run by a low-cost agent from a written specification.
 
 A test runs only when the document states which milestone it moves, what each outcome changes, and why reading cannot answer it.
+
+## Erratum (Repair 25): line 14, the parent starts
+
+The dated row for matching PrismML binary says the two published starts at the parent move from the first step. The `batch-9-findings.md` Repair 25 erratum qualifies the claim: exact parent parity under pure deterministic teacher KL yields zero loss gradient; a cage stays unchanged until an imposed constraint actually engages, and a stationary smooth map or unchanged schedule need not move a weight. These candidate schedules permit movement, not a universal first-update guarantee. Historical text and odds stand; A4.4's actual constraint-engagement, parent parity and deployed-motion checks govern, not this dated table.

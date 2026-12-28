@@ -1,0 +1,8 @@
+== p10_make_mutant4.py:1
+applied 1 edit(s)
+1030 checks, 1029 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL N20-03: B4p's map evidence kind removed from both its declaration and the catalogue leaves the B8.first and B8.site ports each refused by name (["conformance: B4p declares out [], contract ['parent_measurement_qwen']", "reviewed artifact kind: parent_meas
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

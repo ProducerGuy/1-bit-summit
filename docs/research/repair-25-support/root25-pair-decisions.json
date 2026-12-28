@@ -1,0 +1,387 @@
+[
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 cites the measured NanoQuant sequential compensation ablation and a distinct migration hypothesis, not guaranteed first updates or cage starts.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1123,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C137 records checks of flip pricing, projection, retying, arithmetic and source tables; it does not promise movement of every update.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      27,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "CORRECTED",
+    "note": "P3 now makes the movement possibility and crossing-time assumption explicit; the reported measured proxy comparison is separate.",
+    "quote": "only scales may change before a crossing, and the illustrative crossing time assumes a constant nonzero opposing increment"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      881,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H11 cites batch 9 for exact symmetry/rotation folding, not the first-update behavior of the smooth scalar map.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1110,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C124 cites the capacity experiment critique and proposed controls rather than any movement guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1122,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C136 records reported source acquisition with the explicit primary-file and figure limitation; it does not endorse a claimed universal update.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "CORRECTED",
+    "note": "H20 now explicitly distinguishes the continuous disconnected corners from discrete projected sign jumps, preserving the actual engagement and exact-export checks.",
+    "quote": "a discrete trial step followed by nearest-point projection can flip a sign when the trial coordinate crosses zero"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1101,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C111 asks that the scale parameter and backward rule be specified before the trial; it is not a statement that the scale or sign must update.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      36,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "U2 cites capacity and isolation results, explicitly scoped to one neuron; no optimizer step or binary-corner path guarantee is stated.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      38,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "U4 cites scale encoding and uncertainty about checkpoint history; no inference of a training trajectory from the batch 9 movement claims is made.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1111,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C125 describes paper acquisition and missing notebook/code items, not the method movement conclusion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1121,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C135 describes the brief requesting paper checks, not their guaranteed result.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1029,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C41 retains notebook primary-file reading open; the batch 9 reported notebook read is a provenance claim, unrelated to update behavior.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1118,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C132 cites the RaBiT/NanoQuant architecture, scale parameterization and block compensation, not a necessarily nonzero scale or sign update.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      55,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The dated item 1 return records requested checks, independent agreement and incomplete source reads; it does not prescribe a first-step guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      59,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The dated item freedoms and returned format concern source acquisition and synthetic-only testing.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      56,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The dated item 2 return records source/architecture findings and their reading limitations.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      57,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The dated item 3 return concerns capacity bounds, measured paper tables and historical odds.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      58,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The dated reading-standard return explicitly says incomplete; no method movement proposition.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      40,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "I32 registers a separate continuous scale parameter and gradient, not a requirement that the gradient is nonzero or changes a deployed FP16 value. Section 3 qualifies the continuous derivative.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      38,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "CORRECTED",
+    "note": "I30 makes movement conditional on changing blend and different latent/rounding, with stationary or unchanged controls; not a universal first-step claim.",
+    "quote": "an exactly stationary objective or an unchanged blend need not move it"
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      45,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "I37 is the exact inverse-map symmetry of attention value/output projections; the erratum concerns candidate optimizer movement, not rotations folded into two matrices.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      39,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "I31 records NanoQuant sequential compensation as a candidate, not a guaranteed change of every step.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      32,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "CORRECTED",
+    "note": "I24 retains the fixed norm closing geometry but now distinguishes continuous immobility from legal discrete projected jumps or changed radius.",
+    "quote": "discrete projected sign jumps or a changed trained radius can move it"
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      21,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 constrains the sign budget, exact priced costs and FP16 legal grid; it does not require spending the budget or a nonzero change every step.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/plans/conversion-track.md",
+      547,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The required paper/synthetic check is at actual constraint engagement, not an unconditional first update.",
+    "quote": "A teacher-KL objective has zero gradient at the teacher itself"
+  },
+  {
+    "key": [
+      "docs/plans/shared-rules.md",
+      14,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The general source index names batches 1 to 15, with no first-update scientific claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The historical caution is now explicit that both crossings and scale updates are conditional, not guaranteed.",
+    "quote": "neither a crossing time nor a scale update is guaranteed"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      11,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Rank 1 states dated probabilities, the withdrawn forecast raises and nonidentification of the trained path, not a movement guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      56,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Batch 9A describes the questions reviewed, not a universal affirmative answer; follow-up provenance is explicit.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      88,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Batch 6K tracks full primary implementation reading as open and does not assert an optimizer behavior.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      58,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Batch 9C describes the capacity question and provenance, not first-step movement.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      47,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Section heading routes the batch range but makes no scientific claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      57,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Batch 9B describes factorization/rotation sources and follow-up provenance, not movement at each optimizer step.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      59,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The illustrative crossing time uses the constant opposing increment example and explicitly denies guarantees of crossings and scale changes.",
+    "quote": "do not guarantee crossings or scale changes, and must be measured"
+  }
+]

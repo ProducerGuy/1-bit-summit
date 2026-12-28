@@ -1,0 +1,442 @@
+[
+  {
+    "key": [
+      "PLAN.md",
+      1014,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C8 records runtime support and its merge date, not producer training history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1102,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C112 files the PRISM and S33 documentary reads, not an identified training history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1009,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C3 reports model-card reading and configuration/license matters only.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1090,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C100 records forensics documentary coverage, not what training history has been established.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1047,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C56 records 512-token windows and processed tokens of an outside run, not the released-file mechanism.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1107,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C121 records the read and creation of a diagnostic and limit on I16, without asserting any training history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      19,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This line points to the dated odds table and errata, separately from the governing current odds; it does not repeat the first-update claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      66,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This line routes the historical work queue and needs, not the historical claim about first-update motion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      87,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The line distinguishes historical and current work order without a training-motion statement.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      38,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "CORRECTED",
+    "note": "U4 distinguishes endpoint observations from training history, including possible tied-matrix histories and incompatible causal inferences.",
+    "quote": "Whether PrismML's tied matrix was frozen or returned to its start cannot be told from files"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1106,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C120 records research and derived ideas; no result identifies a released-file history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1010,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C4 records evaluation harness and its limitations, not production history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1094,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C104 concerns the ruler and governance of benchmark tests; no first-update guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1053,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C62 records coverage of recipe papers and code, not production history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      81,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical two-scoreboard pointer makes no statement about start motion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1091,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The published damage-table scope does not refer to first-update motion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1093,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical ranking document coverage and guardrails do not assert first-update motion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1012,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C6 records backend and format code coverage, unrelated to training history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/damage-table.md",
+      3,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Published score comparison and matched retention definition, unrelated to first optimizer motion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      36,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical request and coverage findings name the outside study but do not infer a producer mechanism from it.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      39,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive records filing, freedoms, and no-job compliance, not training history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      37,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive requests and records forensics reading coverage; it does not endorse the outside interpretation.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      38,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive records runtime checks and benchmark comparison, not a training-history inference.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      40,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The PRISM directive records probe/figure verification, limits and reading coverage, not any claimed history of the separate released model.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      24,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "CORRECTED",
+    "note": "I16 explicitly distinguishes sampled plain-rounding agreement from unknown tied training history and scopes the PRISM evidence to post-training rounding.",
+    "quote": "whether it was trained is not identified (I17)"
+  },
+  {
+    "key": [
+      "docs/plans/shared-rules.md",
+      14,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The plan introduction documents its research pointers without asserting the released-file history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      45,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "CORRECTED",
+    "note": "Historical judgment attributed to the outside study is not identified by the measured weights; the 55% forecast remains historical only.",
+    "quote": "run 2 returns to the earlier 53%, with the later 55% kept as a historical judgment only"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      37,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The old 90% training judgment remains explicitly non-identifying, consistent with the 93% dated judgment qualification.",
+    "quote": "a forecast, not an identified history"
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      36,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This row records ScaleQ and CAT-Q reading and ThinkBit evidence, not the released-file history or withdrawn 55% forecast.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      12,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The current ranking withdraws the unsupported 55% and separately states the unknown training history.",
+    "quote": "its training history is not identified"
+  },
+  {
+    "key": [
+      "docs/repair-candidates.md",
+      5,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Historical work-order reference and target retention, not any first-update guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      41,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The queue archives completed readings and trials informed by them, without an identified training mechanism.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      31,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The queue summarizes completed research organization, not released-file history.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ruler-spec.md",
+      3,
+      "docs/research/plan-sections-1a-1b-2026-12-26.md",
+      "91aa5e250aa1cd87690369ba71559555fe50857b28cce30dd6de94ff1fdf250e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Ruler documentation and provenance of scoring, not first-update training behavior.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/specs/s4-damage-map.md",
+      104,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S4 diagnostic records measured contrasts and possible alternative causes; it does not assert how the released model was produced.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      36,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The tied matrix arm is a registered controlled test; the extant wording states that compatible untrained scales are not identified.",
+    "quote": "which is compatible with untrained scales but does not identify them"
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      28,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "CORRECTED",
+    "note": "S4 is diagnostic, not an inference of the released model history; existing language explicitly rejects such inference.",
+    "quote": "An opening line or a cosine never establishes training history."
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      37,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "M3 registers motion measurements and controlled training arms; no assertion that historical weights moved by training.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      26,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The fingerprint ranks competing hypotheses without asserting a training history.",
+    "quote": "The judged odds of the competing histories, ranked, never identified."
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      35,
+      "docs/research/batch-5-prism-comparison.md",
+      "9cbd6149c318b36a00caf449421277583ee945cde81cc118df6c45b90111b4ac"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "M1 registers the descriptive failure split and frozen ruler; its baseline plan does not identify the producer history.",
+    "quote": ""
+  }
+]

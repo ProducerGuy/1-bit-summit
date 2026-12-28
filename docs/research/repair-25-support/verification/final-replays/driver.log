@@ -1,0 +1,183 @@
+START generated-current
+EXIT generated-current 0
+START whole-suite-v13
+START whole-suite-r19
+START grounding
+START grounding-mutants
+START citations
+STARTSTART fr330-scope
+ fr330-historical
+START noda
+EXIT grounding 0
+START n20-05-prism-archive
+EXIT citations 0
+START discquant
+EXIT grounding-mutants 0
+START batch3-precision
+EXIT discquant 0
+START stop-dispatch
+EXIT stop-dispatch 0
+START stop-guard-removals
+EXIT noda 0
+START chronology-guard-removals
+EXIT stop-guard-removals 0
+START chronology
+EXIT chronology-guard-removals 0
+START chronology-exhaustion
+EXIT chronology 0
+START privacy
+EXIT privacy 0
+START privacy-injections
+EXIT chronology-exhaustion 0
+START ledger-paths
+EXIT ledger-paths 0
+START science-counterexamples
+EXIT science-counterexamples 0
+START header-cases
+EXIT header-cases 0
+START header-cases-optimized
+EXIT header-cases-optimized 0
+START fr332
+EXIT privacy-injections 0
+START fr330-repair24-pins
+EXIT fr332 0
+START fr330-repair22-pins
+EXIT batch3-precision 0
+START fr330-repair22-removals
+EXIT n20-05-prism-archive 0
+START fr330-changed-context
+EXIT fr330-changed-context 0
+START mapping
+EXIT mapping 0
+START closed-primary
+EXIT fr330-scope 0
+START retry-removal
+EXIT closed-primary 0
+START recompute-figures
+EXIT recompute-figures 0
+START b13
+EXIT b13 0
+START cli-vocabulary
+EXIT fr330-repair22-pins 0
+START header-source
+EXIT cli-vocabulary 0
+START register-mutants
+EXIT header-source 0
+START history-branch
+EXIT history-branch 0
+START cage-removals
+EXIT fr330-repair24-pins 0
+START p10-equivalent
+EXIT retry-removal 0
+START science-regressions
+EXIT p10-equivalent 0
+START cage
+EXIT cage 0
+START script-plants
+EXIT science-regressions 0
+START archive-numbers
+EXIT archive-numbers 0
+START archive-moved-blocks
+EXIT archive-moved-blocks 0
+START flip-sets
+EXIT flip-sets 0
+START u3-table
+EXIT fr330-historical 0
+START seed-counts
+EXIT u3-table 0
+START verifier-exits
+EXIT seed-counts 0
+START fr308
+EXIT fr308 0
+START exclusion-reach
+EXIT exclusion-reach 0
+START p09-m1
+EXIT register-mutants 0
+START p09-m2
+EXIT p09-m2 0
+START p09-m3
+EXIT p09-m1 0
+START p09-m4
+EXIT p09-m3 0
+START race
+EXIT p09-m4 0
+START prior-retry
+EXIT race 0
+START repair19-annotation
+EXIT repair19-annotation 0
+START p10_make_mutant-1
+EXIT cage-removals 0
+START p10_make_mutant-2
+EXIT prior-retry 0
+START p10_make_mutant-3
+EXIT fr330-repair22-removals 0
+START p10_make_mutant-4
+EXIT verifier-exits 0
+START p10_make_mutant-5
+EXIT script-plants 0
+START p10_make_mutant-6
+EXIT p10_make_mutant-2 0
+START p10_make_mutant-7
+EXIT p10_make_mutant-1 0
+START p10_make_mutant-8
+EXIT p10_make_mutant-3 0
+START p10_make_mutant2-0
+EXIT p10_make_mutant-4 0
+START p10_make_mutant2-1
+EXIT p10_make_mutant-5 0
+START p10_make_mutant2-2
+EXIT p10_make_mutant-6 0
+START p10_make_mutant2-3
+EXIT p10_make_mutant-8 0
+START p10_make_mutant2-4
+EXIT p10_make_mutant-7 0
+START p10_make_mutant2-5
+EXIT p10_make_mutant2-2 0
+START p10_make_mutant2-6
+EXIT p10_make_mutant2-1 0
+START p10_make_mutant3-0
+EXIT p10_make_mutant2-3 0
+START p10_make_mutant3-1
+EXIT whole-suite-v13 0
+START p10_retry_port-0
+EXIT p10_make_mutant2-4 0
+START p10_make_mutant4-0
+EXIT p10_make_mutant2-0 0
+START p10_make_mutant4-1
+EXIT whole-suite-r19 0
+START p10_make_mutant4-2
+EXIT p10_make_mutant2-5 0
+START p10_make_mutant4-3
+EXIT p10_make_mutant2-6 0
+START p10_make_mutant4-4
+EXIT p10_make_mutant3-0 0
+START p10_make_mutant4-5
+EXIT p10_make_mutant3-1 0
+START p10_make_mutant4-6
+EXIT p10_retry_port-0 0
+START p10_make_mutant4-7
+EXIT p10_make_mutant4-0 0
+START p10_make_mutant4-8
+EXIT p10_make_mutant4-1 0
+START p10_make_mutant4-9
+EXIT p10_make_mutant4-2 0
+START p10_make_mutant4-10
+EXIT p10_make_mutant4-3 0
+START n22_01_mutant-0
+EXIT p10_make_mutant4-4 0
+START n22_01_mutant-1
+EXIT p10_make_mutant4-5 0
+START n22_01_mutant-2
+EXIT p10_make_mutant4-6 0
+START n22_03_mutant-0
+EXIT p10_make_mutant4-7 0
+START n22_03_mutant-1
+EXIT p10_make_mutant4-8 0
+EXIT p10_make_mutant4-9 0
+EXIT p10_make_mutant4-10 0
+EXIT n22_01_mutant-0 0
+EXIT n22_01_mutant-1 0
+EXIT n22_01_mutant-2 0
+EXIT n22_03_mutant-0 0
+EXIT n22_03_mutant-1 0
+Frozen source unchanged: 1681 files; invocations 91 bad 0

@@ -1,0 +1,34 @@
+[
+  {
+    "path": "docs/research/repair-23-support/reading/assignments/archive.json",
+    "bytes": 149254,
+    "lines": 4538,
+    "sha256": "a0dedc0f6b85ff7fdb124ceed784d000502d78ef2be4b574f0643bbd57844a28",
+    "id": 367,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-23-support/reading/records/science.ack.jsonl",
+    "bytes": 95066,
+    "lines": 164,
+    "sha256": "42582956e54a56734b636c8d1da1812468e7ca117de7b884f6d1e5156b0007c8",
+    "id": 380,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-23-support/replays/checker-final-whole-check.log",
+    "bytes": 121203,
+    "lines": 1415,
+    "sha256": "5095d73fb8fcf6a76096ea36cf31b0044367fafa247057840c2f1f62324d1a63",
+    "id": 383,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/repair-23-support/replays/final_suite.log",
+    "bytes": 103728,
+    "lines": 1016,
+    "sha256": "c0e2a4a0e0b2b8c0a61e8c04a6d884dedf35be22bd8d7d1ac91bf4c4f105ec68",
+    "id": 384,
+    "aliases": []
+  }
+]

@@ -1,0 +1,8 @@
+== p10_make_mutant3.py:0
+applied 1 edit(s)
+1030 checks, 1029 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL N20-02: with LFM2's calibration split blocked, LFM2's transfer waits under a P0cov or P1 freeze and runs under a P0rtn or P6 freeze; LFM3's runs throughout ({'P0rtn': ('P0rtn', 'PASS', 'PASS'), 'P0cov': ('P0cov', 'PASS', 'PASS'), 'P1': ('P1', 'PASS', 'PAS
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

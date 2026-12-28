@@ -1,0 +1,10 @@
+== p10_make_mutant4.py:9
+applied 1 edit(s)
+1030 checks, 1027 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL FR-332: a verified fault with no approved (job, fault) pair (two permits, approved only for fault 'oom'; the fault is 'crash') cannot be retried, so its exhaustion issues the operational disposition and receipt, in the same or a later version, and release
+FAIL FR-332: a failed score that no permit of its request names (the only permit is for A5.lfm2.conv) is exhausted with its fault verified or not yet verified: disposition, receipt and LFM3's score are issued ((([(None, None, None), (None, None, None)], 'BAD_R
+FAIL FR-332: an issued history that disposes a failed score as exhausted while a permit applies to it (an eligible fault, or a fault not yet verified for a named job) is refused by name; the ineligible exhaustion continues (('accepted', ('PRIOR_ALTERED', 'the 
+own cases failed: 2 of 2
+MUTANT REFUSED
+SPECS BAD: 0 

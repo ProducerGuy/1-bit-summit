@@ -1,0 +1,6 @@
+file	sha256	lines	bytes	status
+docs/research/batch-6-findings.md	c1e3656c0e91376d86914f78ab9694fe74e038eedf6cb9dbacc0cc1f604ee441	1-442	47108	COMPLETE literal output inspected in four contiguous batches
+docs/research/batch-6-comparison.md	d49c87cabaf1de0618974cd12483015c26ec29641a440b7b16c378be3fee10fc	1-177	19914	COMPLETE literal output inspected in two contiguous batches
+docs/research/consensus-20-replay/README.md	9cd3044d44c50d52568228711e26759047931c8b3ddedaf52bda91ccbe89e836	1-57	17910	COMPLETE literal output inspected
+docs/research/consensus-20-replay/fr330_witness.py	858d79b64ea473d68ffc03eabc912b0274cb2049aa5b9ac67fbba48c2488024e	1-337	29110	COMPLETE literal output inspected in three contiguous batches
+docs/research/consensus-21-replay/fr330_consensus21_pins.py	fed3598e6e572700e92454cb8479f00229e306a68e9d49b4ac3e3af616b2164d	1-37	1710	COMPLETE literal output inspected

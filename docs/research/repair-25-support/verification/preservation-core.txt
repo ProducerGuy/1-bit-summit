@@ -1,0 +1,26 @@
+Core planning policy, graph and scientific specification byte checks; distinct from semantic source reading.
+IDENTICAL	d8a661b6abaf1df121d48ff3fc8dc9e9987da2b75daaf6b4e4e7a1c8de0df58b	docs/plans/workflow.json
+IDENTICAL	1d28e29b277ec1aba9c5131f6e99c57c4cd5a0859a34193e8d6978a320b0377b	docs/plans/catalogue.py
+IDENTICAL	d9d39f6f0a42b5a89e6efc839df6b9a1d3d5a403dbef3f1548b75a801706b591	docs/plans/contract.py
+IDENTICAL	0dfc567752676fbd12d4b73210b4a714383b5ab81daed269f7a8699b14201525	docs/plans/crosswalk.md
+IDENTICAL	7ac99f671d9a35055ac6ae503a441cc36f301952d6f5b02e5b837f672304da85	docs/plans/shared-rules.md
+IDENTICAL	bda0fbef958d82be47dc881b91c3367528b6f9771161620b38bd2105dcf3fa96	docs/plans/conversion-track.md
+IDENTICAL	7c6d39c95babb48a7377e4d70de7d583a5c06111a74c9c2d643af30e8b98a60d	docs/plans/map-track.md
+IDENTICAL	6aec81d3bf32d7ebbd0d108f64e004c9d6223990e87089a3c62508e11b483ce9	docs/ruler-spec.md
+IDENTICAL	267a82a7985f731166d56abbf9e646ce3509bd6574753fe3f1d503ff64ee2930	docs/specs/s1-tool-data-screen.md
+IDENTICAL	2036b57de6cbdc7509e13083ac4cc4d9612df885eeef716f1fd85b8a5104740f	docs/specs/s2-fingerprint.md
+IDENTICAL	10b53ee4f24cc61f38d2d0389f71210afcceb4046d0b04ad6aa4a574b0405b9d	docs/specs/s3-grouping-ceiling.md
+IDENTICAL	2b405cb8fdee7a3bef3849b98facbf473de514931a84094d4619f6c8f5990dd3	docs/specs/s4-damage-map.md
+PLAN literal inventory: not a semantic proof, but cross-checks preservation of target and benchmark mentions.
+99%	11	11
+MATH-500	7	7
+BFCL	10	10
+MMLU-Redux	4	4
+GSM8K	8	8
+MBPP+	3	3
+HumanEval+	6	6
+GPQA Diamond	9	9
+IFEval	6	6
+MuSR	4	4
+IFBench	5	5
+1.125	17	17

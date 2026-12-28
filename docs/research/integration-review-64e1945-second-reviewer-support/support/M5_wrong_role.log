@@ -564,7 +564,7 @@ Dependency readiness once planning is closed and decisions are ruled (no authori
 
 STDERR
 Traceback (most recent call last):
-  File "/tmp/tmpohk_q_8w/workflow.py", line 4950, in <module>
+  File "<tmp-a0320a3117cf>/workflow.py", line 4950, in <module>
     assert all(results)
            ^^^^^^^^^^^^
 AssertionError

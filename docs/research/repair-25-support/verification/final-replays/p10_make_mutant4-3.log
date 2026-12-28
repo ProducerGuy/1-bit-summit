@@ -1,0 +1,8 @@
+== p10_make_mutant4.py:3
+applied 1 edit(s)
+1030 checks, 1029 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL FR-332: a primary retry requested in the same version as an owner stop of its request is refused (TERMINAL_CONFLICT); the owner stop alone closes the live request ((('accepted', {'PLAN_CLOSED': 'PASS', 'D1': 'PASS', 'D2': 'PASS', 'D3': 'PASS', 'D4': 'PASS
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

@@ -1,0 +1,189 @@
+[
+  {
+    "key": [
+      "PLAN.md",
+      1042,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C51 records the WinQ reset/noise research and the evidence setting for straight-through arms, not an on-policy matrix-format result.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1154,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C114 files the three historical research items and their ideas and tests; it does not make the superseded assertion about a converted on-policy matrix.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      38,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "U4 uses the batch 3 and 5 fingerprint evidence on the released file and distinguishes its endpoint from training history. It does not describe the on-policy studies or assert that their matrices were not converted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1013,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C7 documents reading the independent reproduction report and scripts for the weight fingerprint, not an on-policy precision result.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1026,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C34 reports the documentary research scope for the three numbered sources; it does not assert that every on-policy result lacked converted embedding/output.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1098,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C108 documents the fingerprint analysis, 27B discussion and 1.7B configurations; no on-policy study precision is asserted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      26,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical request and review return ask about 1-bit applicability and note unmatched prompts and a mistaken table. Neither claims that the cited studies lacked any converted matrix.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      28,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical directive records return form, routes and limits only, not the on-policy matrix precision.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      27,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The directive concerns WinQ paper/reset evidence and the 1-bit sign/scale training setting, not the on-policy study matrix precision.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      25,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical directive concerns weight fingerprint definitions and disclosed documentary coverage, not on-policy matrix precision.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      22,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "CORRECTED",
+    "note": "I14 already records the 4-bit embedding/output for the 1.88-bit study and its no-tool-calling and no-bare-sign limits; it does not claim strict 1-bit embedding/output recovery. No change to its extant wording or odds.",
+    "quote": "Embedding and output matrix at 4 bits."
+  },
+  {
+    "key": [
+      "docs/plans/shared-rules.md",
+      14,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The shared-rules introduction routes to the source archive and plan registers without making a statement about on-policy study precision.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      26,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The queue indexes batch 3 research, derived trials and ideas, without asserting the disputed matrix-format gap.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      37,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Part C indexes WinQ training settings, not the on-policy matrix format.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      35,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Part A indexes fingerprint sources, the S2 scale question and the S4 coordinate check, not the on-policy matrix precision.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      36,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Part B identifies the reasoning-recovery sources, including the third paper as read in batch 2, and the trials informed by them. No matrix precision claim is made.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      31,
+      "docs/research/batch-3-comparison.md",
+      "b96780f10d6ef997c7b38cb12d5b69ef0c269ac2c1561bf997ca90d8400d5a52"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The text records organization and ordering of reading tasks and does not assert a measured on-policy result or precision.",
+    "quote": ""
+  }
+]

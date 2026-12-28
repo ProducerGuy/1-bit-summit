@@ -1,0 +1,629 @@
+[
+  {
+    "key": [
+      "PLAN.md",
+      1042,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C51 records the WinQ reset/noise research and its use for straight-through arms, not what DiscQuant proves.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1154,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C114 files the batch 3 reading and derived ideas and tests; it does not equate fractional coordinates with changes from a binary start.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      879,
+      "docs/research/batch-7-comparison.md",
+      "a9a31d4baa70c9b8ecde3467c5c49321efd3d5aaed6940fb2921ec4f44512825"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H9 describes a gated block hypothesis and gauges, not adoption of the older header script for C9.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      879,
+      "docs/research/batch-7-comparison.md",
+      "ff5f04aa317506325e7f30ba6bd4319c874084a995e738af2181ada78d9cdd1e"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H9 makes no Mamba benchmark-count claim, revision-pin claim, column-error range, unverified-benchmark count or filing statement.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      879,
+      "docs/research/batch-7-findings.md",
+      "7cb04fe83359d0b29b786a44e93b876c1bc7e71539b4404fec3aa49e28910f22"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H9 does not state a publisher bit mix, chance-floor impossibility or the three-model count.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      879,
+      "docs/research/batch-7-findings.md",
+      "c3c11ab21aa2ceb59397520ebc37de300fbd557a1738bb48912d41e0957bc2f5"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The H9 predicted contribution fractions are independent of the reported four Mamba model results; no three-model count is asserted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      879,
+      "docs/research/batch-7-second-reviewer.md",
+      "1dc761aa1aaf5153963006ed090636b29b7d61ae733c1462fe29c844fff1fbf7"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H9 does not offer the historical get_header snippet as a validator.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      38,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "U4 discusses released-endpoint fingerprints and nonidentifiability of training histories, not a DiscQuant theorem or grouped-grid guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1013,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C7 records the independent reproduction study and scripts, not DiscQuant proof scope.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-10-comparison.md",
+      "38252179f1e95c626839e42f799904d53207d2e4ac913b69fdf55138404acbc9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 proposes training and discusses unrelated conversion evidence, not how the batch-10 review was filed.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-10-figures-comparison.md",
+      "40f3a9c2e49a31a246a56f0cacae8d99f5ee0c571dbb4c748e27c47659ecde46"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 states no 15% magnitude bound or spread.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-10-figures-comparison.md",
+      "4a072725010677ab0df34d570eedec85d863bc8026d4bd5817a3117631a9d015"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The migration hypothesis uses a large-q or penalty arm but gives no equation 31 gradient-size or synthetic-to-checkpoint claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-10-findings.md",
+      "093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The cited S35, low-rank and NanoQuant perplexities do not assert PrismML six-/ten-benchmark retention or mix Liquid AI sources.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-10-followup-comparison.md",
+      "b882d96bef611795a1a7684901e0332e23becd647cd192324759005d746d58d9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No plateau dual-to-weight change or filing substitution is asserted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-10-followup-second-reviewer.md",
+      "1b11e3b31b08c51c4a1fb2c248d1eccbb7561862dd940d159ecc9539fe6921ad"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 gives perplexity ratios, not the teacher-relative 20.85-point figure.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-10-second-reviewer.md",
+      "8621f199050583da94c289feb40bac1b58c03868bb85841a75c4aab2d2dc3317"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The proposed migration and S35/NanoQuant results do not give a reversed divisor rule or arbitrary pooled-tail authorization.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-10-second-reviewer.md",
+      "8f9538f0408c521104165fb89741750eb04f46472de48d8687c5fb9d76c23ca9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 does not adopt a historical header snippet or describe a header validator.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-10-second-reviewer.md",
+      "a85054d3faee7d73a669292cd5ba99e8e302e8182214b869c7ccef93cb21d5f3"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The line gives S35 and other perplexity ratios, not DF-SSM gross bit width.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-3-findings.md",
+      "5a597b8bc42249e2e132f07948ac25764e5ac56fc4512b739f99e13034370092"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 cites the correct section 2C theorem; it neither calculates scale ratios for flipped weight mass nor derives 67% from sign/scale judgments.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-3-findings.md",
+      "c148dbae096c2a17cb468f549578b8730b8b19f75f560b0ca10b4c7dbd4f784a"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 proposes an actual migration experiment and notes shared grid coupling. It gives no assertion about PrismML frozen/restored tied-matrix history or body training.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "CORRECTED",
+    "note": "H8 explicitly states the linearized expected-error and remaining-fractional bounds, independent fixed grid, heuristic shipped procedure, and excludes grouped-scale recovery or a bound on changes from an existing binary corner. The research adaptation remains a test.",
+    "quote": "DiscQuant gives an expected-error bound for a linearized loss under its approximate low-dimensional gradient and fixed coordinate-product grid assumptions, bounding the number of coordinates left fractional."
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-3-findings.md",
+      "e7c898fa698e9c72a6fd121c5dbc18d216bce92a0247d39aac721585020524ef"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 does not infer the producer scale procedure or group distribution from cosine and scale comparisons; the explicit group-coupling statement is not a historical inference.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-6-findings.md",
+      "072689ece1704c00ed20fcba079de9ddd78af5c70f234d90822b41a53f7bdc6a"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 does not state layerwise fitting as three orders worse, or the three-vector overhead as 0.012.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 is a registered falsifiable migration hypothesis; it claims neither linear closest-fit convergence for the nonlinear model nor an ordinary exact group-rate step. It does not say the preflight must move before intervention or estimate the historical odds.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "CORRECTED",
+    "note": "H8 now distinguishes S35 adaptive differentiation from genuine mirror descent, retains both ratios and FP16 tied matrix, and denies a mirror-migration bound. It treats the report as related evidence, not a direct combined-loss trial.",
+    "quote": "differentiating through its squashing function with an adaptive optimizer, not a mirror step"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-8-comparison.md",
+      "307fbd327e7822a4a4e5507295c30c65d060c139b7bc97fac5cf135e818c6ed1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 gives training conversion results, not a three-benchmark explanation of the harness gap.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-8-comparison.md",
+      "5d0c732af3b717260ca935695ccd2bc59db7f00a37b6adc5f48740cd68735d49"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 does not count agreeing benchmarks, assign a random-displacement magnitude growth, equate 14% ternary code changes with sign flips, or give filing details.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-8-findings.md",
+      "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The low-rank update at 13B and S35 at 1.5B are separate trials; H8 does not compare BWLA with PrismML as matched-size or infer free scale training from a signed encoding.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-8-findings.md",
+      "b2dc5cc6ba9ae1db2e8d984adc4c0836d96a489554c78fce63d79e51f7510586"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 gives no localization of the two-harness gap to BFCL, IFEval and HumanEval+.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-8-findings.md",
+      "c8ac362e7ca6086688fbc3de2023ad07c75b10bade0bffc5ccb3a0d5e44c9868"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The migration hypothesis does not assert that small-weight signs are cost-free to change, infer their training history, or raise the forecast on that basis.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-8-findings.md",
+      "e480e3c98291bc6b3a98f3d7bb43fa1fba3b5ff0ff6843bad13ea72f3bde1400"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No benchmark agreement count or magnitude-growth value is given.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-9-comparison.md",
+      "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The proposed snap is not a statement of unconstrained scale/flip price as the legal optimum.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-9-comparison.md",
+      "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 gives no first-order flip-sign condition, zero-support projection, squared-distance or physical-bit ratio, tied-matrix gauge wording, or filing claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-9-findings.md",
+      "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The proposal tracks migration and snapping; it does not guarantee the smooth-map or blend first step.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-9-findings.md",
+      "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "NanoQuant retraining is a specific measured ablation and migration a falsifiable hypothesis; the row asserts no universal first-step or fixed-cage sign movement.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-9-findings.md",
+      "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "No one-neuron theorem is generalized to released many-layer sign patterns, no released training history is assumed, and no forecast raise stated.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-9-findings.md",
+      "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The migration result and other perplexities are not the capacity argument or 0.46/89% figures.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-9-findings.md",
+      "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The row states neither Spectra gap shrinkage nor chronology of RaBiT, PBBQ or 2611.01564 reading.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-9-second-reviewer.md",
+      "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 does not report AF1 Gemma3-4B-it retention.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/second-reviewer-completion-23.md",
+      "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "S35 is a separate Qwen2.5 binary-body study with tied matrix in 16 bits, not a statement of Liquid AI workshop/code embedding precision.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/second-reviewer-completion-23.md",
+      "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 measures latent migration and proposes snapping without claiming compulsory sign flips, generalized displacement or guaranteed optimizer movement.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/second-reviewer-repair-22.md",
+      "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 gives a separate Noda result with FP16 tied matrix, not the earlier on-policy study or a categorical no-conversion claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1026,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C34 records reading the numbered sources and releases, including S28; it does not assert a theorem bounding the number of sign changes.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1098,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C108 records fingerprint, model discussion and configuration reading, unrelated to the DiscQuant fractional-coordinate theorem.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      26,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical directive asks whether DiscQuant transfers to already-binary weights, and reports the declared routes and control/table issues. It does not state that the theorem settles transfer or bounds required sign flips.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      28,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical directive records the return form, routes and limits, not the DiscQuant theorem.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      27,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical directive concerns WinQ training and reset evidence, not the number of signs DiscQuant may change.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      25,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical directive concerns fingerprint definitions and scope of returned research, not a theorem about changed coordinates.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      22,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "I14 reports on-policy distillation evidence, precision and implementation limits; it does not generalize a fixed-grid DiscQuant result.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/plans/shared-rules.md",
+      14,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The shared-rules introduction routes to the source archive without asserting a DiscQuant theorem or modifying the operative experiment.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      19,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Ranked work distinguishes the historical marginal judgments and fixed-sign crossing caution. Its sign budget is a separate empirical mechanism, not a theorem about fractional coordinates or guaranteed flips.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      11,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The rank 1 dated forecast and withdrawn rationales concern measured training methods and released-endpoint interpretations; no DiscQuant theorem or flip bound is asserted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      26,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The queue indexes batch 3 research and results, not its particular extrapolation from the theorem.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      37,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Part C lists WinQ training evidence and the planned budget on changes, not an asserted DiscQuant bound.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      35,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Part A lists fingerprint sources and coordinate checks, not the fixed-grid rounding theorem.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      36,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Part B identifies the DiscQuant paper and conversion as a prospective application. It does not claim the theorem covers coupled scales or that only a few signs need change.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      31,
+      "docs/research/batch-3-findings.md",
+      "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The paragraph records reading order and organization, not a theorem about rounding or changed signs.",
+    "quote": ""
+  }
+]

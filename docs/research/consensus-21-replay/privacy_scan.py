@@ -1,29 +1,69 @@
-"""N21-02: privacy scan of every tracked text file of the repository.
+"""N21-02: scan every delivered text file in a checkout or extracted ZIP.
 
 Usage: python3 -I -B docs/research/consensus-21-replay/privacy_scan.py REPO
-Refuses: em dashes; a time of day followed by a UTC offset (as in diff headers);
-absolute machine paths (a home, root, users, mount, workspace, private or
-per-user temporary folder at the root, or a Windows drive). Temporary-folder
-names in earlier reviewers' logs are not refused: they name no person or machine. Prints relative paths and line numbers only.
+Refuses em dashes, times of day followed by UTC offsets, absolute machine
+paths, symlinks, and files that cannot be read as UTF-8. The repository is
+a text-only deliverable. Git metadata is not part of the delivered tree.
+Captured temporary machine paths are redacted as well. Prints relative paths
+and line numbers only; never copies an offending value.
 """
-import re, subprocess, sys
+import re
+import sys
 from pathlib import Path
-root = Path(sys.argv[1]).resolve()
-files = subprocess.run(["git", "-C", str(root), "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True, check=True).stdout.split("\n")
-checks = [("em dash", re.compile("\u2014")),
-          ("time with UTC offset", re.compile(r"\b\d{2}:\d{2}:\d{2}(?:\.\d+)? [+-]\d{4}\b")),
-          ("absolute machine path", re.compile(r"(?<![\w.<])(?:/(?:" + "|".join(["ho" + "me", "ro" + "ot", "Us" + "ers", "m" + "nt", "work" + "space", "pri" + "vate", "var/fol" + "ders"]) + r")/|[A-Z]:\\\\)"))]
-bad = 0
-for rel in sorted(f for f in files if f):
-    p = root / rel
-    try:
-        text = p.read_text(encoding="utf-8")
-    except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
-        continue
-    for n, line in enumerate(text.split("\n"), 1):
-        for name, rx in checks:
-            if rx.search(line):
-                bad += 1
-                print("BAD %s:%d: %s" % (rel, n, name))
-print("files scanned: %d; findings: %d" % (len([f for f in files if f]), bad))
-sys.exit(1 if bad else 0)
+
+CHECKS = [
+    ("em dash", re.compile("\u2014")),
+    ("time with UTC offset", re.compile(r"\b\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*[+-]\d{2}:?\d{2}\b")),
+    ("absolute machine path", re.compile(
+        r"(?<![\w.<])(?:/(?:" + "|".join(
+            ["ho" + "me", "ro" + "ot", "Us" + "ers", "m" + "nt",
+             "work" + "space", "pri" + "vate", "var/fol" + "ders",
+             "t" + "mp", "var/t" + "mp"])
+        + r")/|[A-Z]:[\\/]|[a-z]:[\\/][^\s\\/]+[\\/])")),
+]
+
+
+def scan(root):
+    root = Path(root).resolve()
+    if not root.is_dir():
+        raise ValueError("not a repository directory")
+    count = 0
+    findings = []
+    pending = [root]
+    while pending:
+        directory = pending.pop()
+        for path in sorted(directory.iterdir()):
+            if path == root / ".git":
+                continue
+            name = path.relative_to(root).as_posix()
+            if path.is_symlink():
+                findings.append((name, 0, "symlink"))
+                continue
+            if path.is_dir():
+                pending.append(path)
+                continue
+            count += 1
+            try:
+                if not path.is_file():
+                    raise OSError("not a regular file")
+                text = path.read_text(encoding="utf-8")
+            except (UnicodeError, OSError):
+                findings.append((name, 0, "not a readable UTF-8 regular file"))
+                continue
+            for n, line in enumerate(text.splitlines(), 1):
+                for kind, rx in CHECKS:
+                    if rx.search(line):
+                        findings.append((name, n, kind))
+    return count, sorted(findings)
+
+
+def main():
+    count, findings = scan(sys.argv[1])
+    for name, line, kind in findings:
+        print("BAD %s:%d: %s" % (name, line, kind))
+    print("files scanned: %d; findings: %d" % (count, len(findings)))
+    return int(bool(findings))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

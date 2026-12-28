@@ -184,12 +184,12 @@ PASS Rejected fixture: a variant on a fixed-objective arm
 PASS Rejected fixture: an empty objective variant
 PASS Rejected fixture: a terminal-control event on a non-disposition
 Traceback (most recent call last):
-  File "/tmp/tmpfi4x2mne/workflow.py", line 2646, in <module>
+  File "<tmp-b5b69866f30c>/workflow.py", line 2646, in <module>
     s = sv({"A1.5desc": "FAIL", "A4.4arm0": UNAVAILABLE}, {"A4.5train": ["raw"], "A1.7": ["raw"], "A4.4armN": ["raw"]})
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/tmpfi4x2mne/workflow.py", line 2586, in sv
+  File "<tmp-b5b69866f30c>/workflow.py", line 2586, in sv
     return simulate(forced=forced, variants=variants, terminal_first=terminal_first)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/tmp/tmpfi4x2mne/workflow.py", line 1991, in simulate
+  File "<tmp-b5b69866f30c>/workflow.py", line 1991, in simulate
     raise ValueError("an unregistered objective variant for %s: %s (registered %s)" % (k, comps, named))
 ValueError: an unregistered objective variant for A4.5train: ['raw'] (registered {'onpol', 'teacher'})

@@ -1,0 +1,282 @@
+[
+  {
+    "path": "docs/research/revised-plan-review-second-reviewer-support/source_manifest.json",
+    "bytes": 1629,
+    "lines": 46,
+    "sha256": "4cf0b81551da775cbf9dcae5fd07f73bd2469ce068812d50bff06446c38e691e",
+    "id": 396,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/revised-plan-review-second-reviewer.md",
+    "bytes": 56197,
+    "lines": 322,
+    "sha256": "6e21406ee7deaa6a3d3f922ce3ccab040272342624955504ca2ef54ec53ac744",
+    "id": 397,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/rulings-2-second-reviewer.md",
+    "bytes": 109896,
+    "lines": 625,
+    "sha256": "19c49039a6a2794c584237e73b905bd6dd80358eb0db2f66b892fff91f36788b",
+    "id": 398,
+    "aliases": []
+  },
+  {
+    "path": "docs/research/rulings-prompt-1.md",
+    "bytes": 10696,
+    "lines": 92,
+    "sha256": "b850db33662e4dbcfad4d826dbf32af4a68345e1a178912ec8d2ed965dd01946",
+    "id": 399,
+    "aliases": []
+  },
+  {
+    "path": "docs/ruler-spec.md",
+    "bytes": 18657,
+    "lines": 167,
+    "sha256": "6aec81d3bf32d7ebbd0d108f64e004c9d6223990e87089a3c62508e11b483ce9",
+    "id": 400,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/arm_dsigns.txt",
+    "bytes": 1745,
+    "lines": 19,
+    "sha256": "931b9bc0b96cb9ec7d067a0b1c358a2121f902b773c63b7dec4742208074feae",
+    "id": 402,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/c84_body_ms.txt",
+    "bytes": 1118,
+    "lines": 13,
+    "sha256": "ac0c983aab9709e958e972bd611451c3087d892573354950ddf0273243a1f8e1",
+    "id": 403,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/c85b.txt",
+    "bytes": 850,
+    "lines": 11,
+    "sha256": "ad2134314e309efc995cb74b894296141cefa67b1fc16ab63e672aea5bbfac7b",
+    "id": 404,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/main_round.txt",
+    "bytes": 2498,
+    "lines": 35,
+    "sha256": "4b5266366fe3bff8b1b095d904b4b8bfe53e466ee086ff772e39a1d60b0d30c5",
+    "id": 405,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/pilot_comp_0.001.txt",
+    "bytes": 1074,
+    "lines": 8,
+    "sha256": "7a3f2427c7bc2d06b1ec3bb243659b24b9f14f13d92c5557988facad256c2383",
+    "id": 406,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/pilot_round_0.003.txt",
+    "bytes": 1054,
+    "lines": 8,
+    "sha256": "14df99dcdbc0cda7c3cd58e666790f3f7fb17453b571714f6288acfb99471a12",
+    "id": 407,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/pilot_round_0.01.txt",
+    "bytes": 1044,
+    "lines": 8,
+    "sha256": "28bfb221592d70ed932dce6a0103997f4718c0862432718a02efe9d2113df6b8",
+    "id": 408,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/signs.txt",
+    "bytes": 2954,
+    "lines": 27,
+    "sha256": "d2bc1637f3d20e46c41d0ba6befb5613156fcae761304762a017469de6a658c2",
+    "id": 409,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/swap_comp_trained.json",
+    "bytes": 10231,
+    "lines": 0,
+    "sha256": "159a59c3069893a22f3c410b42d5836a2c50f69f13b310bcda75c40ebdab365c",
+    "id": 410,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/swap_comp_trained.txt",
+    "bytes": 6282,
+    "lines": 78,
+    "sha256": "8ea5ec02cb0cd9591527698c29ef314c376eef0d2487a54740c8ab6b4060e875",
+    "id": 411,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/swap_round.json",
+    "bytes": 10006,
+    "lines": 0,
+    "sha256": "dce8a02e874462fea0a36bf4096482eab50e280685bfac33c53e0d960a5c0698",
+    "id": 412,
+    "aliases": []
+  },
+  {
+    "path": "results/smollm2/u1.txt",
+    "bytes": 1752,
+    "lines": 29,
+    "sha256": "b2218bd32d0061f065139be0135f5ca4cb4e03678c660c955608c92e40f1cc72",
+    "id": 413,
+    "aliases": []
+  },
+  {
+    "path": "scripts/b11_markers.py",
+    "bytes": 733,
+    "lines": 19,
+    "sha256": "246c088772cf542e7c1b57ad270741aafb052170df31701607e75a0fc61cc17f",
+    "id": 414,
+    "aliases": []
+  },
+  {
+    "path": "scripts/b11_series.py",
+    "bytes": 748,
+    "lines": 23,
+    "sha256": "3332b60fb36bbaa09eb5fdeae9d940bce5ed855d05c6b64b437dd4b35a420f59",
+    "id": 415,
+    "aliases": []
+  },
+  {
+    "path": "scripts/b11_ticks.py",
+    "bytes": 494,
+    "lines": 13,
+    "sha256": "c74e2c32780e2578b5ec88a88b6a3d346a12e10218f150c4f89dbde099eb2c87",
+    "id": 416,
+    "aliases": []
+  },
+  {
+    "path": "scripts/cage_projection_check.py",
+    "bytes": 27654,
+    "lines": 472,
+    "sha256": "c920606546e7eb85e23b409f704a4f8804663ad09b5e69b411cc0dfea000fd2e",
+    "id": 417,
+    "aliases": []
+  },
+  {
+    "path": "scripts/kurtosis_replicate_check.py",
+    "bytes": 2251,
+    "lines": 45,
+    "sha256": "e3153271e3c427c3c093c7a9a22ea3d4fa7625972fdbf407d3c09c65d9c5ca69",
+    "id": 418,
+    "aliases": []
+  },
+  {
+    "path": "scripts/qk_scale_check.py",
+    "bytes": 930,
+    "lines": 20,
+    "sha256": "150bf2cefab5f5cde958b8cec246223686139d7cfddaf444e875eea02f4d98c7",
+    "id": 419,
+    "aliases": []
+  },
+  {
+    "path": "scripts/real/real_stats.py",
+    "bytes": 2451,
+    "lines": 33,
+    "sha256": "42fbc1c5024b1fb4de3e0d5684564b5804570b65273fbd340cf2048d0dee3937",
+    "id": 420,
+    "aliases": []
+  },
+  {
+    "path": "scripts/real/smol_calsize.py",
+    "bytes": 1619,
+    "lines": 22,
+    "sha256": "cd41389f823eadd33f22697d23e2d9cb8047505b97582446d9e3a047f04b46e2",
+    "id": 421,
+    "aliases": []
+  },
+  {
+    "path": "scripts/real/smol_forensic.py",
+    "bytes": 3791,
+    "lines": 46,
+    "sha256": "8a71cad6e4cb0389052aff3fd50dcb55f3293b46af4d0c908b3e5b98da67c625",
+    "id": 422,
+    "aliases": []
+  },
+  {
+    "path": "scripts/real/smol_freesigns.py",
+    "bytes": 7111,
+    "lines": 87,
+    "sha256": "568bbb2d240493d7c2db831a65b67d991eb9cd3f3183f1fbbade1366bded0c84",
+    "id": 423,
+    "aliases": []
+  },
+  {
+    "path": "scripts/real/smol_train.py",
+    "bytes": 13659,
+    "lines": 165,
+    "sha256": "8d2017946a3fcbe896da61874452103efdd80368f37d471a8f00d29f9e163b97",
+    "id": 424,
+    "aliases": []
+  },
+  {
+    "path": "scripts/se.py",
+    "bytes": 924,
+    "lines": 18,
+    "sha256": "3195a17abd9d0363fa0720f79019ee7b88519e2e5a43914557d5e05593b12d6d",
+    "id": 425,
+    "aliases": []
+  },
+  {
+    "path": "scripts/tools/paired_evidence.py",
+    "bytes": 10623,
+    "lines": 175,
+    "sha256": "c467863df7fc6653ecc7ce96532087c672140c9328e36580b18be866c14ac7f5",
+    "id": 426,
+    "aliases": []
+  },
+  {
+    "path": "scripts/toy/exp_colscale.py",
+    "bytes": 1973,
+    "lines": 30,
+    "sha256": "f9ecbf63993b099693321ea1fd989b4aadaacaacfe6d1a3a6a1d9348bcce7544",
+    "id": 427,
+    "aliases": []
+  },
+  {
+    "path": "scripts/toy/exp_nullspace.py",
+    "bytes": 2374,
+    "lines": 39,
+    "sha256": "42294a442ab512dd91a5bb640da3abcfe28659d61a7f3dd981f47c800af2f4e3",
+    "id": 428,
+    "aliases": []
+  },
+  {
+    "path": "scripts/toy/exp_penalty.py",
+    "bytes": 2499,
+    "lines": 43,
+    "sha256": "b340c5b4f9bf022ddbe7715e573d0217bad80108da12f5655bb1ede8f7e2d1d3",
+    "id": 429,
+    "aliases": []
+  },
+  {
+    "path": "scripts/toy/exp_pressure.py",
+    "bytes": 6755,
+    "lines": 161,
+    "sha256": "e37cf380ca7fd2fb6d27a6c9840517352017bc2e6918d7af00341933571a1762",
+    "id": 430,
+    "aliases": []
+  },
+  {
+    "path": "scripts/toy/exp_varpro.py",
+    "bytes": 5823,
+    "lines": 105,
+    "sha256": "3be64e104979be9d6f941eb8c9471a87af3d55fde2e033fdd42a2d55534580c5",
+    "id": 431,
+    "aliases": []
+  }
+]

@@ -4,7 +4,7 @@ M2_recovery_score_parent return 0 summary ['557 checks, 557 passed. Static and s
 M6_malformed_key return 1 summary ['1 checks, 0 passed. Schema failure: no output written. Static and synthetic only; no model was run.'] failures ["FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (EXCEPTION TypeError: 'NoneType' object is not subscriptable)"] err 
 M4_unapproved_terminal_reason return 0 summary ['557 checks, 557 passed. Static and synthetic only; no model was run.'] failures [] err 
 M5_wrong_role return 1 summary ['557 checks, 556 passed. Static and synthetic only; no model was run.'] failures ["FAIL The policy identity of an issued schedule covers the key domain, the closures, the subject minima and the operand contract: an edit to any of them is another policy (['OPERAND_ROLES'])"] err Traceback (most recent call last):
-  File "/tmp/tmpohk_q_8w/workflow.py", line 4950, in <module>
+  File "<tmp-a0320a3117cf>/workflow.py", line 4950, in <module>
     assert all(results)
            ^^^^^^^^^^^^
 AssertionError

@@ -1,0 +1,8 @@
+== p10_make_mutant4.py:0
+applied 1 edit(s)
+1030 checks, 1029 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL P1-08: an unnamed later stage with both fresh first arms blocked never reaches the earlier checkpoint, its cut or its stage certificate; the named self-continuation (the control) does ((('PASS', 'PASS', 'PASS', None), ('PASS', 'PASS', 'PASS', 'PASS')))
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

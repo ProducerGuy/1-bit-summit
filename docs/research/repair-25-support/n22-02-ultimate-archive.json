@@ -1,0 +1,607 @@
+[
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 is a registered falsifiable migration hypothesis; it claims neither linear closest-fit convergence for the nonlinear model nor an ordinary exact group-rate step. It does not say the preflight must move before intervention or estimate the historical odds.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      878,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "CORRECTED",
+    "note": "H8 now distinguishes S35 adaptive differentiation from genuine mirror descent, retains both ratios and FP16 tied matrix, and denies a mirror-migration bound. It treats the report as related evidence, not a direct combined-loss trial.",
+    "quote": "differentiating through its squashing function with an adaptive optimizer, not a mirror step"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      585,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The pure teacher-matching stationary loss and fixed-potential scope correct the old general nearest-start and stationary-parent claims. A moving wall is a candidate force, not a guaranteed conversion route; no historical odds are revised.",
+    "quote": "Under a pure teacher-matching loss stationary at the exact parent, with a fixed potential and no other force, zero gradient leaves the mirror update unchanged."
+  },
+  {
+    "key": [
+      "PLAN.md",
+      585,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The exact-parent pure mirror stationary-loss and moving-wall analysis does not invoke S35's clipped start, baseline, two tables or loss-combination scope.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-10-comparison.md",
+      "38252179f1e95c626839e42f799904d53207d2e4ac913b69fdf55138404acbc9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 numerical row does not cite or depend on the historical role-only filing edit to the batch10 second review.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-10-figures-comparison.md",
+      "40f3a9c2e49a31a246a56f0cacae8d99f5ee0c571dbb4c748e27c47659ecde46"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 perplexity and explicit format/baseline scope are separate from the patent figure's 15% spread and percentile magnitudes.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-10-figures-comparison.md",
+      "4a072725010677ab0df34d570eedec85d863bc8026d4bd5817a3117631a9d015"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This S35 table gives a measured ratio, not the patent equation 31 gradient error or its layer-size behavior.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-10-findings.md",
+      "093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 in-domain perplexity belongs to Qwen2.5-1.5B, not PrismML benchmark sets or Liquid AI four-size versus three-size retention ranges.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-10-followup-comparison.md",
+      "b882d96bef611795a1a7684901e0332e23becd647cd192324759005d746d58d9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 measurement/format/baseline does not invoke the plateau-check arithmetic or the unrelated historical role filing edit.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-10-followup-second-reviewer.md",
+      "1b11e3b31b08c51c4a1fb2c248d1eccbb7561862dd940d159ecc9539fe6921ad"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 perplexity is relative to its own teacher, distinct from the corrected 20.84-point teacher-relative benchmark retention.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-10-second-reviewer.md",
+      "8621f199050583da94c289feb40bac1b58c03868bb85841a75c4aab2d2dc3317"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 row's binary-body and separately noted tied matrix describe the reported format, not an LFM pooled-tail or exact-width divisibility rule.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-10-second-reviewer.md",
+      "8f9538f0408c521104165fb89741750eb04f46472de48d8687c5fb9d76c23ca9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 reported result is unrelated to the header acquisition sketch, malformed-case acceptance or B1 strict-header requirement.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-10-second-reviewer.md",
+      "a85054d3faee7d73a669292cd5ba99e8e302e8182214b869c7ccef93cb21d5f3"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35's block format and result do not reuse DF-SSM gross-bit arithmetic.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-6-findings.md",
+      "072689ece1704c00ed20fcba079de9ddd78af5c70f234d90822b41a53f7bdc6a"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The table records the absolute S35 arm ratio, not the corrected relative layer-local versus final-state/logit magnitudes or three-vector factorization storage.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The corrected S35 restricted logit-only baseline label and number do not use a theorem of genuine mirror descent, its finite-step geometry, or its preflight timing.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The measured 14.09 ratio is retained; the paper's top-256, temperature-2 baseline is stated explicitly, and the shared preceding table format specifies the binary body and tied FP16.",
+    "quote": "Logit distillation, post-training (top-256, temperature 2)"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      214,
+      "docs/research/second-reviewer-completion-23.md",
+      "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The reported S35 Qwen2.5 tied FP16 and logit baseline are not Liquid AI's workshop six-bit tied embedding or its public floating/16-bit training/export path.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1110,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C124 designs controlled synthetic-biography capacity measurement including scratch and distillation; it grants no approval and repeats neither the historical mirror theorem nor the preflight or odds rationale.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1110,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C124 designs an independent controlled capacity measurement, not the Noda loss, optimizer, restricted baseline or comparison record.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1043,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C52 records source reading of S44/S45, no mirror theorem or exact-rate, preflight, or odds assertion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1043,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C52 records reading S44/S45 and does not state the Noda optimizer, tables, or their relation to candidate loss combination.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1038,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C47 reports H20 prior-art search and its novelty judgment; neither closest-fit convergence nor an unconditional optimizer first step or the mirror odds is stated.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1038,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C47 concerns clipping and proximal prior-art search, not Noda S35's distinct measurements or optimizer.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1217,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 bibliography identifies S35 as not a mirror step, with a clipped start and duplicate ratios. It makes no genuine mirror convergence, local geometry, or intervention-engagement claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1217,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The S35 bibliography explicitly identifies the clipped nonexact start, adaptive optimizer, and inconsistent tables with the same checkpoint labels; earlier findings and source recheck are named.",
+    "quote": "its update differentiates through the squashing function with an adaptive optimizer and is not a mirror step"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1133,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C147 records review and source-check status, not a closest-fitting theorem, exact-rate claim, or unconstrained preflight.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1133,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C147 records source checks on S35 starting procedure without restating any withdrawn reproduction claim or table result.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1132,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C146 records the historical research read and follow-up topics without restating the mirror theorem, odds rationale, or preflight obligation.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1132,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C146 lists transfer and source reading work, not S35's optimizer label, comparison values or recommendation to combine losses.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1034,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C43 records the stable form of the separate S38 method, not a proof of nearest fit, ordinary-rate mirror step, or a nonzero first pure-KL update.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1034,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C43 concerns S38's source and stable estimator; it does not conflate S35's optimizer with S38.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1037,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C46 covers stored-facts capacity literature and a proposed capacity measurement; no mirror theorem, odds or preflight claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1037,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C46 is a facts-capacity literature and measurement-design task, not a reuse of the Noda loss comparison.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1030,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C38 records completion of the S35 reading, not a mirror theorem, ordinary-step expression, odds or optimizer preflight claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1030,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C38 documents S35 reading coverage but does not state any specific mechanism, ratio, baseline or loss-combination inference.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "CORRECTED",
+    "note": "H20 explicitly recognizes exact-teacher KL stationarity and tests the first point where its declared constraint binds rather than a nonzero unconstrained first step. Projection's nearest-point property is expressly not projected-optimization convergence.",
+    "quote": "a method that starts exactly at the parent, as the cage does, is checked at the first point where its constraint binds"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      889,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "H20 is a shrinking cage with its own prior art and controls. It does not cite S35 as its optimizer, evidence for objective combination, or a perplexity bound.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1020,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C27 records S15/S16 algorithms and no two-level theorem in those sources; it asserts no mirror closest-fitting, group-rate, odds or preflight claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1020,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C27 concerns separate S15/S16 quantization and noise-shaping sources, not S35's loss comparison or optimizer.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1131,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C145 gives the scope of a research brief, not a mirror theorem or historical probability rationale.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1131,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C145 is a dated research brief scope without a claim about S35's clipped initialization, result or loss combination.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      215,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 measured cross-layer compensation ratios, preserved in both paper tables, are not statements about the mirror theorem or preflight.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      215,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The table now explicitly preserves the two internally inconsistent same-checkpoint values, following the subsequent primary-source recheck; preceding rows identify the low-bit body and tied FP16 and the restricted logit baseline.",
+    "quote": "9.56 times in one table, 9.62 in another"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      241,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The cited layer-local 1,400-times perplexity and ternary local statistics do not reuse mirror convergence, group-rate, first-step or odds claims.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      241,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The row records unchanged layer-local reconstruction about 1,400 times perplexity, not the incorrectly labelled optimizer, exact ratio to the final-state arm, or combination claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-10-comparison.md",
+      "38252179f1e95c626839e42f799904d53207d2e4ac913b69fdf55138404acbc9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 numerical row does not cite or depend on the historical role-only filing edit to the batch10 second review.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-10-figures-comparison.md",
+      "40f3a9c2e49a31a246a56f0cacae8d99f5ee0c571dbb4c748e27c47659ecde46"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 perplexity and explicit format/baseline scope are separate from the patent figure's 15% spread and percentile magnitudes.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-10-figures-comparison.md",
+      "4a072725010677ab0df34d570eedec85d863bc8026d4bd5817a3117631a9d015"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This S35 table gives a measured ratio, not the patent equation 31 gradient error or its layer-size behavior.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-10-findings.md",
+      "093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 in-domain perplexity belongs to Qwen2.5-1.5B, not PrismML benchmark sets or Liquid AI four-size versus three-size retention ranges.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-10-followup-comparison.md",
+      "b882d96bef611795a1a7684901e0332e23becd647cd192324759005d746d58d9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 measurement/format/baseline does not invoke the plateau-check arithmetic or the unrelated historical role filing edit.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-10-followup-second-reviewer.md",
+      "1b11e3b31b08c51c4a1fb2c248d1eccbb7561862dd940d159ecc9539fe6921ad"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 perplexity is relative to its own teacher, distinct from the corrected 20.84-point teacher-relative benchmark retention.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-10-second-reviewer.md",
+      "8621f199050583da94c289feb40bac1b58c03868bb85841a75c4aab2d2dc3317"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 row's binary-body and separately noted tied matrix describe the reported format, not an LFM pooled-tail or exact-width divisibility rule.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-10-second-reviewer.md",
+      "8f9538f0408c521104165fb89741750eb04f46472de48d8687c5fb9d76c23ca9"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35 reported result is unrelated to the header acquisition sketch, malformed-case acceptance or B1 strict-header requirement.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-10-second-reviewer.md",
+      "a85054d3faee7d73a669292cd5ba99e8e302e8182214b869c7ccef93cb21d5f3"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The S35's block format and result do not reuse DF-SSM gross-bit arithmetic.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-6-findings.md",
+      "072689ece1704c00ed20fcba079de9ddd78af5c70f234d90822b41a53f7bdc6a"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The table records the absolute S35 arm ratio, not the corrected relative layer-local versus final-state/logit magnitudes or three-vector factorization storage.",
+    "quote": ""
+  }
+]

@@ -1,0 +1,36 @@
+case	batch-13 read_header.validate	batch-14 model_bytes_audit.inspect	batch-10 5A header	batch-7 5A get_header
+valid control	ACCEPTED	ACCEPTED	ACCEPTED	ACCEPTED
+tensor duplicate	refused ValueError	ACCEPTED	ACCEPTED	ACCEPTED
+tensor field duplicate	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+metadata duplicate	refused ValueError	ACCEPTED	ACCEPTED	ACCEPTED
+nonstring metadata	ACCEPTED	ACCEPTED	ACCEPTED	ACCEPTED
+metadata object absent	ACCEPTED	ACCEPTED	ACCEPTED	ACCEPTED
+unknown dtype	traceback KeyError	ACCEPTED	ACCEPTED	ACCEPTED
+bool dim	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+float dim	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+negative dim	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+bool offset	ACCEPTED	ACCEPTED	ACCEPTED	ACCEPTED
+float offset	ACCEPTED	ACCEPTED	ACCEPTED	ACCEPTED
+bad byte size	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+gap	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+overlap	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+out of range	refused ValueError	refused ValueError	refused ValueError	ACCEPTED
+trailing payload	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+unknown field	ACCEPTED	ACCEPTED	ACCEPTED	ACCEPTED
+missing field	traceback KeyError	traceback KeyError	traceback KeyError	traceback KeyError
+invalid UTF8	traceback UnicodeDecodeError	traceback UnicodeDecodeError	traceback UnicodeDecodeError	traceback UnicodeDecodeError
+nonstandard JSON constant	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+non-object top level	traceback AttributeError	traceback AttributeError	traceback AttributeError	refused ValueError
+empty input	traceback JSONDecodeError	refused ValueError	refused ValueError	refused ValueError
+non-space padding	ACCEPTED	ACCEPTED	ACCEPTED	ACCEPTED
+boolean payload length	refused ValueError	n/a (count from file length)	n/a (count from file length)	n/a (count from file length)
+unpaired surrogate	ACCEPTED	ACCEPTED	ACCEPTED	ACCEPTED
+tensor field duplicate, same width	refused ValueError	ACCEPTED	ACCEPTED	ACCEPTED
+bool dim, size-consistent	refused ValueError	ACCEPTED	ACCEPTED	ACCEPTED
+negative dims, size-consistent	refused ValueError	refused ValueError	ACCEPTED	ACCEPTED
+
+batch-13 read_header.validate: wrongly accepts 7: nonstring metadata; metadata object absent; bool offset; float offset; unknown field; non-space padding; unpaired surrogate
+batch-14 model_bytes_audit.inspect: wrongly accepts 12: tensor duplicate; metadata duplicate; nonstring metadata; metadata object absent; unknown dtype; bool offset; float offset; unknown field; non-space padding; unpaired surrogate; tensor field duplicate, same width; bool dim, size-consistent
+batch-10 5A header: wrongly accepts 22: tensor duplicate; tensor field duplicate; metadata duplicate; nonstring metadata; metadata object absent; unknown dtype; bool dim; float dim; negative dim; bool offset; float offset; bad byte size; gap; overlap; trailing payload; unknown field; nonstandard JSON constant; non-space padding; unpaired surrogate; tensor field duplicate, same width; bool dim, size-consistent; negative dims, size-consistent
+batch-7 5A get_header: wrongly accepts 23: tensor duplicate; tensor field duplicate; metadata duplicate; nonstring metadata; metadata object absent; unknown dtype; bool dim; float dim; negative dim; bool offset; float offset; bad byte size; gap; overlap; out of range; trailing payload; unknown field; nonstandard JSON constant; non-space padding; unpaired surrogate; tensor field duplicate, same width; bool dim, size-consistent; negative dims, size-consistent
+python -O (asserts removed): yes

@@ -1,0 +1,23 @@
+FAIL same-version earlier A5.lfm2.gen ('attempt', 491, 'request', 505, 'retry', 'accepted')
+PASS preserved first attempt and independent stop A5.lfm2.gen ('TECH', 'OPERATIONAL')
+FAIL same-version earlier A5.lfm2.parent ('attempt', 492, 'request', 505, 'retry', 'accepted')
+PASS preserved first attempt and independent stop A5.lfm2.parent ('TECH', 'OPERATIONAL')
+FAIL same-version earlier INIT.lfm2 ('attempt', 498, 'request', 505, 'retry', 'accepted')
+PASS preserved first attempt and independent stop INIT.lfm2 ('TECH', 'OPERATIONAL')
+PASS same-version later A5.lfm2.conv ('request', 505, 'attempt', 586, 'retry', 'accepted')
+FAIL forged same-version request chronology lfm2 PRIOR_ALTERED
+PASS unaltered retry history lfm2 continues
+PASS same-version later A5.lfm2.score ('request', 505, 'attempt', 592, 'retry', 'accepted')
+PASS cross-version pre-issue lfm2 earlier-version guard retained
+FAIL same-version earlier A5.lfm3.gen ('attempt', 494, 'request', 506, 'retry', 'accepted')
+PASS preserved first attempt and independent stop A5.lfm3.gen ('TECH', 'OPERATIONAL')
+FAIL same-version earlier A5.lfm3.parent ('attempt', 495, 'request', 506, 'retry', 'accepted')
+PASS preserved first attempt and independent stop A5.lfm3.parent ('TECH', 'OPERATIONAL')
+FAIL same-version earlier INIT.lfm3 ('attempt', 499, 'request', 506, 'retry', 'accepted')
+PASS preserved first attempt and independent stop INIT.lfm3 ('TECH', 'OPERATIONAL')
+PASS same-version later A5.lfm3.conv ('request', 506, 'attempt', 587, 'retry', 'accepted')
+FAIL forged same-version request chronology lfm3 PRIOR_ALTERED
+PASS unaltered retry history lfm3 continues
+PASS same-version later A5.lfm3.score ('request', 506, 'attempt', 601, 'retry', 'accepted')
+PASS cross-version pre-issue lfm3 earlier-version guard retained
+CASES: 22 BAD: 8

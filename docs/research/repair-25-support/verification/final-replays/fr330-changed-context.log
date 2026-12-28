@@ -1,0 +1,5 @@
+control {'citations': 1, 'errata': 1, 'pairs': 1, 'outcomes': {'NOT_AFFECTED': 1}, 'bindings': 0}
+changed amendment context citation disposition PENDING
+unreviewed amendment correctly refused FR330_ERRATUM_UNREVIEWED
+post-amendment-review citation validator refused FR330_UNREVIEWED
+PASS new pair review required

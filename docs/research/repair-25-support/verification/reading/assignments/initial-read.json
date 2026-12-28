@@ -1,0 +1,20 @@
+[
+  {
+    "path": "docs/plans/closure-ledger.md",
+    "bytes": 99989,
+    "lines": 167,
+    "sha256": "650f491e80abcf7514e965ebb580c5729f6102eec6ddad8c988a5c3772a385d4"
+  },
+  {
+    "path": "docs/research/consensus-21.md",
+    "bytes": 22817,
+    "lines": 117,
+    "sha256": "2fa5acf76eb24d2a34f880575aabbfd36df9019c2e8ddd2eed9f27fbdddb1b65"
+  },
+  {
+    "path": "docs/research/consensus-21-replay/README.md",
+    "bytes": 3357,
+    "lines": 22,
+    "sha256": "ff9459b2e026645133d991cab93da8641a3762898a1d1db67c2d23fb46a7ac9e"
+  }
+]

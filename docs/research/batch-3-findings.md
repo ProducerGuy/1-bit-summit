@@ -289,3 +289,8 @@ Lines 35, 37, 81, 94 and 248, and the reasons at lines 255 and 256, state as fac
 ## Erratum (Repair 21 follow-up): lines 73, 75, 77 and 246
 
 The cosine-based 18% flip-mass and amplitude estimates at line 73 are conditional on the scale-proportional and bell-shaped approximations. A global cosine near the Gaussian value does not identify the group distributions. The statement that the released scales were trained freely (lines 75 and 77), and line 246's binary choice between the three tested closed rules and free training, are not identifiable from the endpoints. A mismatch rules out those rules at their tested tolerance only; other deterministic constructions and training trajectories remain possible. The proposed S2 comparisons are informative fingerprint tests, not a reconstruction of the scale production procedure. Preserve all the stated estimates with their conditional interpretation.
+
+
+## Erratum (Repair 25): line 161, DiscQuant fractional-coordinate bound
+
+Line 161 extrapolates a bound on coordinates left fractional to a bound on the number of signs that need to change from an existing binary corner. These are distinct counts: rounding can end with every coordinate integral even when many signs have changed. Lines 148 and 151 already describe the expected-error result for a linear stand-in and the shipped heuristic; the second reviewer also notes the fixed coordinate-product grid assumption and learned shared-scale coupling (`batch-3-second-reviewer.md`, lines 128 and 136). Read the binary adaptation as an untested hypothesis, not as a theorem about nonlinear population loss, coupled learned group scales or the number of changes from a binary start. Historical measurements and judgments stand.

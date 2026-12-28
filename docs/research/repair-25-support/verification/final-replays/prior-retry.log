@@ -1,0 +1,42 @@
+PASS baseline demonstrated prior completed generation and initializer rerun
+PASS baseline demonstrated repeated unbudgeted retries
+PASS live prior preserved exact issued stage and technical attempt
+PASS withheld campaign: no new attempt or permit use, prior technical record retained
+PASS first real retry consumes one permission
+PASS one remaining permission forbids technical exhaustion disposition
+PASS second real retry consumes last permission
+PASS third retry refused
+PASS exhaustion receipt permits independent LFM3 scorer only after own inputs and receipt
+PASS disposed attempt cannot retry
+PASS same-version terminal-first request conflicts with retry
+PASS policy amendment refused
+PASS missing policy grants no retries
+PASS nonmatching fault refuses retry
+PASS same family other job is not authorized by score retry grant
+PASS failed scientific record not eligible for retry
+PASS a fault must accompany a real dispatched technical attempt
+PASS invalid permit quantity -1
+PASS invalid permit quantity True
+PASS invalid permit quantity 1.0
+PASS invalid permit quantity inf
+PASS cross-family policy job scope refused
+PASS unissued request carries no issued retry policy
+PASS pre-REQ generation technical attempt cannot retry under unissued request policy
+PASS later issue preserves earlier pre-request technical attempt
+PASS pre-REQ technical attempt cannot gain retrospective retry grant
+PASS same-version upstream attempt precedes its request despite same-version policy
+PASS same-version pre-request upstream attempt cannot gain retrospective retry grant
+PASS request and exact retry grant issued before upstream generation
+PASS upstream technical attempt dispatched after grant and request issue
+PASS post-REQ earlier upstream job can retry under exact named job/fault scope and RA_data
+PASS missing issued retry policy shape
+PASS missing issued retry policy prior fixture
+PASS unissued request falsely claims frozen policy shape
+PASS unissued request falsely claims frozen policy prior fixture
+PASS retry in same version as first request issue for a pre-request technical attempt shape
+PASS retry in same version as first request issue for a pre-request technical attempt prior fixture
+PASS same version claims operational exhaustion with a permission remaining shape
+PASS same version claims operational exhaustion with a permission remaining prior fixture
+PASS attempt claimed despite no actual dispatch shape
+PASS attempt claimed despite no actual dispatch prior fixture
+ALL FRESH WITNESSES PASSED

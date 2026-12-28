@@ -932,6 +932,9 @@ PASS S-31: a missing register is one named refusal giving its plan-relative name
 PASS FR-319: a source claim whose cited line does not name its consumer is refused by name; a family template names its family node and a longer name never names a shorter one
 PASS N20-02: an unregistered SELECTORS candidate that is given a profile is one named schema refusal in the checker and the simulator
 PASS N20-02: a later version reruns none of a disposed primary request's family work, and preserves a live request's exact completed stages (the control)
+PASS N22-01: a terminal-first closure never dispatches another primary subjob in the same version; completed stages, independent campaigns and the other family's score remain lawful
+PASS N22-01: a terminal-first closure also prevents later work of the same confirmation cohort, never a distinct A4.7 campaign or a subsequent confirmation
+PASS N22-01: an issued history whose work follows its operational disposition or a prior primary closure is refused by name; the actual unchanged histories continue
 PASS N20-02: a retry of a live primary attempt that was technically exhausted (its request undisposed) is accepted and the score runs again (the control of FX-N20-02-01 and FX-N20-02-11)
 PASS P2-P5: non-screen starts run without B3 but P4 still needs both campaign approvals, P5 calibration and P6 teacher targets remain exact
 PASS P6: two finite authorized retries consume two exact job attempts; third, unbudgeted, wrong-fault, passed, and policy rewrite refused; earlier records and receipt order preserved
@@ -940,6 +943,8 @@ PASS FR-332: a failed score that no permit of its request names (the only permit
 PASS FR-332: a failed score whose permit still applies (an eligible verified fault, or a fault not yet verified, with one remaining permit) is not exhausted: no disposition, receipt or LFM3 score
 PASS FR-332: an issued history that disposes a failed score as exhausted while a permit applies to it (an eligible fault, or a fault not yet verified for a named job) is refused by name; the ineligible exhaustion continues
 PASS FR-332: a conversion fault recorded before its request was issued is refused a retry under the later policy by a named BAD_RETRY (the post-issue control retries); the request's scored source never runs before it
+PASS N22-03: a request policy issued after its own same-version preparation fault grants no retroactive retry; both families' post-issue conversion and score controls retry
+PASS N22-03: a history that claims a retry of a same-version pre-issue attempt is refused by name; the genuine post-issue history still continues
 PASS FR-332: a primary retry requested in the same version as an owner stop of its request is refused (TERMINAL_CONFLICT); the owner stop alone closes the live request
 PASS FR-332: a fault declared on a TECH score that never ran (its conversion blocked) is refused by name, never silently dropped; the attempted control records it
 PASS FR-332: an LFM2 policy naming LFM3's job, and a positive permit count with no approved pair, are each refused (BAD_RETRY); the own-family and zero-permit controls are accepted
@@ -965,6 +970,7 @@ PASS FR-319 (ruling A): a register row's test cell naming an unregistered test w
 PASS FR-330: the research citation and erratum index validates against this repository by its own validator (research_citations.py), one named check of the suite
 PASS FR-330: the citation index with its first reviewed (citation, erratum) disposition deleted is refused by its named FR330 code (the index as it stands passing)
 PASS FR-330: the citation index with its first registered erratum block deleted is refused by its named FR330 code (the index as it stands passing)
+PASS FR-330: coordinated diversion of an older reviewed cross-record correction is refused after the pairs, routes and scope digests are regenerated
 PASS FR-330 fixture: the census indexes a plural range, a rulings round and map-track's own convention, skips a change-list bullet and bounds an inline erratum holds
 PASS FR-330 fixture: a fresh regenerated candidate, never reviewed is refused by its named code FR330_ERRATUM_UNREVIEWED
 PASS FR-330 fixture: a citation reaches an erratum written in another record through the record it corrects holds
@@ -974,6 +980,10 @@ PASS FR-330 fixture: an erratum's text changed is refused by its named code FR33
 PASS FR-330 fixture: an erratum deleted from the archive is refused by its named code FR330_ERRATUM_MISSING
 PASS FR-330 fixture: a new unregistered erratum is refused by its named code FR330_ERRATUM_UNREGISTERED
 PASS FR-330 fixture: the context after a reviewed inline extent changed is refused by its named code FR330_ERRATUM_CONTEXT_CHANGED
+PASS FR-330 fixture: an approval with the wrong reviewed semantic scope is refused by its named code FR330_DISPOSITION_CONTEXT
+PASS FR-330 fixture: a refreshed census with an approval from another citation context is refused by its named code FR330_DISPOSITION_CONTEXT
+PASS FR-330 fixture: a refreshed erratum context with a stale approval is refused by its named code FR330_DISPOSITION_CONTEXT
+PASS FR-330 fixture: a changed reviewed correction statement with a stale approval is refused by its named code FR330_DISPOSITION_CONTEXT
 PASS FR-330 fixture: a pair dropped is refused by its named code FR330_PAIR_MISSING
 PASS FR-330 fixture: a pair duplicated is refused by its named code FR330_PAIR_DUPLICATE
 PASS FR-330 fixture: a pair for an erratum that does not reach the line is refused by its named code FR330_PAIR_EXTRA
@@ -1023,4 +1033,4 @@ PASS P7-map: every child path binds two distinct floors directly; all ten indivi
 PASS FR-319: every verified initializer has its training consumer's family and lineage (36 bindings, the SmolLM2 proxy's INIT.A4.3 shared like A4.3)
 PASS Every truth-table, reachability and status-regression schedule runs on the graph as declared
 Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
-1020 checks, 1020 passed. Static and synthetic only; no model was run.
+1030 checks, 1030 passed. Static and synthetic only; no model was run.

@@ -84,3 +84,8 @@ Line 73 enters "the tied matrix as the untrained part of the released model" int
 ## Erratum (Repair 21 follow-up): line 36
 
 The cosine argument summarized here preserves the assumptions in the findings: Gaussian-like weights and scales proportional to group mean. It does not establish bell-shaped group distributions or an exactly measured 18% flipped weight mass. The amplitude estimates likewise depend on the stated approximation. A direct test would require the groups' bytes and explicit weighting; no new observation is inserted here.
+
+
+## Erratum (Repair 25): line 65, on-policy matrix precision
+
+Line 65 states the converted embedding and output gap too broadly. As already corrected for the corresponding findings line 244 in `second-reviewer-repair-22.md`, the 1.88- and 2.79-bit study used 4-bit embedding and output matrices (`batch-2-findings.md`, lines 111 and 121). Read the second of the three open questions as recovery with a strict 1-bit embedding and output matrix, not absence of evidence for any converted embedding or output matrix. No paper cited in this comparison establishes recovery at strict 1 bit or its effect on tool calling. The reported study results, historical judgments and existing strict-format rules stand.

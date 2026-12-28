@@ -2,7 +2,7 @@ W8 | 1 | ['1 checks, 0 passed. Schema failure: no output written. Static and syn
 W9 | 1 | ['1 checks, 0 passed. Schema failure: no output written. Static and synthetic only; no model was run.'] | ["FAIL Static: the declarations conform to the snapshot, equal the catalogue, and meet every ruling-level requirement (schema: catalogue COMPOSITES row CLAIM_CAND.lfm2 is not a well-formed COMPOSITES record: (({}, ('A5.lfm2.pin',)),))"] | wrote_json=False | 
 W6 | 0 | ['498 checks, 498 passed. Static and synthetic only; no model was run.'] | [] | wrote_json=True | 
 W7 | 1 | ['499 checks, 498 passed. Static and synthetic only; no model was run.'] | ["FAIL W1/W2: the simulator's key for A6.replay.T5a edited to A5.lfm3.conv is refused even where recipes coincide (['catalogue: the recipe binding of A6.replay.T5a is A4.5train in the reviewed catalogue and A5.lfm3.conv in the simulator'])"] | wrote_json=True | Traceback (most recent call last):
-  File "/tmp/tmp0ufww7yx/workflow.py", line 4428, in <module>
+  File "<tmp-6cb3d88d0f67>/workflow.py", line 4428, in <module>
     assert all(results)
            ^^^^^^^^^^^^
 AssertionError

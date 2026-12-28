@@ -1,0 +1,19 @@
+BAD lfm2 owner_stop initial_after_stop ('CKPT.lfm2', 'TDATA.lfm2.raw', 'TDATA.lfm2.teacher', 'ONGEN.lfm2', 'ONDESC.lfm2', 'A5.lfm2.conv', 'TDATA.lfm2.onpol') later_after_stop ('A5.lfm2.gen', 'A5.lfm2.desc', 'TDATA.lfm2.teacher', 'A5.lfm2.conv') missing False control True retained True
+BAD lfm2 cancellation initial_after_stop ('CKPT.lfm2', 'TDATA.lfm2.raw', 'TDATA.lfm2.teacher', 'ONGEN.lfm2', 'ONDESC.lfm2', 'A5.lfm2.conv', 'TDATA.lfm2.onpol') later_after_stop ('A5.lfm2.gen', 'A5.lfm2.desc', 'TDATA.lfm2.teacher', 'A5.lfm2.conv') missing False control True retained True
+BAD lfm2 registered_operational initial_after_stop ('CKPT.lfm2', 'TDATA.lfm2.raw', 'TDATA.lfm2.teacher', 'ONGEN.lfm2', 'ONDESC.lfm2', 'A5.lfm2.conv', 'TDATA.lfm2.onpol') later_after_stop ('A5.lfm2.gen', 'A5.lfm2.desc', 'TDATA.lfm2.teacher', 'A5.lfm2.conv') missing False control True retained True
+BAD lfm2 force_attempt_requires_dispatch False False True PASS PASS
+BAD lfm3 owner_stop initial_after_stop ('CKPT.lfm3', 'TDATA.lfm3.raw', 'TDATA.lfm3.teacher', 'ONGEN.lfm3', 'ONDESC.lfm3', 'A5.lfm3.conv', 'TDATA.lfm3.onpol') later_after_stop ('A5.lfm3.gen', 'A5.lfm3.desc', 'TDATA.lfm3.teacher', 'A5.lfm3.conv') missing False control True retained True
+BAD lfm3 cancellation initial_after_stop ('CKPT.lfm3', 'TDATA.lfm3.raw', 'TDATA.lfm3.teacher', 'ONGEN.lfm3', 'ONDESC.lfm3', 'A5.lfm3.conv', 'TDATA.lfm3.onpol') later_after_stop ('A5.lfm3.gen', 'A5.lfm3.desc', 'TDATA.lfm3.teacher', 'A5.lfm3.conv') missing False control True retained True
+BAD lfm3 registered_operational initial_after_stop ('CKPT.lfm3', 'TDATA.lfm3.raw', 'TDATA.lfm3.teacher', 'ONGEN.lfm3', 'ONDESC.lfm3', 'A5.lfm3.conv', 'TDATA.lfm3.onpol') later_after_stop ('A5.lfm3.gen', 'A5.lfm3.desc', 'TDATA.lfm3.teacher', 'A5.lfm3.conv') missing False control True retained True
+BAD lfm3 force_attempt_requires_dispatch False False True PASS PASS
+BAD a45 owner_stop blocked_train False after ['CKPT.conf', 'ONDESC.conf', 'ONGEN.conf', 'TDATA.conf.onpol'] independent True fresh True
+BAD a45 owner_stop blocked_train True after ['CKPT.conf', 'ONDESC.conf', 'ONGEN.conf', 'TDATA.conf.onpol'] independent True fresh True
+BAD a45 cancellation blocked_train False after ['CKPT.conf', 'ONDESC.conf', 'ONGEN.conf', 'TDATA.conf.onpol'] independent True fresh True
+BAD a45 cancellation blocked_train True after ['CKPT.conf', 'ONDESC.conf', 'ONGEN.conf', 'TDATA.conf.onpol'] independent True fresh True
+BAD a45 registered_operational blocked_train False after ['CKPT.conf', 'ONDESC.conf', 'ONGEN.conf', 'TDATA.conf.onpol'] independent True fresh True
+BAD a45 registered_operational blocked_train True after ['CKPT.conf', 'ONDESC.conf', 'ONGEN.conf', 'TDATA.conf.onpol'] independent True fresh True
+BAD history_order DISP.lfm2 ('PRIOR_ALTERED', 'the prior fixture was altered after it was issued (its history differs from the issued record)') control_accepted True
+BAD history_order DISP.lfm3 ('PRIOR_ALTERED', 'the prior fixture was altered after it was issued (its history differs from the issued record)') control_accepted True
+BAD history_order DISP.a45 ('PRIOR_ALTERED', 'the prior fixture was altered after it was issued (its history differs from the issued record)') control_accepted True
+BAD history_prior_primary_closure ('PRIOR_ALTERED', 'the prior fixture was altered after it was issued (its history differs from the issued record)') control_accepted True
+CASES BAD: 18

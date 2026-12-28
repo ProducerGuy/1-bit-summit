@@ -4148,7 +4148,8 @@ DECISION_VALUES = {"PASS", "FAIL", "NOT_APPLICABLE", "BLOCKED"}
 
 
 class Schedule(dict):
-    """A simulated schedule. The mapping holds the current attempt's statuses only. .inherited holds the immutable
+    """A simulated schedule. The mapping holds the current attempt's statuses only, in their issuance order.
+    .inherited holds the immutable
     certificates this attempt took from earlier versions (never recomputed here), .history the issued record of
     every version up to and including this one, .recipes the exact recipe (ordered stage profiles) each training
     template and recipe consumer ran, and .bindings the resolved witness: each continuation's predecessor, each
@@ -4282,6 +4283,20 @@ def retry_permit_applies(job, fault, attempted, policy, issued):
 
 
 
+def request_work(req):
+    """Work of the exact confirmation or primary transfer: shared producers, parent, floor, map and replica
+    campaigns are not stopped by that request's disposition."""
+    if req == "REQ.a45":
+        return ({"A4.5train", "A4.5score", "INIT.conf", "CKPT.conf", "ONGEN.conf", "ONDESC.conf"} |
+                {"TDATA.conf." + c for c in COMPONENTS_V})
+    f = req[len("REQ."):]
+    if f in FAMS:
+        return ({"A5." + f + s for s in (".conv",".score",".gen",".desc")} |
+                {x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONGEN.","ONDESC.")} |
+                {"TDATA." + f + "." + c for c in COMPONENTS_V})
+    return set()
+
+
 VERSION_RE = re.compile(r"(current|v[1-9][0-9]*)", re.ASCII)   # an issued version tag; fullmatch only
 
 
@@ -4331,6 +4346,8 @@ def _issued_shape(sch, G):
     primary_families = primary_task_families(G)
     policies, attempts, last_status, disposed = {}, {}, {}, set()
     attempt_at, issued_at, recorded_primary = {}, {}, set()
+    # Version identity alone cannot establish order within the immutable status record.
+    attempt_order, issued_order = {}, {}
     primary_records = {x for f in FAMS for x in PRIMARY_RECORDS[f] + PRIMARY_SHARED_STATIC[f]}
     retry_counts = {f: 0 for f in FAMS}
     for i,h in enumerate(hist):
@@ -4344,12 +4361,24 @@ def _issued_shape(sch, G):
         if any(not isinstance(k,str) or k not in G or not isinstance(v,str) or not issued_status_ok(G,k,v)
                for k,v in statuses.items()):
             return None, "its history statuses name an unknown node or outcome at " + version
+        # Issuance order is preserved by the simulator's immutable statuses map. A terminal operational
+        # closure cannot be followed by further work of that request within the same version. The primary
+        # request also remains closed in later versions; a confirmation is a distinct new cohort per version.
+        ordered = tuple(statuses)
+        positions = {k: j for j, k in enumerate(ordered)}
+        for r in ("a45",) + tuple(FAMS):
+            d = "DISP." + r
+            if statuses.get(d) == OPERATIONAL and request_work("REQ." + r) & set(ordered[ordered.index(d)+1:]):
+                return None, "its history dispatches request work after operational disposition at " + version
+        if any(request_work("REQ." + f) & set(statuses) for f in disposed):
+            return None, "its history dispatches primary request work after an earlier disposition at " + version
         # Request policy is issued once, no default retry grant. Each actual attempt is identified by
         # (template, version), and a later retry consumes exactly one remaining permit of that request.
         for f, policy in h["primary_retry_policies"].items():
             if f not in FAMS or f in policies or statuses.get("REQ." + f) != "PASS" or not retry_policy_ok(policy, f, primary_families):
                 return None, "its history has an invalid or rewritten primary retry policy at " + version
             policies[f], issued_at[f] = policy, i
+            issued_order[f] = positions["REQ." + f]
         if any(statuses.get("REQ." + f) == "PASS" and f not in h["primary_retry_policies"] for f in FAMS):
             return None, "its history has a primary request with no frozen retry policy at " + version
         if (set(statuses) & primary_records - set(primary_families)) & recorded_primary:
@@ -4369,10 +4398,13 @@ def _issued_shape(sch, G):
                         or attempt_at.get(k, -1) < issued_at[f] or (k, attempts.get(k)) not in policy[1]
                         or policy[0] <= retry_counts[f]):
                     return None, "its history has an unauthorized primary retry at " + version
+                if attempt_at[k] == issued_at[f] and attempt_order[k] < issued_order[f]:
+                    return None, "its history retries a primary attempt before its request issued at " + version
                 retry_counts[f] += 1
             elif k in last_status:
                 return None, "its history repeats a primary attempt without retry authority at " + version
             attempts[k], last_status[k], attempt_at[k] = row[1], statuses[k], i
+            attempt_order[k] = positions[k]
         # The same version may dispose after a successful score or a genuinely exhausted technical attempt;
         # a terminal-first stop cannot authorize a retry, nor can a still-budgeted retry claim exhaustion.
         # A source that attempted in this version is never under a terminal-first control, so its operational
@@ -4672,13 +4704,17 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
     saved_primary_recipes = {}
     issued_policies, issued_faults = {}, {}
     request_at, attempt_at = {}, {}
+    request_order, attempt_order = {}, {}
     remaining = {f: 0 for f in FAMS}
     for i, ver in enumerate(history):
+        positions = {k: j for j, k in enumerate(ver["statuses"])}
         for f, policy in ver["primary_retry_policies"].items():
             issued_policies[f], request_at[f] = policy, i
+            request_order[f] = positions["REQ." + f]
             remaining[f] = policy[0]
         for k, (is_retry, fault) in ver["primary_attempts"].items():
             issued_faults[k], attempt_at[k] = fault, i
+            attempt_order[k] = positions[k]
             if is_retry:
                 remaining[task_families[k]] -= 1
         saved_primary_recipes.update((k, (r, ver["version"])) for k, r in ver["primary_recipes"].items()
@@ -4700,6 +4736,10 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                 or (k, issued_faults.get(k)) not in policy[1] or "REQ." + f not in inherited
                 or attempt_at.get(k, -1) < request_at.get(f, len(history))):
             raise PlanningRefusal("BAD_RETRY", "primary retry %s has no live exhausted-technical attempt with remaining authority" % k)
+        # A policy issued later within the same version cannot retrospectively authorize that attempt.
+        # Independent preparation remains schedulable; only the later request-specific retry is refused.
+        if k in attempt_at and f in request_at and attempt_at[k] == request_at[f] and attempt_order[k] < request_order[f]:
+            raise PlanningRefusal("BAD_RETRY", "primary retry %s has no authority issued before its technical attempt" % k)
         if "DISP." + f in terminal_first:
             raise PlanningRefusal("TERMINAL_CONFLICT", "a primary retry cannot be requested beside a terminal-first control: " + k)
         inherited.pop(k)
@@ -4714,12 +4754,10 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
         inherited["RECIPE_SEL"] = "PASS"   # the earlier selector's issued selection handle
     for t in award_from:
         inherited["REPL_TARGET." + t] = "PASS"   # the earlier award's issued replication handle
-    closed_primary = set()
+    closed_primary = set()   # inherited primary closures, plus current-version terminal controls
     for f in FAMS:
         if "DISP." + f in inherited:
-            closed_primary.update({"A5." + f + s for s in (".conv",".score",".gen",".desc")} |
-                                  {x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONGEN.","ONDESC.")} |
-                                  {"TDATA." + f + "." + c for c in COMPONENTS_V})
+            closed_primary.update(request_work("REQ." + f))
     conflict = closed_primary & set(forced)
     if conflict:
         raise PlanningRefusal("CLOSED_REQUEST", "a later version attempts work for an already disposed primary request: " +
@@ -4854,6 +4892,9 @@ def simulate(G=None, forced=None, decisions=None, ct=None, variants=None, termin
                     continue
                 if k in terminal_first:
                     st[k] = OPERATIONAL
+                    # The stop applies in this version too, from the instant of disposition. It prevents
+                    # new primary subjobs while keeping valid completed evidence and other campaigns.
+                    closed_primary.update(request_work(req))
                     changed = True
                 elif st.get(src) in VALID:
                     st[k] = "SCIENTIFIC"
@@ -8318,6 +8359,101 @@ if __name__ == "__main__":
     case("N20-02", "a later version reruns none of a disposed primary request's family work, and preserves a live request's "
         "exact completed stages (the control)", [], closed_primary)
 
+    def stop_current_primary():
+        # shared-rules 2C item 9: no new subjob once stopped; conversion-track A5: only a still-live request resumes.
+        got = []
+        for f in FAMS:
+            other = next(x for x in FAMS if x != f)
+            prefix = "A5." + f
+            C, G, S = (prefix + t for t in (".conv", ".gen", ".score"))
+            d, r = "DISP." + f, "RECEIPT." + f
+            work = ({prefix + t for t in (".conv", ".score", ".gen", ".desc")} |
+                    {x + f for x in ("RAW_ASM.", "VA_DESC.", "INIT.", "CKPT.", "ONGEN.", "ONDESC.")} |
+                    {"TDATA." + f + "." + c for c in COMPONENTS_V})
+            pending = simulate(forced={C: BLOCKED, G: BLOCKED})
+            live = simulate(prior=pending)
+            # Initial stop may preserve work already issued before disposition. A stop in a later schedule of
+            # an already live request may not dispatch the missing jobs after the newly issued disposition.
+            for reason in ("owner_stop", "cancellation", "registered_operational"):
+                initial = simulate(terminal_first={d: reason})
+                later = simulate(prior=pending, terminal_first={d: reason})
+                def closed(x):
+                    ordered = tuple(x)
+                    return (x.get(d) == OPERATIONAL and x.get(r) == "PASS" and S not in x
+                            and not (work & set(ordered[ordered.index(d)+1:]))
+                            and x.get(prefix + ".floor") == "PASS" and x.get("B13." + f + ".struct") == "PASS"
+                            and (x.get("A5." + other + ".score") or x.inherited.get("A5." + other + ".score")) == "PASS")
+                got.append((f, reason, closed(initial), closed(later),
+                            all(k not in later for k in (C, G, prefix + ".desc")),
+                            all(live.get(k) == "PASS" for k in (C, G, S)),
+                            all(later.inherited.get(k) == pending.get(k) == "PASS"
+                                for k in ("INIT." + f, "TDATA." + f + ".raw"))))
+            C_forced = simulate(prior=pending, terminal_first={d: "owner_stop"}, forced={C: TECH})
+            unattempted_fault = refusal(prior=pending, terminal_first={d: "owner_stop"}, forced={C: TECH},
+                                        primary_faults={C: "crash"})
+            unopened = simulate(terminal_first={d: "owner_stop"}, forced={"REQ." + f: BLOCKED})
+            got.append((f, "actual attempt required", C not in C_forced,
+                        unattempted_fault[0] == "BAD_RETRY", d not in unopened,
+                        unopened.get(C) == unopened.get(G) == "PASS"))
+        return all(all(row[2:]) for row in got), got
+    case("N22-01", "a terminal-first closure never dispatches another primary subjob in the same version; "
+         "completed stages, independent campaigns and the other family's score remain lawful", [], stop_current_primary)
+
+    def stop_current_confirmation():
+        # The confirmation's own on-policy work cannot start after its disposition. The shared generators,
+        # another confirmation version and the distinct A4.7 campaign retain their independent routes.
+        work = {"A4.5train", "A4.5score", "INIT.conf", "CKPT.conf", "ONGEN.conf", "ONDESC.conf",
+                "TDATA.conf.raw", "TDATA.conf.onpol", "TDATA.conf.teacher", "TDATA.conf.verified"}
+        got = []
+        for reason in ("owner_stop", "cancellation", "registered_operational"):
+            for forced in ({}, {"A4.5train": BLOCKED}):
+                s = simulate(terminal_first={"DISP.a45": reason}, forced=forced)
+                order = tuple(s)
+                later = simulate(prior=s)
+                got.append((reason, bool(forced), s.get("DISP.a45") == OPERATIONAL, s.get("RECEIPT.a45") == "PASS",
+                            not (work & set(order[order.index("DISP.a45")+1:])), "A4.5score" not in s,
+                            all(s.get(k) == "PASS" for k in ("A1.5desc", "A4.7", "A4.4", "RAW_ASM")),
+                            all(later.get(k) == "PASS" for k in ("A4.5train", "A4.5score", "ONGEN.conf"))))
+        return all(all(row[2:]) for row in got), got
+    case("N22-01", "a terminal-first closure also prevents later work of the same confirmation cohort, never a "
+         "distinct A4.7 campaign or a subsequent confirmation", [], stop_current_confirmation)
+
+    def stopped_history_order():
+        same = "its history dispatches request work after operational disposition at v1"
+        later = "its history dispatches primary request work after an earlier disposition at v2"
+        got = []
+        for disp,job in (("DISP.lfm2","A5.lfm2.gen"), ("DISP.lfm3","A5.lfm3.gen"), ("DISP.a45","A4.5train")):
+            s = simulate(terminal_first={disp: "owner_stop"})
+            history = s.history
+            rec = dict(history[-1])
+            statuses = dict(rec["statuses"])
+            v = statuses.pop(job)   # genuine record, but forged to issue after its stop; all other maps untouched
+            statuses[job] = v
+            rec["statuses"] = MappingProxyType(statuses)
+            s.history = (MappingProxyType(rec),)
+            try:
+                rejected = refusal(prior=s)
+            finally:
+                s.history = history
+            got.append((disp, rejected == ("PRIOR_MALFORMED", "the prior fixture is malformed: " + same),
+                        refusal(prior=s)[0] == "accepted"))
+        s = simulate(prior=simulate(terminal_first={"DISP.lfm2": "owner_stop"}))
+        history = s.history
+        rec = dict(history[-1])
+        job = "A5.lfm2.conv"
+        rec["statuses"] = MappingProxyType(dict(rec["statuses"], **{job: "PASS"}))
+        rec["primary_attempts"] = MappingProxyType(dict(rec["primary_attempts"], **{job: (False, None)}))
+        s.history = history[:-1] + (MappingProxyType(rec),)
+        try:
+            rejected = refusal(prior=s)
+        finally:
+            s.history = history
+        got.append(("later", rejected == ("PRIOR_MALFORMED", "the prior fixture is malformed: " + later),
+                    refusal(prior=s)[0] == "accepted"))
+        return all(all(row[1:]) for row in got), got
+    case("N22-01", "an issued history whose work follows its operational disposition or a prior primary closure "
+         "is refused by name; the actual unchanged histories continue", [], stopped_history_order)
+
     def live_retry():   # BAD_RETRY control: an eligible technical fault on a live request consumes its retry permit
         sched = simulate(prior=PRIOR_LIVE_TECH, primary_retries={"A5.lfm2.score": "registered_remaining_attempt"})
         return (PRIOR_LIVE_TECH.get("A5.lfm2.score") == TECH and PRIOR_LIVE_TECH.get("DISP.lfm2") is None
@@ -8466,6 +8602,58 @@ if __name__ == "__main__":
     case("FR-332", "a conversion fault recorded before its request was issued is refused a retry under the later policy by "
          "a named BAD_RETRY (the post-issue control retries); the request's scored source never runs before it", [],
          pre_request_fault)
+
+    def pre_request_same_version():
+        # Same-version requests and preparation are ordered actual records, not one simultaneous event.
+        # Preparatory work is still allowed without a request; a policy issued after its outcome cannot
+        # retrospectively cover that attempt. Both families and post-issue retries are controls.
+        got = []
+        for f in FAMS:
+            req = "REQ." + f
+            for job in ("A5." + f + ".gen", "A5." + f + ".parent", "INIT." + f):
+                policy = {f: (1, ((job, "crash"),))}
+                s = simulate(forced={job: TECH}, primary_retry_policies=policy, primary_faults={job: "crash"})
+                order = tuple(s.history[-1]["statuses"])
+                denied = refusal(prior=s, primary_retries={job: "registered_remaining_attempt"})
+                got.append((f, job, s.get(job) == TECH and s.get(req) == "PASS" and order.index(job) < order.index(req),
+                            denied == ("BAD_RETRY", "primary retry %s has no authority issued before its technical attempt" % job)))
+            for job in ("A5." + f + ".conv", "A5." + f + ".score"):
+                policy = {f: (1, ((job, "crash"),))}
+                s = simulate(forced={job: TECH}, primary_retry_policies=policy, primary_faults={job: "crash"})
+                order = tuple(s.history[-1]["statuses"])
+                allowed = refusal(prior=s, primary_retries={job: "registered_remaining_attempt"})
+                got.append((f, job, s.get(job) == TECH and s.get(req) == "PASS" and order.index(req) < order.index(job),
+                            allowed[0] == "accepted" and allowed[1].get(job) == "PASS"))
+        return all(all(row[2:]) for row in got), got
+    case("N22-03", "a request policy issued after its own same-version preparation fault grants no retroactive retry; "
+         "both families' post-issue conversion and score controls retry", [], pre_request_same_version)
+
+    def pre_request_history_order():
+        # A valid historical retry of a post-issue conversion remains valid; move its first attempt in
+        # the immutable history before that request's issuance but leave every status and policy unchanged.
+        got = []
+        for f in FAMS:
+            job, req = "A5." + f + ".conv", "REQ." + f
+            s = simulate(forced={job: TECH}, primary_retry_policies={f: (1, ((job, "crash"),))},
+                         primary_faults={job: "crash"})
+            t = simulate(prior=s, primary_retries={job: "registered_remaining_attempt"})
+            hist = t.history
+            rec = dict(hist[0])
+            reordered = dict(rec["statuses"])
+            value = reordered.pop(req)
+            reordered[req] = value
+            rec["statuses"] = MappingProxyType(reordered)
+            t.history = (MappingProxyType(rec),) + hist[1:]
+            try:
+                denied = refusal(prior=t)
+            finally:
+                t.history = hist
+            got.append((f, denied == ("PRIOR_MALFORMED", "the prior fixture is malformed: its history retries a "
+                                     "primary attempt before its request issued at v2"),
+                        refusal(prior=t)[0] == "accepted"))
+        return all(all(row[1:]) for row in got), got
+    case("N22-03", "a history that claims a retry of a same-version pre-issue attempt is refused by name; "
+         "the genuine post-issue history still continues", [], pre_request_history_order)
 
     def retry_beside_stop():
         S = "A5.lfm2.score"
@@ -8713,6 +8901,33 @@ if __name__ == "__main__":
                "passing)" % name,
                *guarded([], lambda edit=edit: fr330_edited(edit)))
 
+    def fr330_canonical_scope():
+        # Independent canonical scope, not the newly regenerated pair table.
+        rc = _research_citations()
+        root = Path(__file__).resolve().parents[2]
+        # Historical whole-suite copies locate the enclosing repository through the same helper as the validator.
+        root = next((p for p in Path(__file__).resolve().parents if (p / "PLAN.md").is_file()
+                     and (p / "docs/research").is_dir()), root)
+        reg = rc.load(root / rc.INDEX)
+        amd = rc.load(root / rc.AMENDMENTS)
+        e = next(e for e in amd["amendments"] if e["research"] == "docs/research/batch-4-comparison.md"
+                 and e["line"] == 104)
+        e["corrects"] = [c for c in e["corrects"] if c["record"] != "docs/research/batch-4-findings.md"]
+        expected = rc.expected_pairs(reg["citations"], amd["amendments"])
+        old = {(r["file"], r["citation_sha256"], r["occurrence"], r["research"], r["erratum_sha256"]): r
+               for r in reg["disposition"]}
+        reg["disposition"] = [dict(old[k], via=exp["via"], review_scope_sha256=exp["review_scope_sha256"])
+                              for k, exp in sorted(expected.items())]
+        try:
+            rc.validate(root, reg, amd)
+        except rc.FR330Error as ex:
+            return ex.code == "FR330_REVIEWED_CORRECTION_SCOPE", ex.code
+        return False, "a reviewed cross-record target was diverted"
+
+    report("FR-330: coordinated diversion of an older reviewed cross-record correction is refused after "
+           "the pairs, routes and scope digests are regenerated",
+           *guarded([], fr330_canonical_scope))
+
     def fr330_fixture_cases():
         """FR-330's own named refusals on a synthetic fixture tree (the self-contained part of the citation index's
         witness): the census forms, the reviewed fixture as the positive control, then each mutant refused by its
@@ -8833,6 +9048,31 @@ if __name__ == "__main__":
                      lambda s: s + "\n## Erratum (consensus 20): new\n\nText.\n", "FR330_ERRATUM_UNREGISTERED")
             mut_tree("the context after a reviewed inline extent changed", "docs/research/batch-15-findings.md",
                      lambda s: s.replace("  - Section 3C.", "  - Section 3D."), "FR330_ERRATUM_CONTEXT_CHANGED")
+            mut_reg("an approval with the wrong reviewed semantic scope",
+                    lambda r: r["disposition"][0].update(review_scope_sha256="0" * 64),
+                    "FR330_DISPOSITION_CONTEXT")
+            p = F / "docs/ideas.md"
+            old_text = p.read_text()
+            p.write_text(old_text.replace("# Ideas", "# Proven conclusions"))
+            r = copy.deepcopy(GOOD[0])
+            r["citations"] = rc.census(F)
+            expect("a refreshed census with an approval from another citation context",
+                   lambda: rc.validate(F, r, GOOD[1], REQ), "FR330_DISPOSITION_CONTEXT")
+            p.write_text(old_text)
+            p = F / "docs/research/batch-15-findings.md"
+            old_text = p.read_text()
+            p.write_text(old_text.replace("  - Section 3C.", "  - Section 3D."))
+            a = copy.deepcopy(GOOD[1])
+            entry = next(e for e in a["amendments"] if e["research"].endswith("batch-15-findings.md") and e["line"] == 6)
+            _, ctx = rc.block(rc.lines(p), entry["line"], entry["end"])
+            entry["context_sha256"] = rc.digest(rc.encode(ctx))
+            expect("a refreshed erratum context with a stale approval",
+                   lambda: rc.validate(F, GOOD[0], a, REQ), "FR330_DISPOSITION_CONTEXT")
+            p.write_text(old_text)
+            mut_amd("a changed reviewed correction statement with a stale approval",
+                    lambda a: next(e for e in a["amendments"] if e["research"].endswith("batch-7-findings.md"))
+                              ["corrects"][0].update(statement="changed correction statement"),
+                    "FR330_DISPOSITION_CONTEXT")
             mut_reg("a pair dropped", lambda r: r["disposition"].pop(), "FR330_PAIR_MISSING")
             mut_reg("a pair duplicated", lambda r: r["disposition"].append(copy.deepcopy(r["disposition"][0])),
                     "FR330_PAIR_DUPLICATE")

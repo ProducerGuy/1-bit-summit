@@ -1,0 +1,332 @@
+[
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This S35 layer-local reconstruction table row reports a numeric result, not a mirror convergence theorem, stationary-teacher result or finite-step identity.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The separate 1,400 times result is unchanged, but the prior claim about the target format required the explicit group-binary body and tied FP16 qualification. Independently rechecked by the archival reviewer.",
+    "quote": "1.125-bit group-binary body; tied matrix FP16"
+  },
+  {
+    "key": [
+      "PLAN.md",
+      213,
+      "docs/research/second-reviewer-completion-23.md",
+      "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The row concerns the S35 Qwen2.5 study, with its tied matrix explicitly FP16, not the separate Liquid AI paper versus training-code tied embedding discrepancy.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1029,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C41 records historical S36 reading and S134 reported code-cell coverage with immutable primary-file read not established. No mirror theorem or finite-step identity is asserted.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1029,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C41 is a S36/S134 reading-status statement, not S35 optimizer, clipped start or loss comparison.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1109,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C123 records the scope and filing of a historical Batch 6 return. It does not assert a closest-fit theorem, shell guarantee, or a required nonzero first exact teacher step.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1109,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C123 records the historical documentary review scope; it states no S35 optimizer, exact teacher start or table result.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      975,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Rule 11 specifies a controlled hidden-state test; it does not depend on a power-q convergence theorem or an unconstrained first-step requirement.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      975,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "CORRECTED",
+    "note": "Rule 11 now identifies S35\u2019s combined feature-statistics contrast and explicitly distinguishes it from the planned layer-wise hidden-state equality ablation. The planned on/off test remains required.",
+    "quote": "A separate 1.125-bit study (S35) reports that feature-statistics matching added to final-state loss worsened in-domain perplexity in its comparison; that auxiliary statistic loss is not established as the same layer-wise hidden-state loss."
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1057,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C66 records historical outside-note source checks, not a Bregman theorem, stationary gradient or local-rate formula.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1057,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C66 records the historical verification activity (including S35 optimization), not an operative assertion that the method is a mirror step. The subsequent corrected S35 account governs scientific inference.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1112,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C126 records a historical second-reviewer comparison, related source checks and H20 end condition; it does not assert a closest-fit theorem or exact finite mirror-step identity.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1112,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C126 records a historical comparison and associated source checks, not an S35 optimizer, latent start or perplexity claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1019,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C26 reports historical reading completion and that the sources did not cover pretrained/binary starts; it does not assert an unconditional theorem, exact finite-step identity or require a nonzero first step.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "PLAN.md",
+      1019,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "C26 concerns S14/S17/S18 and the matrix mirror-descent paper, not the separate S35 compensation method.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      42,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Historical compensation/factorization return, extraction agreement and storage calculation, not a Bregman theorem or exact finite group-rate update.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      42,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The directive records historical agreement of the two extracted sets of table values; agreement does not resolve the later 9.56/9.62 discrepancy. It does not assign a universal floor or exact teacher initialization.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      43,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The directive records distinct cap/norm construction and damage/capacity research. Fixed-norm closure is not the nonlinear Bregman convergence or exact finite-step claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      43,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The directive records damage, cage, geometric counterexample and capacity research, not S35 optimizer or loss outcomes.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      41,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The historical directive attributes the earlier reviewer\u2019s stationary-teacher observation and geometry assessment to that review. For operative inference the erratum supplies the exact pure stationary matching-loss limitation; the line is not a claim about arbitrary pretrained states or all losses.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      41,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The directive records mirror-method derivations and historical geometry assessment, not the distinct adaptive squashing optimizer or S35 table comparison.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      44,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The directive concerns coverage, return format and documentary review without model execution, not convergence assumptions or finite mirror-step identities.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      44,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The directive concerns documentary return format, source scope and no model execution, not S35 optimizer or numeric conclusions.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      63,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The directive records Batch 10\u2019s return and explicit reading shortfall, not an unconditional theorem or group-rate formula.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/directive-ledger.md",
+      63,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The directive records the review and reading shortfall, not an S35 optimizer, start or table conclusion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      13,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "CORRECTED",
+    "note": "I5 now states the conditional linear closest-fitting Bregman theorem, local approximate nonlinear analysis, exact stationary teacher scope, nonzero equal latent magnitudes and the local first-order approximation; the old odds are retained and no shell guarantee or finite-step identity is asserted.",
+    "quote": "a group shares the local first-order factor 1/[(q-1)|w|^(q-2)], not an exact finite-step identity or a consequence of binary deployment."
+  },
+  {
+    "key": [
+      "docs/ideas.md",
+      13,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "CORRECTED",
+    "note": "I5 explicitly distinguishes S35\u2019s adaptive squashing optimizer from genuine mirror descent, preserves both reported final-state PPL ratios and presents its own shell route as a hypothesis rather than established performance.",
+    "quote": "instead differentiates through a squashing function with an adaptive optimizer; its tables report 9.56 and 9.62 times the teacher's perplexity"
+  },
+  {
+    "key": [
+      "docs/plans/shared-rules.md",
+      14,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Shared-rules introduction routes readers to source research and operative plans; it states no mirror theorem, formula or guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/plans/shared-rules.md",
+      14,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Shared-rules introduction routes readers to research and plan registers; it asserts no S35 optimizer, start or loss claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/ranked-work.md",
+      43,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "CORRECTED",
+    "note": "The ranked mirror-theory entry states the conditional linear theorem and local approximate nonlinear result, stationary exact-parent matching objective, local first-order rate at equal nonzero magnitudes, and retains historical odds.",
+    "quote": "The cited linear theorem identifies a Bregman-nearest fitting limit under its conditions, with only local approximate nonlinear analysis."
+  }
+]

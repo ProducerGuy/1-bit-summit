@@ -305,7 +305,7 @@ PASS Status regression: across a valid pass, a valid failure and a technical fai
 Dependency readiness once planning is closed and decisions are ruled (no authorization implied): A1.2build, A1.3build, A1.4write, AUDITOR_READY, B1, F1p, GATE_READY, H_CLAIM.lfm2, H_CLAIM.lfm3, H_CLAIM.qwen, LABEL_TOOL, RESERVE_AUDITOR_READY, STEWARD_READY, SYNTH_FIX, T6_REG
 300 checks, 297 passed. Static and synthetic only; no model was run.
 Traceback (most recent call last):
-  File "/tmp/tmp4psqvonn/workflow.py", line 3331, in <module>
+  File "<tmp-afcc9b60011c>/workflow.py", line 3331, in <module>
     assert all(results)
            ^^^^^^^^^^^^
 AssertionError

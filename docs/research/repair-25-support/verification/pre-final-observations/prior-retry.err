@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<run>/review24/final-frozen/docs/research/repair-22-support/checker/adversarial.py", line 69, in <module>
+    post2=sim(prior=post,primary_retries=permit(G))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<run>/review24/final-frozen/docs/plans/workflow.py", line 4742, in simulate
+    raise PlanningRefusal("BAD_RETRY", "primary retry %s has no authority issued before its technical attempt" % k)
+<run_path>.PlanningRefusal: primary retry A5.lfm2.gen has no authority issued before its technical attempt

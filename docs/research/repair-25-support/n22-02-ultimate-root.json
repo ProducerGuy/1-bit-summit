@@ -1,0 +1,167 @@
+[
+  {
+    "key": [
+      "docs/ranked-work.md",
+      43,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The ranked mirror-theory row explicitly scopes the separate genuine theorem, not Noda optimizer or comparison.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      88,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The queue reports S35 compensation and S36 factorization/reading status; no closest-fit or finite-rate inference.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      88,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The queue identifies Noda as cross-layer compensation and completion status; no optimizer, perplexity, or loss effect claim.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      87,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This mirror-theory queue row records topic and reading completion, not unconditional convergence or first-update motion.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      87,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The queue concerns genuine mirror theory and not S35 optimizer or loss result.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      61,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "This row expressly distinguishes partial source reading, not mirror movement or convergence.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      61,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "Coverage record, no Noda optimizer or numerical result.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      89,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The queue identifies clipping, damage and H20 as research topics, not a first-step or theorem guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/research-queue.md",
+      89,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The queue scopes damage and clipping research, not S35 comparative result.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/specs/s4-damage-map.md",
+      195,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The damage-map gap refers to the separate nine-model damage-location study, not mirror theorem or preflight.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/specs/s4-damage-map.md",
+      195,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "The nine-model damage study is not S35 optimizer or loss study.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      36,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "M2 fixes a scale-only comparative trial and measures the packed signs; no mirror exact-step theorem claimed.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      36,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "M2 reports a distinct S137 scale-only method with isolated effect unreported, not Noda comparison.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      37,
+      "docs/research/batch-6-findings.md",
+      "4a493001f159d52dc4dbf3dc36f7aabe1f9555a0acaf2de36c39c9b2e89a61a1"
+    ],
+    "outcome": "NOT_AFFECTED",
+    "note": "M3 compares training settings and final-state effects; no common finite rate or general mirror guarantee.",
+    "quote": ""
+  },
+  {
+    "key": [
+      "docs/trials.md",
+      37,
+      "docs/research/batch-6-findings.md",
+      "ee9a4cebf1c7d47390bbed58621ff3e6b2a8c3cac37d66e0781c18804b5b5416"
+    ],
+    "outcome": "CORRECTED",
+    "note": "Final-state-only WikiText-2 comparison now preserves both disputed ratios, limited top-256 temperature-2 control, tied FP16 and absence of a combined-loss or benchmark result.",
+    "quote": "9.56 or 9.62 versus 14.09 times the teacher, with the tied matrix in FP16"
+  }
+]

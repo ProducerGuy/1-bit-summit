@@ -1,0 +1,13 @@
+PASS mutant 0 exit 1
+FAIL same-version earlier A5.lfm2.gen ('attempt', 491, 'request', 505, 'retry', 'RuntimeError')
+FAIL same-version earlier A5.lfm2.parent ('attempt', 492, 'request', 505, 'retry', 'RuntimeError')
+FAIL same-version earlier INIT.lfm2 ('attempt', 498, 'request', 505, 'retry', 'RuntimeError')
+FAIL same-version earlier A5.lfm3.gen ('attempt', 494, 'request', 506, 'retry', 'RuntimeError')
+FAIL same-version earlier A5.lfm3.parent ('attempt', 495, 'request', 506, 'retry', 'RuntimeError')
+FAIL same-version earlier INIT.lfm3 ('attempt', 499, 'request', 506, 'retry', 'RuntimeError')
+CASES: 22 BAD: 6
+PASS mutant 1 exit 1
+FAIL forged same-version request chronology lfm2 PRIOR_ALTERED
+FAIL forged same-version request chronology lfm3 PRIOR_ALTERED
+CASES: 22 BAD: 2
+MUTANTS BAD: 0

@@ -1,0 +1,8 @@
+== p10_make_mutant.py:1
+applied 1 edit(s)
+1030 checks, 1029 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL Rejected fixture: FX-N20-02-04 a start fixture on a node that has no registered start route (accepted; got None, expected BAD_START)
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 
