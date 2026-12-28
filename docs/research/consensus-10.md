@@ -65,3 +65,7 @@ The review was filed with two edits for name safety (a repository link replaced 
 1. Confirm or reject each of the 29 ledger entries on this commit, with the test you used.
 2. Rerun your scripts and the full suite, and attack the rebuilt checker independently: especially the oracle's sufficiency, the panel readers, the training-data ports and the request and disposition scenarios.
 3. Read in full and report your full-read compliance in the ledger's six fields.
+
+## Erratum (consensus 22): the mutation count in item 4
+
+Item 4 counts 144 mutations "beside the earlier rounds' R, E and N series". The earlier series total 83 (consensus 9, item 4), and 25 + 83 + 37 = 145: the suite of this round carried every earlier mutation except N13, whose rejection is logged in the 0d7387d baseline but which appears in no bfb09c9 log. The count of 144, and that all 144 passed both runs, are right; the sentence should have said that N13 was not carried.

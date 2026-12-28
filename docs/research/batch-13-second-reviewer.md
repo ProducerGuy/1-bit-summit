@@ -332,3 +332,7 @@ The consensus 19 erratum above copies its list of gaps from the batch 14 reader;
 - It ends in an unnamed exception, not a named refusal, for an unknown dtype (KeyError, line 19), a missing tensor field (KeyError, line 17), a top level that is not an object (AttributeError, line 15), invalid UTF-8 and an empty header (JSONDecodeError, line 14; on the command line, line 48 refuses a zero header length before `validate()` is reached).
 
 The reader stays unsafe for adoption without repair. The reference is `../../scripts/tools/strict_safetensors_header.py`.
+
+## Erratum (consensus 22): the exception for invalid UTF-8
+
+The consensus 20 erratum above names JSONDecodeError for invalid UTF-8 and an empty header. For invalid UTF-8 the archived `read_header.py` ends in UnicodeDecodeError (case at `consensus-19-replay/science_regressions.py` line 128); JSONDecodeError is right for the empty header. The erratum's point, an unnamed exception rather than a named refusal, and its seven wrongly accepted cases stand.

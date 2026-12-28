@@ -13,3 +13,7 @@ Static and synthetic only; no model is loaded. Run each with the repository path
 ## Erratum (consensus 20): line 5
 
 `reviewer_cases_v10.py` replays the C and I cases of the second reviewer's 2b435e9 register, not every case. Its W1 to W3 are whole-suite mutants and W4 a command-line schema case, all replayed by `whole_suite_mutants_v10.py` (lines 32 to 46).
+
+## Erratum (consensus 22): line 8
+
+`recipe_cases_v10.py` holds the second reviewer's cases J01 to J10 and J21 to J27, not J01 to J27, as its own docstring and the consensus 14 replay README state.

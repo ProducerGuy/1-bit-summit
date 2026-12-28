@@ -8454,6 +8454,23 @@ if __name__ == "__main__":
     case("N22-01", "an issued history whose work follows its operational disposition or a prior primary closure "
          "is refused by name; the actual unchanged histories continue", [], stopped_history_order)
 
+    def closed_request_members():
+        # Each withheld request job stays closed after a scientific disposition or a stop.
+        got = []
+        for f in FAMS:
+            d = "DISP." + f
+            for job in ("ONGEN." + f, "ONDESC." + f, "RAW_ASM." + f, "VA_DESC." + f):
+                sci = simulate(forced={job: BLOCKED})
+                after_sci = simulate(prior=sci)
+                live = simulate(forced={job: BLOCKED, "A5." + f + ".conv": BLOCKED})
+                stopped = simulate(prior=live, terminal_first={d: "owner_stop"}, forced={job: BLOCKED})
+                after_stop = simulate(prior=stopped)
+                got.append((f, job, sci.get(d) == "SCIENTIFIC" and job not in sci and job not in after_sci,
+                            stopped.get(d) == OPERATIONAL and job not in stopped and job not in after_stop))
+        return all(all(row[2:]) for row in got), got
+    case("N20-02", "every withheld on-policy, raw-assembly and verified-answer job of a primary request stays closed "
+         "in later versions after its scientific disposition or its stop", [], closed_request_members)
+
     def live_retry():   # BAD_RETRY control: an eligible technical fault on a live request consumes its retry permit
         sched = simulate(prior=PRIOR_LIVE_TECH, primary_retries={"A5.lfm2.score": "registered_remaining_attempt"})
         return (PRIOR_LIVE_TECH.get("A5.lfm2.score") == TECH and PRIOR_LIVE_TECH.get("DISP.lfm2") is None

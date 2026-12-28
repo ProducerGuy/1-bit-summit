@@ -20,3 +20,8 @@ The first reviewer's witnesses for the review of Repairs 21 to 23 and for Repair
 - `whole_suite_mutants_v13_on_repair24.log` and `whole_suite_mutants_repair19_on_repair24.log`: the two earlier whole-suite replays, run through `../consensus-20-replay/run_earlier_replay.py`.
 - `p10_mutant_runner_on_repair24.log`: the p10 runner on the three earlier mutant scripts (whole and per edit), on the Repair 22 port `../repair-22-support/checker/p10_retry_port.py` (which stands in for p10_make_mutant.py edit 0, whose code was replaced under P6) and on `p10_make_mutant4.py` (per edit).
 - `check_generated_current.log`, `fr332_exhaustion.log`, `fr330_consensus21_pins.log` and `privacy_scan.log`: the witnesses above on the Repair 24 tree; `check_generated_current_on_b118aa0.log` and `fr332_exhaustion_on_b118aa0.log` on the snapshot as filed.
+
+## Erratum (consensus 22): the privacy scanner and one docstring
+
+- Line 9: `privacy_scan.py` in this folder is the second reviewer's Repair 25 scanner; the scanner described here, whose output `privacy_scan.log` is, is restored as `privacy_scan_repair24.py`. The successor that also refuses participants' names is `../consensus-22-replay/privacy_scan.py`.
+- `fr332_exhaustion.py`, line 4 of its docstring, says "three retry policies"; it records four, as lines 6 to 9 of the docstring and line 7 above say.

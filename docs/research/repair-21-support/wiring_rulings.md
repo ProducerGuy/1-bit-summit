@@ -104,3 +104,7 @@ I found no installed reversed edge among these 330. That does not certify the gr
 The consensus-20 30% return rate includes different defect severities and mixes design ambiguity, implementation mistakes and proof-tool overclaims. Eight genuine unspecified decisions explain some churn, but FR-319's wrong class predicates have determinate fixes from already-written source, not an ambiguous owner preference. Record the distinct root cause rather than blame an unmade design ruling for every problem. The new narrow checks preserve all positive source rows and repair demonstrated false predicates; avoid converting every machine-readable checker into a universal proof of natural-language semantics.
 
 No model was loaded, trained, or scored. Reading coverage for my lane is given separately, without treating parser output as human scientific verification.
+
+## Erratum (consensus 22): two file pointers
+
+Line 16 cites `patches/FR-319-class-scope.patch`; the patch is filed as `repair-21-support/grounding/FR-319-class-scope.patch`. Line 100 cites `grounding_report/grounding.log`, which was not filed; the grounding run of this round is filed as `repair-21-support/grounding/ground_register_replay.log`. The rulings recorded here are unchanged.

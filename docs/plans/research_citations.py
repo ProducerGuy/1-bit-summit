@@ -387,6 +387,41 @@ REQUIRED_REPAIR25 = {
 }
 
 
+# Consensus 22's errata: each is a mandatory correction of the named ledger
+# entry, with its exact corrected records and places. Two sit at the end of
+# consensus-22.md and correct other records; the rest sit in the record they
+# correct.
+REQUIRED_CONSENSUS22 = {
+    ('docs/research/batch-9-findings.md', '## Erratum (consensus 22): line 12, scales before a wave of signs'):
+        ('N20-05', (('docs/research/batch-9-findings.md', 'line 12'),)),
+    ('docs/research/batch-9-findings.md', "## Erratum (consensus 22): line 199, SDQ-LLM's stored rate"):
+        ('S-36', (('docs/research/batch-9-findings.md', 'line 199'),)),
+    ('docs/research/batch-9-comparison.md', '## Erratum (consensus 22): line 9, papers that move from the first step'):
+        ('N20-05', (('docs/research/batch-9-comparison.md', 'line 9'),)),
+    ('docs/research/batch-13-second-reviewer.md', '## Erratum (consensus 22): the exception for invalid UTF-8'):
+        ('N23-02', (('docs/research/batch-13-second-reviewer.md', 'line 332'),)),
+    ('docs/research/consensus-10.md', '## Erratum (consensus 22): the mutation count in item 4'):
+        ('N23-02', (('docs/research/consensus-10.md', 'line 20'),)),
+    ('docs/research/consensus-15-replay/README.md', '## Erratum (consensus 22): line 8'):
+        ('N23-02', (('docs/research/consensus-15-replay/README.md', 'line 8'),)),
+    ('docs/research/batch-10-followup-comparison.md', '## Erratum (consensus 22): line 85, the drawing sheets'):
+        ('N23-02', (('docs/research/batch-10-followup-comparison.md', 'line 85'),)),
+    ('docs/research/repair-21-support/wiring_rulings.md', '## Erratum (consensus 22): two file pointers'):
+        ('N23-03', (('docs/research/repair-21-support/wiring_rulings.md', 'lines 16, 100'),)),
+    ('docs/research/repair-21-support/grounding/wiring_rulings.md', '## Erratum (consensus 22): two file pointers'):
+        ('N23-03', (('docs/research/repair-21-support/grounding/wiring_rulings.md', 'lines 16, 100'),)),
+    ('docs/research/consensus-21.md', '## Erratum (consensus 22): the reading count and the privacy scanner'):
+        ('N21-03', (('docs/research/consensus-21.md', 'lines 95, 116'),
+                    ('docs/research/consensus-21-replay/README.md', 'line 9'))),
+    ('docs/research/consensus-21-replay/README.md', '## Erratum (consensus 22): the privacy scanner and one docstring'):
+        ('N21-02', (('docs/research/consensus-21-replay/README.md', 'line 9'),)),
+    ('docs/research/consensus-22.md', '## Erratum (consensus 22): plan-sections-1a-1b-2026-12-26.md line 24, the T1a and T1b odds'):
+        ('N23-02', (('docs/research/plan-sections-1a-1b-2026-12-26.md', 'line 24'),)),
+    ('docs/research/consensus-22.md', '## Erratum (consensus 22): second-reviewer-repair-25.md lines 26 and 32'):
+        ('N23-03', (('docs/research/second-reviewer-repair-25.md', 'lines 26, 32'),)),
+}
+
+
 FILE_REF = re.compile(r"(?<![\w-])(?P<path>(?:[\w.-]+/)*[\w-]+\.md)\b")
 FILE_RANGE = re.compile(r"(?<![\w-])(?P<a>(?:[\w.-]+/)*(?P<fam>[a-z][\w]*(?:-[a-z][\w]*)*)-(?P<n>\d+)(?P<suf>(?:-[\w-]+)?)\.md)`?\s+to\s+`?(?P<b>(?:[\w.-]+/)*(?P=fam)-(?P<m>\d+)(?P=suf)\.md)")
 # Numbers after a batch, consensus or rulings name: one number or a range
@@ -855,6 +890,12 @@ def check_correction_scopes(errata):
             raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
         if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [scope]:
             raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
+    for (record, marker), (i, scope) in sorted(REQUIRED_CONSENSUS22.items()):
+        matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+        if not matches:
+            raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+        if len(matches) != 1 or tuple((c["record"], c["place"]) for c in matches[0]["corrects"]) != scope:
+            raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
 
     i, record, marker, place = REQUIRED_REPAIR25_NODA
     matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
@@ -1088,6 +1129,13 @@ def check_bindings(root, bindings, errata, expected, required):
                 raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
             if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place)]:
                 raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
+        for (record, marker), (i, scope) in sorted(REQUIRED_CONSENSUS22.items()):
+            matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
+            selected = {(i, e["research"], e["sha256"]) for e in matches}
+            if not selected or not selected <= got:
+                raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
+            if len(matches) != 1 or tuple((c["record"], c["place"]) for c in matches[0]["corrects"]) != scope:
+                raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"{i} {record}: {marker}")
 
 
         i, record, marker, place = REQUIRED_REPAIR25_NODA

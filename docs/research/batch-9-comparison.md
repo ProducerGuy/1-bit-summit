@@ -183,3 +183,7 @@ Second reviewer:
 - Line 85: 1.22 and 2.12 use the physical budget of 1.125 bits per weight; with the 1.1168 of line 83 they are 1.21 and 2.10.
 - Line 79: the tighter tied-matrix wording is in `../../PLAN.md`, H11, not in the findings.
 - Filing: in the filed return, names were replaced by roles (lines 7, 50 and 634); the text is otherwise as delivered.
+
+## Erratum (consensus 22): line 9, papers that move from the first step
+
+Line 9 credits the first reviewer with "the two papers that start exactly at the parent and move from the first step". The two methods start at the parent, but they permit movement rather than guarantee it from the first step: from the parent a pure teacher loss has a zero first gradient (line 7), and the corrections of `batch-9-findings.md` lines 11, 86 and 150 (the Repair 25 erratum there) apply to the same claim.

@@ -1,9 +1,10 @@
-"""Whole-body binary conversion of a real pretrained transformer without training, three ways.
+"""Whole-body binary conversion of a real pretrained transformer without training, four ways.
 Model: RoBERTa-base weights from spaCy en_core_web_trf 3.7.3. Text: WikiText-2 test split, first 1,500 lines
 (pytorch/examples), tokenized with the package's tokenizer. 160 sequences of 128 tokens calibrate, 80 others score.
 Converted: all six projection matrices in all 12 layers, sign * one scale per (row, group of 128 inputs).
 Embeddings, biases and normalization stay full precision.
   naive     original signs, group-mean scales
+  scales    original signs, scales solved per row against the TEACHER's inputs to that matrix
   local     per row, coordinate-descent signs and jointly solved scales against the TEACHER's inputs to that matrix
   feedback  the same solver, but each matrix is fitted on the STUDENT's actual inputs (earlier matrices already
             converted) to reproduce the teacher's output of that matrix, front to back

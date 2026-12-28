@@ -88,3 +88,7 @@ Done well, first reviewer: the second slip, with a test that separates the four 
 
 - Line 44's 0.6% was read from the column of `../../scripts/plateau_check.py` labelled 1.05U, which the script then evaluated at 10.5L (1.06U at an excess of 0.01; corrected since, it now prints 1.0054); a dual value 5% past the top gives a weight larger by 1.05^(1/9) - 1 = 0.54%.
 - Filing: in the filed return, a name was replaced by a role (line 162); the text is otherwise as delivered.
+
+## Erratum (consensus 22): line 85, the drawing sheets
+
+Line 85 counts 16 drawing sheets. There are 15; the sixteenth image file on the patent page is the cover's copy of figure 2 (`batch-10-figures-comparison.md`, line 77).
