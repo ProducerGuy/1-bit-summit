@@ -1,0 +1,13 @@
+authentic control {'citations': 464, 'errata': 176, 'pairs': 3259, 'outcomes': {'CORRECTED': 204, 'NOT_AFFECTED': 3055}, 'bindings': 54}
+historical witness retained docs/research/batch-5-prism-comparison.md lines 41, 276, 295, 299, 308, 312
+historical witness retained docs/research/plan-sections-1a-1b-2026-12-26.md line 14
+operative wording still rejects identification, while historical records and odds remain
+docs/research/batch-5-prism-comparison.md: binding removed FR330_LEDGER_CORRECTION_MISSING expected FR330_LEDGER_CORRECTION_MISSING
+docs/research/batch-5-prism-comparison.md: scope diverted FR330_LEDGER_CORRECTION_SCOPE expected FR330_LEDGER_CORRECTION_SCOPE
+docs/research/batch-5-prism-comparison.md: reuse removed FR330_LEDGER_REUSE_MISSING expected FR330_LEDGER_REUSE_MISSING
+docs/research/plan-sections-1a-1b-2026-12-26.md: binding removed FR330_LEDGER_CORRECTION_MISSING expected FR330_LEDGER_CORRECTION_MISSING
+docs/research/plan-sections-1a-1b-2026-12-26.md: scope diverted FR330_LEDGER_CORRECTION_SCOPE expected FR330_LEDGER_CORRECTION_SCOPE
+docs/research/plan-sections-1a-1b-2026-12-26.md: reuse removed FR330_LEDGER_REUSE_MISSING expected FR330_LEDGER_REUSE_MISSING
+docs/research/batch-5-prism-comparison.md: stale claim with forged approval FR330_STALE_CLAIM expected FR330_STALE_CLAIM
+docs/research/plan-sections-1a-1b-2026-12-26.md: stale claim with forged approval FR330_STALE_CLAIM expected FR330_STALE_CLAIM
+N20-05 PRISM AND MOVED ODDS CASES BAD: 0

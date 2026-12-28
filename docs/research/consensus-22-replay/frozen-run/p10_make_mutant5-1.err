@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "<repo>/docs/research/consensus-22-replay/p10_mutant_runner.py", line 112, in <module>
+    main()
+    ~~~~^^
+  File "<repo>/docs/research/consensus-22-replay/p10_mutant_runner.py", line 106, in main
+    bad = [spec for spec in args[1:] if not run(repo, spec)]
+                                            ~~~^^^^^^^^^^^^
+  File "<repo>/docs/research/consensus-22-replay/p10_mutant_runner.py", line 57, in run
+    edits, refuses = edits_of(script)
+                     ~~~~~~~~^^^^^^^^
+  File "<repo>/docs/research/consensus-22-replay/p10_mutant_runner.py", line 41, in edits_of
+    edits, refuses = table_of(script, "edits"), table_of(script, "refuses")
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<repo>/docs/research/consensus-22-replay/p10_mutant_runner.py", line 36, in table_of
+    return ast.literal_eval(node.value)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/ast.py", line 110, in literal_eval
+    return _convert(node_or_string)
+  File "/usr/local/lib/python3.13/ast.py", line 90, in _convert
+    return list(map(_convert, node.elts))
+  File "/usr/local/lib/python3.13/ast.py", line 88, in _convert
+    return tuple(map(_convert, node.elts))
+  File "/usr/local/lib/python3.13/ast.py", line 109, in _convert
+    return _convert_signed_num(node)
+  File "/usr/local/lib/python3.13/ast.py", line 83, in _convert_signed_num
+    return _convert_num(node)
+  File "/usr/local/lib/python3.13/ast.py", line 74, in _convert_num
+    _raise_malformed_node(node)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/ast.py", line 71, in _raise_malformed_node
+    raise ValueError(msg + f': {node!r}')
+ValueError: malformed node or string on line 20: <ast.Name object at 0x7ff4c50acf90>

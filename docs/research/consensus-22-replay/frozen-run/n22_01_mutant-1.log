@@ -1,0 +1,8 @@
+== ../repair-25-support/n22_01_mutant.py:1
+applied 1 edit(s)
+1031 checks, 1030 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL N22-01: an issued history whose work follows its operational disposition or a prior primary closure is refused by name; the actual unchanged histories continue ([('DISP.lfm2', False, True), ('DISP.lfm3', False, True), ('DISP.a45', False, True), ('later', 
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

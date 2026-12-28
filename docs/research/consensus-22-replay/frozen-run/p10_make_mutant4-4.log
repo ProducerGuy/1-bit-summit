@@ -1,0 +1,9 @@
+== p10_make_mutant4.py:4
+applied 1 edit(s)
+1031 checks, 1029 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL P6: two finite authorized retries consume two exact job attempts; third, unbudgeted, wrong-fault, passed, and policy rewrite refused; earlier records and receipt order preserved (([(False, 'fixture_crash'), (True, 'fixture_crash'), (True, 'fixture_crash')
+FAIL FR-332: a failed score whose permit still applies (an eligible verified fault, or a fault not yet verified, with one remaining permit) is not exhausted: no disposition, receipt or LFM3 score (the test cannot run on the tables as they stand: RuntimeError: 
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

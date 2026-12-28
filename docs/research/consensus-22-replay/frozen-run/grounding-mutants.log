@@ -1,0 +1,50 @@
+MUTANT	A4.startgen.weight|B13freeze|pass	conversion-track.md#A4.4	REFUSED	-	text
+MUTANT	A4.startgen|B8.all|pass	conversion-track.md#A4.4	REFUSED	-	text
+MUTANT	A1.1|ADMIT_VAUDIT.1|pass	conversion-track.md#A1.1	REFUSED	-	text
+MUTANT	B11.qwen|A4.5score|pass	map-track.md#B11	REFUSED	-	text
+MUTANT	A5.lfm2.conv|R_SCORE.qwen|done	conversion-track.md#A5	REFUSED	-	text
+MUTANT	A4.4|H_CONFIRM.qwen|pass	shared-rules.md#3	REFUSED	-	text
+MUTANT	MAP-CLOSED|T3|pass	map-track.md#B9	REFUSED	-	text
+MUTANT	CHILD.qwen.struct|T6_REG|pass	map-track.md#B11	REFUSED	-	text
+MUTANT	T8|MAP-WIRING|pass	conversion-track.md#2A	REFUSED	-	text
+MUTANT	F2|MAP-CLOSED|pass	conversion-track.md#A1.6	REFUSED	-	text
+MUTANT	A4.5train|X4_READY|pass	conversion-track.md#A4.5	REFUSED	-	text
+MUTANT	TDATA.race.raw|MAP-CLOSED|pass	shared-rules.md#3	REFUSED	-	text
+MUTANT	CLAIM_CAND.qwen|B8.all|pass	shared-rules.md#3	REFUSED	-	text
+MUTANT	A1.1|B9|pass	shared-rules.md#D8	REFUSED	-	text
+MUTANT	T3|F1p|done	conversion-track.md#A4.4	REFUSED	-	text
+MUTANT	A1.3parent|F0|pass	conversion-track.md#A1.3	REFUSED	-	consumer
+MUTANT	A1.3rel.boole|F0rel.prism|pass	conversion-track.md#A1.3	REFUSED	-	instance
+MUTANT	A1.3rel.boole|F0tern|pass	conversion-track.md#A1.3	REFUSED	-	several
+MUTANT	A1.3rel.prism|F0parent|pass	conversion-track.md#A1.3	REFUSED	-	consumer
+MUTANT	A5.lfm2.score|A5.lfm3.layout|pass	conversion-track.md#A5	REFUSED	-	several
+MUTANT	A5.lfm2.score|FAM_INTEGRITY.lfm3|pass	conversion-track.md#A5	REFUSED	-	consumer
+MUTANT	A5.lfm3.conv|INIT.lfm2|pass	conversion-track.md#A5	REFUSED	-	several
+MUTANT	B13.lfm3.wiring|SITES.lfm2|pass	map-track.md#B13	REFUSED	-	several
+MUTANT	B13.lfm3.wiring|ADMIT_D.lfm2|pass	map-track.md#B13	REFUSED	-	several
+MUTANT	T2score.cov|A3.anchor.boole|pass	shared-rules.md#2C	REFUSED	-	list
+MUTANT	A3.score.prism|A1.3rel.boole|pass	shared-rules.md#2C	REFUSED	-	list
+MUTANT	B8.confirm|B5overlay|pass	map-track.md#B3	REFUSED	-	list
+MUTANT	B9|B12|pass	map-track.md#B3	REFUSED	-	list
+MUTANT	ADMIT_D.lfm2|ADMIT_VPILOT|pass	shared-rules.md#3	REFUSED	-	list
+MUTANT	A5.lfm2.parent|FAM_INTEGRITY.lfm2|pass	conversion-track.md#A5	REFUSED	-	denial
+MUTANT	B3.parity|RA_transfer|pass	shared-rules.md#2C	REFUSED	-	campaign
+MUTANT	A4.2|B3|done	conversion-track.md#A4.2	REFUSED	-	undirected-relation
+MUTANT	A4.Qscreen|B3|producer	conversion-track.md#A4.2	REFUSED	-	text
+MUTANTS 33 refused of 33
+ROBUSTNESS	reversed	2197 rows	refused 1729	directed or rule 10	undirected clause only 458
+ROBUSTNESS	reversed	refused	None	1729
+ROBUSTNESS	reversed	clause-undirected	cited section	373
+ROBUSTNESS	reversed	clause-undirected	other section	85
+ROBUSTNESS	reversed	clause	other section	4
+ROBUSTNESS	reversed	clause	cited section	4
+ROBUSTNESS	reversed	depends	other section	1
+ROBUSTNESS	reversed	depends	cited section	1
+ROBUSTNESS	substituted	2197 rows	refused 2148	directed or rule 9	undirected clause only 40
+ROBUSTNESS	substituted	refused	None	2148
+ROBUSTNESS	substituted	clause-undirected	other section	22
+ROBUSTNESS	substituted	clause-undirected	cited section	18
+ROBUSTNESS	substituted	clause	other section	4
+ROBUSTNESS	substituted	blocks	other section	2
+ROBUSTNESS	substituted	clause	cited section	2
+ROBUSTNESS	substituted	depends	other section	1
