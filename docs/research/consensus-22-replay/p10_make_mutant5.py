@@ -15,12 +15,11 @@ if (t.parent / "contract.py").exists() and (t.parent / "catalogue.py").exists() 
         and (t.parents[2] / "PLAN.md").exists():
     sys.exit("refused: %s is the workflow.py of a repository's docs/plans; give a lone scratch copy" % p)
 s = open(p).read()
-_ALL = '{x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONGEN.","ONDESC.")}'
 edits = [
- (_ALL, '{x + f for x in ("VA_DESC.","INIT.","CKPT.","ONGEN.","ONDESC.")}'),
- (_ALL, '{x + f for x in ("RAW_ASM.","INIT.","CKPT.","ONGEN.","ONDESC.")}'),
- (_ALL, '{x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONDESC.")}'),
- (_ALL, '{x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONGEN.")}'),
+ ('{x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONGEN.","ONDESC.")}', '{x + f for x in ("VA_DESC.","INIT.","CKPT.","ONGEN.","ONDESC.")}'),
+ ('{x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONGEN.","ONDESC.")}', '{x + f for x in ("RAW_ASM.","INIT.","CKPT.","ONGEN.","ONDESC.")}'),
+ ('{x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONGEN.","ONDESC.")}', '{x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONDESC.")}'),
+ ('{x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONGEN.","ONDESC.")}', '{x + f for x in ("RAW_ASM.","VA_DESC.","INIT.","CKPT.","ONGEN.")}'),
 ]
 # The suite case each edit alone must fail (the label its FAIL line starts with), read by p10_mutant_runner.py.
 refuses = [
