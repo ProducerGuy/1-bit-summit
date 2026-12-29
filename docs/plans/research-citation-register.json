@@ -4245,13 +4245,28 @@
       "file": "docs/directive-ledger.md",
       "line": 109,
       "heading": "# Directive ledger",
-      "sha256": "d50b374d7855582e86b815b3a1a8c765887f641678b14d49e3ba833c4dc56d3f",
+      "sha256": "7e8d93cfdec5045a5e4d82013a5c0a883565434ee722e3630a6b33457e20836b",
       "occurrence": 1,
-      "text": "| 2026-12-28 | Second reviewer | Independently review the exact delivered Repair 26, preserve research and evidence, use supporting literal readers, confirm or return repaired groups with witnesses, repair every genuine defect under the existing rulings, and replay the frozen revision | `research/second-reviewer-repair-27.md`, `research/repair-27-support/` | Independent review and corrective work recorded; final verification and fresh full reading status must be checked against the accompanying receipts, not assumed from the existence of the archive |",
+      "text": "| 2026-12-28 | Second reviewer | Independently review the exact delivered Repair 26, preserve research and evidence, use supporting literal readers, confirm or return repaired groups with witnesses, repair every genuine defect under the existing rulings, and replay the frozen revision | `research/second-reviewer-repair-27.md`, `research/repair-27-support/` | Returned 2026-12-28 as Repair 27, filed as commit f2be89d (the delivered bd46115 with a participant codename removed from two scanner files): 3 of 10 confirmed, 7 returned, 1 confirmed entry reopened (N20-04), no new group, all 8 repaired by its own statement, with full reading and 118 replay invocations complete by its own account; the first reviewer's review is `research/consensus-23.md` |",
       "context_sha256": "ef2a758e9bb5942866c7f2e47fe5604c68eb4a86d99d9a33b3219a0202e0addc",
       "research": [
+        "docs/research/consensus-23.md",
         "docs/research/repair-27-support/checker/README.md",
         "docs/research/second-reviewer-repair-27.md"
+      ],
+      "source_numbers": []
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 110,
+      "heading": "# Directive ledger",
+      "sha256": "e3d4da347f542886d9d7edf3bd3b44f75678e8dcb0e07ff17619bab04ae77c0a",
+      "occurrence": 1,
+      "text": "| 2026-12-29 | First reviewer | Review Repair 27 (f2be89d): read the entire repository in full with supporting reviewers, confirm or return each of the eight FIXED entries with evidence, attack the repairs and their tests, audit preservation, root-cause and repair every genuine defect, and complete the verification and replays on the exact final frozen source with the Repair 27 driver (the second reviewer's request, relayed by the project owner) | Review and repairs with replay logs (`research/consensus-23.md`, `research/consensus-23-replay/`) | Filed as Repair 28: 3 of 8 confirmed; N20-02, N21-02, N21-03, N23-01 and N23-03 returned and repaired; one new group (N24-01) repaired; awaiting the second reviewer |",
+      "context_sha256": "ef2a758e9bb5942866c7f2e47fe5604c68eb4a86d99d9a33b3219a0202e0addc",
+      "research": [
+        "docs/research/consensus-23-replay/README.md",
+        "docs/research/consensus-23.md"
       ],
       "source_numbers": []
     },
@@ -6448,9 +6463,9 @@
       "file": "docs/plans/shared-rules.md",
       "line": 180,
       "heading": "## 8. How an agent treats this plan",
-      "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+      "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
       "occurrence": 1,
-      "text": "Two reviewers wrote these plans and caught each other's errors through the recorded consensus rounds (`../research/consensus-1.md` to `../research/consensus-20.md`, then `../research/consensus-21.md` and `../research/consensus-22.md`; the second reviewer's rounds are `../research/second-reviewer-repair-19.md`, `../research/second-reviewer-repair-21.md`, `../research/second-reviewer-repair-22.md`, `../research/second-reviewer-completion-23.md`, `../research/second-reviewer-repair-25.md` and `../research/second-reviewer-repair-27.md`). Errors remain; the review recorded in consensus 4 found that the first reviewer's own additions were the least checked part of the plan (`../research/consensus-4.md`). Finding them is part of every agent's job, and an agent that finds one has done good work, not caused a delay.",
+      "text": "Two reviewers wrote these plans and caught each other's errors through the recorded consensus rounds (`../research/consensus-1.md` to `../research/consensus-20.md`, then `../research/consensus-21.md`, `../research/consensus-22.md` and `../research/consensus-23.md`; the second reviewer's rounds are `../research/second-reviewer-repair-19.md`, `../research/second-reviewer-repair-21.md`, `../research/second-reviewer-repair-22.md`, `../research/second-reviewer-completion-23.md`, `../research/second-reviewer-repair-25.md` and `../research/second-reviewer-repair-27.md`). Errors remain; the review recorded in consensus 4 found that the first reviewer's own additions were the least checked part of the plan (`../research/consensus-4.md`). Finding them is part of every agent's job, and an agent that finds one has done good work, not caused a delay.",
       "context_sha256": "777a0db6f9a388c64d67bd36e893b4def18d17c1f297c05383030040045388bb",
       "research": [
         "docs/research/consensus-1.md",
@@ -6467,6 +6482,7 @@
         "docs/research/consensus-20.md",
         "docs/research/consensus-21.md",
         "docs/research/consensus-22.md",
+        "docs/research/consensus-23.md",
         "docs/research/consensus-3.md",
         "docs/research/consensus-4.md",
         "docs/research/consensus-5.md",
@@ -6781,7 +6797,7 @@
       "sha256": "f728d0435b544d5ce0b98d8e795bf174731585fd911ed31d990ba38c765fab60",
       "occurrence": 1,
       "text": "A second released 1-bit conversion of Qwen3-1.7B exists: Boole-1.7B, published at 85.9% by its maker's run, where that run gives PrismML's model 76.4% (`research/batch-4-pair-search-comparison.md`). The original Boole file is a baseline only; its admitted tied strict projection is a separate lineage with its own fixed anchor (D15, A3.anchor.boole); neither moves the PrismML recovery line. A second set of scale values stays outside the strict format.",
-      "context_sha256": "690fe75aa4c1a4c4c5c4de16f67456292a4d20b0292bcb8d50b8debb7b3441ab",
+      "context_sha256": "aab37715a6e5cb10850e0ab6038609252a9e99ac6bb579875fe93cf6642e406a",
       "research": [
         "docs/research/batch-4-pair-search-comparison.md"
       ],
@@ -13085,6 +13101,22 @@
       "review_scope_sha256": "0f8b1b2a446b4d75d7156b36367933c39f4aa1ea483c12a28ec7ee71bed9dbd6",
       "outcome": "NOT_AFFECTED",
       "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the e4632b6 review's support paths, J06, S07's refusing rule or fuzz_schedules_v9's unchecked invariant.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 1151,
+      "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+      "occurrence": 1,
+      "research": "docs/research/consensus-14.md",
+      "erratum_line": 99,
+      "erratum_sha256": "e15fb29e480b74bb3aac244da3c704058ca3af4918b1df18debdf136cf59b01c",
+      "via": [
+        "docs/research/consensus-14.md"
+      ],
+      "review_scope_sha256": "7904910dec5167e34500243a8b3ee673e1634c0256cb51b3229848897311a305",
+      "outcome": "NOT_AFFECTED",
+      "note": "C165 records the execution plans and the review rounds that followed; it does not state how many new mutants consensus 14 item 3 names.",
       "quote": ""
     },
     {
@@ -22968,6 +23000,38 @@
       "citation_sha256": "b18eba71e8704866528240f5997dd38f7ee1d7c54974349722bb0157fb3d0034",
       "occurrence": 1,
       "research": "docs/research/consensus-22.md",
+      "erratum_line": 123,
+      "erratum_sha256": "40e3f9101ae6ca34594c995b08bd153d87f1092629fb28c0df0c2e1c9704a9ed",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "b4e96e49a9a5c73d52c0635801e350781ae59994afb9edb2d8c9593dfaf7edf9",
+      "outcome": "NOT_AFFECTED",
+      "note": "The odds paragraph points to the odds tables and to the consensus 22 erratum on the T1a and T1b odds; it does not state the outcomes of the ranked-work line 19 pairs.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 19,
+      "citation_sha256": "b18eba71e8704866528240f5997dd38f7ee1d7c54974349722bb0157fb3d0034",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
+      "erratum_line": 113,
+      "erratum_sha256": "b3b710119270b9ca25e412ab8312fe3de20331c5a14b685ad62568a08ef3607d",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "60fe2c30fc7f47f5c03db710f6fb200e69d7870747c6cf3917d1f498556dc4b1",
+      "outcome": "NOT_AFFECTED",
+      "note": "The odds paragraph points to the odds tables and to the consensus 22 erratum on the T1a and T1b odds; it does not state which Repair 22 support records are filed or under what names.",
+      "quote": ""
+    },
+    {
+      "file": "PLAN.md",
+      "line": 19,
+      "citation_sha256": "b18eba71e8704866528240f5997dd38f7ee1d7c54974349722bb0157fb3d0034",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
       "erratum_line": 101,
       "erratum_sha256": "d39ada196cd98672c009279b8438f352577b46593078a62a609b69bbfe305522",
       "via": [
@@ -31062,6 +31126,38 @@
       "citation_sha256": "4243bf93602f8456f02c841370f8f8b415007f16d28c77aa3fd2ceb3c1c2ab8e",
       "occurrence": 1,
       "research": "docs/research/consensus-22.md",
+      "erratum_line": 123,
+      "erratum_sha256": "40e3f9101ae6ca34594c995b08bd153d87f1092629fb28c0df0c2e1c9704a9ed",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "c100ba048bdef09808371ee3e8718af7f28373634b2070e9ee67786ae7f63f25",
+      "outcome": "NOT_AFFECTED",
+      "note": "The ledger row records the second reviewer's Repair 25 directive and its outcome counts; it does not state the outcomes of the ranked-work line 19 pairs.",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 107,
+      "citation_sha256": "4243bf93602f8456f02c841370f8f8b415007f16d28c77aa3fd2ceb3c1c2ab8e",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
+      "erratum_line": 113,
+      "erratum_sha256": "b3b710119270b9ca25e412ab8312fe3de20331c5a14b685ad62568a08ef3607d",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "4a960f430c8954a3bfb290650d7b9cd22e3cfc16c44767e9f75e340290c43dda",
+      "outcome": "NOT_AFFECTED",
+      "note": "The ledger row records the second reviewer's Repair 25 directive and its outcome counts; it does not state which Repair 22 support records are filed or under what names.",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 107,
+      "citation_sha256": "4243bf93602f8456f02c841370f8f8b415007f16d28c77aa3fd2ceb3c1c2ab8e",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
       "erratum_line": 101,
       "erratum_sha256": "d39ada196cd98672c009279b8438f352577b46593078a62a609b69bbfe305522",
       "via": [
@@ -31544,6 +31640,22 @@
       "review_scope_sha256": "c70041b0985c2de570d88a5cababe191cef66641eb0cce1c801fc52883da5260",
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the e4632b6 review's support paths, J06, S07's refusing rule or fuzz_schedules_v9's unchecked invariant.",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 98,
+      "citation_sha256": "50b4e933e2ae2e54049052c413db70c84eb677624faf758891d6b56eb3c8f6e1",
+      "occurrence": 1,
+      "research": "docs/research/consensus-14.md",
+      "erratum_line": 99,
+      "erratum_sha256": "e15fb29e480b74bb3aac244da3c704058ca3af4918b1df18debdf136cf59b01c",
+      "via": [
+        "docs/research/consensus-14.md"
+      ],
+      "review_scope_sha256": "edfad0282af95a6b91e96c34d1ccfe6bbb3427ba805ac1e065cfc35195969572",
+      "outcome": "NOT_AFFECTED",
+      "note": "The ledger row records the second reviewer's closure audit of 2b435e9 and where consensus 14 records it; it does not state how many new mutants consensus 14 item 3 names.",
       "quote": ""
     },
     {
@@ -33255,6 +33367,38 @@
       "citation_sha256": "8875246ab642d81e56eff86fa5a1a95a0d59708170c7b8779378f3aa1cb05309",
       "occurrence": 1,
       "research": "docs/research/consensus-22.md",
+      "erratum_line": 123,
+      "erratum_sha256": "40e3f9101ae6ca34594c995b08bd153d87f1092629fb28c0df0c2e1c9704a9ed",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "cb48061eb88e57f3e73ec46848bb52045669527efdacfc08b6780fb6514bcfd6",
+      "outcome": "NOT_AFFECTED",
+      "note": "The ledger row records the first reviewer's Repair 26 directive and its outcome counts; it does not state the outcomes of the ranked-work line 19 pairs.",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 108,
+      "citation_sha256": "8875246ab642d81e56eff86fa5a1a95a0d59708170c7b8779378f3aa1cb05309",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
+      "erratum_line": 113,
+      "erratum_sha256": "b3b710119270b9ca25e412ab8312fe3de20331c5a14b685ad62568a08ef3607d",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "7b8fc731181e3db4d279d57dc9897d2f27e9e89a940818e8d3bad84aa5a9ddfb",
+      "outcome": "NOT_AFFECTED",
+      "note": "The ledger row records the first reviewer's Repair 26 directive and its outcome counts; it does not state which Repair 22 support records are filed or under what names.",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 108,
+      "citation_sha256": "8875246ab642d81e56eff86fa5a1a95a0d59708170c7b8779378f3aa1cb05309",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
       "erratum_line": 101,
       "erratum_sha256": "d39ada196cd98672c009279b8438f352577b46593078a62a609b69bbfe305522",
       "via": [
@@ -34065,6 +34209,22 @@
       "review_scope_sha256": "5bd220e78ead99f9af4c2529d394d47276f6369b96caab897b22087c1d3e2e08",
       "outcome": "NOT_AFFECTED",
       "note": "The row says every e4632b6 script was rerun; it does not cite J06's outcome, S07's refusing rule or fuzz_schedules_v9.py's invariant.",
+      "quote": ""
+    },
+    {
+      "file": "docs/directive-ledger.md",
+      "line": 97,
+      "citation_sha256": "9f397971b48adbaec0a4279fe6b150708816090cf6626fa82eae7cec59fbae02",
+      "occurrence": 1,
+      "research": "docs/research/consensus-14.md",
+      "erratum_line": 99,
+      "erratum_sha256": "e15fb29e480b74bb3aac244da3c704058ca3af4918b1df18debdf136cf59b01c",
+      "via": [
+        "docs/research/consensus-14.md"
+      ],
+      "review_scope_sha256": "a98f2016563c2362592571503cab11d4089c53f27fb8c5c43a188ed7ebadd3e5",
+      "outcome": "NOT_AFFECTED",
+      "note": "The ledger row records the second reviewer's closure audit of e4632b6 and where consensus 13 records it; it does not state how many new mutants consensus 14 item 3 names.",
       "quote": ""
     },
     {
@@ -48153,711 +48313,6 @@
     },
     {
       "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-10.md",
-      "erratum_line": 69,
-      "erratum_sha256": "c3fcad33c9f67fbc2737af2253d34a49c70aa4ba2bbe1ebe5728644343e2403a",
-      "via": [
-        "docs/research/consensus-10.md"
-      ],
-      "review_scope_sha256": "c5a7982408a80d8d0fc16b4db6e10e1490b59c58d1e08eeab9fc25cdfab703f2",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 lists the review records; it says nothing about the consensus 10 mutation count or omission of N13.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-11.md",
-      "erratum_line": 75,
-      "erratum_sha256": "56cdea1c02295cd5ec03b11e2cefec94a06893171d5a6afc0901f640a9a02105",
-      "via": [
-        "docs/research/consensus-11.md"
-      ],
-      "review_scope_sha256": "39b5bd2814c10547fc620f8204d337e65b73fb14444409d0369af24353292998",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 lists review records, not the post-delivery changes to bfb09c9 support files or their hashes.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-11.md",
-      "erratum_line": 69,
-      "erratum_sha256": "dfe1a1c01b7eb381a0ce0f33c2c6a6e46cf14b60b58835868205097cdd83e26e",
-      "via": [
-        "docs/research/consensus-11.md"
-      ],
-      "review_scope_sha256": "5f1fff2834ea47534c2e2675e7b8a2cb9411f3364c860a2e1a8351f3fa0734f4",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 gives no bfb09c9 support folder path, filing guarantee or CROSS_SCOPE direction.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-12.md",
-      "erratum_line": 67,
-      "erratum_sha256": "75be7ffe5d67858bd9b3ae48d23152f74725fbc0156dabf9f1b34ab0ecbb5f18",
-      "via": [
-        "docs/research/consensus-12.md"
-      ],
-      "review_scope_sha256": "c0c7e2c44d2bf98e8f8aa12456cdb647adb76a95a4e866d8243b3c8e3dd130b7",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 gives no replay command, Y19 provenance, S07 named refusal or fsm_v6 regeneration claim.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-13.md",
-      "erratum_line": 75,
-      "erratum_sha256": "de80d8044e734dc7b98808622e6a024f55a38021c579950ade24f1dabc618eee",
-      "via": [
-        "docs/research/consensus-13.md"
-      ],
-      "review_scope_sha256": "41f1af169359d62aa3e4ea479e5bc36d5880c62d2ee2585c96909c66676a2a7b",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 gives no eb08246 support path, catalogue_rows parity inference, line pointer or S07 refusal claim.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-14.md",
-      "erratum_line": 95,
-      "erratum_sha256": "0a89e44e2a96ccafe11fb92f4bb8a0be5d9266ff5ed448807648de14db83b120",
-      "via": [
-        "docs/research/consensus-14.md"
-      ],
-      "review_scope_sha256": "987ff51c251dff9c975dfd39148df21a24b0c5d19a635a05eee872eb3108232a",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 records a round, not the e4632b6 timestamp edits or their effect on support hashes.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-14.md",
-      "erratum_line": 87,
-      "erratum_sha256": "227bbd39ea836b379dbe21b7daf0b8e12521b2fd2db238e8651b6dc82ae533c9",
-      "via": [
-        "docs/research/consensus-14.md"
-      ],
-      "review_scope_sha256": "e9edcdafa424949e187472a99171d6702e3d2467874024535a15cc4364b3dcc2",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not claim copies of READMEs, J06 refusal or fuzz coverage of its named invariant.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-15.md",
-      "erratum_line": 82,
-      "erratum_sha256": "03da2d6f649ea9619c77de115c4c2b04095b19a40439fb420599d025092d31ba",
-      "via": [
-        "docs/research/consensus-15.md"
-      ],
-      "review_scope_sha256": "c152c116a0af0b4193242c28eeb2cb888ddd8441065d8094fc697bb801e5c759",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 names consensus 15 without claiming the reviewer_cases script covers W cases.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-15.md",
-      "erratum_line": 75,
-      "erratum_sha256": "7db74c7714017db33c6626027c26f428e9a9d077bb125fc2619199334ddb635f",
-      "via": [
-        "docs/research/consensus-15.md"
-      ],
-      "review_scope_sha256": "b3b5f9dc37b6fd276f64a02221333fb1f8e1e4e7f5aa5b362cfebe47a678b58f",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not state the historical support paths, replay counts or named-rule coverage of the 2b435e9 review.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-16.md",
-      "erratum_line": 80,
-      "erratum_sha256": "f0c7de7eb4badaa3b0fa65aeb36bbc8c0cf6168b49fd0a74a863a749b9440bfc",
-      "via": [
-        "docs/research/consensus-16.md"
-      ],
-      "review_scope_sha256": "079ef55d1c0f3c82562d024c11b6c668e88d102770b03a99cea1cdb10ecf4757",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not assert support paths, independent crosswalk provenance, full-read classification or named-rule coverage for the 8ba2b07 review.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-17.md",
-      "erratum_line": 92,
-      "erratum_sha256": "9e915f6765cbe843c886303a73586b08457c0a76838001d2923bbe0b9e76a4a7",
-      "via": [
-        "docs/research/consensus-17.md"
-      ],
-      "review_scope_sha256": "79a066b192d633f5c9897dd13316e547b3e7e8fe36513868a450c7a78dea6477",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 gives no disputed PLAN line number, root-reader notes file or history-schema mutant coverage for the 64e1945 review.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-18.md",
-      "erratum_line": 634,
-      "erratum_sha256": "62e3e36167735fa9869caf01adefdc38d3eaf855dc4e8eee55262068ad43b581",
-      "via": [
-        "docs/research/consensus-18.md"
-      ],
-      "review_scope_sha256": "7229747e110118cb57fd3ef4b364d9c1ca9bddbac47aad72aefdf6254ccc6545",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not state the 73/12 split, X03 rename or later-candidate branch coverage.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-18.md",
-      "erratum_line": 629,
-      "erratum_sha256": "749b2208f4561d20fae522ef495e4e096354bc998411c15b946891009087a568",
-      "via": [
-        "docs/research/consensus-18.md"
-      ],
-      "review_scope_sha256": "68ca23b65cb6e50c8c58bd2882802b8ccf134ae38b0fefd0835fed44e4363857",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 gives no FR-256 arithmetic, recomputation source or S191 close-pair percentage.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-2.md",
-      "erratum_line": 58,
-      "erratum_sha256": "6aaf4188cebb7026518dd5f5a2e5509e59da8079f2f179255aef45260a5a5d82",
-      "via": [
-        "docs/research/consensus-2.md"
-      ],
-      "review_scope_sha256": "20d862baf0741e332cef76958531f5621662a659dafd025445713b2210e4abf6",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 lists the consensus 2 review rather than stating its rounded odds operands, section pointer or unrecorded T1a/b odds.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-21.md",
-      "erratum_line": 119,
-      "erratum_sha256": "85e22d3ce249703447b8f6bebe4abffe38f093194ea4b422d7aebe9012239556",
-      "via": [
-        "docs/research/consensus-21.md"
-      ],
-      "review_scope_sha256": "b2fb3bd37208144b55bf316be26a8d7b23c6d0a4d72f92bfaf27a09221832446",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 gives no 1,399-path provenance claim or historical scanner description.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-21.md",
-      "erratum_line": 124,
-      "erratum_sha256": "b3d5ef71f21fada644e26f4f041711105f75732a4c6a3d2fbc22bff17498c58b",
-      "via": [
-        "docs/research/consensus-21.md"
-      ],
-      "review_scope_sha256": "722611cdcee76e0a66f879a815099d05d1ac783ee223d98af52cb23fd0632c57",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 lists the review rounds; it does not treat 1,399 as a reading count or proof of fresh reading.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-22.md",
-      "erratum_line": 105,
-      "erratum_sha256": "2009d7689f0ca180d26c822329dbb5e6f6101854c3b5957d9d4d2f2b2c577048",
-      "via": [
-        "docs/research/consensus-22.md",
-        "docs/research/second-reviewer-repair-25.md"
-      ],
-      "review_scope_sha256": "b89cf3a2822857665bb215f7e72f9c44dda2ef6fb149fd71cc55629661da30dc",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 gives neither the wrong section for citation routing nor the six-versus-ten retry count.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-22.md",
-      "erratum_line": 109,
-      "erratum_sha256": "2f62e2769d06b7a86ee5d14b1491ef2ddf4e8701962d7bb72ab224cd95f82986",
-      "via": [
-        "docs/research/consensus-22.md"
-      ],
-      "review_scope_sha256": "b3567443269812c5c1448e2bc89bb79c1ea08062adf43e5c510f4d4806c2fea6",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not describe ranked-work dispositions or claim both quotes were replaced.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-22.md",
-      "erratum_line": 101,
-      "erratum_sha256": "d39ada196cd98672c009279b8438f352577b46593078a62a609b69bbfe305522",
-      "via": [
-        "docs/research/consensus-22.md"
-      ],
-      "review_scope_sha256": "f452a238dcaa2f8554fb34b5e47da32d6a0bbd375a385e59d1a59c4307936ad1",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 names the consensus 22 review but states neither the withdrawn 90% nor a prior source for T1a/b alone.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-3.md",
-      "erratum_line": 50,
-      "erratum_sha256": "4e085c708243e9f33089661eaf97957bd2c4c6f7df540504e14ca8a7da57ef80",
-      "via": [
-        "docs/research/consensus-3.md"
-      ],
-      "review_scope_sha256": "660bb9cbaa7620b960ebbdff053651ba43563a9a227e871f2d221812c9271978",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 makes no claim about the filing edit in the readiness-review record.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-4.md",
-      "erratum_line": 66,
-      "erratum_sha256": "6be70db25e908a037ad1d3973a050d24fe26671c1046852a7eb337f2ec07f1ba",
-      "via": [
-        "docs/research/consensus-4.md"
-      ],
-      "review_scope_sha256": "733b83b916d5752a81bceab9cdd0dae6815867bbbe9040537ffca3f8ee2138c3",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 names consensus 4 for its review finding, not the rounded operands or exact normal quantiles of the decision review.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-6.md",
-      "erratum_line": 41,
-      "erratum_sha256": "2836e20877ef698f7e7bdf3e9d0387b3541d4421b985b692c81da0de12614017",
-      "via": [
-        "docs/research/consensus-6.md"
-      ],
-      "review_scope_sha256": "1b5fdc37d6a383a91c86ce8e9a988c2840949a7be4a956ca33443b48b5659445",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 states no consensus 5 archive folder pointer or the line 121 filing edit.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-7.md",
-      "erratum_line": 62,
-      "erratum_sha256": "93603b92b656598eb57a63bddb8835ffa4dc65f88f0bc25ebab50dc1cc9c5452",
-      "via": [
-        "docs/research/consensus-7.md"
-      ],
-      "review_scope_sha256": "0af385ab839b91fd6c03e71b372e55bdf1a047d7c504971a1e709a5cbcf36c69",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 gives no support location, arithmetic operand, Where-column path or temporary-folder statement from the adversarial audit.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-8.md",
-      "erratum_line": 57,
-      "erratum_sha256": "dca76d751f9e2d58237cda0b4327c4afa9bf0c4729a831456459b5eb6bfb5839",
-      "via": [
-        "docs/research/consensus-8.md"
-      ],
-      "review_scope_sha256": "5c374daab51276e1f5cc1fa71d28ed183b279df531a3417d113bf82446c667a5",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 names a review round, not the locations of its audit or check files.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-9.md",
-      "erratum_line": 68,
-      "erratum_sha256": "46b731a5c20caf6dcc955d42946a08c8c946eeda6e6d52126bcf433fafe384a7",
-      "via": [
-        "docs/research/consensus-9.md"
-      ],
-      "review_scope_sha256": "41fbcaeae5eec2521002de56396e7c4a36a4cce96fe717d4f514e647fdc13f72",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not say that the guardrail row comes from section 9A of rulings-2-comparison.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/consensus-9.md",
-      "erratum_line": 71,
-      "erratum_sha256": "a597696f1a614b67cf5be0354b87fbcbb310793095814ab2b7db2997154885aa",
-      "via": [
-        "docs/research/consensus-9.md"
-      ],
-      "review_scope_sha256": "ad065182c0f6cd1637f1c09ca2adf8a6b895f76cb4f9dc285e0ff32db7a0687c",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not assert the number of E cases ported or preservation of the two d47cbc8 support files.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/integration-review-2b435e9-second-reviewer-support/replay/README.md",
-      "erratum_line": 12,
-      "erratum_sha256": "1fdb28f429b7b44ed7c365e5dc667bb6b0b6ea3245e3b67457ce7e016353a730",
-      "via": [
-        "docs/research/consensus-15.md"
-      ],
-      "review_scope_sha256": "e74d948cc00f5dbf48a89efe1e833dac16f96d5562d73e56d5034fe037fe5e03",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 cites a review record, not the base directory for the copied replay README links.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md",
-      "erratum_line": 11,
-      "erratum_sha256": "7fe9aac2faa2e0483c77b37bc71473892643fe3be5466c14a437079acfe61084",
-      "via": [
-        "docs/research/consensus-14.md"
-      ],
-      "review_scope_sha256": "261e37d0ae8384ade9b7c7adebae122edc50c72e743b412a2d58ca789cbb4dd6",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 cites a review record, not the base directory for the copied e4632b6 replay README link.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-completion-23.md",
-      "erratum_line": 17,
-      "erratum_sha256": "1cf62d2a4b1f994b2ccf33852cdaeb3614d3157417e43268fca59650aabcee42",
-      "via": [
-        "docs/research/second-reviewer-completion-23.md"
-      ],
-      "review_scope_sha256": "3846f7449dfc82509eba7fe67e3e8d8ecb9d0a7b763aeb54e6ccf80372c243c3",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 lists the Repair 23 document but says nothing about reduced vocabulary or which gains/kernels qualify as exceptions.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-completion-23.md",
-      "erratum_line": 5,
-      "erratum_sha256": "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94",
-      "via": [
-        "docs/research/second-reviewer-completion-23.md"
-      ],
-      "review_scope_sha256": "3f1d289b19acf2653eb7cdc11fee4469a3503da524773722f4122b472f95c50a",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 lists Repair 23 without stating the workshop tied embedding precision or export history.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-completion-23.md",
-      "erratum_line": 30,
-      "erratum_sha256": "7374c1e5fc8661ab3cae0eb3fc18430005bc921ccf23db0ba05ad01f6a50efab",
-      "via": [
-        "docs/research/second-reviewer-completion-23.md"
-      ],
-      "review_scope_sha256": "2bb84b8a7226fc437bc2290a79427cd76f464317986a766f0dc1c6a7d6ddb4da",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not state a Pipette stochastic floor, device invariance, the strict artifact scope or thinking exception.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-completion-23.md",
-      "erratum_line": 13,
-      "erratum_sha256": "7e23d168c41f74f52e22841a2340bd758e4bdddcaa332ae744a747871240003e",
-      "via": [
-        "docs/research/second-reviewer-completion-23.md"
-      ],
-      "review_scope_sha256": "286c7d1a42c6474ecc8aba24834f25e4cbd89071754c1087d2d668b456596566",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not state the nonnegative scale formula or a fixed-sign relaxation.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-completion-23.md",
-      "erratum_line": 21,
-      "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
-      "via": [
-        "docs/research/second-reviewer-completion-23.md"
-      ],
-      "review_scope_sha256": "b9c4b0651d2f7edcf1ef40765bc0401e4bdc92c30ef0d6511ade347b68b50c11",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not claim compulsory capped sign movement or an unweighted grouped-scale norm.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-completion-23.md",
-      "erratum_line": 25,
-      "erratum_sha256": "ea5b38b1968dd11e852755537978131e1823787f000953d74e703b0edf32c487",
-      "via": [
-        "docs/research/second-reviewer-completion-23.md"
-      ],
-      "review_scope_sha256": "7ea767b473914aabf720f17152313eaa1a5c23a3af76c60068b292c824cd0b66",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 gives no Gaussian displacement model, unique training history or summed movement budget.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-19.md",
-      "erratum_line": 118,
-      "erratum_sha256": "1f5712105dc92e96a1c56a78b1d03ec77e74f2057990237a687b05f723ecc018",
-      "via": [
-        "docs/research/second-reviewer-repair-19.md"
-      ],
-      "review_scope_sha256": "eae0c81a5614c5a1d94db0d3a4a0a093e35e3be66e1d4768e16ec3b4103c3582",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 lists Repair 19 without claiming its historical support scripts import correctly under isolated execution.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-19.md",
-      "erratum_line": 122,
-      "erratum_sha256": "43a0351ea0f097665afb713bf14cd40d5b827d6015fe563b3ec8fb295a442e24",
-      "via": [
-        "docs/research/second-reviewer-repair-19.md"
-      ],
-      "review_scope_sha256": "4d72d3b4631f64048e187c3b4278d195fb19a0d958d7356a2901d2e95bbf4a2b",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not assert the old coverage inventory classifications, digest or Git walk.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-19.md",
-      "erratum_line": 97,
-      "erratum_sha256": "893594ad8ca1a2a06cb008fec04b91ca74235ac764708fd6bc770bb6ca99ed30",
-      "via": [
-        "docs/research/second-reviewer-repair-19.md"
-      ],
-      "review_scope_sha256": "e4f8ac70dab58c41c55dd9ff587bc54717a5fba42da32b6f5562f126e8380d1c",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 names Repair 19 but does not count the final prose replacements or state the wrong wiring line.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-19.md",
-      "erratum_line": 133,
-      "erratum_sha256": "92b799f0169b1fbd30685bd69642ef61ca2ffd876921a0d0748cf898dd6b570e",
-      "via": [
-        "docs/research/second-reviewer-repair-19.md"
-      ],
-      "review_scope_sha256": "a084d84cd6852cbcb65a90fdf27dd4047d036937046e26334f4a0a21ca214925",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not assert the FR-023 evidence is in wiring_cases or that the truncated replay is complete.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-19.md",
-      "erratum_line": 101,
-      "erratum_sha256": "d370dc547068ae13c60bb3734ad7233013d2ffe21f7759294e01bde688b945ad",
-      "via": [
-        "docs/research/second-reviewer-repair-19.md"
-      ],
-      "review_scope_sha256": "5934179c603cf2b02cf43e1bf28091da62efb8e335c5763ad32485eaf85bb842",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not present intermediate Repair 19 replay logs as exact snapshot evidence.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-19.md",
-      "erratum_line": 138,
-      "erratum_sha256": "ea77a9f14174b4d414f0f618a870e17262e21fbaeb254bb2a7b40f6c11610dd8",
-      "via": [
-        "docs/research/second-reviewer-repair-19.md"
-      ],
-      "review_scope_sha256": "2c3153184ace2dfee48557226fbb5fb9a84c712e4c5642679f4468c7c0f707b2",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 lists the successive recorded reviews and encourages finding errors; it does not assert the header witness compared different sources or specify a planted-case script command.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-19.md",
-      "erratum_line": 128,
-      "erratum_sha256": "ec46016a496aa1404408fe0c7b1df2f212b72a8b071f83046bd57c4416c19f26",
-      "via": [
-        "docs/research/second-reviewer-repair-19.md"
-      ],
-      "review_scope_sha256": "474aefe3494f4bd10d0ec196dde1e23a056ab53505bdfbbb96059eba7d1a0d23",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not say the historical scenario and selected-start scripts check all invariants they print.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-19.md",
-      "erratum_line": 92,
-      "erratum_sha256": "f87474aa5aea4dff11d4833c8a7a96e5c1aa1b247719d593f8a7c6f19eccd85a",
-      "via": [
-        "docs/research/second-reviewer-repair-19.md"
-      ],
-      "review_scope_sha256": "8acc820f2a8fbee166f3a10c977bc39de85e51dc241463256dd30ed16cd92775",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not claim earlier wiring obligations were all retained or count the removed B4p done edges.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-19.md",
-      "erratum_line": 112,
-      "erratum_sha256": "f9c4731738bd0c9580f4ef4b3d4ec7b2d541fd310c540ad22c6cc2b7b41fcacd",
-      "via": [
-        "docs/research/second-reviewer-repair-19.md"
-      ],
-      "review_scope_sha256": "ccd433c36aae94f6b45c7ae482cf32cc49db18c68416f8fc132e1592c081986b",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 does not name unfiled mutant runners or claim the old scripts do not write source.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
-      "line": 180,
-      "citation_sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
-      "occurrence": 1,
-      "research": "docs/research/second-reviewer-repair-22.md",
-      "erratum_line": 35,
-      "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
-      "via": [
-        "docs/research/second-reviewer-repair-22.md"
-      ],
-      "review_scope_sha256": "ad5e7f211f522cbe4301a1e8e8d107d826d66476fb41d3fc16fa015d54ab5089",
-      "outcome": "NOT_AFFECTED",
-      "note": "Section 8 lists Repair 22 but does not state the earlier on-policy study had no converted embedding or output.",
-      "quote": ""
-    },
-    {
-      "file": "docs/plans/shared-rules.md",
       "line": 136,
       "citation_sha256": "180daca151cd10d62426f421f84bd6b8c7891584dd7f43fee7cea9bbe219aaf8",
       "occurrence": 1,
@@ -48870,6 +48325,759 @@
       "review_scope_sha256": "e1fb2b16d79d47b0efea47feda1cd8113d999d6ea8ad2e7b43762505221beb25",
       "outcome": "NOT_AFFECTED",
       "note": "Read against this erratum: the line does not state the plan-review odds as all unconditional, T1a/b's 90% as held by section 6, checks.py as a comparison, or the filing notes.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-10.md",
+      "erratum_line": 69,
+      "erratum_sha256": "c3fcad33c9f67fbc2737af2253d34a49c70aa4ba2bbe1ebe5728644343e2403a",
+      "via": [
+        "docs/research/consensus-10.md"
+      ],
+      "review_scope_sha256": "758fa7f02e9bd834efb8a7b6939897c79721d20464b6e7ae26a9780d41284013",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 lists the review records; it says nothing about the consensus 10 mutation count or omission of N13.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-11.md",
+      "erratum_line": 75,
+      "erratum_sha256": "56cdea1c02295cd5ec03b11e2cefec94a06893171d5a6afc0901f640a9a02105",
+      "via": [
+        "docs/research/consensus-11.md"
+      ],
+      "review_scope_sha256": "0a1fa7e27a13759a9e1e60a876a1b7be224a2eff6f2c3599943e42bea5b9fae0",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 lists review records, not the post-delivery changes to bfb09c9 support files or their hashes.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-11.md",
+      "erratum_line": 69,
+      "erratum_sha256": "dfe1a1c01b7eb381a0ce0f33c2c6a6e46cf14b60b58835868205097cdd83e26e",
+      "via": [
+        "docs/research/consensus-11.md"
+      ],
+      "review_scope_sha256": "1cd70327da835a5b3dcf47b15b2fa79c2760baf86dc44d2d623af6fb21f18087",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 gives no bfb09c9 support folder path, filing guarantee or CROSS_SCOPE direction.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-12.md",
+      "erratum_line": 67,
+      "erratum_sha256": "75be7ffe5d67858bd9b3ae48d23152f74725fbc0156dabf9f1b34ab0ecbb5f18",
+      "via": [
+        "docs/research/consensus-12.md"
+      ],
+      "review_scope_sha256": "0dc908454c8432b823b36ad4ef19597608c95f5d07e5c75ab83a41324eba7bc1",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 gives no replay command, Y19 provenance, S07 named refusal or fsm_v6 regeneration claim.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-13.md",
+      "erratum_line": 75,
+      "erratum_sha256": "de80d8044e734dc7b98808622e6a024f55a38021c579950ade24f1dabc618eee",
+      "via": [
+        "docs/research/consensus-13.md"
+      ],
+      "review_scope_sha256": "1c1acf77868ce3079809acf716d8c51b8d91694a5bb866031f83b513e92e43fc",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 gives no eb08246 support path, catalogue_rows parity inference, line pointer or S07 refusal claim.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-14.md",
+      "erratum_line": 95,
+      "erratum_sha256": "0a89e44e2a96ccafe11fb92f4bb8a0be5d9266ff5ed448807648de14db83b120",
+      "via": [
+        "docs/research/consensus-14.md"
+      ],
+      "review_scope_sha256": "61873735f0667aebdb6e66f05172e34f490f8b1a23587af1e6fc8c59e46a129e",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 records a round, not the e4632b6 timestamp edits or their effect on support hashes.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-14.md",
+      "erratum_line": 87,
+      "erratum_sha256": "227bbd39ea836b379dbe21b7daf0b8e12521b2fd2db238e8651b6dc82ae533c9",
+      "via": [
+        "docs/research/consensus-14.md"
+      ],
+      "review_scope_sha256": "644917fb6f5d44af33722be829131ad61d9187572064b89bca6b2cb5647288d9",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not claim copies of READMEs, J06 refusal or fuzz coverage of its named invariant.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-14.md",
+      "erratum_line": 99,
+      "erratum_sha256": "e15fb29e480b74bb3aac244da3c704058ca3af4918b1df18debdf136cf59b01c",
+      "via": [
+        "docs/research/consensus-14.md"
+      ],
+      "review_scope_sha256": "96170eb2743a82b44c0021da06d7bf25493993acf40bc7a2fd073f11abdb020e",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 names the review rounds through which the reviewers caught each other's errors; it does not state how many new mutants consensus 14 item 3 names.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-15.md",
+      "erratum_line": 82,
+      "erratum_sha256": "03da2d6f649ea9619c77de115c4c2b04095b19a40439fb420599d025092d31ba",
+      "via": [
+        "docs/research/consensus-15.md"
+      ],
+      "review_scope_sha256": "2f8af859b4838884dd0c083381c4213e23102781a27691bd6fa4176cbfa0a7be",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 names consensus 15 without claiming the reviewer_cases script covers W cases.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-15.md",
+      "erratum_line": 75,
+      "erratum_sha256": "7db74c7714017db33c6626027c26f428e9a9d077bb125fc2619199334ddb635f",
+      "via": [
+        "docs/research/consensus-15.md"
+      ],
+      "review_scope_sha256": "e63f5e9454ebfbc3d6f538520c44714bd2fd5131e2d2df8ac31e202f0f557646",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not state the historical support paths, replay counts or named-rule coverage of the 2b435e9 review.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-16.md",
+      "erratum_line": 80,
+      "erratum_sha256": "f0c7de7eb4badaa3b0fa65aeb36bbc8c0cf6168b49fd0a74a863a749b9440bfc",
+      "via": [
+        "docs/research/consensus-16.md"
+      ],
+      "review_scope_sha256": "741d94afde78c98a0814ea5edd83c5d7d45d142f5b2ad6f8a32cb409195a6404",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not assert support paths, independent crosswalk provenance, full-read classification or named-rule coverage for the 8ba2b07 review.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-17.md",
+      "erratum_line": 92,
+      "erratum_sha256": "9e915f6765cbe843c886303a73586b08457c0a76838001d2923bbe0b9e76a4a7",
+      "via": [
+        "docs/research/consensus-17.md"
+      ],
+      "review_scope_sha256": "b56e43b70b8ac94c390f3d4615c94bc59bed5a3ea0d6f73227c3ea88d3ed29ac",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 gives no disputed PLAN line number, root-reader notes file or history-schema mutant coverage for the 64e1945 review.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-18.md",
+      "erratum_line": 634,
+      "erratum_sha256": "62e3e36167735fa9869caf01adefdc38d3eaf855dc4e8eee55262068ad43b581",
+      "via": [
+        "docs/research/consensus-18.md"
+      ],
+      "review_scope_sha256": "1ef8a2a49036eab6ed7aba4ed59908bda93e30b4fa4cbfa08c489ceecffe8e8b",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not state the 73/12 split, X03 rename or later-candidate branch coverage.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-18.md",
+      "erratum_line": 629,
+      "erratum_sha256": "749b2208f4561d20fae522ef495e4e096354bc998411c15b946891009087a568",
+      "via": [
+        "docs/research/consensus-18.md"
+      ],
+      "review_scope_sha256": "b05760a2419cf09f71253e8daeda2a328488f5b23222b3a1f0125a0df2a44aed",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 gives no FR-256 arithmetic, recomputation source or S191 close-pair percentage.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-2.md",
+      "erratum_line": 58,
+      "erratum_sha256": "6aaf4188cebb7026518dd5f5a2e5509e59da8079f2f179255aef45260a5a5d82",
+      "via": [
+        "docs/research/consensus-2.md"
+      ],
+      "review_scope_sha256": "9b8b9b34b20c7400fba57490d6a28fa26b305104c4baa42f966a515747b8a2d5",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 lists the consensus 2 review rather than stating its rounded odds operands, section pointer or unrecorded T1a/b odds.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-21.md",
+      "erratum_line": 119,
+      "erratum_sha256": "85e22d3ce249703447b8f6bebe4abffe38f093194ea4b422d7aebe9012239556",
+      "via": [
+        "docs/research/consensus-21.md"
+      ],
+      "review_scope_sha256": "ab47fcd281db79fdb671947e516aea9b865940fe67a2723b762e328386868a73",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 gives no 1,399-path provenance claim or historical scanner description.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-21.md",
+      "erratum_line": 124,
+      "erratum_sha256": "b3d5ef71f21fada644e26f4f041711105f75732a4c6a3d2fbc22bff17498c58b",
+      "via": [
+        "docs/research/consensus-21.md"
+      ],
+      "review_scope_sha256": "576449695ff37080374b774270da0cfe312af1cf94d21546d99ca79f4b883c34",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 lists the review rounds; it does not treat 1,399 as a reading count or proof of fresh reading.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
+      "erratum_line": 105,
+      "erratum_sha256": "2009d7689f0ca180d26c822329dbb5e6f6101854c3b5957d9d4d2f2b2c577048",
+      "via": [
+        "docs/research/consensus-22.md",
+        "docs/research/second-reviewer-repair-25.md"
+      ],
+      "review_scope_sha256": "29c20e0f112f869d0159ca43f1430cdcb1e9d9e615df7b8f6786232adf0c4caf",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 gives neither the wrong section for citation routing nor the six-versus-ten retry count.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
+      "erratum_line": 109,
+      "erratum_sha256": "2f62e2769d06b7a86ee5d14b1491ef2ddf4e8701962d7bb72ab224cd95f82986",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "4979f5f36334a3e3dfe6ac98c3689a23a91add516a7e26c006e0f3b7449c7e24",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not describe ranked-work dispositions or claim both quotes were replaced.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
+      "erratum_line": 123,
+      "erratum_sha256": "40e3f9101ae6ca34594c995b08bd153d87f1092629fb28c0df0c2e1c9704a9ed",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "9f1cedad98350685b3173ced0c3ac8206f42cc8a7e394bc8454949c6b7474d73",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 names the review rounds through which the reviewers caught each other's errors; it does not state the outcomes of the ranked-work line 19 pairs.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
+      "erratum_line": 113,
+      "erratum_sha256": "b3b710119270b9ca25e412ab8312fe3de20331c5a14b685ad62568a08ef3607d",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "c25c8b0955f9ad244f2a3f6f06c03a80dd30a4a5c2914354f42c41b74b8c8001",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 names the review rounds through which the reviewers caught each other's errors; it does not state which Repair 22 support records are filed or under what names.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-22.md",
+      "erratum_line": 101,
+      "erratum_sha256": "d39ada196cd98672c009279b8438f352577b46593078a62a609b69bbfe305522",
+      "via": [
+        "docs/research/consensus-22.md"
+      ],
+      "review_scope_sha256": "b4bc408f60066b55af249f1d6ef983fbce213507cfeabf3ca47f49efdfc74677",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 names the consensus 22 review but states neither the withdrawn 90% nor a prior source for T1a/b alone.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-3.md",
+      "erratum_line": 50,
+      "erratum_sha256": "4e085c708243e9f33089661eaf97957bd2c4c6f7df540504e14ca8a7da57ef80",
+      "via": [
+        "docs/research/consensus-3.md"
+      ],
+      "review_scope_sha256": "15eb33cf5a4d06fbc1e8ed9fd648492b35c94b2f7d5a735c844a8976fa75fae5",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 makes no claim about the filing edit in the readiness-review record.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-4.md",
+      "erratum_line": 66,
+      "erratum_sha256": "6be70db25e908a037ad1d3973a050d24fe26671c1046852a7eb337f2ec07f1ba",
+      "via": [
+        "docs/research/consensus-4.md"
+      ],
+      "review_scope_sha256": "997ba50d1bb3c973c932dea7195f8d610e557d956880b88bebc98d052d32d879",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 names consensus 4 for its review finding, not the rounded operands or exact normal quantiles of the decision review.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-6.md",
+      "erratum_line": 41,
+      "erratum_sha256": "2836e20877ef698f7e7bdf3e9d0387b3541d4421b985b692c81da0de12614017",
+      "via": [
+        "docs/research/consensus-6.md"
+      ],
+      "review_scope_sha256": "1e99d54e81b718c389d2ef1578bdae60168b2334b5fb8d88e0591a82e9da3265",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 states no consensus 5 archive folder pointer or the line 121 filing edit.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-7.md",
+      "erratum_line": 62,
+      "erratum_sha256": "93603b92b656598eb57a63bddb8835ffa4dc65f88f0bc25ebab50dc1cc9c5452",
+      "via": [
+        "docs/research/consensus-7.md"
+      ],
+      "review_scope_sha256": "f75f34b97c1b15f57ba203188f05efb62395907380965b7830d296af83a9ef6b",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 gives no support location, arithmetic operand, Where-column path or temporary-folder statement from the adversarial audit.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-8.md",
+      "erratum_line": 57,
+      "erratum_sha256": "dca76d751f9e2d58237cda0b4327c4afa9bf0c4729a831456459b5eb6bfb5839",
+      "via": [
+        "docs/research/consensus-8.md"
+      ],
+      "review_scope_sha256": "a65dece38f55bead18fdfb1b6d81738e06665111526163f0625f2da8e492adbe",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 names a review round, not the locations of its audit or check files.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-9.md",
+      "erratum_line": 68,
+      "erratum_sha256": "46b731a5c20caf6dcc955d42946a08c8c946eeda6e6d52126bcf433fafe384a7",
+      "via": [
+        "docs/research/consensus-9.md"
+      ],
+      "review_scope_sha256": "aedd00e58f26b1215435f2e15cf8baa2cd8775fe7c0fd937186d07e027c14246",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not say that the guardrail row comes from section 9A of rulings-2-comparison.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/consensus-9.md",
+      "erratum_line": 71,
+      "erratum_sha256": "a597696f1a614b67cf5be0354b87fbcbb310793095814ab2b7db2997154885aa",
+      "via": [
+        "docs/research/consensus-9.md"
+      ],
+      "review_scope_sha256": "be5717444671cbf772069399cd9a6c2e49daa3cffd806d49f07a5b1aac60260f",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not assert the number of E cases ported or preservation of the two d47cbc8 support files.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/integration-review-2b435e9-second-reviewer-support/replay/README.md",
+      "erratum_line": 12,
+      "erratum_sha256": "1fdb28f429b7b44ed7c365e5dc667bb6b0b6ea3245e3b67457ce7e016353a730",
+      "via": [
+        "docs/research/consensus-15.md"
+      ],
+      "review_scope_sha256": "c78c56a02229b6a5f5f6b082aed19458ba94ffd84e8da80803da4aac56c62b2a",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 cites a review record, not the base directory for the copied replay README links.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md",
+      "erratum_line": 11,
+      "erratum_sha256": "7fe9aac2faa2e0483c77b37bc71473892643fe3be5466c14a437079acfe61084",
+      "via": [
+        "docs/research/consensus-14.md"
+      ],
+      "review_scope_sha256": "c17ab4ca45d2b2b1fe6264d484255bcbdf7ee3e327b7465a9a373a18dd4dc6c8",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 cites a review record, not the base directory for the copied e4632b6 replay README link.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 17,
+      "erratum_sha256": "1cf62d2a4b1f994b2ccf33852cdaeb3614d3157417e43268fca59650aabcee42",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "review_scope_sha256": "11a01c8384993535123dbc60dd9a1c644b7d7a011f643634d14ef31b664b78be",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 lists the Repair 23 document but says nothing about reduced vocabulary or which gains/kernels qualify as exceptions.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 5,
+      "erratum_sha256": "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "review_scope_sha256": "3fa0e7443e0f6c6760c8927a3df0406e0b1814ca4327bf42d8beb2b884c3607b",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 lists Repair 23 without stating the workshop tied embedding precision or export history.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 30,
+      "erratum_sha256": "7374c1e5fc8661ab3cae0eb3fc18430005bc921ccf23db0ba05ad01f6a50efab",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "review_scope_sha256": "28513871dd05d05fe18d186d16f9aabd2e7bd71a622a5753c4789e59cf263b2a",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not state a Pipette stochastic floor, device invariance, the strict artifact scope or thinking exception.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 13,
+      "erratum_sha256": "7e23d168c41f74f52e22841a2340bd758e4bdddcaa332ae744a747871240003e",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "review_scope_sha256": "5a90f15de3a7abf2557e115dab0c53eb06c996ff4fdfbee216cabd77f0fd22c0",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not state the nonnegative scale formula or a fixed-sign relaxation.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 21,
+      "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "review_scope_sha256": "05280df60c308126e829fa3822f2533b5166d3787b4587f0fbfeb1f41dfe38a0",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not claim compulsory capped sign movement or an unweighted grouped-scale norm.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-completion-23.md",
+      "erratum_line": 25,
+      "erratum_sha256": "ea5b38b1968dd11e852755537978131e1823787f000953d74e703b0edf32c487",
+      "via": [
+        "docs/research/second-reviewer-completion-23.md"
+      ],
+      "review_scope_sha256": "8f3c7dbac86fe0546d863b0dc6b331ec8160eadd06d5e956e8540533b4ae37ba",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 gives no Gaussian displacement model, unique training history or summed movement budget.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 118,
+      "erratum_sha256": "1f5712105dc92e96a1c56a78b1d03ec77e74f2057990237a687b05f723ecc018",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "review_scope_sha256": "64338ac482186c39df0b032632bc7b229ac30f0c6251df950a134e38fe9eb177",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 lists Repair 19 without claiming its historical support scripts import correctly under isolated execution.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 122,
+      "erratum_sha256": "43a0351ea0f097665afb713bf14cd40d5b827d6015fe563b3ec8fb295a442e24",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "review_scope_sha256": "9f877841f4cb834e5a51b54fa3432aca5892a45f33a1171bf9b7eb2365c0da76",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not assert the old coverage inventory classifications, digest or Git walk.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 97,
+      "erratum_sha256": "893594ad8ca1a2a06cb008fec04b91ca74235ac764708fd6bc770bb6ca99ed30",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "review_scope_sha256": "35827004b0b7c8ef0de8df13833cc1ec89e69aa87cb9f9c3a1beebc55a7e17b3",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 names Repair 19 but does not count the final prose replacements or state the wrong wiring line.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 133,
+      "erratum_sha256": "92b799f0169b1fbd30685bd69642ef61ca2ffd876921a0d0748cf898dd6b570e",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "review_scope_sha256": "23fc340f4e50322758f5adc9da4edc40868b0087939609c65b9070d0b287602b",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not assert the FR-023 evidence is in wiring_cases or that the truncated replay is complete.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 101,
+      "erratum_sha256": "d370dc547068ae13c60bb3734ad7233013d2ffe21f7759294e01bde688b945ad",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "review_scope_sha256": "c0fb1edc7974bdd2a817658155c2b2dd3b69fe63edcb2ae8e7ceea8677a8cc61",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not present intermediate Repair 19 replay logs as exact snapshot evidence.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 138,
+      "erratum_sha256": "ea77a9f14174b4d414f0f618a870e17262e21fbaeb254bb2a7b40f6c11610dd8",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "review_scope_sha256": "c36c087af94f7ad8ec6fdd13bc5296490af9a5bad16368c3e41085773d59dc1b",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 lists the successive recorded reviews and encourages finding errors; it does not assert the header witness compared different sources or specify a planted-case script command.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 128,
+      "erratum_sha256": "ec46016a496aa1404408fe0c7b1df2f212b72a8b071f83046bd57c4416c19f26",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "review_scope_sha256": "e710e1867842a3f6593ee90991994db3708ad1d892c57cc4235751996ffe7f6c",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not say the historical scenario and selected-start scripts check all invariants they print.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 92,
+      "erratum_sha256": "f87474aa5aea4dff11d4833c8a7a96e5c1aa1b247719d593f8a7c6f19eccd85a",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "review_scope_sha256": "53c8b731ee99e02b852bf1e3eb4ca58419f277d7634785698c53e04f3ab87e5c",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not claim earlier wiring obligations were all retained or count the removed B4p done edges.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_line": 112,
+      "erratum_sha256": "f9c4731738bd0c9580f4ef4b3d4ec7b2d541fd310c540ad22c6cc2b7b41fcacd",
+      "via": [
+        "docs/research/second-reviewer-repair-19.md"
+      ],
+      "review_scope_sha256": "4d7ac872701dd586a195954a90cfaac553fa377ea77134b075fbbc36bb9eabe2",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 does not name unfiled mutant runners or claim the old scripts do not write source.",
+      "quote": ""
+    },
+    {
+      "file": "docs/plans/shared-rules.md",
+      "line": 180,
+      "citation_sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+      "occurrence": 1,
+      "research": "docs/research/second-reviewer-repair-22.md",
+      "erratum_line": 35,
+      "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+      "via": [
+        "docs/research/second-reviewer-repair-22.md"
+      ],
+      "review_scope_sha256": "adff810a5d762e83ff22347b85998121a9931ddd7ae87ca6dc4e183161beea25",
+      "outcome": "NOT_AFFECTED",
+      "note": "Section 8 lists Repair 22 but does not state the earlier on-policy study had no converted embedding or output.",
       "quote": ""
     },
     {
@@ -53866,7 +54074,7 @@
       "via": [
         "docs/research/batch-4-pair-search-comparison.md"
       ],
-      "review_scope_sha256": "75120f9a0118abb44482fa3ee477752cc7dc511a7f2171af429dc3621ae3008e",
+      "review_scope_sha256": "462421cb32227e1460fcc08aea57ae1000220a112ce7b1bbef520694c30cf446",
       "outcome": "NOT_AFFECTED",
       "note": "The line attributes 85.9% and 76.4% to the same publisher run and specifies distinct baseline/projection lineage. It does not locate tool-calling damage, attribute score difference to a fingerprint or assert causation.",
       "quote": ""

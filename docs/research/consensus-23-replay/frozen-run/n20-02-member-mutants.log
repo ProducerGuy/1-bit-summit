@@ -1,0 +1,31 @@
+MUTANT 0 PASS (expected outcome) case 38 rows FAIL
+FAIL ('lfm2', 'exact membership', False)
+FAIL ('lfm2', 'CKPT.lfm2', True, False)
+FAIL ('lfm3', 'exact membership', False)
+FAIL ('lfm3', 'CKPT.lfm3', True, False)
+MUTANT 1 PASS (expected outcome) case 38 rows FAIL
+FAIL ('lfm2', 'exact membership', False)
+FAIL ('lfm2', 'A5.lfm2.desc', True, False)
+FAIL ('lfm3', 'exact membership', False)
+FAIL ('lfm3', 'A5.lfm3.desc', True, False)
+MUTANT 2 PASS (expected outcome) case 38 rows FAIL
+FAIL ('lfm2', 'exact membership', False)
+FAIL ('lfm2', 'TDATA.lfm2.raw', True, False)
+FAIL ('lfm3', 'exact membership', False)
+FAIL ('lfm3', 'TDATA.lfm3.raw', True, False)
+MUTANT 3 PASS (expected outcome) case 38 rows FAIL
+FAIL ('lfm2', 'exact membership', False)
+FAIL ('lfm2', 'TDATA.lfm2.verified', True, False)
+FAIL ('lfm3', 'exact membership', False)
+FAIL ('lfm3', 'TDATA.lfm3.verified', True, False)
+MUTANT 4 PASS (expected outcome) case 38 rows FAIL
+FAIL ('lfm2', 'exact membership', False)
+FAIL ('lfm2', 'TDATA.lfm2.teacher', True, False)
+FAIL ('lfm3', 'exact membership', False)
+FAIL ('lfm3', 'TDATA.lfm3.teacher', True, False)
+MUTANT 5 PASS (expected outcome) case 38 rows FAIL
+FAIL ('lfm2', 'exact membership', False)
+FAIL ('lfm2', 'TDATA.lfm2.onpol', True, False)
+FAIL ('lfm3', 'exact membership', False)
+FAIL ('lfm3', 'TDATA.lfm3.onpol', True, False)
+MUTANTS 6 BAD 0

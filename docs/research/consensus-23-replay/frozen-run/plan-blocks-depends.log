@@ -1,0 +1,7 @@
+531/531 named step prerequisite or independence assertions
+883/883 broad decision checks (positive and negative, default maximal schedule)
+PASS conversion-track.md:384 alternative route {'A1.2import.prism': 'FAIL'} None {'A2.4adm': 'PASS'}
+PASS conversion-track.md:579 alternative route {'RULER_INTEGRITY_CORE': 'BLOCKED'} {'A4.5train': 'A4.4armReduced'} {'A4.5train': 'PASS'}
+PASS conversion-track.md:565 alternative route {'A1.5': 'BLOCKED'} {'A4.5train': 'A4.4armReduced'} {'A4.4armReduced': 'PASS', 'A4.4rawsel': 'PASS', 'A4.5train': 'PASS'}
+PASS conversion-track.md:565 alternative route {'A4.4pilot': 'BLOCKED'} {'A4.5train': 'A4.4armReduced'} {'A4.4armReduced': 'PASS', 'A4.4rawsel': 'PASS', 'A4.5train': 'PASS'}
+B4 optional-measurement witness: {'B4p': None, 'BASIS': 'PASS', 'B4d': 'PASS', 'B4d.boole': 'PASS'}

@@ -1,0 +1,22 @@
+control: the index as it stands passes {'citations': 466, 'errata': 186, 'pairs': 3356, 'outcomes': {'CORRECTED': 221, 'NOT_AFFECTED': 3135}, 'bindings': 64}
+OK   consensus-14.md line 74, the count of new mutants [N24-01]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-14.md line 74, the count of new mutants [N24-01]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-14.md line 74, the count of new mutants [N24-01]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-14.md line 74, the count of new mutants [N24-01]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-14.md line 74, the count of new mutants [N24-01]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   README.md the docstring of whole_suite_mutants_v13.py [N24-01]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   README.md the docstring of whole_suite_mutants_v13.py [N24-01]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   README.md the docstring of whole_suite_mutants_v13.py [N24-01]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   README.md the docstring of whole_suite_mutants_v13.py [N24-01]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   README.md the docstring of whole_suite_mutants_v13.py [N24-01]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   consensus-22.md section 5, records filed under other names [N23-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md section 5, records filed under other names [N23-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md section 5, records filed under other names [N23-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md section 5, records filed under other names [N23-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md section 5, records filed under other names [N23-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   consensus-22.md the Repair 27 erratum on the ranked-work outcomes [N23-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md the Repair 27 erratum on the ranked-work outcomes [N23-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md the Repair 27 erratum on the ranked-work outcomes [N23-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md the Repair 27 erratum on the ranked-work outcomes [N23-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md the Repair 27 erratum on the ranked-work outcomes [N23-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+CASES BAD: 0

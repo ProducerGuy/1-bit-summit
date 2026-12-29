@@ -1,0 +1,5 @@
+Random four-rotation items 10000 changed rotated choices 0 changed individual choices 6628 max difference residual 2.842170943040401e-14
+bias [0, 0, 0, 0] canonical 1 rotated 0 scores [-0.47603493243661954, -3.2260349324366198, -3.4760349324366198, -3.4760349324366198]
+bias [2, 0, 0, 0] canonical 0 rotated 0 scores [-0.2424652966604376, -2.9924652966604377, -3.2424652966604377, -3.2424652966604377]
+CE gradient for target letter 0 [-0.75, 0.25, 0.25, 0.25]
+CE gradient for target letter 1 [0.25, -0.75, 0.25, 0.25]

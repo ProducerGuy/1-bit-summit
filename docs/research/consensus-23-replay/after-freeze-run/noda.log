@@ -1,0 +1,18 @@
+authentic control {'citations': 466, 'errata': 186, 'pairs': 3356, 'outcomes': {'CORRECTED': 221, 'NOT_AFFECTED': 3135}, 'bindings': 64}
+corrected live reuse PLAN.md 213
+corrected live reuse PLAN.md 214
+corrected live reuse PLAN.md 215
+corrected live reuse PLAN.md 878
+corrected live reuse PLAN.md 975
+corrected live reuse docs/ideas.md 13
+corrected live reuse docs/trials.md 37
+remove N22-02 binding only FR330_LEDGER_CORRECTION_MISSING expected FR330_LEDGER_CORRECTION_MISSING
+move N22-02 corrected place FR330_LEDGER_CORRECTION_SCOPE expected FR330_LEDGER_CORRECTION_SCOPE
+erase cross-record Noda table correction FR330_LEDGER_CORRECTION_SCOPE expected FR330_LEDGER_CORRECTION_SCOPE
+reintroduce withdrawn optimizer while stamping new pairs FR330_STALE_CLAIM expected FR330_STALE_CLAIM
+corrected mirror theorem reuse PLAN.md 585
+corrected mirror theorem reuse docs/ideas.md 13
+remove N22-02 mirror binding only FR330_LEDGER_CORRECTION_MISSING expected FR330_LEDGER_CORRECTION_MISSING
+erase cross-record mirror correction FR330_LEDGER_CORRECTION_SCOPE expected FR330_LEDGER_CORRECTION_SCOPE
+q=4 dual-map witness: stationary zero gradient; common local factor; unequal finite-step factors
+N22-02 CASES BAD: 0

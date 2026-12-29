@@ -14,6 +14,12 @@ expected = sum(p.is_file() for p in root.rglob("*")
                if ".git" not in p.relative_to(root).parts)
 assert count == expected and not bad, (count, expected, bad)
 print("Archive control:", count, "files, all scanned, no findings")
+# No real name is stored here: the name cases plant a synthetic token whose
+# digest is added to the scanner's set for this test only.
+import hashlib
+assert len(privacy.NAME_DIGESTS) == 7, len(privacy.NAME_DIGESTS)
+_PLANTED = "Zqvplanted"
+privacy.NAME_DIGESTS = privacy.NAME_DIGESTS | {hashlib.sha256(_PLANTED.lower().encode()).hexdigest()}
 with tempfile.TemporaryDirectory() as td:
     test = Path(td)
     (test / "nested").mkdir()
@@ -25,10 +31,10 @@ with tempfile.TemporaryDirectory() as td:
         "tmp": ("/" + "t" + "mp/example/a", "absolute machine path"),
         "windows": ("C:" + chr(92) + "example" + chr(92) + "a", "absolute machine path"),
         "lowerdrive": ("c:" + chr(92) + "example" + chr(92) + "a", "absolute machine path"),
-        "assistant": ("Reviewed by " + "Cl" + "aude", "participant name"),
-        "vendor": ("An" + "thropic review", "participant name"),
-        "connector": ("read through " + "Deck" + "hand", "participant name"),
-        "codename": ("asked by " + "participant name"),
+        "assistant": ("Reviewed by " + _PLANTED, "participant name"),
+        "vendor": (_PLANTED.lower() + " review", "participant name"),
+        "connector": ("read through " + _PLANTED.upper(), "participant name"),
+        "codename": ("asked by " + _PLANTED, "participant name"),
         "model-person": ("G" + "PT replied", "participant name"),
         "owner-person": ("Pro" + "ducer approved", "participant name"),
     }

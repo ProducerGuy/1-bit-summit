@@ -1,0 +1,6 @@
+control: the index as it stands passes
+OK   batch-9-findings.md: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-findings.md: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   fingerprint-displacement-reading.md: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   fingerprint-displacement-reading.md: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+CASES BAD: 0

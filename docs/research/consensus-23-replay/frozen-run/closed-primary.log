@@ -1,0 +1,3 @@
+PASS unstarted disposed primary work remains absent {'A5.lfm2.gen': None, 'A5.lfm2.conv': None, 'INIT.lfm2': None}
+PASS historical deletion rejected by independent named history guard: the simulator issued a malformed schedule: its history dispatches request work after operational disposition at v1
+PASS historical mutation remains non-equivalent

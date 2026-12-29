@@ -1,0 +1,8 @@
+group size 128 shape (2, 256) energy 1280
+ordinary grouped SSE 128
+permuted grouped SSE 0
+mixed block Gram [[320, 256], [256, 320]] eigenvalues [576, 64]
+best possible column factor canonical SSE lower bound 128 relative 1/10
+coordinate rescale 1 unnormalized transformed SSE 128
+coordinate rescale 10 unnormalized transformed SSE 32/25
+coordinate rescale 100 unnormalized transformed SSE 8/625

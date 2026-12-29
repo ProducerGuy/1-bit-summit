@@ -1,0 +1,15 @@
+PASS codec failure does not block parent map
+PASS conversion decisions do not block parent map
+PASS independent raw-only selection; no full-race award
+PASS native role path independent of model label tool
+PASS failed semantic validation blocks only wiring trophy
+PASS immutable primary request and receipt
+FAIL technical retry and receipt order PlanningRefusal primary retry A5.lfm2.score has no live exhausted-technical attempt with remaining authority
+PASS conditional family calibration
+PASS failed actual initializers cannot issue recipe
+PASS four-stage bound
+PASS dependency deletion despite regenerated snapshot
+PASS all Qwen child audits have parent floor operand
+PASS unknown contract rows rejected by public simulate
+12/13 integration cases passed
+expected historical failures only: yes (13 cases, 1 failed)

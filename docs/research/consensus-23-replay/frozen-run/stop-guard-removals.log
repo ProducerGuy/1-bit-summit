@@ -1,0 +1,11 @@
+OK mutant 0 exit 1
+Named self-check refused an unlawful issued schedule.
+OK mutant 1 exit 1
+BAD history_order DISP.lfm2 ('PRIOR_ALTERED', 'the prior fixture was altered after it was issued (its history differs from the issued record)') control_accepted True
+BAD history_order DISP.lfm3 ('PRIOR_ALTERED', 'the prior fixture was altered after it was issued (its history differs from the issued record)') control_accepted True
+BAD history_order DISP.a45 ('PRIOR_ALTERED', 'the prior fixture was altered after it was issued (its history differs from the issued record)') control_accepted True
+CASES BAD: 3
+OK mutant 2 exit 1
+BAD history_prior_primary_closure ('PRIOR_ALTERED', 'the prior fixture was altered after it was issued (its history differs from the issued record)') control_accepted True
+CASES BAD: 1
+MUTANTS BAD: 0

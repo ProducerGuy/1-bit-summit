@@ -459,6 +459,19 @@ REQUIRED_REPAIR27 = {
         )),
 }
 
+# Consensus 23's errata: each a mandatory correction of the named ledger
+# entry, with its exact corrected records and places.
+REQUIRED_CONSENSUS23 = {
+    ('docs/research/consensus-22.md', '## Erratum (consensus 23): section 5, records filed under other names'):
+        ('N23-03', (('docs/research/consensus-22.md', 'lines 64, 65'),)),
+    ('docs/research/consensus-22.md', '## Erratum (consensus 23): the Repair 27 erratum on the ranked-work outcomes'):
+        ('N23-03', (('docs/research/consensus-22.md', 'lines 109 to 111'),)),
+    ('docs/research/consensus-14.md', '## Erratum (consensus 23): line 74, the count of new mutants'):
+        ('N24-01', (('docs/research/consensus-14.md', 'line 74'),)),
+    ('docs/research/consensus-18-replay/README.md', '## Erratum (consensus 23): the docstring of whole_suite_mutants_v13.py'):
+        ('N24-01', (('docs/research/consensus-18-replay/README.md', 'whole_suite_mutants_v13.py lines 13, 14'),)),
+}
+
 FILE_REF = re.compile(r"(?<![\w-])(?P<path>(?:[\w.-]+/)*[\w-]+\.md)\b")
 FILE_RANGE = re.compile(r"(?<![\w-])(?P<a>(?:[\w.-]+/)*(?P<fam>[a-z][\w]*(?:-[a-z][\w]*)*)-(?P<n>\d+)(?P<suf>(?:-[\w-]+)?)\.md)`?\s+to\s+`?(?P<b>(?:[\w.-]+/)*(?P=fam)-(?P<m>\d+)(?P=suf)\.md)")
 # Numbers after a batch, consensus or rulings name: one number or a range
@@ -927,7 +940,7 @@ def check_correction_scopes(errata):
             raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
         if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [scope]:
             raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
-    for (record, marker), (i, scope) in sorted((REQUIRED_CONSENSUS22 | REQUIRED_REPAIR27).items()):
+    for (record, marker), (i, scope) in sorted((REQUIRED_CONSENSUS22 | REQUIRED_REPAIR27 | REQUIRED_CONSENSUS23).items()):
         matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
         if not matches:
             raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
@@ -1166,7 +1179,7 @@ def check_bindings(root, bindings, errata, expected, required):
                 raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
             if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place)]:
                 raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
-        for (record, marker), (i, scope) in sorted((REQUIRED_CONSENSUS22 | REQUIRED_REPAIR27).items()):
+        for (record, marker), (i, scope) in sorted((REQUIRED_CONSENSUS22 | REQUIRED_REPAIR27 | REQUIRED_CONSENSUS23).items()):
             matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
             selected = {(i, e["research"], e["sha256"]) for e in matches}
             if not selected or not selected <= got:

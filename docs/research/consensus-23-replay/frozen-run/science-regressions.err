@@ -1,0 +1,2 @@
+<repo>/scripts/tools/paired_evidence.py:84: RuntimeWarning: overflow encountered in scalar multiply
+  nn[i,j]=float(r['n']);ref[i,j]=float(r['reference_sum']);stu[i,j]=float(r['student_sum']);x[i,j]=stu[i,j]-ratio*ref[i,j]+margin*nn[i,j]

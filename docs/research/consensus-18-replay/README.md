@@ -46,3 +46,7 @@ Each prints what it checks. A script whose name begins with `plan_text_tests`, a
 
 - Line 9: the bfb09c9 script's X03 renames the confirmation's edge on `TDATA.conf` to `TDATA.race` (`../integration-review-bfb09c9-second-reviewer-support/fresh_full_suite.py`, line 7), not to `TDATA.conf`; it stops with StopIteration because no such edge remains.
 - Line 29 describes the script replaced in Repair 19. `archive_moved_blocks.py REPO [COMMIT]` no longer reads Git history. It runs `../repair-19-support/archive_proof.py`, which compares four ordered blocks of `../plan-sections-1a-1b-2026-12-26.md` (49 lines, headings and blank lines included) with the bundled `../repair-19-support/historical/PLAN-911ad9d.md` at its pinned SHA-256 and refuses 7 tampering cases. COMMIT is accepted only as a 7- to 40-character prefix of 911ad9d; any other value exits 1 with S21_SOURCE_COMMIT (for example `ed8ba1e`).
+
+## Erratum (consensus 23): the docstring of whole_suite_mutants_v13.py
+
+The docstring of `whole_suite_mutants_v13.py`, lines 13 and 14, repeats the description that the consensus 20 erratum above corrects for line 9: the bfb09c9 script's X03 renames the confirmation's edge on `TDATA.conf` to `TDATA.race` (`../integration-review-bfb09c9-second-reviewer-support/fresh_full_suite.py`, line 7), not to `TDATA.conf`. The script itself is unchanged; its cases and results stand.

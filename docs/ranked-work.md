@@ -20,7 +20,7 @@ The old combined judgment for ranks 1 and 2 is historical, and no fresh joint pr
 
 A second released 1-bit conversion of Qwen3-1.7B exists: Boole-1.7B, published at 85.9% by its maker's run, where that run gives PrismML's model 76.4% (`research/batch-4-pair-search-comparison.md`). The original Boole file is a baseline only; its admitted tied strict projection is a separate lineage with its own fixed anchor (D15, A3.anchor.boole); neither moves the PrismML recovery line. A second set of scale values stays outside the strict format.
 
-Two runs earn no step and decide what the others are worth:
+Three runs earn no step and decide what the others are worth:
 
 | Run | Probability | What it gives |
 |---|---|---|

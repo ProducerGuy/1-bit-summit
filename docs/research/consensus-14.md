@@ -95,3 +95,7 @@ Static and synthetic only; no model was loaded. Each is in `consensus-14-replay/
 ## Erratum (consensus 20): a later edit to the filed support folder
 
 Line 5 ("The review and its support folder were filed unchanged") was true when filed: the copy in 8ba2b07 equals the delivered package. `integration-review-e4632b6-second-reviewer-support/catalogue.diff` was edited later, in the consensus 18 commit (now 6340180): lines 1 and 2 lost their file modification timestamps (date, time and offset). The history rewrite carried the edited bytes into every earlier commit. No record noted the edit, so the delivered checksum file no longer matches this file. The same commit's privacy edits also changed `integration-review-d47cbc8-second-reviewer-support/` and `integration-review-bfb09c9-second-reviewer-support/` files (`consensus-9.md` and `consensus-11.md`, consensus 20 errata).
+
+## Erratum (consensus 23): line 74, the count of new mutants
+
+Line 74 says "five new ones" and names six: H19, H20 and H26 to H29. `consensus-14-replay/whole_suite_mutants_v9.py` lines 26 to 31 define those six, and none of them appears in an earlier script, so all six are new. The results stand.

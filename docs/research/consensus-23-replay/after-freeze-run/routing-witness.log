@@ -1,0 +1,31 @@
+new code sha256: 2379c1b22de60443ef8c5c1ea488e95cfd5a570817bce5fa49a41e115d660292
+new unchanged genuine positive {'citations': 466, 'errata': 186, 'pairs': 3356, 'outcomes': {'CORRECTED': 221, 'NOT_AFFECTED': 3135}, 'bindings': 64}
+new route batch-10-findings.md lines 128, 168 and 256, tied embedding precision lost 49 added 18 FR330_LEDGER_CORRECTION_SCOPE
+new route restored genuine positive
+new place batch-10-findings.md lines 128, 168 and 256, tied embedding precision lost 0 added 0 FR330_LEDGER_CORRECTION_SCOPE
+new place restored genuine positive
+new route batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales lost 9 added 18 FR330_LEDGER_CORRECTION_SCOPE
+new route restored genuine positive
+new place batch-11-recovery-comparison.md lines 38 and 72, fixed-sign nonnegative scales lost 0 added 0 FR330_LEDGER_CORRECTION_SCOPE
+new place restored genuine positive
+new route batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions lost 18 added 18 FR330_LEDGER_CORRECTION_SCOPE
+new route restored genuine positive
+new place batch-12-findings.md lines 36, 68 and 70, Triolet vocabulary and exceptions lost 0 added 0 FR330_LEDGER_CORRECTION_SCOPE
+new place restored genuine positive
+new route batch-3-findings.md line 244, embedding/output precision lost 17 added 16 FR330_LEDGER_CORRECTION_SCOPE
+new route restored genuine positive
+new place batch-3-findings.md line 244, embedding/output precision lost 0 added 0 FR330_LEDGER_CORRECTION_SCOPE
+new place restored genuine positive
+new route batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement lost 32 added 16 FR330_LEDGER_CORRECTION_SCOPE
+new route restored genuine positive
+new place batch-9-findings.md lines 13, 104-105, 107, 131-132, 147 and 151, capped sign movement lost 0 added 0 FR330_LEDGER_CORRECTION_SCOPE
+new place restored genuine positive
+new route fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model lost 3 added 19 FR330_LEDGER_CORRECTION_SCOPE
+new route restored genuine positive
+new place fingerprint-displacement-reading.md lines 14-55 and 69-75, conditional displacement model lost 0 added 0 FR330_LEDGER_CORRECTION_SCOPE
+new place restored genuine positive
+new route pipette-quality-rows.md lines 3, 31–33, 37, 40 and 76, between-file differences and format scope lost 4 added 18 FR330_LEDGER_CORRECTION_SCOPE
+new route restored genuine positive
+new place pipette-quality-rows.md lines 3, 31–33, 37, 40 and 76, between-file differences and format scope lost 0 added 0 FR330_LEDGER_CORRECTION_SCOPE
+new place restored genuine positive
+new 28 expected observations; exact reviewed inputs unchanged

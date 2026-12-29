@@ -10,13 +10,31 @@ a text-only deliverable. Git metadata is not part of the delivered tree.
 Captured temporary machine paths are redacted as well. Prints relative paths
 and line numbers only; never copies an offending value.
 """
+import hashlib
 import re
 import sys
 from pathlib import Path
 
-_N = ["Cl" + "aude", "Anth" + "ropic", "Deck" + "hand", "Fa" + "ble", "Op" + "us", "Chat" + "G" + "PT"]
+# Participant names are matched by the SHA-256 of each lower-cased token, so
+# that no name is stored in the repository. A token is a run of letters and
+# digits; an underscore, a dot or any other character separates tokens.
+NAME_DIGESTS = frozenset({
+    "09cf980b5ff304ac11b7f6d2c5c263da2a867425798ef5cc5d2ebcf55c4fcd23",
+    "60965168ce762e949600281ba6d01fee136e5b6e8257b1f216f9025ed324474c",
+    "6f9edcd3408cbda14a837e6a44fc5b7f64ccc9a2477c1498fcb13c777ffb9605",
+    "87842a2c9a74c3c2e0d534fde1a6b9990e3393ccee6103b212cd42561d81683b",
+    "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131",
+    "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d",
+    "e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07",
+})
+_TOKEN = re.compile(r"[A-Za-z0-9]+")
+
+
+def _named(text):
+    return any(hashlib.sha256(t.lower().encode()).hexdigest() in NAME_DIGESTS for t in _TOKEN.findall(text))
+
+
 CHECKS = [
-    ("participant name", re.compile(r"(?i)\b(?:" + "|".join(_N) + r")\b")),
     ("participant name", re.compile(r"\b" + "G" + r"PT\b(?![-\u2011]?(?:\d|style|family))")),
     ("participant name", re.compile(r"\b" + "Pro" + r"ducer\b(?! Guy)(?! \|)")),
     ("em dash", re.compile("\u2014")),
@@ -58,6 +76,8 @@ def scan(root):
                 findings.append((name, 0, "not a readable UTF-8 regular file"))
                 continue
             for n, line in enumerate(text.splitlines(), 1):
+                if _named(line):
+                    findings.append((name, n, "participant name"))
                 for kind, rx in CHECKS:
                     if rx.search(line):
                         findings.append((name, n, kind))

@@ -1,0 +1,19 @@
+FR-094 1.1168/(1-h2(.01)) = 1.2150 ; 1.125/(1-h2(.01)) = 1.2239 ; 1-h2(.01) = 0.91921
+FR-095 DF-SSM HellaSwag 41.4/59.9 = 69.1%
+FR-096 T8 SE one-sided 95% 90% power: 0.1990 ; old two-sided 80%: 0.2079
+FR-096 ratio (0.50/0.2078)^2 = 5.79 ; (0.478/0.199)^2 = 5.77
+FR-096 D3 coefficient (z.975+z.9)^2 = 10.51 ; 80%: 7.85
+FR-099 round(2.7549,2) = 2.75 ; round(1.8149,2) = 1.81
+FR-100 better 4 worse 5
+FR-115 0.663*66220/264001 = 16.6%
+FR-126 cut min 32.0 max 55.6
+FR-128 OneBit 4096x4096 = 1.0078
+FR-131 exp1.5 35% exp2.0 60%
+FR-134 varpro gains [0.18, 2.39, 7.53, 30.93]
+FR-140 2*log2(3) = 3.170
+FR-143 value-output 3670016 + SwiGLU 172032 + gains 114688 = 3.96M
+FR-148 687*128=87936 687*127=87249
+FR-150 growth [13.4, 14.2, 16.1, 22.6, 29.4]
+FR-097 LFM2-1.2B named track 1.12587 bits per weight
+FR-097 LFM3-1.7B named track 1.12673 bits per weight
+FR-132 LFM2-1.2B feed-forward share 68.8%, attention 5.4%

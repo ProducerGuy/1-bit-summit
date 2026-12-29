@@ -17,6 +17,12 @@ spec.loader.exec_module(privacy)
 count, bad = privacy.scan(root)
 assert not bad and count == sum(p.is_file() for p in root.rglob('*') if '.git' not in p.relative_to(root).parts), (count, bad)
 print('Archive control:', count, 'paths, no findings')
+# No real name is stored here: the name cases plant a synthetic token whose
+# digest is added to the scanner's set for this test only.
+import hashlib
+assert len(privacy.NAME_DIGESTS) == 7, len(privacy.NAME_DIGESTS)
+_PLANTED = "Zqvplanted"
+privacy.NAME_DIGESTS = privacy.NAME_DIGESTS | {hashlib.sha256(_PLANTED.lower().encode()).hexdigest()}
 with tempfile.TemporaryDirectory() as td:
     t = Path(td)
     (t/'nested').mkdir()
@@ -28,21 +34,23 @@ with tempfile.TemporaryDirectory() as td:
        'tmp': ('/' + 't' + 'mp/example/a', 'absolute machine path'),
        'windows': ('C:' + chr(92) + 'example' + chr(92) + 'a', 'absolute machine path'),
        'lowerdrive': ('c:' + chr(92) + 'example' + chr(92) + 'a', 'absolute machine path'),
-       'assistant': ('Reviewed by ' + 'Cl' + 'aude', 'participant name'),
-       'vendor': ('An' + 'thropic review', 'participant name'),
-       'connector': ('read through ' + 'Deck' + 'hand', 'participant name'),
+       'assistant': ('Reviewed by ' + _PLANTED, 'participant name'),
+       'vendor': (_PLANTED.lower() + ' review', 'participant name'),
+       'connector': ('read through ' + _PLANTED.upper(), 'participant name'),
+       'codename': ('asked by ' + _PLANTED, 'participant name'),
        'model-person': ('G' + 'PT replied', 'participant name'),
        'owner-person': ('Pro' + 'ducer approved', 'participant name'),
        'lower-product': ('g' + 'pt replied', 'participant name'),
        'title-product': ('G' + 'pt replied', 'participant name'),
        'lower-owner-action': ('pro' + 'ducer approved', 'participant name'),
        'owner-table': ('| Owner | Pro' + 'ducer | approved |', 'participant name'),
+       'owner-identifier': ('owner=' + _PLANTED + '_approved', 'participant name'),
        'signature': ('Co-' + 'authored-by: second reviewer', 'co-author signature'),
     }
     for name,(value,_) in cases.items():
         (t/'nested'/name).write_text(value)
     # Verify a privacy fault in the filename without exposing its value.
-    bad_name = 'reviewer_'+'Cl'+'aude.md'
+    bad_name = 'reviewer_' + _PLANTED + '.md'
     (t/bad_name).write_text('')
     (t/'invalid').write_bytes(bytes([255]))
     allowed = 'Pro'+'ducer Guy; G'+'PT-2; G'+'PT-style; g'+'pt-family; | Reader | Pro'+'ducer | Certificate | Access |; openai/gsm8k; ordinary producer node; producer loop.\n'

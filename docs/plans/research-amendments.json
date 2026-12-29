@@ -2183,6 +2183,22 @@
       "stale": []
     },
     {
+      "research": "docs/research/consensus-14.md",
+      "line": 99,
+      "end": 101,
+      "sha256": "e15fb29e480b74bb3aac244da3c704058ca3af4918b1df18debdf136cf59b01c",
+      "context_sha256": "e15fb29e480b74bb3aac244da3c704058ca3af4918b1df18debdf136cf59b01c",
+      "text": "## Erratum (consensus 23): line 74, the count of new mutants\n\nLine 74 says \"five new ones\" and names six: H19, H20 and H26 to H29. `consensus-14-replay/whole_suite_mutants_v9.py` lines 26 to 31 define those six, and none of them appears in an earlier script, so all six are new. The results stand.",
+      "corrects": [
+        {
+          "record": "docs/research/consensus-14.md",
+          "place": "line 74",
+          "statement": "Line 74 names six new mutants (H19, H20 and H26 to H29), not five; the results stand."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/consensus-15-replay/README.md",
       "line": 13,
       "end": 15,
@@ -2344,6 +2360,22 @@
           "record": "docs/research/consensus-18-replay/README.md",
           "place": "lines 9, 29",
           "statement": "X03 renames the edge to TDATA.race, not TDATA.conf; archive_moved_blocks.py now runs repair-19-support/archive_proof.py against the bundled PLAN-911ad9d.md and refuses 7 tamper cases"
+        }
+      ],
+      "stale": []
+    },
+    {
+      "research": "docs/research/consensus-18-replay/README.md",
+      "line": 50,
+      "end": 52,
+      "sha256": "4b758f5d245548d78c254ae9b84845889d9e6667330ec8b0d6fe71205ac43913",
+      "context_sha256": "4b758f5d245548d78c254ae9b84845889d9e6667330ec8b0d6fe71205ac43913",
+      "text": "## Erratum (consensus 23): the docstring of whole_suite_mutants_v13.py\n\nThe docstring of `whole_suite_mutants_v13.py`, lines 13 and 14, repeats the description that the consensus 20 erratum above corrects for line 9: the bfb09c9 script's X03 renames the confirmation's edge on `TDATA.conf` to `TDATA.race` (`../integration-review-bfb09c9-second-reviewer-support/fresh_full_suite.py`, line 7), not to `TDATA.conf`. The script itself is unchanged; its cases and results stand.",
+      "corrects": [
+        {
+          "record": "docs/research/consensus-18-replay/README.md",
+          "place": "whole_suite_mutants_v13.py lines 13, 14",
+          "statement": "The bfb09c9 X03 renames the confirmation edge on TDATA.conf to TDATA.race, not to TDATA.conf; the docstring repeats the description corrected for README line 9."
         }
       ],
       "stale": []
@@ -2580,6 +2612,38 @@
       "stale": [
         "the ranked-work line 19 quotes are each the clause that states its own correction"
       ]
+    },
+    {
+      "research": "docs/research/consensus-22.md",
+      "line": 113,
+      "end": 121,
+      "sha256": "b3b710119270b9ca25e412ab8312fe3de20331c5a14b685ad62568a08ef3607d",
+      "context_sha256": "b3b710119270b9ca25e412ab8312fe3de20331c5a14b685ad62568a08ef3607d",
+      "text": "## Erratum (consensus 23): section 5, records filed under other names\n\nLines 64 and 65 call four records \"not filed\" that are filed under other names, and claim a byte identity that could not be checked.\n- `repair-22-support/reading/grounding-findings.txt` line 78's `P8_P9_role_and_coverage_draft.md` is filed as `repair-22-support/reading/grounding-policy-review.txt` (its title is the P8, P9 and roles implementation notes, and its scope line calls it the draft for the integrating second reviewer).\n- Line 183's `supporting_reviewer_full_read.tsv` is filed as `repair-22-support/reading/grounding-read-record.tsv`, an extended successor: rows 56 to 65 record the supporting reviewer's full reads of the five historical scripts, `research_citations.py` (Repair 22, lines 1 to 761) and the four header helpers.\n- `repair-22-support/reading/mapping-review.txt` lines 58 and 62's `mapping_read_manifest.tsv` is filed as `repair-22-support/reading/mapping-read-record.tsv` (rows 19 to 27 are the nine historical scripts line 62 names).\n- Line 62's `historical_replay/` is filed as `repair-22-support/replays/mapping-historical/`: its eight logs and `exit_status.tsv`, every exit 0, reproduce the figures in the table at lines 64 to 72.\n- Lines 161 and 192 of `grounding-findings.txt` name `frozen_recompute_figures.log` and `frozen_fr330_full_historical_replay.log`, which are not filed, so \"byte for byte\" is not established. The figures they quote (34 of 34; 103 PASS, failures none) match `grounding/final_scope_recompute_figures.log` and `grounding/final_scope_fr330_full_historical_replay.log`.\nThe names are matched by content, since the originally named files are absent; no file is changed.",
+      "corrects": [
+        {
+          "record": "docs/research/consensus-22.md",
+          "place": "lines 64, 65",
+          "statement": "Four records called not filed are filed under other names (grounding-policy-review.txt, grounding-read-record.tsv, mapping-read-record.tsv, replays/mapping-historical/); byte identity of two absent logs is not established, only their quoted figures."
+        }
+      ],
+      "stale": []
+    },
+    {
+      "research": "docs/research/consensus-22.md",
+      "line": 123,
+      "end": 125,
+      "sha256": "40e3f9101ae6ca34594c995b08bd153d87f1092629fb28c0df0c2e1c9704a9ed",
+      "context_sha256": "40e3f9101ae6ca34594c995b08bd153d87f1092629fb28c0df0c2e1c9704a9ed",
+      "text": "## Erratum (consensus 23): the Repair 27 erratum on the ranked-work outcomes\n\nThe Repair 27 erratum at lines 109 to 111 describes the outcomes as Repair 26 filed them, in the present tense, and says the filed outcomes are not changed. Repair 27 itself changed one of them: the citation register now records the ranked-work line 19 pair against `batch-4-findings.md` line 453 as CORRECTED, with the quote \"whether the released file arose from such training is not identified by its weights\" (`second-reviewer-repair-27.md` line 11). Both ranked-work line 19 pairs are therefore CORRECTED, each with its own clause, which is what line 47 states. The Repair 27 erratum stands as an account of the Repair 26 filing only.",
+      "corrects": [
+        {
+          "record": "docs/research/consensus-22.md",
+          "place": "lines 109 to 111",
+          "statement": "The Repair 27 erratum describes the Repair 26 filing; Repair 27 changed the batch-4-findings line 453 pair to CORRECTED, so both ranked-work line 19 pairs are CORRECTED with their own clauses."
+        }
+      ],
+      "stale": []
     },
     {
       "research": "docs/research/consensus-3.md",
@@ -4455,7 +4519,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         },
         {
@@ -6571,7 +6635,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         },
         {
@@ -6844,7 +6908,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         },
         {
@@ -6937,7 +7001,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         },
         {
@@ -7030,7 +7094,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         },
         {
@@ -7208,7 +7272,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         },
         {
@@ -7276,7 +7340,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         },
         {
@@ -7324,7 +7388,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         },
         {
@@ -9479,7 +9543,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         }
       ]
@@ -9527,7 +9591,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         }
       ]
@@ -9590,7 +9654,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         },
         {
@@ -9628,7 +9692,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         }
       ]
@@ -10053,7 +10117,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         }
       ]
@@ -10094,7 +10158,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         }
       ]
@@ -10127,7 +10191,98 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N24-01",
+      "research": "docs/research/consensus-14.md",
+      "erratum_sha256": "e15fb29e480b74bb3aac244da3c704058ca3af4918b1df18debdf136cf59b01c",
+      "scope": "Line 74 names six new mutants (H19, H20 and H26 to H29), not five; the results stand.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "50b4e933e2ae2e54049052c413db70c84eb677624faf758891d6b56eb3c8f6e1",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "9f397971b48adbaec0a4279fe6b150708816090cf6626fa82eae7cec59fbae02",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N24-01",
+      "research": "docs/research/consensus-18-replay/README.md",
+      "erratum_sha256": "4b758f5d245548d78c254ae9b84845889d9e6667330ec8b0d6fe71205ac43913",
+      "scope": "The bfb09c9 X03 renames the confirmation edge on TDATA.conf to TDATA.race, not to TDATA.conf; the docstring repeats the description corrected for README line 9.",
+      "reuses": []
+    },
+    {
+      "id": "N23-03",
+      "research": "docs/research/consensus-22.md",
+      "erratum_sha256": "b3b710119270b9ca25e412ab8312fe3de20331c5a14b685ad62568a08ef3607d",
+      "scope": "Four records called not filed are filed under other names (grounding-policy-review.txt, grounding-read-record.tsv, mapping-read-record.tsv, replays/mapping-historical/); byte identity of two absent logs is not established, only their quoted figures.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "b18eba71e8704866528240f5997dd38f7ee1d7c54974349722bb0157fb3d0034",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "4243bf93602f8456f02c841370f8f8b415007f16d28c77aa3fd2ceb3c1c2ab8e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "8875246ab642d81e56eff86fa5a1a95a0d59708170c7b8779378f3aa1cb05309",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N23-03",
+      "research": "docs/research/consensus-22.md",
+      "erratum_sha256": "40e3f9101ae6ca34594c995b08bd153d87f1092629fb28c0df0c2e1c9704a9ed",
+      "scope": "The Repair 27 erratum describes the Repair 26 filing; Repair 27 changed the batch-4-findings line 453 pair to CORRECTED, so both ranked-work line 19 pairs are CORRECTED with their own clauses.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "b18eba71e8704866528240f5997dd38f7ee1d7c54974349722bb0157fb3d0034",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "4243bf93602f8456f02c841370f8f8b415007f16d28c77aa3fd2ceb3c1c2ab8e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "8875246ab642d81e56eff86fa5a1a95a0d59708170c7b8779378f3aa1cb05309",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "1e94631e425f7caf39bd855676c3e18a082c3f4cdfb30f56b269c451cbade474",
           "occurrence": 1
         }
       ]

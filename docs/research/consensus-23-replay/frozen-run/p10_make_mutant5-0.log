@@ -1,0 +1,8 @@
+== p10_make_mutant5.py:0
+applied 1 edit(s)
+1031 checks, 1030 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL N20-02: every withheld on-policy, raw-assembly and verified-answer job of a primary request stays closed in later versions after its scientific disposition or its stop ([('lfm2', 'ONGEN.lfm2', True, True), ('lfm2', 'ONDESC.lfm2', True, True), ('lfm2', 'RA
+own cases failed: 1 of 1
+MUTANT REFUSED
+SPECS BAD: 0 

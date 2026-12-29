@@ -1,0 +1,3 @@
+a=1.00048828125; c=1.00048828135; rho=1.0000000000999512; r2=128.12503051757812; nearest FP16=1.0
+continuous-scale certificate=2.5612507670302875e-08; strict squared error=3.0517578125e-05
+correct FP16 bound via L2 triangle inequality=3.2311376519333421e-05

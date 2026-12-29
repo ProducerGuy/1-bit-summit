@@ -1,0 +1,19 @@
+OK lfm2 owner_stop initial_after_stop () later_after_stop () missing True control True retained True
+OK lfm2 cancellation initial_after_stop () later_after_stop () missing True control True retained True
+OK lfm2 registered_operational initial_after_stop () later_after_stop () missing True control True retained True
+OK lfm2 force_attempt_requires_dispatch True True True PASS PASS
+OK lfm3 owner_stop initial_after_stop () later_after_stop () missing True control True retained True
+OK lfm3 cancellation initial_after_stop () later_after_stop () missing True control True retained True
+OK lfm3 registered_operational initial_after_stop () later_after_stop () missing True control True retained True
+OK lfm3 force_attempt_requires_dispatch True True True PASS PASS
+OK a45 owner_stop blocked_train False after [] independent True fresh True
+OK a45 owner_stop blocked_train True after [] independent True fresh True
+OK a45 cancellation blocked_train False after [] independent True fresh True
+OK a45 cancellation blocked_train True after [] independent True fresh True
+OK a45 registered_operational blocked_train False after [] independent True fresh True
+OK a45 registered_operational blocked_train True after [] independent True fresh True
+OK history_order DISP.lfm2 ('PRIOR_MALFORMED', 'the prior fixture is malformed: its history dispatches request work after operational disposition at v1') control_accepted True
+OK history_order DISP.lfm3 ('PRIOR_MALFORMED', 'the prior fixture is malformed: its history dispatches request work after operational disposition at v1') control_accepted True
+OK history_order DISP.a45 ('PRIOR_MALFORMED', 'the prior fixture is malformed: its history dispatches request work after operational disposition at v1') control_accepted True
+OK history_prior_primary_closure ('PRIOR_MALFORMED', 'the prior fixture is malformed: its history dispatches primary request work after an earlier disposition at v2') control_accepted True
+CASES BAD: 0

@@ -1,0 +1,6 @@
+PASS smol_u3.py exits 0 and its output equals results/smollm2/u3.txt byte for byte
+PASS PLAN row 'All trained': (20, 0.96, 1.0, 0.96); smol_u3.py 'all': (20, 0.96, 1.0, 0.96)
+PASS PLAN row 'From the compensating start': (11, 0.99, 0.99, 0.99); smol_u3.py 'compensating start': (11, 0.99, 0.99, 0.99)
+PASS PLAN row 'From plain rounding': (9, 0.65, 0.98, 0.65); smol_u3.py 'rounding start': (9, 0.65, 0.98, 0.65)
+PASS PLAN row 'Accuracy of 16% and above': (8, 0.99, 0.97, 0.99); smol_u3.py 'accuracy at least 16%': (8, 0.99, 0.97, 0.99)
+FAILS 0

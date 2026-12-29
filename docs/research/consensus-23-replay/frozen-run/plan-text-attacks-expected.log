@@ -1,0 +1,20 @@
+PASS N18-03 live B11 D-only and historical qualification
+PASS N18-03 research erratum covers 2D
+PASS N18-03 handoffs D only
+PASS FR-323 three required screening gate cases
+PASS FR-319 register source doctrine
+PASS FR-334 H13 explicitly unregistered
+FAIL FR-330 citations and errata before build
+PASS FR-315 matched fixed corpus control
+PASS FR-328 no post-score defaults
+PASS FR-329 transfer label
+PASS FR-324 actual semantic proof
+PASS FR-325 parent lock
+PASS FR-326 matched-rank PCA classified
+PASS FR-327 named audit approval
+PASS FR-317 X4 handoff requires actual B12 package
+PASS FR-321 comparator registry precedes challenger campaign
+PASS FR-317 raw and independently verified answers do not require teacher targets
+PASS FR-312 plain-route fixtures retain registered foundations
+17/18 text anchors passed; semantic review separate
+expected historical failures only: yes (18 cases, 1 failed)

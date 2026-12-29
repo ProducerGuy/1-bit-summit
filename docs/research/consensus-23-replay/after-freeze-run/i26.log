@@ -1,0 +1,6 @@
+PASS I26 source and eight-cell claim: 48 gain vectors; 153 block matrices; 98,304 post-sublayer gains; original odds retained
+PASS final-output positive scaling cancels at epsilon zero, not exactly at finite epsilon
+PASS refused per-matrix claim
+PASS refused unrestricted strict gains
+PASS refused unqualified finite epsilon
+PASS refused wrong gain count in architecture

@@ -109,3 +109,17 @@ Line 26 cites shared-rules section 2C for re-reviewing changed pairs and routing
 ## Erratum (Repair 27): exact ranked-work disposition outcomes
 
 Line 47 (read with line 24): of the two ranked-work line 19 pairs, the batch-9-findings.md line 387 erratum is marked CORRECTED with the quote "which motivates, but does not establish, the many-layer hypothesis". The batch-4-findings.md line 453 erratum is instead marked NOT_AFFECTED with an empty quote and the note that the paragraph asserts no fold or symmetry as bit-identical and draws no training history from the affected section. Thus the second quote was removed, not replaced by a matching correction clause. The filed outcomes are not changed by this correction to their description.
+
+## Erratum (consensus 23): section 5, records filed under other names
+
+Lines 64 and 65 call four records "not filed" that are filed under other names, and claim a byte identity that could not be checked.
+- `repair-22-support/reading/grounding-findings.txt` line 78's `P8_P9_role_and_coverage_draft.md` is filed as `repair-22-support/reading/grounding-policy-review.txt` (its title is the P8, P9 and roles implementation notes, and its scope line calls it the draft for the integrating second reviewer).
+- Line 183's `supporting_reviewer_full_read.tsv` is filed as `repair-22-support/reading/grounding-read-record.tsv`, an extended successor: rows 56 to 65 record the supporting reviewer's full reads of the five historical scripts, `research_citations.py` (Repair 22, lines 1 to 761) and the four header helpers.
+- `repair-22-support/reading/mapping-review.txt` lines 58 and 62's `mapping_read_manifest.tsv` is filed as `repair-22-support/reading/mapping-read-record.tsv` (rows 19 to 27 are the nine historical scripts line 62 names).
+- Line 62's `historical_replay/` is filed as `repair-22-support/replays/mapping-historical/`: its eight logs and `exit_status.tsv`, every exit 0, reproduce the figures in the table at lines 64 to 72.
+- Lines 161 and 192 of `grounding-findings.txt` name `frozen_recompute_figures.log` and `frozen_fr330_full_historical_replay.log`, which are not filed, so "byte for byte" is not established. The figures they quote (34 of 34; 103 PASS, failures none) match `grounding/final_scope_recompute_figures.log` and `grounding/final_scope_fr330_full_historical_replay.log`.
+The names are matched by content, since the originally named files are absent; no file is changed.
+
+## Erratum (consensus 23): the Repair 27 erratum on the ranked-work outcomes
+
+The Repair 27 erratum at lines 109 to 111 describes the outcomes as Repair 26 filed them, in the present tense, and says the filed outcomes are not changed. Repair 27 itself changed one of them: the citation register now records the ranked-work line 19 pair against `batch-4-findings.md` line 453 as CORRECTED, with the quote "whether the released file arose from such training is not identified by its weights" (`second-reviewer-repair-27.md` line 11). Both ranked-work line 19 pairs are therefore CORRECTED, each with its own clause, which is what line 47 states. The Repair 27 erratum stands as an account of the Repair 26 filing only.
