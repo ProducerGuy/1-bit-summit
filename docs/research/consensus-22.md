@@ -105,3 +105,7 @@ The suite, the witnesses and every heavy replay were run once on the final froze
 ## Erratum (consensus 22): second-reviewer-repair-25.md lines 26 and 32
 
 Line 26 cites shared-rules section 2C for re-reviewing changed pairs and routing every reuse to every erratum that corrects its record; those requirements are in section 8 item 1. Line 32 counts six preparation outcomes that could be retried under a later-issued policy; ten could, including VA_DESC under the verified_ce and kl_verified recipes and RAW_ASM under kl_raw. The repair refuses all ten.
+
+## Erratum (Repair 27): exact ranked-work disposition outcomes
+
+Line 47 (read with line 24): of the two ranked-work line 19 pairs, the batch-9-findings.md line 387 erratum is marked CORRECTED with the quote "which motivates, but does not establish, the many-layer hypothesis". The batch-4-findings.md line 453 erratum is instead marked NOT_AFFECTED with an empty quote and the note that the paragraph asserts no fold or symmetry as bit-identical and draws no training history from the affected section. Thus the second quote was removed, not replaced by a matching correction clause. The filed outcomes are not changed by this correction to their description.

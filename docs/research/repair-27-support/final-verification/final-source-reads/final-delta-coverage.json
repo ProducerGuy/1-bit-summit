@@ -1,0 +1,676 @@
+{
+  "all_covered": true,
+  "input_paths": 2351,
+  "input_unique_contents": 1604,
+  "input_full_fresh_content_read": true,
+  "tested_frozen_paths": 2393,
+  "tested_manifest_sha256": "640533d0d634b0331822b4d9abc2b6579adfc7c0d10f0933ab6b65647d3ebc3d",
+  "retained_unchanged_paths": 2333,
+  "modified_paths": 18,
+  "new_paths": 42,
+  "deleted_paths": 0,
+  "changed_or_new_paths_covered": 60,
+  "method": "All incoming distinct file contents read in full, byte-identical aliases mapped to exact same contents. All tested final content additionally read in full or changed literal spans with exact unchanged-span proof. No claim of separate end-to-end reread of every final path. Replay output and receipt files filed after source freeze are generated evidence.",
+  "citation_final_sha256": "8bb9257ac572ad748798081165875b1916d4c3af817855ede17c2ae4b231142a",
+  "citation_final_changed_bytes": 564903,
+  "citation_final_changed_lines": 11240,
+  "citation_delta_blocks_covered": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "amendments_delta_blocks_covered": [
+    0,
+    1,
+    2
+  ],
+  "paths": [
+    {
+      "path": "PLAN.md",
+      "sha256": "07b9910b45692ed24770750231abce573dede0c2086502a430ca3777cd1e40c5",
+      "receipts": [
+        {
+          "receipt": "science-lane/plan_c165_delta_read.json",
+          "method": "Literal reread of lines 1146-1156 inclusive in final PLAN; sole replacement verified exactly restores digest of previously fully read file. Combined complete content coverage, not fresh end-to-end latest digest. C165 agrees with consensus-20 section 1, 3 and 8."
+        }
+      ]
+    },
+    {
+      "path": "docs/directive-ledger.md",
+      "sha256": "d1be7539fd80cb777db8e2f01a1d1b3d6eaf14b5909608e19697fe33a19b62ef",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/ideas.md",
+      "sha256": "e491bd950f13145db90bda96edb0b80c78c8c55f1c546dfefa3406160493b547",
+      "receipts": [
+        {
+          "receipt": "science-lane/ideas_I26_delta_read.json",
+          "method": "Reread changed full line. Reverting sole I26 change reconstructs earlier fresh fully read exact digest. New witness authored/read in full."
+        }
+      ]
+    },
+    {
+      "path": "docs/plans/closure-ledger.md",
+      "sha256": "3833332cfa9ee95c229e84a493b0c376d0bcd5b177b51d9e103b9679a17556bf",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "previous full literal read plus new N20-04 row reread in full"
+        }
+      ]
+    },
+    {
+      "path": "docs/plans/contract.sha256",
+      "sha256": "cd2c18aff3ae6d8b40f37acd6b7db8881c51999c975de7126e5a30d479e810d9",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "literal full read of exact source by second reviewer"
+        }
+      ]
+    },
+    {
+      "path": "docs/plans/research-amendments.json",
+      "sha256": "7081f778a2645bf28d0b344a123a703e1da1a5a81282abab06ae40cd642f1e89",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-amendments-delta-read.json",
+          "method": "Incoming full literal read covered by team; every final changed or inserted literal line plus two context lines read in blocks 0\u20132. Equal spans verified byte-for-byte. Separate evidence not a second full end-to-end read."
+        }
+      ]
+    },
+    {
+      "path": "docs/plans/research-citation-register.json",
+      "sha256": "8bb9257ac572ad748798081165875b1916d4c3af817855ede17c2ae4b231142a",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-citations-delta-read.json",
+          "method": "literal assigned changed spans independently corroborated by exact byte ranges"
+        },
+        {
+          "receipt": "science-lane/final_citation_delta_read.json",
+          "method": "literal assigned changed spans independently corroborated by exact byte ranges"
+        },
+        {
+          "receipt": "checker-lane/citation-delta/receipt.json",
+          "method": "literal assigned changed spans independently corroborated by exact byte ranges"
+        }
+      ]
+    },
+    {
+      "path": "docs/plans/research_citations.py",
+      "sha256": "c343ecc1866e3b06ccfde22b7c521130420b2900be477f4ecda7858b38162a2e",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "full literal read of exact frozen source by second reviewer"
+        }
+      ]
+    },
+    {
+      "path": "docs/plans/shared-rules.md",
+      "sha256": "949f27b55f49adf80d043b992d13f1b63932cc3a06cbffa09c3f45199c0e7015",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/plans/workflow.py",
+      "sha256": "32d3a55898dc150d61b0c2d265824c29cbf5204b038519cf93d6879669d266dd",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/ranked-work.md",
+      "sha256": "80d0466c77fa6c76cbaafc01607d86a2c77239a7d15a3780592d8e397139494c",
+      "receipts": [
+        {
+          "receipt": "science-lane/final_six_reads.json",
+          "method": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+        }
+      ]
+    },
+    {
+      "path": "docs/research-queue.md",
+      "sha256": "e0ef25bce6e2077cf53396f6fd0b39adac581553824fc10ee88214c9fa2d0b20",
+      "receipts": [
+        {
+          "receipt": "science-lane/final_six_reads.json",
+          "method": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+        }
+      ]
+    },
+    {
+      "path": "docs/research/batch-9-comparison.md",
+      "sha256": "11b2cdcd331c0c2d815719e77177bfa507d0e431b6fb33e49547f877a475213f",
+      "receipts": [
+        {
+          "receipt": "science-lane/final_six_reads.json",
+          "method": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+        }
+      ]
+    },
+    {
+      "path": "docs/research/batch-9-findings.md",
+      "sha256": "72de8ab8227f657bb9ee5848bcc7ba3da781e7053a08ffffa5abd156354bae81",
+      "receipts": [
+        {
+          "receipt": "science-lane/final_six_reads.json",
+          "method": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+        }
+      ]
+    },
+    {
+      "path": "docs/research/consensus-21.md",
+      "sha256": "d498b7e3d064171d25b7149605a9c031eceaba61a5244f4d27425fc620008dfb",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/consensus-22-replay/README.md",
+      "sha256": "9afea7fff2e861b511709fed7b17479bda9f7aa5a96acabfab6750a89d3cfe38",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/consensus-22.md",
+      "sha256": "49b562522800797672cbed4b9786c2acc61979000d5f0b56a4f3d9bb111012de",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/README.txt",
+      "sha256": "e66ebdf57e7557b90900ed59046596e9258884f61a6d9c421d9334cee16a2671",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "full literal read of exact frozen source by second reviewer"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/archive-audit/README.txt",
+      "sha256": "9b3592a0c5d987239c6cf69c80d91de10a94b60ee5134f13d39ae196ce5877a4",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "full literal read of exact frozen source by second reviewer"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/archive-audit/archive_record_witness.log",
+      "sha256": "16296be6cda49741355d733180bf6158561e3acc8989411bcb91c58f8bfa609e",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-archive-logs-read.tsv",
+          "method": "fresh complete literal log read"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/archive-audit/race-baseline20.log",
+      "sha256": "714ffb892356e17557e7c50082221c65c3d306f6516301ad192be6f7bb2a113d",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-archive-logs-read.tsv",
+          "method": "fresh complete literal log read"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/archive-audit/race-baseline21.log",
+      "sha256": "714ffb892356e17557e7c50082221c65c3d306f6516301ad192be6f7bb2a113d",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-archive-logs-read.tsv",
+          "method": "fresh complete literal log read"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/archive-audit/retry-baseline20.log",
+      "sha256": "578bd752e98ab44c8e708a3ffc1657c112361c5ba0238ff33dfe35b262ecb97d",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-archive-logs-read.tsv",
+          "method": "fresh complete literal log read"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/archive-audit/retry-baseline21.log",
+      "sha256": "578bd752e98ab44c8e708a3ffc1657c112361c5ba0238ff33dfe35b262ecb97d",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-archive-logs-read.tsv",
+          "method": "fresh complete literal log read"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/archive-audit/row-header-one.log",
+      "sha256": "241904a38806580c083162c37b2ed7a6bc9a8913feeb216135b17571a4faa88b",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-archive-logs-read.tsv",
+          "method": "fresh complete literal log read"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/archive-audit/row-header-two-control.log",
+      "sha256": "35c6ccefbdfcdc96252e650e276241c1cd756517ab6ca490b19418c8cb4ae5a2",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-archive-logs-read.tsv",
+          "method": "fresh complete literal log read"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/archive_record_witness.py",
+      "sha256": "d54a8f124e185519c47be95057583f5fdb00cb5a1cfc317f14deda726dcd3174",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "full literal read of exact frozen source by second reviewer"
+        },
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/c111_witness.py",
+      "sha256": "ed43782bdd6543164e184afbfdb7ef4110d109f928272c74817633d34f75b753",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "full literal read of exact frozen source by second reviewer"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/c165_mutation.py",
+      "sha256": "1485fa32a80be23d1ce3c2baffd6e99d80b6dbe7f5deb9d6dbd482780632f420",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "literal full read of exact frozen source by second reviewer"
+        },
+        {
+          "receipt": "archive-lane/latest-driver-read.tsv",
+          "method": "fresh complete raw source"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/c165_witness.py",
+      "sha256": "89389b4962bc77d27d03f9d7c803972269762901078f08fc8519fce807a63df0",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "literal full read of exact frozen source by second reviewer"
+        },
+        {
+          "receipt": "archive-lane/latest-driver-read.tsv",
+          "method": "fresh complete raw source"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/README.md",
+      "sha256": "6dfad54db58d211e6d6de2e3ad302df7f5637bb7cfe8be6ac1644aa6263b59c0",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/matrix-mutant-0.log",
+      "sha256": "708513fd4cd2779ba5cd77561bc7cf683fdd0aaafd103d591794e55ab30b159a",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/matrix-mutant-1.log",
+      "sha256": "46318e1923e9080a6a287ac68f184063bb58e27b3244e992ac451096a502126f",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/matrix-mutant-2.log",
+      "sha256": "60c34b0bb4c3dd332f8cd2e5976d9d2bdd27ad99a0ea5e7fbc21cb4b9c4c0036",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/matrix-mutant-3.log",
+      "sha256": "aa300c50dce25360f132e75d140ec580e0e24cf82f0cbe37cfd6a7f681eedf0d",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/matrix-mutant-4.log",
+      "sha256": "72b4882b8e23bc6eb7f4f2201a3f0a195add4206b485e53accac97faa266f40d",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/matrix-mutant-5.log",
+      "sha256": "64594a376ab4cc2e0439d9fdb2310da32aea9de7165174eaa7260b46c7069479",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/primary_member_witness.log",
+      "sha256": "5b80ab143a4acd56c752daf10d449b823454c5b51daa464e21f0fc82dd4a8e9a",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/primary_member_witness.py",
+      "sha256": "9006192bdbcea25c8fb6ddb4de746706a56fe2cf49402bd705027379d162915b",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/target-r26.log",
+      "sha256": "0918d0c10fefc146ecb765cd5f2c9dfcdbf046689962662718687d2d3e60015a",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/target-r27.log",
+      "sha256": "828c2defcf0fb5285c10c708b48388bcf71933a44e7b6e554d5fa6756a3577a1",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/target_member_case.py",
+      "sha256": "5da74a7f7f7e883237b2672fa4a257942f3682259a0e9d5edc7ac2c4a483f3ee",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/targeted_mutants.py",
+      "sha256": "4a0eb4a46c08a051457721b2e9ca72f3619c16b01f49ac4785571661083f126c",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/untested-0.log",
+      "sha256": "4e08f54a75617f83ef5771acf00a355135bf574189b8564be4dc37482d2cd5fc",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/untested-1.log",
+      "sha256": "08b0fdc5dc2277478d2f5dc4f44446c7b54ba874060399abf8ad90a06f503a12",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/untested-2.log",
+      "sha256": "88a7c06c83e0caac31990520b223a2e2cdd35d1e126736d508afada2eafdf798",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/untested-3.log",
+      "sha256": "45b5091080e78e06b549410ddbaebe60f02aeec91269d13fefb745c94ec8c866",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/untested-4.log",
+      "sha256": "74668eb3373b448400a090e6c542eac944aa09ccb5bdcb843abe0ec69c968b8f",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/untested-5.log",
+      "sha256": "f04c3e56fe0e9f3a35fb537c8524d4e51e459f83e946d6cbd4354802f64a7e50",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/checker/untested_request_member_mutants.py",
+      "sha256": "2d73733e2f9146c2601be3333ff1738039838d92080fc2cb992b01d2759ae623",
+      "receipts": [
+        {
+          "receipt": "checker-lane/final-checker-full-read.tsv",
+          "method": "fresh_full_literal_read_complete"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/fr330_repair27_pins.py",
+      "sha256": "ec3084e670042bbfae374f46d946930b06b8ba86d5582b323890217f105a2ef8",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "full literal read of exact frozen source by second reviewer"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/i26_witness.py",
+      "sha256": "cdbbd46ec94540b2559ba0b0ee497017603ac08b57e489e91ab59f8bf13e3dcd",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "literal full read of exact source by second reviewer"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/n20_05_witness.py",
+      "sha256": "272cc1bf1a5a12cb612dfbb8f867db79fbd7f214e2b28bf0db7b408420630d38",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "full literal read of exact frozen source by second reviewer"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/privacy_archive_witness_repair27.py",
+      "sha256": "21b95fcc2d4425af7172e37147ef2be1e93fc5b4116e11a44a3f960197ba1cb7",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/privacy_scan_repair27.py",
+      "sha256": "ce6f0e81efb19b353781d374b180f73c8f070aaf802ea5ed91c63a9a07a42931",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/replay_frozen_c27.py",
+      "sha256": "2ccae9dcb029f24d6825dd2f9dedb9690cbbdf3abe65281fff4cc92c4ad2a4f4",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "literal full read of exact source by second reviewer"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/replay_privacy_repair24.py",
+      "sha256": "210af10cdc82ed206563f58e904ca48d774221c8d3f452fdcc30930c7f375d44",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/repair-27-support/row_header_replay_honest.py",
+      "sha256": "7fe37bde5643ec48028685b54b9d9c3d0197fcfaffbd90708fb5460e4e30cd5c",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/second-reviewer-repair-19.md",
+      "sha256": "ad4cebebd9da2d242a1f8b00f344fb87f725662ae586c769a1665e61d5781249",
+      "receipts": [
+        {
+          "receipt": "archive-lane/final-literal-reads.tsv",
+          "method": "FULL"
+        }
+      ]
+    },
+    {
+      "path": "docs/research/second-reviewer-repair-27.md",
+      "sha256": "f3e31e15fd2de6333b7821324fd7b4278d818f825bc25feeda85e50fed94e2a2",
+      "receipts": [
+        {
+          "receipt": "reading/records/root.final-reads.json",
+          "method": "literal full read of exact source by second reviewer"
+        }
+      ]
+    }
+  ]
+}

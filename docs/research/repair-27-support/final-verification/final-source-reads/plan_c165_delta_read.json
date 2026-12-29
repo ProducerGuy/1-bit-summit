@@ -1,0 +1,8 @@
+{
+  "file": "PLAN.md",
+  "previous_full_literal_read_sha256": "965d0c42fd3229ea094530292896ce93cd7445c8f6322690bd339ce35be2e037",
+  "current_sha256": "07b9910b45692ed24770750231abce573dede0c2086502a430ca3777cd1e40c5",
+  "bytes": 335913,
+  "lines": 1437,
+  "review": "Literal reread of lines 1146-1156 inclusive in final PLAN; sole replacement verified exactly restores digest of previously fully read file. Combined complete content coverage, not fresh end-to-end latest digest. C165 agrees with consensus-20 section 1, 3 and 8."
+}

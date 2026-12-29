@@ -1,0 +1,32 @@
+control: the index as it stands passes {'citations': 465, 'errata': 182, 'pairs': 3344, 'outcomes': {'CORRECTED': 221, 'NOT_AFFECTED': 3123}, 'bindings': 60}
+OK   batch-9-comparison.md remaining scope of the training-method comparison [N20-05]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-comparison.md remaining scope of the training-method comparison [N20-05]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-comparison.md remaining scope of the training-method comparison [N20-05]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-comparison.md remaining scope of the training-method comparison [N20-05]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-comparison.md remaining scope of the training-method comparison [N20-05]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   batch-9-findings.md remaining scope of the first-update and format claims [N20-05]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-findings.md remaining scope of the first-update and format claims [N20-05]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-findings.md remaining scope of the first-update and format claims [N20-05]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-findings.md remaining scope of the first-update and format claims [N20-05]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-findings.md remaining scope of the first-update and format claims [N20-05]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   consensus-21.md provenance of the 1,399 unchanged files [N21-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-21.md provenance of the 1,399 unchanged files [N21-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-21.md provenance of the 1,399 unchanged files [N21-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-21.md provenance of the 1,399 unchanged files [N21-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-21.md provenance of the 1,399 unchanged files [N21-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   README.md comparative baseline and extracted-archive replay [N23-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   README.md comparative baseline and extracted-archive replay [N23-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   README.md comparative baseline and extracted-archive replay [N23-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   README.md comparative baseline and extracted-archive replay [N23-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   README.md comparative baseline and extracted-archive replay [N23-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   consensus-22.md exact ranked-work disposition outcomes [N23-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md exact ranked-work disposition outcomes [N23-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md exact ranked-work disposition outcomes [N23-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md exact ranked-work disposition outcomes [N23-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md exact ranked-work disposition outcomes [N23-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   second-reviewer-repair-19.md single-path header witness and planted-case invocation [N23-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   second-reviewer-repair-19.md single-path header witness and planted-case invocation [N23-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   second-reviewer-repair-19.md single-path header witness and planted-case invocation [N23-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   second-reviewer-repair-19.md single-path header witness and planted-case invocation [N23-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   second-reviewer-repair-19.md single-path header witness and planted-case invocation [N23-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+CASES BAD: 0

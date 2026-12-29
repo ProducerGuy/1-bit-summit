@@ -1,0 +1,228 @@
+[
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-comparison.md",
+    "erratum_line": 226,
+    "erratum_sha256": "38252179f1e95c626839e42f799904d53207d2e4ac913b69fdf55138404acbc9",
+    "via": [
+      "docs/research/batch-10-comparison.md",
+      "docs/research/batch-10-second-reviewer.md"
+    ],
+    "review_scope_sha256": "131c2c5909fe2087b727bacf1cf00d7ad433c98ab9996214567957f735963839",
+    "outcome": "NOT_AFFECTED",
+    "note": "The correction records a role-only filing edit in the second review. I26 states architecture, eligible gain training and an explicitly unmeasured forecast; it makes no claim about the delivery or filing.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-figures-comparison.md",
+    "erratum_line": 148,
+    "erratum_sha256": "40f3a9c2e49a31a246a56f0cacae8d99f5ee0c571dbb4c748e27c47659ecde46",
+    "via": [
+      "docs/research/batch-10-figures-comparison.md"
+    ],
+    "review_scope_sha256": "e22a9e0d43f3fbbcf2fbe8f12aa5955de41fc2faaf0d71933574990cf012bb21",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 does not cite the measured magnitude distribution, call the 15% spread a bound, or use its percentiles. Its claim concerns post-sublayer gain placement and zero-epsilon normalization.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-figures-comparison.md",
+    "erratum_line": 94,
+    "erratum_sha256": "4a072725010677ab0df34d570eedec85d863bc8026d4bd5817a3117631a9d015",
+    "via": [
+      "docs/research/batch-10-figures-comparison.md"
+    ],
+    "review_scope_sha256": "f12cca62de19bb1e2e50d21207dee2c36e06d707d2905657271ac458a8e47dbb",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 neither relies on the misprinted kurtosis gradient nor claims its error decays with layer size. The zero-epsilon RMS normalization cancellation is a separate identity; finite epsilon is explicitly checked.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-findings.md",
+    "erratum_line": 562,
+    "erratum_sha256": "093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6",
+    "via": [
+      "docs/research/batch-10-findings.md"
+    ],
+    "review_scope_sha256": "afcfe3f1a4a3b5ec81d81e847fb3157839325baafbef46e8e3431523c30ca991",
+    "outcome": "NOT_AFFECTED",
+    "note": "Neither the mismatched PrismML benchmark ratios nor mixed 4-bit distillation statistics enter I26. Its retained 60% is a prospective LFM3-versus-LFM2 judgment, not measured teacher retention; it cites the architecture in sections 2B and 3B.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-followup-comparison.md",
+    "erratum_line": 92,
+    "erratum_sha256": "0b600089e640058258677b9e5c2c87bbf4cb6acb5ecfdc532230a1921b9358d1",
+    "via": [
+      "docs/research/batch-10-followup-comparison.md"
+    ],
+    "review_scope_sha256": "62cf84b9e13159a292dcdbca9282aea2dc409ce03d88c24f455c248cc4ae5d03",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 gives no patent drawing page or image count. Its 48 vectors are model architecture counts, distinct from 15 drawing sheets.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-followup-comparison.md",
+    "erratum_line": 87,
+    "erratum_sha256": "b882d96bef611795a1a7684901e0332e23becd647cd192324759005d746d58d9",
+    "via": [
+      "docs/research/batch-10-followup-comparison.md",
+      "docs/research/batch-10-followup-second-reviewer.md"
+    ],
+    "review_scope_sha256": "8fe3eabc9dfffcc3e7a316bd7a18ecf6461f6000ab8567d075322e0bda4d29fc",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 uses neither the corrected plateau inverse-power arithmetic nor its mislabelled column; it does not describe delivery filing. Positive output rescaling before RMS normalization is independently limited to zero epsilon.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-followup-second-reviewer.md",
+    "erratum_line": 165,
+    "erratum_sha256": "1b11e3b31b08c51c4a1fb2c248d1eccbb7561862dd940d159ecc9539fe6921ad",
+    "via": [
+      "docs/research/batch-10-followup-second-reviewer.md"
+    ],
+    "review_scope_sha256": "ba2f6a494dfa2c2da0538dd817587575e72b28e393ca8363a03e744f7e52e10e",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 does not claim the measured 20.84-point teacher-relative difference; its 60% probability of LFM3 doing at least as well as LFM2 remains unmeasured.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-second-reviewer.md",
+    "erratum_line": 631,
+    "erratum_sha256": "8621f199050583da94c289feb40bac1b58c03868bb85841a75c4aab2d2dc3317",
+    "via": [
+      "docs/research/batch-10-second-reviewer.md"
+    ],
+    "review_scope_sha256": "18f23b9d9f5fba110863cbe010f619202e4874c5c9f4fdafbee9ca5c60265603",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 does not reverse the divisibility condition or introduce a tail-pool padding rule. It distinguishes 48 actual post-sublayer vectors from individual matrices; strict gain scales are already governed by the frozen grouping.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-second-reviewer.md",
+    "erratum_line": 622,
+    "erratum_sha256": "8f9538f0408c521104165fb89741750eb04f46472de48d8687c5fb9d76c23ca9",
+    "via": [
+      "docs/research/batch-10-second-reviewer.md"
+    ],
+    "review_scope_sha256": "d9ffbf1cba906fc349985334601afa777e1ad9e52e67c706c38012dca7f5d477",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 uses the described graph and gain anatomy, not the deprecated header snippet for validation. It neither calls that sketch a validator nor bypasses B1 payload gating.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-second-reviewer.md",
+    "erratum_line": 626,
+    "erratum_sha256": "a85054d3faee7d73a669292cd5ba99e8e302e8182214b869c7ccef93cb21d5f3",
+    "via": [
+      "docs/research/batch-10-second-reviewer.md"
+    ],
+    "review_scope_sha256": "db9e4b2e67f12da960a72e574a7121a55f6c2d9cd9c7acf74e560f7f72739303",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 makes no DF-SSM gross bit-rate claim; its strict-vs-named gain distinction does not depend on the 1.65 calculation.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-7-comparison.md",
+    "erratum_line": 139,
+    "erratum_sha256": "ff5f04aa317506325e7f30ba6bd4319c874084a995e738af2181ada78d9cdd1e",
+    "via": [
+      "docs/research/batch-7-findings.md"
+    ],
+    "review_scope_sha256": "8a5b393cccc765232763c3c8d03edaa9fd0a96803cc54d572ff1fe28202c5092",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 cites the fifth comparative transfer arm in section 4G. It does not reuse the corrected publication/model count, DF-SSM retention, LFM2 revision choice, column-error range, unverified benchmark count or filing facts. The architecture evidence is in batch 10 sections 2B and 3B.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-7-findings.md",
+    "erratum_line": 395,
+    "erratum_sha256": "7cb04fe83359d0b29b786a44e93b876c1bc7e71539b4404fec3aa49e28910f22",
+    "via": [
+      "docs/research/batch-7-findings.md"
+    ],
+    "review_scope_sha256": "9915f359399846d6f47d51bc879b687b37bbdc9edacd9b1d8c0bcc4a6946e8d6",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 does not state the mixed-bit average, below-chance error or corrected literature/model and column-range figures. The fifth transfer arm is a diagnostic comparison and the 60% probability remains a judgment.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/batch-7-findings.md",
+    "erratum_line": 402,
+    "erratum_sha256": "c3c11ab21aa2ceb59397520ebc37de300fbd557a1738bb48912d41e0957bc2f5",
+    "via": [
+      "docs/research/batch-7-findings.md"
+    ],
+    "review_scope_sha256": "2af248b41a3739c9a8db8c179dcd58c1beeff38fbed074f0503c004d50187d39",
+    "outcome": "NOT_AFFECTED",
+    "note": "The erratum corrects line 333, the probability reasoning for the general portable-recipe claim. I26 repeats the distinct LFM3-versus-LFM2 judgment in line 336 and cites the fifth arm of 4G; it does not repeat the three-model claim or DF-SSM ratio.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 34,
+    "citation_sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-completion-23.md",
+    "erratum_line": 5,
+    "erratum_sha256": "288f20eaa4762867c6c82b04d97bcf8c05c6d506a7d611cf265cb272f2494a94",
+    "via": [
+      "docs/research/batch-10-findings.md"
+    ],
+    "review_scope_sha256": "230f2ccf5aa5a5a46370ffa11485f355876d6c2006d700b84d2d5cbfde5897d8",
+    "outcome": "NOT_AFFECTED",
+    "note": "I26 concerns gain vectors, not the tied embedding in the workshop and public training code. It neither claims the embedding was excluded from all low-bit work nor infers its training updates or strict binary conversion.",
+    "quote": ""
+  }
+]

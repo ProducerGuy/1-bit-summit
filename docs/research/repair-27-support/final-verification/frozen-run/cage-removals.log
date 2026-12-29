@@ -1,0 +1,58 @@
+PASS unchanged verifier: exit 0, last line 'all checks pass', traceback False
+PASS rounding point 'mass on a zero coordinate of y with rho just below the support size' refused by its rule: certificate: zero coordinates of y must stay zero while the support reaches the radius
+PASS rounding point 'two unsaturated values below the normal range swapped' refused by its rule: certificate: unsaturated coordinates are not proportional to |y|
+PASS rounding point 'a representable unsaturated value below the normal range set to zero' refused by its rule: certificate: unsaturated coordinates are zero although their |y| is not negligible
+PASS certificate point 'nonzero wrong-sign negative subnormal input' refused by its rule: certificate: a nonzero coordinate of y changed sign
+PASS certificate point 'nonzero wrong-sign positive subnormal input' refused by its rule: certificate: a nonzero coordinate of y changed sign
+PASS certificate point 'zero vector at r^2 = 5e-13' refused by its rule: certificate: the squared norm misses r^2 (cap units: 0.0 against 5e-13)
+PASS certificate point 'zero vector at the FP16 subnormal cap' refused by its rule: certificate: the squared norm misses r^2 (cap units: 0.0 against 64.0)
+PASS certificate point 'one sign flipped' refused by its rule: certificate: a nonzero coordinate of y changed sign
+PASS certificate point 'two unsaturated magnitudes swapped' refused by its rule: certificate: unsaturated coordinates are not proportional to |y|
+PASS certificate point 'unsaturated part scaled off the radius' refused by its rule: certificate: the squared norm misses r^2 (cap units: 64.00000000002365 against 64.0)
+PASS certificate point 'one coordinate too many saturated' refused by its rule: certificate: unsaturated coordinates are zero although their |y| is not negligible
+PASS certificate point 'mass on a zero coordinate of y' refused by its rule: certificate: zero coordinates of y must stay zero while the support reaches the radius
+PASS certificate point 'a coordinate above the cap' refused by its rule: certificate: a coordinate exceeds the cap
+PASS certificate point 'zero coordinates filled out of order' refused by its rule: certificate: zero coordinates must be filled in index order
+PASS certificate point 'a representable unsaturated coordinate set to zero' refused by its rule: certificate: unsaturated coordinates are zero although their |y| is not negligible
+PASS certificate point 'a coordinate saturated below the water level' refused by its rule: certificate: a saturated coordinate lies below the water level
+PASS certificate point 'a coordinate that is not a number' refused by its rule: certificate: the point must be a finite vector of the length of y
+PASS certificate point 'a point of the wrong length' refused by its rule: certificate: the point must be a finite vector of the length of y
+PASS certificate point 'a nonzero point at zero radius' refused by its rule: certificate: zero radius must give exactly zero
+PASS certificate point 'a short support left unsaturated' refused by its rule: certificate: the support must be saturated when it cannot reach the radius
+PASS certificate point 'one ULP below exact short-support saturation' refused by its rule: certificate: the support must be saturated when it cannot reach the radius
+PASS certificate point 'forbidden tiny negative zero-coordinate fill' refused by its rule: certificate: a zero coordinate of y must take sign + (the tie rule)
+PASS certificate point 'forbidden tiny positive zero-coordinate fill' refused by its rule: certificate: no prescribed remainder for a zero coordinate
+PASS certificate point 'forbidden tiny fill outside the index order' refused by its rule: certificate: zero coordinates must be filled in index order
+PASS certificate point 'forbidden tiny mass inside larger support' refused by its rule: certificate: zero coordinates of y must stay zero while the support reaches the radius
+PASS certificate point 'sign - on a zero coordinate of y' refused by its rule: certificate: a zero coordinate of y must take sign + (the tie rule)
+PASS certificate point 'the smaller of two nearly equal |y| saturated' refused by its rule: certificate: a saturated coordinate lies below the water level
+PASS certificate point 'a zero coordinate one ULP below the cap before the next fill' refused by its rule: certificate: zero coordinates must be filled in index order
+PASS certificate point 'a fill left out where its square is inside the radius tolerance' refused by its rule: certificate: prescribed fill magnitude not met
+PASS certificate point 'a complex point whose real part is the nearest point' refused by its rule: certificate: point must be a finite real numeric vector
+PASS every planted point has a listed rule (30 planted, 30 listed)
+PASS real dtype check (point is not a real numeric vector) removed: exit 1, last line '1 checks FAIL', traceback False; not refused: a complex point whose real part is the nearest point
+PASS real dtype check (point is not a real numeric vector) removed: the added point 'a complex point whose real part is the nearest point' is no longer refused, so only this rule refuses it
+PASS conversion refusal named (point must be a finite real numeric vector) removed: exit 1, last line '1 checks FAIL', traceback False; not refused: a complex point whose real part is the nearest point
+PASS shape clause (the point must be ... of the length of y) removed: exit 1, last line '1 checks FAIL', traceback False; not refused: a point of the wrong length
+PASS finiteness clause (the point must be a finite vector ...) removed: exit 1, last line '1 checks FAIL', traceback False; not refused: a coordinate that is not a number
+PASS zero radius gives exactly zero removed: exit 1, last line '1 checks FAIL', traceback False; not refused: a nonzero point at zero radius
+PASS cap removed: exit 1, last line '1 checks FAIL', traceback False; not refused: a coordinate above the cap
+PASS radius removed: exit 1, last line '1 checks FAIL', traceback False; not refused: zero vector at r^2 = 5e-13, zero vector at the FP16 subnormal cap, unsaturated part scaled off the radius
+PASS sign of nonzero coordinates removed: exit 1, last line '1 checks FAIL', traceback False; not refused: nonzero wrong-sign negative subnormal input, nonzero wrong-sign positive subnormal input, one sign flipped
+PASS short support saturated removed: exit 1, last line '1 checks FAIL', traceback False; not refused: one ULP below exact short-support saturation
+PASS tie rule (sign + on a zero coordinate) removed: exit 1, last line '1 checks FAIL', traceback False; not refused: sign - on a zero coordinate of y
+PASS fill order (zero coordinates filled in index order) removed: exit 1, last line '1 checks FAIL', traceback False; not refused: a zero coordinate one ULP below the cap before the next fill
+PASS fill order (zero coordinates filled in index order) removed: the added point 'a zero coordinate one ULP below the cap before the next fill' is no longer refused, so only this rule refuses it
+PASS no prescribed remainder removed: exit 1, last line '1 checks FAIL', traceback False; not refused: forbidden tiny positive zero-coordinate fill
+PASS prescribed fill magnitude removed: exit 1, last line '1 checks FAIL', traceback False; not refused: a fill left out where its square is inside the radius tolerance
+PASS prescribed fill magnitude removed: the added point 'a fill left out where its square is inside the radius tolerance' is no longer refused, so only this rule refuses it
+PASS zero coordinates stay zero while the support reaches the radius removed: exit 1, last line '2 checks FAIL', traceback False; not refused: mass on a zero coordinate of y with rho just below the support size; not refused: mass on a zero coordinate of y, forbidden tiny mass inside larger support
+PASS proportional to |y| removed: exit 1, last line '1 checks FAIL', traceback False; not refused: two unsaturated magnitudes swapped
+PASS saturated |y| below the largest unsaturated |y| removed: exit 1, last line '1 checks FAIL', traceback False; not refused: the smaller of two nearly equal |y| saturated
+PASS water level, both branches removed: exit 1, last line '2 checks FAIL', traceback False; not refused: a representable unsaturated value below the normal range set to zero; not refused: one coordinate too many saturated, a representable unsaturated coordinate set to zero, a coordinate saturated below the water level
+PASS water level, branch t > 0 (a saturated coordinate below the water level) removed: exit 1, last line '1 checks FAIL', traceback False; not refused: a coordinate saturated below the water level
+PASS water level, branch t = 0 (unsaturated coordinates zero although |y| is not negligible) removed: exit 1, last line '2 checks FAIL', traceback False; not refused: a representable unsaturated value below the normal range set to zero; not refused: one coordinate too many saturated, a representable unsaturated coordinate set to zero
+PASS fill order point: the first zero coordinate is 2^-53 below the cap, inside the fill-magnitude tolerance (5.33e-15), the squared norm is inside the radius tolerance, and the next coordinate carries the remainder 0.7071067811865476 with its prescribed value
+PASS fill magnitude point: dropping the fill 2^-25 misses r^2 by 2^-50, inside the radius tolerance 3.55e-15, while the fill coordinate is 2^-25 = 2.98e-08 of a cap from its prescribed value, 2.81e+14 times its own tolerance
+19 removals; undecided: none
+all checks pass

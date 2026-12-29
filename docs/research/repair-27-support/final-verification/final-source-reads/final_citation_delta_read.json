@@ -1,0 +1,655 @@
+{
+  "file": "docs/plans/research-citation-register.json",
+  "sha256": "8bb9257ac572ad748798081165875b1916d4c3af817855ede17c2ae4b231142a",
+  "total_blocks": 30,
+  "literal_read_blocks": [
+    {
+      "zero_based_block": 8,
+      "displayed_block": 9,
+      "spans": [
+        {
+          "operation": "insert",
+          "input_lines": [
+            8862,
+            8861
+          ],
+          "final_lines": [
+            11532,
+            11956
+          ],
+          "changed_final_bytes": 21000
+        }
+      ],
+      "changed_final_bytes": 21000,
+      "literal_output_bytes": 21217
+    },
+    {
+      "zero_based_block": 9,
+      "displayed_block": 10,
+      "spans": [
+        {
+          "operation": "insert",
+          "input_lines": [
+            8862,
+            8861
+          ],
+          "final_lines": [
+            11957,
+            12400
+          ],
+          "changed_final_bytes": 20945
+        }
+      ],
+      "changed_final_bytes": 20945,
+      "literal_output_bytes": 21224
+    },
+    {
+      "zero_based_block": 10,
+      "displayed_block": 11,
+      "spans": [
+        {
+          "operation": "insert",
+          "input_lines": [
+            8862,
+            8861
+          ],
+          "final_lines": [
+            12401,
+            12790
+          ],
+          "changed_final_bytes": 18367
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            8870,
+            8870
+          ],
+          "final_lines": [
+            12799,
+            12799
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            8886,
+            8886
+          ],
+          "final_lines": [
+            12815,
+            12815
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            8902,
+            8902
+          ],
+          "final_lines": [
+            12831,
+            12831
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            8918,
+            8918
+          ],
+          "final_lines": [
+            12847,
+            12863
+          ],
+          "changed_final_bytes": 1065
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            8934,
+            8934
+          ],
+          "final_lines": [
+            12879,
+            12879
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            8950,
+            8950
+          ],
+          "final_lines": [
+            12895,
+            12895
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            8966,
+            8966
+          ],
+          "final_lines": [
+            12911,
+            12911
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            8982,
+            8982
+          ],
+          "final_lines": [
+            12927,
+            12927
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            8991,
+            9047
+          ],
+          "final_lines": [
+            12936,
+            12959
+          ],
+          "changed_final_bytes": 1234
+        }
+      ],
+      "changed_final_bytes": 21317,
+      "literal_output_bytes": 23333
+    },
+    {
+      "zero_based_block": 11,
+      "displayed_block": 12,
+      "spans": [
+        {
+          "operation": "replace",
+          "input_lines": [
+            9053,
+            9065
+          ],
+          "final_lines": [
+            12965,
+            13145
+          ],
+          "changed_final_bytes": 8536
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            9067,
+            9339
+          ],
+          "final_lines": [
+            13147,
+            13257
+          ],
+          "changed_final_bytes": 5006
+        },
+        {
+          "operation": "delete",
+          "input_lines": [
+            9345,
+            16549
+          ],
+          "final_lines": [
+            13263,
+            13262
+          ],
+          "changed_final_bytes": 0
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16561,
+            16561
+          ],
+          "final_lines": [
+            13274,
+            13274
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16578,
+            16578
+          ],
+          "final_lines": [
+            13291,
+            13291
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16594,
+            16594
+          ],
+          "final_lines": [
+            13307,
+            13307
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16611,
+            16611
+          ],
+          "final_lines": [
+            13324,
+            13324
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16627,
+            16627
+          ],
+          "final_lines": [
+            13340,
+            13340
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16643,
+            16643
+          ],
+          "final_lines": [
+            13356,
+            13356
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16659,
+            16659
+          ],
+          "final_lines": [
+            13372,
+            13372
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16675,
+            16675
+          ],
+          "final_lines": [
+            13388,
+            13388
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16691,
+            16691
+          ],
+          "final_lines": [
+            13404,
+            13404
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16707,
+            16707
+          ],
+          "final_lines": [
+            13420,
+            13420
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16723,
+            16723
+          ],
+          "final_lines": [
+            13436,
+            13436
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16739,
+            16739
+          ],
+          "final_lines": [
+            13452,
+            13452
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16755,
+            16755
+          ],
+          "final_lines": [
+            13468,
+            13468
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16775,
+            16775
+          ],
+          "final_lines": [
+            13488,
+            13488
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16791,
+            16791
+          ],
+          "final_lines": [
+            13504,
+            13504
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16807,
+            16807
+          ],
+          "final_lines": [
+            13520,
+            13520
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16825,
+            16825
+          ],
+          "final_lines": [
+            13538,
+            13538
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16835,
+            16835
+          ],
+          "final_lines": [
+            13548,
+            13548
+          ],
+          "changed_final_bytes": 338
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16841,
+            16841
+          ],
+          "final_lines": [
+            13554,
+            13554
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16851,
+            16851
+          ],
+          "final_lines": [
+            13564,
+            13564
+          ],
+          "changed_final_bytes": 375
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16857,
+            16857
+          ],
+          "final_lines": [
+            13570,
+            13570
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16867,
+            16867
+          ],
+          "final_lines": [
+            13580,
+            13580
+          ],
+          "changed_final_bytes": 327
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16873,
+            16873
+          ],
+          "final_lines": [
+            13586,
+            13586
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16883,
+            16883
+          ],
+          "final_lines": [
+            13596,
+            13596
+          ],
+          "changed_final_bytes": 370
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16889,
+            16889
+          ],
+          "final_lines": [
+            13602,
+            13602
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16899,
+            16899
+          ],
+          "final_lines": [
+            13612,
+            13612
+          ],
+          "changed_final_bytes": 354
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16905,
+            16905
+          ],
+          "final_lines": [
+            13618,
+            13634
+          ],
+          "changed_final_bytes": 814
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16915,
+            16915
+          ],
+          "final_lines": [
+            13644,
+            13644
+          ],
+          "changed_final_bytes": 354
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16921,
+            16921
+          ],
+          "final_lines": [
+            13650,
+            13650
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16931,
+            16931
+          ],
+          "final_lines": [
+            13660,
+            13660
+          ],
+          "changed_final_bytes": 348
+        }
+      ],
+      "changed_final_bytes": 18868,
+      "literal_output_bytes": 25937
+    },
+    {
+      "zero_based_block": 12,
+      "displayed_block": 13,
+      "spans": [
+        {
+          "operation": "replace",
+          "input_lines": [
+            16937,
+            16937
+          ],
+          "final_lines": [
+            13666,
+            13666
+          ],
+          "changed_final_bytes": 93
+        },
+        {
+          "operation": "replace",
+          "input_lines": [
+            16947,
+            16947
+          ],
+          "final_lines": [
+            13676,
+            14133
+          ],
+          "changed_final_bytes": 20998
+        }
+      ],
+      "changed_final_bytes": 21091,
+      "literal_output_bytes": 21514
+    },
+    {
+      "zero_based_block": 13,
+      "displayed_block": 14,
+      "spans": [
+        {
+          "operation": "replace",
+          "input_lines": [
+            16947,
+            16947
+          ],
+          "final_lines": [
+            14134,
+            14595
+          ],
+          "changed_final_bytes": 20994
+        }
+      ],
+      "changed_final_bytes": 20994,
+      "literal_output_bytes": 21391
+    },
+    {
+      "zero_based_block": 14,
+      "displayed_block": 15,
+      "spans": [
+        {
+          "operation": "replace",
+          "input_lines": [
+            16947,
+            16947
+          ],
+          "final_lines": [
+            14596,
+            15068
+          ],
+          "changed_final_bytes": 20967
+        }
+      ],
+      "changed_final_bytes": 20967,
+      "literal_output_bytes": 21202
+    }
+  ],
+  "equal_spans_verified": true,
+  "input_literal_reads_already_completed": true,
+  "changed_final_bytes": 145182,
+  "literal_output_bytes": 155818
+}

@@ -422,6 +422,43 @@ REQUIRED_CONSENSUS22 = {
 }
 
 
+# Repair 27 exact reviewed correction scopes and ledger bindings.
+REQUIRED_REPAIR27 = {
+    ('docs/research/batch-9-comparison.md', '## Erratum (Repair 27): remaining scope of the training-method comparison'):
+        ('N20-05', (
+            ('docs/research/batch-9-comparison.md', 'line 30'),
+            ('docs/research/batch-9-comparison.md', 'lines 32, 33, 35'),
+            ('docs/research/batch-9-comparison.md', 'lines 7, 36, 37, 38'),
+            ('docs/research/batch-9-comparison.md', 'lines 54, 167'),
+        )),
+    ('docs/research/batch-9-findings.md', '## Erratum (Repair 27): remaining scope of the first-update and format claims'):
+        ('N20-05', (
+            ('docs/research/batch-9-findings.md', 'lines 13, 104, 106, 151'),
+            ('docs/research/batch-9-findings.md', 'lines 80, 109, 127, 131, 132'),
+            ('docs/research/batch-9-findings.md', 'lines 14, 152'),
+            ('docs/research/batch-9-findings.md', 'lines 11, 88, 97, 98, 129, 130, 147'),
+            ('docs/research/batch-9-findings.md', 'line 105'),
+        )),
+    ('docs/research/consensus-21.md', '## Erratum (Repair 27): provenance of the 1,399 unchanged files'):
+        ('N21-03', (
+            ('docs/research/consensus-21.md', 'lines 95 and 121'),
+        )),
+    ('docs/research/consensus-22-replay/README.md', '## Erratum (Repair 27): comparative baseline and extracted-archive replay'):
+        ('N23-03', (
+            ('docs/research/consensus-22-replay/README.md', 'lines 16 and 23'),
+            ('docs/research/consensus-22-replay/README.md', 'lines 3 and 12'),
+            ('docs/research/consensus-22-replay/README.md', 'line 10'),
+        )),
+    ('docs/research/consensus-22.md', '## Erratum (Repair 27): exact ranked-work disposition outcomes'):
+        ('N23-03', (
+            ('docs/research/consensus-22.md', 'line 47'),
+        )),
+    ('docs/research/second-reviewer-repair-19.md', '## Erratum (Repair 27): single-path header witness and planted-case invocation'):
+        ('N23-03', (
+            ('docs/research/second-reviewer-repair-19.md', 'section 5 header replay evidence'),
+        )),
+}
+
 FILE_REF = re.compile(r"(?<![\w-])(?P<path>(?:[\w.-]+/)*[\w-]+\.md)\b")
 FILE_RANGE = re.compile(r"(?<![\w-])(?P<a>(?:[\w.-]+/)*(?P<fam>[a-z][\w]*(?:-[a-z][\w]*)*)-(?P<n>\d+)(?P<suf>(?:-[\w-]+)?)\.md)`?\s+to\s+`?(?P<b>(?:[\w.-]+/)*(?P=fam)-(?P<m>\d+)(?P=suf)\.md)")
 # Numbers after a batch, consensus or rulings name: one number or a range
@@ -890,7 +927,7 @@ def check_correction_scopes(errata):
             raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
         if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [scope]:
             raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
-    for (record, marker), (i, scope) in sorted(REQUIRED_CONSENSUS22.items()):
+    for (record, marker), (i, scope) in sorted((REQUIRED_CONSENSUS22 | REQUIRED_REPAIR27).items()):
         matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
         if not matches:
             raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"{i} {record}: {marker}")
@@ -1129,7 +1166,7 @@ def check_bindings(root, bindings, errata, expected, required):
                 raise FR330Error("FR330_LEDGER_CORRECTION_MISSING", f"N20-05 {record}: {marker}")
             if len(matches) != 1 or [(c["record"], c["place"]) for c in matches[0]["corrects"]] != [(record, place)]:
                 raise FR330Error("FR330_LEDGER_CORRECTION_SCOPE", f"N20-05 {record}: {marker}")
-        for (record, marker), (i, scope) in sorted(REQUIRED_CONSENSUS22.items()):
+        for (record, marker), (i, scope) in sorted((REQUIRED_CONSENSUS22 | REQUIRED_REPAIR27).items()):
             matches = [e for e in errata if e["research"] == record and e["text"].startswith(marker)]
             selected = {(i, e["research"], e["sha256"]) for e in matches}
             if not selected or not selected <= got:

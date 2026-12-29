@@ -1,0 +1,109 @@
+== Part 1: synthetic fixture
+census routes: {"PLAN.md": ["batch-7-findings.md"], "docs/ideas.md": ["other-record.md"], "docs/plans/map-track.md": ["batch-15-findings.md"], "docs/plans/shared-rules.md": ["batch-6-findings.md", "batch-7-findings.md", "rulings-2-comparison.md"]}
+erratum blocks: [('batch-15-findings.md', 6, 6), ('batch-15-findings.md', 10, 12), ('batch-7-findings.md', 4, 4), ('consensus-2.md', 3, 5), ('rulings-2-comparison.md', 3, 3)]
+PASS census forms, change-list exclusion and inline block boundary
+PASS refused fresh regenerated candidate (no review) -> FR330_ERRATUM_UNREVIEWED: docs/research/batch-15-findings.md:6 has no reviewed correction
+PASS cross-record routing: ideas.md reaches the consensus-2 erratum through the record it corrects
+PASS accepted positive control (reviewed fixture) {'citations': 7, 'errata': 5, 'pairs': 10, 'outcomes': {'CORRECTED': 1, 'NOT_AFFECTED': 9}, 'bindings': 1}
+PASS refused new operative citation (census drift) -> FR330_CITATION_DRIFT: review the candidate index, do not auto-approve; first differences [('docs/ideas.md', 3)]
+PASS refused erratum text changed -> FR330_ERRATUM_CHANGED: docs/research/batch-7-findings.md:4 text differs from the reviewed block
+PASS refused erratum deleted from the archive -> FR330_ERRATUM_MISSING: registered erratum docs/research/rulings-2-comparison.md:3 is not in the archive
+PASS refused new unregistered erratum -> FR330_ERRATUM_UNREGISTERED: docs/research/batch-6-findings.md:4
+PASS refused context after a reviewed inline extent changed -> FR330_ERRATUM_CONTEXT_CHANGED: docs/research/batch-15-findings.md:6
+PASS refused pair dropped -> FR330_PAIR_MISSING: 1 pair(s), first docs/plans/shared-rules.md:2 x docs/research/rulings-2-comparison.md:3
+PASS refused pair duplicated -> FR330_PAIR_DUPLICATE: PLAN.md:3 x docs/research/batch-7-findings.md:4
+PASS refused pair for an erratum that does not reach the line -> FR330_PAIR_EXTRA: 1 pair(s), first PLAN.md:3 x docs/research/batch-7-findings.md:4
+PASS refused derived field wrong (via) -> FR330_PAIR_FIELD: PLAN.md:3 x docs/research/batch-7-findings.md:4
+PASS refused outcome PENDING -> FR330_UNREVIEWED: PLAN.md:3 x docs/research/batch-7-findings.md:4 outcome 'PENDING'
+PASS refused empty note -> FR330_UNREVIEWED: PLAN.md:3 x docs/research/batch-7-findings.md:4 outcome 'NOT_AFFECTED'
+PASS refused old constant READ_SOURCE_WITH_ERRATA -> FR330_UNREVIEWED: PLAN.md:3 x docs/research/batch-7-findings.md:4 outcome 'READ_SOURCE_WITH_ERRATA'
+PASS refused OPEN pair -> FR330_OPEN: 1 pair(s): docs/plans/map-track.md:3 x docs/research/batch-15-findings.md:6
+PASS refused CORRECTED quote not on the line -> FR330_QUOTE: PLAN.md:2 x docs/research/batch-7-findings.md:4: quote is not on the citing line
+PASS refused NOT_AFFECTED with a quote -> FR330_QUOTE: PLAN.md:3 x docs/research/batch-7-findings.md:4: NOT_AFFECTED carries no quote
+PASS refused stamped: one outcome and note everywhere -> FR330_REGENERATED: every pair carries one identical outcome and note; that is a stamp, not a review
+PASS refused bool occurrence -> FR330_DISPOSITION_TYPE: PLAN.md:3
+PASS refused extra key -> FR330_DISPOSITION_SCHEMA
+PASS refused schema 1 -> FR330_CITATION_SCHEMA
+PASS refused citations as tuple -> FR330_TABLE_TYPE: register
+PASS refused corrects emptied (unreviewed erratum) -> FR330_ERRATUM_UNREVIEWED: docs/research/batch-15-findings.md:6 has no reviewed correction
+PASS refused corrects names a missing record -> FR330_CORRECTS_TARGET: docs/research/batch-15-findings.md:6 names docs/research/nope.md
+PASS refused extent stretched over a heading -> FR330_ERRATUM_EXTENT: docs/research/batch-15-findings.md:6-9
+PASS refused amendment duplicated -> FR330_DUPLICATE_AMENDMENT: docs/research/batch-15-findings.md:6
+PASS refused registered position wrong (erratum moved) -> FR330_ERRATUM_MOVED: registered erratum docs/research/batch-7-findings.md:3 now stands at line 4; re-record its position
+PASS refused ledger binding removed -> FR330_LEDGER_CORRECTION_MISSING: N18-03 batch-15-findings.md
+PASS refused ledger binding reuse removed -> FR330_LEDGER_REUSE_MISSING: N18-03 docs/research/batch-15-findings.md
+PASS refused binding for an unknown ledger id -> FR330_LEDGER_IDENTITY: ZZ-1 docs/research/batch-15-findings.md
+PASS refused stale phrase reviewed as NOT_AFFECTED -> FR330_STALE_CLAIM: PLAN.md:2 x docs/research/batch-7-findings.md:4 states 'three published models', corrected by the erratum
+PASS refused FR-330 ledger row deleted and binding removed -> FR330_LEDGER_CORRECTION_MISSING: N18-03 batch-15-findings.md
+PASS accepted FR-330 ledger row deleted, bindings intact (control) {'citations': 7, 'errata': 5, 'pairs': 10, 'outcomes': {'CORRECTED': 1, 'NOT_AFFECTED': 9}, 'bindings': 1}
+PASS refused closure ledger missing -> FR330_LEDGER_FILE: docs/plans/closure-ledger.md
+PASS refused erratum deleted, register regenerated with carried review -> FR330_ERRATUM_MISSING: registered erratum docs/research/rulings-2-comparison.md:3 is not in the archive
+PASS refused duplicate JSON key -> FR330_DUPLICATE_JSON_KEY: schema
+PASS refused register file that is not JSON -> FR330_JSON: notjson.json: Expecting property name enclosed in double quotes: line 1 column 14 (char 13)
+PASS refused amendments table schema 1 -> FR330_AMENDMENT_SCHEMA
+PASS refused amendment row with a missing key -> FR330_AMENDMENT_SCHEMA: row keys
+PASS refused correction entry with a missing key -> FR330_AMENDMENT_SCHEMA: corrects of docs/research/batch-15-findings.md:6
+PASS refused amendment line of the wrong type -> FR330_AMENDMENT_TYPE: docs/research/batch-15-findings.md:6
+PASS refused empty stale phrase -> FR330_AMENDMENT_TYPE: empty stale phrase in docs/research/batch-7-findings.md:4
+PASS refused ledger binding listed twice -> FR330_DUPLICATE_LEDGER_BINDING: N18-03 docs/research/batch-15-findings.md
+PASS refused ledger binding with a missing key -> FR330_LEDGER_SCHEMA
+PASS refused ledger binding reuses of the wrong type -> FR330_LEDGER_SCHEMA: types
+PASS refused register files absent from the tree -> FR330_FILE: docs/plans/research-citation-register.json
+PASS refused candidate over the reviewed register (command line) -> exit 1 FR330 REFUSED: FR330_NO_AUTOMATIC_APPROVAL
+PASS refused citation row without its file key -> FR330_CITATION_SCHEMA: citation row 1: keys
+PASS refused citation row whose file is a list -> FR330_CITATION_SCHEMA: citation row 1: types
+PASS refused citation row whose line is a string -> FR330_CITATION_SCHEMA: citation row 1: types
+PASS refused citation row whose source numbers hold a string -> FR330_CITATION_SCHEMA: citation row 1: types
+PASS refused citation row that is not an object -> FR330_CITATION_SCHEMA: citation row 1: keys
+PASS refused research record that is not UTF-8 -> FR330_ENCODING: docs/research/batch-6-findings.md is not UTF-8 (byte 27)
+PASS refused research record that is not UTF-8 (command line) -> exit 1 FR330 REFUSED: FR330_ENCODING: docs/research/batch-6-findings.md is not UTF-8 (byte 27)
+PASS refused context changed around a reviewed block, register regenerated with carried review -> FR330_ERRATUM_UNREVIEWED: docs/research/batch-15-findings.md:6 has no reviewed correction
+PASS accepted unchanged tree, register regenerated with carried review (control) {'citations': 7, 'errata': 5, 'pairs': 10, 'outcomes': {'CORRECTED': 1, 'NOT_AFFECTED': 9}, 'bindings': 1}
+== Part 1b: census forms on a second synthetic fixture
+PASS census form comma-only plural list 'as batches 3, 5 found' -> ['batch-3-findings.md', 'batch-5-findings.md']
+PASS census form range then a further number 'batches 1 to 4 and 7' -> ['batch-1-findings.md', 'batch-2-findings.md', 'batch-3-findings.md', 'batch-4-findings.md', 'batch-7-findings.md']
+PASS census form hyphen range 'batch 3-5' -> ['batch-3-findings.md', 'batch-4-findings.md', 'batch-5-findings.md']
+PASS census form en dash range 'batch 3–5' -> ['batch-3-findings.md', 'batch-4-findings.md', 'batch-5-findings.md']
+PASS census form through range 'batches 3 through 5' -> ['batch-3-findings.md', 'batch-4-findings.md', 'batch-5-findings.md']
+PASS census form singular name with a comma is one batch 'batch 7, 12 rows' -> ['batch-7-findings.md']
+PASS census form consensus en dash range through round 19 'consensus 17–19' -> ['consensus-17.md', 'consensus-18.md', 'second-reviewer-repair-19.md']
+PASS census form consensus file range through round 19 '`consensus-17.md` to `consensus-19.md`' -> ['consensus-17.md', 'consensus-18.md', 'second-reviewer-repair-19.md']
+PASS census form bare rulings reach both rounds and their prompts 'The rulings set at least five runs.' -> ['rulings-1-comparison.md', 'rulings-2-comparison.md', 'rulings-prompt-1.md', 'rulings-prompt-2.md']
+PASS census form the reviewers' rulings "The reviewers' rulings keep all ten benchmarks." -> ['rulings-1-comparison.md', 'rulings-2-comparison.md', 'rulings-prompt-1.md', 'rulings-prompt-2.md']
+PASS census form rulings with a numbered list 'Rulings 1 and 2' -> ['rulings-1-comparison.md', 'rulings-2-comparison.md', 'rulings-prompt-1.md', 'rulings-prompt-2.md']
+PASS census form ordinal round of the rulings 'the second round of rulings' -> ['rulings-2-comparison.md', 'rulings-prompt-2.md']
+PASS census form spelled round of the rulings 'round two of the rulings' -> ['rulings-2-comparison.md', 'rulings-prompt-2.md']
+PASS census form numbered round of the rulings stays that round 'round 1 of the rulings' -> ['rulings-1-comparison.md', 'rulings-prompt-1.md']
+PASS census form the owner's decisions are not a rulings round 'the rulings of D1 to D15 (`consensus-4.md`)' -> ['consensus-4.md']
+PASS census form repair 19 support folder 'see `../research/repair-19-support/`' -> ['repair-19-support/notes.md', 'repair-19-support/prior-review/README.md', 'second-reviewer-repair-19.md']
+PASS census form file in the repair 19 support folder '`repair-19-support/coverage.tsv`' -> ['repair-19-support/notes.md', 'second-reviewer-repair-19.md']
+PASS census form subfolder of the repair 19 support folder 'filed in `research/repair-19-support/prior-review/`' -> ['repair-19-support/prior-review/README.md', 'second-reviewer-repair-19.md']
+PASS census form replay folder with no README '`consensus-19-replay/`' -> ['consensus-19-replay/peer-readme.md', 'second-reviewer-repair-19.md']
+PASS census form replay folder with a README '`consensus-18-replay/x.py`' -> ['consensus-18-replay/README.md', 'consensus-18.md']
+PASS census form map-track: first and second, 1D '- Rests on: first and second, 1D.' -> ['batch-15-findings.md', 'batch-15-second-reviewer.md']
+PASS census form source range through the bibliography 'S1 to S3', 'S1-S3' -> (['docs/research/source-notes.md'], [2])
+== Part 2: scratch copies of the real repository
+PASS real tree validates: {'citations': 465, 'errata': 182, 'pairs': 3344, 'outcomes': {'CORRECTED': 221, 'NOT_AFFECTED': 3123}, 'bindings': 60}
+PASS indexed docs/plans/conversion-track.md 'with every addition from batches 10 to 14' -> ['docs/research/batch-10-comparison.md', 'docs/research/batch-10-figures-comparison.md', 'docs/research/batch-10-figures-first-reviewer.md', '...'] 30
+PASS indexed docs/plans/conversion-track.md '**Rests on:** rulings round 2' -> ['docs/research/rulings-2-comparison.md', 'docs/research/rulings-2-first-reviewer.md', 'docs/research/rulings-2-second-reviewer.md', '...'] 4
+PASS indexed docs/plans/shared-rules.md '### D3. The five items from the rulings of round 2' -> ['docs/research/rulings-2-comparison.md', 'docs/research/rulings-2-first-reviewer.md', 'docs/research/rulings-2-second-reviewer.md', '...'] 4
+PASS indexed docs/plans/map-track.md 'first, 1D as corrected by' -> ['docs/research/batch-15-findings.md', 'docs/research/batch-15-second-reviewer.md', '...'] 2
+PASS indexed docs/plans/shared-rules.md '`../research/consensus-1.md` to `../research/conse' -> ['docs/research/consensus-1.md', 'docs/research/consensus-10.md', 'docs/research/consensus-11.md', '...'] 27
+PASS routed docs/plans/shared-rules.md 'The rulings set at least five runs' -> ['rulings-1-comparison.md', 'rulings-2-comparison.md'] missing []
+PASS routed docs/plans/conversion-track.md 'to be rewritten to the rulings' -> ['rulings-1-comparison.md', 'rulings-2-comparison.md'] missing []
+PASS routed docs/plans/shared-rules.md 'sources S1 to S252' -> ['bonsai-2-5-whitepaper-notes.md', 'pipette-quality-rows.md', 'rulings-prompt-2.md'] missing []
+PASS routed README.md '`repair-19-support/`, `consensus-19-replay/`' -> ['consensus-19-replay/peer-readme.md', 'consensus-19-replay/science-readme.md', 'repair-19-support/prior-review/history_a_notes.md', 'second-reviewer-repair-19.md'] missing []
+PASS routed docs/directive-ledger.md 'research/repair-19-support/prior-review/' -> ['repair-19-support/prior-review/README.md', 'second-reviewer-repair-19.md'] missing []
+PASS routed PLAN.md 'ruled in round 2 of the rulings' -> ['rulings-2-comparison.md', 'rulings-prompt-2.md'] missing []
+PASS refused p07 F2 / C6: FR-330 ledger row and N16-02 batch-2 binding removed -> FR330_LEDGER_CORRECTION_MISSING: N16-02 batch-2-findings.md
+PASS refused C7: N16-02 batch-4 consensus-19 binding removed -> FR330_LEDGER_CORRECTION_MISSING: N16-02 batch-4-findings.md
+PASS refused p03 F4: batch-9-findings erratum deleted, register regenerated with carried review -> FR330_ERRATUM_MISSING: registered erratum docs/research/batch-9-findings.md:375 is not in the archive
+PASS refused p03 F4: batch-9-findings erratum deleted, register regenerated fresh -> FR330_ERRATUM_UNREVIEWED: docs/research/batch-1-comparison.md:66 has no reviewed correction
+PASS refused p05 M1: every disposition stamped with one value -> FR330_REGENERATED: every pair carries one identical outcome and note; that is a stamp, not a review
+PASS refused p05 M3: 'As batches 3 and 5 found' appended to PLAN -> FR330_CITATION_DRIFT: review the candidate index, do not auto-approve; first differences [('PLAN.md', 1438)]
+PASS refused p05 M4: 'Rulings, round 2' claim appended to PLAN -> FR330_CITATION_DRIFT: review the candidate index, do not auto-approve; first differences [('PLAN.md', 1438)]
+PASS refused p06 F1: withdrawn figure added, regenerated with carried review (new pairs PENDING) -> FR330_UNREVIEWED: docs/ideas.md:113 x docs/research/batch-14-comparison.md:159 outcome 'PENDING'
+PASS refused p06 F1: withdrawn figure added, new pairs stamped NOT_AFFECTED -> FR330_STALE_CLAIM: docs/ideas.md:113 x docs/research/batch-14-comparison.md:159 states 'under 2 points apart 70%', corrected by the erratum
+PASS refused p05 M2: batch-7 erratum substance changed -> FR330_ERRATUM_CHANGED: docs/research/batch-7-comparison.md:139 text differs from the reviewed block
+PASS refused p05 M2b: changed erratum, regenerated with carried review -> FR330_ERRATUM_CHANGED: docs/research/batch-7-comparison.md:139 text differs from the reviewed block
+FAILURES: none

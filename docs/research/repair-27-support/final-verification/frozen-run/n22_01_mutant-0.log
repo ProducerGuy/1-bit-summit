@@ -1,0 +1,14 @@
+== ../repair-25-support/n22_01_mutant.py:0
+applied 1 edit(s)
+947 checks, 940 passed. Static and synthetic only; no model was run.
+exit 1; traceback: none
+FAIL every scenario runs on the graph as declared (stopped at line [7714]: RuntimeError('the simulator issued a malformed schedule: its history dispatches request work after operational disposition at v1'))
+FAIL P1-08 closure matrices run on the graph as declared (RuntimeError('the simulator issued a malformed schedule: its history dispatches request work after operational disposition at v1'))
+FAIL N20-02: a later version reruns none of a disposed primary request's family work, and preserves a live request's exact completed stages (the control) (the test cannot run on the tables as they stand: RuntimeError: the simulator issued a malformed schedule:
+FAIL N22-01: a terminal-first closure never dispatches another primary subjob in the same version; completed stages, independent campaigns and the other family's score remain lawful (the test cannot run on the tables as they stand: RuntimeError: the simulator 
+FAIL N22-01: a terminal-first closure also prevents later work of the same confirmation cohort, never a distinct A4.7 campaign or a subsequent confirmation (the test cannot run on the tables as they stand: RuntimeError: the simulator issued a malformed schedul
+FAIL N22-01: an issued history whose work follows its operational disposition or a prior primary closure is refused by name; the actual unchanged histories continue (the test cannot run on the tables as they stand: RuntimeError: the simulator issued a malforme
+FAIL N20-02: every withheld on-policy, raw-assembly and verified-answer job of a primary request stays closed in later versions after its scientific disposition or its stop (the test cannot run on the tables as they stand: RuntimeError: the simulator issued a 
+own cases failed: 2 of 2
+MUTANT REFUSED
+SPECS BAD: 0 

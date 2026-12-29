@@ -1,0 +1,7 @@
+== untested_request_member_mutants.py:1
+applied 1 edit(s)
+1031 checks, 1031 passed. Static and synthetic only; no model was run.
+exit 0; traceback: none
+own cases failed: 0 of 1; missing ['N20-02: every withheld']
+MUTANT SURVIVES
+SPECS BAD: 1 ['untested_request_member_mutants.py:1']

@@ -1,0 +1,8 @@
+path	sha256	bytes	lines	read_method
+docs/research/repair-27-support/archive-audit/archive_record_witness.log	16296be6cda49741355d733180bf6158561e3acc8989411bcb91c58f8bfa609e	286	5	fresh complete literal log read
+docs/research/repair-27-support/archive-audit/race-baseline20.log	714ffb892356e17557e7c50082221c65c3d306f6516301ad192be6f7bb2a113d	1987	16	fresh complete literal log read
+docs/research/repair-27-support/archive-audit/race-baseline21.log	714ffb892356e17557e7c50082221c65c3d306f6516301ad192be6f7bb2a113d	1987	16	fresh complete literal log read
+docs/research/repair-27-support/archive-audit/retry-baseline20.log	578bd752e98ab44c8e708a3ffc1657c112361c5ba0238ff33dfe35b262ecb97d	2513	42	fresh complete literal log read
+docs/research/repair-27-support/archive-audit/retry-baseline21.log	578bd752e98ab44c8e708a3ffc1657c112361c5ba0238ff33dfe35b262ecb97d	2513	42	fresh complete literal log read
+docs/research/repair-27-support/archive-audit/row-header-one.log	241904a38806580c083162c37b2ed7a6bc9a8913feeb216135b17571a4faa88b	270	3	fresh complete literal log read
+docs/research/repair-27-support/archive-audit/row-header-two-control.log	35c6ccefbdfcdc96252e650e276241c1cd756517ab6ca490b19418c8cb4ae5a2	292	4	fresh complete literal log read

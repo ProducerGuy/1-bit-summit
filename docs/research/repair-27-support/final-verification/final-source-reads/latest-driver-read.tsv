@@ -1,0 +1,5 @@
+path	sha256	bytes	lines	read_method
+docs/research/repair-27-support/replay_frozen_c27.py	ff2ac3fdbbc1ad8ed43bdddc40a095002e1ea64b5d0aac5ae52f1f2a5a78f3dc	10745	167	fresh complete raw source
+docs/research/repair-27-support/c165_witness.py	89389b4962bc77d27d03f9d7c803972269762901078f08fc8519fce807a63df0	1111	18	fresh complete raw source
+docs/research/repair-27-support/replay_frozen_c27.py	d4476aea6f0ed87decf8a02c194c8874c251aefaff1e695f4c59a3acb2db4fe1	10803	168	prior complete raw source above; one-line addition at line 143 read raw with context; exact prior hash reconstructed by removing only that line
+docs/research/repair-27-support/c165_mutation.py	1485fa32a80be23d1ce3c2baffd6e99d80b6dbe7f5deb9d6dbd482780632f420	1131	16	fresh complete raw source

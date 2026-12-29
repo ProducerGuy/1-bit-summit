@@ -1,0 +1,67 @@
+control: the index as it stands passes {'citations': 464, 'errata': 176, 'pairs': 3259, 'outcomes': {'CORRECTED': 204, 'NOT_AFFECTED': 3055}, 'bindings': 54}
+OK   batch-10-followup-comparison.md line 85, the drawing sheets [N23-02]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-10-followup-comparison.md line 85, the drawing sheets [N23-02]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-10-followup-comparison.md line 85, the drawing sheets [N23-02]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-10-followup-comparison.md line 85, the drawing sheets [N23-02]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-10-followup-comparison.md line 85, the drawing sheets [N23-02]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   batch-13-second-reviewer.md the exception for invalid UTF-8 [N23-02]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-13-second-reviewer.md the exception for invalid UTF-8 [N23-02]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-13-second-reviewer.md the exception for invalid UTF-8 [N23-02]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-13-second-reviewer.md the exception for invalid UTF-8 [N23-02]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-13-second-reviewer.md the exception for invalid UTF-8 [N23-02]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   batch-9-comparison.md line 9, papers that move from the first step [N20-05]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-comparison.md line 9, papers that move from the first step [N20-05]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-comparison.md line 9, papers that move from the first step [N20-05]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-comparison.md line 9, papers that move from the first step [N20-05]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-comparison.md line 9, papers that move from the first step [N20-05]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   batch-9-findings.md line 12, scales before a wave of signs [N20-05]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-findings.md line 12, scales before a wave of signs [N20-05]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-findings.md line 12, scales before a wave of signs [N20-05]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-findings.md line 12, scales before a wave of signs [N20-05]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-findings.md line 12, scales before a wave of signs [N20-05]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   batch-9-findings.md line 199, SDQ-LLM's stored rate [S-36]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-findings.md line 199, SDQ-LLM's stored rate [S-36]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   batch-9-findings.md line 199, SDQ-LLM's stored rate [S-36]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-findings.md line 199, SDQ-LLM's stored rate [S-36]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   batch-9-findings.md line 199, SDQ-LLM's stored rate [S-36]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   consensus-10.md the mutation count in item 4 [N23-02]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-10.md the mutation count in item 4 [N23-02]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-10.md the mutation count in item 4 [N23-02]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-10.md the mutation count in item 4 [N23-02]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-10.md the mutation count in item 4 [N23-02]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   README.md line 8 [N23-02]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   README.md line 8 [N23-02]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   README.md line 8 [N23-02]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   README.md line 8 [N23-02]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   README.md line 8 [N23-02]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   README.md the privacy scanner and one docstring [N21-02]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   README.md the privacy scanner and one docstring [N21-02]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   README.md the privacy scanner and one docstring [N21-02]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   README.md the privacy scanner and one docstring [N21-02]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   README.md the privacy scanner and one docstring [N21-02]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   consensus-21.md the reading count and the privacy scanner [N21-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-21.md the reading count and the privacy scanner [N21-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-21.md the reading count and the privacy scanner [N21-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-21.md the reading count and the privacy scanner [N21-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-21.md the reading count and the privacy scanner [N21-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   consensus-22.md plan-sections-1a-1b-2026-12-26.md line 24, the T1a and T1b odds [N23-02]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md plan-sections-1a-1b-2026-12-26.md line 24, the T1a and T1b odds [N23-02]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md plan-sections-1a-1b-2026-12-26.md line 24, the T1a and T1b odds [N23-02]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md plan-sections-1a-1b-2026-12-26.md line 24, the T1a and T1b odds [N23-02]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md plan-sections-1a-1b-2026-12-26.md line 24, the T1a and T1b odds [N23-02]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   consensus-22.md second-reviewer-repair-25.md lines 26 and 32 [N23-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md second-reviewer-repair-25.md lines 26 and 32 [N23-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   consensus-22.md second-reviewer-repair-25.md lines 26 and 32 [N23-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md second-reviewer-repair-25.md lines 26 and 32 [N23-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   consensus-22.md second-reviewer-repair-25.md lines 26 and 32 [N23-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   wiring_rulings.md two file pointers [N23-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   wiring_rulings.md two file pointers [N23-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   wiring_rulings.md two file pointers [N23-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   wiring_rulings.md two file pointers [N23-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   wiring_rulings.md two file pointers [N23-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+OK   wiring_rulings.md two file pointers [N23-03]: binding dropped -> FR330_LEDGER_CORRECTION_MISSING
+OK   wiring_rulings.md two file pointers [N23-03]: bound to another entry -> FR330_LEDGER_CORRECTION_MISSING
+OK   wiring_rulings.md two file pointers [N23-03]: place moved -> FR330_LEDGER_CORRECTION_SCOPE
+OK   wiring_rulings.md two file pointers [N23-03]: record added -> FR330_LEDGER_CORRECTION_SCOPE
+OK   wiring_rulings.md two file pointers [N23-03]: corrections removed -> FR330_ERRATUM_UNREVIEWED
+CASES BAD: 0

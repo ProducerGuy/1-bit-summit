@@ -1,0 +1,725 @@
+[
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/batch-10-findings.md",
+    "erratum_line": 562,
+    "erratum_sha256": "093676c5327e078ad6342487e0b5875c13805689c363b7ae0d98be0da5410fe6",
+    "via": [
+      "docs/research/rulings-prompt-2.md"
+    ],
+    "review_scope_sha256": "1f90faddd8dcf279559e17727b0818455a4280802cc0f657c0e197528e5f410c",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 traces the planning rounds and names the rulings only as the guardrails the qualification rule returns to; it gives no retention figure and no Liquid AI distillation range.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-10.md",
+    "erratum_line": 69,
+    "erratum_sha256": "c3fcad33c9f67fbc2737af2253d34a49c70aa4ba2bbe1ebe5728644343e2403a",
+    "via": [
+      "docs/research/consensus-10.md"
+    ],
+    "review_scope_sha256": "30cc545dee54ee440a1749295cd57693fa4af799496e133040ccf9257ef488ed",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 cites consensus 10 for the closure ledger and attack rule; it gives no mutation count.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-11.md",
+    "erratum_line": 75,
+    "erratum_sha256": "56cdea1c02295cd5ec03b11e2cefec94a06893171d5a6afc0901f640a9a02105",
+    "via": [
+      "docs/research/consensus-11.md",
+      "docs/research/integration-review-bfb09c9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "66c3d4236433aed608f494fdbe0dcece25afe6c3936c76dd20d68e3ca200ce2b",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the bfb09c9 support folder as filed unchanged.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-11.md",
+    "erratum_line": 69,
+    "erratum_sha256": "dfe1a1c01b7eb381a0ce0f33c2c6a6e46cf14b60b58835868205097cdd83e26e",
+    "via": [
+      "docs/research/consensus-11.md",
+      "docs/research/integration-review-bfb09c9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "72523f5b3be5b8f0c3ae0d12d7c05adba4ce570373fc8943110c6873b4ebb9f4",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the bfb09c9 review's support paths or its CROSS_SCOPE direction.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-12.md",
+    "erratum_line": 67,
+    "erratum_sha256": "75be7ffe5d67858bd9b3ae48d23152f74725fbc0156dabf9f1b34ab0ecbb5f18",
+    "via": [
+      "docs/research/consensus-12.md",
+      "docs/research/integration-review-2f69277-second-reviewer.md"
+    ],
+    "review_scope_sha256": "7d0bcd40dddf0d5ac84a74d51b1b01604e73d6941632dd719d0402751ff9f6ca",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the 2f69277 review's support paths and guide, Y19's source script, S07's refusing rule, or fsm_v6.py as regenerating the frozen snapshot.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-13.md",
+    "erratum_line": 75,
+    "erratum_sha256": "de80d8044e734dc7b98808622e6a024f55a38021c579950ade24f1dabc618eee",
+    "via": [
+      "docs/research/consensus-13.md",
+      "docs/research/integration-review-eb08246-second-reviewer.md"
+    ],
+    "review_scope_sha256": "41cbc55897697a93b7d99aeabcd6b5b8e5c21b78d4294c23e9f6eaa68677eac5",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the eb08246 review's support paths, guide, catalogue_rows.py parity or S1 line number, or S07's refusing rule.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-14.md",
+    "erratum_line": 95,
+    "erratum_sha256": "0a89e44e2a96ccafe11fb92f4bb8a0be5d9266ff5ed448807648de14db83b120",
+    "via": [
+      "docs/research/consensus-14.md",
+      "docs/research/integration-review-e4632b6-second-reviewer.md"
+    ],
+    "review_scope_sha256": "b3ea7484e4444d761d5e026eba175f46cbbe1c74b48bea4f9214f1d52e69aa90",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the e4632b6 support folder as filed unchanged.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-14.md",
+    "erratum_line": 87,
+    "erratum_sha256": "227bbd39ea836b379dbe21b7daf0b8e12521b2fd2db238e8651b6dc82ae533c9",
+    "via": [
+      "docs/research/consensus-14.md",
+      "docs/research/integration-review-e4632b6-second-reviewer.md"
+    ],
+    "review_scope_sha256": "0f8b1b2a446b4d75d7156b36367933c39f4aa1ea483c12a28ec7ee71bed9dbd6",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the e4632b6 review's support paths, J06, S07's refusing rule or fuzz_schedules_v9's unchecked invariant.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-15.md",
+    "erratum_line": 82,
+    "erratum_sha256": "03da2d6f649ea9619c77de115c4c2b04095b19a40439fb420599d025092d31ba",
+    "via": [
+      "docs/research/consensus-15.md"
+    ],
+    "review_scope_sha256": "cb7bd4cabc92b79a3f3330386e3dd9377916e198315801dd47b4857f251e0b94",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state reviewer_cases_v10.py as holding every case of the 2b435e9 register.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-15.md",
+    "erratum_line": 75,
+    "erratum_sha256": "7db74c7714017db33c6626027c26f428e9a9d077bb125fc2619199334ddb635f",
+    "via": [
+      "docs/research/consensus-15.md",
+      "docs/research/integration-review-2b435e9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "523ecbd552fb5d862f00931da42bb53bb9b77e938a798baca9d38f56d8e1cc5b",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the 2b435e9 review's support paths or the consensus-15 replay counts as covering their named rules.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-16.md",
+    "erratum_line": 80,
+    "erratum_sha256": "f0c7de7eb4badaa3b0fa65aeb36bbc8c0cf6168b49fd0a74a863a749b9440bfc",
+    "via": [
+      "docs/research/consensus-16.md",
+      "docs/research/integration-review-8ba2b07-second-reviewer.md"
+    ],
+    "review_scope_sha256": "a56632c08e9ba926d72956e0e3572475a42a3bcb1f9d507500ace88bea109fa9",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the 8ba2b07 review's support paths, crosswalk_check.py as an independent check, per-file coverage labels, or the replay refusal counts.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-17.md",
+    "erratum_line": 92,
+    "erratum_sha256": "9e915f6765cbe843c886303a73586b08457c0a76838001d2923bbe0b9e76a4a7",
+    "via": [
+      "docs/research/consensus-17.md",
+      "docs/research/integration-review-64e1945-second-reviewer.md"
+    ],
+    "review_scope_sha256": "dc3fc9e8dde41076a5b9d71f910599c2518a478dfec9bbca944892de92f52a6d",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises the 64e1945 full read and its repairs; it does not cite the review's PLAN line, a root-reader notes file or '0 misses of 24' as evidence for the history-schema repair.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-18.md",
+    "erratum_line": 634,
+    "erratum_sha256": "62e3e36167735fa9869caf01adefdc38d3eaf855dc4e8eee55262068ad43b581",
+    "via": [
+      "docs/research/consensus-18.md"
+    ],
+    "review_scope_sha256": "ab1cde93a1f12a3f09ddfa0202867242dec3ebe09515acab45015469bf954373",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 says the first reviewer read ed8ba1e in full and repaired the plain defects; it gives no v13 mutant count, no X03 rename target and no claim about history_matrix.py.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-18.md",
+    "erratum_line": 629,
+    "erratum_sha256": "749b2208f4561d20fae522ef495e4e096354bc998411c15b946891009087a568",
+    "via": [
+      "docs/research/consensus-18.md"
+    ],
+    "review_scope_sha256": "c5d281ba0252d2787de4cec5e9ed1e45d7b3df9f1e5e3548e4436fd5ebb51488",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises consensus 18 without the FR-256 replay or any close-pair agreement figure.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-2.md",
+    "erratum_line": 58,
+    "erratum_sha256": "6aaf4188cebb7026518dd5f5a2e5509e59da8079f2f179255aef45260a5a5d82",
+    "via": [
+      "docs/research/consensus-2.md",
+      "docs/research/contest-response-second-reviewer.md"
+    ],
+    "review_scope_sha256": "57b08c1942ad6ca1061803728db616d9f560357a0999c2b0ca92a8d89a8d77e5",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the contest response's rounded operands, its section-7 odds pointer, or a recorded earlier 90% figure for T1a/b.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-3.md",
+    "erratum_line": 50,
+    "erratum_sha256": "4e085c708243e9f33089661eaf97957bd2c4c6f7df540504e14ca8a7da57ef80",
+    "via": [
+      "docs/research/consensus-3.md"
+    ],
+    "review_scope_sha256": "904b5c227cb9ea53a0a511d26d5e4437ca255fe04a09220ad86fb6ca8458e1ef",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state anything of the readiness review's filing note.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-4.md",
+    "erratum_line": 66,
+    "erratum_sha256": "6be70db25e908a037ad1d3973a050d24fe26671c1046852a7eb337f2ec07f1ba",
+    "via": [
+      "docs/research/consensus-4.md"
+    ],
+    "review_scope_sha256": "653c5570d165748d4b73a0d33dda18645a5397a0882a3e7f082ae19360ab6684",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the decision review's rounded operands as its stated values.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-6.md",
+    "erratum_line": 41,
+    "erratum_sha256": "2836e20877ef698f7e7bdf3e9d0387b3541d4421b985b692c81da0de12614017",
+    "via": [
+      "docs/research/consensus-6.md"
+    ],
+    "review_scope_sha256": "44db6faf0dd7a8af16769634fd19defcf5db427673581329baa018cc77c66e6c",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the consensus-5 review's support paths or reworded line 121.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-7.md",
+    "erratum_line": 62,
+    "erratum_sha256": "93603b92b656598eb57a63bddb8835ffa4dc65f88f0bc25ebab50dc1cc9c5452",
+    "via": [
+      "docs/research/adversarial-audit-second-reviewer.md",
+      "docs/research/consensus-7.md"
+    ],
+    "review_scope_sha256": "9c3e799d5ade3a5e4f59886674a19c8b516b6a03ca64257ff687360d900cc95c",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the adversarial audit's support paths, rounded operands, Where-column paths or temporary-folder claim.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-8.md",
+    "erratum_line": 57,
+    "erratum_sha256": "dca76d751f9e2d58237cda0b4327c4afa9bf0c4729a831456459b5eb6bfb5839",
+    "via": [
+      "docs/research/consensus-8.md",
+      "docs/research/integration-review-74d9b2c-second-reviewer.md"
+    ],
+    "review_scope_sha256": "c6a7114517dca1b65fcdfeadcf54d267043efc1f95e4a8069483751692725f30",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the 74d9b2c review's support file locations.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-9.md",
+    "erratum_line": 68,
+    "erratum_sha256": "46b731a5c20caf6dcc955d42946a08c8c946eeda6e6d52126bcf433fafe384a7",
+    "via": [
+      "docs/research/consensus-9.md"
+    ],
+    "review_scope_sha256": "e12a00ebfa2f322e582208eaf0c98b52de5fdf5c5fa44a08de263ede7c4097d6",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the guardrail row's location as section 9A of rulings-2-comparison.md.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/consensus-9.md",
+    "erratum_line": 71,
+    "erratum_sha256": "a597696f1a614b67cf5be0354b87fbcbb310793095814ab2b7db2997154885aa",
+    "via": [
+      "docs/research/consensus-9.md",
+      "docs/research/integration-review-d47cbc8-second-reviewer.md"
+    ],
+    "review_scope_sha256": "cb146f20f2c8510749aa197e15608e76a78ba72a2ed50f6e09416bdf1c371d80",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises the d47cbc8 review and its integration (a separately reviewed contract, dispositions and receipts); it does not say every earlier mutation was ported or that the d47cbc8 support files are as delivered.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/design-questions-consensus-18.md",
+    "erratum_line": 314,
+    "erratum_sha256": "34eecf8c54c81d4d4f0393d741ad1efb5bdff4df5539ee3d4a5534e2114339de",
+    "via": [
+      "docs/research/design-questions-consensus-18.md"
+    ],
+    "review_scope_sha256": "8b1a5de7b299730dd5d25c8d30606794f4da4c565122694d3f6b463145d7f148",
+    "outcome": "CORRECTED",
+    "note": "C165 records that the second reviewer ruled the design items in decisions A to E and that each entry's status is the closure ledger's, as the erratum says.",
+    "quote": "ruled the design items (decisions A to E, its section 6)"
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/first-reviewer-audit-be01108.md",
+    "erratum_line": 32,
+    "erratum_sha256": "03aad752c5801bc7ca5faf13a7098b5db44d201bc3dcef860c10e2b4a57b5aae",
+    "via": [
+      "docs/research/first-reviewer-audit-be01108.md"
+    ],
+    "review_scope_sha256": "e150cb60b682b6fd6b70028d91c9d1c642eb965d9e0f89644d7f09456a81e521",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state rows 2, 7, 8 and 9 of the be01108 audit as introduced at cc9c583.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/integration-review-2b435e9-second-reviewer-support/replay/README.md",
+    "erratum_line": 12,
+    "erratum_sha256": "1fdb28f429b7b44ed7c365e5dc667bb6b0b6ea3245e3b67457ce7e016353a730",
+    "via": [
+      "docs/research/consensus-15.md"
+    ],
+    "review_scope_sha256": "9eea842bf54a5d37960ad51b220fb3640d82276ffdb138664735c9d748b3c188",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the copied replay README's links as resolving from its folder.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/integration-review-5a4a999-second-reviewer.md",
+    "erratum_line": 259,
+    "erratum_sha256": "de9b05149f5d222a58a9fe441fc4b915db1894616a8c2071ffb0c0e81cbe033c",
+    "via": [
+      "docs/research/integration-review-5a4a999-second-reviewer.md"
+    ],
+    "review_scope_sha256": "c97f2530a1cf15d35d20d8502964074dea18ec09bffde10942a9a5ac97521bf5",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 gives the 5a4a999 review's verdicts (28 of 39 confirmed, 11 returned, three new groups, decisions A to E); it does not claim that the review's cited logs or replay folder are filed.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/integration-review-64e1945-second-reviewer.md",
+    "erratum_line": 357,
+    "erratum_sha256": "ed352c0a934303c1fa80412a957c8194eea6953399bbabcb1646b2291c465674",
+    "via": [
+      "docs/research/integration-review-64e1945-second-reviewer.md"
+    ],
+    "review_scope_sha256": "0366a26f5071a486f6cc7c3a37f8e8edb29729e6565e24268606a84cb13d5d9c",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state PLAN line 17 as the single-place sentence.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/integration-review-d47cbc8-second-reviewer.md",
+    "erratum_line": 421,
+    "erratum_sha256": "b28ce17e7e2c965758ec5ccd061a59000b44a9c35a53659628fe86902076ee00",
+    "via": [
+      "docs/research/integration-review-d47cbc8-second-reviewer.md"
+    ],
+    "review_scope_sha256": "e99054a87ff671f2bdf750f6cabcec498856c6762eeff3f834b77fc3d33cfa40",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the d47cbc8 checker line citations.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/integration-review-e4632b6-second-reviewer-support/replay/README.md",
+    "erratum_line": 11,
+    "erratum_sha256": "7fe9aac2faa2e0483c77b37bc71473892643fe3be5466c14a437079acfe61084",
+    "via": [
+      "docs/research/consensus-14.md"
+    ],
+    "review_scope_sha256": "2a54d17f55e95b6b53b5417844c8fd56da590adfe19214d15112c386e187d700",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the copied replay README's link as resolving from its folder.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/integration-review-e4632b6-second-reviewer.md",
+    "erratum_line": 358,
+    "erratum_sha256": "d361a7f9ae689a40a0d86b3cb0139c7fdc3bcbd7ea85478063ece36b6afeb925",
+    "via": [
+      "docs/research/integration-review-e4632b6-second-reviewer.md"
+    ],
+    "review_scope_sha256": "ea84a963acf6bb3e862d704bb030e693d2d124e943b5417b23fa8f7865859cae",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises the e4632b6 audit's findings and fixes, the command-line crash and the schema check included; it gives no checker line count and does not cite catalogue_schema.log's NAMED labels.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/integration-review-eb08246-second-reviewer.md",
+    "erratum_line": 359,
+    "erratum_sha256": "01aca034b2d71c60ab80d5afbfba0082b1c878331198d64e5dd391cb0c4c9dfc",
+    "via": [
+      "docs/research/integration-review-eb08246-second-reviewer.md"
+    ],
+    "review_scope_sha256": "1737a9157105fd05253b0e3a4856b9281b72a3d2019772b564ae8a57d53ca783",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises the eb08246 audit's finding that an initializer could be substituted and its fix; it does not say the audit's section 4A covered all 32 initializers.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/plan-review-comparison.md",
+    "erratum_line": 182,
+    "erratum_sha256": "591c57a41647d495de04be16ad2add3e37e93b5e560058b9ab36d3ec6f3eb67a",
+    "via": [
+      "docs/research/contest-response-second-reviewer.md",
+      "docs/research/plan-review-comparison.md",
+      "docs/research/plan-review-second-look.md",
+      "docs/research/plan-review-second-reviewer.md",
+      "docs/research/revised-plan-review-second-reviewer.md"
+    ],
+    "review_scope_sha256": "3c9cb1e61a4bc18ccde6478b5147039fa4f7947b4bc2f8f308c3edc6372f6bc1",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 summarises that review round by its verdicts and the fixes integrated; it does not state the plan-review odds as all unconditional, T1a/b's 90% as held by section 6, checks.py as a comparison, or the filing notes.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/repair-19-support/prior-review/README.md",
+    "erratum_line": 6,
+    "erratum_sha256": "182cb9af4cb4f21a5dc20d04d3a18efdc11877f889b0c3fcdb9349370093bf7f",
+    "via": [
+      "docs/research/integration-review-5a4a999-second-reviewer.md"
+    ],
+    "review_scope_sha256": "5058daa7e557af7e99fd2cb301504571677af41b67651afe2035fdf10bc8d879",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 gives the 5a4a999 review's verdicts; it does not claim that the logs and ledgers its notes and findings cite are filed, and says nothing of code_obligations.py.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/rulings-1-comparison.md",
+    "erratum_line": 152,
+    "erratum_sha256": "b28348bfbf9ff9a0ddbbe82ebccc52bd18890ba3c0f35b87a3b7c6e978be5627",
+    "via": [
+      "docs/research/rulings-1-comparison.md"
+    ],
+    "review_scope_sha256": "152ff0f72d1c0830cecf2faed480512f15732ab1840a234640cb421e500c2578",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 says the qualification rule returns to the guardrails the rulings set but gives no per-benchmark threshold, so not round 1's GSM8K threshold of -1.3.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/rulings-2-comparison.md",
+    "erratum_line": 225,
+    "erratum_sha256": "c6f8d0dbd8a8848008ae9df77d39031a2a1b06278673b172fb6853d230ce5936",
+    "via": [
+      "docs/research/rulings-2-comparison.md",
+      "docs/research/rulings-2-first-reviewer.md",
+      "docs/research/rulings-2-second-reviewer.md"
+    ],
+    "review_scope_sha256": "d96dbb4658aa8666cf3a38d3b1d2daaa55c68165fc44acf624563cbb8b498e95",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 names the rulings only for the qualification guardrails; it states no run count, no power constant ('four times in five' or otherwise), no 0.684 and no qk_scale_check figure.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-19.md",
+    "erratum_line": 118,
+    "erratum_sha256": "1f5712105dc92e96a1c56a78b1d03ec77e74f2057990237a687b05f723ecc018",
+    "via": [
+      "docs/research/second-reviewer-repair-19.md"
+    ],
+    "review_scope_sha256": "74a7540763f1ded52a868a0ace48bb4147051d90a26398772f99d757ed70f2e7",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 names the repair record and gives the first reviewer's verdict on the snapshot (31 confirmed, 14 returned, three regressions (two within the returned entries and one outside them), six further groups); it repeats none of the record's evidence claims this erratum corrects (the support scripts as runnable under -I).",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-19.md",
+    "erratum_line": 122,
+    "erratum_sha256": "43a0351ea0f097665afb713bf14cd40d5b827d6015fe563b3ec8fb295a442e24",
+    "via": [
+      "docs/research/second-reviewer-repair-19.md"
+    ],
+    "review_scope_sha256": "f94b3e73380a924d80a58e560a72c6b2d87917890b60280bccbacc4020a69a1d",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 names the repair record and gives the first reviewer's verdict on the snapshot (31 confirmed, 14 returned, three regressions (two within the returned entries and one outside them), six further groups); it repeats none of the record's evidence claims this erratum corrects (the coverage inventory's classes, the support-source read or the walk of .git).",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-19.md",
+    "erratum_line": 97,
+    "erratum_sha256": "893594ad8ca1a2a06cb008fec04b91ca74235ac764708fd6bc770bb6ca99ed30",
+    "via": [
+      "docs/research/second-reviewer-repair-19.md"
+    ],
+    "review_scope_sha256": "eaa8024921814b9fdae77eae19c594238bca93a5f7da5635b9b27bfb8ff13df8",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 names the repair record and gives the first reviewer's verdict on the snapshot (31 confirmed, 14 returned, three regressions (two within the returned entries and one outside them), six further groups); it repeats none of the record's evidence claims this erratum corrects (four final prose replacements).",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-19.md",
+    "erratum_line": 133,
+    "erratum_sha256": "92b799f0169b1fbd30685bd69642ef61ca2ffd876921a0d0748cf898dd6b570e",
+    "via": [
+      "docs/research/second-reviewer-repair-19.md"
+    ],
+    "review_scope_sha256": "4a4037ac017ad10d0c380c25232478fb4829283f1bbbf9540666aadcc175fe56",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 names the repair record and gives the first reviewer's verdict on the snapshot (31 confirmed, 14 returned, three regressions (two within the returned entries and one outside them), six further groups); it repeats none of the record's evidence claims this erratum corrects (wiring_cases.py as FR-023 evidence or the clause-removal log as complete).",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-19.md",
+    "erratum_line": 101,
+    "erratum_sha256": "d370dc547068ae13c60bb3734ad7233013d2ffe21f7759294e01bde688b945ad",
+    "via": [
+      "docs/research/second-reviewer-repair-19.md"
+    ],
+    "review_scope_sha256": "c8c4eccfdfafdf87bbe686d2ba49ab25878ab6ecb670cea37c552a22cf88e1d1",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 names the repair record and gives the first reviewer's verdict on the snapshot (31 confirmed, 14 returned, three regressions (two within the returned entries and one outside them), six further groups); it repeats none of the record's evidence claims this erratum corrects (the replays/ logs as evidence for the delivered snapshot).",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-19.md",
+    "erratum_line": 138,
+    "erratum_sha256": "ea77a9f14174b4d414f0f618a870e17262e21fbaeb254bb2a7b40f6c11610dd8",
+    "via": [
+      "docs/research/second-reviewer-repair-19.md"
+    ],
+    "review_scope_sha256": "4407c64bbe35f452c2bc084bd491c73fee179b62b06a58bd2bdb147afd94df6b",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 records the Repair 19 review history and ledger status, not a particular one-path header or planted-case invocation.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-19.md",
+    "erratum_line": 128,
+    "erratum_sha256": "ec46016a496aa1404408fe0c7b1df2f212b72a8b071f83046bd57c4416c19f26",
+    "via": [
+      "docs/research/second-reviewer-repair-19.md"
+    ],
+    "review_scope_sha256": "21aa48a06110e82e9e72bc1d40c60d76a5b492e57e300b4af4fd79e27e07880a",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 names the repair record and gives the first reviewer's verdict on the snapshot (31 confirmed, 14 returned, three regressions (two within the returned entries and one outside them), six further groups); it repeats none of the record's evidence claims this erratum corrects (what scenario_cases.py and selected_start_cases.py check).",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-19.md",
+    "erratum_line": 92,
+    "erratum_sha256": "f87474aa5aea4dff11d4833c8a7a96e5c1aa1b247719d593f8a7c6f19eccd85a",
+    "via": [
+      "docs/research/second-reviewer-repair-19.md"
+    ],
+    "review_scope_sha256": "4331c48223fabd17797f541a1eab462d57691d311c007764fbd8bf6ae228ab71",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 names the repair record and gives the first reviewer's verdict on the snapshot (31 confirmed, 14 returned, three regressions (two within the returned entries and one outside them), six further groups); it repeats none of the record's evidence claims this erratum corrects ('no removed obligations' or two removed done edges).",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1151,
+    "citation_sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-19.md",
+    "erratum_line": 112,
+    "erratum_sha256": "f9c4731738bd0c9580f4ef4b3d4ec7b2d541fd310c540ad22c6cc2b7b41fcacd",
+    "via": [
+      "docs/research/second-reviewer-repair-19.md"
+    ],
+    "review_scope_sha256": "ad2d2803a7d68afa998b87e3961c77ac11b7a0877093422cdb59e26eb47d4c4c",
+    "outcome": "NOT_AFFECTED",
+    "note": "C165 names the repair record and gives the first reviewer's verdict on the snapshot (31 confirmed, 14 returned, three regressions (two within the returned entries and one outside them), six further groups); it repeats none of the record's evidence claims this erratum corrects (the mutant judges' file names or runners that leave the repository untouched).",
+    "quote": ""
+  }
+]

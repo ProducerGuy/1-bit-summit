@@ -1,0 +1,44 @@
+[
+  {
+    "file": "PLAN.md",
+    "sha256": "965d0c42fd3229ea094530292896ce93cd7445c8f6322690bd339ce35be2e037",
+    "bytes": 335856,
+    "lines": 1437,
+    "review": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+  },
+  {
+    "file": "docs/ideas.md",
+    "sha256": "76d7994950b03ef93c042b4a94df5bac5fd89b0b60b7d8b46243df3abb99eed7",
+    "bytes": 71772,
+    "lines": 112,
+    "review": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "sha256": "80d0466c77fa6c76cbaafc01607d86a2c77239a7d15a3780592d8e397139494c",
+    "bytes": 13621,
+    "lines": 50,
+    "review": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+  },
+  {
+    "file": "docs/research-queue.md",
+    "sha256": "e0ef25bce6e2077cf53396f6fd0b39adac581553824fc10ee88214c9fa2d0b20",
+    "bytes": 23604,
+    "lines": 120,
+    "review": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+  },
+  {
+    "file": "docs/research/batch-9-comparison.md",
+    "sha256": "11b2cdcd331c0c2d815719e77177bfa507d0e431b6fb33e49547f877a475213f",
+    "bytes": 23219,
+    "lines": 196,
+    "review": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+  },
+  {
+    "file": "docs/research/batch-9-findings.md",
+    "sha256": "72de8ab8227f657bb9ee5848bcc7ba3da781e7053a08ffffa5abd156354bae81",
+    "bytes": 62545,
+    "lines": 418,
+    "review": "Literal end-to-end full read of final work file through contiguous line slices; not grep or parse substituted for reading."
+  }
+]

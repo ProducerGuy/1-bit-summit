@@ -1,0 +1,13 @@
+baseline errors: 0
+5 errors with register active
+  conformance: dependencies of B13freeze differ from the contract
+  oracle: B13freeze must not rest on B4p
+  oracle: nonblocking mapping reader B13freeze must not depend on B4p
+  reviewed dependency: ('B13freeze', 'B4p', 'pass') expected None, got ('passed certificate', 'qwen/none')
+  reviewed source claim: FR317-optional-parent-freeze (B13freeze no-ancestor B4p) contradicted
+non-register errors: 4
+  conformance: dependencies of B13freeze differ from the contract
+  oracle: B13freeze must not rest on B4p
+  oracle: nonblocking mapping reader B13freeze must not depend on B4p
+  reviewed source claim: FR317-optional-parent-freeze (B13freeze no-ancestor B4p) contradicted
+REFUSED BY THE ORACLE

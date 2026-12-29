@@ -1,0 +1,51 @@
+[
+  {
+    "id": 16,
+    "path": "docs/plans/research_citations.py",
+    "bytes": 74162,
+    "sha256": "b92d02cc56bb103827366fa3da1a08bed10993fffa4b32c8e2d1e67292bdfdba",
+    "lines": 1281
+  },
+  {
+    "id": 21,
+    "path": "docs/plans/shared-rules.md",
+    "bytes": 142848,
+    "sha256": "6a576a20cbf8db90f5de976a3a71bdf86ebf4119ec89d685ccdfdb2676320f63",
+    "lines": 336
+  },
+  {
+    "id": 357,
+    "path": "docs/research/consensus-22-replay/README.md",
+    "bytes": 4940,
+    "sha256": "a20240538f73286d8f0b6a4e76f9c30e898f682aeb66d68d16820a2b23242fa3",
+    "lines": 31
+  },
+  {
+    "id": 358,
+    "path": "docs/research/consensus-22-replay/fr330_consensus22_pins.py",
+    "bytes": 2690,
+    "sha256": "747af93dd828ac99a32a8ee339a40101d2c70d321751d2e9362ee50bbf91d475",
+    "lines": 52
+  },
+  {
+    "id": 677,
+    "path": "docs/research/consensus-22.md",
+    "bytes": 20811,
+    "sha256": "04f6a405e35dd67f8f15f352f6345d2ec4aa1ae48b4dc3ac0498ea122bf8ef8f",
+    "lines": 107
+  },
+  {
+    "id": 25,
+    "path": "docs/ranked-work.md",
+    "bytes": 13509,
+    "sha256": "220b3297bf34836a0b2e5d52717363d63fa7a2da8d2ede20d8b85a04cf462110",
+    "lines": 50
+  },
+  {
+    "id": 26,
+    "path": "docs/repair-candidates.md",
+    "bytes": 19165,
+    "sha256": "853c2347e5b630c0c9ccf818493a1cfeed0f2b1878c112c3397ddbd1db41f438",
+    "lines": 103
+  }
+]

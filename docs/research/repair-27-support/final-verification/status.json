@@ -1,0 +1,34 @@
+{
+  "state": "FINAL",
+  "freeze_driver": "COMPLETE",
+  "incoming_full_read": {
+    "paths_total": 2351,
+    "unique_total": 1604,
+    "unique_bytes_total": 37229111,
+    "unique_full": 1604,
+    "paths_covered": 2351,
+    "unique_bytes_acknowledged": 37229111,
+    "remaining_unique": 0,
+    "remaining_paths": 0
+  },
+  "scoreboard": {
+    "previous_defects_resolved": 3,
+    "previous_defects_remaining_on_submission": 7,
+    "additional_regressions": 1,
+    "new_independent_groups": 0,
+    "total_outstanding_on_submission": 8,
+    "repaired_with_targeted_witness": 8,
+    "known_unrepaired_in_reviewed_scope": 0,
+    "confirmed": 130,
+    "fixed_pending_independent_review": 8,
+    "open": 0
+  },
+  "final_invocations_completed": 118,
+  "final_invocations_failed": [],
+  "started_not_completed": [],
+  "frozen_source_paths": 2393,
+  "no_model_jobs": true,
+  "owner_closure": false,
+  "final_source_sha256_manifest": "640533d0d634b0331822b4d9abc2b6579adfc7c0d10f0933ab6b65647d3ebc3d",
+  "resumed_after_environment_disconnection": true
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "path": "docs/plans/closure-ledger.md",
+    "sha256": "60a51ef8a06ccca5c7884ae9d0e263adf7285b2eef8a9a96c070cd1d2bd943d4",
+    "bytes": 118670,
+    "lines": 180,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/plans/contract.sha256",
+    "sha256": "e65d963eeb42b4184adcbd535ff6ecf6255d2cd07cd95c70ed47172d4202f9f9",
+    "bytes": 626,
+    "lines": 7,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/plans/research_citations.py",
+    "sha256": "c343ecc1866e3b06ccfde22b7c521130420b2900be477f4ecda7858b38162a2e",
+    "bytes": 76333,
+    "lines": 1318,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/second-reviewer-repair-27.md",
+    "sha256": "8e72940207b1448597a107c8bec39a9e5f7f3bcc51972efe620a09ddacfc4083",
+    "bytes": 10070,
+    "lines": 28,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/README.txt",
+    "sha256": "e66ebdf57e7557b90900ed59046596e9258884f61a6d9c421d9334cee16a2671",
+    "bytes": 997,
+    "lines": 5,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/archive-audit/README.txt",
+    "sha256": "9b3592a0c5d987239c6cf69c80d91de10a94b60ee5134f13d39ae196ce5877a4",
+    "bytes": 2361,
+    "lines": 9,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/archive_record_witness.py",
+    "sha256": "d54a8f124e185519c47be95057583f5fdb00cb5a1cfc317f14deda726dcd3174",
+    "bytes": 1759,
+    "lines": 34,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/c111_witness.py",
+    "sha256": "ed43782bdd6543164e184afbfdb7ef4110d109f928272c74817633d34f75b753",
+    "bytes": 1078,
+    "lines": 17,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/n20_05_witness.py",
+    "sha256": "272cc1bf1a5a12cb612dfbb8f867db79fbd7f214e2b28bf0db7b408420630d38",
+    "bytes": 1701,
+    "lines": 45,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/fr330_repair27_pins.py",
+    "sha256": "ec3084e670042bbfae374f46d946930b06b8ba86d5582b323890217f105a2ef8",
+    "bytes": 2600,
+    "lines": 51,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/replay_frozen_c27.py",
+    "sha256": "7e1d6714bdb27d2deb1e60d8cd9b203e97ba54a796aebe9a648c554895e2dd0e",
+    "bytes": 10695,
+    "lines": 166,
+    "review": "full literal read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/plans/closure-ledger.md",
+    "sha256": "e3c8c403597d93dc1086b0d36dea1c989869343b410381bc7cb0c837e057f4eb",
+    "bytes": 119096,
+    "lines": 180,
+    "review": "prior literal full read plus final changed passages in context"
+  },
+  {
+    "path": "docs/plans/contract.sha256",
+    "sha256": "32afa4e025e71ec560acba524713d0f2551524eb66f72a380ea0484516187667",
+    "bytes": 626,
+    "lines": 7,
+    "review": "literal full read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/second-reviewer-repair-27.md",
+    "sha256": "fcfda7e70a4ac78fc06a711a8116ddb52c63c0c3aeeb5c8591e41d89b6e2f803",
+    "bytes": 10950,
+    "lines": 32,
+    "review": "literal full read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/replay_frozen_c27.py",
+    "sha256": "d4476aea6f0ed87decf8a02c194c8874c251aefaff1e695f4c59a3acb2db4fe1",
+    "bytes": 10803,
+    "lines": 168,
+    "review": "literal full read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/c165_witness.py",
+    "sha256": "89389b4962bc77d27d03f9d7c803972269762901078f08fc8519fce807a63df0",
+    "bytes": 1111,
+    "lines": 18,
+    "review": "literal full read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/c165_mutation.py",
+    "sha256": "1485fa32a80be23d1ce3c2baffd6e99d80b6dbe7f5deb9d6dbd482780632f420",
+    "bytes": 1131,
+    "lines": 16,
+    "review": "literal full read of exact frozen source by second reviewer"
+  },
+  {
+    "path": "docs/research/second-reviewer-repair-27.md",
+    "sha256": "f3e31e15fd2de6333b7821324fd7b4278d818f825bc25feeda85e50fed94e2a2",
+    "bytes": 11757,
+    "lines": 32,
+    "review": "literal full read of exact source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/replay_frozen_c27.py",
+    "sha256": "2ccae9dcb029f24d6825dd2f9dedb9690cbbdf3abe65281fff4cc92c4ad2a4f4",
+    "bytes": 10851,
+    "lines": 169,
+    "review": "literal full read of exact source by second reviewer"
+  },
+  {
+    "path": "docs/research/repair-27-support/i26_witness.py",
+    "sha256": "cdbbd46ec94540b2559ba0b0ee497017603ac08b57e489e91ab59f8bf13e3dcd",
+    "bytes": 4411,
+    "lines": 71,
+    "review": "literal full read of exact source by second reviewer"
+  },
+  {
+    "path": "docs/plans/contract.sha256",
+    "sha256": "cd2c18aff3ae6d8b40f37acd6b7db8881c51999c975de7126e5a30d479e810d9",
+    "bytes": 626,
+    "lines": 7,
+    "review": "literal full read of exact source by second reviewer"
+  },
+  {
+    "path": "docs/plans/closure-ledger.md",
+    "sha256": "3833332cfa9ee95c229e84a493b0c376d0bcd5b177b51d9e103b9679a17556bf",
+    "bytes": 119463,
+    "lines": 180,
+    "review": "previous full literal read plus new N20-04 row reread in full"
+  }
+]

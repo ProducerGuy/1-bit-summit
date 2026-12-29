@@ -1,0 +1,14 @@
+Authentic control {'citations': 465, 'errata': 182, 'pairs': 3344, 'outcomes': {'CORRECTED': 221, 'NOT_AFFECTED': 3123}, 'bindings': 60}
+Both single-rule mutant controls accept the authentic register
+Current census plus old table-context dispositions FR330_DISPOSITION_CONTEXT expected FR330_DISPOSITION_CONTEXT
+Same stale dispositions with the scope-comparison rule removed ACCEPTED expected ACCEPTED
+Candidate independently requires new table-context review for 323 pairs
+Refreshed erratum context alone with old dispositions FR330_DISPOSITION_CONTEXT expected FR330_DISPOSITION_CONTEXT
+Same stale erratum with the scope-comparison rule removed ACCEPTED expected ACCEPTED
+Altered reviewed correction statement with old dispositions FR330_DISPOSITION_CONTEXT expected FR330_DISPOSITION_CONTEXT
+Candidate independently invalidates 51 correction-metadata reviews
+Diversion loses 1 previously reviewed pairs
+Joint target/pair/digest rebuild after dropping true correction target FR330_REVIEWED_CORRECTION_SCOPE expected FR330_REVIEWED_CORRECTION_SCOPE
+Same diversion with the scope pin check removed ACCEPTED expected ACCEPTED
+Older canonical correction scopes: all 135 deletion/place/route mutations refused by name
+Final authentic control restored; CASES BAD: 0

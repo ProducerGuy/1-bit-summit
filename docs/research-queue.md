@@ -76,7 +76,7 @@ Each batch has three parts and is worked by both reviewers independently. Each p
 | 15 | C. Mapping the LFM hybrids, and new work | C162, C161 | Interpretability of convolutional, state-space and hybrid models; whether a map transfers across architectures; new work since 8 December 2026 | The full map on LFM2 and LFM3; U6, P3 | Returned 8 December 2026 (`research/batch-15-comparison.md`) |
 | Plan review | The two-track execution plans, reviewed and countered | C165 | `plans/shared-rules.md`, `plans/conversion-track.md`, `plans/map-track.md`, against the plan, the registers and the rulings | Every step of both tracks; the owner's decisions D1 to D13 | Returned and compared 10 December 2026 (`research/plan-review-comparison.md`, `research/plan-contest-comparison.md`). Done: one governing plan with its execution graph (`research/consensus-1.md`, `research/consensus-2.md`); decisions D1 to D13 ruled by both reviewers on the owner's delegation |
 
-Not in a batch: C111 is settled on paper inside the A3 specifications (`plans/conversion-track.md`, phase A3 and A3.2); S4's result adds a later arm and gates nothing; the model file headers are a run (C9).
+Not in a batch: C111 is to be settled on paper inside the A3 specifications (`plans/conversion-track.md`, phase A3 and A3.2); S4's result adds a later arm and gates nothing; the model file headers are a run (C9).
 
 ## 4. Open, for later goals
 
@@ -93,7 +93,7 @@ These do not change which trial runs first. They stay open until their goal is t
 
 | Item | Checklist row | Depends on | What it helps | Status |
 |---|---|---|---|---|
-| Settle the learning-rate schedule, the form of the budget on sign changes, and the handling of the tied matrix's two roles | C111 | Parts C, E and H (S4 adds a later arm; it is not a prerequisite) | M3's specification | Open |
+| Settle the learning-rate schedule, the form of the budget on sign changes, the handling of the tied matrix's two roles, whether the scale is its own parameter or the mean magnitude of the latents, and the backward rule | C111 | Parts C, E and H (S4 adds a later arm; it is not a prerequisite) | A3 specifications (phase A3 and A3.2) | Open |
 | Specifications of the plan steps that replaced M2, M3 and M4: A3.1, A3.2, A3.3, A4.4 and the registered fingerprint task (`trials.md`, authority table) | C107 | PLAN_CLOSED (D2); no ruler or S4 result is a prerequisite | The runs themselves | Not started, by the project owner's ruling |
 | Identify the assets the adversarial audit found missing: the immutable revision of the LFM2.5 QAD FP32 source file whose path and expected hash batch 7 recorded, the staged headers of LFM3-1.7B-Base (its card was read in batch 10), each family's T6 comparator registry built from the recorded discovery leads, the QDA loop and cut-off check's code and version, and any public fingerprint code S2 and S5 would reuse | C165 | Web search and the owner's staging | Ideas I27, I39 and I40; T6 for both LFM families; A1.4; S2 and S5 | Open. Candidates are recorded in `plans/inventory.md`, sections 3 and 8 |
 

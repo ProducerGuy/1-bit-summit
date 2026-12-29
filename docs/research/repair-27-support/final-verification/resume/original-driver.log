@@ -1,0 +1,170 @@
+START generated-current
+EXIT generated-current 0
+START whole-suite-v13
+START whole-suite-r19
+START grounding
+START grounding-mutants
+START citations
+START fr330-historical
+START fr330-scope
+START noda
+EXIT grounding 0
+START n20-05-prism-archive
+EXIT citations 0
+START discquant
+EXIT grounding-mutants 0
+START batch3-precision
+EXIT discquant 0
+START stop-dispatch
+EXIT stop-dispatch 0
+START stop-guard-removals
+EXIT noda 0
+START chronology-guard-removals
+EXIT chronology-guard-removals 0
+START chronology
+EXIT stop-guard-removals 0
+START chronology-exhaustion
+EXIT chronology 0
+START privacy
+EXIT chronology-exhaustion 0
+START privacy-injections
+EXIT privacy 0
+START ledger-paths
+EXIT ledger-paths 0
+START science-counterexamples
+EXIT science-counterexamples 0
+START header-cases
+EXIT header-cases 0
+START header-cases-optimized
+EXIT privacy-injections 0
+START fr332
+EXIT header-cases-optimized 0
+START fr330-repair24-pins
+EXIT fr332 0
+START fr330-repair22-pins
+EXIT n20-05-prism-archive 0
+START fr330-repair22-removals
+EXIT batch3-precision 0
+START fr330-changed-context
+EXIT fr330-changed-context 0
+START mapping
+EXIT fr330-scope 0
+START closed-primary
+EXIT mapping 0
+START retry-removal
+EXIT closed-primary 0
+START recompute-figures
+EXIT recompute-figures 0
+START b13
+EXIT b13 0
+START cli-vocabulary
+EXIT fr330-repair22-pins 0
+START header-source
+EXIT cli-vocabulary 0
+START register-mutants
+EXIT header-source 0
+START history-branch
+EXIT history-branch 0
+START cage-removals
+EXIT retry-removal 0
+START p10-equivalent
+EXIT fr330-repair24-pins 0
+START science-regressions
+EXIT p10-equivalent 0
+START cage
+EXIT cage 0
+START script-plants
+EXIT science-regressions 0
+START archive-numbers
+EXIT fr330-historical 0
+START archive-moved-blocks
+EXIT archive-numbers 0
+START flip-sets
+EXIT flip-sets 0
+START u3-table
+EXIT archive-moved-blocks 0
+START seed-counts
+EXIT seed-counts 0
+START verifier-exits
+EXIT u3-table 0
+START fr308
+EXIT fr308 0
+START exclusion-reach
+EXIT exclusion-reach 0
+START p09-m1
+EXIT register-mutants 0
+START p09-m2
+EXIT p09-m2 0
+START p09-m3
+EXIT p09-m1 0
+START p09-m4
+EXIT p09-m3 0
+START fr330-consensus22-pins
+EXIT p09-m4 0
+START privacy-names
+EXIT cage-removals 0
+START privacy-names-injections
+EXIT privacy-names 0
+START privacy-repair24
+EXIT privacy-names-injections 0
+START privacy-repair27
+EXIT privacy-repair24 0
+START privacy-repair27-injections
+EXIT privacy-repair27 0
+START n20-05-repair27
+EXIT n20-05-repair27 0
+START n20-02-members
+EXIT privacy-repair27-injections 0
+START n20-02-member-mutants
+EXIT n20-02-members 0
+START fr330-repair27-pins
+EXIT fr330-repair22-removals 0
+START c111
+EXIT c111 0
+START c165
+EXIT c165 0
+START c165-mutant
+EXIT c165-mutant 0
+START i26
+EXIT i26 0
+START archive-record-counts
+EXIT archive-record-counts 0
+START row-header-one
+EXIT row-header-one 0
+START row-header-two-control
+EXIT n20-02-member-mutants 0
+START race
+EXIT race 0
+START prior-retry
+EXIT prior-retry 0
+START repair19-annotation
+EXIT repair19-annotation 0
+START p10_make_mutant-1
+EXIT row-header-two-control 0
+START p10_make_mutant-2
+EXIT verifier-exits 0
+START p10_make_mutant-3
+EXIT script-plants 0
+START p10_make_mutant-4
+EXIT fr330-repair27-pins 0
+START p10_make_mutant-5
+EXIT fr330-consensus22-pins 0
+START p10_make_mutant-6
+EXIT p10_make_mutant-3 0
+START p10_make_mutant-7
+EXIT p10_make_mutant-1 0
+START p10_make_mutant-8
+EXIT p10_make_mutant-2 0
+START p10_make_mutant2-0
+EXIT p10_make_mutant-7 0
+START p10_make_mutant2-1
+EXIT p10_make_mutant-4 0
+START p10_make_mutant2-2
+EXIT p10_make_mutant-5 0
+START p10_make_mutant2-3
+EXIT p10_make_mutant-8 0
+START p10_make_mutant2-4
+EXIT p10_make_mutant-6 0
+START p10_make_mutant2-5
+EXIT p10_make_mutant2-0 0
+START p10_make_mutant2-6

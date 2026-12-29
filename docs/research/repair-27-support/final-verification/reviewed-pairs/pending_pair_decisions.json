@@ -1,0 +1,2916 @@
+[
+  {
+    "file": "PLAN.md",
+    "line": 1123,
+    "citation_sha256": "06a78f6856998bc3c1c1776883476a0f93eb693e297a45598f86f2ea90465b01",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "e1c7419347f5f6d9fdb8855908b419e2b075c2e47a66ccb79abfaccc687a25a3",
+    "outcome": "NOT_AFFECTED",
+    "note": "C137 recounts the flip-pricing, zero-support projection, re-tying, counting and published-reading checks. It does not make a first-update or obligatory-stage claim, specify a uniform-scale flip count or differentiate through FP16.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1123,
+    "citation_sha256": "06a78f6856998bc3c1c1776883476a0f93eb693e297a45598f86f2ea90465b01",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "40e62c292be1d4d6f24d7cd38eb13e307ee9254b05641257f1a139567547d4bc",
+    "outcome": "NOT_AFFECTED",
+    "note": "C137 recounts the flip-pricing, zero-support projection, re-tying, counting and published-reading checks. It does not make a first-update or obligatory-stage claim, specify a uniform-scale flip count or differentiate through FP16.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 881,
+    "citation_sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "4c8026ca5118ca9a90f53eb2c02f7478a349f60617ea78286172dbcb2959e5b2",
+    "outcome": "NOT_AFFECTED",
+    "note": "H11 addresses exact algebraic coordinate and gauge transforms and their separate parity tests; neither erratum changes that subject. It does not prescribe a first-update move or a cap on sign changes.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 881,
+    "citation_sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "d1ee5f66e0b39ac39b77a4a4d7500760401343cf4938d63fae49bbb8cd096341",
+    "outcome": "NOT_AFFECTED",
+    "note": "H11 addresses exact algebraic coordinate and gauge transforms and their separate parity tests; neither erratum changes that subject. It does not prescribe a first-update move or a cap on sign changes.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1110,
+    "citation_sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "439a5f4c48ce255ef632e6a8dfb000a90e229f769b9cdb6f2cad548872e060ea",
+    "outcome": "NOT_AFFECTED",
+    "note": "C124 records the capacity experiment design and counting/statistical controls, not a guarantee of movement in any optimizer, a common-scale flip norm, or a mandatory scale-only stage.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1110,
+    "citation_sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "6d14382fc5eb53f124ae3c32a917d0ceeb55fe335f8057064116c62f147d646e",
+    "outcome": "NOT_AFFECTED",
+    "note": "C124 records the capacity experiment design and counting/statistical controls, not a guarantee of movement in any optimizer, a common-scale flip norm, or a mandatory scale-only stage.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-comparison.md",
+    "erratum_line": 155,
+    "erratum_sha256": "307fbd327e7822a4a4e5507295c30c65d060c139b7bc97fac5cf135e818c6ed1",
+    "via": [
+      "docs/research/batch-8-comparison.md",
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "005172e1e162efb2ccfe848ca061289dbc9f7a940f61b36952f4f8b4202e140b",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the two-harness gap as three benchmarks, or only BFCL and HumanEval+ as open.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-comparison.md",
+    "erratum_line": 147,
+    "erratum_sha256": "5d0c732af3b717260ca935695ccd2bc59db7f00a37b6adc5f48740cd68735d49",
+    "via": [
+      "docs/research/batch-8-comparison.md",
+      "docs/research/batch-8-findings.md",
+      "docs/research/batch-8-second-reviewer.md"
+    ],
+    "review_scope_sha256": "d0ac59b535fb91a841311ef4d65d9ab5b58fa272c58e440bf8780bb8deabcc42",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state six benchmarks agreeing within 1.5 points, a displacement growth other than 13.4% to 29.4%, the 0.8B study's 14% as sign reversals, or the batch-8 filing notes.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 324,
+    "erratum_sha256": "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "780cb119dac259bc3ef368c2a8f315d9b46baad722972256f89dedc04bc4d6bd",
+    "outcome": "NOT_AFFECTED",
+    "note": "P3 records a measured compensating-start proxy and planned comparison; it does not claim the BWLA/ternary 32B versus 1.7B contrast holds size fixed.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 313,
+    "erratum_sha256": "b2dc5cc6ba9ae1db2e8d984adc4c0836d96a489554c78fce63d79e51f7510586",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "3fd01c09ff97d31475df7939b6048abb3e67640392c0ccb85e7b7297de28ea62",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the two-harness gap as BFCL, IFEval and HumanEval+ alone.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 318,
+    "erratum_sha256": "c8ac362e7ca6086688fbc3de2023ad07c75b10bade0bffc5ccb3a0d5e44c9868",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "4a485ed256841677eef101b2991773c5c547f25928a4d03ba6d729c48406bf41",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the released file's small-weight signs as re-chosen by training or free to re-choose, or the 74%-to-76% raise resting on that reading.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 310,
+    "erratum_sha256": "e480e3c98291bc6b3a98f3d7bb43fa1fba3b5ff0ff6843bad13ea72f3bde1400",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "b07c796e78921be7a874fd7c4753bda66e7c0edf235ca5d8e6fe9bee860d4b2f",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state six benchmarks agreeing within 1.5 points or a displacement growth other than 13.4% to 29.4%.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 64,
+    "erratum_sha256": "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "058f14cd53a2521a1880cd4b553b64612be11a440704e1c362c8ebab14073f5d",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the unclipped flip price as the legal-scale cost.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 187,
+    "erratum_sha256": "ccf0a37591d3c658705993b55115f32c681de2523da485894097998ddf6522f3",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "53c6216270a1c0e351c2f3235ce34a0dffb751e7f950d3439c4acaa92140bb73",
+    "outcome": "NOT_AFFECTED",
+    "note": "P3 summarises batch 9 on straight-through training, the cage, the sign budget and scale-only training; it does not state that the two parent-start methods move from the first step.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "601dfa175bc8ff11f54d6e0763c91e9a66b454395efd1843be31940c3d0a7877",
+    "outcome": "CORRECTED",
+    "note": "P3 states equal-magnitude geometry and legal-forward movement conditionally; it does not treat a scale cap as an unconditional update or first-stage mandate.",
+    "quote": "the fixed-norm closing cage guarantees equal magnitudes at closure and its radius remains a trained choice; a sign budget can cap sign changes while every decoded forward uses legal signs and finite nonnegative FP16 scales, without guaranteeing a change"
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 178,
+    "erratum_sha256": "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b",
+    "via": [
+      "docs/research/batch-9-comparison.md",
+      "docs/research/batch-9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "c36d531aa6cff81334ac345efec55f5186979fa1fc2342176ba43a92c28d54dd",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 393,
+    "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "1849aebdc3564e1604634ba159e13ae3d2a5ce7d08f361b1c3de64795f1835d1",
+    "outcome": "NOT_AFFECTED",
+    "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 399,
+    "erratum_sha256": "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "b6e0f2a51801b3ccabb18d27cf38f1b8b877afc3609b6f863bef7690dc90f9f1",
+    "outcome": "CORRECTED",
+    "note": "P3 now makes the movement possibility and crossing-time assumption explicit; the reported measured proxy comparison is separate.",
+    "quote": "only scales may change before a crossing, and the illustrative crossing time assumes a constant nonzero opposing increment"
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 409,
+    "erratum_sha256": "38bc459355dbaba6a22924357be0faa206527605ee68c7db1398ef3921f13549",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "9254abb7806e8e26d08385b020ce4098be70c0a1e1c8fdd067ab4c0cb18392a3",
+    "outcome": "NOT_AFFECTED",
+    "note": "P3 summarises batch 9 on straight-through training, the cage, the sign budget and scale-only training; it does not state SDQ-LLM's stored rate.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 387,
+    "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "bf0dafe08a48fbf0f06672d6b4f59fbd8200bd2c391f1a3be88c566bc844a243",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the one-neuron isolated-solutions result as a finding about many-layer models, the released file as a trained sign pattern, or the 76%-to-78% raise resting on it.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "f393093d20da680771364454463b2e8532416463729bcc398eb431a100af5b2b",
+    "outcome": "CORRECTED",
+    "note": "P3 directly qualifies the previously categorical movement, legal-forward and stage-order claims, preserving the actual comparisons.",
+    "quote": "a sign budget can cap sign changes while every decoded forward uses legal signs and finite nonnegative FP16 scales, without guaranteeing a change; scale-only training from a strict released file is an exact admissible start or control, not a compulsory first stage"
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 381,
+    "erratum_sha256": "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "4fe208c318e8618d41a6ce0961e2a0cfc077fb0220e18c7e37d5c09b17e37c9b",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state 0.46 bits or 89% in the section 4D counting argument.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 375,
+    "erratum_sha256": "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "6629f1573ac3332f46e73be8022ae67be42e893866b9e33deea3cfd8473b0237",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state that Spectra's two-to-three-level gap shrinks with size, or the opening timing of RaBiT v3, PBBQ and arXiv 2611.01564.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 405,
+    "erratum_sha256": "f553f90f96e40e920567c994544b265e287a16b4623f023930648bfec7a32c5f",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "73cb4459192b65759984a1472917a13cd59d44a13b75535d31ab495f13b1e8f4",
+    "outcome": "CORRECTED",
+    "note": "P3 states the corrected view: scales only may change before a crossing, and the crossing time is illustrative and must be measured.",
+    "quote": "only scales may change before a crossing, and the illustrative crossing time assumes a constant nonzero opposing increment (actual changes and time must be measured)"
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-second-reviewer.md",
+    "erratum_line": 648,
+    "erratum_sha256": "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920",
+    "via": [
+      "docs/research/batch-9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "367525f0e00dc56587cddcae7bf7a643c088900325a08fa5df63dbf556c566b5",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state AF1's Gemma3-4B-it ratio.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 27,
+    "citation_sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-completion-23.md",
+    "erratum_line": 21,
+    "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "8b594702ca1479aa01b6079c84bed212bacd7e5e0f6232587d605445140b9169",
+    "outcome": "CORRECTED",
+    "note": "P3 now expressly limits the cap to an upper bound and denies guaranteed accepted movement, matching the older cross-record correction; the norm-count example is not asserted.",
+    "quote": "a sign budget can cap sign changes while every decoded forward uses legal signs and finite nonnegative FP16 scales, without guaranteeing a change"
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1122,
+    "citation_sha256": "6caed0069a8f8a19b1803b5f69ecf97b4874abab264a18fadbe030fcd14901f3",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "e1c7419347f5f6d9fdb8855908b419e2b075c2e47a66ccb79abfaccc687a25a3",
+    "outcome": "NOT_AFFECTED",
+    "note": "C136 records historical reading follow-up and explicit primary-file and figure limitations. These errata qualify optimization interpretations, not the stated reading coverage.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1122,
+    "citation_sha256": "6caed0069a8f8a19b1803b5f69ecf97b4874abab264a18fadbe030fcd14901f3",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "40e62c292be1d4d6f24d7cd38eb13e307ee9254b05641257f1a139567547d4bc",
+    "outcome": "NOT_AFFECTED",
+    "note": "C136 records historical reading follow-up and explicit primary-file and figure limitations. These errata qualify optimization interpretations, not the stated reading coverage.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 889,
+    "citation_sha256": "74e65fa69110392d1caed6d86c0bb0b73309f00eca52b2b92c35a9bb3052eeec",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "5eb086b7d62988d7124aa42106e00c868577554a5ccc56b9b296481314566536",
+    "outcome": "CORRECTED",
+    "note": "H20 expressly allows a discrete closed-cage corner jump without a continuous feasible path, and separately requires a legal FP16 cap.",
+    "quote": "a discrete trial step followed by nearest-point projection can flip a sign when the trial coordinate crosses zero"
+  },
+  {
+    "file": "PLAN.md",
+    "line": 889,
+    "citation_sha256": "74e65fa69110392d1caed6d86c0bb0b73309f00eca52b2b92c35a9bb3052eeec",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "eb3330e120756933ce15c92c63f92ba42a1d154d6230600ea632182ec2fc3813",
+    "outcome": "CORRECTED",
+    "note": "H20 distinguishes equal-magnitude closing geometry from legal strict storage and keeps the no-convergence and actual-check conditions.",
+    "quote": "with the legal FP16 cap and its radius chosen before strict closure is declared"
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1101,
+    "citation_sha256": "891f1ce582974ae596a26664e5d0726ffb5501b35057b66fdb706f68182b996c",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "e1c7419347f5f6d9fdb8855908b419e2b075c2e47a66ccb79abfaccc687a25a3",
+    "outcome": "CORRECTED",
+    "note": "C111 retains a separate-scale latent margin as a setting and expressly requires both it and the backward rule to be settled, rather than removing the margin consideration.",
+    "quote": "with the sign latent's margin as a free setting"
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1101,
+    "citation_sha256": "891f1ce582974ae596a26664e5d0726ffb5501b35057b66fdb706f68182b996c",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "40e62c292be1d4d6f24d7cd38eb13e307ee9254b05641257f1a139567547d4bc",
+    "outcome": "NOT_AFFECTED",
+    "note": "C111 sets the margin and backward-rule choice for a future specification. It does not prescribe a universal first step, infer a displacement count, or claim the derivative through discrete rounding is exact.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 36,
+    "citation_sha256": "8b8657c497a48c1d9fae44d1352ac1a772f6ab09721b0a12b65b857a4a06d576",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "601dfa175bc8ff11f54d6e0763c91e9a66b454395efd1843be31940c3d0a7877",
+    "outcome": "NOT_AFFECTED",
+    "note": "U2 reports measured proxy retention, Spectra task results, expressivity and isolated-sign-solution studies. The new errata change neither those results nor their scope; U2 states no movement guarantee or universal flip norm.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 36,
+    "citation_sha256": "8b8657c497a48c1d9fae44d1352ac1a772f6ab09721b0a12b65b857a4a06d576",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "f393093d20da680771364454463b2e8532416463729bcc398eb431a100af5b2b",
+    "outcome": "NOT_AFFECTED",
+    "note": "U2 reports measured proxy retention, Spectra task results, expressivity and isolated-sign-solution studies. The new errata change neither those results nor their scope; U2 states no movement guarantee or universal flip norm.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 38,
+    "citation_sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "16b5d674bc979910f49b83a6028423acd2943a9dc8e7013349a33ec752cb5e81",
+    "outcome": "NOT_AFFECTED",
+    "note": "U4 treats released scale and sign statistics as compatible mechanisms, not identification of a training procedure; it cites Batch 9 for published factorization and scale encodings, not a sign-cap or first-update guarantee.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 38,
+    "citation_sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "cdf7a37f4ff9bee4a9108c4778559e90ed35c1dfa7220be7ce756b4366230c41",
+    "outcome": "NOT_AFFECTED",
+    "note": "U4 treats released scale and sign statistics as compatible mechanisms, not identification of a training procedure; it cites Batch 9 for published factorization and scale encodings, not a sign-cap or first-update guarantee.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1111,
+    "citation_sha256": "9f9facb87191bc1ca758cde16dd97a0fbc9c13a5e95995d68a68d9dc0c778a5b",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "e1c7419347f5f6d9fdb8855908b419e2b075c2e47a66ccb79abfaccc687a25a3",
+    "outcome": "NOT_AFFECTED",
+    "note": "C125 records which literature was read and where unfinished sources move. The new errata do not change these historical reading counts or source identities.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1111,
+    "citation_sha256": "9f9facb87191bc1ca758cde16dd97a0fbc9c13a5e95995d68a68d9dc0c778a5b",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "40e62c292be1d4d6f24d7cd38eb13e307ee9254b05641257f1a139567547d4bc",
+    "outcome": "NOT_AFFECTED",
+    "note": "C125 records which literature was read and where unfinished sources move. The new errata do not change these historical reading counts or source identities.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1121,
+    "citation_sha256": "aafeb1edd5d6725a809ee2828e91d461055d37b0c4ac8477b3c6f10b2a827af7",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "e1c7419347f5f6d9fdb8855908b419e2b075c2e47a66ccb79abfaccc687a25a3",
+    "outcome": "NOT_AFFECTED",
+    "note": "C135 records the three-part research brief. A request to check first updates is not an assertion that the method guarantees an update, and no training policy is imposed by this row.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1121,
+    "citation_sha256": "aafeb1edd5d6725a809ee2828e91d461055d37b0c4ac8477b3c6f10b2a827af7",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "40e62c292be1d4d6f24d7cd38eb13e307ee9254b05641257f1a139567547d4bc",
+    "outcome": "NOT_AFFECTED",
+    "note": "C135 records the three-part research brief. A request to check first updates is not an assertion that the method guarantees an update, and no training policy is imposed by this row.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1029,
+    "citation_sha256": "ad2e49f0d9e91071be3855bb0412d4bd8e313ddc491d8b0725ff08255c5fae4c",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "c9e7b46df6f90d94a4ff2c5bc7491a38a54f3979aeab9b0035b68c761ef5eaa2",
+    "outcome": "NOT_AFFECTED",
+    "note": "C41 records the S36 reading provenance and explicitly remains open on immutable notebook coverage. Neither new erratum certifies the unread material.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1029,
+    "citation_sha256": "ad2e49f0d9e91071be3855bb0412d4bd8e313ddc491d8b0725ff08255c5fae4c",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "efa7002b8ee9a0c0785208fc59d9767629f6f9d3ec810f98a972af9e8087c11e",
+    "outcome": "NOT_AFFECTED",
+    "note": "C41 records the S36 reading provenance and explicitly remains open on immutable notebook coverage. Neither new erratum certifies the unread material.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1118,
+    "citation_sha256": "b3360fd9b6425cb7c20ded11c0b20e8e588c5b75c417375871c69bed4d7ce1a1",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "e1c7419347f5f6d9fdb8855908b419e2b075c2e47a66ccb79abfaccc687a25a3",
+    "outcome": "NOT_AFFECTED",
+    "note": "C132 distinguishes RaBiT and NanoQuant implementations from Boole and expressly leaves its actual scale-production mechanism unidentified. The strict sign-budget claims and continuous-scale derivative are not asserted here.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 1118,
+    "citation_sha256": "b3360fd9b6425cb7c20ded11c0b20e8e588c5b75c417375871c69bed4d7ce1a1",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "40e62c292be1d4d6f24d7cd38eb13e307ee9254b05641257f1a139567547d4bc",
+    "outcome": "NOT_AFFECTED",
+    "note": "C132 distinguishes RaBiT and NanoQuant implementations from Boole and expressly leaves its actual scale-production mechanism unidentified. The strict sign-budget claims and continuous-scale derivative are not asserted here.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 878,
+    "citation_sha256": "b8e6dc7b6b13d35916427a37100d202f2d0ea36677ccb5ff417e8dbd76281d0c",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "7105d71b53df9d45f966d7b5c067cbcc4c691ad5a92b235c6603198d242ccd3e",
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 cites the Batch 9 measured NanoQuant compensation result. It concerns a candidate migration and compensation hypothesis, not a guarantee that a smooth map is format-exact or moves every weight at every update.",
+    "quote": ""
+  },
+  {
+    "file": "PLAN.md",
+    "line": 878,
+    "citation_sha256": "b8e6dc7b6b13d35916427a37100d202f2d0ea36677ccb5ff417e8dbd76281d0c",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "07452cf884e8a2e5c55b409efb1bf22293c26deb94c9a33f81e20965a1531515",
+    "outcome": "NOT_AFFECTED",
+    "note": "H8 cites the Batch 9 measured NanoQuant compensation result. It concerns a candidate migration and compensation hypothesis, not a guarantee that a smooth map is format-exact or moves every weight at every update.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 55,
+    "citation_sha256": "0300d2202f2bdbaa85f9bf6cd18f7e1f95c9dcbda1f2347ad7cfe7fa6bfaeedc",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "61a36f933b313392864760f377acf8ee1083b28865ef6414554cf6976c418772",
+    "outcome": "NOT_AFFECTED",
+    "note": "This is the dated record of the original brief and what the two reviewers reported agreeing on. Its first-update and exact-endpoint wording specifies questions to check, not a current guarantee; the corrected scientific interpretation is separate from the historical agreement.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 55,
+    "citation_sha256": "0300d2202f2bdbaa85f9bf6cd18f7e1f95c9dcbda1f2347ad7cfe7fa6bfaeedc",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "5e408edbdf8d7403a2da2c2641fae7ab8fafbdea2290e74adf50d5078b4ed4c6",
+    "outcome": "NOT_AFFECTED",
+    "note": "This is the dated record of the original brief and what the two reviewers reported agreeing on. Its first-update and exact-endpoint wording specifies questions to check, not a current guarantee; the corrected scientific interpretation is separate from the historical agreement.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 59,
+    "citation_sha256": "2b9d8ee654e6e2ce621c985828d065fdec54295a661c168c05d88603fe458934",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "61a36f933b313392864760f377acf8ee1083b28865ef6414554cf6976c418772",
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive row records the return form and no-model-job restriction, including actual synthetic checks, not guaranteed optimizer movement or first-stage order.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 59,
+    "citation_sha256": "2b9d8ee654e6e2ce621c985828d065fdec54295a661c168c05d88603fe458934",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "5e408edbdf8d7403a2da2c2641fae7ab8fafbdea2290e74adf50d5078b4ed4c6",
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive row records the return form and no-model-job restriction, including actual synthetic checks, not guaranteed optimizer movement or first-stage order.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 56,
+    "citation_sha256": "6b31e73e0bb2d33d20d4861b996881391a6963260aae95c7693ee922ab1fcb5e",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "61a36f933b313392864760f377acf8ee1083b28865ef6414554cf6976c418772",
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive row records factorization/rotation reading scope and specific verified historical reading claims. It neither prescribes an optimizer stage order nor asserts that every legal sign-capped forward moves.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 56,
+    "citation_sha256": "6b31e73e0bb2d33d20d4861b996881391a6963260aae95c7693ee922ab1fcb5e",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "5e408edbdf8d7403a2da2c2641fae7ab8fafbdea2290e74adf50d5078b4ed4c6",
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive row records factorization/rotation reading scope and specific verified historical reading claims. It neither prescribes an optimizer stage order nor asserts that every legal sign-capped forward moves.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 57,
+    "citation_sha256": "9ca8abb5b0e67098409bee5d44501d45ca5d763c6dcb86f8098f674ba198c4c0",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "61a36f933b313392864760f377acf8ee1083b28865ef6414554cf6976c418772",
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive row records the capacity task, historical counting comparison and odds unchanged. Neither new training-method erratum changes the counting experiment or historical forecast.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 57,
+    "citation_sha256": "9ca8abb5b0e67098409bee5d44501d45ca5d763c6dcb86f8098f674ba198c4c0",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "5e408edbdf8d7403a2da2c2641fae7ab8fafbdea2290e74adf50d5078b4ed4c6",
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive row records the capacity task, historical counting comparison and odds unchanged. Neither new training-method erratum changes the counting experiment or historical forecast.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 58,
+    "citation_sha256": "baafda7d2b7f7552002f4358bedcd20957b852f1f036e8ed0f206eebb527f419",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "61a36f933b313392864760f377acf8ee1083b28865ef6414554cf6976c418772",
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive row records the unmet original reading standard and explicitly partial source reads. The errata correct technical scope, not past primary-source coverage.",
+    "quote": ""
+  },
+  {
+    "file": "docs/directive-ledger.md",
+    "line": 58,
+    "citation_sha256": "baafda7d2b7f7552002f4358bedcd20957b852f1f036e8ed0f206eebb527f419",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "5e408edbdf8d7403a2da2c2641fae7ab8fafbdea2290e74adf50d5078b4ed4c6",
+    "outcome": "NOT_AFFECTED",
+    "note": "This directive row records the unmet original reading standard and explicitly partial source reads. The errata correct technical scope, not past primary-source coverage.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 41,
+    "citation_sha256": "25618ccc7a348b40da23c3ce2685045bd49f75213b78530070b8d90aa25b1748",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 64,
+    "erratum_sha256": "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "cdb78f7f292092464adab16972642ba27dfaa19392dc76c4ecda62127ccea674",
+    "outcome": "NOT_AFFECTED",
+    "note": "I33's flips are priced on a local reconstruction and accepted on the global loss, and it notes that pricing is exact only for a quadratic; it states no unclipped flip-price formula as the legal-scale cost.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 41,
+    "citation_sha256": "25618ccc7a348b40da23c3ce2685045bd49f75213b78530070b8d90aa25b1748",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 187,
+    "erratum_sha256": "ccf0a37591d3c658705993b55115f32c681de2523da485894097998ddf6522f3",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "3ed567e000e79c52d88d39cac4e65fa1a52163b43c947c3e438d61439ac147e6",
+    "outcome": "CORRECTED",
+    "note": "I33 records the reviewers' paper checks without claiming guaranteed first movement, matching the erratum's correction to the earlier parent-start summary.",
+    "quote": "they do not establish that the first update always moves it"
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 41,
+    "citation_sha256": "25618ccc7a348b40da23c3ce2685045bd49f75213b78530070b8d90aa25b1748",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "2f32a2445ab30207b242d130557e8d7d83b635d394ab583c65c14f8d1753f25e",
+    "outcome": "CORRECTED",
+    "note": "I33 now records the checks as evidence about conditions of movement, not a proof of every first update.",
+    "quote": "they do not establish that the first update always moves it"
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 41,
+    "citation_sha256": "25618ccc7a348b40da23c3ce2685045bd49f75213b78530070b8d90aa25b1748",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 178,
+    "erratum_sha256": "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "c15a2d0e84eaa749d2885862a29dda6f8a74454976e384cef5e145b254e4731c",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 38,
+    "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "a83483294c00d582791cbdd7cbeb8653e2bd900094cfef2ee8fcdc07b11916fe",
+    "outcome": "NOT_AFFECTED",
+    "note": "I30 already qualifies the blend by differing latent/rounding, a changing blend, and no guaranteed update; these new errata cover sign budget, smooth map, clipped map and separate scale, rather than the blend erratum at findings 393.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 38,
+    "citation_sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "bd7f95c80b7fab800489f372bcc63f9c083547cede7c638d358de5cea43ba776",
+    "outcome": "NOT_AFFECTED",
+    "note": "I30 already qualifies the blend by differing latent/rounding, a changing blend, and no guaranteed update; these new errata cover sign budget, smooth map, clipped map and separate scale, rather than the blend erratum at findings 393.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 45,
+    "citation_sha256": "3c69e17ab208597299dcac8bab09c4e03a6c98181a82feda51cde022b6ac84b5",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "a83483294c00d582791cbdd7cbeb8653e2bd900094cfef2ee8fcdc07b11916fe",
+    "outcome": "NOT_AFFECTED",
+    "note": "I37 concerns exact within-head value/output symmetry and its deployment; it asserts no capped update guarantee, latent crossing time, or general fixed-scale displacement.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 45,
+    "citation_sha256": "3c69e17ab208597299dcac8bab09c4e03a6c98181a82feda51cde022b6ac84b5",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "bd7f95c80b7fab800489f372bcc63f9c083547cede7c638d358de5cea43ba776",
+    "outcome": "NOT_AFFECTED",
+    "note": "I37 concerns exact within-head value/output symmetry and its deployment; it asserts no capped update guarantee, latent crossing time, or general fixed-scale displacement.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 64,
+    "erratum_sha256": "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "8caff3fe8e25f73757aa582ae09f43dbe44222493af0532d0dcba4137619d829",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the unclipped flip price as the legal-scale cost.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 187,
+    "erratum_sha256": "ccf0a37591d3c658705993b55115f32c681de2523da485894097998ddf6522f3",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "402d897db2a2548b2df8baf2990279951a365a2720550343ceefab7b8f115a61",
+    "outcome": "NOT_AFFECTED",
+    "note": "I32 concerns the chosen latent margin and continuous scale derivative before rounding, not a guarantee that the two parent-start methods move from the first step.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "a83483294c00d582791cbdd7cbeb8653e2bd900094cfef2ee8fcdc07b11916fe",
+    "outcome": "CORRECTED",
+    "note": "I32 corrects the derivative scope and explicitly keeps the margin as a declared optimizer setting; Boole compatibility is not identification of training.",
+    "quote": "the continuous scale before FP16 rounding has the signed-gradient sum"
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 178,
+    "erratum_sha256": "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b",
+    "via": [
+      "docs/research/batch-9-comparison.md",
+      "docs/research/batch-9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "91eed7d7acb5aa90ad8d63947695693c821e744969ea54ee862523d8ff9ef60d",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the backwards first-order flip condition, section 4C's projection without its zero-support branch (corrected under N15-06), the distance bound as n c^2 - r^2 unsquared, the 1.22/2.12 figures, the tied-matrix wording as the findings' (it is PLAN H11's), or the batch-9 filing note.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 393,
+    "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "78f4550e04574e7757b97f8f6556ea07629d0a53cf382dc5af704845866dfefd",
+    "outcome": "NOT_AFFECTED",
+    "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 399,
+    "erratum_sha256": "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "231827dc91e3194d6d3ba096ccc6a2a3900870393a2a8b5c5c3f70d53832d770",
+    "outcome": "NOT_AFFECTED",
+    "note": "I32 registers the independent continuous scale derivative before FP16 rounding and a declared latent margin; it does not require the gradient to be nonzero or change the deployed scale cell.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 409,
+    "erratum_sha256": "38bc459355dbaba6a22924357be0faa206527605ee68c7db1398ef3921f13549",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "ed058a2be8d1b3b9502476427c7edddbd5b9ddde49e0c862ef5629fd62c6c5dc",
+    "outcome": "NOT_AFFECTED",
+    "note": "I32 records the separate trained scale; it does not state SDQ-LLM's stored rate.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 387,
+    "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "3809883d448ce1532831b6fbc138b4ac52ca49a614f828b6c2727e3f3e34f2e9",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the one-neuron isolated-solutions result as a finding about many-layer models, the released file as a trained sign pattern, or the 76%-to-78% raise resting on it.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "bd7f95c80b7fab800489f372bcc63f9c083547cede7c638d358de5cea43ba776",
+    "outcome": "CORRECTED",
+    "note": "I32 narrows the exact signed-gradient sum to the continuous scale prior to rounding; no universal move is inferred.",
+    "quote": "the continuous scale before FP16 rounding has the signed-gradient sum"
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 381,
+    "erratum_sha256": "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "29ed2487a1c3425a977d353b52090e33bbbb7aea7c643b50590974db193f8ca7",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state 0.46 bits or 89% in the section 4D counting argument.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 375,
+    "erratum_sha256": "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "b50e304f1366aa70af5e54184e78f9b89d10d0a57ed6c080c011882e8a6c6f18",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state that Spectra's two-to-three-level gap shrinks with size, or the opening timing of RaBiT v3, PBBQ and arXiv 2611.01564.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 405,
+    "erratum_sha256": "f553f90f96e40e920567c994544b265e287a16b4623f023930648bfec7a32c5f",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "6f20959113c81715eb46a1157eeaa6d20ad75fdb97ef4acde3cf08abfc28fb38",
+    "outcome": "NOT_AFFECTED",
+    "note": "I32 records the separate trained scale; it does not state that scales change before a guaranteed wave of sign crossings.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-second-reviewer.md",
+    "erratum_line": 648,
+    "erratum_sha256": "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920",
+    "via": [
+      "docs/research/batch-9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "204dabae0835660b4190e7eb21bc9c9f27d597997e5ee321f3f87de7cb2feb9c",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state AF1's Gemma3-4B-it ratio.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 40,
+    "citation_sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-completion-23.md",
+    "erratum_line": 21,
+    "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "f0008bf34ea9639b2cd39c79561a1d3a6929dc8fda216f8d9d94f54a9be7a582",
+    "outcome": "NOT_AFFECTED",
+    "note": "I32 distinguishes separately trained scale and latent margin; no assertion that a sign cap guarantees deployment movement or equal-magnitude norm conversion.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-12-recovery-comparison.md",
+    "erratum_line": 114,
+    "erratum_sha256": "ce2f2dd525b2c33b55758cae380c36c89717ef9708fca0f6a0d147fd13f6b481",
+    "via": [
+      "docs/research/batch-12-recovery-comparison.md",
+      "docs/research/batch-12-recovery-second-reviewer.md"
+    ],
+    "review_scope_sha256": "971f423a179bdaa7c62abc6f7f29ba31db118f732d2406a660c18f6ab7cb4625",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the recovery comparison's line-85 accuracy statement or the addendum's filing notes.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-13-comparison.md",
+    "erratum_line": 212,
+    "erratum_sha256": "504d49769299112234a5aa5a8e6c688b230acf7adda13eae08235793926ed1df",
+    "via": [
+      "docs/research/batch-13-comparison.md"
+    ],
+    "review_scope_sha256": "f6bc936d29fc1279b002c13fc64f7ddc1c24341da2c28b96a83c40522347218f",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the batch-13 header reader as ready for use.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-13-comparison.md",
+    "erratum_line": 204,
+    "erratum_sha256": "ba0c79a83b83b8acdbc0cb7660ed02665f0011a174a9e8eee27ab93b4cd2696a",
+    "via": [
+      "docs/research/batch-13-comparison.md",
+      "docs/research/batch-13-findings.md",
+      "docs/research/batch-13-second-reviewer.md"
+    ],
+    "review_scope_sha256": "3c9428f95a58cc68e413becc0274b9f339f7f21bdf9db1c1da73eeeb6970dbec",
+    "outcome": "CORRECTED",
+    "note": "I13 gives table S5 as a 0.13B run and says the guide's 370M pilot does not contradict it, as the erratum corrects.",
+    "quote": "a different model from table S5's 0.13B run, so the two do not contradict each other"
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-13-findings.md",
+    "erratum_line": 317,
+    "erratum_sha256": "bd9907cbedf05c8bf30c15ddf36c5da53727ab0159b0ed384d0afb9cd64de887",
+    "via": [
+      "docs/research/batch-13-findings.md"
+    ],
+    "review_scope_sha256": "988c98f75b0128a50004dcc3795f1ebd29f19f06cea20137ff786b015b330805",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the 'other four' list count or the 0.5%/0.113/0.153 clipping figures.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-13-second-reviewer.md",
+    "erratum_line": 336,
+    "erratum_sha256": "09227d765bf40f049f8d37c0da79aa0c2acf96ae594bfc83f29d9c98610be700",
+    "via": [
+      "docs/research/batch-13-second-reviewer.md"
+    ],
+    "review_scope_sha256": "f520236ef1c98a4f60512c1645cbaf157546f6c54c76054f464fb2ac448b385f",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 records sign budgets, PV-Tuning and the flip price; it does not state which exception the archived read_header.py raises on invalid UTF-8.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-13-second-reviewer.md",
+    "erratum_line": 326,
+    "erratum_sha256": "5a99e82baf0cdd2e4ee8a4aeaddfca550f0b486c6317d55a8da1d22ae44fd8c3",
+    "via": [
+      "docs/research/batch-13-second-reviewer.md"
+    ],
+    "review_scope_sha256": "ef9c8026218c975a6ab8ab182116d7d693cda299a960482f8e1568b06c1d601b",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the batch-13 reader's gaps as the consensus-19 erratum listed them, or the reader as safe.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-13-second-reviewer.md",
+    "erratum_line": 321,
+    "erratum_sha256": "e2443d3604df0105807c8c0d414d8e9f6f897cfac65ca10b55c7b25c8a6508a8",
+    "via": [
+      "docs/research/batch-13-second-reviewer.md"
+    ],
+    "review_scope_sha256": "d546b9fa8c0d0a7c3027940bd36d1c8e952ec626e7c9e79012f5c28e9dce8786",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state that the archived read_header.py is a safe header validator.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-comparison.md",
+    "erratum_line": 159,
+    "erratum_sha256": "5ca25e9718dc91bab8752808d4d611d049435114d12cbfed10a2dcda1041da6e",
+    "via": [
+      "docs/research/batch-14-comparison.md",
+      "docs/research/batch-14-second-reviewer.md"
+    ],
+    "review_scope_sha256": "6a0ba9f764b01f9a5acaf0f97402390d351195e01bb6a5d9677d977838fd3b28",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the 'under 2 points' agreement as 70% (strictly under is 69% and 67%), the 1,963 item count, the BitState and 99%-band remarks, or the batch-14 filing notes.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-comparison.md",
+    "erratum_line": 168,
+    "erratum_sha256": "75e7c00b8bc3f14a89552bee6a8eb52e80bb3700a80ad7ae08a05bcdbab9c09c",
+    "via": [
+      "docs/research/batch-14-comparison.md"
+    ],
+    "review_scope_sha256": "7ff26c486bbcb6dcf19ed38ffb9d8c0c7a7732149444c7217e8dc9292845bd1c",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13's 'section 2C' is batch-9-findings' section on budgets; it gives no S191 close-pair table and no pointer to a batch-14 section 2C.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-comparison.md",
+    "erratum_line": 174,
+    "erratum_sha256": "a77f0e5a505294df8f0130a4361d6b368bb7973162657c84652e2dd4f1b69792",
+    "via": [
+      "docs/research/batch-14-comparison.md"
+    ],
+    "review_scope_sha256": "2749a6d89307ec282e30ad81f543a14b480fb6f392d423754be280af41ebdecd",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the copied Qwen gap bands of lines 29 and 30 (86% at 1 to 2 points, 60% under 1; corrected to 85% and 57%).",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-comparison.md",
+    "erratum_line": 36,
+    "erratum_sha256": "c322f490bc0d68d2f0c54e5db03e55493b5398efcda7e1aab92b94c867d0593e",
+    "via": [
+      "docs/research/batch-14-comparison.md"
+    ],
+    "review_scope_sha256": "2a891a705f1355fd97f2f55e867eb784a53a1d5737825327a5cac167d164fcfe",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the 0.37-point packing spread or the 66% to 88% simulation as a measured noise floor or ceiling of S191 or the ruler.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-findings.md",
+    "erratum_line": 253,
+    "erratum_sha256": "03840e2de2701756aa172c6c7058ff093523b8a4a8045d34d698fe328c49cfa2",
+    "via": [
+      "docs/research/batch-14-comparison.md",
+      "docs/research/batch-14-findings.md"
+    ],
+    "review_scope_sha256": "d81d236a1fadd08c877c8395a1bbb84ee03b89c51969038de96f63bb64b57af2",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the floating-point S191 gap bands (Qwen 86% at 1 to 2 points, 60% under 1; corrected to 85% and 57%, Devstral 85% and 56%).",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-findings.md",
+    "erratum_line": 31,
+    "erratum_sha256": "c745ebc2ecc5aba60e9abd9c9f1e78fb664e26077fa4c7f16468a7f07dcab234",
+    "via": [
+      "docs/research/batch-14-findings.md"
+    ],
+    "review_scope_sha256": "edefd1d3510a7e533733bbeb9826eaf0c38e03e3024aba2f45c623418edc0b91",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the 0.37-point packing spread or the 66% to 88% simulation as a measured noise floor or ceiling of S191 or the ruler.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-second-reviewer.md",
+    "erratum_line": 370,
+    "erratum_sha256": "1ae73fba06481c2b9441e318496c81426ab8c29c7482d41366d44299d8e8754e",
+    "via": [
+      "docs/research/batch-14-second-reviewer.md"
+    ],
+    "review_scope_sha256": "7f6e9509e3a33c9cd11040535fe7670d3cae4c755f202ca71b4b0d52354f64df",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the batch-14 reader's gaps as the consensus-19 erratum listed them, line 49's checks as complete, or the reader as safe.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-14-second-reviewer.md",
+    "erratum_line": 365,
+    "erratum_sha256": "fdb3e6e80377e1c63b54b8ef83873c0d32f98686071c31b1aa218e639e438b71",
+    "via": [
+      "docs/research/batch-14-second-reviewer.md"
+    ],
+    "review_scope_sha256": "fdc35abd686502cc93aefccbae6e4f8034cd8185c18d1cf2bd10afbcfc126ef9",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state that the archived model_bytes_audit.py is a safe header validator.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-2-comparison.md",
+    "erratum_line": 69,
+    "erratum_sha256": "dbd36e500cee8fc1f73459e93060263551bfb39d4262afbe7ada6884e3ae15fb",
+    "via": [
+      "docs/research/batch-2-comparison.md",
+      "docs/research/batch-2-second-reviewer.md"
+    ],
+    "review_scope_sha256": "24e9ff6c7ef11d151ee8f7ee23a15f68a003f37b85a728649cbdb243d8d71c3e",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the 49.27 figure as a reported Llama-3-8B result or the batch-2 filing note.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-2-findings.md",
+    "erratum_line": 257,
+    "erratum_sha256": "0aae93f0547ecee2f62d89c27d409c7b2b285dbe856ec2f449e97fe025dcff3a",
+    "via": [
+      "docs/research/batch-2-findings.md"
+    ],
+    "review_scope_sha256": "8d21b54bff9e00023d1d6ee2ee7e749e6470dd98bd4e7f1b555a098462840b16",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state S4 and A4.2 as where the batch-2 corrections' decisions sit.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-2-findings.md",
+    "erratum_line": 262,
+    "erratum_sha256": "79d6b684b080c806146fb23c390fef48c0191aea352d30090d44044b3cc97d58",
+    "via": [
+      "docs/research/batch-2-findings.md"
+    ],
+    "review_scope_sha256": "0f4d24c0b213b8b68a447a8228542faf3a1b77670fb2da22c6ffda7dc2b95bea",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 reports the measured replacement of the 8% differing codes as an intervention; it does not call those codes trained or draw a law over bit widths.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-2-findings.md",
+    "erratum_line": 249,
+    "erratum_sha256": "80d07073b70399451caaa7910c0b3d9bd2abe11abcbf0b4b5aaa6b8563eb9f02",
+    "via": [
+      "docs/research/batch-2-findings.md"
+    ],
+    "review_scope_sha256": "860178513ff51437adce68abfe12281f0a472980d935d7b381c07cfcaf23f5cc",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the released model as level with or above the 1.88-bit model on MBPP (77% corrected to 76%).",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-2-findings.md",
+    "erratum_line": 252,
+    "erratum_sha256": "c5a628fe1e045311f542331c4953fe500c201cad2bdd3e08e67cf3345771a60c",
+    "via": [
+      "docs/research/batch-2-findings.md"
+    ],
+    "review_scope_sha256": "c8ffc3a99c9bec5aa1bb1b473c139f5bdbc6f6b196402733f67bc12ec4770606",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13's fixed-sign passage re-fits the legal scale for pricing a flip; it reads no margin statistic as identifying a required repair and makes no below-chance claim.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-comparison.md",
+    "erratum_line": 155,
+    "erratum_sha256": "307fbd327e7822a4a4e5507295c30c65d060c139b7bc97fac5cf135e818c6ed1",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "776e7022c0f3ee2a1dc0d347dae7b434bcfb7aefd7d495d57ad60c478e8a9095",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the two-harness gap as three benchmarks, or only BFCL and HumanEval+ as open.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-comparison.md",
+    "erratum_line": 147,
+    "erratum_sha256": "5d0c732af3b717260ca935695ccd2bc59db7f00a37b6adc5f48740cd68735d49",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "006204fa0d9891760211bb52d3d1280f27e9b8ad0afeca112bccfdcc260109dd",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state six benchmarks agreeing within 1.5 points, a displacement growth other than 13.4% to 29.4%, the 0.8B study's 14% as sign reversals, or the batch-8 filing notes.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 324,
+    "erratum_sha256": "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "08a3f14c0fc6b395e3c7597c5a1813d69eb5cb2a70f08b35f75b4bc251a138cf",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 cites the PV-Tuning intervention, not the separate signed scale encoding or unmatched-size BWLA observation.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 313,
+    "erratum_sha256": "b2dc5cc6ba9ae1db2e8d984adc4c0836d96a489554c78fce63d79e51f7510586",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "0a89e765a50d1edc79cccf2f7e9dc400341e012d7e70706224ef177c7afe4fb3",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the two-harness gap as BFCL, IFEval and HumanEval+ alone.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 318,
+    "erratum_sha256": "c8ac362e7ca6086688fbc3de2023ad07c75b10bade0bffc5ccb3a0d5e44c9868",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "a6238d1c2b81c08edcc148c13b288d9211911e4d2a124bf8bfd5137e10dd11a4",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 states PV-Tuning's result, the support the erratum keeps; it says nothing of the released file's small-weight signs or the 74%-to-76% raise.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 310,
+    "erratum_sha256": "e480e3c98291bc6b3a98f3d7bb43fa1fba3b5ff0ff6843bad13ea72f3bde1400",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "7ce618bd8f3b92d57ad1c5cc3b98ce95b40fb1ac1d897b355255a108014bb3fa",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state six benchmarks agreeing within 1.5 points or a displacement growth other than 13.4% to 29.4%.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 64,
+    "erratum_sha256": "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "2d9b50e94169f0f709650240d1adbc411e64be7aa0f781d2e27da90dafa968a2",
+    "outcome": "CORRECTED",
+    "note": "I13 gives the flip price under the nonnegative legal scale with the zero-denominator tie rule, and calls the bare ratio the unconstrained relaxation.",
+    "quote": "flipping sign i adds 0.5 (max(0, r)^2 / d - max(0, r')^2 / d')"
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 187,
+    "erratum_sha256": "ccf0a37591d3c658705993b55115f32c681de2523da485894097998ddf6522f3",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "756f2ddbc7e8a515c75b7759013f64931a71f26f15ee822394a85f0fc7ee05be",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 records sign budgets, PV-Tuning and the flip price; it does not state that the two parent-start methods move from the first step.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "3952ca3b7bc0ad4f3efbd69ee675b42068afdcfd209c0fc4959082dfc8e93953",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 bounds how many signs are accepted and prices them under the legal scale; it does not promise a nonempty accepted set, universal first-stage order or a crossing time.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 178,
+    "erratum_sha256": "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b",
+    "via": [
+      "docs/research/batch-9-comparison.md",
+      "docs/research/batch-9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "e865b17d9a9646e1e79ad5158a639a9ff440def98f5d1480206060c981d3a1b4",
+    "outcome": "CORRECTED",
+    "note": "I13 states the corrected first-order condition (s_i g_i > 0).",
+    "quote": "a flip helps to first order only when the gradient has the same sign as the weight (s_i g_i > 0)"
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 393,
+    "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "d0fdb83ef73748a3fca45c4e55c917e085339a7f5d02c50874617b0cf556eab4",
+    "outcome": "NOT_AFFECTED",
+    "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 399,
+    "erratum_sha256": "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "0268ae20b58c2315e325d7aaee246ed24a66f661978ce846eccbd241fd5a4187",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 constrains the sign budget, exact priced costs and FP16 legal grid; it does not require spending the budget or a nonzero change every step.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 409,
+    "erratum_sha256": "38bc459355dbaba6a22924357be0faa206527605ee68c7db1398ef3921f13549",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "3d27df47d21422c8f85fb39dff11413a1a2852798ae9104bf10c98981912f103",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13's 3.16 is a held-out loss in ΣΔ-Sampler, not SDQ-LLM's bits per weight.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 387,
+    "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "d411ba286be6d65a7e45962e697d74f59ad6fef66fd500dd2bb53aec96dad28f",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state the one-neuron isolated-solutions result as a finding about many-layer models, the released file as a trained sign pattern, or the 76%-to-78% raise resting on it.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "a8fc5c0e6bbf45622c1ff81164bcf086cdeec26fdb48c1c7a0e6861bbfb15a2f",
+    "outcome": "CORRECTED",
+    "note": "I13 specifies a capped straight-through implementation rather than defining every sign-budget method as latent crossing. Its exact count cap and tie rule are unchanged.",
+    "quote": "one implementation of a budget is straight-through training with a cap on crossings"
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 381,
+    "erratum_sha256": "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "14ebab517e83ddb121749a27ea4b096da49b6aaca5baa6f92a4b631f9c50ad94",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state 0.46 bits or 89% in the section 4D counting argument.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 375,
+    "erratum_sha256": "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "053d457575517ee5372584ad53806ed689e9dbe7f8f706dc3769e6ef0118e220",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state that Spectra's two-to-three-level gap shrinks with size, or the opening timing of RaBiT v3, PBBQ and arXiv 2611.01564.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 405,
+    "erratum_sha256": "f553f90f96e40e920567c994544b265e287a16b4623f023930648bfec7a32c5f",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "d88cefd8d999594c04af0f2cefb57c542c84bf3a1daa1557f8b2ba58ec260120",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 distinguishes one capped straight-through implementation from the general sign budget and does not assert a wave of crossing or scale changes.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-second-reviewer.md",
+    "erratum_line": 648,
+    "erratum_sha256": "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920",
+    "via": [
+      "docs/research/batch-9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "7c3485b115ffc1ac38453641e282ba52cb1564c5aa8b4f50a4b2f6fbab14276a",
+    "outcome": "NOT_AFFECTED",
+    "note": "Read against this erratum: the line does not state AF1's Gemma3-4B-it ratio.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-completion-23.md",
+    "erratum_line": 17,
+    "erratum_sha256": "1cf62d2a4b1f994b2ccf33852cdaeb3614d3157417e43268fca59650aabcee42",
+    "via": [
+      "docs/research/batch-12-findings.md"
+    ],
+    "review_scope_sha256": "3f54ad76c5b13dad1d310ac0704f147c557e7c2acd51f4d4bb87e07232ac73bd",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 concerns Sigma-Delta and group sign-flip cost, not the Triolet vocabulary or gain-exception claim.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 21,
+    "citation_sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-completion-23.md",
+    "erratum_line": 21,
+    "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "bbb0e8dfe64ef6a1f7413f1a18dfce025946eacff2608f598b56073ddb42294d",
+    "outcome": "NOT_AFFECTED",
+    "note": "I13 treats the sign budget as a cap and explicitly checks group loss, cross terms and legal grid; no unconditional movement or body-wide equal-scale norm claim.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 39,
+    "citation_sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "a83483294c00d582791cbdd7cbeb8653e2bd900094cfef2ee8fcdc07b11916fe",
+    "outcome": "NOT_AFFECTED",
+    "note": "I31 reports the NanoQuant measured compensation ablation and candidate iteration, not a guarantee that sign-capped or scale-only training moves at each update.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 39,
+    "citation_sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "bd7f95c80b7fab800489f372bcc63f9c083547cede7c638d358de5cea43ba776",
+    "outcome": "NOT_AFFECTED",
+    "note": "I31 reports the NanoQuant measured compensation ablation and candidate iteration, not a guarantee that sign-capped or scale-only training moves at each update.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 32,
+    "citation_sha256": "c2d0fce49ea52d8ad64defe53e32c4de3ec2d85de80e2a96eeb802d48307663f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "e2580ef859ab98d660ea997a416e32274854a19c805986ddbd817bd19588f224",
+    "outcome": "CORRECTED",
+    "note": "I24 distinguishes disconnected continuous corners from discrete projected updates and separately requires a legal cap.",
+    "quote": "at fixed positive closed cap continuous motion is impossible, but discrete projected sign jumps or a changed trained radius can move it"
+  },
+  {
+    "file": "docs/ideas.md",
+    "line": 32,
+    "citation_sha256": "c2d0fce49ea52d8ad64defe53e32c4de3ec2d85de80e2a96eeb802d48307663f",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "ad18157cef8aab1f9596a9bbd822d9e5f0cfddcdc48e1f3bdb27a149dd6e6639",
+    "outcome": "CORRECTED",
+    "note": "I24 explicitly separates the exact geometry from a legal FP16 closing scale.",
+    "quote": "a 16-bit scale cannot hold an arbitrary radius, so the closing has to end at a representable cap chosen first"
+  },
+  {
+    "file": "docs/plans/conversion-track.md",
+    "line": 547,
+    "citation_sha256": "2719accbbf2558da56d552883a3e5604bb431cda17f32f63344f1cb0365bce93",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "6ddbc2833063e5d8893dba161dfa276c7fcd48056b989587ca20567063eec484",
+    "outcome": "NOT_AFFECTED",
+    "note": "A4.4 is a prospective paper-and-synthetic acceptance TEST: the zero stationary-teacher gradient and check at the first binding constraint are explicit. The new errata deny unconditional movement and leave this test and its legal endpoint requirement unchanged.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/conversion-track.md",
+    "line": 547,
+    "citation_sha256": "2719accbbf2558da56d552883a3e5604bb431cda17f32f63344f1cb0365bce93",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "3bf7e8c3a9ad99b63a0c61a0a4cb6856478519d0d92386c009af7d35c4196f1e",
+    "outcome": "NOT_AFFECTED",
+    "note": "A4.4 is a prospective paper-and-synthetic acceptance TEST: the zero stationary-teacher gradient and check at the first binding constraint are explicit. The new errata deny unconditional movement and leave this test and its legal endpoint requirement unchanged.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/conversion-track.md",
+    "line": 111,
+    "citation_sha256": "6f3184d8f371d65d6cbcf5416165738d956255c155c4977bfec1c4c5de90fe0e",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "e6ea0d5d4ff0de9704e83363175d31d595bc700424a2253169a9b20e697697c0",
+    "outcome": "NOT_AFFECTED",
+    "note": "The cited statement is the independent-equiprobable-bit counting argument, explicitly not a benchmark bound. No first-update, cage, or separate-scale claim is made.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 14,
+    "citation_sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "3a4cdebb02b17561ccf5ed8fbba72ddb15300c62581b0a06f502569f23e8520d",
+    "outcome": "NOT_AFFECTED",
+    "note": "The line is a general bibliography/routing notice, not a scientific proposition about first updates, legal scale closure, or latent margin.",
+    "quote": ""
+  },
+  {
+    "file": "docs/plans/shared-rules.md",
+    "line": 14,
+    "citation_sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "d66b5aca18bdee460318609149258ea9ea075ed86bd039a43288d05176736ac4",
+    "outcome": "NOT_AFFECTED",
+    "note": "The line is a general bibliography/routing notice, not a scientific proposition about first updates, legal scale closure, or latent margin.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-1-findings.md",
+    "erratum_line": 262,
+    "erratum_sha256": "30c195368dd345050c13db60009598d59a9690bad743d025d6cc31c68b4fd6b9",
+    "via": [
+      "docs/research/batch-1-findings.md"
+    ],
+    "review_scope_sha256": "5e5a2e18cd41a8381acfbda59ca8f52a30dfbdc9277f97f543262c95fcdbf9fd",
+    "outcome": "CORRECTED",
+    "note": "The premise required to extrapolate the binary start result is expressly unknown.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-1-findings.md",
+    "erratum_line": 267,
+    "erratum_sha256": "b6093ad027a698b10b807910a14cf11fc3d96f4e77ea5bb8b29857b3fe3919d2",
+    "via": [
+      "docs/research/batch-1-findings.md"
+    ],
+    "review_scope_sha256": "5a021c16236d5cf08e121e24a257a5d113bdd5580a226c769d39f5e2013ff1f5",
+    "outcome": "CORRECTED",
+    "note": "Combined discussion qualifies the many-layer hypothesis and training history and keeps the joint odds open; no group distribution, universal knowledge or unique scale recipe asserted.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-2-findings.md",
+    "erratum_line": 257,
+    "erratum_sha256": "0aae93f0547ecee2f62d89c27d409c7b2b285dbe856ec2f449e97fe025dcff3a",
+    "via": [
+      "docs/research/batch-2-findings.md"
+    ],
+    "review_scope_sha256": "8f1928e1822b515ccccd86d70483410ca1882a98d6feb1d21c64931c919e9e59",
+    "outcome": "NOT_AFFECTED",
+    "note": "The combined historical forecast paragraph describes sign training and the stated supports, not M1/S4 failure categories or the compensating-start node.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-2-findings.md",
+    "erratum_line": 262,
+    "erratum_sha256": "79d6b684b080c806146fb23c390fef48c0191aea352d30090d44044b3cc97d58",
+    "via": [
+      "docs/research/batch-2-findings.md"
+    ],
+    "review_scope_sha256": "af39f2ffc876747443b158e7375c7d8ad6b376709edb5b1a9c5da0b2b399ac08",
+    "outcome": "CORRECTED",
+    "note": "Combined discussion qualifies the many-layer hypothesis and training history and keeps the joint odds open; no group distribution, universal knowledge or unique scale recipe asserted.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-2-findings.md",
+    "erratum_line": 249,
+    "erratum_sha256": "80d07073b70399451caaa7910c0b3d9bd2abe11abcbf0b4b5aaa6b8563eb9f02",
+    "via": [
+      "docs/research/batch-2-findings.md"
+    ],
+    "review_scope_sha256": "c5c0e7cc8e2f07f6d12770a4f8b01d85a91ed38032d356edc22a3ede7c5d3686",
+    "outcome": "NOT_AFFECTED",
+    "note": "No MBPP retention ratio is quoted in this paragraph.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-2-findings.md",
+    "erratum_line": 252,
+    "erratum_sha256": "c5a628fe1e045311f542331c4953fe500c201cad2bdd3e08e67cf3345771a60c",
+    "via": [
+      "docs/research/batch-2-findings.md"
+    ],
+    "review_scope_sha256": "c72709bd82b7859014e1826f9a5c6ae9d332d2f19001523d35d9cf7486178028",
+    "outcome": "NOT_AFFECTED",
+    "note": "The paragraph does not assign invalidity from below-chance scores or identify a repair from a margin.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-3-findings.md",
+    "erratum_line": 277,
+    "erratum_sha256": "5a597b8bc42249e2e132f07948ac25764e5ac56fc4512b739f99e13034370092",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "review_scope_sha256": "a066613ee233bb85ab04681009c7fd146682b9b02c6c5ac1e5a0fcd3026a57ac",
+    "outcome": "NOT_AFFECTED",
+    "note": "The paragraph does not state the flip-mass scale ratios or use the disputed 65/67 forecast as a newly inferred estimate.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-3-findings.md",
+    "erratum_line": 284,
+    "erratum_sha256": "c148dbae096c2a17cb468f549578b8730b8b19f75f560b0ca10b4c7dbd4f784a",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "review_scope_sha256": "8723929b7d157251539e0e36f724ff622aa7355c63a3fbc74ed9890130086fb5",
+    "outcome": "CORRECTED",
+    "note": "A matching snapshot is not an observed training trajectory.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-3-findings.md",
+    "erratum_line": 294,
+    "erratum_sha256": "c7a50b809e6dcf82cb0a02f39ca1bd9e233d5f77d2ede48e6c9eb114e028ad85",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "review_scope_sha256": "5943f30a1ef0ec886d96741de76cf906e59b82068236fac7d905e3b219e2a30b",
+    "outcome": "NOT_AFFECTED",
+    "note": "Ranked work distinguishes the historical marginal judgments and fixed-sign crossing caution. Its sign budget is a separate empirical mechanism, not a theorem about fractional coordinates or guaranteed flips.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-3-findings.md",
+    "erratum_line": 289,
+    "erratum_sha256": "e7c898fa698e9c72a6fd121c5dbc18d216bce92a0247d39aac721585020524ef",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "review_scope_sha256": "61dd5b273041aee0058d6ab359c1c35e1f0225391409c620c9a73fe39f7c09e7",
+    "outcome": "CORRECTED",
+    "note": "Combined discussion qualifies the many-layer hypothesis and training history and keeps the joint odds open; no group distribution, universal knowledge or unique scale recipe asserted.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-4-comparison.md",
+    "erratum_line": 107,
+    "erratum_sha256": "bf84694f9ecdd7a2225fb7282475c6ef55c4c5a6d47ec045bf1ddea963dd9b3d",
+    "via": [
+      "docs/research/batch-4-comparison.md"
+    ],
+    "review_scope_sha256": "39b249ef8b87870cf7cca1118ec7ca87e5221758ba4bd8fa37fea5324a0dcc7c",
+    "outcome": "NOT_AFFECTED",
+    "note": "No block substitution is interpreted causally, and no algebraic folding is used here.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-4-comparison.md",
+    "erratum_line": 104,
+    "erratum_sha256": "db6b752c1d9effcfd83eb899935e9b99970759f331a303b9de5d495dc62161a2",
+    "via": [
+      "docs/research/batch-4-comparison.md",
+      "docs/research/batch-4-findings.md"
+    ],
+    "review_scope_sha256": "5f5928da8a8490b06459174489200ad756b36c5b6aa79d1bbfa3223e006502f5",
+    "outcome": "NOT_AFFECTED",
+    "note": "No QuEST spread is quoted.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-4-findings.md",
+    "erratum_line": 460,
+    "erratum_sha256": "219576c215c59b9faba3746b64ec664d22f303b51d3cde68968bac9793a81bed",
+    "via": [
+      "docs/research/batch-4-findings.md"
+    ],
+    "review_scope_sha256": "36a3cbf81c50824a3cf831b51f6aa51d520c531e1af60a8fe1121540662f672a",
+    "outcome": "CORRECTED",
+    "note": "This adopts the fingerprint's hypothesis status instead of identifying an original cause.",
+    "quote": "motivating a controlled sign-search hypothesis, not a free-choice guarantee"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-4-findings.md",
+    "erratum_line": 476,
+    "erratum_sha256": "3f5eae4776e10d6d1967a8f220e2c671450ea145dbc76c5861ed3b383cc6feb2",
+    "via": [
+      "docs/research/batch-4-findings.md"
+    ],
+    "review_scope_sha256": "8a03db926b639855d6b889f9b4a960c9fe7dcca54229c9e442e0646de78e5d40",
+    "outcome": "CORRECTED",
+    "note": "Combined discussion qualifies the many-layer hypothesis and training history and keeps the joint odds open; no group distribution, universal knowledge or unique scale recipe asserted.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-4-findings.md",
+    "erratum_line": 449,
+    "erratum_sha256": "50d81f9fd93fc821ed3411ccee5a2521f450b6bc61283fd07159981dc6757e7f",
+    "via": [
+      "docs/research/batch-4-findings.md"
+    ],
+    "review_scope_sha256": "4bcb4d578c670454f53f0673b15cddadd66a6bbdc9fcde24dd6b650008f0b2f6",
+    "outcome": "NOT_AFFECTED",
+    "note": "No larger-teacher trend or QuEST spread is stated.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-4-findings.md",
+    "erratum_line": 453,
+    "erratum_sha256": "cb67df62db9dbe6ff5a93815bc5fe627264ce9b1947506a86f7c3d3ca16a931e",
+    "via": [
+      "docs/research/batch-4-findings.md"
+    ],
+    "review_scope_sha256": "e9cccbb8a7807b51771c94469dda01e57a3664ab0869cafc9e7fc2a55481da78",
+    "outcome": "CORRECTED",
+    "note": "The second paragraph of the erratum treats the historical training interpretations as hypotheses, and the revised line expressly withholds identification of the released history. No finite-precision fold claim is used.",
+    "quote": "whether the released file arose from such training is not identified by its weights"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-4-findings.md",
+    "erratum_line": 471,
+    "erratum_sha256": "e4cc2a8c967a9d85265a9d7cd8ed0975677cbe3027ce28f3489221f92c9775d5",
+    "via": [
+      "docs/research/batch-4-comparison.md",
+      "docs/research/batch-4-findings.md"
+    ],
+    "review_scope_sha256": "6f6148c42794f609c7dbf9f4f11909a147e16cf548c21d574fae2aca44d03693",
+    "outcome": "NOT_AFFECTED",
+    "note": "The paragraph does not establish bit-identical symmetry from real arithmetic.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-4-pair-search-comparison.md",
+    "erratum_line": 88,
+    "erratum_sha256": "34d681f5026a55010765f38899a3b539dc4188ff7df481fadd78a899438a6a4f",
+    "via": [
+      "docs/research/batch-4-pair-search-comparison.md"
+    ],
+    "review_scope_sha256": "c67dae7838c974162f100d2245a879b7699bc9976c50af56d058da1e5e088c65",
+    "outcome": "NOT_AFFECTED",
+    "note": "No block-location result or cause of Boole's score difference is claimed.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-comparison.md",
+    "erratum_line": 155,
+    "erratum_sha256": "307fbd327e7822a4a4e5507295c30c65d060c139b7bc97fac5cf135e818c6ed1",
+    "via": [
+      "docs/research/batch-8-comparison.md",
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "0bb61523e620101dad7756fb2859676caf829b7d596cb2e01c1b7d93c9865295",
+    "outcome": "NOT_AFFECTED",
+    "note": "No list or number of differing benchmark outcomes is quoted.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-comparison.md",
+    "erratum_line": 147,
+    "erratum_sha256": "5d0c732af3b717260ca935695ccd2bc59db7f00a37b6adc5f48740cd68735d49",
+    "via": [
+      "docs/research/batch-8-comparison.md",
+      "docs/research/batch-8-findings.md",
+      "docs/research/batch-8-second-reviewer.md"
+    ],
+    "review_scope_sha256": "edbe8972367e9ff30697c02a16b2ee632508b70c5b623f78a79562ebbac83a3d",
+    "outcome": "NOT_AFFECTED",
+    "note": "No count of agreeing benchmark scores, displacement growth or sign-reversal rate from the ternary 0.8B study is quoted.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 324,
+    "erratum_sha256": "8ddcfc605dffae55cea657fa796ceaeb5b78251f08275a06fd742f268666d424",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "605bb4b4ecbc49ec00a4249299511f8c96ce8a2a0c5a5b7d899d3e2fb4f166a3",
+    "outcome": "NOT_AFFECTED",
+    "note": "The retained and withdrawn forecast supports explicitly concern endpoint sign agreement and PV-Tuning, not the extra signed-scale optimizer identification or unmatched-size BWLA comparison.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 313,
+    "erratum_sha256": "b2dc5cc6ba9ae1db2e8d984adc4c0836d96a489554c78fce63d79e51f7510586",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "16e06cc74f12236a1e3a3d1dcf6ef9b185babeeb7d5d0e848177b39281512ccd",
+    "outcome": "NOT_AFFECTED",
+    "note": "No taskwise share of the 4.09 point gap is claimed.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 318,
+    "erratum_sha256": "c8ac362e7ca6086688fbc3de2023ad07c75b10bade0bffc5ccb3a0d5e44c9868",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "03b85929174651187ea21b59b2e4219985ff990a990d9763c6705addb8acb68c",
+    "outcome": "CORRECTED",
+    "note": "The near-coin signs motivate a controlled hypothesis without identifying free signs or a procedure.",
+    "quote": "motivating a controlled sign-search hypothesis, not a free-choice guarantee"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-8-findings.md",
+    "erratum_line": 310,
+    "erratum_sha256": "e480e3c98291bc6b3a98f3d7bb43fa1fba3b5ff0ff6843bad13ea72f3bde1400",
+    "via": [
+      "docs/research/batch-8-findings.md"
+    ],
+    "review_scope_sha256": "d9f829257536b976fbd09bcd380b499530ebddbc9802690c84cc4e73cfdbfbc0",
+    "outcome": "NOT_AFFECTED",
+    "note": "No benchmark agreement count or displacement magnitude rate is used.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 64,
+    "erratum_sha256": "26dff7222a2c6d2337272ce5fbcb20c05a3ae60d4858b6e843bda2d768855072",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "da258b16aa538406a7291a12eac7668c05c7e36ae43f95a8e3166a9933ab8da0",
+    "outcome": "NOT_AFFECTED",
+    "note": "No covariance projection formula is stated.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 187,
+    "erratum_sha256": "ccf0a37591d3c658705993b55115f32c681de2523da485894097998ddf6522f3",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "817be4bfeafeb3a119a562e9a0b7aaec4d434d3ef2c630d22fcfcc617209459f",
+    "outcome": "NOT_AFFECTED",
+    "note": "The paragraph records the supports and cautions for ranks 1 and 2; it does not state that the two parent-start methods move from the first step.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "1afe6ec4a7d6bc1fd99846ead3d0b45bf7826244c9a8b1d406059786b2f77a94",
+    "outcome": "CORRECTED",
+    "note": "The paragraph directly corrects the obsolete removal of the latent-margin caution and changes no odds.",
+    "quote": "the latent margin is no longer tied to the stored weight magnitude, but remains a declared optimizer setting whose crossing behavior must be tested"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 178,
+    "erratum_sha256": "e44561ca8d1dbf62d6307af1b2c7f4ba6f8cd5b003c41cf5a583f3c992c4e03b",
+    "via": [
+      "docs/research/batch-9-comparison.md",
+      "docs/research/batch-9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "36e2216321ea92cb3d944f91e523b36ba9495afe43deddea15c2bef0ed3a8231",
+    "outcome": "NOT_AFFECTED",
+    "note": "No flip-price sign, cage projection distance, or tied bit-budget figure is stated.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 393,
+    "erratum_sha256": "000e9a020471cb557bc710c6bc96c05e8a2f16017c35f0b756a010b4097024df",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "9aa66947ad0693434400ed93e8f66428a06eb6997633fcb0cf64391e12a1468a",
+    "outcome": "NOT_AFFECTED",
+    "note": "The line does not state that the smooth map moves the stored model from the parent at its first updates, nor that the blend moves the model at every step; it cites batch 9 for other findings.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 399,
+    "erratum_sha256": "296f1237884b6a34dfe94e6bcef9f049def51f9e0a003d8e9156e3949093eb93",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "653853a2708f2b17da5066e049e3fdafe5bd6f8e9221020a5486caa3f2e6294a",
+    "outcome": "CORRECTED",
+    "note": "The historical caution is now explicit that both crossings and scale updates are conditional, not guaranteed.",
+    "quote": "neither a crossing time nor a scale update is guaranteed"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 409,
+    "erratum_sha256": "38bc459355dbaba6a22924357be0faa206527605ee68c7db1398ef3921f13549",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "0d13c69c8b4f85ba8a4e1b927567b14a33d29a06abbfa433c0ed29c9a4c28ff4",
+    "outcome": "NOT_AFFECTED",
+    "note": "The paragraph records the supports and cautions for ranks 1 and 2; it does not state SDQ-LLM's stored rate.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 387,
+    "erratum_sha256": "402a83f71dbf11176adb48e60d9ca313391b4ea3a94d6d8685c3f948b9b486f7",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "8f606c0d5d8a3b53f10f5d2acaa8fe81dbc534a47ddd3680d85255c4e773d15e",
+    "outcome": "CORRECTED",
+    "note": "The next clause explicitly calls the many-layer extrapolation a hypothesis and does not identify the released pattern as trained.",
+    "quote": "which motivates, but does not establish, the many-layer hypothesis"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "c4fa244c462c29d2839a25712a7d2b3030907d85709fb02a370fc0ff7fe60a22",
+    "outcome": "CORRECTED",
+    "note": "The cited paragraph qualifies first-update behavior and preserves the crossing-time caution.",
+    "quote": "neither a crossing time nor a scale update is guaranteed"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 381,
+    "erratum_sha256": "8c6ea118c241fc19578516d34689cd1f7383bdf11f16f6b455c8897fbee6b301",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "1d25ad9fd58a8575f6de5ac0ec83435ba5dbaf5317e578ee37054ba5dda9bfae",
+    "outcome": "NOT_AFFECTED",
+    "note": "No information-bound or raw-bit information fraction is quoted.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 375,
+    "erratum_sha256": "a72a2cb523ab52d216ef9e7df42ed34db6c3ca9906a2358d2ad33d036b377920",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "7701d331bbfcb33b79c9068e7f7d4a34623fa3cbec573ccdf1700d99d2d1c3c0",
+    "outcome": "NOT_AFFECTED",
+    "note": "No Spectra ratios or paper acquisition order claimed.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 405,
+    "erratum_sha256": "f553f90f96e40e920567c994544b265e287a16b4623f023930648bfec7a32c5f",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "40df4a7257f418bdd143f50bf24e32a353ceb580ecde0b744d6af91c327df4a0",
+    "outcome": "CORRECTED",
+    "note": "The paragraph states the corrected view: neither a crossing time nor a scale update is guaranteed.",
+    "quote": "before a sign crossing only scales can change, but neither a crossing time nor a scale update is guaranteed"
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-second-reviewer.md",
+    "erratum_line": 648,
+    "erratum_sha256": "2256dadc3977acdad58ef7bd4d8215cf744e30e3c8f459dc5dbb233ce10b2920",
+    "via": [
+      "docs/research/batch-9-second-reviewer.md"
+    ],
+    "review_scope_sha256": "9f21cd7636d3ced26ec5feccb27dd6a26b107b7ad6dd6815cd9358cf5c2a0fe5",
+    "outcome": "NOT_AFFECTED",
+    "note": "No AF1 Gemma teacher-relative retention is quoted.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-completion-23.md",
+    "erratum_line": 21,
+    "erratum_sha256": "a1fcff20b7fd1b959c9c08715271bac1f7e7047bb6b1f7a27724c12d4e8fe1ab",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "a99c2b2240f4152746f0fa98eb5fb6ed315fec805f5afcb5bb012ccfa3dd99c9",
+    "outcome": "NOT_AFFECTED",
+    "note": "Forecast narrative treats the sign search as a hypothesis, distinguishes latent-margin settings and does not guarantee an update or use an equal-scale displacement conversion.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 19,
+    "citation_sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+    "occurrence": 1,
+    "research": "docs/research/second-reviewer-repair-22.md",
+    "erratum_line": 35,
+    "erratum_sha256": "d1075a70765fab40f23467f3c605cc5928930c2c95d9712d1ca4a7b3d45b450d",
+    "via": [
+      "docs/research/batch-3-findings.md"
+    ],
+    "review_scope_sha256": "1e5eb1ee6d8e9936a0fec3e5ca0a2ebdc46210bb58d993f84f2148f257be2d73",
+    "outcome": "NOT_AFFECTED",
+    "note": "This paragraph withholds a fresh joint probability, refers to the historical I14 on-policy judgment, and distinguishes sign endpoint hypotheses from an identified history. It does not assign the on-policy study unconverted embedding/output or treat it as a strict-format result; its dated forecasts are not changed by the new precision correction.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 11,
+    "citation_sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "c8a3e414301f52d245a2b3d1749e6f31aea0a906353308fcd925c5ca051fdf78",
+    "outcome": "NOT_AFFECTED",
+    "note": "Rank 1 reports the support for sign-and-scale training and withdraws three historical raises; the new local qualifications do not price or restore any raise, claim guaranteed sign changes, or set a uniform scale displacement bound.",
+    "quote": ""
+  },
+  {
+    "file": "docs/ranked-work.md",
+    "line": 21,
+    "citation_sha256": "f728d0435b544d5ce0b98d8e795bf174731585fd911ed31d990ba38c765fab60",
+    "occurrence": 1,
+    "research": "docs/research/batch-4-pair-search-comparison.md",
+    "erratum_line": 88,
+    "erratum_sha256": "34d681f5026a55010765f38899a3b539dc4188ff7df481fadd78a899438a6a4f",
+    "via": [
+      "docs/research/batch-4-pair-search-comparison.md"
+    ],
+    "review_scope_sha256": "75120f9a0118abb44482fa3ee477752cc7dc511a7f2171af429dc3621ae3008e",
+    "outcome": "NOT_AFFECTED",
+    "note": "The line attributes 85.9% and 76.4% to the same publisher run and specifies distinct baseline/projection lineage. It does not locate tool-calling damage, attribute score difference to a fingerprint or assert causation.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 56,
+    "citation_sha256": "14d4450fa39b7da31045b130d751d8acd600a25c303f0a4cfe727c22f8b30497",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "a5d52c1000d340a886b49068597197eeb8153aef6912ba581006fcac32b40983",
+    "outcome": "NOT_AFFECTED",
+    "note": "This queue row describes the two paper checks and the dated reading follow-up; whether a first update moves is the question, not an asserted outcome, and no unread source is certified.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 56,
+    "citation_sha256": "14d4450fa39b7da31045b130d751d8acd600a25c303f0a4cfe727c22f8b30497",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "8701c0b4f58d5675f4fbdbd6756710d1a10090ce4eaeca430fddf7f6002ccb03",
+    "outcome": "NOT_AFFECTED",
+    "note": "This queue row describes the two paper checks and the dated reading follow-up; whether a first update moves is the question, not an asserted outcome, and no unread source is certified.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 88,
+    "citation_sha256": "35944cf9d452ff0ba728fa9912ef0a9c8dc0eda4b9ef458df658084f4c22d7c4",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "964b9c25304d07bb8ffa254ef919e479656959c974449de2d903b2fcb3eb410b",
+    "outcome": "NOT_AFFECTED",
+    "note": "This reading queue entry distinguishes the S36 fine-tuning script and unfinished implementation coverage; it does not claim movement at every step or group-uniform scaling.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 88,
+    "citation_sha256": "35944cf9d452ff0ba728fa9912ef0a9c8dc0eda4b9ef458df658084f4c22d7c4",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "786f732dc171d7090692c24b54f5755a238365a47d9dbd2db8a4ae89a78d7416",
+    "outcome": "NOT_AFFECTED",
+    "note": "This reading queue entry distinguishes the S36 fine-tuning script and unfinished implementation coverage; it does not claim movement at every step or group-uniform scaling.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 58,
+    "citation_sha256": "8b75569b420c37f2a871d3a9f40db5bd6355b21b73185cce78f559d4adf56d19",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "a5d52c1000d340a886b49068597197eeb8153aef6912ba581006fcac32b40983",
+    "outcome": "NOT_AFFECTED",
+    "note": "Queue row C describes the capacity reading and experimental design, plus explicit provenance limitations. The new method qualifications do not change it.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 58,
+    "citation_sha256": "8b75569b420c37f2a871d3a9f40db5bd6355b21b73185cce78f559d4adf56d19",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "8701c0b4f58d5675f4fbdbd6756710d1a10090ce4eaeca430fddf7f6002ccb03",
+    "outcome": "NOT_AFFECTED",
+    "note": "Queue row C describes the capacity reading and experimental design, plus explicit provenance limitations. The new method qualifications do not change it.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 47,
+    "citation_sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "3cf1fa82d50c46c5f91d5648e8539824a1dcc9a88e44fc437b065d5b1cb6b48d",
+    "outcome": "NOT_AFFECTED",
+    "note": "This is a heading for the historical reading queue and carries no movement, scale, closure or first-stage proposition.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 47,
+    "citation_sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "4c49aa5649bc968a29c3d41ad33db509f4c555e22038419d0ff017bc9c9e8700",
+    "outcome": "NOT_AFFECTED",
+    "note": "This is a heading for the historical reading queue and carries no movement, scale, closure or first-stage proposition.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 57,
+    "citation_sha256": "bd9af54d6d0ce418912a6c5a67a8e7df299b7ee86dbfc92b1640bb9d3f786ebf",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "edd6245aeabb222bb3ac2e4728880004821230e96208731de8709b1fd0a4c21c",
+    "outcome": "NOT_AFFECTED",
+    "note": "Queue row B is factorization and rotation reading provenance, including C136 and C41 limitations, unrelated to the newly qualified optimizer movement and scale derivative.",
+    "quote": ""
+  },
+  {
+    "file": "docs/research-queue.md",
+    "line": 57,
+    "citation_sha256": "bd9af54d6d0ce418912a6c5a67a8e7df299b7ee86dbfc92b1640bb9d3f786ebf",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "9c1f8c65b6f612ad5bdc7f6d8204f2ef5e31bbe1b14ac6938c1554f12326bd9e",
+    "outcome": "NOT_AFFECTED",
+    "note": "Queue row B is factorization and rotation reading provenance, including C136 and C41 limitations, unrelated to the newly qualified optimizer movement and scale derivative.",
+    "quote": ""
+  },
+  {
+    "file": "docs/trials.md",
+    "line": 61,
+    "citation_sha256": "45846bd6f11df706d2e9acfb01235d615f76fa2f8cc0e76b5c3858d91d4b020b",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-comparison.md",
+    "erratum_line": 191,
+    "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+    "via": [
+      "docs/research/batch-9-comparison.md"
+    ],
+    "review_scope_sha256": "88df609c2cbd510fae65e60b0df6b0aed50fc02a5b8eda86543776c2f88a28d8",
+    "outcome": "NOT_AFFECTED",
+    "note": "The round-trip requirement and LittleBit unpacker example concern correct encoding and decoding, not an unconditional training update, stage order or gradient through FP16.",
+    "quote": ""
+  },
+  {
+    "file": "docs/trials.md",
+    "line": 59,
+    "citation_sha256": "f91c9b91113d7913a18bc8af4ad6c9779111645be5b0e0c06cf32629a683790c",
+    "occurrence": 1,
+    "research": "docs/research/batch-9-findings.md",
+    "erratum_line": 413,
+    "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+    "via": [
+      "docs/research/batch-9-findings.md"
+    ],
+    "review_scope_sha256": "564622ad2a6f9cc0333b0613ad343511802c11fa2ddfbd683390676afa07792c",
+    "outcome": "CORRECTED",
+    "note": "The cost note already treats a sign crossing and deployed scale change as conditional and a bound or illustration as not a guarantee.",
+    "quote": "actual increments and margins can differ, do not guarantee crossings or scale changes, and must be measured"
+  }
+]

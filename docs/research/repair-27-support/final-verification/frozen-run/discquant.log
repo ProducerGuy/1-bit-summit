@@ -1,0 +1,17 @@
+authentic control {'citations': 465, 'errata': 182, 'pairs': 3344, 'outcomes': {'CORRECTED': 221, 'NOT_AFFECTED': 3123}, 'bindings': 60}
+Source witness: findings 148/151/161, second reviewer 128/136, and operative H8
+rank-one sum target n=1: changed signs 1, fractional coordinates 0
+rank-one sum target n=2: changed signs 2, fractional coordinates 0
+rank-one sum target n=3: changed signs 3, fractional coordinates 0
+rank-one sum target n=4: changed signs 4, fractional coordinates 0
+rank-one sum target n=5: changed signs 5, fractional coordinates 0
+rank-one sum target n=6: changed signs 6, fractional coordinates 0
+rank-one sum target n=7: changed signs 7, fractional coordinates 0
+rank-one sum target n=8: changed signs 8, fractional coordinates 0
+rank-one sum target n=9: changed signs 9, fractional coordinates 0
+rank-one sum target n=10: changed signs 10, fractional coordinates 0
+DiscQuant binding removed FR330_LEDGER_CORRECTION_MISSING expected FR330_LEDGER_CORRECTION_MISSING
+DiscQuant wrong corrected place FR330_LEDGER_CORRECTION_SCOPE expected FR330_LEDGER_CORRECTION_SCOPE
+DiscQuant required route removed FR330_LEDGER_REUSE_MISSING expected FR330_LEDGER_REUSE_MISSING
+reintroduced nonlinear loss statement with false approvals FR330_STALE_CLAIM expected FR330_STALE_CLAIM
+N22-02 DISCQUANT CASES BAD: 0

@@ -1737,6 +1737,44 @@
       ]
     },
     {
+      "research": "docs/research/batch-9-comparison.md",
+      "line": 191,
+      "end": 196,
+      "sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+      "context_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+      "text": "## Erratum (Repair 27): remaining scope of the training-method comparison\n\n- Line 30: the latent margin equals the scale only in the equal-magnitude initialization. A crossing requires sufficient net opposing displacement for the chosen margin, not a guaranteed sequence of moves; the stated crossing examples assume constant opposing increments. A bound on each increment gives a lower bound on crossing time. Before a crossing the scale can change but need not, including when its stored FP16 cell stays unchanged (`batch-9-findings.md`, Repair 25 erratum).\n- Lines 32, 33 and 35: a stationary pure teacher loss does not compel a weight update; the changing cap or map can enable movement, not guarantee it. The fixed-norm closing geometry guarantees equal magnitudes; the strict format additionally requires the legal finite scale. A positive fixed closed cap forbids a continuous feasible path connecting different sign corners, but a discrete trial crossing zero followed by nearest-point projection can choose a different legal corner without reopening (PLAN H20 and the Repair 25 erratum in `batch-9-findings.md`).\n- Lines 7, 36 and 37: a smooth map need not change a weight and can already attain the signed scale at normalized latent +1 or -1 for finite nonzero sharpness. It does not guarantee the strict endpoint for arbitrary latents. A clipped map can attain its cap. A sign budget permits, but cannot guarantee, changes; it is format-preserving only when the decoded representation itself obeys the strict format, as is scale-only training on a strict file. Line 38's scale-only control is not a mandate that it precede every registered optimizer. These are qualifications of the candidate claims, not changes to the race or its measured results.\n- Lines 54 and 167: a separate scale makes the latent margin independent of the stored magnitude, but the margin remains an optimizer setting and crossing behavior depends upon it. The signed-gradient sum is exact for the continuous scale before FP16 rounding, not the discrete rounding function. The statement at line 167 is a historical explanation of an odds judgment, not a reason to change that judgment here (idea I32 and C111).",
+      "corrects": [
+        {
+          "record": "docs/research/batch-9-comparison.md",
+          "place": "line 30",
+          "statement": "The scale equals the latent margin only under the equal-magnitude initialization; the crossing examples are conditional on opposing increments, and a scale change is not guaranteed."
+        },
+        {
+          "record": "docs/research/batch-9-comparison.md",
+          "place": "lines 32, 33, 35",
+          "statement": "A changing cap or map enables rather than guarantees movement. Fixed-norm closure gives equal magnitudes; strict storage requires a legal scale. A closed positive cap permits a discrete projected sign jump without a continuous feasible path or reopening."
+        },
+        {
+          "record": "docs/research/batch-9-comparison.md",
+          "place": "lines 7, 36, 37, 38",
+          "statement": "Smooth finite-sharpness fixed points can reach the scale, without a generic exact closure guarantee. Clipped maps can reach the cap. A sign budget or scale-only training preserves the strict format conditionally on the actual strict decoded representation and does not force movement or universal stage order."
+        },
+        {
+          "record": "docs/research/batch-9-comparison.md",
+          "place": "lines 54, 167",
+          "statement": "Separate scales decouple latent margin from magnitude but do not remove it as a declared setting. The signed-gradient sum differentiates the continuous scale before discrete FP16 rounding. The dated odds judgment is kept, not rehabilitated or changed."
+        }
+      ],
+      "stale": [
+        "a sign flips only after a cumulative push of the size of the scale",
+        "no sign can move without reopening",
+        "a smooth map never reaches the format at a finite point",
+        "the scale gets an exact gradient",
+        "the caution about latent magnitudes falls away",
+        "removes the first reviewer's caution about latent margins"
+      ]
+    },
+    {
       "research": "docs/research/batch-9-findings.md",
       "line": 375,
       "end": 378,
@@ -1866,6 +1904,48 @@
       ],
       "stale": [
         "3.16 bits"
+      ]
+    },
+    {
+      "research": "docs/research/batch-9-findings.md",
+      "line": 413,
+      "end": 418,
+      "sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+      "context_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+      "text": "## Erratum (Repair 27): remaining scope of the first-update and format claims\n\n- Lines 13, 104, 131 and 151: a cap bounds how many signs may change; it does not require any change. A stationary objective, an empty allowed flip set, or a zero or sub-rounding scale update can leave the decoded model unchanged. The record's own script description at line 107 says its first five window steps flip nothing. One capped straight-through realization (line 106) uses accumulated evidence; a direct discrete search need not use latent crossings. A strictly legal decoded forward requires finite nonnegative FP16 scales and the other format constraints, not just the cap. Scale-only and uncapped straight-through legal forwards may also stay in the format. This qualifies the historical endpoint claims at lines 80, 109, 127, 131 and 132 rather than changing the strict format or the reported flip rates.\n- Lines 14 and 152: scale-only training from a strict released file is an exact admissible start or control, not a mandatory first stage for every run. Conversion-track A4.4 registers starts and optimizers as separate comparisons. Lines 132 and 147 repeat the unconditional movement claims; the Repair 25 first-update qualifications above apply to them too.\n- Lines 11, 88, 97, 98, 129, 130 and 147: fixed norm and closing cap guarantee equal-magnitude real-arithmetic corners, but strict deployment also needs the legal scale representation; the zero-radius corner has all zero weights. The smooth map generally needs an explicit legal final snap, but normalized latents +1 and -1 already attain their signed scale for every finite nonzero sharpness (and zero maps to zero). This is not a finite-sharpness guarantee for arbitrary latents. A clipped map can also be exact at its cap; it need not wait for an infinite limit when every magnitude is already at the legal scale. The signed-gradient sum for a separately trained scale is the derivative with respect to the continuous scale, not through discrete FP16 rounding. The exact or surrogate update must be specified. The paper's reported figures and unmeasured final swap remain recorded.\n- Line 105: the relative norm of a fixed-scale sign-only change is `2 * sqrt(k / n)` for equal-magnitude weights (for example, a single positive-scale group), not in general across unequal group scales. For fixed nonnegative group scales the squared relative change is four times the sum of squared scales over the flipped weights divided by the sum of squared scales over all weights, with nonzero denominator. The 35,000-flip and 11,200-step illustrations therefore assume uniform magnitude and no undone flips, rather than specifying a Qwen-wide count bound. If scales also change or a group has zero scale, assess the actual decoded change separately. The existing exact count cap and frozen tie rule in I13 are unchanged.",
+      "corrects": [
+        {
+          "record": "docs/research/batch-9-findings.md",
+          "place": "lines 13, 104, 106, 151",
+          "statement": "A cap is a bound, not an obligation to flip; stationary or empty allowed updates can leave the decoded representation unchanged. Capped straight-through is one realization, not the definition of every discrete sign-budget method."
+        },
+        {
+          "record": "docs/research/batch-9-findings.md",
+          "place": "lines 80, 109, 127, 131, 132",
+          "statement": "A strict decoded forward requires finite nonnegative FP16 scales and all other format rules; sign and scale updates can remain unchanged, including in the same FP16 cell."
+        },
+        {
+          "record": "docs/research/batch-9-findings.md",
+          "place": "lines 14, 152",
+          "statement": "Scale-only training is an exact admissible start or control for a strict released file, not a compulsory first stage."
+        },
+        {
+          "record": "docs/research/batch-9-findings.md",
+          "place": "lines 11, 88, 97, 98, 129, 130, 147",
+          "statement": "Equal-magnitude closing geometry still requires a legal scale; smooth map fixed points at normalized latent +/-1 reach the signed scale at finite sharpness, and clipped maps can attain their cap. Neither general finite-sharpness legal closure nor universal first-update movement follows. Exact scale derivative applies to a continuous scale prior to rounding."
+        },
+        {
+          "record": "docs/research/batch-9-findings.md",
+          "place": "line 105",
+          "statement": "The relative norm formula and Qwen-wide flip-count estimates assume fixed uniform magnitudes. Unequal scales require a squared-scale-weighted norm; the illustration is not a general Qwen count bound."
+        }
+      ],
+      "stale": [
+        "a sign budget is the only method that is in the format at every step and cannot stall",
+        "scale-only training is the exact first stage",
+        "cap on crossings and never leaves the format",
+        "first updates: always move the model, by construction",
+        "the smooth map reaches the scale only in the limit"
       ]
     },
     {
@@ -2403,6 +2483,53 @@
       "stale": []
     },
     {
+      "research": "docs/research/consensus-21.md",
+      "line": 124,
+      "end": 126,
+      "sha256": "b3d5ef71f21fada644e26f4f041711105f75732a4c6a3d2fbc22bff17498c58b",
+      "context_sha256": "b3d5ef71f21fada644e26f4f041711105f75732a4c6a3d2fbc22bff17498c58b",
+      "text": "## Erratum (Repair 27): provenance of the 1,399 unchanged files\n\nLines 95 and 121: the 1,399 figure is the number of common byte-identical paths between the exact delivered Repair 22 and Repair 23 archives. Repair 22 contains 1,414 files; Repair 23 contains 1,614, retains all 1,414 earlier paths, changes 15 and adds 200. The Repair 23 incoming assignment register itself contains 1,414 entries, and Repair 22's inherited-file coverage register contains 1,228 data rows. Neither count is 1,399. This overlap does not certify a fresh read or establish how many files the first reviewer read. The earlier correction's separately stated 1,034 unchanged paths out of 1,077 in 4b5c211 is not altered here. See the exact-archive comparison and reading-register count in `repair-27-support/archive_record_witness.py`.",
+      "corrects": [
+        {
+          "record": "docs/research/consensus-21.md",
+          "place": "lines 95 and 121",
+          "statement": "The 1,399 figure counts byte-identical common paths of the delivered Repair 22 and Repair 23 archives, not reading records. Repair 22 holds 1,414 files, Repair 23 holds 1,614, and the inherited-file coverage table holds 1,228 entries. The overlap cannot establish fresh reading compliance."
+        }
+      ],
+      "stale": [
+        "The 1,399 unchanged files are byte-identical to 4b5c211",
+        "the 1,399 unchanged files are the count of the second reviewer's Repair 22 reading records"
+      ]
+    },
+    {
+      "research": "docs/research/consensus-22-replay/README.md",
+      "line": 33,
+      "end": 39,
+      "sha256": "3bfdbfcb6d9dbd8e4717b4addb66a2b809d4fa8d12986a17fb83653ef9fdac9a",
+      "context_sha256": "3bfdbfcb6d9dbd8e4717b4addb66a2b809d4fa8d12986a17fb83653ef9fdac9a",
+      "text": "## Erratum (Repair 27): comparative baseline and extracted-archive replay\n\nLines 3, 12, 16 and 23: the recorded command to supply the Repair 21 baseline actually extracts the earlier Repair 20 commit 4b5c211. The Repair 21 delivered archive has workflow.py SHA-256 59976009a636706904f9080bc8c8dbc62f37f89b47708be2a5fd63c3e44531e6; the Repair 20 commit has 83d0354b6cc856c060cba7aa60106e87c4247016b90804165b1ab414889bc3c0. Use the exact delivered Repair 21 archive for the comparative witnesses (the Repair 22 support README specifies its recovered extract). Independent replays of both comparative witnesses on Repair 26 gave byte-identical passing results using either earlier baseline, so this is an attribution and reproduction correction, not a changed scientific outcome.\n\nThe restored, byte-preserved Repair 24 scanner expects a Git checkout and fails when directly invoked against a plain archive extract. The recorded historical run in a checkout is not invalidated; an extracted archive must use the successor adapter `../repair-27-support/replay_privacy_repair24.py` to run it on a disposable local checkout-shaped copy of the exact source, without modifying the archive or requiring a remote. For the complete current verification use the Repair 27 driver and the authenticated Repair 19 and Repair 21 extracts. The historical driver and its filed logs remain unchanged.\n\nLine 10 and the docstring of `p10_make_mutant5.py`: the direct invocation shown by the docstring is not executable as a successful combined mutation. The four edits each search for the same original text; after the first edit the second assertion fails before the scratch file is written. Execute only the individual indexed edits using `p10_mutant_runner.py REPO p10_make_mutant5.py:0` through `:3` (on the exact applicable checker), never invoke the mutation-table script directly or use `:all`. The filed individual replays used the proper runner; no successful combined replay is claimed.",
+      "corrects": [
+        {
+          "record": "docs/research/consensus-22-replay/README.md",
+          "place": "lines 16 and 23",
+          "statement": "The comparative command supplies Repair 20 rather than the specified exact Repair 21 archive. Both witnesses independently pass on the exact incoming Repair 26 with either baseline; use the authenticated Repair 21 archive for current replays."
+        },
+        {
+          "record": "docs/research/consensus-22-replay/README.md",
+          "place": "lines 3 and 12",
+          "statement": "The byte-preserved Repair 24 scanner requires a Git checkout, so invoke it against an archive by the Repair 27 adapter; the earlier driver and results remain unchanged."
+        },
+        {
+          "record": "docs/research/consensus-22-replay/README.md",
+          "place": "line 10",
+          "statement": "The historical mutation-table script cannot apply all edits directly because they share one search text. Use the individual indexed runner commands :0 through :3; do not directly invoke the script or use :all."
+        }
+      ],
+      "stale": [
+        "git archive 4b5c211"
+      ]
+    },
+    {
       "research": "docs/research/consensus-22.md",
       "line": 101,
       "end": 103,
@@ -2435,6 +2562,24 @@
         }
       ],
       "stale": []
+    },
+    {
+      "research": "docs/research/consensus-22.md",
+      "line": 109,
+      "end": 111,
+      "sha256": "2f62e2769d06b7a86ee5d14b1491ef2ddf4e8701962d7bb72ab224cd95f82986",
+      "context_sha256": "2f62e2769d06b7a86ee5d14b1491ef2ddf4e8701962d7bb72ab224cd95f82986",
+      "text": "## Erratum (Repair 27): exact ranked-work disposition outcomes\n\nLine 47 (read with line 24): of the two ranked-work line 19 pairs, the batch-9-findings.md line 387 erratum is marked CORRECTED with the quote \"which motivates, but does not establish, the many-layer hypothesis\". The batch-4-findings.md line 453 erratum is instead marked NOT_AFFECTED with an empty quote and the note that the paragraph asserts no fold or symmetry as bit-identical and draws no training history from the affected section. Thus the second quote was removed, not replaced by a matching correction clause. The filed outcomes are not changed by this correction to their description.",
+      "corrects": [
+        {
+          "record": "docs/research/consensus-22.md",
+          "place": "line 47",
+          "statement": "The ranked-work line 19 pair against batch-9-findings.md line 387 is CORRECTED with a matching hypothesis quote, whereas its pair against batch-4-findings.md line 453 is NOT_AFFECTED with no quote. The latter quote was removed, not replaced with a correction clause."
+        }
+      ],
+      "stale": [
+        "the ranked-work line 19 quotes are each the clause that states its own correction"
+      ]
     },
     {
       "research": "docs/research/consensus-3.md",
@@ -3353,6 +3498,22 @@
       "stale": []
     },
     {
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "line": 138,
+      "end": 141,
+      "sha256": "ea77a9f14174b4d414f0f618a870e17262e21fbaeb254bb2a7b40f6c11610dd8",
+      "context_sha256": "ea77a9f14174b4d414f0f618a870e17262e21fbaeb254bb2a7b40f6c11610dd8",
+      "text": "## Erratum (Repair 27): single-path header witness and planted-case invocation\n\n- The header witness `consensus-19-replay/row_header_replay_v19.py`, line 21, prints \"same-process order checked with two paths\" in both its one-path and two-path modes. Only the two-path mode compares ordered job identities, as line 20 shows. The filed `consensus-19-replay/final-peer/sweep/row_header_replay_portable.log`, lines 1 to 2, names just one tested folder. It establishes the exact sorted job census and the 23 affected header cases, not an independent old-versus-final same-process order comparison. The preserved original witness is unchanged. `repair-27-support/row_header_replay_honest.py` replays the original judge with mode-specific output. Its one-path replay on the exact Repair 19 archive and its two-path positive control (that same archive supplied twice) both pass 23 of 23 edits with zero crashes; the latter is an identity control, not a replay on different old and final sources. These are new replays of historical evidence only, filed under `repair-27-support/archive-audit/`.\n- The docstring usage line 15 of `consensus-19-replay/scripts_planted_cases_v19.py` points to `scripts_planted_cases.py`, not the named adapted script. Use `python3 -I -B docs/research/consensus-19-replay/scripts_planted_cases_v19.py REPO` from a repository root. The archived script itself is unchanged. This corrects a pointer, not a test result or scientific requirement.",
+      "corrects": [
+        {
+          "record": "docs/research/second-reviewer-repair-19.md",
+          "place": "section 5 header replay evidence",
+          "statement": "The historical one-path header replay compared the sorted job census and ran the 23 affected header edits, not an ordered comparison of separate old and final sources. The preserved witness prints the two-path message unconditionally; the Repair 27 successor reports the actual mode. The docstring of scripts_planted_cases_v19.py points to the wrong name; invoke the exact _v19.py script."
+        }
+      ],
+      "stale": []
+    },
+    {
       "research": "docs/research/second-reviewer-repair-22.md",
       "line": 35,
       "end": 37,
@@ -3440,12 +3601,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
           "occurrence": 1
         },
         {
@@ -3455,7 +3616,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -3573,7 +3734,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -3696,12 +3857,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
           "occurrence": 1
         },
         {
@@ -3789,12 +3950,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
           "occurrence": 1
         },
         {
@@ -4093,12 +4254,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
           "occurrence": 1
         },
         {
@@ -4108,7 +4269,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -4226,7 +4387,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -4284,7 +4445,7 @@
       "reuses": [
         {
           "file": "PLAN.md",
-          "sha256": "7c43dec6f776ae777a8cac478862924821f869912e73519360876a55d7f169c5",
+          "sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
           "occurrence": 1
         },
         {
@@ -4294,7 +4455,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         },
         {
@@ -4637,7 +4798,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -4745,12 +4906,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
           "occurrence": 1
         },
         {
@@ -4760,7 +4921,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -4868,12 +5029,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "a4699d7caba4f8b2afcca0aecccc993416087db02699562603ce544c6f768422",
           "occurrence": 1
         },
         {
@@ -4883,7 +5044,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -5089,7 +5250,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -5202,7 +5363,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -5588,11 +5749,6 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "73886d00a69e1463fb5f5090f9cac66bae5b513b69a9c7a7016253637f2e105e",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
           "sha256": "8bb97da8cc238097c670e1a66f43ab0f1a126100e8b8304517458a2ea2a6e60f",
           "occurrence": 1
         },
@@ -5614,6 +5770,11 @@
         {
           "file": "docs/ideas.md",
           "sha256": "ceaaa27e86116cc8d2c6207dd55ecf153fe4d62fc99280fca961369227552ebf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
           "occurrence": 1
         },
         {
@@ -5987,17 +6148,17 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "07c7bc8a52fb516b0031e9e0fa823335dd16d99eb756878b0d707f2c4a8da1d8",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
           "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
           "occurrence": 1
         },
         {
           "file": "PLAN.md",
           "sha256": "34fb04ed22a1bd421b35d0814a4279c0884e44177c97e7dbcc25c1ecb2934ea3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
           "occurrence": 1
         },
         {
@@ -6077,12 +6238,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
           "occurrence": 1
         },
         {
@@ -6102,7 +6263,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -6165,17 +6326,17 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "07c7bc8a52fb516b0031e9e0fa823335dd16d99eb756878b0d707f2c4a8da1d8",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
           "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
           "occurrence": 1
         },
         {
           "file": "PLAN.md",
           "sha256": "34fb04ed22a1bd421b35d0814a4279c0884e44177c97e7dbcc25c1ecb2934ea3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
           "occurrence": 1
         },
         {
@@ -6255,12 +6416,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "c2719457c02aa50fe52f2bbd4cff1a2dec9dc1c8530a0e6e7a3b6ddd018deaf7",
           "occurrence": 1
         },
         {
@@ -6280,7 +6441,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -6410,7 +6571,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         },
         {
@@ -6420,7 +6581,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -6628,11 +6789,6 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "73886d00a69e1463fb5f5090f9cac66bae5b513b69a9c7a7016253637f2e105e",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
           "sha256": "8bb97da8cc238097c670e1a66f43ab0f1a126100e8b8304517458a2ea2a6e60f",
           "occurrence": 1
         },
@@ -6654,6 +6810,11 @@
         {
           "file": "docs/ideas.md",
           "sha256": "ceaaa27e86116cc8d2c6207dd55ecf153fe4d62fc99280fca961369227552ebf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
           "occurrence": 1
         },
         {
@@ -6683,7 +6844,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         },
         {
@@ -6776,7 +6937,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         },
         {
@@ -6859,7 +7020,7 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
@@ -6869,7 +7030,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         },
         {
@@ -6917,17 +7078,17 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "07c7bc8a52fb516b0031e9e0fa823335dd16d99eb756878b0d707f2c4a8da1d8",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
           "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
           "occurrence": 1
         },
         {
           "file": "PLAN.md",
           "sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
           "occurrence": 1
         },
         {
@@ -7012,17 +7173,22 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "192370cf0f880b94d6e872bcc92656a2c54d86267144d56432b8881c6d21ae79",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
           "sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
           "sha256": "3c69e17ab208597299dcac8bab09c4e03a6c98181a82feda51cde022b6ac84b5",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
@@ -7036,18 +7202,13 @@
           "occurrence": 1
         },
         {
-          "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
-          "occurrence": 1
-        },
-        {
           "file": "docs/plans/conversion-track.md",
           "sha256": "2719accbbf2558da56d552883a3e5604bb431cda17f32f63344f1cb0365bce93",
           "occurrence": 1
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         },
         {
@@ -7057,7 +7218,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -7115,7 +7276,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         },
         {
@@ -7163,7 +7324,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         },
         {
@@ -7186,17 +7347,17 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "07c7bc8a52fb516b0031e9e0fa823335dd16d99eb756878b0d707f2c4a8da1d8",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
           "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
           "occurrence": 1
         },
         {
           "file": "PLAN.md",
           "sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
           "occurrence": 1
         },
         {
@@ -7276,11 +7437,6 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "192370cf0f880b94d6e872bcc92656a2c54d86267144d56432b8881c6d21ae79",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
           "sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
           "occurrence": 1
         },
@@ -7291,17 +7447,22 @@
         },
         {
           "file": "docs/ideas.md",
+          "sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
           "sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
           "sha256": "c2d0fce49ea52d8ad64defe53e32c4de3ec2d85de80e2a96eeb802d48307663f",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
           "occurrence": 1
         },
         {
@@ -7316,7 +7477,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -7392,17 +7553,17 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "07c7bc8a52fb516b0031e9e0fa823335dd16d99eb756878b0d707f2c4a8da1d8",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
           "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
           "occurrence": 1
         },
         {
           "file": "PLAN.md",
           "sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
           "occurrence": 1
         },
         {
@@ -7482,11 +7643,6 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "192370cf0f880b94d6e872bcc92656a2c54d86267144d56432b8881c6d21ae79",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
           "sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
           "occurrence": 1
         },
@@ -7497,17 +7653,22 @@
         },
         {
           "file": "docs/ideas.md",
+          "sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
           "sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
           "sha256": "c2d0fce49ea52d8ad64defe53e32c4de3ec2d85de80e2a96eeb802d48307663f",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
           "occurrence": 1
         },
         {
@@ -7522,7 +7683,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -8134,7 +8295,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -8563,11 +8724,6 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "73886d00a69e1463fb5f5090f9cac66bae5b513b69a9c7a7016253637f2e105e",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
           "sha256": "8bb97da8cc238097c670e1a66f43ab0f1a126100e8b8304517458a2ea2a6e60f",
           "occurrence": 1
         },
@@ -8589,6 +8745,11 @@
         {
           "file": "docs/ideas.md",
           "sha256": "ceaaa27e86116cc8d2c6207dd55ecf153fe4d62fc99280fca961369227552ebf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "eded70becc11c30b27257094f1820eb20fa2bf59169c2495b4112544f0ff8051",
           "occurrence": 1
         },
         {
@@ -8701,12 +8862,12 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
+          "sha256": "b844d2be810377dc33e5f06701cee6bae018e9d21ead0e502813b363c67ce146",
           "occurrence": 1
         },
         {
@@ -8754,17 +8915,17 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "07c7bc8a52fb516b0031e9e0fa823335dd16d99eb756878b0d707f2c4a8da1d8",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
           "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
           "occurrence": 1
         },
         {
           "file": "PLAN.md",
           "sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
           "occurrence": 1
         },
         {
@@ -8844,7 +9005,7 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "192370cf0f880b94d6e872bcc92656a2c54d86267144d56432b8881c6d21ae79",
+          "sha256": "25618ccc7a348b40da23c3ce2685045bd49f75213b78530070b8d90aa25b1748",
           "occurrence": 1
         },
         {
@@ -8859,22 +9020,22 @@
         },
         {
           "file": "docs/ideas.md",
+          "sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
           "sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
           "sha256": "c2d0fce49ea52d8ad64defe53e32c4de3ec2d85de80e2a96eeb802d48307663f",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
-          "sha256": "e77fac884fbc01c47c59ada54648186cf237caa2760cb9a65f819a205b52d467",
           "occurrence": 1
         },
         {
@@ -8894,7 +9055,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -8942,17 +9103,17 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "07c7bc8a52fb516b0031e9e0fa823335dd16d99eb756878b0d707f2c4a8da1d8",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
           "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
           "occurrence": 1
         },
         {
           "file": "PLAN.md",
           "sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
           "occurrence": 1
         },
         {
@@ -9032,11 +9193,6 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "192370cf0f880b94d6e872bcc92656a2c54d86267144d56432b8881c6d21ae79",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
           "sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
           "occurrence": 1
         },
@@ -9047,17 +9203,22 @@
         },
         {
           "file": "docs/ideas.md",
+          "sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
           "sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
           "sha256": "c2d0fce49ea52d8ad64defe53e32c4de3ec2d85de80e2a96eeb802d48307663f",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
           "occurrence": 1
         },
         {
@@ -9072,7 +9233,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -9125,17 +9286,17 @@
         },
         {
           "file": "PLAN.md",
-          "sha256": "07c7bc8a52fb516b0031e9e0fa823335dd16d99eb756878b0d707f2c4a8da1d8",
-          "occurrence": 1
-        },
-        {
-          "file": "PLAN.md",
           "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
           "occurrence": 1
         },
         {
           "file": "PLAN.md",
           "sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
           "occurrence": 1
         },
         {
@@ -9215,11 +9376,6 @@
         },
         {
           "file": "docs/ideas.md",
-          "sha256": "192370cf0f880b94d6e872bcc92656a2c54d86267144d56432b8881c6d21ae79",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
           "sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
           "occurrence": 1
         },
@@ -9230,17 +9386,22 @@
         },
         {
           "file": "docs/ideas.md",
+          "sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
           "sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
           "occurrence": 1
         },
         {
           "file": "docs/ideas.md",
           "sha256": "c2d0fce49ea52d8ad64defe53e32c4de3ec2d85de80e2a96eeb802d48307663f",
-          "occurrence": 1
-        },
-        {
-          "file": "docs/ideas.md",
-          "sha256": "c996248178401e2719c24dfd624b24e2f0514c9665aec4ab825c126f5e4c19cb",
           "occurrence": 1
         },
         {
@@ -9255,7 +9416,7 @@
         },
         {
           "file": "docs/ranked-work.md",
-          "sha256": "0bce8ac8a2fff8faa5ee23e9c3a21d75fa9de96efac57a2f7f7a48527c1a38bf",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
           "occurrence": 1
         },
         {
@@ -9303,7 +9464,7 @@
       "reuses": [
         {
           "file": "PLAN.md",
-          "sha256": "7c43dec6f776ae777a8cac478862924821f869912e73519360876a55d7f169c5",
+          "sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
           "occurrence": 1
         },
         {
@@ -9318,7 +9479,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         }
       ]
@@ -9366,7 +9527,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         }
       ]
@@ -9429,7 +9590,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         },
         {
@@ -9467,7 +9628,7 @@
         },
         {
           "file": "docs/plans/shared-rules.md",
-          "sha256": "1e5c4e62eadb0003722fb3cb12b7b043e93039b3bf3b4070eb065c8abb92bbf5",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         }
       ]
@@ -9494,6 +9655,479 @@
         {
           "file": "docs/directive-ledger.md",
           "sha256": "a52e66540779705e5123d389fc444748939c6a26d381508ff722039a80297486",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/batch-9-comparison.md",
+      "erratum_sha256": "d4118ac436ce66b51c7d549436a214ed73745da9f5c2ba6eef796e854ffa9c2d",
+      "scope": "The scale equals the latent margin only under the equal-magnitude initialization; the crossing examples are conditional on opposing increments, and a scale change is not guaranteed.; A changing cap or map enables rather than guarantees movement. Fixed-norm closure gives equal magnitudes; strict storage requires a legal scale. A closed positive cap permits a discrete projected sign jump without a continuous feasible path or reopening.; Smooth finite-sharpness fixed points can reach the scale, without a generic exact closure guarantee. Clipped maps can reach the cap. A sign budget or scale-only training preserves the strict format conditionally on the actual strict decoded representation and does not force movement or universal stage order.; Separate scales decouple latent margin from magnitude but do not remove it as a declared setting. The signed-gradient sum differentiates the continuous scale before discrete FP16 rounding. The dated odds judgment is kept, not rehabilitated or changed.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "06a78f6856998bc3c1c1776883476a0f93eb693e297a45598f86f2ea90465b01",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "6caed0069a8f8a19b1803b5f69ecf97b4874abab264a18fadbe030fcd14901f3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "74e65fa69110392d1caed6d86c0bb0b73309f00eca52b2b92c35a9bb3052eeec",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "891f1ce582974ae596a26664e5d0726ffb5501b35057b66fdb706f68182b996c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8b8657c497a48c1d9fae44d1352ac1a772f6ab09721b0a12b65b857a4a06d576",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "9f9facb87191bc1ca758cde16dd97a0fbc9c13a5e95995d68a68d9dc0c778a5b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "aafeb1edd5d6725a809ee2828e91d461055d37b0c4ac8477b3c6f10b2a827af7",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ad2e49f0d9e91071be3855bb0412d4bd8e313ddc491d8b0725ff08255c5fae4c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b3360fd9b6425cb7c20ded11c0b20e8e588c5b75c417375871c69bed4d7ce1a1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b8e6dc7b6b13d35916427a37100d202f2d0ea36677ccb5ff417e8dbd76281d0c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "0300d2202f2bdbaa85f9bf6cd18f7e1f95c9dcbda1f2347ad7cfe7fa6bfaeedc",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2b9d8ee654e6e2ce621c985828d065fdec54295a661c168c05d88603fe458934",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "6b31e73e0bb2d33d20d4861b996881391a6963260aae95c7693ee922ab1fcb5e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "9ca8abb5b0e67098409bee5d44501d45ca5d763c6dcb86f8098f674ba198c4c0",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "baafda7d2b7f7552002f4358bedcd20957b852f1f036e8ed0f206eebb527f419",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "25618ccc7a348b40da23c3ce2685045bd49f75213b78530070b8d90aa25b1748",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "3c69e17ab208597299dcac8bab09c4e03a6c98181a82feda51cde022b6ac84b5",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c2d0fce49ea52d8ad64defe53e32c4de3ec2d85de80e2a96eeb802d48307663f",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "2719accbbf2558da56d552883a3e5604bb431cda17f32f63344f1cb0365bce93",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "6f3184d8f371d65d6cbcf5416165738d956255c155c4977bfec1c4c5de90fe0e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "14d4450fa39b7da31045b130d751d8acd600a25c303f0a4cfe727c22f8b30497",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "35944cf9d452ff0ba728fa9912ef0a9c8dc0eda4b9ef458df658084f4c22d7c4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "8b75569b420c37f2a871d3a9f40db5bd6355b21b73185cce78f559d4adf56d19",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "bd9af54d6d0ce418912a6c5a67a8e7df299b7ee86dbfc92b1640bb9d3f786ebf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "45846bd6f11df706d2e9acfb01235d615f76fa2f8cc0e76b5c3858d91d4b020b",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N20-05",
+      "research": "docs/research/batch-9-findings.md",
+      "erratum_sha256": "89c4f7a9d57770fb6a4970ab0e63b8bc3e764e18cb41b4d51ec6092f002a95f8",
+      "scope": "A cap is a bound, not an obligation to flip; stationary or empty allowed updates can leave the decoded representation unchanged. Capped straight-through is one realization, not the definition of every discrete sign-budget method.; A strict decoded forward requires finite nonnegative FP16 scales and all other format rules; sign and scale updates can remain unchanged, including in the same FP16 cell.; Scale-only training is an exact admissible start or control for a strict released file, not a compulsory first stage.; Equal-magnitude closing geometry still requires a legal scale; smooth map fixed points at normalized latent +/-1 reach the signed scale at finite sharpness, and clipped maps can attain their cap. Neither general finite-sharpness legal closure nor universal first-update movement follows. Exact scale derivative applies to a continuous scale prior to rounding.; The relative norm formula and Qwen-wide flip-count estimates assume fixed uniform magnitudes. Unequal scales require a squared-scale-weighted norm; the illustration is not a general Qwen count bound.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "06a78f6856998bc3c1c1776883476a0f93eb693e297a45598f86f2ea90465b01",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "34b2f3f0ea68433866649fb40b909b7d5698f587ff0e9e5bbb29b28ce112291b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3b83406e599cea41192b5d0f5748bc4e68652abdc9b7899dd5ad513da67bc93d",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "3e3aaa86334883c24a35fb8bb311b71cb85789ad668da5aed5af70ceb8fcf57f",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "6caed0069a8f8a19b1803b5f69ecf97b4874abab264a18fadbe030fcd14901f3",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "74e65fa69110392d1caed6d86c0bb0b73309f00eca52b2b92c35a9bb3052eeec",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "891f1ce582974ae596a26664e5d0726ffb5501b35057b66fdb706f68182b996c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "8b8657c497a48c1d9fae44d1352ac1a772f6ab09721b0a12b65b857a4a06d576",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "95324265174ac470124f78c7335c0c4a3c70856b7a79d0113fa403947cff8577",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "9f9facb87191bc1ca758cde16dd97a0fbc9c13a5e95995d68a68d9dc0c778a5b",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "aafeb1edd5d6725a809ee2828e91d461055d37b0c4ac8477b3c6f10b2a827af7",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "ad2e49f0d9e91071be3855bb0412d4bd8e313ddc491d8b0725ff08255c5fae4c",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b3360fd9b6425cb7c20ded11c0b20e8e588c5b75c417375871c69bed4d7ce1a1",
+          "occurrence": 1
+        },
+        {
+          "file": "PLAN.md",
+          "sha256": "b8e6dc7b6b13d35916427a37100d202f2d0ea36677ccb5ff417e8dbd76281d0c",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "0300d2202f2bdbaa85f9bf6cd18f7e1f95c9dcbda1f2347ad7cfe7fa6bfaeedc",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "2b9d8ee654e6e2ce621c985828d065fdec54295a661c168c05d88603fe458934",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "6b31e73e0bb2d33d20d4861b996881391a6963260aae95c7693ee922ab1fcb5e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "9ca8abb5b0e67098409bee5d44501d45ca5d763c6dcb86f8098f674ba198c4c0",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "baafda7d2b7f7552002f4358bedcd20957b852f1f036e8ed0f206eebb527f419",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "2898d1113232beae01fffb1053643e3271989823cc7d8e76d3f4c1f85ae66990",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "3c69e17ab208597299dcac8bab09c4e03a6c98181a82feda51cde022b6ac84b5",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "6132bdadb0cdda49fa2f79f0962e1948a7291eec54a6547dbbd6d3196b571116",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "61a16c6fa4ca4c0b576231c5c2e3686bf00129e62ccc78105a4754885a27be34",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "b22bb97d3f8c3d7f7d99fd39b099737b3b9bb0800a5b4b9f0a6f6e5f5d08e448",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ideas.md",
+          "sha256": "c2d0fce49ea52d8ad64defe53e32c4de3ec2d85de80e2a96eeb802d48307663f",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/conversion-track.md",
+          "sha256": "2719accbbf2558da56d552883a3e5604bb431cda17f32f63344f1cb0365bce93",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "25b0ce58400da41124e6ad8e32ee6ee3e5f2ab6c1764bebac11f75702eb6edac",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "0d9c7c8837abac6ecdc147c77d6da1d670860079cf69eaeaf379fdf2ef3dba83",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/ranked-work.md",
+          "sha256": "1d335807d80bdc37dd460db9862f7b8cd2849a13c77afc6ea226b50ae958b85b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "14d4450fa39b7da31045b130d751d8acd600a25c303f0a4cfe727c22f8b30497",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "35944cf9d452ff0ba728fa9912ef0a9c8dc0eda4b9ef458df658084f4c22d7c4",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "8b75569b420c37f2a871d3a9f40db5bd6355b21b73185cce78f559d4adf56d19",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "9c5ae08a8e4bf4453afdc2e23d1939867c5f541ff1d5e753a2d45bf486f0e5d9",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/research-queue.md",
+          "sha256": "bd9af54d6d0ce418912a6c5a67a8e7df299b7ee86dbfc92b1640bb9d3f786ebf",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/trials.md",
+          "sha256": "f91c9b91113d7913a18bc8af4ad6c9779111645be5b0e0c06cf32629a683790c",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N21-03",
+      "research": "docs/research/consensus-21.md",
+      "erratum_sha256": "b3d5ef71f21fada644e26f4f041711105f75732a4c6a3d2fbc22bff17498c58b",
+      "scope": "The 1,399 figure counts byte-identical common paths of the delivered Repair 22 and Repair 23 archives, not reading records. Repair 22 holds 1,414 files, Repair 23 holds 1,614, and the inherited-file coverage table holds 1,228 entries. The overlap cannot establish fresh reading compliance.",
+      "reuses": [
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "57b52fa15c68ac30b831a372d0588d92c2694131b9b03baede04ba595439224b",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "a0df65fda122ceaea69c0db5dcd2f71cc17a866f95ce0fa91ce2264b44de053a",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "a52e66540779705e5123d389fc444748939c6a26d381508ff722039a80297486",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N23-03",
+      "research": "docs/research/consensus-22-replay/README.md",
+      "erratum_sha256": "3bfdbfcb6d9dbd8e4717b4addb66a2b809d4fa8d12986a17fb83653ef9fdac9a",
+      "scope": "The comparative command supplies Repair 20 rather than the specified exact Repair 21 archive. Both witnesses independently pass on the exact incoming Repair 26 with either baseline; use the authenticated Repair 21 archive for current replays.; The byte-preserved Repair 24 scanner requires a Git checkout, so invoke it against an archive by the Repair 27 adapter; the earlier driver and results remain unchanged.; The historical mutation-table script cannot apply all edits directly because they share one search text. Use the individual indexed runner commands :0 through :3; do not directly invoke the script or use :all.",
+      "reuses": [
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "8875246ab642d81e56eff86fa5a1a95a0d59708170c7b8779378f3aa1cb05309",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N23-03",
+      "research": "docs/research/consensus-22.md",
+      "erratum_sha256": "2f62e2769d06b7a86ee5d14b1491ef2ddf4e8701962d7bb72ab224cd95f82986",
+      "scope": "The ranked-work line 19 pair against batch-9-findings.md line 387 is CORRECTED with a matching hypothesis quote, whereas its pair against batch-4-findings.md line 453 is NOT_AFFECTED with no quote. The latter quote was removed, not replaced with a correction clause.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "b18eba71e8704866528240f5997dd38f7ee1d7c54974349722bb0157fb3d0034",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "4243bf93602f8456f02c841370f8f8b415007f16d28c77aa3fd2ceb3c1c2ab8e",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "8875246ab642d81e56eff86fa5a1a95a0d59708170c7b8779378f3aa1cb05309",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
+          "occurrence": 1
+        }
+      ]
+    },
+    {
+      "id": "N23-03",
+      "research": "docs/research/second-reviewer-repair-19.md",
+      "erratum_sha256": "ea77a9f14174b4d414f0f618a870e17262e21fbaeb254bb2a7b40f6c11610dd8",
+      "scope": "The historical one-path header replay compared the sorted job census and ran the 23 affected header edits, not an ordered comparison of separate old and final sources. The preserved witness prints the two-path message unconditionally; the Repair 27 successor reports the actual mode. The docstring of scripts_planted_cases_v19.py points to the wrong name; invoke the exact _v19.py script.",
+      "reuses": [
+        {
+          "file": "PLAN.md",
+          "sha256": "484028e5492c78a2ff04fcd4121300ba226e5b86442e8c50fdac6f5f944a7cc5",
+          "occurrence": 1
+        },
+        {
+          "file": "README.md",
+          "sha256": "47e114f8e2ce40bc667fc6dab1245d62bc99699912b3437425816e7879cea553",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "b7fe930a0b53c3367d62e548aba45e4b2e8568ff43a0dcfd18a10e874421dd97",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/directive-ledger.md",
+          "sha256": "e2924c0d4acca7fde912e76c2d8f3b5ada72b41223c6d8a14f284f3302e81ce7",
+          "occurrence": 1
+        },
+        {
+          "file": "docs/plans/shared-rules.md",
+          "sha256": "10e46bcb8aa63c50bc516138d4ceb273dec66b2cbc79a4e1c564783e630f5c5c",
           "occurrence": 1
         }
       ]

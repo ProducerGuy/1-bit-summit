@@ -1,0 +1,7 @@
+MUTANT 0 PASS (expected outcome) case 8 rows PASS
+MUTANT 1 PASS (expected outcome) case 8 rows PASS
+MUTANT 2 PASS (expected outcome) case 8 rows PASS
+MUTANT 3 PASS (expected outcome) case 8 rows PASS
+MUTANT 4 PASS (expected outcome) case 8 rows PASS
+MUTANT 5 PASS (expected outcome) case 8 rows PASS
+MUTANTS 6 BAD 0

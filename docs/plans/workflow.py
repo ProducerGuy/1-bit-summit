@@ -8467,6 +8467,21 @@ if __name__ == "__main__":
                 after_stop = simulate(prior=stopped)
                 got.append((f, job, sci.get(d) == "SCIENTIFIC" and job not in sci and job not in after_sci,
                             stopped.get(d) == OPERATIONAL and job not in stopped and job not in after_stop))
+        # Exercise every primary request member, not just the four historical optional job mutants.
+        # Names are independent of request_work and the COMPONENTS_V implementation.
+        for f in ("lfm2", "lfm3"):
+            d, score = "DISP." + f, "A5." + f + ".score"
+            expected = {"A5." + f + suffix for suffix in (".conv", ".score", ".gen", ".desc")}
+            expected |= {prefix + f for prefix in ("RAW_ASM.", "VA_DESC.", "INIT.", "CKPT.", "ONGEN.", "ONDESC.")}
+            expected |= {"TDATA." + f + "." + component for component in ("raw", "verified", "teacher", "onpol")}
+            got.append((f, "exact membership", request_work("REQ." + f) == expected))
+            for job in sorted(expected):
+                live = simulate(forced={job: BLOCKED, score: BLOCKED})
+                control = simulate(prior=live)
+                stopped = simulate(prior=live, terminal_first={d: "owner_stop"}, forced={job: BLOCKED})
+                resumed = simulate(prior=stopped)
+                got.append((f, job, live.get(d) is None and job not in live and control.get(job) == "PASS",
+                            stopped.get(d) == OPERATIONAL and job not in stopped and job not in resumed))
         return all(all(row[2:]) for row in got), got
     case("N20-02", "every withheld on-policy, raw-assembly and verified-answer job of a primary request stays closed "
          "in later versions after its scientific disposition or its stop", [], closed_request_members)
