@@ -140,7 +140,7 @@ Fixed before the run:
 ## 8. Decisions needed from the project owner
 
 - Settled by the reviewers on the owner's delegation: the two thresholds of section 3D (10% of queries, 25% of tool definitions) are conservative whole-source rejection triggers, not safe contamination allowances. Every identified or uncertain cluster is excluded even below them, and the source-ancestry rule wins where actual test derivation is known.
-- Whether to accept the access agreement for xLAM-60k. Without it, xLAM-60k and its irrelevance set are left out; no route that evades the terms is used.
+- xLAM-60k needs no access agreement: the identical file is fetched without an account from the ungated copy named in `../plans/inventory.md`, section 6A, and checked against the SHA-256 recorded there. The irrelevance set is not gated.
 
 ## 9. Gaps
 

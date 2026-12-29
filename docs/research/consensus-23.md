@@ -38,6 +38,9 @@ Of the eight FIXED entries, three are confirmed (FR-330, N20-04, N20-05) and fiv
 - Shared-rules section 8 names this record; the directive ledger's Repair 27 row gives its outcome and a row records this round.
 - The FR-330 index was regenerated and every new or changed pair reviewed: 12 new pairs against the four new errata, and 45 pairs of changed lines carried only where the line's change does not touch the erratum's claim. The index passes: 466 citation lines, 186 errata, 3,356 pairs, 64 bindings.
 
+
+- Sources needing no account, at the owner's direction: GPQA (Diamond and the other items) is taken from the authors' own `dataset.zip` on GitHub, and xLAM-60k from an ungated Hugging Face copy whose file is identical to Salesforce's (same size, and its SHA-256 `4ef5c6f0…` gives the Git LFS pointer object `e3a0920…` that Salesforce's public listing shows). Changed: the two GPQA rows and the two xLAM rows of `../plans/inventory.md`, and the owner decisions on access agreements in `../specs/s1-tool-data-screen.md` and `../specs/s4-damage-map.md`, which no longer need one. The suite (1,031 of 1,031, byte-identical) and the FR-330 validator pass on the changed files.
+
 ## 5. Filing edit
 
 The delivered Repair 27 (bd46115 as first filed) carried a participant codename in `repair-27-support/privacy_scan_repair27.py` (its name list) and `repair-27-support/privacy_archive_witness_repair27.py` (two injection cases). With the project owner's approval, main's history was rewritten so that the filed Repair 27 commit f2be89d carries the two files without it; no other file or line differs from the delivery. The delivered and filed hashes are in `consensus-23-replay/privacy-edits-on-filing.tsv`. The second reviewer's frozen manifest, reading receipts and filed logs for these two files therefore describe the delivered bytes; the Repair 28 replay runs the filed ones.

@@ -31,3 +31,4 @@ Results of the rerun on the final tree (`after-freeze-run/results.tsv`): 95 invo
 - `after-freeze-run/`: the same for the rerun, filed the same way, with its own `evidence-redactions.tsv`.
 - `frozen-run/evidence-redactions.tsv`: files whose machine paths were replaced by `<repo>`, `<out>` or `<tmp>` on filing, each with its original and filed SHA-256.
 - `history-rewrite.tsv`: the original and rebuilt commit of each of the five commits rewritten to remove the codename from history, and the original and rebuilt SHA-256 of each changed scanner and witness; the run manifests record the original values.
+- After the rerun, `../../plans/inventory.md`, `../../specs/s1-tool-data-screen.md`, `../../specs/s4-damage-map.md` and `../consensus-23.md` changed to name the no-account sources (section 4 of `../consensus-23.md`); the suite (1,031 of 1,031, byte-identical to the filed output) and the FR-330 validator were run again on the final tree and pass.
