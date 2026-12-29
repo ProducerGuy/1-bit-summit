@@ -30,3 +30,4 @@ Results of the rerun on the final tree (`after-freeze-run/results.tsv`): 95 invo
 - `frozen-run/`: every invocation's `.log`, `.err` and `.exit`, `results.tsv`, the two manifests and the driver's own output (`driver-progress.log`), filed after the run. The scratch copy written by the historical FR-330 witness and the grounding report folder are not filed.
 - `after-freeze-run/`: the same for the rerun, filed the same way, with its own `evidence-redactions.tsv`.
 - `frozen-run/evidence-redactions.tsv`: files whose machine paths were replaced by `<repo>`, `<out>` or `<tmp>` on filing, each with its original and filed SHA-256.
+- `history-rewrite.tsv`: the original and rebuilt commit of each of the five commits rewritten to remove the codename from history, and the original and rebuilt SHA-256 of each changed scanner and witness; the run manifests record the original values.

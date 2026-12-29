@@ -42,6 +42,8 @@ Of the eight FIXED entries, three are confirmed (FR-330, N20-04, N20-05) and fiv
 
 The delivered Repair 27 (bd46115 as first filed) carried a participant codename in `repair-27-support/privacy_scan_repair27.py` (its name list) and `repair-27-support/privacy_archive_witness_repair27.py` (two injection cases). With the project owner's approval, main's history was rewritten so that the filed Repair 27 commit f2be89d carries the two files without it; no other file or line differs from the delivery. The delivered and filed hashes are in `consensus-23-replay/privacy-edits-on-filing.tsv`. The second reviewer's frozen manifest, reading receipts and filed logs for these two files therefore describe the delivered bytes; the Repair 28 replay runs the filed ones.
 
+
+At the owner's direction the codename was then removed from the repository history as well: the five commits from Repair 26 to Repair 28 were rebuilt with the codename lines taken out of the Repair 26 and Repair 27 scanners and witnesses, and nothing else changed; every commit before Repair 26 is untouched. Commit identifiers in these records are the original ones; `consensus-23-replay/history-rewrite.tsv` maps each to its rebuilt commit, and gives the original and rebuilt SHA-256 of each changed file, which the run manifests record under the original value.
 ## 6. Not blocking
 
 - PLAN H20 says that with the fixed-norm closing the cage "ends exactly in the format"; the same bullet later requires "the legal FP16 cap and its radius chosen before strict closure is declared", as idea I24 does in its own row, so both rows carry the Repair 27 qualification.
